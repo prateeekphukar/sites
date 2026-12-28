@@ -1,78 +1,69 @@
-"""Generate independent, source-linked salon concept pages (no scraped media)."""
-import html, json, pathlib, shutil
+"""One document per listing, plus the searchable portfolio."""
+import json
+from pathlib import Path
+import re
+import shutil
 from urllib.parse import urlsplit
-ROOT=pathlib.Path(__file__).parent
-OUT=ROOT/'_site'
-def e(x):return html.escape(str(x or ''),quote=True)
-def link(url,label,cls='source-link'):
-    if not url:return ''
-    p=urlsplit(url)
-    if p.scheme!='https' or not p.netloc or p.username:return ''
-    return f'<a class="{cls}" href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)} ↗</a>'
+
+from audit import audit
+from browser_check import check
+from directory import directory
+from engagement import PHONES, REELS, COMMENTS
+from graphics import favicons
 from studio import render
-from engagement import PHONES,REELS,COMMENTS
-from languages import languages
-from requests_page import filename, form_page, provider
-from films import generate
-from graphics import decorate, favicons
 from three_build import install, test_models
+
+ROOT = Path(__file__).parent
+OUT = ROOT / '_site'
+
+
+def validate_forms(forms, slugs):
+    """Only explicitly approved businesses get a public Formspree ID."""
+    if not isinstance(forms, dict) or not forms.keys() <= slugs:
+        raise ValueError('Unknown slug in forms.json')
+    seen = set()
+    for slug, config in forms.items():
+        form_id = config['form_id']
+        policy = urlsplit(config['privacy_url'])
+        if (config.get('approved') is not True
+                or not re.fullmatch('[a-zA-Z0-9]{6,32}', form_id)
+                or form_id in seen or policy.scheme != 'https'
+                or not policy.hostname or policy.username is not None):
+            raise ValueError(f'Check approval, recipient and privacy URL for {slug}')
+        seen.add(form_id)
+
+
 def main():
-    rows=[x for f in sorted((ROOT/'data').glob('*.json')) for x in json.loads(f.read_text())]
-    assert len(rows)==915 and len({r['slug'] for r in rows})==915
-    ids={r['facebook'].split('/')[-1] for r in rows}
-    assert set(PHONES)|set(REELS)|set(COMMENTS) <= ids
-    if OUT.exists():shutil.rmtree(OUT)
-    OUT.mkdir();shutil.copytree(ROOT/'assets',OUT/'assets')
-    favicons(OUT)
+    rows = [r for f in sorted((ROOT/'data').glob('salons-*.json')) for r in json.loads(f.read_text())]
+    slugs = {r['slug'] for r in rows}
+    assert len(rows) == len(slugs) == 915
+    assert all(re.fullmatch('[a-z0-9-]+', slug) for slug in slugs)
+    ids = {r['facebook'].split('/')[-1] for r in rows}
+    assert set(PHONES) | set(REELS) | set(COMMENTS) <= ids
+    forms = json.loads((ROOT/'forms.json').read_text())
+    validate_forms(forms, slugs)
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    shutil.copytree(ROOT/'assets', OUT/'assets')
     install(OUT/'assets')
-    for r in rows:
-        d=OUT/r['slug'];d.mkdir()
-        for lang in languages(r):
-            path=d/('index.html' if lang=='en' else lang+'.html')
-            page=render(r,e,link,lang)
-            assert f'<html lang="{lang}">' in page and page.count('aria-current="page"')==1
-            assert e(r['name']) in page and e(r['address']) in page and f'hl={lang}&amp;' in page
-            assert page.count('hreflang=')==len(languages(r)) and 'destination=' in page
-            assert '@gmail.com' not in page and 'mailto:' not in page
-            key=r['facebook'].split('/')[-1]
-            assert ('tel:+1' in page)==(key in PHONES)
-            assert 'https://m.me/'+key in page and 'id="reviews"' in page and 'id="contact"' in page
-            assert ('plugins/video.php' in page)==(key in REELS)
-            assert ('class="voices"' in page)==(key in COMMENTS)
-            request=form_page(r,lang,page,e,link)
-            page=decorate(page,r)
-            request=decorate(request,r)
-            assert page.count('class="showroom"')==1 and 'href="#model"' in page
-            assert page.count('class="glyph"')>=9 and request.count('class="glyph"')>=6
-            target=filename(lang)
-            assert f'href="{target}"' in page and f'href="{target}#contact"' in page
-            assert request.count('<form ')==2 and 'id="book"' in request and 'id="contact"' in request
-            assert request.count('aria-current="page"')==1 and 'https://m.me/'+key in request
-            assert 'src="intro.mp4"' in page and 'poster="cover.jpg"' in page
-            for html_page in [request,page]:
-                assert ('https://wa.me/' in html_page)==(key in PHONES)
-                if key in PHONES:
-                    assert 'https://wa.me/1'+PHONES[key] in html_page and 'tel:+1'+PHONES[key] in html_page
-            (d/target).write_text(request,encoding='utf-8')
-            path.write_text(page,encoding='utf-8')
-    print('Provider links:',sum(provider(r) for r in rows))
-    print('Localized pages:',len(list(OUT.glob('*/*.html'))))
-    from directory import directory
-    home=directory(rows)
-    assert home.count('<a href=')==len(rows)
-    (OUT/'index.html').write_text(home,encoding='utf-8')
+    favicons(OUT)
+    for row in rows:
+        slug = row['slug']
+        folder = OUT/slug
+        folder.mkdir()
+        page = render(row, forms.get(slug))
+        assert page.count('<form ') == page.count('<h1') == page.count('class="showroom"') == 1
+        assert ('https://formspree.io/f/' in page) == (slug in forms)
+        assert ('tel:+1' in page) == (row['facebook'].split('/')[-1] in PHONES)
+        assert 'noindex' in page and 'booking.html' not in page
+        (folder/'index.html').write_text(page, encoding='utf-8')
+    (OUT/'index.html').write_text(directory(rows), encoding='utf-8')
     (OUT/'.nojekyll').touch()
-    for r in rows:
-        content=(OUT/r['slug']/'index.html').read_text()
-        assert 'UNOFFICIAL DESIGN CONCEPT' in content and e(r['name']) in content and e(r['address']) in content
-        assert '<meta name="robots" content="noindex,nofollow">' in content
-        assert content.count("https://www.google.com/maps?q=")==1 and "output=embed" in content and 'id="visit"' in content
-        assert '@gmail.com' not in content and 'mailto:' not in content
-    from audit import audit
     audit(OUT)
-    from browser_check import check
     check(OUT)
     test_models(OUT)
-    generate(rows,OUT)
-    print(f'Generated and checked {len(rows)} individual HTML files.')
-if __name__=='__main__':main()
+    print(f'{len(rows)} single-page sites, {len(forms)} configured forms.')
+
+
+if __name__ == '__main__':
+    main()

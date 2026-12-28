@@ -1,21 +1,33 @@
-# Peedeefff salon website concepts
+# Peedeefff salon portfolio
 
-915 standalone mobile-responsive portfolio concepts from the supplied public listing snapshot. Each has a unique slug, page-specific typography/color treatment and an illustrated design. RGV, Natural Nails Longview and Jen’s Nails Yuma have bespoke editorial layouts and linked sources. Other pages use six shared layout systems with generated emblems, colors and listing summaries. Maps use the supplied coordinates and load from Google. RGV optionally loads locally hosted Three.js with a CSS fallback. These are not official business websites: no bookings, payments, business email lists, copied media, or form submissions. The Google rating and address come from the provided workbook; individual Facebook videos, service menus, hours and testimonial text were not independently verified. Link to source profiles to see original public material. Obtain business permission before copying or embedding media or publishing approved operational sites.
+The root directory searches 915 independent business previews. Each existing business URL now serves one HTML document, including its language selector, contact and appointment modes, rating, profile links and directions. Share the business URL with #model, #visit, #book or #contact. The old booking*.html, es.html and fr.html files are retired. Update any links to those files.
 
-Build locally with Python 3.12: `python build.py`. Pages are generated in `_site/`. GitHub Pages deploys via the supplied workflow; select GitHub Actions under Settings > Pages if Pages cannot be enabled automatically. No paid APIs.
+These previews are independent of the listed businesses. Keep noindex and the disclosure until an owner has approved the site and verified the listing, phone, service information, rights to content, and booking links. Data comes from a dated public listing snapshot. A listed phone does not establish that WhatsApp is available. No appointments or payments are processed here.
 
-## Language versions
+## Build and test
 
-Each original URL remains the English version. Static sibling files es.html and (in Louisiana and Maine) fr.html work without scripts. The language menu prioritizes Spanish for explicitly Spanish or Dominican branding. Translations describe the preview, without implying staff fluency. Three additional editorial layouts cover Barber Kings Brownsville, Classic Cuts Las Cruces and Dinos Greenville, with linked review sources. The build checks translated pages, and Chrome samples each layout and language at four widths. External embeds are excluded from offline checks.
+Use Python 3.12 and npm. Run `python build.py`, then `python -m http.server 8000 -d _site`. The build stages pinned Three.js and Fontsource packages with lifecycle scripts disabled. Fonts, WebGL modules and licenses are hosted locally. The illustration remains when WebGL is unavailable or data saving is enabled. JavaScript enables language selection, form interaction and model rotation. Direct links work without scripts.
 
-## Appointment requests and media
+The build audits 916 documents and their local links. With Chrome installed it exercises 75 viewport and language combinations, simulates form responses offline and tests all four models. A push to main triggers the Pages workflow. The directory is the only page in addition to the 915 listings.
 
-Each localized homepage has a matching booking page and contact form. The visitor reviews and sends a draft in their own app. The site does not reserve time slots, collect submissions or send messages automatically. WhatsApp links use listed phone numbers with an explicit availability caveat. Where no number is supplied, use the copy and Messenger option. External providers and feedback are linked to their source. Positive review excerpts or summaries are selected only for businesses with documented material.
+## Enable delivery for an approved business
 
-Run with Python 3.12, Pillow, DejaVu fonts and FFmpeg with libx264. The GitHub Actions build installs pinned Pillow and imageio-ffmpeg versions to render original silent nine-second MP4s from listing details. Keep the generation code and source data for future builds. Facebook embeds remain third-party media. They can disappear independently of the generated videos. Run python build.py to check local navigation, render the media and test representative responsive layouts and draft interactions when Chrome is available.
+By default forms.json is empty. A preview prepares a message on the device for the visitor to copy or open in their messaging app. No data is posted. A prepared draft and a copied message have separate labels and do not trigger the sent animation.
 
-## Icons and 3D
+1. Obtain permission and the correct recipient from the owner. Create a dedicated [Formspree form](https://help.formspree.io/articles/building-your-form/building-an-html-form) and verify the destination inbox. Configure spam filtering, origin restrictions where available, and delivery alerts. Review limits, data retention and the business privacy notice.
+2. Add one entry to forms.json. Replace the example values with the actual business slug, public form ID and approved HTTPS privacy URL. Never put a private API key, a password or recipient routing credentials in this public repository.
 
-The build uses npm with lifecycle scripts disabled to stage Three.js 0.188.0 and its MIT license in the published assets. It uses procedural models, local materials, studio lighting and a capped device pixel ratio. Drag the object or use the Rotate 3D button. With reduced motion the rotation steps are immediate. The site retains static artwork without WebGL or when data saving is enabled. No customer information is passed to a 3D service.
+```json
+{
+  "example-business-slug": {
+    "approved": true,
+    "form_id": "abcdefgh",
+    "privacy_url": "https://example.org/privacy"
+  }
+}
+```
 
-Design references include the [salon design guide](https://github.com/liyupi/awesome-vibe-coding-websites/tree/main/templates/hair-salon-and-barbershop-website), [VibeFather](https://github.com/liyupi/vibefather), [Three.js lighting](https://github.com/CloudAI-X/threejs-skills) and [WebGL Pro Max](https://github.com/deveshpunjabi/webgl-pro-max). Icons and geometry are original. No commercial template assets are bundled.
+3. Rebuild. Unknown slugs, duplicate IDs and incomplete approvals fail the build. Each configured page adds a reply email field, the privacy link and a send button. The public form ID chooses the destination. Never route by visitor-supplied business or email fields.
+4. Test a question and appointment request with synthetic data on an approved staging origin. Check the Formspree dashboard and the correct inbox, including reply-to. Confirm broken connections, spam filters and provider errors do not cause a false success. Then deploy. Remove the entry and redeploy to return to draft mode.
+
+The client waits for a successful HTTP response with JSON `ok: true`. A green check confirms provider acceptance only. On validation failure or rejection, correct the highlighted details and retry. On a timeout, server error or unexpected response, delivery is uncertain. Input is retained and there is no automatic retry. No field values go to local storage. For a larger rollout, a managed endpoint with server-side slug-to-recipient routing, validation, rate limits, duplicate handling and delivery monitoring can replace individual form IDs.

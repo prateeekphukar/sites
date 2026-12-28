@@ -14,19 +14,22 @@ class Audit(HTMLParser):
             if attr in attrs:
                 url=urlsplit(attrs[attr])
                 assert url.scheme in ('','https','tel'),url
-                if not url.scheme and url.path!='intro.mp4':
+                if not url.scheme:
                     self.links.append(url)
 
 def audit(root):
     pages={}
-    for file in root.glob('*/*.html'):
+    for file in root.rglob('*.html'):
         p=Audit()
         p.feed(file.read_text())
         pages[file]=p
+    assert len(pages)==916 and all(file.name=='index.html' for file in pages)
+    directory=pages[root/'index.html']
+    assert len({u.path for u in directory.links if u.path.endswith('/')}) == 915
     for file,p in pages.items():
         for url in p.links:
             dest=file.parent/url.path if url.path else file
-            if url.path=='./':dest=dest/'index.html'
+            if dest.is_dir():dest=dest/'index.html'
             assert dest.is_file(),(file,url)
             if url.fragment:assert url.fragment in pages[dest].ids,(file,url)
     print('Checked local links and anchors on',len(pages),'pages')

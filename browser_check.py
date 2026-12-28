@@ -1,56 +1,131 @@
-"""Run the runner's stock Chrome offline against generated documents."""
-import subprocess,shutil,tempfile
+"""Exercise the real page and a delivery fixture offline in Chrome."""
+from html import escape
 from pathlib import Path
+import json
+import shutil
+import subprocess
+import tempfile
+
+from studio import render
+
 
 def check(root):
-    chrome=shutil.which('google-chrome')
+    chrome = shutil.which('google-chrome') or shutil.which('chromium')
     if not chrome:
-        print('Chrome unavailable, skipped browser checks')
+        print('No Chrome available for browser tests')
         return
-    pages={}
-    for path in sorted(root.glob('*/*.html')):
-        page=path.read_text()
-        key=path.stem+('wa' if 'wa.me/' in page else 'copy') if 'booking' in path.stem else path.stem
-        pages.setdefault(key+page.split('<body class="')[1].split('"')[0],page)
+    data = Path(__file__).parent/'data'
+    rows = [r for f in sorted(data.glob('salons-*.json')) for r in json.loads(f.read_text())]
+    samples = [rows[i-1] for i in (1, 6, 8, 19, 30, 143, 172)]
+    frames = []
     with tempfile.TemporaryDirectory() as tmp:
-        test=Path(tmp)/'check.html'
-        css=(root/'assets/studio.css').read_text()
-        import html
-        frames=[]
-        for theme,page in pages.items():
-            page=page.replace('<link rel="stylesheet" href="../assets/studio.css">','<style>'+css+'</style>').replace('<script type="module" src="../assets/polish.js"></script>','').replace('src="https://www.google.com/maps?', 'data-map="https://www.google.com/maps?')
-            page=page.replace('<script type="module" src="../assets/objects.js?v=2"></script>', '')
-            page=page.replace('src="https://www.facebook.com/plugins/', 'data-video="https://www.facebook.com/plugins/')
-            page=page.replace('<script src="../assets/request.js"></script>', '<script>'+(root/'assets/request.js').read_text()+'</script>').replace('poster="cover.jpg"', '').replace('src="intro.mp4"', '')
-            for width in (320,768,1024,1440):
-                frames.append(f'<iframe width="{width}" height="960" title="{theme}-{width}" srcdoc="{html.escape(page)}"></iframe>')
-        test.write_text(''.join(frames)+'''<script>
-        onload=()=>{
-          let failures=[];
-          for(const frame of document.querySelectorAll('iframe')){
-            const doc=frame.contentDocument;
-            if(!doc.querySelector('nav [aria-current]') || !doc.querySelector('h1')||doc.documentElement.scrollWidth>doc.documentElement.clientWidth+1) failures.push(frame.title);
-            for (const form of doc.forms){
-              if(form.checkValidity())failures.push(frame.title+' blank');
-              for (const field of form.querySelectorAll('input,textarea')){
-                field.value=field.type==='date'?'2099-10-22':field.type==='time'?'12:30':'Example & sample';
+        folder = Path(tmp)
+        for pattern in ('*.woff2','style.css','request.js','*.svg'):
+            for path in (root/'assets').glob(pattern):
+                shutil.copy(path, folder/path.name)
+
+        def frame(page, name, width):
+            page = page.replace('../assets/', './').replace(
+                '<script type="module" src="./objects.js?v=2"></script>', '')
+            # All endpoints here are synthetic. Prevent any network use even on regressions.
+            page = page.replace('<head>', """<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">""")
+            frames.append(f'<iframe title="{name}" width="{width}" height="960" srcdoc="{escape(page)}"></iframe>')
+
+        for row in samples:
+            for width in (320,390,768,1024,1440):
+                frame(render(row), row['slug']+'-'+str(width), width)
+        frame(render(rows[0], {'form_id':'testonly','privacy_url':'https://example.org'}), 'delivery', 390)
+        test = folder/'test.html'
+        test.write_text('<!doctype html><body>'+''.join(frames)+"""<script>
+        window.onload=async()=>{
+          let checks=0;
+          try {
+            for (const iframe of document.querySelectorAll('iframe')) {
+              const win=iframe.contentWindow, doc=iframe.contentDocument;
+              const form=doc.forms[0], f=form.elements, lang=doc.querySelector('select');
+              const status=form.querySelector('.feedback');
+              function expect(value, reason) {
+                if (!value) throw Error(iframe.title+' '+reason);
               }
-              form.querySelector('[type=submit]').click();
-              const link=form.querySelector('.wa');
-              if(form.querySelector('.draft').hidden || !form.querySelector('pre').textContent.includes('Example & sample')) failures.push(frame.title+' draft');
-              if(link && !new URL(link.href).searchParams.get('text')?.includes('Example & sample')) failures.push(frame.title+' encoding');
-              if(doc.documentElement.scrollWidth>doc.documentElement.clientWidth+1)failures.push(frame.title+' overflow');
-              form.querySelector('textarea').dispatchEvent(new Event('input',{bubbles:true}));
-              if(!form.querySelector('.draft').hidden)failures.push(frame.title+' stale');
+              function fits(){
+                expect(doc.documentElement.scrollWidth<=doc.documentElement.clientWidth+1,'overflow '+lang.value);
+              }
+              function input(field, value){
+                field.value=value;
+                field.dispatchEvent(new win.Event('input',{bubbles:true}));
+              }
+              const send=()=>form.requestSubmit();
+              expect(!form.hidden && !lang.hidden && !form.checkValidity(),'initial state');
+              send();
+              expect(status.classList.contains('invalid'),'validation');
+              input(f.visitor,'First & last');
+              input(f.service,'A < B');
+              input(f.date,'2099-02-02');
+              input(f.time,'12:30');
+              if(iframe.title!=='delivery'){
+                for(const option of lang.options){
+                  lang.value=option.value;
+                  lang.dispatchEvent(new win.Event('change'));
+                  expect(doc.documentElement.lang===option.value,'locale');
+                  fits();
+                  send();
+                  const draft=form.querySelector('.draft');
+                  expect(status.classList.contains('ready') && !draft.hidden,'draft');
+                  expect(draft.querySelector('pre').textContent.includes('A < B'),'service');
+                  const wa=draft.querySelector('.whatsapp');
+                  if(wa) expect(new URL(wa.href).searchParams.get('text').includes('First & last'),'encoding');
+                  fits();
+                  input(f.visitor,'First & last');
+                  expect(draft.hidden,'stale draft');
+                  checks++;
+                }
+                form.querySelector('[value=question]').click();
+                expect(f.service.disabled && f.message.required,'question mode');
+                input(f.message,'   ');
+                send();
+                expect(status.classList.contains('invalid'),'whitespace');
+                input(f.message,'A question');
+                send();
+                expect(!form.querySelector('pre').textContent.includes('A < B'),'irrelevant fields');
+                continue;
+              }
+              input(f.email,'visitor@example.org');
+              const tick=async()=>{for(let n=0;n<8;n++)await Promise.resolve()};
+              let calls=0, finish;
+              win.fetch=(url,options)=>{
+                calls++;
+                expect(options.method==='POST' && options.body.get('email')==='visitor@example.org','payload');
+                return new Promise(resolve=>{finish=resolve});
+              };
+              send();
+              send();
+              expect(calls===1 && status.classList.contains('sending'),'duplicate or no loading state');
+              finish({ok:false,status:422});
+              await tick();
+              expect(status.classList.contains('failed') && f.visitor.value && !f.visitor.disabled,'rejection');
+              for (const fake of [
+                async()=>{throw Error('offline')},
+                async()=>({ok:true,json:async()=>({ok:false})}),
+                async()=>({ok:true,json:async()=>({})}),
+                async()=>({ok:false,status:503}),
+              ]) {
+                win.fetch=fake;
+                send();
+                await tick();
+                expect(status.classList.contains('failed') && f.visitor.value,'unexpected success');
+              }
+              win.fetch=async()=>({ok:true,json:async()=>({ok:true})});
+              send();
+              await tick();
+              expect(status.classList.contains('sent') && !f.visitor.value,'acceptance');
+              fits();
             }
-            if(doc.querySelector('#berry')){
-              doc.querySelector('#berry').click();
-              if(!doc.querySelector('#berry:checked')) failures.push('polish');
-            }
-          }
-          document.body.textContent=failures.join(',')||'PASS';
-        }
-        </script>''')
-        result=subprocess.run([chrome,'--headless','--disable-gpu','--disable-background-networking','--user-data-dir='+tmp+'/chrome','--dump-dom',test.as_uri()],capture_output=True,text=True,timeout=90)
-        assert '<body>PASS</body>' in result.stdout,(result.stdout[-250:],result.stderr[-300:])
-        print('Chrome checked',len(frames),'layout and viewport combinations')
+            document.body.textContent='PASS '+checks;
+          } catch(error) {document.body.textContent=String(error)}
+        };
+        </script>""")
+        result=subprocess.run([chrome,'--headless','--disable-gpu','--disable-background-networking',
+            '--allow-file-access-from-files','--user-data-dir='+tmp+'/profile','--virtual-time-budget=8000',
+            '--dump-dom',test.as_uri()],capture_output=True,text=True,timeout=90)
+        assert '<body>PASS 75</body>' in result.stdout,(result.stdout[-450:],result.stderr[-400:])
+        print('Passed 75 layout/language checks and simulated submission tests.')

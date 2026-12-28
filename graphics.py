@@ -1,6 +1,5 @@
 """Original stroke icons and per-business object choices, generated with the HTML."""
 from html import escape
-from urllib.parse import urlsplit
 import re
 
 PATHS={
@@ -26,57 +25,28 @@ PATHS={
 def icon(key):
     return f'<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="{PATHS[key]}"/></svg>'
 
-def action(url):
-    if url.startswith('tel:'):return 'phone'
-    if url.endswith('#contact'):return 'mail' if url!='#contact' else 'chat'
-    if 'booking' in url or url=='#book':return 'calendar'
-    if url=='#model':return 'rotate'
-    if url=='#visit':return 'pin'
-    if url in ('#reviews',):return 'star'
-    if url in ('#video','#intro-film') or '/reel/' in url:return 'play'
-    if url in ('./','es.html','fr.html'):return 'home'
-    host=urlsplit(url).hostname or ''
-    if host=='wa.me':return 'wa'
-    if host=='m.me':return 'message'
-    if 'instagram.com' in host:return 'camera'
-    if 'facebook.com' in host:return 'chat'
-    if '/maps/dir/' in url:return 'route'
-    if '/maps/' in url:return 'star'
-    if any(k in host for k in ('booksy','vagaro','square','getsquire','booking.','barberly','acuity')):return 'calendar'
-    return 'link'
-
 def model(r):
     return {'Barber shop':'pole','Nail salon':'polish','Beauty salon':'perfume','Hairdresser':'shears','Hair salon':'shears'}[r['category']]
-
-def decorate(page,r):
-    def add(m):
-        tag,url=m.groups()
-        return tag if 'hreflang' in tag else tag+icon(action(url))
-    page=re.sub(r'(<a [^>]*?href="([^"]+)"[^>]*>)',add,page)
-    page=page.replace('<button type="submit" disabled>','<button type="submit" disabled>'+icon('check'))
-    return page.replace('</head>',f'<link rel="icon" href="../assets/{model(r)}.svg"></head>')
 
 def favicons(out):
     for k in ('pole','polish','perfume','shears'):
         svg=icon(k).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('currentColor','#ffe3a9').replace('<path','<rect width="24" height="24" rx="5" fill="#162e30" stroke="none"/><path')
         (out/'assets'/(k+'.svg')).write_text(svg)
 
-def showroom(r,theme,tr,art):
-    kind=model(r)
-    monogram=escape(''.join(w[0].upper() for w in re.findall(r'\w+',r['name'])[:2]))
-    label=tr('Rotate','Girar','Tourner')
-    desc={'pole':tr('Barber pole','Poste de barbería','Enseigne de barbier'),
-          'polish':tr('Nail lacquer','Esmalte de uñas','Vernis à ongles'),
-          'perfume':tr('Perfume bottle','Frasco de perfume','Flacon de parfum'),
-          'shears':tr('Styling shears','Tijeras de peluquería','Ciseaux de coiffure')}[kind]
-    special=theme in ('grove','postcard','crown','press','dinos','lacquer')
-    fallback=icon(kind) if special else art
-    block=f"""<div id="model" class="showroom" data-model="{kind}" data-mark="{monogram}" data-seed="{int(r['slug'].split('-')[-1])}">
-    <div class="stage" aria-hidden="true">{fallback}</div>
-    <div class="turn" hidden><button type="button" aria-label="{label} · {desc}">{icon('rotate')}{label} 3D</button></div></div>"""
-    if special:
-        return art,block
-    return block,''
+def monogram(r):
+    return escape(''.join(w[0].upper() for w in re.findall(r'\w+',r['name'])[:2]))
 
-def script():
-    return '<script type="module" src="../assets/objects.js?v=2"></script>'
+
+def showroom(r,t):
+    kind = model(r)
+    seed = int(r['slug'].split('-')[-1])
+    # A circular engraved print stays visible while the local model loads.
+    rays = ''.join(f'<path transform="rotate({i*3} 200 200)" d="M200 18v{12 if i%5==0 else 5}"/>' for i in range(120))
+    return f"""<div id="model" class="showroom" data-model="{kind}" data-mark="{monogram(r)}" data-seed="{seed}">
+      <svg viewBox="0 0 400 400" class="dial" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".8">
+        <circle cx="200" cy="200" r="192"/><circle cx="200" cy="200" r="163"/>{rays}
+        <path fill="currentColor" stroke="none" d="M83 66Q84 90 107 90Q84 91 83 114Q82 91 59 90Q82 89 83 66 M332 260Q333 278 351 279Q333 280 332 298Q331 280 313 279Q331 278 332 260"/>
+      </svg>
+      <div class="stage" aria-hidden="true">{icon(kind)}</div>
+      <div class="turn" hidden><button type="button">{icon('rotate')}{t('Rotate 3D','Girar 3D','Tourner en 3D')}</button></div>
+    </div>"""

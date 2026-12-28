@@ -3,8 +3,14 @@ from pathlib import Path
 import subprocess,tempfile,shutil
 def install(out):
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(['npm','install','--prefix',tmp,'--ignore-scripts','--no-audit','--no-fund','--no-save','three@0.188.0'],check=True)
+        subprocess.run(['npm','install','--prefix',tmp,'--ignore-scripts','--no-audit','--no-fund','--no-save','three@0.188.0',
+                        '@fontsource-variable/dm-sans@6.0.1', '@fontsource-variable/oswald@6.0.1',
+                        '@fontsource-variable/fraunces@6.0.2'],check=True)
         source=Path(tmp)/'node_modules'/'three'
+        for family in ('dm-sans','oswald','fraunces'):
+            package=source.parent/'@fontsource-variable'/family
+            shutil.copyfile(package/'files'/f'{family}-latin-wght-normal.woff2', out/f'{family}.woff2')
+            shutil.copyfile(package/'LICENSE', out/f'{family}-LICENSE.txt')
         for name in ['three.module.js','three.core.js']:
             shutil.copyfile(source/'build'/name,out/name)
         shutil.copyfile(source/'LICENSE',out/'THREE-LICENSE.txt')
@@ -14,7 +20,7 @@ def install(out):
 
 def test_models(root):
     """Run the real module on four isolated fixtures. Verify pixels and keyboard action."""
-    chrome=shutil.which('google-chrome')
+    chrome=shutil.which('google-chrome') or shutil.which('chromium')
     if not chrome:return
     with tempfile.TemporaryDirectory() as tmp:
         folder=Path(tmp)
