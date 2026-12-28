@@ -28,19 +28,26 @@ def poster(rand,category,r):
     icon,petals=emblem(r,rand,icon,petals)
     return f'''<svg aria-hidden="true" viewBox="0 0 480 480"><g fill="var(--accent)" transform="rotate({rand.randrange(45)} 240 240)">{petals}</g><circle cx="240" cy="240" r="148" fill="var(--bg)"/><g transform="translate(240 240) rotate({rand.randrange(-38,39)})" stroke="currentColor" stroke-width="9" fill="none" stroke-linejoin="round">{icon}</g></svg>'''
 
-def render(r,e,link):
+from languages import localized, special, switcher
+
+def render(r,e,link,lang='en'):
+    def tr(en,es,fr):
+        return {'en':en,'es':es,'fr':fr}[lang]
     slug=r['slug']
     rand=Random(slug)
     name,city,state,cat,address=[e(r[k]) for k in ('name','city','state','category','address')]
+    cat=tr(cat,{'Barber shop':'Barbería','Nail salon':'Salón de uñas','Hair salon':'Peluquería','Beauty salon':'Salón de belleza','Hairdresser':'Estilista'}[cat],{'Barber shop':'Barbier','Nail salon':'Salon de manucure','Hair salon':'Salon de coiffure','Beauty salon':'Institut de beauté','Hairdresser':'Coiffeur'}[cat])
     lat,lon=map(float,parse_qs(urlsplit(r['maps']).query)['query'][0].split(','))
     assert -90<=lat<=90 and -180<=lon<=180
     count=int(r.get('reviews') or 0)
     score=f"{r['rating']:g} / 5 · {count:,} Google reviews" if count and r.get('rating') else ''
+    if score and lang!='en':
+        score=score.replace('.',',').replace('Google reviews',tr('Google reviews','reseñas en Google','avis Google'))
     fb=link(r['facebook'],'Facebook')
     social=r.get('social')
     if social and social!=r['facebook']:
-        fb+=link(social,{'www.instagram.com':'Instagram','www.facebook.com':'Facebook profile'}.get(urlsplit(social).hostname,'More from the business'))
-    custom=feature(slug,link)
+        fb+=link(social,{'www.instagram.com':'Instagram','www.facebook.com':tr('Facebook profile','Perfil de Facebook','Profil Facebook')}.get(urlsplit(social).hostname,tr('More from the business','Más información','En savoir plus')))
+    custom=special(slug,lang,link) or feature(slug,link)
     if custom:
         theme,art,story=custom
     else:
@@ -51,16 +58,28 @@ def render(r,e,link):
         intro=rand.choice([f'The sign to look for in {city} is {name}. Find the {cat.lower()} at {street}.',f'{street} is home to {name}, a {cat.lower()} in {city}.',f'In {city}, {name} is listed as a {cat.lower()} at {street}.'])
         note=f'By {e(r["checked"])}, visitors had left {count:,} Google reviews.' if count else ''
         story=f'<h2>{heading}</h2><p>{intro} {note}</p>'+link(r['maps'],'Read customer experiences')
+    art,story=localized(r,lang,theme,art,story,link)
     palette=rand.choice(['#142e32 #f6edda #ee906c','#f8ecde #382335 #b04d32','#241b35 #fceacb #caa1fc','#f4f1de #163834 #528764','#171717 #fffaf1 #f5c441','#f9dce4 #502331 #b7335b','#e4eaf8 #18274a #3751aa','#571e20 #fff1e2 #edbd79']).split()
     font=rand.choice(['Georgia,serif','system-ui,sans-serif','Arial,sans-serif','monospace'])
     style=f'--bg:{palette[0]};--ink:{palette[1]};--accent:{palette[2]};--font:{font};--weight:{rand.choice([400,700,900])};--case:{rand.choice(["none","uppercase"])};--radius:{rand.choice(["0","50%","48% 48% 0 0","16px"])}'
-    title=f'<div class="title"><small>{city} / {state} &nbsp; · &nbsp; {cat}</small><h1>{name}</h1><a href="#visit">Find us ↓</a></div>'
+    find=tr('Find us','Cómo llegar','Accès')
+    title=f'<div class="title"><small>{city} / {state} &nbsp; · &nbsp; {cat}</small><h1>{name}</h1><a href="#visit">{find} ↓</a></div>'
     picture=f'<div class="art">{art}</div>'
     article=f'<article>{story}</article>'
-    visit=f'''<section id="visit"><div><small>{city} · {state}</small><h2>Visit {name}</h2><p>{address}</p>{link(r['maps'],'Open Google Maps')}<p>{score}</p>{link(r['maps'],'Google listing & reviews')}<small>Listing checked {e(r['checked'])}</small></div>
-    <iframe loading="lazy" title="Google map for {name} at {address}" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={lat},{lon}&amp;z=16&amp;output=embed" allowfullscreen></iframe></section>'''
-    profiles=f'<aside><h2>Explore the work</h2>{fb}</aside>'
+    visit_title=tr('Visit','Visita','Adresse de')
+    directions=f'https://www.google.com/maps/dir/?api=1&destination={lat},{lon}'
+    go=link(directions,tr('Get directions','Obtener indicaciones','Itinéraire'))
+    reviews=link(r['maps'],tr('Google listing & reviews','Reseñas en Google','Fiche et avis Google'))
+    checked=tr('Listing checked','Ficha consultada el','Fiche consultée le')
+    map_label=tr('Map','Mapa','Carte')
+    visit=f"""<section id="visit"><div><small>{city} · {state}</small><h2>{visit_title} {name}</h2><p>{address}</p>{go}<p>{score}</p>{reviews}<small>{checked} {e(r['checked'])}</small></div>
+    <iframe loading="lazy" title="{map_label} · {name} · {address}" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={lat},{lon}&amp;hl={lang}&amp;z=16&amp;output=embed" allowfullscreen></iframe></section>"""
+    work=tr('Explore the work','Conoce su trabajo','Découvrir les réalisations')
+    profiles=f'<aside><h2>{work}</h2>{fb}</aside>'
     parts={
+      'crown':f'<header>{title}{picture}</header>{profiles}{article}{visit}',
+      'press':f'{title}<header>{picture}{article}</header>{visit}{profiles}',
+      'dinos':f'{title}<header>{article}{picture}</header>{profiles}{visit}',
       'lacquer':f'<header>{title}{picture}</header>{article}{profiles}{visit}',
       'grove':f'<header>{picture}<div>{title}{article}</div></header>{visit}{profiles}',
       'postcard':f'<header>{title}{picture}</header>{article}{visit}{profiles}',
@@ -70,5 +89,8 @@ def render(r,e,link):
       'folio':f'<header>{title}{picture}</header>{article}{visit}{profiles}',
       'ribbon':f'{title}{profiles}<header>{picture}{article}</header>{visit}',
       'spread':f'<header><div>{title}{article}</div>{picture}</header>{profiles}{visit}'}
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>{name} · {city}, {state} — Preview</title><link rel="stylesheet" href="../assets/studio.css"></head>
-<body class="{theme}" style="{e(style)}"><div class="notice">UNOFFICIAL DESIGN CONCEPT · Peedeefff · Independent preview</div><main>{parts[theme]}</main><footer>Concept for {name} · Illustrations by Peedeefff · Independent of the business. Contact the business directly for appointments.</footer></body></html>'''
+    notice=tr('UNOFFICIAL DESIGN CONCEPT','PROPUESTA DE DISEÑO NO OFICIAL','MAQUETTE NON OFFICIELLE')
+    footer=tr('Independent preview. Contact the business directly for appointments.','Propuesta independiente. Para reservar, contacta directamente con el negocio.','Maquette indépendante. Pour prendre rendez-vous, contactez directement le salon.')
+    preview=tr('Preview','Vista previa','Aperçu')
+    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>{name} · {city}, {state} — {preview}</title><link rel="stylesheet" href="../assets/studio.css"></head>
+<body class="{theme}" style="{e(style)}"><div class="notice">{notice} · Peedeefff</div>{switcher(r,lang)}<main>{parts[theme]}</main><footer>{name} · Peedeefff · {footer}</footer></body></html>"""

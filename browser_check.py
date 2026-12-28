@@ -8,9 +8,9 @@ def check(root):
         print('Chrome unavailable, skipped browser checks')
         return
     pages={}
-    for path in sorted(root.glob('*/index.html')):
+    for path in sorted(root.glob('*/*.html')):
         page=path.read_text()
-        pages.setdefault(page.split('<body class="')[1].split('"')[0],page)
+        pages.setdefault(path.stem+page.split('<body class="')[1].split('"')[0],page)
     with tempfile.TemporaryDirectory() as tmp:
         test=Path(tmp)/'check.html'
         css=(root/'assets/studio.css').read_text()
@@ -25,7 +25,7 @@ def check(root):
           let failures=[];
           for(const frame of document.querySelectorAll('iframe')){
             const doc=frame.contentDocument;
-            if(!doc.querySelector('h1')||doc.documentElement.scrollWidth>doc.documentElement.clientWidth+1) failures.push(frame.title);
+            if(!doc.querySelector('nav [aria-current]') || !doc.querySelector('h1')||doc.documentElement.scrollWidth>doc.documentElement.clientWidth+1) failures.push(frame.title);
             if(doc.querySelector('#berry')){
               doc.querySelector('#berry').click();
               if(!doc.querySelector('#berry:checked')) failures.push('polish');

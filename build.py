@@ -10,6 +10,7 @@ def link(url,label,cls='source-link'):
     if p.scheme!='https' or not p.netloc or p.username:return ''
     return f'<a class="{cls}" href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)} ↗</a>'
 from studio import render
+from languages import languages
 def main():
     rows=[x for f in sorted((ROOT/'data').glob('*.json')) for x in json.loads(f.read_text())]
     assert len(rows)==915 and len({r['slug'] for r in rows})==915
@@ -17,7 +18,15 @@ def main():
     OUT.mkdir();shutil.copytree(ROOT/'assets',OUT/'assets')
     for r in rows:
         d=OUT/r['slug'];d.mkdir()
-        (d/'index.html').write_text(render(r,e,link),encoding='utf-8')
+        for lang in languages(r):
+            path=d/('index.html' if lang=='en' else lang+'.html')
+            page=render(r,e,link,lang)
+            assert f'<html lang="{lang}">' in page and page.count('aria-current="page"')==1
+            assert e(r['name']) in page and e(r['address']) in page and f'hl={lang}&amp;' in page
+            assert page.count('hreflang=')==len(languages(r)) and 'destination=' in page
+            assert '@gmail.com' not in page and 'mailto:' not in page
+            path.write_text(page,encoding='utf-8')
+    print('Localized pages:',len(list(OUT.glob('*/*.html'))))
     from directory import directory
     home=directory(rows)
     assert home.count('<a href=')==len(rows)
