@@ -47,7 +47,10 @@ def main():
     for i,r in enumerate(rows):
         d=OUT/r['slug'];d.mkdir()
         (d/'index.html').write_text(page(r,i),encoding='utf-8')
-    (OUT/'index.html').write_text("""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Peedeefff salon concepts</title><style>body{max-width:620px;margin:15vh auto;padding:24px;font:18px/1.6 system-ui;background:#f4f0e8;color:#232323}h1{font:4rem/1 Georgia,serif}</style><h1>Peedeefff salon concepts</h1><p>Independent portfolio concepts for individual businesses. These previews are not official business websites and do not accept bookings, payments or customer data. Open the individual URL provided by Peedeefff.</p></html>""",encoding='utf-8')
+    from directory import directory
+    home=directory(rows)
+    assert home.count('<a href=')==len(rows)
+    (OUT/'index.html').write_text(home,encoding='utf-8')
     (OUT/'.nojekyll').touch()
     for r in rows:
         content=(OUT/r['slug']/'index.html').read_text()

@@ -35,3 +35,32 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify published preview links and stylesheet
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          python - <<'PY'
+          from urllib.request import urlopen
+          from urllib.parse import urljoin
+          import os, re, time
+          base=os.environ['SITE_URL'].rstrip('/')+'/'
+          def read(path, marker):
+              for attempt in range(6):
+                  try:
+                      with urlopen(urljoin(base,path),timeout=15) as response:
+                          content=response.read().decode()
+                          assert response.status==200 and marker in content
+                          return content
+                  except Exception:
+                      if attempt==5: raise
+                      time.sleep(5)
+          home=read('?v='+os.environ['GITHUB_SHA'],'Find a preview')
+          paths=re.findall(r'<a href="(\./[a-z0-9-]+/)"',home)
+          assert len(set(paths))==915
+          read('assets/style.css','.hero')
+          for n in [1,2,3,458,915]:
+              path=next(x for x in paths if x.endswith(f'-{n}/'))
+              read(path,'UNOFFICIAL DESIGN CONCEPT')
+              print('HTTP 200',path)
+          print('Verified 915 distinct directory links, stylesheet and 5 live pages.')
+          PY
