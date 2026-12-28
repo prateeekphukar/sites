@@ -2,7 +2,8 @@
 from html import escape as e
 from urllib.parse import parse_qs, urlsplit
 
-from engagement import COMMENTS, PHONES, REELS
+from engagement import PHONES
+from profiles import story, FEATURES
 from graphics import icon, model, monogram, showroom
 from languages import switcher, translator
 from requests_page import inquiry, provider
@@ -28,17 +29,17 @@ def profiles(row, key, t):
     social = row.get('social') or ''
     host = urlsplit(social).hostname or ''
     fb = social if host in ('www.facebook.com','facebook.com','m.facebook.com') else row['facebook']
-    links = external(fb, 'Facebook', 'chat')
+    if row['slug'].endswith(('-548','-127')): fb = row['facebook']
+    record = FEATURES.get(row['slug'], {})
+    linked_above = not any(k in record for k in ('quote','theme','gallery','reels'))
+    links = '' if (row['slug'].endswith(('-30','-41','-548')) or (linked_above and fb==row['facebook'] and not row['slug'].endswith('-4'))) else external(fb, 'Facebook', 'chat')
     if host in ('instagram.com','www.instagram.com'):
         links += external(social.split('?')[0], 'Instagram', 'camera')
     elif provider(row):
         links += external(social,t('Booking site','Sitio de reservas','Réservation en ligne'),'calendar')
     elif host in ('linktr.ee','sites.google.com','boppr.me'):
         links += external(social,t('More links','Más enlaces','Autres liens'),'link')
-    if key in REELS:
-        links += external('https://www.facebook.com/reel/'+REELS[key][0],
-                          t('Watch reel','Ver video','Voir la vidéo'),'play')
-    return links
+    return f'<div class="channels">{links}</div>' if links else ''
 
 
 def render(row, config=None):
@@ -62,12 +63,6 @@ def render(row, config=None):
         rating = (f'<strong>{row["rating"]:g}</strong><span class="stars" aria-hidden="true" style="--score:{float(row["rating"])*20:g}%">★★★★★</span>'
                   f'<span>{int(row["reviews"]):,} {t("Google reviews","reseñas en Google","avis Google")}</span>')
     reviews = external(row['maps'],rating,css='rating')
-    quote = ''
-    if key in COMMENTS:
-        source, comments = COMMENTS[key]
-        author, en, es = comments[0]
-        credit = e(author) if author else t('Review summary','Resumen de la reseña','Résumé de l’avis')
-        quote = f'<blockquote>{t(en,es,en)}<cite>{external(source,credit)}</cite></blockquote>'
     notice = t('UNOFFICIAL DESIGN CONCEPT','DISEÑO NO OFICIAL','MAQUETTE NON OFFICIELLE')
     length = max(len(row['name']), max(map(len,row['name'].split()))*2)
     size = 'compact' if length > 34 else 'medium' if length > 19 else 'large'
@@ -81,7 +76,7 @@ def render(row, config=None):
 <title>{name} · {city}, {state} | Preview</title>
 <noscript><style>nav a[data-mode]{{display:none}}</style></noscript>
 <link rel="icon" href="../assets/{kind}.svg">
-<link rel="stylesheet" href="../assets/style.css?v=3">
+<link rel="stylesheet" href="../assets/style.css?v=4">
 <script src="../assets/request.js?v=3" defer></script>
 <script type="module" src="../assets/objects.js?v=2"></script>
 </head>
@@ -102,14 +97,14 @@ def render(row, config=None):
     {showroom(row,t)}
   </div>
   <div class="paper">
+    {story(row,t,external)}
     <div id="book" class="wrap details">
       <section id="visit">
         <div class="eyebrow">{t("Location","Ubicación","Adresse")}</div>
         <h2>{t('Plan your visit','Planea tu visita','Votre visite')}</h2>
         <address>{icon('pin')}<span>{address}</span></address>
         {directions}
-        <div class="channels">{profiles(row,key,t)}</div>
-        {quote}
+        {profiles(row,key,t)}
         <small>{t('Listing checked','Ficha consultada','Fiche consultée')} · {e(row['checked'])}</small>
       </section>
       {inquiry(row,t,phone,config)}

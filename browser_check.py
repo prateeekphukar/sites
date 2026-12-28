@@ -20,6 +20,7 @@ def check(root):
     frames = []
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
+        shutil.copytree(root/'assets/work', folder/'work')
         for pattern in ('*.woff2','style.css','request.js','*.svg'):
             for path in (root/'assets').glob(pattern):
                 shutil.copy(path, folder/path.name)
@@ -46,6 +47,10 @@ def check(root):
               const status=form.querySelector('.feedback');
               function expect(value, reason) {
                 if (!value) throw Error(iframe.title+' '+reason);
+              }
+              expect(doc.querySelectorAll('#story').length===1,'single story');
+              for(const image of doc.querySelectorAll('#story img')){
+                expect(image.alt && image.closest('a').href.includes('facebook.com/photo'),'photo attribution');
               }
               function fits(){
                 expect(doc.documentElement.scrollWidth<=doc.documentElement.clientWidth+1,'overflow '+lang.value);

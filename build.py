@@ -11,6 +11,7 @@ from directory import directory
 from engagement import PHONES, REELS, COMMENTS
 from graphics import favicons
 from studio import render
+from profiles import validate
 from three_build import install, test_models
 
 ROOT = Path(__file__).parent
@@ -42,6 +43,7 @@ def main():
     assert set(PHONES) | set(REELS) | set(COMMENTS) <= ids
     forms = json.loads((ROOT/'forms.json').read_text())
     validate_forms(forms, slugs)
+    validate(rows)
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT/'assets', OUT/'assets')
@@ -55,6 +57,7 @@ def main():
         assert page.count('<form ') == page.count('<h1') == page.count('class="showroom"') == 1
         assert ('https://formspree.io/f/' in page) == (slug in forms)
         assert ('tel:+1' in page) == (row['facebook'].split('/')[-1] in PHONES)
+        assert page.count('id="story"') == 1
         assert 'noindex' in page and 'booking.html' not in page
         (folder/'index.html').write_text(page, encoding='utf-8')
     (OUT/'index.html').write_text(directory(rows), encoding='utf-8')
