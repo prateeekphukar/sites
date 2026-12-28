@@ -18,6 +18,7 @@ def check(root):
         frames=[]
         for theme,page in pages.items():
             page=page.replace('<link rel="stylesheet" href="../assets/studio.css">','<style>'+css+'</style>').replace('<script type="module" src="../assets/polish.js"></script>','').replace('src="https://www.google.com/maps?', 'data-map="https://www.google.com/maps?')
+            page=page.replace('src="https://www.facebook.com/plugins/', 'data-video="https://www.facebook.com/plugins/')
             for width in (320,768,1024,1440):
                 frames.append(f'<iframe width="{width}" height="960" title="{theme}-{width}" srcdoc="{html.escape(page)}"></iframe>')
         test.write_text(''.join(frames)+'''<script>

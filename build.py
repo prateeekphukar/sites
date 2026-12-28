@@ -10,10 +10,13 @@ def link(url,label,cls='source-link'):
     if p.scheme!='https' or not p.netloc or p.username:return ''
     return f'<a class="{cls}" href="{e(url)}" target="_blank" rel="noopener noreferrer">{e(label)} ↗</a>'
 from studio import render
+from engagement import PHONES,REELS,COMMENTS
 from languages import languages
 def main():
     rows=[x for f in sorted((ROOT/'data').glob('*.json')) for x in json.loads(f.read_text())]
     assert len(rows)==915 and len({r['slug'] for r in rows})==915
+    ids={r['facebook'].split('/')[-1] for r in rows}
+    assert set(PHONES)|set(REELS)|set(COMMENTS) <= ids
     if OUT.exists():shutil.rmtree(OUT)
     OUT.mkdir();shutil.copytree(ROOT/'assets',OUT/'assets')
     for r in rows:
@@ -25,6 +28,11 @@ def main():
             assert e(r['name']) in page and e(r['address']) in page and f'hl={lang}&amp;' in page
             assert page.count('hreflang=')==len(languages(r)) and 'destination=' in page
             assert '@gmail.com' not in page and 'mailto:' not in page
+            key=r['facebook'].split('/')[-1]
+            assert ('tel:+1' in page)==(key in PHONES)
+            assert 'https://m.me/'+key in page and 'id="reviews"' in page and 'id="contact"' in page
+            assert ('plugins/video.php' in page)==(key in REELS)
+            assert ('class="voices"' in page)==(key in COMMENTS)
             path.write_text(page,encoding='utf-8')
     print('Localized pages:',len(list(OUT.glob('*/*.html'))))
     from directory import directory
@@ -36,7 +44,7 @@ def main():
         content=(OUT/r['slug']/'index.html').read_text()
         assert 'UNOFFICIAL DESIGN CONCEPT' in content and e(r['name']) in content and e(r['address']) in content
         assert '<meta name="robots" content="noindex,nofollow">' in content
-        assert content.count("<iframe ")==1 and "output=embed" in content and 'id="visit"' in content
+        assert content.count("https://www.google.com/maps?q=")==1 and "output=embed" in content and 'id="visit"' in content
         assert '@gmail.com' not in content and 'mailto:' not in content
     from browser_check import check
     check(OUT)

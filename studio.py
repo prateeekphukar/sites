@@ -28,6 +28,7 @@ def poster(rand,category,r):
     icon,petals=emblem(r,rand,icon,petals)
     return f'''<svg aria-hidden="true" viewBox="0 0 480 480"><g fill="var(--accent)" transform="rotate({rand.randrange(45)} 240 240)">{petals}</g><circle cx="240" cy="240" r="148" fill="var(--bg)"/><g transform="translate(240 240) rotate({rand.randrange(-38,39)})" stroke="currentColor" stroke-width="9" fill="none" stroke-linejoin="round">{icon}</g></svg>'''
 
+from engagement import engagement
 from languages import localized, special, switcher
 
 def render(r,e,link,lang='en'):
@@ -72,10 +73,9 @@ def render(r,e,link,lang='en'):
     reviews=link(r['maps'],tr('Google listing & reviews','Reseñas en Google','Fiche et avis Google'))
     checked=tr('Listing checked','Ficha consultada el','Fiche consultée le')
     map_label=tr('Map','Mapa','Carte')
-    visit=f"""<section id="visit"><div><small>{city} · {state}</small><h2>{visit_title} {name}</h2><p>{address}</p>{go}<p>{score}</p>{reviews}<small>{checked} {e(r['checked'])}</small></div>
+    visit=f"""<section id="visit"><div><small>{city} · {state}</small><h2>{visit_title} {name}</h2><p>{address}</p>{go}</div>
     <iframe loading="lazy" title="{map_label} · {name} · {address}" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={lat},{lon}&amp;hl={lang}&amp;z=16&amp;output=embed" allowfullscreen></iframe></section>"""
-    work=tr('Explore the work','Conoce su trabajo','Découvrir les réalisations')
-    profiles=f'<aside><h2>{work}</h2>{fb}</aside>'
+    quick,profiles=engagement(r,lang,tr,link,fb,score,reviews,checked,e)
     parts={
       'crown':f'<header>{title}{picture}</header>{profiles}{article}{visit}',
       'press':f'{title}<header>{picture}{article}</header>{visit}{profiles}',
@@ -93,4 +93,4 @@ def render(r,e,link,lang='en'):
     footer=tr('Independent preview. Contact the business directly for appointments.','Propuesta independiente. Para reservar, contacta directamente con el negocio.','Maquette indépendante. Pour prendre rendez-vous, contactez directement le salon.')
     preview=tr('Preview','Vista previa','Aperçu')
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>{name} · {city}, {state} — {preview}</title><link rel="stylesheet" href="../assets/studio.css"></head>
-<body class="{theme}" style="{e(style)}"><div class="notice">{notice} · Peedeefff</div>{switcher(r,lang)}<main>{parts[theme]}</main><footer>{name} · Peedeefff · {footer}</footer></body></html>"""
+<body class="{theme}" style="{e(style)}"><div class="notice">{notice} · Peedeefff</div>{switcher(r,lang)}{quick}<main>{parts[theme]}</main><footer>{name} · Peedeefff · {footer}</footer></body></html>"""

@@ -104,3 +104,20 @@ nav [aria-current]:focus-visible{outline-color:var(--ink)}
 .dinos article{margin:0;max-width:100%}
 .dinos article p{max-width:46ch}
 @media(max-width:760px){.press .art,.dinos .art{width:70%;margin:auto}.number{font-size:24vw}.crown header{gap:0}}
+.quick{display:flex;justify-content:center;align-items:center;gap:4px 16px;flex-wrap:wrap;padding:10px 12px}
+.quick a,#contact a{margin:0;padding:9px 10px}
+.quick .dial,#contact .dial{background:var(--ink);color:var(--bg);border-radius:24px;padding-inline:18px}
+#contact .dial{background:var(--bg);color:var(--ink)}
+.quick .dial:focus-visible,#contact .dial:focus-visible{outline-color:var(--accent)}
+#contact{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#contact p{margin-bottom:0;font-size:16px}
+#reviews{padding:clamp(28px,5vw,80px);border-top:1px solid}
+#reviews strong{font-size:20px}
+.voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;margin:32px 0 12px}
+.voices figure{margin:0;padding:20px 0;border-top:2px solid}
+.voices p{font:normal clamp(22px,2vw,32px)/1.32 Georgia,serif;margin:0 0 20px}
+.voices figcaption{font-weight:600;font-size:15px}
+#video{gap:32px;background:color-mix(in srgb,var(--ink) 5%,var(--bg))}
+#video iframe{width:min(100%,320px);height:auto;aspect-ratio:9/16;justify-self:center;background:#151515;align-self:center;border-radius:14px}
+#video a{min-height:48px}
+@media(max-width:760px){#contact{grid-template-columns:1fr}.quick{gap:4px}.quick a{font-size:14px}.quick .dial{flex-basis:100%;justify-content:center;max-width:290px}}
