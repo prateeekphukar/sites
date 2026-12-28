@@ -2,7 +2,7 @@
 async function enhance() {
   const host = document.querySelector('.tips');
   if (!host || navigator.connection?.saveData) return;
-  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js');
+  const THREE = await import('./three.module.js');
   const renderer = new THREE.WebGLRenderer({alpha:true, antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   const scene = new THREE.Scene();

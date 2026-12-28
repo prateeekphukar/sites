@@ -77,5 +77,5 @@ def engagement(r,lang,tr,link,fb,score,reviews,checked,e):
     target='video' if video else 'intro-film'
     video_label=tr('Video','Video','Vidéo')
     short=tr('Reviews','Reseñas','Avis')
-    nav=f"""<div class="quick"><a class="book" href="{request}">{booking}</a><a href="{request}#contact">{contact}</a><a href="#{target}">{video_label}</a><a href="#reviews">{short}</a><a href="#contact">{tr('Call or message','Llamar o escribir','Appeler ou écrire')}</a></div>"""
+    nav=f"""<div class="quick"><a class="book" href="{request}">{booking}</a><a href="{request}#contact">{contact}</a><a href="#{target}">{video_label}</a><a href="#model">3D</a><a href="#reviews">{short}</a><a href="#contact">{tr('Call or message','Llamar o escribir','Appeler ou écrire')}</a></div>"""
     return nav,video+film+feedback+contacts

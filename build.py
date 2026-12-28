@@ -14,6 +14,8 @@ from engagement import PHONES,REELS,COMMENTS
 from languages import languages
 from requests_page import filename, form_page, provider
 from films import generate
+from graphics import decorate, favicons
+from three_build import install, test_models
 def main():
     rows=[x for f in sorted((ROOT/'data').glob('*.json')) for x in json.loads(f.read_text())]
     assert len(rows)==915 and len({r['slug'] for r in rows})==915
@@ -21,6 +23,8 @@ def main():
     assert set(PHONES)|set(REELS)|set(COMMENTS) <= ids
     if OUT.exists():shutil.rmtree(OUT)
     OUT.mkdir();shutil.copytree(ROOT/'assets',OUT/'assets')
+    favicons(OUT)
+    install(OUT/'assets')
     for r in rows:
         d=OUT/r['slug'];d.mkdir()
         for lang in languages(r):
@@ -36,6 +40,10 @@ def main():
             assert ('plugins/video.php' in page)==(key in REELS)
             assert ('class="voices"' in page)==(key in COMMENTS)
             request=form_page(r,lang,page,e,link)
+            page=decorate(page,r)
+            request=decorate(request,r)
+            assert page.count('class="showroom"')==1 and 'href="#model"' in page
+            assert page.count('class="glyph"')>=9 and request.count('class="glyph"')>=6
             target=filename(lang)
             assert f'href="{target}"' in page and f'href="{target}#contact"' in page
             assert request.count('<form ')==2 and 'id="book"' in request and 'id="contact"' in request
@@ -64,6 +72,7 @@ def main():
     audit(OUT)
     from browser_check import check
     check(OUT)
+    test_models(OUT)
     generate(rows,OUT)
     print(f'Generated and checked {len(rows)} individual HTML files.')
 if __name__=='__main__':main()

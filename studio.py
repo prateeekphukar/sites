@@ -2,6 +2,7 @@
 from urllib.parse import parse_qs,urlsplit
 from random import Random
 from motifs import emblem
+from graphics import showroom, script
 
 
 def feature(slug,link):
@@ -65,6 +66,7 @@ def render(r,e,link,lang='en'):
     style=f'--bg:{palette[0]};--ink:{palette[1]};--accent:{palette[2]};--font:{font};--weight:{rand.choice([400,700,900])};--case:{rand.choice(["none","uppercase"])};--radius:{rand.choice(["0","50%","48% 48% 0 0","16px"])}'
     find=tr('Find us','Cómo llegar','Accès')
     title=f'<div class="title"><small>{city} / {state} &nbsp; · &nbsp; {cat}</small><h1>{name}</h1><a href="#visit">{find} ↓</a></div>'
+    art,extra_model=showroom(r,theme,tr,art)
     picture=f'<div class="art">{art}</div>'
     article=f'<article>{story}</article>'
     visit_title=tr('Visit','Visita','Adresse de')
@@ -73,7 +75,7 @@ def render(r,e,link,lang='en'):
     reviews=link(r['maps'],tr('Google listing & reviews','Reseñas en Google','Fiche et avis Google'))
     checked=tr('Listing checked','Ficha consultada el','Fiche consultée le')
     map_label=tr('Map','Mapa','Carte')
-    visit=f"""<section id="visit"><div><small>{city} · {state}</small><h2>{visit_title} {name}</h2><p>{address}</p>{go}</div>
+    visit=f"""<section id="visit"><div>{extra_model}<small>{city} · {state}</small><h2>{visit_title} {name}</h2><p>{address}</p>{go}</div>
     <iframe loading="lazy" title="{map_label} · {name} · {address}" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={lat},{lon}&amp;hl={lang}&amp;z=16&amp;output=embed" allowfullscreen></iframe></section>"""
     quick,profiles=engagement(r,lang,tr,link,fb,score,reviews,checked,e)
     parts={
@@ -93,4 +95,4 @@ def render(r,e,link,lang='en'):
     footer=tr('Independent preview. Contact the business directly for appointments.','Propuesta independiente. Para reservar, contacta directamente con el negocio.','Maquette indépendante. Pour prendre rendez-vous, contactez directement le salon.')
     preview=tr('Preview','Vista previa','Aperçu')
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>{name} · {city}, {state} — {preview}</title><link rel="stylesheet" href="../assets/studio.css"></head>
-<body class="{theme}" style="{e(style)}"><div class="notice">{notice} · Peedeefff</div>{switcher(r,lang)}{quick}<main>{parts[theme]}</main><footer>{name} · Peedeefff · {footer}</footer></body></html>"""
+<body class="{theme}" style="{e(style)}"><div class="notice">{notice} · Peedeefff</div>{switcher(r,lang)}{quick}<main>{parts[theme]}</main><footer>{name} · Peedeefff · {footer}</footer>{script()}</body></html>"""
