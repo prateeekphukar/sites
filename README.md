@@ -32,6 +32,18 @@ By default forms.json is empty. A preview prepares a message on the device for t
 
 The client waits for a successful HTTP response with JSON `ok: true`. A green check confirms provider acceptance only. On validation failure or rejection, correct the highlighted details and retry. On a timeout, server error or unexpected response, delivery is uncertain. Input is retained and there is no automatic retry. No field values go to local storage. For a larger rollout, a managed endpoint with server-side slug-to-recipient routing, validation, rate limits, duplicate handling and delivery monitoring can replace individual form IDs.
 
+## Optional Google Calendar appointment booking
+
+By default `bookings.json` is empty, so every preview keeps its existing appointment inquiry and draft-only behavior. Only add a listing after the business owner approves the site and provides their **public Google Calendar appointment schedule booking page**. The business must set its timezone, service duration, staff/availability, cancellation settings and calendar conflict checks. Use Google's [booking page sharing guide](https://support.google.com/calendar/answer/10733297). An ordinary calendar sharing link is not an appointment schedule.
+
+Example configuration (fictional, not a real booking page):
+
+```json
+{"example-business-slug":{"approved":true,"booking_url":"https://calendar.google.com/calendar/appointments/schedules/EXAMPLE_ONLY"}}
+```
+
+The primary appointment button opens that approved booking page in a new tab. Google handles the real availability, booking and confirmation; the local contact and appointment inquiry form remains independent (no appointment is booked by submitting an inquiry). No account tokens, calendar IDs, or visitor details are added to this public repo. Validate the actual recipient and schedule with the owner, test the public link and a synthetic appointment on a controlled schedule with explicit permission, check receipt in the owner calendar, then cancel the agreed test. Remove the entry and rebuild to revert. Do not connect any calendar without the owner's consent. Short booking links at `calendar.app.google` are supported, but verify the final Google booking destination manually; URL validation alone does not establish ownership.
+
 ## Shop profiles and sources
 
 Each listing keeps one document. Use #story to link to its feature, review or first-visit introduction. The JSON records in profiles/ are keyed by the existing business slug. Keep source links attached to individual reviews, gallery pages and media. The display uses short positive selections rather than a complete review history. Review wording stays in the source language, including spelling and punctuation. General introductions describe a visit without claiming a founder, years in operation or specific staff credentials.
