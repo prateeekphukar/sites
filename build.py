@@ -6,6 +6,8 @@ import shutil
 from urllib.parse import urlsplit
 
 from audit import audit
+from bookings import validate_bookings
+from booking_test import check_bookings
 from browser_check import check
 from directory import directory
 from engagement import PHONES, REELS, COMMENTS
@@ -43,6 +45,9 @@ def main():
     assert set(PHONES) | set(REELS) | set(COMMENTS) <= ids
     forms = json.loads((ROOT/'forms.json').read_text())
     validate_forms(forms, slugs)
+    bookings = json.loads((ROOT/'bookings.json').read_text())
+    validate_bookings(bookings, slugs)
+    check_bookings(rows)
     validate(rows)
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -53,7 +58,7 @@ def main():
         slug = row['slug']
         folder = OUT/slug
         folder.mkdir()
-        page = render(row, forms.get(slug))
+        page = render(row, forms.get(slug), bookings.get(slug))
         assert page.count('<form ') == page.count('<h1') == page.count('class="showroom"') == 1
         assert ('https://formspree.io/f/' in page) == (slug in forms)
         assert ('tel:+1' in page) == (row['facebook'].split('/')[-1] in PHONES)
@@ -65,7 +70,7 @@ def main():
     audit(OUT)
     check(OUT)
     test_models(OUT)
-    print(f'{len(rows)} single-page sites, {len(forms)} configured forms.')
+    print(f'{len(rows)} single-page sites, {len(forms)} configured forms, {len(bookings)} configured Google booking pages.')
 
 
 if __name__ == '__main__':

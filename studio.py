@@ -42,7 +42,7 @@ def profiles(row, key, t):
     return f'<div class="channels">{links}</div>' if links else ''
 
 
-def render(row, config=None):
+def render(row, config=None, booking=None):
     t = translator(row)
     name, city, state, address = (e(row[k]) for k in ('name','city','state','address'))
     category = t(*CATEGORIES[row['category']])
@@ -67,6 +67,7 @@ def render(row, config=None):
     length = max(len(row['name']), max(map(len,row['name'].split()))*2)
     size = 'compact' if length > 34 else 'medium' if length > 19 else 'large'
     book = t('Request appointment','Solicitar cita','Demander un rendez-vous')
+    appointment_link = external(booking['booking_url'], t('Book online · Google Calendar','Reserva en Google Calendar','Réserver sur Google Calendar'), 'calendar', 'btn primary') if booking else f"""<a class="btn primary" href="#book" data-mode="appointment">{icon('calendar')}{book}</a>"""
     variant = int(row['slug'].split('-')[-1]) % 3
     return f"""<!doctype html>
 <html lang="en"><head>
@@ -92,7 +93,7 @@ def render(row, config=None):
       <div class="eyebrow">{city}, {state}</div>
       <h1 class="{size}">{name}</h1>
       <div id="reviews">{reviews}</div>
-      <div class="actions"><a class="btn primary" href="#book" data-mode="appointment">{icon('calendar')}{book}</a>{contact}</div>
+      <div class="actions">{appointment_link}{contact}</div>
     </div>
     {showroom(row,t)}
   </div>
