@@ -121,3 +121,26 @@ nav [aria-current]:focus-visible{outline-color:var(--ink)}
 #video iframe{width:min(100%,320px);height:auto;aspect-ratio:9/16;justify-self:center;background:#151515;align-self:center;border-radius:14px}
 #video a{min-height:48px}
 @media(max-width:760px){#contact{grid-template-columns:1fr}.quick{gap:4px}.quick a{font-size:14px}.quick .dial{flex-basis:100%;justify-content:center;max-width:290px}}
+.quick .book,.request button{background:var(--ink);color:var(--bg);border:0;border-radius:32px;font:bold 16px/1.4 system-ui;padding:14px 22px;cursor:pointer}
+.quick .book:focus-visible,.request button:focus-visible{outline-color:var(--ink)}
+.quick .dial{border:1px solid;background:none;color:inherit}
+.request main{max-width:1120px;padding:24px clamp(16px,4vw,56px) 72px;margin:auto}
+.request h1{font-size:clamp(38px,6vw,76px)}
+.request h2{font-size:clamp(25px,3vw,40px);margin:0 0 20px}
+.forms,.when{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.forms{margin-top:24px}
+.request form{border-top:4px solid;background:color-mix(in srgb,var(--ink) 6%,var(--bg));padding:clamp(14px,2vw,32px);scroll-margin:18px}
+.request form:target{outline:2px solid;outline-offset:4px}
+.request label{display:block;font:600 15px/1.5 system-ui;padding:0;margin-bottom:16px;cursor:default}
+.request input,.request textarea{display:block;width:100%;padding:12px;font:16px/1.5 system-ui;border:1px solid;border-radius:6px;background:var(--bg);color:var(--ink);margin-top:6px;resize:vertical}
+.request input[type=date],.request input[type=time]{color:#17212c;background:white}
+.request button{margin:6px 12px 6px 0}
+.request button:hover,.quick .book:hover{text-decoration:underline}
+.draft{margin-top:20px;border-top:1px solid;padding-top:6px}
+.draft pre{font:16px/1.55 system-ui;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:var(--bg)}
+#contact .wa,.request .wa{background:#075c43;color:white;padding:10px 18px;border-radius:30px;margin-block:8px}
+#contact .wa:focus-visible,.request .wa:focus-visible{outline-color:var(--accent)}
+#intro-film video{width:100%;display:block;aspect-ratio:16/9;border-radius:14px}
+#intro-film{gap:25px;border-top:1px solid}
+@media(max-width:800px){.forms{grid-template-columns:1fr}}
+@media(max-width:480px){.when{grid-template-columns:1fr;gap:0}}

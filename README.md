@@ -7,3 +7,9 @@ Build locally with Python 3.12: `python build.py`. Pages are generated in `_site
 ## Language versions
 
 Each original URL remains the English version. Static sibling files es.html and (in Louisiana and Maine) fr.html work without scripts. The language menu prioritizes Spanish for explicitly Spanish or Dominican branding. Translations describe the preview, without implying staff fluency. Three additional editorial layouts cover Barber Kings Brownsville, Classic Cuts Las Cruces and Dinos Greenville, with linked review sources. The build checks translated pages, and Chrome samples each layout and language at four widths. External embeds are excluded from offline checks.
+
+## Appointment requests and media
+
+Each localized homepage has a matching booking page and contact form. The visitor reviews and sends a draft in their own app. The site does not reserve time slots, collect submissions or send messages automatically. WhatsApp links use listed phone numbers with an explicit availability caveat. Where no number is supplied, use the copy and Messenger option. External providers and feedback are linked to their source. Positive review excerpts or summaries are selected only for businesses with documented material.
+
+Run with Python 3.12, Pillow, DejaVu fonts and FFmpeg with libx264. The GitHub Actions build installs pinned Pillow and imageio-ffmpeg versions to render original silent nine-second MP4s from listing details. Keep the generation code and source data for future builds. Facebook embeds remain third-party media. They can disappear independently of the generated videos. Run python build.py to check local navigation, render the media and test representative responsive layouts and draft interactions when Chrome is available.
