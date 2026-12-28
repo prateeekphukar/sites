@@ -19,7 +19,7 @@ def check(root):
         frames=[]
         for theme,page in pages.items():
             page=page.replace('<link rel="stylesheet" href="../assets/studio.css">','<style>'+css+'</style>').replace('<script type="module" src="../assets/polish.js"></script>','').replace('src="https://www.google.com/maps?', 'data-map="https://www.google.com/maps?')
-            page=page.replace('<script type="module" src="../assets/objects.js"></script>', '')
+            page=page.replace('<script type="module" src="../assets/objects.js?v=2"></script>', '')
             page=page.replace('src="https://www.facebook.com/plugins/', 'data-video="https://www.facebook.com/plugins/')
             page=page.replace('<script src="../assets/request.js"></script>', '<script>'+(root/'assets/request.js').read_text()+'</script>').replace('poster="cover.jpg"', '').replace('src="intro.mp4"', '')
             for width in (320,768,1024,1440):

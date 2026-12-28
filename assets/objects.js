@@ -52,21 +52,21 @@ async function mount(){
     tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
     return tx;
   }
-  function badge(y,z,r){
+  function badge(y,z,r,tilt=0){
     const mark=ink(ctx=>{
       ctx.fillStyle='#171821';ctx.fillRect(0,0,512,512);ctx.strokeStyle='#f6cf89';
       ctx.lineWidth=16;ctx.beginPath();ctx.arc(256,256,235,0,Math.PI*2);ctx.stroke();
       ctx.fillStyle='#ffedce';ctx.font='bold 204px Georgia,serif';ctx.textAlign='center';
       ctx.textBaseline='middle';ctx.fillText(host.dataset.mark,256,270,382);
     });
-    mesh(new T.CircleGeometry(r,64),finish(0xffffff,.06,.44,{map:mark}),0,y,z);
-    ring(0,y,z,r,.025,gold);
+    mesh(new T.CircleGeometry(r,64),finish(0xffffff,.06,.44,{map:mark}),0,y,z).rotation.x=tilt;
+    ring(0,y,z,r,.025,gold).rotation.x=tilt;
   }
   switch(host.dataset.model){
     case 'pole':{
       const wrap=ink(ctx=>{
         ctx.fillStyle='#fff9ed';ctx.fillRect(0,0,512,512);
-        for(let j=-4;j<5;j++){
+        for(let j=-1;j<=6;j++){
           ctx.fillStyle=j%2?'#bd1427':'#10367a';
           ctx.beginPath();ctx.moveTo(0,128*j);ctx.lineTo(512,128*j-256);
           ctx.lineTo(512,128*j-190);ctx.lineTo(0,128*j+66);ctx.fill();
@@ -94,12 +94,13 @@ async function mount(){
     }
     case 'perfume':{
       const faceted=new T.CylinderGeometry(.92,1.24,2.16,10);
-      mesh(faceted,enamel,0,-.65);
+      mesh(faceted,enamel,0,-.65).rotation.y=Math.PI/10;
       cylinder(1.21,.11,-1.78,gold);
       cylinder(.93,.32,.57,trim,.44);
       cylinder(.39,.46,.95,black);cylinder(.5,.13,1.15,gold);
       mesh(new T.OctahedronGeometry(.94),finish(0xf6be9e,.56,.14,{flatShading:true}),0,1.68).scale.y=.65;
-      badge(-.66,1.13,.56);
+      // Align the seal with the tapered front face.
+      badge(-.65,1.08*Math.cos(Math.PI/10)+.036,.54,-Math.atan(.32*Math.cos(Math.PI/10)/2.16));
       break;
     }
     case 'shears':{

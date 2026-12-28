@@ -79,4 +79,4 @@ def showroom(r,theme,tr,art):
     return block,''
 
 def script():
-    return '<script type="module" src="../assets/objects.js"></script>'
+    return '<script type="module" src="../assets/objects.js?v=2"></script>'
