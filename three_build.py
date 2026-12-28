@@ -43,12 +43,16 @@ teardown();
 if(target.querySelector('canvas') || !turn.hidden)throw Error('Cleanup failed');
 document.body.textContent='MODEL_OK';
 """
+        # Dump-dom can return before dynamic imports resolve. Make fixture dependencies
+        # static and explicitly allow time for SwiftShader initialization.
+        js=js.replace("const T=await import('./three.module.js');","").replace("const {RoomEnvironment}=await import('./RoomEnvironment.js');","")
+        js="import * as T from './three.module.js'; import {RoomEnvironment} from './RoomEnvironment.js';\n"+js
         (folder/'test.js').write_text(js)
         for kind in ('pole','shears','perfume','polish'):
             fixture=folder/'index.html'
             fixture.write_text(f"""<!doctype html><body><div class="showroom" data-model="{kind}" data-mark="AB" data-seed="7">
             <div class="stage" style="width:320px"></div><div class="turn" hidden><button>Rotate</button></div>
             </div><script type="module" src="./test.js"></script></body>""")
-            result=subprocess.run([chrome,'--headless','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--disable-background-networking','--enable-logging=stderr','--user-data-dir='+tmp+'/profile','--dump-dom',fixture.as_uri()],capture_output=True,text=True,timeout=80)
-            assert 'MODEL_OK' in result.stdout,(kind,result.stdout[-500:],result.stderr[-1800:])
+            result=subprocess.run([chrome,'--headless','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--disable-background-networking','--enable-logging=stderr','--user-data-dir='+tmp+'/profile','--virtual-time-budget=8000','--dump-dom',fixture.as_uri()],capture_output=True,text=True,timeout=80)
+            assert 'MODEL_OK' in result.stdout,(kind,result.stdout[-500:],[line for line in result.stderr.splitlines() if 'CONSOLE' in line][-8:])
             print('Rendered and rotated',kind)
