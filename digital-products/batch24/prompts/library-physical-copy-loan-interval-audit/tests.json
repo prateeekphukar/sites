@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Adjacency",
+    "input_change": "L1 end equals L2 checkout",
+    "expected": "No overlap",
+    "model_executed": false
+  },
+  {
+    "scenario": "Active interval",
+    "input_change": "L2 cutoff Dec29",
+    "expected": "End exclusive Dec30",
+    "model_executed": false
+  },
+  {
+    "scenario": "Overlap",
+    "input_change": "L3/L4 same copy overlap",
+    "expected": "Hold both",
+    "model_executed": false
+  },
+  {
+    "scenario": "Returned missing date",
+    "input_change": "L6 actual return missing",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Future",
+    "input_change": "L1 checkout Jan1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Populated unknown type",
+    "input_change": "Add unknown record/evidence",
+    "expected": "Unclassified held separate; identified expected key stays held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear admin ID while retaining logical key",
+    "expected": "Hold known key, never erase denominator",
+    "model_executed": false
+  }
+]

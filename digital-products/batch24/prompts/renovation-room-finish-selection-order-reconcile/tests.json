@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Explicit zero",
+    "input_change": "K2 confirmed quantity 0",
+    "expected": "Valid match",
+    "model_executed": false
+  },
+  {
+    "scenario": "Not ordered",
+    "input_change": "K3 explicit not_ordered",
+    "expected": "Known state held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Alias mismatch",
+    "input_change": "K1 observed COLOR-Z",
+    "expected": "Mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Optional",
+    "input_change": "K5 canceled optional",
+    "expected": "Exclude denominator",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Populated unknown type",
+    "input_change": "Add unknown record/evidence",
+    "expected": "Unclassified held separate; identified expected key stays held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear admin ID while retaining logical key",
+    "expected": "Hold known key, never erase denominator",
+    "model_executed": false
+  }
+]

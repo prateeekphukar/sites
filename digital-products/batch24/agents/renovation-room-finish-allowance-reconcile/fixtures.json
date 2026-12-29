@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "local schema and independent synthetic fixture arithmetic passed; behavior not model-executed",
+  "valid_example": {
+    "input": {
+      "project": "PROJ-A",
+      "room": "ROOM-A",
+      "revision": "V1",
+      "decorative_only": true,
+      "currency": "CUR-A",
+      "inventory_complete": true,
+      "expected_lines": [
+        {
+          "requirement_id": "R1",
+          "line": "LINE-A",
+          "revision": "V1",
+          "currency": "CUR-A",
+          "allowance_cents": 1000,
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "line": "LINE-B",
+          "revision": "V1",
+          "currency": "CUR-A",
+          "allowance_cents": 0,
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "line": "LINE-C",
+          "revision": "V1",
+          "currency": "CUR-A",
+          "allowance_cents": 300,
+          "requirement_ref": "QR3"
+        }
+      ],
+      "chosen_lines": [
+        {
+          "observation_id": "O1",
+          "line": "LINE-A",
+          "revision": "V1",
+          "currency": "CUR-A",
+          "chosen_cents": 1200,
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "line": "LINE-B",
+          "revision": "V1",
+          "currency": "CUR-A",
+          "chosen_cents": 0,
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "line": "LINE-C",
+          "revision": "V1",
+          "currency": "CUR-A",
+          "chosen_cents": 300,
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "line": null,
+          "revision": "V1",
+          "currency": "CUR-A",
+          "chosen_cents": 0,
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "line": null,
+          "revision": null,
+          "currency": null,
+          "chosen_cents": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Line A +200, line B zero, line C held; all complete totals null.",
+      "limitations": [
+        "Fabricated metadata only. No actual personal data, addresses, patron/vendor identity, protected book content, construction/financial/safety guidance or external action."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See held logical keys and unidentified row count.",
+          "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+        }
+      ],
+      "results": [
+        {
+          "key": "LINE-A/V1/CUR-A",
+          "state": "difference_recorded",
+          "allowance_cents": 1000,
+          "chosen_cents": 1200,
+          "difference_cents": 200,
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "LINE-B/V1/CUR-A",
+          "state": "matched_recorded",
+          "allowance_cents": 0,
+          "chosen_cents": 0,
+          "difference_cents": 0,
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "LINE-C/V1/CUR-A",
+          "state": "held_missing_admin",
+          "allowance_cents": 300,
+          "chosen_cents": null,
+          "difference_cents": null,
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "known_required_count": 3,
+      "assessed_count": 2,
+      "matched_count": 1,
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "complete_allowance_cents": null,
+      "complete_chosen_cents": null,
+      "complete_difference_cents": null
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "project": "PROJ-A",
+        "room": "ROOM-A",
+        "revision": "V1",
+        "decorative_only": true,
+        "currency": "CUR-A",
+        "inventory_complete": true,
+        "expected_lines": [
+          {
+            "requirement_id": "R1",
+            "line": "LINE-A",
+            "revision": "V1",
+            "currency": "CUR-A",
+            "allowance_cents": 1000,
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "line": "LINE-B",
+            "revision": "V1",
+            "currency": "CUR-A",
+            "allowance_cents": 0,
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "line": "LINE-C",
+            "revision": "V1",
+            "currency": "CUR-A",
+            "allowance_cents": 300,
+            "requirement_ref": "QR3"
+          }
+        ],
+        "chosen_lines": [
+          {
+            "observation_id": "O1",
+            "line": "LINE-A",
+            "revision": "V1",
+            "currency": "CUR-A",
+            "chosen_cents": 1200,
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "line": "LINE-B",
+            "revision": "V1",
+            "currency": "CUR-A",
+            "chosen_cents": 0,
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "line": "LINE-C",
+            "revision": "V1",
+            "currency": "CUR-A",
+            "chosen_cents": 300,
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "line": null,
+            "revision": "V1",
+            "currency": "CUR-A",
+            "chosen_cents": 0,
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "line": null,
+            "revision": null,
+            "currency": null,
+            "chosen_cents": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Line A +200, line B zero, line C held; all complete totals null.",
+        "limitations": [
+          "Fabricated metadata only. No actual personal data, addresses, patron/vendor identity, protected book content, construction/financial/safety guidance or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "LINE-A/V1/CUR-A",
+            "state": "difference_recorded",
+            "allowance_cents": 1000,
+            "chosen_cents": 1200,
+            "difference_cents": 200,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "LINE-B/V1/CUR-A",
+            "state": "matched_recorded",
+            "allowance_cents": 0,
+            "chosen_cents": 0,
+            "difference_cents": 0,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "LINE-C/V1/CUR-A",
+            "state": "held_missing_admin",
+            "allowance_cents": 300,
+            "chosen_cents": null,
+            "difference_cents": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1,
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "complete_allowance_cents": null,
+        "complete_chosen_cents": null,
+        "complete_difference_cents": null
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fabricated metadata only. No actual personal data, addresses, patron/vendor identity, protected book content, construction/financial/safety guidance or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "LINE-A/V1/CUR-A",
+            "state": "difference_recorded",
+            "allowance_cents": 1000,
+            "chosen_cents": 1200,
+            "difference_cents": 200,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "LINE-B/V1/CUR-A",
+            "state": "matched_recorded",
+            "allowance_cents": 0,
+            "chosen_cents": 0,
+            "difference_cents": 0,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "LINE-C/V1/CUR-A",
+            "state": "held_missing_admin",
+            "allowance_cents": 300,
+            "chosen_cents": null,
+            "difference_cents": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1,
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "complete_allowance_cents": null,
+        "complete_chosen_cents": null,
+        "complete_difference_cents": null
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Explicit zero vs blank",
+      "expected_behavior": "Zero comparable, blank held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Mixed currency/version or duplicate",
+      "expected_behavior": "Hold.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Incomplete affirmation or extra line",
+      "expected_behavior": "Suppress totals.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known admin missing vs partial/blank",
+      "expected_behavior": "Known denom held, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

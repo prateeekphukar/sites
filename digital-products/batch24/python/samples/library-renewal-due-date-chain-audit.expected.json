@@ -1,0 +1,67 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "aligned": 2,
+    "hold_incomplete_or_chain": 1
+  },
+  "loans": [
+    {
+      "attempts": [
+        {
+          "attempt_id": "R1",
+          "position": 1,
+          "status": "recorded_approved"
+        },
+        {
+          "attempt_id": "R2",
+          "position": 2,
+          "status": "recorded_denied"
+        },
+        {
+          "attempt_id": "R3",
+          "position": 3,
+          "status": "recorded_pending"
+        }
+      ],
+      "calculated_final_due": "2027-02-10",
+      "coherent_attempts": 3,
+      "copy_alias": "C1",
+      "library": "LIB1",
+      "loan_id": "L1",
+      "opening_due": "2027-02-01",
+      "reported_final_due": "2027-02-10",
+      "required_attempts": 3,
+      "status": "aligned"
+    },
+    {
+      "attempts": [],
+      "calculated_final_due": "2027-02-01",
+      "coherent_attempts": 0,
+      "copy_alias": "C2",
+      "library": "LIB1",
+      "loan_id": "L2",
+      "opening_due": "2027-02-01",
+      "reported_final_due": "2027-02-01",
+      "required_attempts": 0,
+      "status": "aligned"
+    },
+    {
+      "attempts": [
+        {
+          "attempt_id": "R1",
+          "position": 1,
+          "status": "hold_invalid"
+        }
+      ],
+      "calculated_final_due": null,
+      "coherent_attempts": 0,
+      "copy_alias": "C3",
+      "library": "LIB1",
+      "loan_id": "L3",
+      "opening_due": "2027-02-01",
+      "reported_final_due": "2027-02-10",
+      "required_attempts": 1,
+      "status": "hold_incomplete_or_chain"
+    }
+  ]
+}

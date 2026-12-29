@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "No disposition",
+    "input_change": "K3 affirmed complete empty",
+    "expected": "Known zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "Excess",
+    "input_change": "K4 4>3 available",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "K5 ID absent",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate disposition",
+    "input_change": "Repeat D1",
+    "expected": "Hold K1",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Populated unknown type",
+    "input_change": "Add unknown record/evidence",
+    "expected": "Unclassified held separate; identified expected key stays held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear admin ID while retaining logical key",
+    "expected": "Hold known key, never erase denominator",
+    "model_executed": false
+  }
+]

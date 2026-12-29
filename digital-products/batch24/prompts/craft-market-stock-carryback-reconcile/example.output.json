@@ -1,0 +1,79 @@
+{
+  "scope": "Supplied synthetic evidence review only",
+  "results": [
+    {
+      "key": "K1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "10+2−5=7 equals recorded carryback",
+      "disposition_count": 5,
+      "calculated_carryback": 7,
+      "recorded_carryback": 7,
+      "difference": 0
+    },
+    {
+      "key": "K2",
+      "status": "mismatch",
+      "refs": [
+        "E3"
+      ],
+      "reason": "8+0−1=7 vs 5; difference +2",
+      "disposition_count": 1,
+      "calculated_carryback": 7,
+      "recorded_carryback": 5,
+      "difference": 2
+    },
+    {
+      "key": "K3",
+      "status": "verified",
+      "refs": [],
+      "reason": "Explicit complete empty event list and zero counts",
+      "disposition_count": 0,
+      "calculated_carryback": 0,
+      "recorded_carryback": 0,
+      "difference": 0
+    },
+    {
+      "key": "K4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "4 dispositions exceeds 3 available",
+      "disposition_count": null,
+      "calculated_carryback": null,
+      "recorded_carryback": 0,
+      "difference": null
+    },
+    {
+      "key": "K5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Missing disposition event admin ID",
+      "disposition_count": null,
+      "calculated_carryback": null,
+      "recorded_carryback": 3,
+      "difference": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 5,
+    "verified": 2,
+    "held_or_mismatch": 3,
+    "unclassified": 1,
+    "complete_lines": 3,
+    "exact_matches": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "No independent verification of real-world records or outcomes; unresolved records remain held."
+  ],
+  "external_action_taken": false
+}

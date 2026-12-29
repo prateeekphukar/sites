@@ -1,0 +1,61 @@
+{
+  "scope": "Supplied synthetic evidence review only",
+  "results": [
+    {
+      "key": "K1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Exact abstract alias and quantity in confirmed record",
+      "observed_state": "confirmed",
+      "observed_quantity": 2
+    },
+    {
+      "key": "K2",
+      "status": "verified",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Explicit confirmed zero matches declared zero",
+      "observed_state": "confirmed",
+      "observed_quantity": 0
+    },
+    {
+      "key": "K3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Explicit not ordered; no confirmed quantity",
+      "observed_state": "not_ordered",
+      "observed_quantity": null
+    },
+    {
+      "key": "K4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Known key missing observation ID",
+      "observed_state": null,
+      "observed_quantity": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 2,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "confirmed_exact": 2,
+    "recorded_not_ordered": 1,
+    "optional_excluded_valid": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "No independent verification of real-world records or outcomes; unresolved records remain held."
+  ],
+  "external_action_taken": false
+}

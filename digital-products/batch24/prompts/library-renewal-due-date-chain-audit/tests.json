@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Denied",
+    "input_change": "K1 A2 denied/new null",
+    "expected": "Prior due unchanged",
+    "model_executed": false
+  },
+  {
+    "scenario": "Stale prior",
+    "input_change": "K4 A2 prior Dec28",
+    "expected": "Hold entire chain",
+    "model_executed": false
+  },
+  {
+    "scenario": "No attempts",
+    "input_change": "K3 affirmed complete",
+    "expected": "Opening preserved",
+    "model_executed": false
+  },
+  {
+    "scenario": "Approved nonlater",
+    "input_change": "Set K2 new=prior",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "K5 ID blank",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Populated unknown type",
+    "input_change": "Add unknown record/evidence",
+    "expected": "Unclassified held separate; identified expected key stays held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear admin ID while retaining logical key",
+    "expected": "Hold known key, never erase denominator",
+    "model_executed": false
+  }
+]

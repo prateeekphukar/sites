@@ -1,0 +1,70 @@
+{
+  "scope": "Supplied synthetic evidence review only",
+  "results": [
+    {
+      "key": "K1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Approved extends to Jan 4, denied leaves unchanged",
+      "calculated_final_due": "2027-01-04",
+      "reported_final_due": "2027-01-04"
+    },
+    {
+      "key": "K2",
+      "status": "mismatch",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Calculated Jan 4 vs reported Jan 3",
+      "calculated_final_due": "2027-01-04",
+      "reported_final_due": "2027-01-03"
+    },
+    {
+      "key": "K3",
+      "status": "verified",
+      "refs": [],
+      "reason": "Explicit complete no attempts, opening unchanged",
+      "calculated_final_due": "2026-12-28",
+      "reported_final_due": "2026-12-28"
+    },
+    {
+      "key": "K4",
+      "status": "hold",
+      "refs": [
+        "E4",
+        "E5"
+      ],
+      "reason": "A2 prior due stale, not current Jan 4",
+      "calculated_final_due": null,
+      "reported_final_due": "2027-01-04"
+    },
+    {
+      "key": "K5",
+      "status": "hold",
+      "refs": [
+        "E6"
+      ],
+      "reason": "Missing observation admin ID",
+      "calculated_final_due": null,
+      "reported_final_due": "2027-01-04"
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 5,
+    "verified": 2,
+    "held_or_mismatch": 3,
+    "unclassified": 1,
+    "complete_chains": 3,
+    "exact_final_matches": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "No independent verification of real-world records or outcomes; unresolved records remain held."
+  ],
+  "external_action_taken": false
+}

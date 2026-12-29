@@ -1,0 +1,118 @@
+{
+  "scope": {
+    "event": "EVENT-A",
+    "layout": "V2",
+    "inventory_complete": true,
+    "capacity_per_slot": 1
+  },
+  "expected": [
+    {
+      "key": "K1",
+      "session": "AM",
+      "slot": "S1",
+      "vendor": "VENDOR-A",
+      "event": "EVENT-A",
+      "layout": "V2"
+    },
+    {
+      "key": "K2",
+      "session": "AM",
+      "slot": "S2",
+      "vendor": "VENDOR-B",
+      "event": "EVENT-A",
+      "layout": "V2"
+    },
+    {
+      "key": "K3",
+      "session": "AM",
+      "slot": "S3",
+      "vendor": "VENDOR-C",
+      "event": "EVENT-A",
+      "layout": "V2"
+    },
+    {
+      "key": "K4",
+      "session": "PM",
+      "slot": "S1",
+      "vendor": "VENDOR-A",
+      "event": "EVENT-A",
+      "layout": "V2"
+    },
+    {
+      "key": "K5",
+      "session": "PM",
+      "slot": "S2",
+      "vendor": "VENDOR-D",
+      "event": "EVENT-A",
+      "layout": "V2"
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "K1",
+      "id": "O1",
+      "ref": "E1",
+      "session": "AM",
+      "slot": "S1",
+      "vendor": "VENDOR-A",
+      "state": "assigned",
+      "event": "EVENT-A",
+      "layout": "V2"
+    },
+    {
+      "type": "observation",
+      "key": "K2",
+      "id": "O2",
+      "ref": "E2",
+      "session": "AM",
+      "slot": "S2",
+      "vendor": "VENDOR-B",
+      "state": "assigned",
+      "event": "EVENT-A",
+      "layout": "V2"
+    },
+    {
+      "type": "observation",
+      "key": "K3",
+      "id": "O3",
+      "ref": "E3",
+      "session": "AM",
+      "slot": "S3",
+      "vendor": "VENDOR-B",
+      "state": "assigned",
+      "event": "EVENT-A",
+      "layout": "V2"
+    },
+    {
+      "type": "observation",
+      "key": "K4",
+      "id": "O4",
+      "ref": "E4",
+      "session": "PM",
+      "slot": "S1",
+      "vendor": "VENDOR-A",
+      "state": "assigned",
+      "event": "EVENT-A",
+      "layout": "V2"
+    },
+    {
+      "type": "observation",
+      "key": "K5",
+      "id": "",
+      "ref": "E5",
+      "session": "PM",
+      "slot": "S2",
+      "vendor": "VENDOR-D",
+      "state": "withdrawn",
+      "event": "EVENT-A",
+      "layout": "V2"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

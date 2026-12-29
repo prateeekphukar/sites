@@ -1,0 +1,133 @@
+{
+  "scope": {
+    "project": "PROJECT-A",
+    "room": "ROOM-A",
+    "revision": "V2",
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "K1",
+      "alias": "COLOR-A",
+      "quantity": 2,
+      "required": true,
+      "project": "PROJECT-A",
+      "room": "ROOM-A",
+      "revision": "V2",
+      "unit": "count"
+    },
+    {
+      "key": "K2",
+      "alias": "COLOR-B",
+      "quantity": 0,
+      "required": true,
+      "project": "PROJECT-A",
+      "room": "ROOM-A",
+      "revision": "V2",
+      "unit": "count"
+    },
+    {
+      "key": "K3",
+      "alias": "COLOR-C",
+      "quantity": 3,
+      "required": true,
+      "project": "PROJECT-A",
+      "room": "ROOM-A",
+      "revision": "V2",
+      "unit": "count"
+    },
+    {
+      "key": "K4",
+      "alias": "COLOR-D",
+      "quantity": 1,
+      "required": true,
+      "project": "PROJECT-A",
+      "room": "ROOM-A",
+      "revision": "V2",
+      "unit": "count"
+    },
+    {
+      "key": "K5",
+      "alias": "COLOR-E",
+      "quantity": 2,
+      "required": false,
+      "project": "PROJECT-A",
+      "room": "ROOM-A",
+      "revision": "V2",
+      "unit": "count"
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "K1",
+      "id": "O1",
+      "ref": "E1",
+      "alias": "COLOR-A",
+      "quantity": 2,
+      "state": "confirmed",
+      "project": "PROJECT-A",
+      "room": "ROOM-A",
+      "revision": "V2",
+      "unit": "count"
+    },
+    {
+      "type": "observation",
+      "key": "K2",
+      "id": "O2",
+      "ref": "E2",
+      "alias": "COLOR-B",
+      "quantity": 0,
+      "state": "confirmed",
+      "project": "PROJECT-A",
+      "room": "ROOM-A",
+      "revision": "V2",
+      "unit": "count"
+    },
+    {
+      "type": "observation",
+      "key": "K3",
+      "id": "O3",
+      "ref": "E3",
+      "alias": "COLOR-C",
+      "quantity": 3,
+      "state": "not_ordered",
+      "project": "PROJECT-A",
+      "room": "ROOM-A",
+      "revision": "V2",
+      "unit": "count"
+    },
+    {
+      "type": "observation",
+      "key": "K4",
+      "id": "",
+      "ref": "E4",
+      "alias": "COLOR-D",
+      "quantity": 1,
+      "state": "confirmed",
+      "project": "PROJECT-A",
+      "room": "ROOM-A",
+      "revision": "V2",
+      "unit": "count"
+    },
+    {
+      "type": "observation",
+      "key": "K5",
+      "id": "O5",
+      "ref": "E5",
+      "alias": "COLOR-E",
+      "quantity": 2,
+      "state": "canceled",
+      "project": "PROJECT-A",
+      "room": "ROOM-A",
+      "revision": "V2",
+      "unit": "count"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

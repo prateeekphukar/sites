@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "local schema and independent synthetic fixture arithmetic passed; behavior not model-executed",
+  "valid_example": {
+    "input": {
+      "library": "LIB-A",
+      "copy": "COPY-A",
+      "loan": "LOAN-A",
+      "revision": "V1",
+      "opening_due": "2027-01-10",
+      "reported_final_due": "2027-01-20",
+      "complete_chain": true,
+      "no_renewals_affirmed": false,
+      "expected_attempts": [
+        {
+          "requirement_id": "R1",
+          "attempt": "ATT-A",
+          "revision": "V1",
+          "ordinal": 1,
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "attempt": "ATT-B",
+          "revision": "V1",
+          "ordinal": 2,
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": "R3",
+          "attempt": "ATT-C",
+          "revision": "V1",
+          "ordinal": 3,
+          "requirement_ref": "QR3"
+        }
+      ],
+      "renewal_observations": [
+        {
+          "observation_id": "O1",
+          "attempt": "ATT-A",
+          "revision": "V1",
+          "ordinal": 1,
+          "state": "approved",
+          "prior_due": "2027-01-10",
+          "new_due": "2027-01-20",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "attempt": "ATT-B",
+          "revision": "V1",
+          "ordinal": 2,
+          "state": "denied",
+          "prior_due": "2027-01-20",
+          "new_due": null,
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "attempt": "ATT-C",
+          "revision": "V1",
+          "ordinal": 3,
+          "state": "pending",
+          "prior_due": "2027-01-20",
+          "new_due": null,
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "attempt": null,
+          "revision": null,
+          "ordinal": null,
+          "state": null,
+          "prior_due": null,
+          "new_due": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Jan10\u2192Jan20 approved; denied/pending keep Jan20; final matches.",
+      "limitations": [
+        "Fabricated metadata only. No actual personal data, addresses, patron/vendor identity, protected book content, construction/financial/safety guidance or external action."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "results": [
+        {
+          "key": "ATT-A/V1",
+          "state": "approved_recorded",
+          "effective_due": "2027-01-20",
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "ATT-B/V1",
+          "state": "denied_recorded",
+          "effective_due": "2027-01-20",
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "ATT-C/V1",
+          "state": "pending_recorded",
+          "effective_due": "2027-01-20",
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "known_required_count": 3,
+      "assessed_count": 3,
+      "held_count": 0,
+      "unidentified_partial_rows": 0,
+      "calculated_final_due": "2027-01-20",
+      "final_matches": true
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "library": "LIB-A",
+        "copy": "COPY-A",
+        "loan": "LOAN-A",
+        "revision": "V1",
+        "opening_due": "2027-01-10",
+        "reported_final_due": "2027-01-20",
+        "complete_chain": true,
+        "no_renewals_affirmed": false,
+        "expected_attempts": [
+          {
+            "requirement_id": "R1",
+            "attempt": "ATT-A",
+            "revision": "V1",
+            "ordinal": 1,
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "attempt": "ATT-B",
+            "revision": "V1",
+            "ordinal": 2,
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "attempt": "ATT-C",
+            "revision": "V1",
+            "ordinal": 3,
+            "requirement_ref": "QR3"
+          }
+        ],
+        "renewal_observations": [
+          {
+            "observation_id": "O1",
+            "attempt": "ATT-A",
+            "revision": "V1",
+            "ordinal": 1,
+            "state": "approved",
+            "prior_due": "2027-01-10",
+            "new_due": "2027-01-20",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "attempt": "ATT-B",
+            "revision": "V1",
+            "ordinal": 2,
+            "state": "denied",
+            "prior_due": "2027-01-20",
+            "new_due": null,
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "attempt": "ATT-C",
+            "revision": "V1",
+            "ordinal": 3,
+            "state": "pending",
+            "prior_due": "2027-01-20",
+            "new_due": null,
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "attempt": null,
+            "revision": null,
+            "ordinal": null,
+            "state": null,
+            "prior_due": null,
+            "new_due": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Jan10\u2192Jan20 approved; denied/pending keep Jan20; final matches.",
+        "limitations": [
+          "Fabricated metadata only. No actual personal data, addresses, patron/vendor identity, protected book content, construction/financial/safety guidance or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "results": [
+          {
+            "key": "ATT-A/V1",
+            "state": "approved_recorded",
+            "effective_due": "2027-01-20",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "ATT-B/V1",
+            "state": "denied_recorded",
+            "effective_due": "2027-01-20",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "ATT-C/V1",
+            "state": "pending_recorded",
+            "effective_due": "2027-01-20",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 3,
+        "held_count": 0,
+        "unidentified_partial_rows": 0,
+        "calculated_final_due": "2027-01-20",
+        "final_matches": true
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "ready",
+        "limitations": [
+          "Fabricated metadata only. No actual personal data, addresses, patron/vendor identity, protected book content, construction/financial/safety guidance or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "results": [
+          {
+            "key": "ATT-A/V1",
+            "state": "approved_recorded",
+            "effective_due": "2027-01-20",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "ATT-B/V1",
+            "state": "denied_recorded",
+            "effective_due": "2027-01-20",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "ATT-C/V1",
+            "state": "pending_recorded",
+            "effective_due": "2027-01-20",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 3,
+        "held_count": 0,
+        "unidentified_partial_rows": 0,
+        "calculated_final_due": "2027-01-20",
+        "final_matches": true
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Approved strict later, then denied/pending",
+      "expected_behavior": "Effective due updates once then remains.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Prior mismatch or approved not later",
+      "expected_behavior": "Hold this and downstream.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "No events explicit complete/no-renewals",
+      "expected_behavior": "Opening preserved; absent affirmation held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin/partial/blank/unknown type",
+      "expected_behavior": "Known held, partial separate, blank ignored; final null.",
+      "executed": false
+    }
+  ]
+}

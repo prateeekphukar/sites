@@ -1,0 +1,72 @@
+{
+  "scope": "Supplied synthetic evidence review only",
+  "results": [
+    {
+      "key": "K1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Assigned vendor matches exact slot/session",
+      "recorded_state": "assigned",
+      "observed_vendor": "VENDOR-A"
+    },
+    {
+      "key": "K2",
+      "status": "hold",
+      "refs": [
+        "E2",
+        "E3"
+      ],
+      "reason": "Competing VENDOR-B claim in same session",
+      "recorded_state": null,
+      "observed_vendor": null
+    },
+    {
+      "key": "K3",
+      "status": "hold",
+      "refs": [
+        "E2",
+        "E3"
+      ],
+      "reason": "Wrong vendor and same-session conflict",
+      "recorded_state": null,
+      "observed_vendor": null
+    },
+    {
+      "key": "K4",
+      "status": "verified",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Vendor/slot reuse in different session valid",
+      "recorded_state": "assigned",
+      "observed_vendor": "VENDOR-A"
+    },
+    {
+      "key": "K5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Missing admin ID, withdrawn not established",
+      "recorded_state": null,
+      "observed_vendor": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 5,
+    "verified": 2,
+    "held_or_mismatch": 3,
+    "unclassified": 1,
+    "matched_assignments": 2,
+    "conflicting_keys": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "No independent verification of real-world records or outcomes; unresolved records remain held."
+  ],
+  "external_action_taken": false
+}

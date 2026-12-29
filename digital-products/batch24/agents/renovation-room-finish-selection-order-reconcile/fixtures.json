@@ -1,0 +1,424 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "local schema and independent synthetic fixture arithmetic passed; behavior not model-executed",
+  "valid_example": {
+    "input": {
+      "project": "PROJ-A",
+      "room": "ROOM-A",
+      "revision": "V1",
+      "decorative_only": true,
+      "unit": "count",
+      "expected_selections": [
+        {
+          "requirement_id": "R1",
+          "sample": "SAMP-A",
+          "revision": "V1",
+          "finish_alias": "FIN-A",
+          "unit": "count",
+          "quantity": 0,
+          "required_status": "required",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "sample": "SAMP-B",
+          "revision": "V1",
+          "finish_alias": "FIN-B",
+          "unit": "count",
+          "quantity": 2,
+          "required_status": "required",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "sample": "SAMP-C",
+          "revision": "V1",
+          "finish_alias": "FIN-C",
+          "unit": "count",
+          "quantity": 1,
+          "required_status": "required",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": "R4",
+          "sample": "SAMP-D",
+          "revision": "V1",
+          "finish_alias": "FIN-D",
+          "unit": "count",
+          "quantity": 1,
+          "required_status": "optional",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "order_observations": [
+        {
+          "observation_id": "O1",
+          "sample": "SAMP-A",
+          "revision": "V1",
+          "finish_alias": "FIN-A",
+          "unit": "count",
+          "quantity": 0,
+          "state": "confirmed",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "sample": "SAMP-B",
+          "revision": "V1",
+          "finish_alias": "FIN-B",
+          "unit": "count",
+          "quantity": 2,
+          "state": "canceled",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "sample": "SAMP-C",
+          "revision": "V1",
+          "finish_alias": "FIN-C",
+          "unit": "count",
+          "quantity": 1,
+          "state": "confirmed",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "sample": null,
+          "revision": "V1",
+          "finish_alias": "FIN-C",
+          "unit": "count",
+          "quantity": 1,
+          "state": "confirmed",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "sample": null,
+          "revision": null,
+          "finish_alias": null,
+          "unit": null,
+          "quantity": null,
+          "state": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Three known required; confirmed exact zero one, canceled one, missing admin held.",
+      "limitations": [
+        "Fabricated metadata only. No actual personal data, addresses, patron/vendor identity, protected book content, construction/financial/safety guidance or external action."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See held logical keys and unidentified row count.",
+          "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+        }
+      ],
+      "results": [
+        {
+          "key": "SAMP-A/V1",
+          "state": "matched_confirmed_recorded",
+          "expected_quantity": 0,
+          "observed_quantity": 0,
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "SAMP-B/V1",
+          "state": "canceled_recorded",
+          "expected_quantity": 2,
+          "observed_quantity": null,
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "SAMP-C/V1",
+          "state": "held_missing_admin",
+          "expected_quantity": 1,
+          "observed_quantity": null,
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "known_required_count": 3,
+      "assessed_count": 2,
+      "matched_count": 1,
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "optional_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "project": "PROJ-A",
+        "room": "ROOM-A",
+        "revision": "V1",
+        "decorative_only": true,
+        "unit": "count",
+        "expected_selections": [
+          {
+            "requirement_id": "R1",
+            "sample": "SAMP-A",
+            "revision": "V1",
+            "finish_alias": "FIN-A",
+            "unit": "count",
+            "quantity": 0,
+            "required_status": "required",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "sample": "SAMP-B",
+            "revision": "V1",
+            "finish_alias": "FIN-B",
+            "unit": "count",
+            "quantity": 2,
+            "required_status": "required",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "sample": "SAMP-C",
+            "revision": "V1",
+            "finish_alias": "FIN-C",
+            "unit": "count",
+            "quantity": 1,
+            "required_status": "required",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "sample": "SAMP-D",
+            "revision": "V1",
+            "finish_alias": "FIN-D",
+            "unit": "count",
+            "quantity": 1,
+            "required_status": "optional",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "order_observations": [
+          {
+            "observation_id": "O1",
+            "sample": "SAMP-A",
+            "revision": "V1",
+            "finish_alias": "FIN-A",
+            "unit": "count",
+            "quantity": 0,
+            "state": "confirmed",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "sample": "SAMP-B",
+            "revision": "V1",
+            "finish_alias": "FIN-B",
+            "unit": "count",
+            "quantity": 2,
+            "state": "canceled",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "sample": "SAMP-C",
+            "revision": "V1",
+            "finish_alias": "FIN-C",
+            "unit": "count",
+            "quantity": 1,
+            "state": "confirmed",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "sample": null,
+            "revision": "V1",
+            "finish_alias": "FIN-C",
+            "unit": "count",
+            "quantity": 1,
+            "state": "confirmed",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "sample": null,
+            "revision": null,
+            "finish_alias": null,
+            "unit": null,
+            "quantity": null,
+            "state": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Three known required; confirmed exact zero one, canceled one, missing admin held.",
+        "limitations": [
+          "Fabricated metadata only. No actual personal data, addresses, patron/vendor identity, protected book content, construction/financial/safety guidance or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "SAMP-A/V1",
+            "state": "matched_confirmed_recorded",
+            "expected_quantity": 0,
+            "observed_quantity": 0,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "SAMP-B/V1",
+            "state": "canceled_recorded",
+            "expected_quantity": 2,
+            "observed_quantity": null,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "SAMP-C/V1",
+            "state": "held_missing_admin",
+            "expected_quantity": 1,
+            "observed_quantity": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1,
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "optional_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fabricated metadata only. No actual personal data, addresses, patron/vendor identity, protected book content, construction/financial/safety guidance or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "SAMP-A/V1",
+            "state": "matched_confirmed_recorded",
+            "expected_quantity": 0,
+            "observed_quantity": 0,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "SAMP-B/V1",
+            "state": "canceled_recorded",
+            "expected_quantity": 2,
+            "observed_quantity": null,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "SAMP-C/V1",
+            "state": "held_missing_admin",
+            "expected_quantity": 1,
+            "observed_quantity": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1,
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "optional_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Explicit confirmed zero",
+      "expected_behavior": "Qualifies if exact metadata matched.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Canceled vs missing",
+      "expected_behavior": "Explicit canceled known; absent held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate/stale/unknown or quantity/alias mismatch",
+      "expected_behavior": "Hold.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin/partial/blank/optional",
+      "expected_behavior": "Known required held, partial separate, blank ignored; optional outside denominator.",
+      "executed": false
+    }
+  ]
+}

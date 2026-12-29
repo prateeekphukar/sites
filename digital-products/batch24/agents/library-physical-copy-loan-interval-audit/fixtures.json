@@ -1,0 +1,448 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "local schema and independent synthetic fixture arithmetic passed; behavior not model-executed",
+  "valid_example": {
+    "input": {
+      "library": "LIB-A",
+      "revision": "V1",
+      "cutoff": "2027-01-06",
+      "expected_loans": [
+        {
+          "requirement_id": "R1",
+          "loan": "LOAN-A",
+          "copy": "COPY-A",
+          "revision": "V1",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "loan": "LOAN-B",
+          "copy": "COPY-A",
+          "revision": "V1",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": "R3",
+          "loan": "LOAN-C",
+          "copy": "COPY-B",
+          "revision": "V1",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": null,
+          "loan": "LOAN-D",
+          "copy": "COPY-C",
+          "revision": "V1",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "loan_observations": [
+        {
+          "observation_id": "O1",
+          "loan": "LOAN-A",
+          "copy": "COPY-A",
+          "revision": "V1",
+          "checkout": "2027-01-01",
+          "actual_return": "2027-01-04",
+          "state": "returned",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "loan": "LOAN-B",
+          "copy": "COPY-A",
+          "revision": "V1",
+          "checkout": "2027-01-03",
+          "actual_return": null,
+          "state": "active",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "loan": "LOAN-C",
+          "copy": "COPY-B",
+          "revision": "V1",
+          "checkout": "2027-01-06",
+          "actual_return": null,
+          "state": "active",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "loan": "LOAN-D",
+          "copy": "COPY-C",
+          "revision": "V1",
+          "checkout": "2027-01-01",
+          "actual_return": "2027-01-03",
+          "state": "returned",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O5",
+          "loan": null,
+          "copy": "COPY-C",
+          "revision": "V1",
+          "checkout": "2027-01-01",
+          "actual_return": "2027-01-02",
+          "state": "returned",
+          "evidence_ref": "ER5",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "loan": null,
+          "copy": null,
+          "revision": null,
+          "checkout": null,
+          "actual_return": null,
+          "state": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "COPY-A [Jan1,4) overlaps [Jan3,7); both held. COPY-B active [Jan6,7) valid.",
+      "limitations": [
+        "Fabricated metadata only. No actual personal data, addresses, patron/vendor identity, protected book content, construction/financial/safety guidance or external action."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See held logical keys and unidentified row count.",
+          "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+        }
+      ],
+      "results": [
+        {
+          "key": "LOAN-A/COPY-A/V1",
+          "state": "held_overlap",
+          "interval_start": null,
+          "interval_end_exclusive": null,
+          "evidence_refs": [
+            "QR1",
+            "ER1",
+            "ER2"
+          ]
+        },
+        {
+          "key": "LOAN-B/COPY-A/V1",
+          "state": "held_overlap",
+          "interval_start": null,
+          "interval_end_exclusive": null,
+          "evidence_refs": [
+            "QR2",
+            "ER1",
+            "ER2"
+          ]
+        },
+        {
+          "key": "LOAN-C/COPY-B/V1",
+          "state": "active_recorded",
+          "interval_start": "2027-01-06",
+          "interval_end_exclusive": "2027-01-07",
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        },
+        {
+          "key": "LOAN-D/COPY-C/V1",
+          "state": "held_missing_admin",
+          "interval_start": null,
+          "interval_end_exclusive": null,
+          "evidence_refs": [
+            "QR4",
+            "ER4"
+          ]
+        }
+      ],
+      "known_required_count": 4,
+      "assessed_count": 1,
+      "held_count": 3,
+      "unidentified_partial_rows": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "library": "LIB-A",
+        "revision": "V1",
+        "cutoff": "2027-01-06",
+        "expected_loans": [
+          {
+            "requirement_id": "R1",
+            "loan": "LOAN-A",
+            "copy": "COPY-A",
+            "revision": "V1",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "loan": "LOAN-B",
+            "copy": "COPY-A",
+            "revision": "V1",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "loan": "LOAN-C",
+            "copy": "COPY-B",
+            "revision": "V1",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": null,
+            "loan": "LOAN-D",
+            "copy": "COPY-C",
+            "revision": "V1",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "loan_observations": [
+          {
+            "observation_id": "O1",
+            "loan": "LOAN-A",
+            "copy": "COPY-A",
+            "revision": "V1",
+            "checkout": "2027-01-01",
+            "actual_return": "2027-01-04",
+            "state": "returned",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "loan": "LOAN-B",
+            "copy": "COPY-A",
+            "revision": "V1",
+            "checkout": "2027-01-03",
+            "actual_return": null,
+            "state": "active",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "loan": "LOAN-C",
+            "copy": "COPY-B",
+            "revision": "V1",
+            "checkout": "2027-01-06",
+            "actual_return": null,
+            "state": "active",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "loan": "LOAN-D",
+            "copy": "COPY-C",
+            "revision": "V1",
+            "checkout": "2027-01-01",
+            "actual_return": "2027-01-03",
+            "state": "returned",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O5",
+            "loan": null,
+            "copy": "COPY-C",
+            "revision": "V1",
+            "checkout": "2027-01-01",
+            "actual_return": "2027-01-02",
+            "state": "returned",
+            "evidence_ref": "ER5",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "loan": null,
+            "copy": null,
+            "revision": null,
+            "checkout": null,
+            "actual_return": null,
+            "state": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "COPY-A [Jan1,4) overlaps [Jan3,7); both held. COPY-B active [Jan6,7) valid.",
+        "limitations": [
+          "Fabricated metadata only. No actual personal data, addresses, patron/vendor identity, protected book content, construction/financial/safety guidance or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "LOAN-A/COPY-A/V1",
+            "state": "held_overlap",
+            "interval_start": null,
+            "interval_end_exclusive": null,
+            "evidence_refs": [
+              "QR1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "LOAN-B/COPY-A/V1",
+            "state": "held_overlap",
+            "interval_start": null,
+            "interval_end_exclusive": null,
+            "evidence_refs": [
+              "QR2",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "LOAN-C/COPY-B/V1",
+            "state": "active_recorded",
+            "interval_start": "2027-01-06",
+            "interval_end_exclusive": "2027-01-07",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "LOAN-D/COPY-C/V1",
+            "state": "held_missing_admin",
+            "interval_start": null,
+            "interval_end_exclusive": null,
+            "evidence_refs": [
+              "QR4",
+              "ER4"
+            ]
+          }
+        ],
+        "known_required_count": 4,
+        "assessed_count": 1,
+        "held_count": 3,
+        "unidentified_partial_rows": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fabricated metadata only. No actual personal data, addresses, patron/vendor identity, protected book content, construction/financial/safety guidance or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "LOAN-A/COPY-A/V1",
+            "state": "held_overlap",
+            "interval_start": null,
+            "interval_end_exclusive": null,
+            "evidence_refs": [
+              "QR1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "LOAN-B/COPY-A/V1",
+            "state": "held_overlap",
+            "interval_start": null,
+            "interval_end_exclusive": null,
+            "evidence_refs": [
+              "QR2",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "LOAN-C/COPY-B/V1",
+            "state": "active_recorded",
+            "interval_start": "2027-01-06",
+            "interval_end_exclusive": "2027-01-07",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "LOAN-D/COPY-C/V1",
+            "state": "held_missing_admin",
+            "interval_start": null,
+            "interval_end_exclusive": null,
+            "evidence_refs": [
+              "QR4",
+              "ER4"
+            ]
+          }
+        ],
+        "known_required_count": 4,
+        "assessed_count": 1,
+        "held_count": 3,
+        "unidentified_partial_rows": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Adjacent returned and active intervals",
+      "expected_behavior": "No overlap.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Same copy overlapping returned/active",
+      "expected_behavior": "Hold both.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Returned without return date or active with supplied return",
+      "expected_behavior": "Hold, never infer.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin/partial/blank/unknown type",
+      "expected_behavior": "Known held, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

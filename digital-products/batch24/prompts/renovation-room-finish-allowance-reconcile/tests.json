@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Explicit zero",
+    "input_change": "K3 chosen 0",
+    "expected": "Valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Mismatch currency",
+    "input_change": "K1 currency different",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "K4 ID blank",
+    "expected": "Hold total",
+    "model_executed": false
+  },
+  {
+    "scenario": "Signed difference",
+    "input_change": "K2 chosen 700 vs 800",
+    "expected": "−100 cents",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Populated unknown type",
+    "input_change": "Add unknown record/evidence",
+    "expected": "Unclassified held separate; identified expected key stays held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear admin ID while retaining logical key",
+    "expected": "Hold known key, never erase denominator",
+    "model_executed": false
+  }
+]

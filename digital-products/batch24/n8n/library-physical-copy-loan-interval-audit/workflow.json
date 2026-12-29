@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Library physical copy loan interval audit",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0240000-0000-4000-8000-000000000051",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"libraryAlias\": \"LIB-A\",\n    \"recordRevision\": \"R1\",\n    \"localCalendarAlias\": \"LOCAL-A\",\n    \"cutoffDate\": \"2027-01-25\"\n  },\n  \"expectedLoans\": [\n    {\n      \"libraryAlias\": \"LIB-A\",\n      \"recordRevision\": \"R1\",\n      \"localCalendarAlias\": \"LOCAL-A\",\n      \"version\": \"V1\",\n      \"loanKey\": \"A\",\n      \"copyAlias\": \"COPY-A\",\n      \"loanRowId\": \"L-A\",\n      \"requirementRef\": \"REF-A\"\n    },\n    {\n      \"libraryAlias\": \"LIB-A\",\n      \"recordRevision\": \"R1\",\n      \"localCalendarAlias\": \"LOCAL-A\",\n      \"version\": \"V1\",\n      \"loanKey\": \"B\",\n      \"copyAlias\": \"COPY-A\",\n      \"loanRowId\": \"L-B\",\n      \"requirementRef\": \"REF-B\"\n    },\n    {\n      \"libraryAlias\": \"LIB-A\",\n      \"recordRevision\": \"R1\",\n      \"localCalendarAlias\": \"LOCAL-A\",\n      \"version\": \"V1\",\n      \"loanKey\": \"C\",\n      \"copyAlias\": \"COPY-B\",\n      \"loanRowId\": \"L-C\",\n      \"requirementRef\": \"REF-C\"\n    },\n    {\n      \"libraryAlias\": \"LIB-A\",\n      \"recordRevision\": \"R1\",\n      \"localCalendarAlias\": \"LOCAL-A\",\n      \"version\": \"V1\",\n      \"loanKey\": \"D\",\n      \"copyAlias\": \"COPY-B\",\n      \"loanRowId\": \"L-D\",\n      \"requirementRef\": \"REF-D\"\n    },\n    {\n      \"libraryAlias\": \"LIB-A\",\n      \"recordRevision\": \"R1\",\n      \"localCalendarAlias\": \"LOCAL-A\",\n      \"version\": \"V1\",\n      \"loanKey\": \"E\",\n      \"copyAlias\": \"COPY-C\",\n      \"loanRowId\": null,\n      \"requirementRef\": \"REF-E\"\n    },\n    {\n      \"libraryAlias\": \"LIB-A\",\n      \"recordRevision\": \"R1\",\n      \"localCalendarAlias\": \"LOCAL-A\",\n      \"version\": \"V1\",\n      \"loanKey\": \"F\",\n      \"copyAlias\": \"COPY-D\",\n      \"loanRowId\": \"L-F\",\n      \"requirementRef\": \"REF-F\"\n    }\n  ],\n  \"loanRecords\": [\n    {\n      \"libraryAlias\": \"LIB-A\",\n      \"recordRevision\": \"R1\",\n      \"localCalendarAlias\": \"LOCAL-A\",\n      \"version\": \"V1\",\n      \"loanKey\": \"A\",\n      \"copyAlias\": \"COPY-A\",\n      \"checkoutDate\": \"2027-01-01\",\n      \"returnDate\": \"2027-01-10\",\n      \"state\": \"returned\",\n      \"recordId\": \"R-A\",\n      \"evidenceRef\": \"E-A\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"libraryAlias\": \"LIB-A\",\n      \"recordRevision\": \"R1\",\n      \"localCalendarAlias\": \"LOCAL-A\",\n      \"version\": \"V1\",\n      \"loanKey\": \"B\",\n      \"copyAlias\": \"COPY-A\",\n      \"checkoutDate\": \"2027-01-10\",\n      \"returnDate\": null,\n      \"state\": \"active\",\n      \"recordId\": \"R-B\",\n      \"evidenceRef\": \"E-B\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"libraryAlias\": \"LIB-A\",\n      \"recordRevision\": \"R1\",\n      \"localCalendarAlias\": \"LOCAL-A\",\n      \"version\": \"V1\",\n      \"loanKey\": \"C\",\n      \"copyAlias\": \"COPY-B\",\n      \"checkoutDate\": \"2027-01-05\",\n      \"returnDate\": \"2027-01-15\",\n      \"state\": \"returned\",\n      \"recordId\": \"R-C\",\n      \"evidenceRef\": \"E-C\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"libraryAlias\": \"LIB-A\",\n      \"recordRevision\": \"R1\",\n      \"localCalendarAlias\": \"LOCAL-A\",\n      \"version\": \"V1\",\n      \"loanKey\": \"D\",\n      \"copyAlias\": \"COPY-B\",\n      \"checkoutDate\": \"2027-01-14\",\n      \"returnDate\": \"2027-01-20\",\n      \"state\": \"returned\",\n      \"recordId\": \"R-D\",\n      \"evidenceRef\": \"E-D\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"libraryAlias\": \"LIB-A\",\n      \"recordRevision\": \"R1\",\n      \"localCalendarAlias\": \"LOCAL-A\",\n      \"version\": \"V1\",\n      \"loanKey\": \"E\",\n      \"copyAlias\": \"COPY-C\",\n      \"checkoutDate\": \"2027-01-20\",\n      \"returnDate\": null,\n      \"state\": \"active\",\n      \"recordId\": \"R-E\",\n      \"evidenceRef\": \"E-E\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0240000-0000-4000-8000-000000000052",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const inputs=$input.all();if(inputs.length!==1||!inputs[0]?.json||typeof inputs[0].json!=='object'||Array.isArray(inputs[0].json))throw Error('one JSON envelope required');\nconst cfg=inputs[0].json,scope=cfg.scope;\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst obj=v=>v&&typeof v==='object'&&!Array.isArray(v);\nconst key=(...a)=>JSON.stringify(a);\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw Error(k+' must be bounded array');return cfg[k]};\nconst group=(rows,get)=>{let m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1})}}return m};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst unique=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n)};\nconst cutoff=stamp(cfg.cutoff),effective=stamp(scope?.effectiveAt);if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef)||cutoff===null||effective===null||effective>cutoff)throw Error('invalid scope or cutoff');\nconst fresh=v=>{const n=stamp(v);return n!==null&&n>=effective&&n<=cutoff};\nconst exact=(r,s,fields)=>fields.every(k=>id(r[k])&&r[k]===s[k]);\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst classify=(e,o,logical)=>{const em=group(e,logical),om=group(o,logical),unclassified=unlinked([['expected',e,logical],['observed',o,logical]]);for(const [k,rs] of om)if(!em.has(k))unclassified.push({source:'observed',logicalKey:k,rowCount:rs.length,reason:'unknown_key'});return {em,om,unclassified}};\nconst pct=(n,d)=>d===0?null:100*n/d;\nconst finish=(results,unclassified,extra={})=>[{json:{cutoff:new Date(cutoff*60000).toISOString().slice(0,16)+'Z',results,unclassified,unclassifiedHeld:unclassified.length,reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','exact','complete','optional_absent'].includes(r.route)),...extra}}];\nconst reqState=ls=>{const st=new Set(ls.map(({r})=>r.requirement));const v=ls[0].r.requirement;return st.size===1&&['required','optional'].includes(v)?v:'unknown'};\nconst coverage=(rows,unclassified,pred)=>{const req=rows.filter(r=>r.requirement==='required');return rows.some(r=>r.requirement==='unknown')||unclassified.some(r=>r.source==='expected')?null:pct(req.filter(pred).length,req.length)};\nif(!id(scope.libraryAlias)||!id(scope.recordRevision)||!id(scope.localCalendarAlias))throw Error('declared library and local calendar required');\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;const n=stamp(v+'T00:00Z');return n===null?null:n/1440};const asOf=day(scope.cutoffDate);if(asOf===null)throw Error('explicit local cutoff date required');\nconst expected=list('expectedLoans'),observed=list('loanRecords'),logical=r=>id(r.loanKey)?r.loanKey:null;\nconst {em,om,unclassified}=classify(expected,observed,logical),ei=ix(expected,'loanRowId'),oi=ix(observed,'recordId'),oe=ix(observed,'evidenceRef');\nconst scoped=r=>exact(r,scope,['libraryAlias','recordRevision','localCalendarAlias','version']),results=[];\nfor(const [k,ls] of em){const e=ls[0].r,rs=om.get(k)||[];let reason=null,route='held',state=null,a=null,b=null;\nif(ls.length!==1||!scoped(e)||!unique(ei,e,'loanRowId')||!id(e.copyAlias)||!id(e.requirementRef))reason='invalid_expected';\nelse if(rs.length===0){route='missing';reason='missing_loan_record';}\nelse if(rs.length!==1)reason='duplicate_loan_record';\nelse{const r=rs[0].r,x=day(r.checkoutDate),y=day(r.returnDate);\nif(!scoped(r)||r.copyAlias!==e.copyAlias||!unique(oi,r,'recordId')||!unique(oe,r,'evidenceRef')||!fresh(r.observedAt)||x===null||x>asOf||!['active','returned'].includes(r.state)||(r.state==='active'?r.returnDate!==null:y===null||y<x||y>asOf))reason='invalid_loan_interval';\nelse{a=x;b=r.state==='active'?asOf+1:y;state=r.state;route='complete';}}\nresults.push({loanKey:k,copyAlias:e.copyAlias??null,state,checkoutDate:a===null?null:new Date(a*86400000).toISOString().slice(0,10),endExclusive:b===null?null:new Date(b*86400000).toISOString().slice(0,10),route,reason,_a:a,_b:b});}\nconst byCopy=group(results,r=>r.route==='complete'&&r._b>r._a&&id(r.copyAlias)?r.copyAlias:null);\nfor(const [,rs] of byCopy){const sorted=rs.map(x=>x.r).sort((a,b)=>a._a-b._a);let maxEnd=-Infinity,prior=null;for(const r of sorted){if(r._a<maxEnd){r.route='held';r.reason='overlapping_copy_custody';prior.route='held';prior.reason='overlapping_copy_custody';}if(r._b>maxEnd){maxEnd=r._b;prior=r;}}}\nfor(const r of results){r.zeroDateDays=r._a!==null&&r._b===r._a;delete r._a;delete r._b;}\nreturn finish(results,unclassified,{requiredLoans:results.length,coherentCoverage:unclassified.some(r=>r.source==='expected')?null:pct(results.filter(r=>r.route==='complete').length,results.length)});"
+      },
+      "id": "b0240000-0000-4000-8000-000000000053",
+      "name": "Review Library physical copy loan interval audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Library physical copy loan interval audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0241000-0000-4000-8000-000000000005",
+  "tags": []
+}

@@ -1,0 +1,18 @@
+# Peedeefff • Decorative room finish, craft market and private library records
+
+Six original designed XLSX source workbooks, each with 200 prepared Tracker rows, input validation, formula outputs, filters, conditional formatting, readable KPI dashboard and original count charts. Fictional aliases and synthetic evidence only. No real vendor, patron, name, address, actual order/renewal/payment, purchasing, construction/financial/safety guidance or confidential content.
+
+| Workbook | Bounded record scope and example |
+|---|---|
+| Renovation Room Finish Selection Order Reconcile | Nonstructural decorative sample aliases; exact project/room/revision/unit/quantity evidence; confirmed vs canceled/not ordered. 9 known keys, 2 exact confirmed, 1 not ordered, 1 canceled, 5 held. Explicit confirmed zero distinct from missing. No suitability/fit/installation advice. |
+| Renovation Room Finish Allowance Reconcile | Exact declared currency alias and integer cents; user-supplied allowance and chosen amount, complete groups only when explicit count coherent. 9 required keys,4 comparable,5 held; example allowance1000/chosen1200/gap+200 cents; missing or zero/blank difference. No financial recommendation or actual purchase. Group totals stay in Tracker and count-only chart avoids mixed currencies. |
+| Craft Market Booth Session Assignment Audit | One vendor per fictional booth/session, exact expected and observed aliases/evidence, reuse across sessions allowed, competing slots/vendors held. 10 known keys, 2 assigned match, 1 unassigned, 1 withdrawn,6 held. No real layout, crowd safety or vendor decisions. |
+| Craft Market Stock Carryback Reconcile | Explicit event/SKU opening and restock, up to two unique disposition records, observed carryback. Complete/no dispositions affirmation, whole counts, excess held. 10 known keys,2 match,1 mismatch,7 held. Sample 10+2−(3+2)=7; no actual sales or financial advice. |
+| Library Physical Copy Loan Interval Audit | Explicit local-date cutoff, returned half-open [checkout,return), same-day confirmed return is zero-day, active ends cutoff+1; exact physical copy uniqueness/overlap, adjacency allowed. 10 keys,1 returned/1 active/8 held. No actual patrons, titles, loan/fees or library access. |
+| Library Renewal Due Date Chain Audit | One exact synthetic loan record/revision, zero to two ordered attempts, approved must advance, denied/pending new date blank; explicit complete count/affirmation, compare separately reported final due. 10 keys,2 match,1 mismatch,7 held. Calculated final displayed as date serial (format as date if desired). No renewals, fees, policy advice or reminders. |
+
+Work in a private copy and test synthetic inputs first. Preserve formula cells and chart ranges when extending past row 205. Read each Start Here tab for precise bounded field semantics; zero is not blank, missing/unknown proof must stay held, no real-world guarantees.
+
+## QA
+
+`python build_sheets.py` (XlsxWriter), then `python verify_sheets.py` (openpyxl). Rebuilding changes binary metadata; retain exact tested originals. Static QA: 3,800 Tracker formulas, 202 independent authored sample cells, 31 KPIs, 122 chart source/cache checks and explicit axes/anchor bounds. All six [local dashboard previews](previews/) directly rendered and visually inspected. [Native QA](NATIVE-QA.md): six exact private synthetic imports, 19 mutations and restoration; exact renewal source entire 614 formula-value baseline independently compared in actual native Google Sheets. No LibreOffice result or native visual proof. Prioritize factual record checks, not actual operations.

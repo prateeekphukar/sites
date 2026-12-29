@@ -1,0 +1,122 @@
+{
+  "scope": {
+    "event": "EVENT-A",
+    "revision": "V2",
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "K1",
+      "event": "EVENT-A",
+      "revision": "V2",
+      "sku": "K1",
+      "opening": 10,
+      "restock": 2,
+      "carryback": 7,
+      "events_complete": true
+    },
+    {
+      "key": "K2",
+      "event": "EVENT-A",
+      "revision": "V2",
+      "sku": "K2",
+      "opening": 8,
+      "restock": 0,
+      "carryback": 5,
+      "events_complete": true
+    },
+    {
+      "key": "K3",
+      "event": "EVENT-A",
+      "revision": "V2",
+      "sku": "K3",
+      "opening": 0,
+      "restock": 0,
+      "carryback": 0,
+      "events_complete": true
+    },
+    {
+      "key": "K4",
+      "event": "EVENT-A",
+      "revision": "V2",
+      "sku": "K4",
+      "opening": 3,
+      "restock": 0,
+      "carryback": 0,
+      "events_complete": true
+    },
+    {
+      "key": "K5",
+      "event": "EVENT-A",
+      "revision": "V2",
+      "sku": "K5",
+      "opening": 4,
+      "restock": 1,
+      "carryback": 3,
+      "events_complete": true
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "K1",
+      "id": "D1",
+      "ref": "E1",
+      "state": "sold",
+      "count": 4,
+      "event": "EVENT-A",
+      "revision": "V2",
+      "sku": "K1"
+    },
+    {
+      "type": "observation",
+      "key": "K1",
+      "id": "D2",
+      "ref": "E2",
+      "state": "donated",
+      "count": 1,
+      "event": "EVENT-A",
+      "revision": "V2",
+      "sku": "K1"
+    },
+    {
+      "type": "observation",
+      "key": "K2",
+      "id": "D3",
+      "ref": "E3",
+      "state": "damaged",
+      "count": 1,
+      "event": "EVENT-A",
+      "revision": "V2",
+      "sku": "K2"
+    },
+    {
+      "type": "observation",
+      "key": "K4",
+      "id": "D4",
+      "ref": "E4",
+      "state": "other_non_return",
+      "count": 4,
+      "event": "EVENT-A",
+      "revision": "V2",
+      "sku": "K4"
+    },
+    {
+      "type": "observation",
+      "key": "K5",
+      "id": "",
+      "ref": "E5",
+      "state": "sold",
+      "count": 2,
+      "event": "EVENT-A",
+      "revision": "V2",
+      "sku": "K5"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

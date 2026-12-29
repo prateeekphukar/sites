@@ -1,0 +1,40 @@
+{
+  "market": "M1",
+  "revision": "V1",
+  "required": 3,
+  "matched": 2,
+  "coveragePct": 66.67,
+  "rows": [
+    {
+      "session": "SE1",
+      "slot": "SL1",
+      "expectedVendor": "V-A",
+      "state": "assigned",
+      "observedVendor": "V-A",
+      "status": "matched",
+      "reason": null
+    },
+    {
+      "session": "SE1",
+      "slot": "SL2",
+      "expectedVendor": "V-B",
+      "state": "withdrawn",
+      "observedVendor": "V-B",
+      "status": "held",
+      "reason": "not recorded assigned"
+    },
+    {
+      "session": "SE2",
+      "slot": "SL1",
+      "expectedVendor": "V-A",
+      "state": "assigned",
+      "observedVendor": "V-A",
+      "status": "matched",
+      "reason": null
+    }
+  ],
+  "unidentified": [],
+  "extras": [],
+  "unclassifiedHeld": 0,
+  "status": "held"
+}

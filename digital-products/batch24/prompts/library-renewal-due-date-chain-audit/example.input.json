@@ -1,0 +1,166 @@
+{
+  "scope": {
+    "library": "LIB-SYN",
+    "revision": "V2",
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "K1",
+      "opening_due": "2026-12-28",
+      "reported_final_due": "2027-01-04",
+      "attempt_keys": [
+        "A1",
+        "A2"
+      ],
+      "chain_complete": true,
+      "library": "LIB-SYN",
+      "copy": "COPY-K1",
+      "loan": "LOAN-K1",
+      "revision": "V2"
+    },
+    {
+      "key": "K2",
+      "opening_due": "2026-12-28",
+      "reported_final_due": "2027-01-03",
+      "attempt_keys": [
+        "A1"
+      ],
+      "chain_complete": true,
+      "library": "LIB-SYN",
+      "copy": "COPY-K2",
+      "loan": "LOAN-K2",
+      "revision": "V2"
+    },
+    {
+      "key": "K3",
+      "opening_due": "2026-12-28",
+      "reported_final_due": "2026-12-28",
+      "attempt_keys": [],
+      "chain_complete": true,
+      "library": "LIB-SYN",
+      "copy": "COPY-K3",
+      "loan": "LOAN-K3",
+      "revision": "V2"
+    },
+    {
+      "key": "K4",
+      "opening_due": "2026-12-28",
+      "reported_final_due": "2027-01-04",
+      "attempt_keys": [
+        "A1",
+        "A2"
+      ],
+      "chain_complete": true,
+      "library": "LIB-SYN",
+      "copy": "COPY-K4",
+      "loan": "LOAN-K4",
+      "revision": "V2"
+    },
+    {
+      "key": "K5",
+      "opening_due": "2026-12-28",
+      "reported_final_due": "2027-01-04",
+      "attempt_keys": [
+        "A1"
+      ],
+      "chain_complete": true,
+      "library": "LIB-SYN",
+      "copy": "COPY-K5",
+      "loan": "LOAN-K5",
+      "revision": "V2"
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "K1",
+      "id": "O1",
+      "ref": "E1",
+      "attempt": "A1",
+      "state": "approved",
+      "prior_due": "2026-12-28",
+      "new_due": "2027-01-04",
+      "library": "LIB-SYN",
+      "copy": "COPY-K1",
+      "loan": "LOAN-K1",
+      "revision": "V2"
+    },
+    {
+      "type": "observation",
+      "key": "K1",
+      "id": "O2",
+      "ref": "E2",
+      "attempt": "A2",
+      "state": "denied",
+      "prior_due": "2027-01-04",
+      "new_due": null,
+      "library": "LIB-SYN",
+      "copy": "COPY-K1",
+      "loan": "LOAN-K1",
+      "revision": "V2"
+    },
+    {
+      "type": "observation",
+      "key": "K2",
+      "id": "O3",
+      "ref": "E3",
+      "attempt": "A1",
+      "state": "approved",
+      "prior_due": "2026-12-28",
+      "new_due": "2027-01-04",
+      "library": "LIB-SYN",
+      "copy": "COPY-K2",
+      "loan": "LOAN-K2",
+      "revision": "V2"
+    },
+    {
+      "type": "observation",
+      "key": "K4",
+      "id": "O4",
+      "ref": "E4",
+      "attempt": "A1",
+      "state": "approved",
+      "prior_due": "2026-12-28",
+      "new_due": "2027-01-04",
+      "library": "LIB-SYN",
+      "copy": "COPY-K4",
+      "loan": "LOAN-K4",
+      "revision": "V2"
+    },
+    {
+      "type": "observation",
+      "key": "K4",
+      "id": "O5",
+      "ref": "E5",
+      "attempt": "A2",
+      "state": "pending",
+      "prior_due": "2026-12-28",
+      "new_due": null,
+      "library": "LIB-SYN",
+      "copy": "COPY-K4",
+      "loan": "LOAN-K4",
+      "revision": "V2"
+    },
+    {
+      "type": "observation",
+      "key": "K5",
+      "id": "",
+      "ref": "E6",
+      "attempt": "A1",
+      "state": "approved",
+      "prior_due": "2026-12-28",
+      "new_due": "2027-01-04",
+      "library": "LIB-SYN",
+      "copy": "COPY-K5",
+      "loan": "LOAN-K5",
+      "revision": "V2"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

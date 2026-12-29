@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Same-session vendor reuse",
+    "input_change": "K2/K3 VENDOR-B AM",
+    "expected": "Hold both",
+    "model_executed": false
+  },
+  {
+    "scenario": "Different session",
+    "input_change": "K1/K4 VENDOR-A",
+    "expected": "Valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "K5 ID blank",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate slot",
+    "input_change": "Add K2 duplicate slot AM/S2",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Populated unknown type",
+    "input_change": "Add unknown record/evidence",
+    "expected": "Unclassified held separate; identified expected key stays held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear admin ID while retaining logical key",
+    "expected": "Hold known key, never erase denominator",
+    "model_executed": false
+  }
+]

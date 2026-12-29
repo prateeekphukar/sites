@@ -1,0 +1,67 @@
+{
+  "market": "M1",
+  "revision": "V1",
+  "expected": [
+    {
+      "type": "expected",
+      "id": "E1",
+      "evidence": "E1",
+      "revision": "V1",
+      "market": "M1",
+      "sku": "SKU-A",
+      "opening": 10,
+      "restock": 2,
+      "closing": 7,
+      "completeLog": true,
+      "zeroDispositions": false
+    },
+    {
+      "type": "expected",
+      "id": "E2",
+      "evidence": "E2",
+      "revision": "V1",
+      "market": "M1",
+      "sku": "SKU-B",
+      "opening": 0,
+      "restock": 0,
+      "closing": 0,
+      "completeLog": true,
+      "zeroDispositions": true
+    }
+  ],
+  "events": [
+    {
+      "type": "event",
+      "id": "O1",
+      "evidence": "O1",
+      "revision": "V1",
+      "market": "M1",
+      "sku": "SKU-A",
+      "event": "EV1",
+      "state": "sold",
+      "count": 4
+    },
+    {
+      "type": "event",
+      "id": "O2",
+      "evidence": "O2",
+      "revision": "V1",
+      "market": "M1",
+      "sku": "SKU-A",
+      "event": "EV2",
+      "state": "other",
+      "count": 1
+    },
+    {
+      "type": "event",
+      "id": "O3",
+      "evidence": "O3",
+      "revision": "V1",
+      "market": "M1",
+      "sku": "SKU-A",
+      "event": "EV3",
+      "state": "donated",
+      "count": 0
+    }
+  ]
+}

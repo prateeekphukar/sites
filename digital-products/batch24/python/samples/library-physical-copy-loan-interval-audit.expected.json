@@ -1,0 +1,92 @@
+{
+  "all_aligned": false,
+  "copies": [
+    {
+      "copy_alias": "COPY1",
+      "coverage": "1.000000",
+      "library": "LIB1",
+      "loans": [
+        {
+          "interval_end_exclusive": "2026-12-05",
+          "interval_start": "2026-12-01",
+          "loan_id": "L1",
+          "state": "returned",
+          "status": "recorded_returned"
+        },
+        {
+          "interval_end_exclusive": "2027-01-01",
+          "interval_start": "2026-12-05",
+          "loan_id": "L2",
+          "state": "active",
+          "status": "recorded_active"
+        }
+      ],
+      "local_cutoff_date": "2026-12-31",
+      "overlap_pairs": [],
+      "recorded_intervals": 2,
+      "required_loans": 2,
+      "status": "documented_intervals"
+    },
+    {
+      "copy_alias": "COPY2",
+      "coverage": "0.000000",
+      "library": "LIB1",
+      "loans": [
+        {
+          "interval_end_exclusive": null,
+          "interval_start": null,
+          "loan_id": "L3",
+          "state": null,
+          "status": "hold_overlapping_loan"
+        },
+        {
+          "interval_end_exclusive": null,
+          "interval_start": null,
+          "loan_id": "L4",
+          "state": null,
+          "status": "hold_overlapping_loan"
+        }
+      ],
+      "local_cutoff_date": "2026-12-31",
+      "overlap_pairs": [
+        [
+          "L3",
+          "L4"
+        ]
+      ],
+      "recorded_intervals": 0,
+      "required_loans": 2,
+      "status": "hold_incomplete_or_overlap"
+    },
+    {
+      "copy_alias": "COPY3",
+      "coverage": "0.500000",
+      "library": "LIB1",
+      "loans": [
+        {
+          "interval_end_exclusive": "2026-12-07",
+          "interval_start": "2026-12-07",
+          "loan_id": "L5",
+          "state": "returned",
+          "status": "recorded_returned"
+        },
+        {
+          "interval_end_exclusive": null,
+          "interval_start": null,
+          "loan_id": "L6",
+          "state": null,
+          "status": "hold_invalid"
+        }
+      ],
+      "local_cutoff_date": "2026-12-31",
+      "overlap_pairs": [],
+      "recorded_intervals": 1,
+      "required_loans": 2,
+      "status": "hold_incomplete_or_overlap"
+    }
+  ],
+  "counts": {
+    "documented_intervals": 1,
+    "hold_incomplete_or_overlap": 2
+  }
+}

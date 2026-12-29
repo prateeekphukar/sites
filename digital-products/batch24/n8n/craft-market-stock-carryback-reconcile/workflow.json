@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Craft market stock carryback reconcile",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0240000-0000-4000-8000-000000000041",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"eventAlias\": \"EVENT-A\",\n    \"eventRevision\": \"R1\"\n  },\n  \"stockLines\": [\n    {\n      \"eventAlias\": \"EVENT-A\",\n      \"eventRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"skuAlias\": \"SKU-A\",\n      \"opening\": 10,\n      \"restock\": 5,\n      \"carryback\": 5,\n      \"noDispositionsAffirmed\": false,\n      \"eventLogComplete\": true,\n      \"lineRowId\": \"L-SKU-A\",\n      \"balanceRef\": \"REF-SKU-A\"\n    },\n    {\n      \"eventAlias\": \"EVENT-A\",\n      \"eventRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"skuAlias\": \"SKU-B\",\n      \"opening\": 6,\n      \"restock\": 0,\n      \"carryback\": 5,\n      \"noDispositionsAffirmed\": false,\n      \"eventLogComplete\": true,\n      \"lineRowId\": \"L-SKU-B\",\n      \"balanceRef\": \"REF-SKU-B\"\n    },\n    {\n      \"eventAlias\": \"EVENT-A\",\n      \"eventRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"skuAlias\": \"SKU-C\",\n      \"opening\": 0,\n      \"restock\": 0,\n      \"carryback\": 0,\n      \"noDispositionsAffirmed\": true,\n      \"eventLogComplete\": true,\n      \"lineRowId\": \"L-SKU-C\",\n      \"balanceRef\": \"REF-SKU-C\"\n    },\n    {\n      \"eventAlias\": \"EVENT-A\",\n      \"eventRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"skuAlias\": \"SKU-D\",\n      \"opening\": 2,\n      \"restock\": 0,\n      \"carryback\": 0,\n      \"noDispositionsAffirmed\": false,\n      \"eventLogComplete\": true,\n      \"lineRowId\": \"L-SKU-D\",\n      \"balanceRef\": \"REF-SKU-D\"\n    },\n    {\n      \"eventAlias\": \"EVENT-A\",\n      \"eventRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"skuAlias\": \"SKU-E\",\n      \"opening\": 1,\n      \"restock\": 0,\n      \"carryback\": 1,\n      \"noDispositionsAffirmed\": false,\n      \"eventLogComplete\": true,\n      \"lineRowId\": \"L-SKU-E\",\n      \"balanceRef\": \"REF-SKU-E\"\n    }\n  ],\n  \"dispositions\": [\n    {\n      \"eventAlias\": \"EVENT-A\",\n      \"eventRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"skuAlias\": \"SKU-A\",\n      \"quantity\": 7,\n      \"kind\": \"sold\",\n      \"dispositionId\": \"1\",\n      \"evidenceRef\": \"E-1\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"eventAlias\": \"EVENT-A\",\n      \"eventRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"skuAlias\": \"SKU-A\",\n      \"quantity\": 3,\n      \"kind\": \"donated\",\n      \"dispositionId\": \"2\",\n      \"evidenceRef\": \"E-2\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"eventAlias\": \"EVENT-A\",\n      \"eventRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"skuAlias\": \"SKU-B\",\n      \"quantity\": 2,\n      \"kind\": \"damaged\",\n      \"dispositionId\": \"3\",\n      \"evidenceRef\": \"E-3\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"eventAlias\": \"EVENT-A\",\n      \"eventRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"skuAlias\": \"SKU-D\",\n      \"quantity\": 3,\n      \"kind\": \"other_non_return\",\n      \"dispositionId\": \"4\",\n      \"evidenceRef\": \"E-4\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0240000-0000-4000-8000-000000000042",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const inputs=$input.all();if(inputs.length!==1||!inputs[0]?.json||typeof inputs[0].json!=='object'||Array.isArray(inputs[0].json))throw Error('one JSON envelope required');\nconst cfg=inputs[0].json,scope=cfg.scope;\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst obj=v=>v&&typeof v==='object'&&!Array.isArray(v);\nconst key=(...a)=>JSON.stringify(a);\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw Error(k+' must be bounded array');return cfg[k]};\nconst group=(rows,get)=>{let m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1})}}return m};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst unique=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n)};\nconst cutoff=stamp(cfg.cutoff),effective=stamp(scope?.effectiveAt);if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef)||cutoff===null||effective===null||effective>cutoff)throw Error('invalid scope or cutoff');\nconst fresh=v=>{const n=stamp(v);return n!==null&&n>=effective&&n<=cutoff};\nconst exact=(r,s,fields)=>fields.every(k=>id(r[k])&&r[k]===s[k]);\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst classify=(e,o,logical)=>{const em=group(e,logical),om=group(o,logical),unclassified=unlinked([['expected',e,logical],['observed',o,logical]]);for(const [k,rs] of om)if(!em.has(k))unclassified.push({source:'observed',logicalKey:k,rowCount:rs.length,reason:'unknown_key'});return {em,om,unclassified}};\nconst pct=(n,d)=>d===0?null:100*n/d;\nconst finish=(results,unclassified,extra={})=>[{json:{cutoff:new Date(cutoff*60000).toISOString().slice(0,16)+'Z',results,unclassified,unclassifiedHeld:unclassified.length,reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','exact','complete','optional_absent'].includes(r.route)),...extra}}];\nconst reqState=ls=>{const st=new Set(ls.map(({r})=>r.requirement));const v=ls[0].r.requirement;return st.size===1&&['required','optional'].includes(v)?v:'unknown'};\nconst coverage=(rows,unclassified,pred)=>{const req=rows.filter(r=>r.requirement==='required');return rows.some(r=>r.requirement==='unknown')||unclassified.some(r=>r.source==='expected')?null:pct(req.filter(pred).length,req.length)};\nif(!id(scope.eventAlias)||!id(scope.eventRevision))throw Error('declared event revision required');\nconst expected=list('stockLines'),observed=list('dispositions'),logical=r=>id(r.skuAlias)?r.skuAlias:null;\nconst {em,om,unclassified}=classify(expected,observed,logical),ei=ix(expected,'lineRowId'),oi=ix(observed,'dispositionId'),oe=ix(observed,'evidenceRef');\nconst scoped=r=>exact(r,scope,['eventAlias','eventRevision','version']),results=[];\nfor(const [k,ls] of em){const e=ls[0].r,rs=om.get(k)||[];let reason=null,used=0;\nif(ls.length!==1||!scoped(e)||!unique(ei,e,'lineRowId')||!id(e.balanceRef)||!integer(e.opening)||!integer(e.restock)||!integer(e.carryback)||e.eventLogComplete!==true||typeof e.noDispositionsAffirmed!=='boolean')reason='invalid_stock_line_or_completeness';\nelse{if((rs.length===0&&!e.noDispositionsAffirmed)||(rs.length>0&&e.noDispositionsAffirmed))reason='contradictory_empty_affirmation';\nfor(const {r} of rs){if(!scoped(r)||!unique(oi,r,'dispositionId')||!unique(oe,r,'evidenceRef')||!fresh(r.observedAt)||!['sold','donated','damaged','other_non_return'].includes(r.kind)||!integer(r.quantity)){reason='invalid_disposition';continue;}used+=r.quantity;}}\nif(!reason&&unclassified.some(r=>r.source==='observed'&&r.reason==='unlinked_record'))reason='unlinked_disposition_scope';\nif(!reason&&used>e.opening+e.restock)reason='excess_dispositions';\nconst calc=reason?null:e.opening+e.restock-used,diff=calc===null?null:calc-e.carryback;\nresults.push({skuAlias:k,opening:integer(e.opening)?e.opening:null,restock:integer(e.restock)?e.restock:null,recordedCarryback:integer(e.carryback)?e.carryback:null,recognizedDispositionCount:reason?null:used,calculatedCarryback:calc,difference:diff,route:reason?'held':diff===0?'exact':'mismatch',reason});}\nreturn finish(results,unclassified);"
+      },
+      "id": "b0240000-0000-4000-8000-000000000043",
+      "name": "Review Craft market stock carryback reconcile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Craft market stock carryback reconcile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0241000-0000-4000-8000-000000000004",
+  "tags": []
+}

@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Library Renewal Due Date Chain Audit Input",
+  "type": "object",
+  "properties": {
+    "library": {
+      "type": "string",
+      "minLength": 1
+    },
+    "copy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "loan": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "opening_due": {
+      "type": "string",
+      "format": "date"
+    },
+    "reported_final_due": {
+      "type": "string",
+      "format": "date"
+    },
+    "complete_chain": {
+      "type": "boolean"
+    },
+    "no_renewals_affirmed": {
+      "type": "boolean"
+    },
+    "expected_attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "attempt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "ordinal": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "requirement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "requirement_id",
+          "attempt",
+          "revision",
+          "ordinal",
+          "requirement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "renewal_observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "observation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "attempt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "ordinal": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "prior_due": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "new_due": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "observation_id",
+          "attempt",
+          "revision",
+          "ordinal",
+          "state",
+          "prior_due",
+          "new_due",
+          "evidence_ref",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "library",
+    "copy",
+    "loan",
+    "revision",
+    "opening_due",
+    "reported_final_due",
+    "complete_chain",
+    "no_renewals_affirmed",
+    "expected_attempts",
+    "renewal_observations"
+  ],
+  "additionalProperties": false
+}

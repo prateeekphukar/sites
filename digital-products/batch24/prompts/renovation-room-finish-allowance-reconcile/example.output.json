@@ -1,0 +1,66 @@
+{
+  "scope": "Supplied synthetic evidence review only",
+  "results": [
+    {
+      "key": "K1",
+      "status": "mismatch",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Chosen−allowance +100 cents",
+      "allowance_cents": 1000,
+      "chosen_cents": 1100,
+      "difference_cents": 100
+    },
+    {
+      "key": "K2",
+      "status": "mismatch",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Chosen−allowance −100 cents",
+      "allowance_cents": 800,
+      "chosen_cents": 700,
+      "difference_cents": -100
+    },
+    {
+      "key": "K3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Explicit zero equals zero",
+      "allowance_cents": 0,
+      "chosen_cents": 0,
+      "difference_cents": 0
+    },
+    {
+      "key": "K4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Missing observation ID; total incomplete",
+      "allowance_cents": 500,
+      "chosen_cents": null,
+      "difference_cents": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 1,
+    "held_or_mismatch": 3,
+    "unclassified": 1,
+    "valid_lines": 3,
+    "declared_group_allowance_cents": 2300,
+    "chosen_group_cents": null,
+    "group_difference_cents": null
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "No independent verification of real-world records or outcomes; unresolved records remain held."
+  ],
+  "external_action_taken": false
+}

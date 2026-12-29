@@ -1,0 +1,99 @@
+{
+  "scope": "Supplied synthetic evidence review only",
+  "results": [
+    {
+      "key": "L1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Returned interval adjacent to active L2",
+      "recorded_state": "returned",
+      "interval_start": "2026-12-20",
+      "interval_end_exclusive": "2026-12-23",
+      "conflicting_keys": []
+    },
+    {
+      "key": "L2",
+      "status": "verified",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Explicit active through cutoff+1 day",
+      "recorded_state": "active",
+      "interval_start": "2026-12-23",
+      "interval_end_exclusive": "2026-12-30",
+      "conflicting_keys": []
+    },
+    {
+      "key": "L3",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "COPY-B overlapping actual record dates",
+      "recorded_state": "returned",
+      "interval_start": "2026-12-20",
+      "interval_end_exclusive": "2026-12-25",
+      "conflicting_keys": [
+        "L4"
+      ]
+    },
+    {
+      "key": "L4",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "COPY-B overlapping actual record dates",
+      "recorded_state": "returned",
+      "interval_start": "2026-12-24",
+      "interval_end_exclusive": "2026-12-28",
+      "conflicting_keys": [
+        "L3"
+      ]
+    },
+    {
+      "key": "L5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Missing observation admin ID",
+      "recorded_state": null,
+      "interval_start": null,
+      "interval_end_exclusive": null,
+      "conflicting_keys": []
+    },
+    {
+      "key": "L6",
+      "status": "hold",
+      "refs": [
+        "E6"
+      ],
+      "reason": "Returned asserted but actual return date absent",
+      "recorded_state": null,
+      "interval_start": null,
+      "interval_end_exclusive": null,
+      "conflicting_keys": []
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 6,
+    "verified": 2,
+    "held_or_mismatch": 4,
+    "unclassified": 1,
+    "valid_interval_records": 4,
+    "conflicting_loans": 2,
+    "verified_loans": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "No independent verification of real-world records or outcomes; unresolved records remain held."
+  ],
+  "external_action_taken": false
+}
