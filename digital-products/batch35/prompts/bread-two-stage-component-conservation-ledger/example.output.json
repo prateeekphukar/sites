@@ -1,0 +1,62 @@
+{
+  "scope": "Supplied fictional mass arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Stage1 130/90 then derived stage2 110/110, both exact.",
+      "stage1_F": 130,
+      "stage1_W": 90,
+      "stage2_F": 110,
+      "stage2_W": 110,
+      "stage1_match": true,
+      "stage2_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Stage1 claim120/100 wrong, stage2 derived from130/90 still110/110; terminal match insufficient.",
+      "stage1_F": 130,
+      "stage1_W": 90,
+      "stage2_F": 110,
+      "stage2_W": 110,
+      "stage1_match": false,
+      "stage2_match": true
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Stage2 removes140 flour but derived prior130; over-removal invalid, no terminal.",
+      "stage1_F": 130,
+      "stage1_W": 90,
+      "stage2_F": null,
+      "stage2_W": null,
+      "stage1_match": true,
+      "stage2_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "complete_ledgers": 2,
+    "both_stage_matches": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic mass algebra only, not an actual recipe, preparation or feeding schedule, food safety/health or purchasing advice."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,76 @@
+{
+  "scope": "Supplied fictional mass arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Full class targets150/350; subtract starter100/50 gives50/300, total350.",
+      "target_A": 150,
+      "target_B": 350,
+      "fresh_A": 50,
+      "fresh_B": 300,
+      "fresh_total": 350,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Claims sum350 but apply percentage to fresh-only pool and mismatch50/300.",
+      "target_A": 150,
+      "target_B": 350,
+      "fresh_A": 50,
+      "fresh_B": 300,
+      "fresh_total": 350,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Starter A160 exceeds target150; negative residual\u221210 invalid, no clamping.",
+      "target_A": 150,
+      "target_B": 350,
+      "fresh_A": -10,
+      "fresh_B": 300,
+      "fresh_total": null,
+      "claims_match": null
+    },
+    {
+      "key": "G4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Correct fresh A/B but independently recorded fresh total349 differs from derived350; hold stale total.",
+      "target_A": 150,
+      "target_B": 350,
+      "fresh_A": 50,
+      "fresh_B": 300,
+      "fresh_total": 350,
+      "claims_match": false
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 1,
+    "held": 3,
+    "unclassified": 1,
+    "valid_residual_groups": 3,
+    "exact_claims": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic mass algebra only, not an actual recipe, preparation or feeding schedule, food safety/health or purchasing advice."
+  ],
+  "external_action_taken": false
+}

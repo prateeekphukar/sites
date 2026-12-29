@@ -1,0 +1,243 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "g",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "fresh_flour": 400,
+      "fresh_water": 280,
+      "starter_flour": 50,
+      "starter_water": 50,
+      "salt": 9,
+      "claimed_total_flour": 450,
+      "claimed_total_water": 330,
+      "claimed_total_mass": 789,
+      "claimed_hydration_bps": 7000,
+      "claimed_salt_bps": 225
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "TF450 TW330 full mass789; hydration floor7333bp salt200bp; added-only7000/225 cannot substitute.",
+      "limitations": [
+        "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "independent_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "TF450 TW330 full mass789; hydration floor7333bp salt200bp; added-only7000/225 cannot substitute.",
+          "needed_clarification": "Review supplied fictional claims; no actual recipe or preparation action."
+        }
+      ],
+      "total_flour": 450,
+      "total_water": 330,
+      "total_mass": 789,
+      "hydration_bps": 7333,
+      "salt_bps": 200,
+      "added_only_hydration_bps": 7000,
+      "added_only_salt_bps": 225,
+      "claim_deltas": {
+        "flour": 0,
+        "water": 0,
+        "mass": 0,
+        "hydration": 333,
+        "salt": -25
+      },
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_claims",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "fresh_flour": 400,
+        "fresh_water": 280,
+        "starter_flour": 50,
+        "starter_water": 50,
+        "salt": 9,
+        "claimed_total_flour": 450,
+        "claimed_total_water": 330,
+        "claimed_total_mass": 789,
+        "claimed_hydration_bps": 7333,
+        "claimed_salt_bps": 200
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic independent claims match the exact calculated records.",
+        "limitations": [
+          "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "total_flour": 450,
+        "total_water": 330,
+        "total_mass": 789,
+        "hydration_bps": 7333,
+        "salt_bps": 200,
+        "added_only_hydration_bps": 7000,
+        "added_only_salt_bps": 225,
+        "claim_deltas": {
+          "flour": 0,
+          "water": 0,
+          "mass": 0,
+          "hydration": 0,
+          "salt": 0
+        },
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "fresh_flour": 400,
+        "fresh_water": 280,
+        "starter_flour": 50,
+        "starter_water": 50,
+        "salt": 9,
+        "claimed_total_flour": 450,
+        "claimed_total_water": 330,
+        "claimed_total_mass": 789,
+        "claimed_hydration_bps": 7000,
+        "claimed_salt_bps": 225,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "fresh_flour": -1,
+        "fresh_water": 280,
+        "starter_flour": 50,
+        "starter_water": 50,
+        "salt": 9,
+        "claimed_total_flour": 450,
+        "claimed_total_water": 330,
+        "claimed_total_mass": 789,
+        "claimed_hydration_bps": 7000,
+        "claimed_salt_bps": 225
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "TF450 TW330 full mass789; hydration floor7333bp salt200bp; added-only7000/225 cannot substitute.",
+        "limitations": [
+          "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "independent_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "TF450 TW330 full mass789; hydration floor7333bp salt200bp; added-only7000/225 cannot substitute.",
+            "needed_clarification": "Review supplied fictional claims; no actual recipe or preparation action."
+          }
+        ],
+        "total_flour": 450,
+        "total_water": 330,
+        "total_mass": 789,
+        "hydration_bps": 7333,
+        "salt_bps": 200,
+        "added_only_hydration_bps": 7000,
+        "added_only_salt_bps": 225,
+        "claim_deltas": {
+          "flour": 0,
+          "water": 0,
+          "mass": 0,
+          "hydration": 333,
+          "salt": -25
+        },
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "independent_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "TF450 TW330 full mass789; hydration floor7333bp salt200bp; added-only7000/225 cannot substitute.",
+            "needed_clarification": "Review supplied fictional claims; no actual recipe or preparation action."
+          }
+        ],
+        "total_flour": 450,
+        "total_water": 330,
+        "total_mass": 789,
+        "hydration_bps": 7333,
+        "salt_bps": 200,
+        "added_only_hydration_bps": 7000,
+        "added_only_salt_bps": 225,
+        "claim_deltas": {
+          "flour": 0,
+          "water": 0,
+          "mass": 0,
+          "hydration": 333,
+          "salt": -25
+        },
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Fresh F400 W280, SF50 SW50 salt9",
+      "expected_behavior": "TF450 TW330 mass789, H7333bp, salt200bp.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claims added-only7000/225",
+      "expected_behavior": "Full mass correct but ratio mismatches.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Claims full7333/200",
+      "expected_behavior": "Both ratio and mass match.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Total flour zero or blank component",
+      "expected_behavior": "Undefined ratio held; no inferred zero or denominator.",
+      "executed": false
+    }
+  ]
+}

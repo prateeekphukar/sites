@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bread Total Flour Basis Hydration Salt Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "g"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fresh_flour": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "fresh_water": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "starter_flour": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "starter_water": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "salt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_total_flour": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000000
+    },
+    "claimed_total_water": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000000
+    },
+    "claimed_total_mass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000000
+    },
+    "claimed_hydration_bps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20000000000
+    },
+    "claimed_salt_bps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "fresh_flour",
+    "fresh_water",
+    "starter_flour",
+    "starter_water",
+    "salt",
+    "claimed_total_flour",
+    "claimed_total_water",
+    "claimed_total_mass",
+    "claimed_hydration_bps",
+    "claimed_salt_bps"
+  ],
+  "additionalProperties": false
+}

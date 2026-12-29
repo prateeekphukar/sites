@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old total-only counterexample",
+    "input_change": "G2 60/90/100 sum250 but ratio1:2:2",
+    "expected": "Expected50/100/100, hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact closure",
+    "input_change": "250 1:2:2 use180 reserve50",
+    "expected": "Components50/100/100 leftover20",
+    "model_executed": false
+  },
+  {
+    "scenario": "Fractional allocation",
+    "input_change": "T251",
+    "expected": "Hold exact integer rule",
+    "model_executed": false
+  },
+  {
+    "scenario": "Overallocated reserve",
+    "input_change": "Use210 reserve50 >250",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero leftover",
+    "input_change": "Use200 reserve50",
+    "expected": "Exact0 valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record with evidence",
+    "expected": "Unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining required key",
+    "expected": "Hold known group, no denominator drop",
+    "model_executed": false
+  }
+]

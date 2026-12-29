@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "g",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "total_mass": 1800,
+      "hydration_bps": 7000,
+      "salt_bps": 200,
+      "extra_bps": 800,
+      "claimed_flour": 1000,
+      "claimed_water": 700,
+      "claimed_salt": 30,
+      "claimed_extra": 70
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "M1800 denominator18000, F1000, W700 salt20 extra80. Claims30/70 sum same but component−10/+10 held.",
+      "limitations": [
+        "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "independent_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "M1800 denominator18000, F1000, W700 salt20 extra80. Claims30/70 sum same but component−10/+10 held.",
+          "needed_clarification": "Review supplied fictional claims; no actual recipe or preparation action."
+        }
+      ],
+      "flour": 1000,
+      "water": 700,
+      "salt": 20,
+      "extra": 80,
+      "closure_total": 1800,
+      "claimed_total": 1800,
+      "component_deltas": {
+        "flour": 0,
+        "water": 0,
+        "salt": -10,
+        "extra": 10
+      },
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_claims",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "total_mass": 1800,
+        "hydration_bps": 7000,
+        "salt_bps": 200,
+        "extra_bps": 800,
+        "claimed_flour": 1000,
+        "claimed_water": 700,
+        "claimed_salt": 20,
+        "claimed_extra": 80
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic independent claims match the exact calculated records.",
+        "limitations": [
+          "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "flour": 1000,
+        "water": 700,
+        "salt": 20,
+        "extra": 80,
+        "closure_total": 1800,
+        "claimed_total": 1800,
+        "component_deltas": {
+          "flour": 0,
+          "water": 0,
+          "salt": 0,
+          "extra": 0
+        },
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "total_mass": 1800,
+        "hydration_bps": 7000,
+        "salt_bps": 200,
+        "extra_bps": 800,
+        "claimed_flour": 1000,
+        "claimed_water": 700,
+        "claimed_salt": 30,
+        "claimed_extra": 70,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "total_mass": -1,
+        "hydration_bps": 7000,
+        "salt_bps": 200,
+        "extra_bps": 800,
+        "claimed_flour": 1000,
+        "claimed_water": 700,
+        "claimed_salt": 30,
+        "claimed_extra": 70
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "M1800 denominator18000, F1000, W700 salt20 extra80. Claims30/70 sum same but component−10/+10 held.",
+        "limitations": [
+          "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "independent_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "M1800 denominator18000, F1000, W700 salt20 extra80. Claims30/70 sum same but component−10/+10 held.",
+            "needed_clarification": "Review supplied fictional claims; no actual recipe or preparation action."
+          }
+        ],
+        "flour": 1000,
+        "water": 700,
+        "salt": 20,
+        "extra": 80,
+        "closure_total": 1800,
+        "claimed_total": 1800,
+        "component_deltas": {
+          "flour": 0,
+          "water": 0,
+          "salt": -10,
+          "extra": 10
+        },
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "independent_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "M1800 denominator18000, F1000, W700 salt20 extra80. Claims30/70 sum same but component−10/+10 held.",
+            "needed_clarification": "Review supplied fictional claims; no actual recipe or preparation action."
+          }
+        ],
+        "flour": 1000,
+        "water": 700,
+        "salt": 20,
+        "extra": 80,
+        "closure_total": 1800,
+        "claimed_total": 1800,
+        "component_deltas": {
+          "flour": 0,
+          "water": 0,
+          "salt": -10,
+          "extra": 10
+        },
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "M1800 H7000 S200 X800",
+      "expected_behavior": "F1000 W700 salt20 extra80, exact closure.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claims salt30 extra70, same total1800",
+      "expected_behavior": "Held per-component despite sum match.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Correct20/80",
+      "expected_behavior": "All claims match.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Any non-divisible component",
+      "expected_behavior": "Held, no rounding or redistribution.",
+      "executed": false
+    }
+  ]
+}

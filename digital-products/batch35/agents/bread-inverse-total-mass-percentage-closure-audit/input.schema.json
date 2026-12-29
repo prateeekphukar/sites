@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bread Inverse Total Mass Percentage Closure Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "g"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "total_mass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "hydration_bps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "salt_bps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "extra_bps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_flour": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_water": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_salt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_extra": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "total_mass",
+    "hydration_bps",
+    "salt_bps",
+    "extra_bps",
+    "claimed_flour",
+    "claimed_water",
+    "claimed_salt",
+    "claimed_extra"
+  ],
+  "additionalProperties": false
+}

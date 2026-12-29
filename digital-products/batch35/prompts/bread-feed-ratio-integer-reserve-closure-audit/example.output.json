@@ -1,0 +1,77 @@
+{
+  "scope": "Supplied fictional mass arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "250 partition 50/100/100 exact, use180 reserve50 leftover20.",
+      "components": [
+        50,
+        100,
+        100
+      ],
+      "leftover": 20,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Claims sum250 but ratio wrong60/90/100; exact50/100/100.",
+      "components": [
+        50,
+        100,
+        100
+      ],
+      "leftover": 20,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "251 not divisible into integer components at ratio1:2:2, no rounding.",
+      "components": [],
+      "leftover": null,
+      "claims_match": null
+    },
+    {
+      "key": "G4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Use+reserve260 exceeds total250; invalid closure.",
+      "components": [
+        50,
+        100,
+        100
+      ],
+      "leftover": null,
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 1,
+    "held": 3,
+    "unclassified": 1,
+    "integral_ratio_groups": 3,
+    "valid_closure_groups": 2,
+    "exact_claims": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic mass algebra only, not an actual recipe, preparation or feeding schedule, food safety/health or purchasing advice."
+  ],
+  "external_action_taken": false
+}

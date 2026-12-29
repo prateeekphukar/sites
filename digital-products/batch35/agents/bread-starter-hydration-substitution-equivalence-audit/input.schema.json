@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bread Starter Hydration Substitution Equivalence Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "g"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "original_starter_mass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "old_hydration_bps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "new_hydration_bps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "old_fresh_water": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_new_starter_mass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000000
+    },
+    "claimed_new_fresh_water": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "original_starter_mass",
+    "old_hydration_bps",
+    "new_hydration_bps",
+    "old_fresh_water",
+    "claimed_new_starter_mass",
+    "claimed_new_fresh_water"
+  ],
+  "additionalProperties": false
+}

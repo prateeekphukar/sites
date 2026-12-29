@@ -1,0 +1,125 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "g",
+    "stages": 2
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2"
+    },
+    {
+      "key": "G2",
+      "version": "V2"
+    },
+    {
+      "key": "G3",
+      "version": "V2"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "g",
+      "opening_F": 100,
+      "opening_W": 70,
+      "stages": [
+        {
+          "alias": "S1",
+          "sequence": 1,
+          "remove_F": 30,
+          "remove_W": 20,
+          "add_F": 60,
+          "add_W": 40,
+          "claim_F": 130,
+          "claim_W": 90
+        },
+        {
+          "alias": "S2",
+          "sequence": 2,
+          "remove_F": 40,
+          "remove_W": 30,
+          "add_F": 20,
+          "add_W": 50,
+          "claim_F": 110,
+          "claim_W": 110
+        }
+      ]
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "g",
+      "opening_F": 100,
+      "opening_W": 70,
+      "stages": [
+        {
+          "alias": "S1",
+          "sequence": 1,
+          "remove_F": 30,
+          "remove_W": 20,
+          "add_F": 60,
+          "add_W": 40,
+          "claim_F": 120,
+          "claim_W": 100
+        },
+        {
+          "alias": "S2",
+          "sequence": 2,
+          "remove_F": 40,
+          "remove_W": 30,
+          "add_F": 20,
+          "add_W": 50,
+          "claim_F": 110,
+          "claim_W": 110
+        }
+      ]
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "g",
+      "opening_F": 100,
+      "opening_W": 70,
+      "stages": [
+        {
+          "alias": "S1",
+          "sequence": 1,
+          "remove_F": 30,
+          "remove_W": 20,
+          "add_F": 60,
+          "add_W": 40,
+          "claim_F": 130,
+          "claim_W": 90
+        },
+        {
+          "alias": "S2",
+          "sequence": 2,
+          "remove_F": 140,
+          "remove_W": 30,
+          "add_F": 20,
+          "add_W": 50,
+          "claim_F": 10,
+          "claim_W": 110
+        }
+      ]
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

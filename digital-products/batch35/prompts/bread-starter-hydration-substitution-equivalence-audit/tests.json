@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old equal-starter-mass counterexample",
+    "input_change": "170 at7000bp→10000bp with original fresh300",
+    "expected": "Required new200/fresh270, not170/300",
+    "model_executed": false
+  },
+  {
+    "scenario": "Integral equivalence",
+    "input_change": "G1",
+    "expected": "Exact",
+    "model_executed": false
+  },
+  {
+    "scenario": "Fractional grams",
+    "input_change": "G3 old171",
+    "expected": "Hold no rounding",
+    "model_executed": false
+  },
+  {
+    "scenario": "Negative residual",
+    "input_change": "Old fresh water10",
+    "expected": "New fresh water−20, hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing ratio",
+    "input_change": "h2 blank",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record with evidence",
+    "expected": "Unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining required key",
+    "expected": "Hold known group, no denominator drop",
+    "model_executed": false
+  }
+]

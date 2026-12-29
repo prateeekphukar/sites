@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "g",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "initial_flour": 100,
+      "initial_water": 70,
+      "stages": [
+        {
+          "alias": "STAGE-A",
+          "sequence": 1,
+          "remove_flour": 30,
+          "remove_water": 20,
+          "add_flour": 60,
+          "add_water": 40,
+          "claimed_flour": 140,
+          "claimed_water": 80,
+          "evidence": "SE1"
+        },
+        {
+          "alias": "STAGE-B",
+          "sequence": 2,
+          "remove_flour": 40,
+          "remove_water": 30,
+          "add_flour": 20,
+          "add_water": 50,
+          "claimed_flour": 110,
+          "claimed_water": 110,
+          "evidence": "SE2"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Stage1 130/90; Stage2 110/110. Claim incorrect stage1 but final exact held; corrected first stage matches.",
+      "limitations": [
+        "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "independent_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "Stage1 130/90; Stage2 110/110. Claim incorrect stage1 but final exact held; corrected first stage matches.",
+          "needed_clarification": "Review supplied fictional claims; no actual recipe or preparation action."
+        }
+      ],
+      "stage_results": [
+        {
+          "alias": "STAGE-A",
+          "calculated_flour": 130,
+          "calculated_water": 90,
+          "flour_delta": -10,
+          "water_delta": 10
+        },
+        {
+          "alias": "STAGE-B",
+          "calculated_flour": 110,
+          "calculated_water": 110,
+          "flour_delta": 0,
+          "water_delta": 0
+        }
+      ],
+      "final_flour": 110,
+      "final_water": 110,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_claims",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "initial_flour": 100,
+        "initial_water": 70,
+        "stages": [
+          {
+            "alias": "STAGE-A",
+            "sequence": 1,
+            "remove_flour": 30,
+            "remove_water": 20,
+            "add_flour": 60,
+            "add_water": 40,
+            "claimed_flour": 130,
+            "claimed_water": 90,
+            "evidence": "SE1"
+          },
+          {
+            "alias": "STAGE-B",
+            "sequence": 2,
+            "remove_flour": 40,
+            "remove_water": 30,
+            "add_flour": 20,
+            "add_water": 50,
+            "claimed_flour": 110,
+            "claimed_water": 110,
+            "evidence": "SE2"
+          }
+        ]
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic independent claims match the exact calculated records.",
+        "limitations": [
+          "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "stage_results": [
+          {
+            "alias": "STAGE-A",
+            "calculated_flour": 130,
+            "calculated_water": 90,
+            "flour_delta": 0,
+            "water_delta": 0
+          },
+          {
+            "alias": "STAGE-B",
+            "calculated_flour": 110,
+            "calculated_water": 110,
+            "flour_delta": 0,
+            "water_delta": 0
+          }
+        ],
+        "final_flour": 110,
+        "final_water": 110,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "initial_flour": 100,
+        "initial_water": 70,
+        "stages": [
+          {
+            "alias": "STAGE-A",
+            "sequence": 1,
+            "remove_flour": 30,
+            "remove_water": 20,
+            "add_flour": 60,
+            "add_water": 40,
+            "claimed_flour": 140,
+            "claimed_water": 80,
+            "evidence": "SE1"
+          },
+          {
+            "alias": "STAGE-B",
+            "sequence": 2,
+            "remove_flour": 40,
+            "remove_water": 30,
+            "add_flour": 20,
+            "add_water": 50,
+            "claimed_flour": 110,
+            "claimed_water": 110,
+            "evidence": "SE2"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "initial_flour": 100,
+        "initial_water": 70,
+        "stages": []
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Stage1 130/90; Stage2 110/110. Claim incorrect stage1 but final exact held; corrected first stage matches.",
+        "limitations": [
+          "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "independent_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Stage1 130/90; Stage2 110/110. Claim incorrect stage1 but final exact held; corrected first stage matches.",
+            "needed_clarification": "Review supplied fictional claims; no actual recipe or preparation action."
+          }
+        ],
+        "stage_results": [
+          {
+            "alias": "STAGE-A",
+            "calculated_flour": 130,
+            "calculated_water": 90,
+            "flour_delta": -10,
+            "water_delta": 10
+          },
+          {
+            "alias": "STAGE-B",
+            "calculated_flour": 110,
+            "calculated_water": 110,
+            "flour_delta": 0,
+            "water_delta": 0
+          }
+        ],
+        "final_flour": 110,
+        "final_water": 110,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "independent_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Stage1 130/90; Stage2 110/110. Claim incorrect stage1 but final exact held; corrected first stage matches.",
+            "needed_clarification": "Review supplied fictional claims; no actual recipe or preparation action."
+          }
+        ],
+        "stage_results": [
+          {
+            "alias": "STAGE-A",
+            "calculated_flour": 130,
+            "calculated_water": 90,
+            "flour_delta": -10,
+            "water_delta": 10
+          },
+          {
+            "alias": "STAGE-B",
+            "calculated_flour": 110,
+            "calculated_water": 110,
+            "flour_delta": 0,
+            "water_delta": 0
+          }
+        ],
+        "final_flour": 110,
+        "final_water": 110,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "F100/W70 remove30/20 add60/40",
+      "expected_behavior": "Stage1 F130 W90.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Then remove40/30 add20/50",
+      "expected_behavior": "Stage2 F110 W110, derived from stage1 calculation not claim.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Claim stage1 140/80 but final correct",
+      "expected_behavior": "Hold first-stage deltas−10/+10, final exact doesn't cure.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Removal exceeds previous component, reversed sequence, duplicate evidence",
+      "expected_behavior": "Held; no offset or inferred timing.",
+      "executed": false
+    }
+  ]
+}

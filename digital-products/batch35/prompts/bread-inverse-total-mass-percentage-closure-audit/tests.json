@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old total-only counterexample",
+    "input_change": "M1800, claim1000/690/30/80",
+    "expected": "Sum1800 but wrong W/salt; hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact inverse",
+    "input_change": "M1800 H7000/S200/X800",
+    "expected": "1000/700/20/80",
+    "model_executed": false
+  },
+  {
+    "scenario": "Fractional inverse",
+    "input_change": "M1801",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing bp",
+    "input_change": "Blank X",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero extra bp",
+    "input_change": "X0",
+    "expected": "Valid only exact closure",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record with evidence",
+    "expected": "Unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining required key",
+    "expected": "Hold known group, no denominator drop",
+    "model_executed": false
+  }
+]

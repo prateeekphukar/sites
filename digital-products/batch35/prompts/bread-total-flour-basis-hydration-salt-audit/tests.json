@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old added-only counterexample",
+    "input_change": "400/280 plus SF50 SW50 salt9",
+    "expected": "Full450/330, 7333/200 vs7000/225 held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact full basis",
+    "input_change": "G1",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero denominator",
+    "input_change": "G3 F=SF=0",
+    "expected": "Ratios null, held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing starter water",
+    "input_change": "Blank SW",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit zero salt",
+    "input_change": "salt0",
+    "expected": "Valid ratio0 if flour positive",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record with evidence",
+    "expected": "Unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining required key",
+    "expected": "Hold known group, no denominator drop",
+    "model_executed": false
+  }
+]

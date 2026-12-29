@@ -1,0 +1,62 @@
+{
+  "scope": "Supplied fictional mass arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "1800×10000/(10000+7000+200+800)=1000 exact; W700 salt20 extra80.",
+      "flour": 1000,
+      "water": 700,
+      "salt": 20,
+      "extra": 80,
+      "derived_total": 1800,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Claimed components sum1800 but water690/salt30 wrong exact percentages.",
+      "flour": 1000,
+      "water": 700,
+      "salt": 20,
+      "extra": 80,
+      "derived_total": 1800,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Inverse flour fractional for total1801; exact whole grams unavailable.",
+      "flour": null,
+      "water": null,
+      "salt": null,
+      "extra": null,
+      "derived_total": null,
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "integral_groups": 2,
+    "exact_claims": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic mass algebra only, not an actual recipe, preparation or feeding schedule, food safety/health or purchasing advice."
+  ],
+  "external_action_taken": false
+}

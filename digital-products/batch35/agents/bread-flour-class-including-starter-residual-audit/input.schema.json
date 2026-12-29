@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bread Flour Class Including Starter Residual Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "g"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "total_flour_target": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "class_a_bps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "starter_class_a": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "starter_class_b": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_target_a": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_target_b": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_fresh_a": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_fresh_b": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_fresh_total": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "total_flour_target",
+    "class_a_bps",
+    "starter_class_a",
+    "starter_class_b",
+    "claimed_target_a",
+    "claimed_target_b",
+    "claimed_fresh_a",
+    "claimed_fresh_b",
+    "claimed_fresh_total"
+  ],
+  "additionalProperties": false
+}

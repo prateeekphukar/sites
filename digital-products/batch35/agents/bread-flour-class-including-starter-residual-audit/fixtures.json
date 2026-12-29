@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "g",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "total_flour_target": 500,
+      "class_a_bps": 3000,
+      "starter_class_a": 100,
+      "starter_class_b": 50,
+      "claimed_target_a": 150,
+      "claimed_target_b": 350,
+      "claimed_fresh_a": 100,
+      "claimed_fresh_b": 250,
+      "claimed_fresh_total": 350
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Target150/350; starter100/50; fresh50/300=350. Wrong100/250 same total held; corrected passes.",
+      "limitations": [
+        "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "independent_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "Target150/350; starter100/50; fresh50/300=350. Wrong100/250 same total held; corrected passes.",
+          "needed_clarification": "Review supplied fictional claims; no actual recipe or preparation action."
+        }
+      ],
+      "target_a": 150,
+      "target_b": 350,
+      "fresh_a": 50,
+      "fresh_b": 300,
+      "fresh_total": 350,
+      "target_a_delta": 0,
+      "target_b_delta": 0,
+      "fresh_a_delta": -50,
+      "fresh_b_delta": 50,
+      "fresh_total_delta": 0,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_claims",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "total_flour_target": 500,
+        "class_a_bps": 3000,
+        "starter_class_a": 100,
+        "starter_class_b": 50,
+        "claimed_target_a": 150,
+        "claimed_target_b": 350,
+        "claimed_fresh_a": 50,
+        "claimed_fresh_b": 300,
+        "claimed_fresh_total": 350
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic independent claims match the exact calculated records.",
+        "limitations": [
+          "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "target_a": 150,
+        "target_b": 350,
+        "fresh_a": 50,
+        "fresh_b": 300,
+        "fresh_total": 350,
+        "target_a_delta": 0,
+        "target_b_delta": 0,
+        "fresh_a_delta": 0,
+        "fresh_b_delta": 0,
+        "fresh_total_delta": 0,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "total_flour_target": 500,
+        "class_a_bps": 3000,
+        "starter_class_a": 100,
+        "starter_class_b": 50,
+        "claimed_target_a": 150,
+        "claimed_target_b": 350,
+        "claimed_fresh_a": 100,
+        "claimed_fresh_b": 250,
+        "claimed_fresh_total": 350,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "total_flour_target": 500,
+        "class_a_bps": 10001,
+        "starter_class_a": 100,
+        "starter_class_b": 50,
+        "claimed_target_a": 150,
+        "claimed_target_b": 350,
+        "claimed_fresh_a": 100,
+        "claimed_fresh_b": 250,
+        "claimed_fresh_total": 350
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Target150/350; starter100/50; fresh50/300=350. Wrong100/250 same total held; corrected passes.",
+        "limitations": [
+          "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "independent_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Target150/350; starter100/50; fresh50/300=350. Wrong100/250 same total held; corrected passes.",
+            "needed_clarification": "Review supplied fictional claims; no actual recipe or preparation action."
+          }
+        ],
+        "target_a": 150,
+        "target_b": 350,
+        "fresh_a": 50,
+        "fresh_b": 300,
+        "fresh_total": 350,
+        "target_a_delta": 0,
+        "target_b_delta": 0,
+        "fresh_a_delta": -50,
+        "fresh_b_delta": 50,
+        "fresh_total_delta": 0,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "independent_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Target150/350; starter100/50; fresh50/300=350. Wrong100/250 same total held; corrected passes.",
+            "needed_clarification": "Review supplied fictional claims; no actual recipe or preparation action."
+          }
+        ],
+        "target_a": 150,
+        "target_b": 350,
+        "fresh_a": 50,
+        "fresh_b": 300,
+        "fresh_total": 350,
+        "target_a_delta": 0,
+        "target_b_delta": 0,
+        "fresh_a_delta": -50,
+        "fresh_b_delta": 50,
+        "fresh_total_delta": 0,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "T500 A3000bp starterA100 B50",
+      "expected_behavior": "Target150/350, fresh50/300 total350.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claim fresh100/250 same total",
+      "expected_behavior": "Class deltas−50/+50 held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "StarterA160 B0 total ample",
+      "expected_behavior": "A residual−10 invalid even fresh total340.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Fractional target share or blank",
+      "expected_behavior": "Hold, do not round.",
+      "executed": false
+    }
+  ]
+}

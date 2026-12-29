@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old terminal-only counterexample",
+    "input_change": "G2 stage1 claims120/100 but terminal claims110/110",
+    "expected": "Derived stage1 130/90, hold even final exact",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact two-stage",
+    "input_change": "G1",
+    "expected": "130/90 then110/110",
+    "model_executed": false
+  },
+  {
+    "scenario": "Over-removal",
+    "input_change": "G3 remove140>derived130",
+    "expected": "Hold stage2 null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero removal",
+    "input_change": "Set stage1 remove0",
+    "expected": "Valid arithmetic with matching claims",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate sequence",
+    "input_change": "Both sequence1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record with evidence",
+    "expected": "Unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining required key",
+    "expected": "Hold known group, no denominator drop",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "scenario": "Old fresh-only split counterexample",
+    "input_change": "T500 A3000bp starter100/50; flat fresh split105/245",
+    "expected": "Full targets150/350, residual50/300 hold wrong claims",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact residual",
+    "input_change": "G1",
+    "expected": "50/300 total350",
+    "model_executed": false
+  },
+  {
+    "scenario": "Negative residual",
+    "input_change": "G3 starterA160,target150",
+    "expected": "\u221210 hold, not0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Fractional target",
+    "input_change": "T501 A3000",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit zero starter A",
+    "input_change": "starterA0",
+    "expected": "Valid residual if exact",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record with evidence",
+    "expected": "Unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining required key",
+    "expected": "Hold known group, no denominator drop",
+    "model_executed": false
+  },
+  {
+    "scenario": "Stale independent total",
+    "input_change": "G4 fresh A50 and B300 correct; total claim349",
+    "expected": "Hold; derived total350",
+    "model_executed": false
+  }
+]

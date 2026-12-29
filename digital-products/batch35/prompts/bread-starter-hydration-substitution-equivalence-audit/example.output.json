@@ -1,0 +1,62 @@
+{
+  "scope": "Supplied fictional mass arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Old mass170 gives flour100/water70; same flour at new10000bp gives water100 and starter200; fresh water270.",
+      "old_flour": 100,
+      "old_water": 70,
+      "new_water": 100,
+      "new_starter": 200,
+      "new_fresh_water": 270,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Keeping original starter and fresh water claims fails equivalence; required algebra200/270.",
+      "old_flour": 100,
+      "old_water": 70,
+      "new_water": 100,
+      "new_starter": 200,
+      "new_fresh_water": 270,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "171×10000/(10000+7000) fractional; exact integer grams required.",
+      "old_flour": null,
+      "old_water": null,
+      "new_water": null,
+      "new_starter": null,
+      "new_fresh_water": null,
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "valid_equivalences": 2,
+    "exact_claim_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic mass algebra only, not an actual recipe, preparation or feeding schedule, food safety/health or purchasing advice."
+  ],
+  "external_action_taken": false
+}

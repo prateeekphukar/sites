@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "g",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "original_starter_mass": 170,
+      "old_hydration_bps": 7000,
+      "new_hydration_bps": 10000,
+      "old_fresh_water": 300,
+      "claimed_new_starter_mass": 200,
+      "claimed_new_fresh_water": 300
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "S170 at7000bp gives F100/W70; new water100 mass200, fresh-water270. Claimed300 wrong by−30, corrected270 passes.",
+      "limitations": [
+        "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "independent_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "S170 at7000bp gives F100/W70; new water100 mass200, fresh-water270. Claimed300 wrong by−30, corrected270 passes.",
+          "needed_clarification": "Review supplied fictional claims; no actual recipe or preparation action."
+        }
+      ],
+      "original_flour": 100,
+      "original_water": 70,
+      "new_water": 100,
+      "new_starter_mass": 200,
+      "new_fresh_water": 270,
+      "starter_claim_delta": 0,
+      "water_claim_delta": -30,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_claims",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "original_starter_mass": 170,
+        "old_hydration_bps": 7000,
+        "new_hydration_bps": 10000,
+        "old_fresh_water": 300,
+        "claimed_new_starter_mass": 200,
+        "claimed_new_fresh_water": 270
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic independent claims match the exact calculated records.",
+        "limitations": [
+          "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "original_flour": 100,
+        "original_water": 70,
+        "new_water": 100,
+        "new_starter_mass": 200,
+        "new_fresh_water": 270,
+        "starter_claim_delta": 0,
+        "water_claim_delta": 0,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "original_starter_mass": 170,
+        "old_hydration_bps": 7000,
+        "new_hydration_bps": 10000,
+        "old_fresh_water": 300,
+        "claimed_new_starter_mass": 200,
+        "claimed_new_fresh_water": 300,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "original_starter_mass": -1,
+        "old_hydration_bps": 7000,
+        "new_hydration_bps": 10000,
+        "old_fresh_water": 300,
+        "claimed_new_starter_mass": 200,
+        "claimed_new_fresh_water": 300
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "S170 at7000bp gives F100/W70; new water100 mass200, fresh-water270. Claimed300 wrong by−30, corrected270 passes.",
+        "limitations": [
+          "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "independent_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "S170 at7000bp gives F100/W70; new water100 mass200, fresh-water270. Claimed300 wrong by−30, corrected270 passes.",
+            "needed_clarification": "Review supplied fictional claims; no actual recipe or preparation action."
+          }
+        ],
+        "original_flour": 100,
+        "original_water": 70,
+        "new_water": 100,
+        "new_starter_mass": 200,
+        "new_fresh_water": 270,
+        "starter_claim_delta": 0,
+        "water_claim_delta": -30,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictional component-record arithmetic only. No recipe, feeding, starter health, food preparation/safety, storage or purchase recommendations/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "independent_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "S170 at7000bp gives F100/W70; new water100 mass200, fresh-water270. Claimed300 wrong by−30, corrected270 passes.",
+            "needed_clarification": "Review supplied fictional claims; no actual recipe or preparation action."
+          }
+        ],
+        "original_flour": 100,
+        "original_water": 70,
+        "new_water": 100,
+        "new_starter_mass": 200,
+        "new_fresh_water": 270,
+        "starter_claim_delta": 0,
+        "water_claim_delta": -30,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "S170 old7000bp, new10000bp",
+      "expected_behavior": "Old F100 W70, new W100 mass200.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Old fresh water300, claim new300",
+      "expected_behavior": "Calculated270; delta−30 held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Same inputs with independent claim270",
+      "expected_behavior": "Both match.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Fractional decomposition or negative derived fresh water",
+      "expected_behavior": "Held, no rounding/capping.",
+      "executed": false
+    }
+  ]
+}

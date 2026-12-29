@@ -1,0 +1,59 @@
+{
+  "scope": "Supplied fictional mass arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Full flour450 and water330, floor hydration7333bp salt200bp.",
+      "total_flour": 450,
+      "total_water": 330,
+      "hydration_bps": 7333,
+      "salt_bps": 200,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Added-only basis400/280 gives incorrect ratios7000/225; full basis required.",
+      "total_flour": 450,
+      "total_water": 330,
+      "hydration_bps": 7333,
+      "salt_bps": 200,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Explicit masses zero but total-flour denominator0 undefined ratios.",
+      "total_flour": 0,
+      "total_water": 0,
+      "hydration_bps": null,
+      "salt_bps": null,
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "defined_ratio_groups": 2,
+    "exact_claims": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic mass algebra only, not an actual recipe, preparation or feeding schedule, food safety/health or purchasing advice."
+  ],
+  "external_action_taken": false
+}

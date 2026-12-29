@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bread Feed Ratio Integer Reserve Closure Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "g"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "total_mass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "ratio_a": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "ratio_b": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "ratio_c": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "use_mass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "reserve_mass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_a": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_b": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_c": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_leftover": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "total_mass",
+    "ratio_a",
+    "ratio_b",
+    "ratio_c",
+    "use_mass",
+    "reserve_mass",
+    "claimed_a",
+    "claimed_b",
+    "claimed_c",
+    "claimed_leftover"
+  ],
+  "additionalProperties": false
+}

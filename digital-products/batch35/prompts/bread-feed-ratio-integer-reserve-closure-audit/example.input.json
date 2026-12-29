@@ -1,0 +1,121 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "g",
+    "components": 3
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2"
+    },
+    {
+      "key": "G2",
+      "version": "V2"
+    },
+    {
+      "key": "G3",
+      "version": "V2"
+    },
+    {
+      "key": "G4",
+      "version": "V2"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "g",
+      "T": 250,
+      "ratio": [
+        1,
+        2,
+        2
+      ],
+      "use": 180,
+      "reserve": 50,
+      "claim_components": [
+        50,
+        100,
+        100
+      ],
+      "claim_leftover": 20
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "g",
+      "T": 250,
+      "ratio": [
+        1,
+        2,
+        2
+      ],
+      "use": 180,
+      "reserve": 50,
+      "claim_components": [
+        60,
+        90,
+        100
+      ],
+      "claim_leftover": 20
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "g",
+      "T": 251,
+      "ratio": [
+        1,
+        2,
+        2
+      ],
+      "use": 180,
+      "reserve": 50,
+      "claim_components": [
+        51,
+        100,
+        100
+      ],
+      "claim_leftover": 21
+    },
+    {
+      "type": "record",
+      "key": "G4",
+      "version": "V2",
+      "id": "O4",
+      "ref": "E4",
+      "unit": "g",
+      "T": 250,
+      "ratio": [
+        1,
+        2,
+        2
+      ],
+      "use": 210,
+      "reserve": 50,
+      "claim_components": [
+        50,
+        100,
+        100
+      ],
+      "claim_leftover": 0
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}
