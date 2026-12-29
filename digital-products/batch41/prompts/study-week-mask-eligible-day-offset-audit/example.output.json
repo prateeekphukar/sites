@@ -1,0 +1,80 @@
+{
+  "scope": "Supplied fictional review arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Strict offsets 1,2 disallowed, 3,4,5 eligible; h5, elapsed5 due9.",
+      "m": 5,
+      "q": 0,
+      "r": 3,
+      "h": 5,
+      "elapsed": 5,
+      "due": 9,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "mismatch",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Claim raw K day offset3 ignores disallowed positions; expected elapsed5.",
+      "m": 5,
+      "q": 0,
+      "r": 3,
+      "h": 5,
+      "elapsed": 5,
+      "due": 9,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "One complete seven-day cycle plus fifth offset, elapsed12 due16.",
+      "m": 5,
+      "q": 1,
+      "r": 3,
+      "h": 5,
+      "elapsed": 12,
+      "due": 16,
+      "claims_match": true
+    },
+    {
+      "key": "G4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "All-zero mask invalid, no available positions.",
+      "m": null,
+      "q": null,
+      "r": null,
+      "h": null,
+      "elapsed": null,
+      "due": null,
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 2,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "valid_groups": 3,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic metadata arithmetic only; no actual scheduling, notification, review/study recommendation, grade or prediction."
+  ],
+  "external_action_taken": false
+}

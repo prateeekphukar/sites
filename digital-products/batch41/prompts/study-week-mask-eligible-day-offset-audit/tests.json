@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old raw day offset counterexample",
+    "input_change": "D4 mask1111100 K3",
+    "expected": "m5 q0 r3 h5 elapsed5 due9 not7",
+    "model_executed": false
+  },
+  {
+    "scenario": "Full cycle plus remainder",
+    "input_change": "D4 K8",
+    "expected": "q1 r3 h5 elapsed12 due16",
+    "model_executed": false
+  },
+  {
+    "scenario": "All zero mask",
+    "input_change": "G4",
+    "expected": "Hold invalid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Strictly after",
+    "input_change": "D eligible mask1 at D",
+    "expected": "Do not count D itself",
+    "model_executed": false
+  },
+  {
+    "scenario": "Boolean mask",
+    "input_change": "Replace 1 with true",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record/denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Separate unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining expected key",
+    "expected": "Hold known key, null arithmetic",
+    "model_executed": false
+  }
+]

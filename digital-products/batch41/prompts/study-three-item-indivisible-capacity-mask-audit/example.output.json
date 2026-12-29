@@ -1,0 +1,68 @@
+{
+  "scope": "Supplied fictional review arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "EI1",
+        "EI2",
+        "EI3"
+      ],
+      "reason": "Mask6 selects positions2+3, priority12, count2, minutes25 under cap.",
+      "mask": 6,
+      "priority": 12,
+      "count": 2,
+      "minutes": 25,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "mismatch",
+      "refs": [
+        "E2",
+        "EI4",
+        "EI5",
+        "EI6"
+      ],
+      "reason": "Mask1 feasible but lower priority8 than mask6 priority12.",
+      "mask": 6,
+      "priority": 12,
+      "count": 2,
+      "minutes": 25,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3",
+        "EI7",
+        "EI8",
+        "EI9"
+      ],
+      "reason": "Cap0 permits empty mask0 with exact zero quantities.",
+      "mask": 0,
+      "priority": 0,
+      "count": 0,
+      "minutes": 0,
+      "claims_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "valid_groups": 3,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic metadata arithmetic only; no actual scheduling, notification, review/study recommendation, grade or prediction."
+  ],
+  "external_action_taken": false
+}

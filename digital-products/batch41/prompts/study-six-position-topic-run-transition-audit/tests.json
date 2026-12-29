@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old count-only counterexample",
+    "input_change": "G3 A,A,B,A,B,B claim transitions5 longest1",
+    "expected": "Counts3/3 but transitions3/run2 mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact run bound",
+    "input_change": "G1 bound2",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Truthful outside",
+    "input_change": "G2 bound1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate position",
+    "input_change": "Repeat position2",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing role",
+    "input_change": "One position blank",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record/denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Separate unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining expected key",
+    "expected": "Hold known key, null arithmetic",
+    "model_executed": false
+  }
+]

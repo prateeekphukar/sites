@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old total slack counterexample",
+    "input_change": "40,b2,g1=7,g2=3,S26",
+    "expected": "r1=28,r2=35,r3=38,slack2",
+    "model_executed": false
+  },
+  {
+    "scenario": "Truthful infeasible",
+    "input_change": "S30",
+    "expected": "slack−2 held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Intermediate claim wrong",
+    "input_change": "G3 r1=30",
+    "expected": "Mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Negative derived",
+    "input_change": "E0,b2,gaps positive",
+    "expected": "Negative values retained, false feasibility",
+    "model_executed": false
+  },
+  {
+    "scenario": "Invalid zero gap",
+    "input_change": "g1=0",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record/denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Separate unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining expected key",
+    "expected": "Hold known key, null arithmetic",
+    "model_executed": false
+  }
+]

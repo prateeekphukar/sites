@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "day"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "day"
+    },
+    "observed_unit": {
+      "const": "day"
+    },
+    "E": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "b": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 365
+    },
+    "g1": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 365
+    },
+    "g2": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 365
+    },
+    "S": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "r1": {
+          "type": "integer"
+        },
+        "r2": {
+          "type": "integer"
+        },
+        "r3": {
+          "type": "integer"
+        },
+        "slack": {
+          "type": "integer"
+        },
+        "feasible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "r1",
+        "r2",
+        "r3",
+        "slack",
+        "feasible"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "E",
+    "b",
+    "g1",
+    "g2",
+    "S",
+    "claims"
+  ],
+  "additionalProperties": false
+}

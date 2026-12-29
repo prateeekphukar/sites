@@ -1,0 +1,158 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "minutes",
+    "rule": "max priority,count; min minutes,mask"
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2",
+      "items": [
+        "I1",
+        "I2",
+        "I3"
+      ]
+    },
+    {
+      "key": "G2",
+      "version": "V2",
+      "items": [
+        "I1",
+        "I2",
+        "I3"
+      ]
+    },
+    {
+      "key": "G3",
+      "version": "V2",
+      "items": [
+        "I1",
+        "I2",
+        "I3"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "minutes",
+      "items": [
+        {
+          "alias": "I1",
+          "evidence": "EI1",
+          "position": 1,
+          "minutes": 20,
+          "priority": 8
+        },
+        {
+          "alias": "I2",
+          "evidence": "EI2",
+          "position": 2,
+          "minutes": 15,
+          "priority": 6
+        },
+        {
+          "alias": "I3",
+          "evidence": "EI3",
+          "position": 3,
+          "minutes": 10,
+          "priority": 6
+        }
+      ],
+      "cap": 25,
+      "claim": {
+        "mask": 6,
+        "priority": 12,
+        "count": 2,
+        "minutes": 25
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "minutes",
+      "items": [
+        {
+          "alias": "I1",
+          "evidence": "EI4",
+          "position": 1,
+          "minutes": 20,
+          "priority": 8
+        },
+        {
+          "alias": "I2",
+          "evidence": "EI5",
+          "position": 2,
+          "minutes": 15,
+          "priority": 6
+        },
+        {
+          "alias": "I3",
+          "evidence": "EI6",
+          "position": 3,
+          "minutes": 10,
+          "priority": 6
+        }
+      ],
+      "cap": 25,
+      "claim": {
+        "mask": 1,
+        "priority": 8,
+        "count": 1,
+        "minutes": 20
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "minutes",
+      "items": [
+        {
+          "alias": "I1",
+          "evidence": "EI7",
+          "position": 1,
+          "minutes": 20,
+          "priority": 8
+        },
+        {
+          "alias": "I2",
+          "evidence": "EI8",
+          "position": 2,
+          "minutes": 15,
+          "priority": 6
+        },
+        {
+          "alias": "I3",
+          "evidence": "EI9",
+          "position": 3,
+          "minutes": 10,
+          "priority": 6
+        }
+      ],
+      "cap": 0,
+      "claim": {
+        "mask": 0,
+        "priority": 0,
+        "count": 0,
+        "minutes": 0
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

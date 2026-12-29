@@ -1,0 +1,62 @@
+{
+  "scope": "Supplied fictional review arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "r3=38,r2=35,r1=28,slack2.",
+      "r1": 28,
+      "r2": 35,
+      "r3": 38,
+      "slack": 2,
+      "feasible": true,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Correct negative slack−2, not feasible under supplied bounds.",
+      "r1": 28,
+      "r2": 35,
+      "r3": 38,
+      "slack": -2,
+      "feasible": false,
+      "claims_match": true
+    },
+    {
+      "key": "G3",
+      "status": "mismatch",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Claim first30 ignores g1=7; first28, slack2.",
+      "r1": 28,
+      "r2": 35,
+      "r3": 38,
+      "slack": 2,
+      "feasible": true,
+      "claims_match": false
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "valid_records": 3,
+    "feasible_exact_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic metadata arithmetic only; no actual scheduling, notification, review/study recommendation, grade or prediction."
+  ],
+  "external_action_taken": false
+}

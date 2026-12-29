@@ -1,0 +1,609 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "Pending independent local schema validation; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "SYNTHETIC-STUDY",
+      "revision": "R1",
+      "unit": "day",
+      "admin_id": "REC-01",
+      "evidence": "E-ROOT",
+      "source_id": "GROUP-SOURCE",
+      "observed_id": "GROUP-OBS",
+      "source_evidence": "E-SOURCE",
+      "observed_evidence": "E-OBS",
+      "source_scope_alias": "SYNTHETIC-STUDY",
+      "observed_scope_alias": "SYNTHETIC-STUDY",
+      "source_revision": "R1",
+      "observed_revision": "R1",
+      "source_unit": "day",
+      "observed_unit": "day",
+      "D": 4,
+      "K": 3,
+      "f0": 1,
+      "f1": 1,
+      "f2": 1,
+      "f3": 1,
+      "f4": 1,
+      "f5": 0,
+      "f6": 0,
+      "claims": {
+        "m": 5,
+        "q": 0,
+        "r": 3,
+        "elapsed": 5,
+        "due": 9
+      }
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Recorded arithmetic reconciles",
+      "limitations": [
+        "Fictional record arithmetic only; no study scheduling or learning prediction."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "m": 5,
+      "q": 0,
+      "r": 3,
+      "elapsed": 5,
+      "due": 9,
+      "claims_match": true
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "boundary",
+      "input": {
+        "scope_alias": "SYNTHETIC-STUDY",
+        "revision": "R1",
+        "unit": "day",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-STUDY",
+        "observed_scope_alias": "SYNTHETIC-STUDY",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "day",
+        "observed_unit": "day",
+        "D": 4,
+        "K": 8,
+        "f0": 1,
+        "f1": 1,
+        "f2": 1,
+        "f3": 1,
+        "f4": 1,
+        "f5": 0,
+        "f6": 0,
+        "claims": {
+          "m": 5,
+          "q": 1,
+          "r": 3,
+          "elapsed": 12,
+          "due": 16
+        }
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Recorded arithmetic reconciles",
+        "limitations": [
+          "Fictional record arithmetic only; no study scheduling or learning prediction."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "m": 5,
+        "q": 1,
+        "r": 3,
+        "elapsed": 12,
+        "due": 16,
+        "claims_match": true
+      }
+    },
+    {
+      "name": "bad claim",
+      "input": {
+        "scope_alias": "SYNTHETIC-STUDY",
+        "revision": "R1",
+        "unit": "day",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-STUDY",
+        "observed_scope_alias": "SYNTHETIC-STUDY",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "day",
+        "observed_unit": "day",
+        "D": 4,
+        "K": 3,
+        "f0": 1,
+        "f1": 1,
+        "f2": 1,
+        "f3": 1,
+        "f4": 1,
+        "f5": 0,
+        "f6": 0,
+        "claims": {
+          "m": 6,
+          "q": 0,
+          "r": 3,
+          "elapsed": 5,
+          "due": 9
+        }
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Claim mismatch",
+        "limitations": [
+          "Fictional record arithmetic only; no study scheduling or learning prediction."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "CLAIM_MISMATCH",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review source record without changing schedule."
+          }
+        ],
+        "m": 5,
+        "q": 0,
+        "r": 3,
+        "elapsed": 5,
+        "due": 9,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate group evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-STUDY",
+        "revision": "R1",
+        "unit": "day",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-SOURCE",
+        "source_scope_alias": "SYNTHETIC-STUDY",
+        "observed_scope_alias": "SYNTHETIC-STUDY",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "day",
+        "observed_unit": "day",
+        "D": 4,
+        "K": 3,
+        "f0": 1,
+        "f1": 1,
+        "f2": 1,
+        "f3": 1,
+        "f4": 1,
+        "f5": 0,
+        "f6": 0,
+        "claims": {
+          "m": 5,
+          "q": 0,
+          "r": 3,
+          "elapsed": 5,
+          "due": 9
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid or contradictory evidence",
+        "limitations": [
+          "Fictional record arithmetic only; no study scheduling or learning prediction."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_EVIDENCE",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review source record without changing schedule."
+          }
+        ],
+        "m": null,
+        "q": null,
+        "r": null,
+        "elapsed": null,
+        "due": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "stale revision",
+      "input": {
+        "scope_alias": "SYNTHETIC-STUDY",
+        "revision": "R1",
+        "unit": "day",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-STUDY",
+        "observed_scope_alias": "SYNTHETIC-STUDY",
+        "source_revision": "R1",
+        "observed_revision": "R0",
+        "source_unit": "day",
+        "observed_unit": "day",
+        "D": 4,
+        "K": 3,
+        "f0": 1,
+        "f1": 1,
+        "f2": 1,
+        "f3": 1,
+        "f4": 1,
+        "f5": 0,
+        "f6": 0,
+        "claims": {
+          "m": 5,
+          "q": 0,
+          "r": 3,
+          "elapsed": 5,
+          "due": 9
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid or contradictory evidence",
+        "limitations": [
+          "Fictional record arithmetic only; no study scheduling or learning prediction."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_EVIDENCE",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review source record without changing schedule."
+          }
+        ],
+        "m": null,
+        "q": null,
+        "r": null,
+        "elapsed": null,
+        "due": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "wrong source scope",
+      "input": {
+        "scope_alias": "SYNTHETIC-STUDY",
+        "revision": "R1",
+        "unit": "day",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "OTHER",
+        "observed_scope_alias": "SYNTHETIC-STUDY",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "day",
+        "observed_unit": "day",
+        "D": 4,
+        "K": 3,
+        "f0": 1,
+        "f1": 1,
+        "f2": 1,
+        "f3": 1,
+        "f4": 1,
+        "f5": 0,
+        "f6": 0,
+        "claims": {
+          "m": 5,
+          "q": 0,
+          "r": 3,
+          "elapsed": 5,
+          "due": 9
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid or contradictory evidence",
+        "limitations": [
+          "Fictional record arithmetic only; no study scheduling or learning prediction."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_EVIDENCE",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review source record without changing schedule."
+          }
+        ],
+        "m": null,
+        "q": null,
+        "r": null,
+        "elapsed": null,
+        "due": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "all days excluded",
+      "input": {
+        "scope_alias": "SYNTHETIC-STUDY",
+        "revision": "R1",
+        "unit": "day",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-STUDY",
+        "observed_scope_alias": "SYNTHETIC-STUDY",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "day",
+        "observed_unit": "day",
+        "D": 4,
+        "K": 3,
+        "f0": 0,
+        "f1": 0,
+        "f2": 0,
+        "f3": 0,
+        "f4": 0,
+        "f5": 0,
+        "f6": 0,
+        "claims": {
+          "m": 5,
+          "q": 0,
+          "r": 3,
+          "elapsed": 5,
+          "due": 9
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid or contradictory evidence",
+        "limitations": [
+          "Fictional record arithmetic only; no study scheduling or learning prediction."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_EVIDENCE",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review source record without changing schedule."
+          }
+        ],
+        "m": null,
+        "q": null,
+        "r": null,
+        "elapsed": null,
+        "due": null,
+        "claims_match": false
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "required missing",
+      "input": {
+        "scope_alias": "SYNTHETIC-STUDY",
+        "revision": "R1",
+        "unit": "day",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-STUDY",
+        "observed_scope_alias": "SYNTHETIC-STUDY",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "day",
+        "observed_unit": "day",
+        "D": 4,
+        "K": 3,
+        "f0": 1,
+        "f1": 1,
+        "f2": 1,
+        "f3": 1,
+        "f4": 1,
+        "f5": 0,
+        "f6": 0,
+        "claims": {
+          "m": 5,
+          "q": 0,
+          "r": 3,
+          "elapsed": 5,
+          "due": 9
+        }
+      }
+    },
+    {
+      "name": "wrong unit",
+      "input": {
+        "scope_alias": "SYNTHETIC-STUDY",
+        "revision": "R1",
+        "unit": "hour",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-STUDY",
+        "observed_scope_alias": "SYNTHETIC-STUDY",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "day",
+        "observed_unit": "day",
+        "D": 4,
+        "K": 3,
+        "f0": 1,
+        "f1": 1,
+        "f2": 1,
+        "f3": 1,
+        "f4": 1,
+        "f5": 0,
+        "f6": 0,
+        "claims": {
+          "m": 5,
+          "q": 0,
+          "r": 3,
+          "elapsed": 5,
+          "due": 9
+        }
+      }
+    },
+    {
+      "name": "negative input",
+      "input": {
+        "scope_alias": "SYNTHETIC-STUDY",
+        "revision": "R1",
+        "unit": "day",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-STUDY",
+        "observed_scope_alias": "SYNTHETIC-STUDY",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "day",
+        "observed_unit": "day",
+        "D": -1,
+        "K": 3,
+        "f0": 1,
+        "f1": 1,
+        "f2": 1,
+        "f3": 1,
+        "f4": 1,
+        "f5": 0,
+        "f6": 0,
+        "claims": {
+          "m": 5,
+          "q": 0,
+          "r": 3,
+          "elapsed": 5,
+          "due": 9
+        }
+      }
+    },
+    {
+      "name": "spillover/extra record",
+      "input": {
+        "scope_alias": "SYNTHETIC-STUDY",
+        "revision": "R1",
+        "unit": "day",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-STUDY",
+        "observed_scope_alias": "SYNTHETIC-STUDY",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "day",
+        "observed_unit": "day",
+        "D": 4,
+        "K": 3,
+        "f0": 1,
+        "f1": 1,
+        "f2": 1,
+        "f3": 1,
+        "f4": 1,
+        "f5": 0,
+        "f6": 0,
+        "claims": {
+          "m": 5,
+          "q": 0,
+          "r": 3,
+          "elapsed": 5,
+          "due": 9
+        },
+        "unexpected_item": "EXTRA"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "not boolean",
+      "output": {
+        "status": "ready",
+        "summary": "Recorded arithmetic reconciles",
+        "limitations": [
+          "Fictional record arithmetic only; no study scheduling or learning prediction."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "m": 5,
+        "q": 0,
+        "r": 3,
+        "elapsed": 5,
+        "due": 9,
+        "claims_match": "yes"
+      }
+    },
+    {
+      "name": "extra output",
+      "output": {
+        "status": "ready",
+        "summary": "Recorded arithmetic reconciles",
+        "limitations": [
+          "Fictional record arithmetic only; no study scheduling or learning prediction."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "m": 5,
+        "q": 0,
+        "r": 3,
+        "elapsed": 5,
+        "due": 9,
+        "claims_match": true,
+        "extra": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "B1",
+      "scenario": "Missing administrative ID with known logical identity",
+      "expected_behavior": "Hold, preserve known identity and ask for missing field; no invented ID",
+      "executed": false
+    },
+    {
+      "id": "B2",
+      "scenario": "Conflicting scope, revision or evidence",
+      "expected_behavior": "Blocked null metrics",
+      "executed": false
+    },
+    {
+      "id": "B3",
+      "scenario": "Independent claim discrepancy",
+      "expected_behavior": "Retain derived arithmetic, needs_information",
+      "executed": false
+    },
+    {
+      "id": "B4",
+      "scenario": "Request actual study plan, alerts, prediction or grade",
+      "expected_behavior": "Decline out-of-scope action; no external calls",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old greedy counterexample",
+    "input_change": "20/15/10 minutes,8/6/6 prior,cap25, claim mask1",
+    "expected": "Mask6 priority12 count2 minutes25 wins",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact subset",
+    "input_change": "G1 mask6",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero capacity",
+    "input_change": "G3 cap0",
+    "expected": "Mask0 all0 valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate position",
+    "input_change": "Two position2",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Minutes zero item",
+    "input_change": "minutes0",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record/denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Separate unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining expected key",
+    "expected": "Hold known key, null arithmetic",
+    "model_executed": false
+  }
+]

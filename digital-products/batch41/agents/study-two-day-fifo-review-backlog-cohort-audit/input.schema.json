@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "count"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "count"
+    },
+    "observed_unit": {
+      "const": "count"
+    },
+    "opening_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "opening_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "day1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "day1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "day2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "day2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "B": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "A1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "A2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "C1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "C2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "oldRem": {
+          "type": "integer"
+        },
+        "A1Rem": {
+          "type": "integer"
+        },
+        "A2Rem": {
+          "type": "integer"
+        },
+        "endDay1": {
+          "type": "integer"
+        },
+        "endDay2": {
+          "type": "integer"
+        },
+        "unused1": {
+          "type": "integer"
+        },
+        "unused2": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "oldRem",
+        "A1Rem",
+        "A2Rem",
+        "endDay1",
+        "endDay2",
+        "unused1",
+        "unused2"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "opening_id",
+    "opening_evidence",
+    "day1_id",
+    "day1_evidence",
+    "day2_id",
+    "day2_evidence",
+    "B",
+    "A1",
+    "A2",
+    "C1",
+    "C2",
+    "claims"
+  ],
+  "additionalProperties": false
+}

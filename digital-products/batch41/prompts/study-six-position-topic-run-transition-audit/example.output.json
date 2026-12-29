@@ -1,0 +1,80 @@
+{
+  "scope": "Supplied fictional review arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E-G1-1",
+        "E-G1-2",
+        "E-G1-3",
+        "E-G1-4",
+        "E-G1-5",
+        "E-G1-6",
+        "ER-G1"
+      ],
+      "reason": "A,A,B,A,B,B gives counts3/3, transitions3, longest2, within2.",
+      "countA": 3,
+      "countB": 3,
+      "transitions": 3,
+      "longest_run": 2,
+      "within": true,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E-G2-1",
+        "E-G2-2",
+        "E-G2-3",
+        "E-G2-4",
+        "E-G2-5",
+        "E-G2-6",
+        "ER-G2"
+      ],
+      "reason": "Exact sequence counts but longest2 exceeds bound1.",
+      "countA": 3,
+      "countB": 3,
+      "transitions": 3,
+      "longest_run": 2,
+      "within": false,
+      "claims_match": true
+    },
+    {
+      "key": "G3",
+      "status": "mismatch",
+      "refs": [
+        "E-G3-1",
+        "E-G3-2",
+        "E-G3-3",
+        "E-G3-4",
+        "E-G3-5",
+        "E-G3-6",
+        "ER-G3"
+      ],
+      "reason": "Same counts don't imply five transitions or longest1; actual3 and2.",
+      "countA": 3,
+      "countB": 3,
+      "transitions": 3,
+      "longest_run": 2,
+      "within": true,
+      "claims_match": false
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "valid_sequences": 3,
+    "exact_within_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic metadata arithmetic only; no actual scheduling, notification, review/study recommendation, grade or prediction."
+  ],
+  "external_action_taken": false
+}

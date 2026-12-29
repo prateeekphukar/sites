@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old fixed-anchor counterexample",
+    "input_change": "G3 C15,i2=7 claims R20/drift0",
+    "expected": "Expected22/+2 mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Positive drift",
+    "input_change": "10,3,7,15→13,20,22,2",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Early actual anchor",
+    "input_change": "C12",
+    "expected": "R19 drift−1 valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Actual before D0",
+    "input_change": "C9",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate evidence",
+    "input_change": "EP1=EA1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record/denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Separate unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining expected key",
+    "expected": "Hold known key, null arithmetic",
+    "model_executed": false
+  }
+]

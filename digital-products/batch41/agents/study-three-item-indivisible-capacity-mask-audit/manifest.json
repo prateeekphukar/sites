@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "study-three-item-indivisible-capacity-mask-audit",
+  "category": "synthetic_review_arithmetic",
+  "title": "Three-item indivisible capacity mask",
+  "description": "Exactly three unique item identities/evidence positions 1,2,3 weights 1,2,4. Enumerate masks 0..7, sum selected whole minutes and priorities; discard minutes>cap. Lexicographic greatest priority, greatest count, least minutes, lowest mask. Zero mask always valid. Compare mask, priority, count, minutes independent claims. This is audit of explicit priority numbers, not instruction on study choices.",
+  "version": "0.1.0",
+  "runtime_status": "portable_specification_only",
+  "system_prompt_file": "SYSTEM.md",
+  "input_schema": "input.schema.json",
+  "output_schema": "output.schema.json",
+  "fixtures": "fixtures.json",
+  "evaluation": "EVALUATION.md",
+  "workflow_graphic": "workflow.svg",
+  "default_tool_mode": "read_only",
+  "approval_required_for": [
+    "writes",
+    "external_communication",
+    "publication",
+    "spending",
+    "sharing_private_data"
+  ],
+  "side_effects": "none_by_default"
+}

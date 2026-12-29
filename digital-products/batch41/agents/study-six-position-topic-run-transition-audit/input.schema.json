@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "count"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "count"
+    },
+    "observed_unit": {
+      "const": "count"
+    },
+    "pos1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pos1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pos2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pos2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pos3_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pos3_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pos4_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pos4_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pos5_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pos5_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pos6_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pos6_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role_a": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role_b": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topic1": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topic2": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topic3": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topic4": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topic5": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topic6": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bound": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "position1": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1
+    },
+    "position2": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 2
+    },
+    "position3": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 3
+    },
+    "position4": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 4
+    },
+    "position5": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 5
+    },
+    "position6": {
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 6
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "countA": {
+          "type": "integer"
+        },
+        "countB": {
+          "type": "integer"
+        },
+        "transitions": {
+          "type": "integer"
+        },
+        "longest": {
+          "type": "integer"
+        },
+        "within": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "countA",
+        "countB",
+        "transitions",
+        "longest",
+        "within"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "pos1_id",
+    "pos1_evidence",
+    "pos2_id",
+    "pos2_evidence",
+    "pos3_id",
+    "pos3_evidence",
+    "pos4_id",
+    "pos4_evidence",
+    "pos5_id",
+    "pos5_evidence",
+    "pos6_id",
+    "pos6_evidence",
+    "role_a",
+    "role_b",
+    "topic1",
+    "topic2",
+    "topic3",
+    "topic4",
+    "topic5",
+    "topic6",
+    "bound",
+    "position1",
+    "position2",
+    "position3",
+    "position4",
+    "position5",
+    "position6",
+    "claims"
+  ],
+  "additionalProperties": false
+}

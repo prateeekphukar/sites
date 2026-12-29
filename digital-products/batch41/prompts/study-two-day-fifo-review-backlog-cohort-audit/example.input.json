@@ -1,0 +1,140 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "count",
+    "rule": "FIFO old→day1→day2; no idle carry"
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2",
+      "opening": "OLD",
+      "day1": "DAY1",
+      "day2": "DAY2"
+    },
+    {
+      "key": "G2",
+      "version": "V2",
+      "opening": "OLD",
+      "day1": "DAY1",
+      "day2": "DAY2"
+    },
+    {
+      "key": "G3",
+      "version": "V2",
+      "opening": "OLD",
+      "day1": "DAY1",
+      "day2": "DAY2"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "count",
+      "opening": {
+        "alias": "OLD",
+        "evidence": "EO1",
+        "B": 6
+      },
+      "day1": {
+        "alias": "DAY1",
+        "evidence": "ED1A",
+        "arrivals": 5,
+        "capacity": 8
+      },
+      "day2": {
+        "alias": "DAY2",
+        "evidence": "ED1B",
+        "arrivals": 4,
+        "capacity": 5
+      },
+      "claim": {
+        "oldRem": 0,
+        "A1Rem": 0,
+        "A2Rem": 2,
+        "endDay1": 3,
+        "endDay2": 2,
+        "unused1": 0,
+        "unused2": 0
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "count",
+      "opening": {
+        "alias": "OLD",
+        "evidence": "EO2",
+        "B": 1
+      },
+      "day1": {
+        "alias": "DAY1",
+        "evidence": "ED2A",
+        "arrivals": 1,
+        "capacity": 5
+      },
+      "day2": {
+        "alias": "DAY2",
+        "evidence": "ED2B",
+        "arrivals": 6,
+        "capacity": 2
+      },
+      "claim": {
+        "oldRem": 0,
+        "A1Rem": 0,
+        "A2Rem": 4,
+        "endDay1": 0,
+        "endDay2": 4,
+        "unused1": 3,
+        "unused2": 0
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "count",
+      "opening": {
+        "alias": "OLD",
+        "evidence": "EO3",
+        "B": 1
+      },
+      "day1": {
+        "alias": "DAY1",
+        "evidence": "ED3A",
+        "arrivals": 1,
+        "capacity": 5
+      },
+      "day2": {
+        "alias": "DAY2",
+        "evidence": "ED3B",
+        "arrivals": 6,
+        "capacity": 2
+      },
+      "claim": {
+        "oldRem": 0,
+        "A1Rem": 0,
+        "A2Rem": 1,
+        "endDay1": 0,
+        "endDay2": 1,
+        "unused1": 3,
+        "unused2": 0
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

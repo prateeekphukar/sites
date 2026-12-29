@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old idle-carry counterexample",
+    "input_change": "B1 A1=1 A2=6 C1=5 C2=2",
+    "expected": "Unused1=3 does not carry, endDay2=4 not1",
+    "model_executed": false
+  },
+  {
+    "scenario": "FIFO cohorts",
+    "input_change": "6,5,4,8,5",
+    "expected": "0,0,2,3,2,0,0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero capacity",
+    "input_change": "C1=0",
+    "expected": "No cohort removed day1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing opening evidence",
+    "input_change": "Blank EO1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate day identities",
+    "input_change": "DAY1=DAY2",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record/denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Separate unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining expected key",
+    "expected": "Hold known key, null arithmetic",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,112 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "day_index"
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2",
+      "plan": "PLAN",
+      "actual": "ACTUAL"
+    },
+    {
+      "key": "G2",
+      "version": "V2",
+      "plan": "PLAN",
+      "actual": "ACTUAL"
+    },
+    {
+      "key": "G3",
+      "version": "V2",
+      "plan": "PLAN",
+      "actual": "ACTUAL"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "day_index",
+      "plan": {
+        "alias": "PLAN",
+        "evidence": "EP1",
+        "D0": 10,
+        "i1": 3,
+        "i2": 7
+      },
+      "actual": {
+        "alias": "ACTUAL",
+        "evidence": "EA1",
+        "C": 15
+      },
+      "claim": {
+        "F": 13,
+        "N": 20,
+        "R": 22,
+        "drift": 2
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "day_index",
+      "plan": {
+        "alias": "PLAN",
+        "evidence": "EP2",
+        "D0": 10,
+        "i1": 3,
+        "i2": 7
+      },
+      "actual": {
+        "alias": "ACTUAL",
+        "evidence": "EA2",
+        "C": 12
+      },
+      "claim": {
+        "F": 13,
+        "N": 20,
+        "R": 19,
+        "drift": -1
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "day_index",
+      "plan": {
+        "alias": "PLAN",
+        "evidence": "EP3",
+        "D0": 10,
+        "i1": 3,
+        "i2": 7
+      },
+      "actual": {
+        "alias": "ACTUAL",
+        "evidence": "EA3",
+        "C": 15
+      },
+      "claim": {
+        "F": 13,
+        "N": 20,
+        "R": 20,
+        "drift": 0
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

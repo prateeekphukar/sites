@@ -1,0 +1,65 @@
+{
+  "scope": "Supplied fictional review arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "EP1",
+        "EA1"
+      ],
+      "reason": "F13,N20,R22, signed actual-anchor drift+2.",
+      "F": 13,
+      "N": 20,
+      "R": 22,
+      "drift": 2,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E2",
+        "EP2",
+        "EA2"
+      ],
+      "reason": "Early actual anchor C12 yields R19, signed drift−1.",
+      "F": 13,
+      "N": 20,
+      "R": 19,
+      "drift": -1,
+      "claims_match": true
+    },
+    {
+      "key": "G3",
+      "status": "mismatch",
+      "refs": [
+        "E3",
+        "EP3",
+        "EA3"
+      ],
+      "reason": "Fixed plan N20 differs from actual-anchor R22; claim drift0 wrong.",
+      "F": 13,
+      "N": 20,
+      "R": 22,
+      "drift": 2,
+      "claims_match": false
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "valid_records": 3,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic metadata arithmetic only; no actual scheduling, notification, review/study recommendation, grade or prediction."
+  ],
+  "external_action_taken": false
+}

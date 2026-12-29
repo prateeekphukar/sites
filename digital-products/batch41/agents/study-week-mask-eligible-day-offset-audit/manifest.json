@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "study-week-mask-eligible-day-offset-audit",
+  "category": "synthetic_review_arithmetic",
+  "title": "Week mask eligible day offset",
+  "description": "Seven ordered explicit binary flags indexed 0..6; m=sum positive. Count strictly after D (never count D itself). q=floor((K-1)/m),r=(K-1)%m+1; h=rth allowed offset 1..7 where mask[(D+offset)%7]=1; elapsed=7q+h,due=D+elapsed. Compare five claims independently. No actual date or availability inference.",
+  "version": "0.1.0",
+  "runtime_status": "portable_specification_only",
+  "system_prompt_file": "SYSTEM.md",
+  "input_schema": "input.schema.json",
+  "output_schema": "output.schema.json",
+  "fixtures": "fixtures.json",
+  "evaluation": "EVALUATION.md",
+  "workflow_graphic": "workflow.svg",
+  "default_tool_mode": "read_only",
+  "approval_required_for": [
+    "writes",
+    "external_communication",
+    "publication",
+    "spending",
+    "sharing_private_data"
+  ],
+  "side_effects": "none_by_default"
+}

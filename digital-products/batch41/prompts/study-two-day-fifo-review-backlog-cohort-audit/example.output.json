@@ -1,0 +1,77 @@
+{
+  "scope": "Supplied fictional review arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "EO1",
+        "ED1A",
+        "ED1B"
+      ],
+      "reason": "Day1 old6 then A1 2 consumed, leaves A1 3; day2 A1 3 then A2 2, A2 remains2.",
+      "oldRem": 0,
+      "A1Rem": 0,
+      "A2Rem": 2,
+      "endDay1": 3,
+      "endDay2": 2,
+      "unused1": 0,
+      "unused2": 0,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E2",
+        "EO2",
+        "ED2A",
+        "ED2B"
+      ],
+      "reason": "Day1 capacity5 serves2 leaves unused3, not carried; day2 serves2 of6, ends4.",
+      "oldRem": 0,
+      "A1Rem": 0,
+      "A2Rem": 4,
+      "endDay1": 0,
+      "endDay2": 4,
+      "unused1": 3,
+      "unused2": 0,
+      "claims_match": true
+    },
+    {
+      "key": "G3",
+      "status": "mismatch",
+      "refs": [
+        "E3",
+        "EO3",
+        "ED3A",
+        "ED3B"
+      ],
+      "reason": "Claim incorrectly carries day1 unused3 to day2; actual A2 remaining4 not1.",
+      "oldRem": 0,
+      "A1Rem": 0,
+      "A2Rem": 4,
+      "endDay1": 0,
+      "endDay2": 4,
+      "unused1": 3,
+      "unused2": 0,
+      "claims_match": false
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "complete_groups": 3,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic metadata arithmetic only; no actual scheduling, notification, review/study recommendation, grade or prediction."
+  ],
+  "external_action_taken": false
+}
