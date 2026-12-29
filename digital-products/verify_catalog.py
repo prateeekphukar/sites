@@ -25,6 +25,13 @@ for f in catalog.get('automation_files', []):
     p = ROOT / f['path']
     assert ROOT in p.resolve().parents and p.is_file()
     assert hashlib.sha256(p.read_bytes()).hexdigest() == f['sha256']
+for package in catalog.get('sales_packages', []):
+    for f in package['files']:
+        p = ROOT / f['path']
+        assert ROOT in p.resolve().parents and p.is_file()
+        assert hashlib.sha256(p.read_bytes()).hexdigest() == f['sha256']
+        if p.suffix == '.zip':
+            with zipfile.ZipFile(p) as z: assert z.testzip() is None
 assert len({c['name'] for c in catalog.get('automation_commands', [])}) == len(catalog.get('automation_commands', []))
 print(f"{len(catalog.get('automation_commands', []))} automation commands in manifest; run unit tests separately.")
 print(f"{len(items)} template filesets, {catalog['unique_workflow_families']} distinct workflow families verified.")
