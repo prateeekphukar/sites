@@ -1,0 +1,52 @@
+{
+  "version": "V1",
+  "period": "P1",
+  "required": 2,
+  "matched": 1,
+  "coveragePct": 50,
+  "rows": [
+    {
+      "sale": "S1",
+      "item": "I1",
+      "owner": "O1",
+      "venue": "V-A",
+      "currency": "USD",
+      "expectedAmount": 125,
+      "recordedAmount": 125,
+      "status": "matched",
+      "reason": null,
+      "difference": 0
+    },
+    {
+      "sale": "S2",
+      "item": "I2",
+      "owner": "O2",
+      "venue": "V-A",
+      "currency": "USD",
+      "expectedAmount": 80,
+      "recordedAmount": 70,
+      "status": "held",
+      "reason": "amount mismatch",
+      "difference": -10
+    }
+  ],
+  "totals": [
+    {
+      "venue": "V-A",
+      "currency": "USD",
+      "amount": 125
+    }
+  ],
+  "unidentified": [],
+  "extras": [],
+  "unclassifiedHeld": 0,
+  "status": "held",
+  "comparedDifferences": [
+    {
+      "venue": "V-A",
+      "currency": "USD",
+      "compared": 2,
+      "difference": -10
+    }
+  ]
+}

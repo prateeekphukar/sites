@@ -1,0 +1,423 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "cutoff": "2027-01-06T10:00:00Z",
+      "authorities": [
+        {
+          "authority_id": "A1",
+          "item": "I-A",
+          "owner": "O-A",
+          "venue": "V-A",
+          "version": "R1",
+          "initial_state": "awaiting_intake",
+          "authority_ref": "AR1"
+        },
+        {
+          "authority_id": "A2",
+          "item": "I-B",
+          "owner": "O-B",
+          "venue": "V-A",
+          "version": "R1",
+          "initial_state": "awaiting_intake",
+          "authority_ref": "AR2"
+        },
+        {
+          "authority_id": null,
+          "item": "I-C",
+          "owner": "O-C",
+          "venue": "V-B",
+          "version": "R1",
+          "initial_state": "awaiting_intake",
+          "authority_ref": "AR3"
+        }
+      ],
+      "custody_events": [
+        {
+          "event_id": "E1",
+          "item": "I-A",
+          "owner": "O-A",
+          "venue": "V-A",
+          "version": "R1",
+          "event_utc": "2027-01-05T09:00:00Z",
+          "event_type": "intake",
+          "from_state": "awaiting_intake",
+          "to_state": "in_custody",
+          "evidence_ref": "ER1"
+        },
+        {
+          "event_id": "E2",
+          "item": "I-A",
+          "owner": "O-A",
+          "venue": "V-A",
+          "version": "R1",
+          "event_utc": "2027-01-06T09:00:00Z",
+          "event_type": "sold",
+          "from_state": "in_custody",
+          "to_state": "sold_recorded",
+          "evidence_ref": "ER2"
+        },
+        {
+          "event_id": "E3",
+          "item": "I-B",
+          "owner": "O-B",
+          "venue": "V-A",
+          "version": "R1",
+          "event_utc": "2027-01-06T09:00:00Z",
+          "event_type": "returned",
+          "from_state": "awaiting_intake",
+          "to_state": "returned_recorded",
+          "evidence_ref": "ER3"
+        },
+        {
+          "event_id": "E4",
+          "item": "I-C",
+          "owner": "O-C",
+          "venue": "V-B",
+          "version": "R1",
+          "event_utc": "2027-01-06T09:00:00Z",
+          "event_type": "intake",
+          "from_state": "awaiting_intake",
+          "to_state": "in_custody",
+          "evidence_ref": "ER4"
+        },
+        {
+          "event_id": "E5",
+          "item": null,
+          "owner": "O-A",
+          "venue": "V-A",
+          "version": "R1",
+          "event_utc": "2027-01-06T09:00:00Z",
+          "event_type": "intake",
+          "from_state": "awaiting_intake",
+          "to_state": "in_custody",
+          "evidence_ref": "ER5"
+        },
+        {
+          "event_id": null,
+          "item": null,
+          "owner": null,
+          "venue": null,
+          "version": null,
+          "event_utc": null,
+          "event_type": null,
+          "from_state": null,
+          "to_state": null,
+          "evidence_ref": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One of three known authority tuples has a consistent recorded chronology; two held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "I-A/O-A/V-A/R1",
+          "state": "reconciled_recorded",
+          "recorded_custody": "sold_recorded",
+          "event_count": 2,
+          "evidence_refs": [
+            "AR1",
+            "ER1",
+            "ER2"
+          ]
+        },
+        {
+          "key": "I-B/O-B/V-A/R1",
+          "state": "held_transition",
+          "recorded_custody": null,
+          "event_count": 0,
+          "evidence_refs": [
+            "AR2",
+            "ER3"
+          ]
+        },
+        {
+          "key": "I-C/O-C/V-B/R1",
+          "state": "held_missing_admin",
+          "recorded_custody": null,
+          "event_count": 0,
+          "evidence_refs": [
+            "AR3",
+            "ER4"
+          ]
+        }
+      ],
+      "held_count": 2,
+      "unidentified_partial_rows": 1,
+      "known_authority_count": 3,
+      "assessed_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "cutoff": "2027-01-06T10:00:00Z",
+        "authorities": [
+          {
+            "authority_id": "A1",
+            "item": "I-A",
+            "owner": "O-A",
+            "venue": "V-A",
+            "version": "R1",
+            "initial_state": "awaiting_intake",
+            "authority_ref": "AR1"
+          },
+          {
+            "authority_id": "A2",
+            "item": "I-B",
+            "owner": "O-B",
+            "venue": "V-A",
+            "version": "R1",
+            "initial_state": "awaiting_intake",
+            "authority_ref": "AR2"
+          },
+          {
+            "authority_id": null,
+            "item": "I-C",
+            "owner": "O-C",
+            "venue": "V-B",
+            "version": "R1",
+            "initial_state": "awaiting_intake",
+            "authority_ref": "AR3"
+          }
+        ],
+        "custody_events": [
+          {
+            "event_id": "E1",
+            "item": "I-A",
+            "owner": "O-A",
+            "venue": "V-A",
+            "version": "R1",
+            "event_utc": "2027-01-05T09:00:00Z",
+            "event_type": "intake",
+            "from_state": "awaiting_intake",
+            "to_state": "in_custody",
+            "evidence_ref": "ER1"
+          },
+          {
+            "event_id": "E2",
+            "item": "I-A",
+            "owner": "O-A",
+            "venue": "V-A",
+            "version": "R1",
+            "event_utc": "2027-01-06T09:00:00Z",
+            "event_type": "sold",
+            "from_state": "in_custody",
+            "to_state": "sold_recorded",
+            "evidence_ref": "ER2"
+          },
+          {
+            "event_id": "E3",
+            "item": "I-B",
+            "owner": "O-B",
+            "venue": "V-A",
+            "version": "R1",
+            "event_utc": "2027-01-06T09:00:00Z",
+            "event_type": "returned",
+            "from_state": "awaiting_intake",
+            "to_state": "returned_recorded",
+            "evidence_ref": "ER3"
+          },
+          {
+            "event_id": "E4",
+            "item": "I-C",
+            "owner": "O-C",
+            "venue": "V-B",
+            "version": "R1",
+            "event_utc": "2027-01-06T09:00:00Z",
+            "event_type": "intake",
+            "from_state": "awaiting_intake",
+            "to_state": "in_custody",
+            "evidence_ref": "ER4"
+          },
+          {
+            "event_id": "E5",
+            "item": null,
+            "owner": "O-A",
+            "venue": "V-A",
+            "version": "R1",
+            "event_utc": "2027-01-06T09:00:00Z",
+            "event_type": "intake",
+            "from_state": "awaiting_intake",
+            "to_state": "in_custody",
+            "evidence_ref": "ER5"
+          },
+          {
+            "event_id": null,
+            "item": null,
+            "owner": null,
+            "venue": null,
+            "version": null,
+            "event_utc": null,
+            "event_type": null,
+            "from_state": null,
+            "to_state": null,
+            "evidence_ref": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One of three known authority tuples has a consistent recorded chronology; two held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "I-A/O-A/V-A/R1",
+            "state": "reconciled_recorded",
+            "recorded_custody": "sold_recorded",
+            "event_count": 2,
+            "evidence_refs": [
+              "AR1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "I-B/O-B/V-A/R1",
+            "state": "held_transition",
+            "recorded_custody": null,
+            "event_count": 0,
+            "evidence_refs": [
+              "AR2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "I-C/O-C/V-B/R1",
+            "state": "held_missing_admin",
+            "recorded_custody": null,
+            "event_count": 0,
+            "evidence_refs": [
+              "AR3",
+              "ER4"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_authority_count": 3,
+        "assessed_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "I-A/O-A/V-A/R1",
+            "state": "reconciled_recorded",
+            "recorded_custody": "sold_recorded",
+            "event_count": 2,
+            "evidence_refs": [
+              "AR1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "I-B/O-B/V-A/R1",
+            "state": "held_transition",
+            "recorded_custody": null,
+            "event_count": 0,
+            "evidence_refs": [
+              "AR2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "I-C/O-C/V-B/R1",
+            "state": "held_missing_admin",
+            "recorded_custody": null,
+            "event_count": 0,
+            "evidence_refs": [
+              "AR3",
+              "ER4"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_authority_count": 3,
+        "assessed_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Return before intake",
+      "expected_behavior": "Held transition.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Duplicate admin/evidence or equal timestamp",
+      "expected_behavior": "Hold chain, do not pick latest.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Wrong version or cutoff",
+      "expected_behavior": "Held; no inferred custody.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin vs partial vs blank, unknown type",
+      "expected_behavior": "Known held, partial separate, blank ignored, unknown held.",
+      "executed": false
+    }
+  ]
+}

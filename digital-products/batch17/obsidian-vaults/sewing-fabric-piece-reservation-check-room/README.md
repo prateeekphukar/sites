@@ -1,0 +1,3 @@
+# Sewing Fabric Piece Reservation Check Domain Room
+
+Open this folder as a separate Obsidian vault. Start at [[Home]], then read [[Examples/Synthetic Example|Synthetic Example]]. Copy notes from Templates into private Records with a unique title per review. If desired, enable built-in Templates and set folder to Templates (no community plugin required). Original workflow diagram in Assets. All tables are manual decision aids; no automatic formulas or external connections. Native Obsidian rendering and real-world evidence not tested. Never store actual identities, contact information, vehicle details, real private files or credentials in a publicly synced vault.

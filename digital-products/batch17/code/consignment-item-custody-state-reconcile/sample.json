@@ -1,0 +1,58 @@
+{
+  "version": "V1",
+  "cutoff": "2026-01-02T12:00Z",
+  "items": [
+    {
+      "type": "authority",
+      "id": "A1",
+      "version": "V1",
+      "evidence": "A1",
+      "item": "I1",
+      "owner": "O1",
+      "venue": "V-A",
+      "venues": [
+        "V-A",
+        "V-B"
+      ],
+      "time": "2026-01-01T10:00Z"
+    }
+  ],
+  "events": [
+    {
+      "type": "event",
+      "id": "E1",
+      "version": "V1",
+      "evidence": "E1",
+      "item": "I1",
+      "owner": "O1",
+      "action": "intake",
+      "time": "2026-01-01T11:00Z",
+      "from": "O1",
+      "to": "V-A"
+    },
+    {
+      "type": "event",
+      "id": "E2",
+      "version": "V1",
+      "evidence": "E2",
+      "item": "I1",
+      "owner": "O1",
+      "action": "transfer",
+      "time": "2026-01-01T12:00Z",
+      "from": "V-A",
+      "to": "V-B"
+    },
+    {
+      "type": "event",
+      "id": "E3",
+      "version": "V1",
+      "evidence": "E3",
+      "item": "I1",
+      "owner": "O1",
+      "action": "sold",
+      "time": "2026-01-02T12:00Z",
+      "from": "V-A",
+      "to": "SOLD"
+    }
+  ]
+}

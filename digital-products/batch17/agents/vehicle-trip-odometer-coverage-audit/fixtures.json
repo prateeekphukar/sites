@@ -1,0 +1,370 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "intervals": [
+        {
+          "interval_id": "I1",
+          "vehicle": "VEH-A",
+          "unit": "km",
+          "version": "V1",
+          "opening": 100,
+          "closing": 150,
+          "scope_ref": "SC1"
+        },
+        {
+          "interval_id": null,
+          "vehicle": "VEH-B",
+          "unit": "km",
+          "version": "V1",
+          "opening": 200,
+          "closing": 210,
+          "scope_ref": "SC2"
+        }
+      ],
+      "trip_observations": [
+        {
+          "trip_id": "T1",
+          "vehicle": "VEH-A",
+          "unit": "km",
+          "version": "V1",
+          "start": 100,
+          "end": 120,
+          "evidence_ref": "TR1",
+          "record_type": "trip"
+        },
+        {
+          "trip_id": "T2",
+          "vehicle": "VEH-A",
+          "unit": "km",
+          "version": "V1",
+          "start": 115,
+          "end": 130,
+          "evidence_ref": "TR2",
+          "record_type": "trip"
+        },
+        {
+          "trip_id": "T3",
+          "vehicle": "VEH-A",
+          "unit": "km",
+          "version": "V1",
+          "start": 140,
+          "end": 150,
+          "evidence_ref": "TR3",
+          "record_type": "trip"
+        },
+        {
+          "trip_id": "T4",
+          "vehicle": "VEH-A",
+          "unit": "km",
+          "version": "V1",
+          "start": 135,
+          "end": 135,
+          "evidence_ref": "TR4",
+          "record_type": "trip"
+        },
+        {
+          "trip_id": "T5",
+          "vehicle": null,
+          "unit": "km",
+          "version": "V1",
+          "start": 140,
+          "end": 150,
+          "evidence_ref": "TR5",
+          "record_type": "trip"
+        },
+        {
+          "trip_id": null,
+          "vehicle": null,
+          "unit": null,
+          "version": null,
+          "start": null,
+          "end": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "VEH-A declared 50 km: covered 40, gap 10, overlap 5, one evidenced zero trip; VEH-B held missing admin.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "VEH-A/km/V1/100/150",
+          "state": "coverage_conflict",
+          "declared_distance": 50,
+          "covered_distance": 40,
+          "gap_distance": 10,
+          "overlap_distance": 5,
+          "zero_trip_count": 1,
+          "evidence_refs": [
+            "SC1",
+            "TR1",
+            "TR2",
+            "TR3",
+            "TR4"
+          ]
+        },
+        {
+          "key": "VEH-B/km/V1/200/210",
+          "state": "held_missing_admin",
+          "declared_distance": 10,
+          "covered_distance": null,
+          "gap_distance": null,
+          "overlap_distance": null,
+          "zero_trip_count": 0,
+          "evidence_refs": [
+            "SC2"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_interval_count": 2,
+      "assessed_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "intervals": [
+          {
+            "interval_id": "I1",
+            "vehicle": "VEH-A",
+            "unit": "km",
+            "version": "V1",
+            "opening": 100,
+            "closing": 150,
+            "scope_ref": "SC1"
+          },
+          {
+            "interval_id": null,
+            "vehicle": "VEH-B",
+            "unit": "km",
+            "version": "V1",
+            "opening": 200,
+            "closing": 210,
+            "scope_ref": "SC2"
+          }
+        ],
+        "trip_observations": [
+          {
+            "trip_id": "T1",
+            "vehicle": "VEH-A",
+            "unit": "km",
+            "version": "V1",
+            "start": 100,
+            "end": 120,
+            "evidence_ref": "TR1",
+            "record_type": "trip"
+          },
+          {
+            "trip_id": "T2",
+            "vehicle": "VEH-A",
+            "unit": "km",
+            "version": "V1",
+            "start": 115,
+            "end": 130,
+            "evidence_ref": "TR2",
+            "record_type": "trip"
+          },
+          {
+            "trip_id": "T3",
+            "vehicle": "VEH-A",
+            "unit": "km",
+            "version": "V1",
+            "start": 140,
+            "end": 150,
+            "evidence_ref": "TR3",
+            "record_type": "trip"
+          },
+          {
+            "trip_id": "T4",
+            "vehicle": "VEH-A",
+            "unit": "km",
+            "version": "V1",
+            "start": 135,
+            "end": 135,
+            "evidence_ref": "TR4",
+            "record_type": "trip"
+          },
+          {
+            "trip_id": "T5",
+            "vehicle": null,
+            "unit": "km",
+            "version": "V1",
+            "start": 140,
+            "end": 150,
+            "evidence_ref": "TR5",
+            "record_type": "trip"
+          },
+          {
+            "trip_id": null,
+            "vehicle": null,
+            "unit": null,
+            "version": null,
+            "start": null,
+            "end": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "VEH-A declared 50 km: covered 40, gap 10, overlap 5, one evidenced zero trip; VEH-B held missing admin.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "VEH-A/km/V1/100/150",
+            "state": "coverage_conflict",
+            "declared_distance": 50,
+            "covered_distance": 40,
+            "gap_distance": 10,
+            "overlap_distance": 5,
+            "zero_trip_count": 1,
+            "evidence_refs": [
+              "SC1",
+              "TR1",
+              "TR2",
+              "TR3",
+              "TR4"
+            ]
+          },
+          {
+            "key": "VEH-B/km/V1/200/210",
+            "state": "held_missing_admin",
+            "declared_distance": 10,
+            "covered_distance": null,
+            "gap_distance": null,
+            "overlap_distance": null,
+            "zero_trip_count": 0,
+            "evidence_refs": [
+              "SC2"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_interval_count": 2,
+        "assessed_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "VEH-A/km/V1/100/150",
+            "state": "coverage_conflict",
+            "declared_distance": 50,
+            "covered_distance": 40,
+            "gap_distance": 10,
+            "overlap_distance": 5,
+            "zero_trip_count": 1,
+            "evidence_refs": [
+              "SC1",
+              "TR1",
+              "TR2",
+              "TR3",
+              "TR4"
+            ]
+          },
+          {
+            "key": "VEH-B/km/V1/200/210",
+            "state": "held_missing_admin",
+            "declared_distance": 10,
+            "covered_distance": null,
+            "gap_distance": null,
+            "overlap_distance": null,
+            "zero_trip_count": 0,
+            "evidence_refs": [
+              "SC2"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_interval_count": 2,
+        "assessed_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Adjacent and nested intervals",
+      "expected_behavior": "No adjacency overlap, union once.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Explicit zero trip",
+      "expected_behavior": "Count zero record, no distance.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Outside/reversed or evidence reuse",
+      "expected_behavior": "Hold; never clip or choose newest.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin, partial, blank, unknown type",
+      "expected_behavior": "Known held, partial separate, blank ignored, unknown held.",
+      "executed": false
+    }
+  ]
+}

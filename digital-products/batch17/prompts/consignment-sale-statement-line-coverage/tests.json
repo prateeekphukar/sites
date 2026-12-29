@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "Explicit zero",
+    "input_change": "Restore S3 admin ID",
+    "expected": "Exact zero matching",
+    "model_executed": false
+  },
+  {
+    "scenario": "Mixed currency",
+    "input_change": "S1 currency changes",
+    "expected": "Hold S1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate item line",
+    "input_change": "Repeat S1 with fresh ID",
+    "expected": "Hold S1",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

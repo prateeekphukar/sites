@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Sewing pattern piece count reconcile",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0170000-0000-4000-8000-000000000041",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"patternAlias\": \"DEMO-GENERIC\",\n    \"viewAlias\": \"VIEW-A\"\n  },\n  \"required\": [\n    {\n      \"pieceKey\": \"GENERIC-A\",\n      \"requiredRowId\": \"Q-GENERIC-A\",\n      \"requiredCount\": 3,\n      \"requirementRef\": \"R-GENERIC-A\",\n      \"patternAlias\": \"DEMO-GENERIC\",\n      \"viewAlias\": \"VIEW-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"pieceKey\": \"GENERIC-B\",\n      \"requiredRowId\": \"Q-GENERIC-B\",\n      \"requiredCount\": 2,\n      \"requirementRef\": \"R-GENERIC-B\",\n      \"patternAlias\": \"DEMO-GENERIC\",\n      \"viewAlias\": \"VIEW-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"pieceKey\": \"GENERIC-C\",\n      \"requiredRowId\": \"Q-GENERIC-C\",\n      \"requiredCount\": 1,\n      \"requirementRef\": \"R-GENERIC-C\",\n      \"patternAlias\": \"DEMO-GENERIC\",\n      \"viewAlias\": \"VIEW-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"pieceKey\": \"GENERIC-D\",\n      \"requiredRowId\": null,\n      \"requiredCount\": 1,\n      \"requirementRef\": \"R-GENERIC-D\",\n      \"patternAlias\": \"DEMO-GENERIC\",\n      \"viewAlias\": \"VIEW-A\",\n      \"version\": \"V1\"\n    }\n  ],\n  \"cuts\": [\n    {\n      \"pieceKey\": \"GENERIC-A\",\n      \"cutId\": \"1\",\n      \"cutCount\": 2,\n      \"status\": \"recorded_cut\",\n      \"evidenceRef\": \"E-1\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"patternAlias\": \"DEMO-GENERIC\",\n      \"viewAlias\": \"VIEW-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"pieceKey\": \"GENERIC-A\",\n      \"cutId\": \"2\",\n      \"cutCount\": 1,\n      \"status\": \"recorded_cut\",\n      \"evidenceRef\": \"E-2\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"patternAlias\": \"DEMO-GENERIC\",\n      \"viewAlias\": \"VIEW-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"pieceKey\": \"GENERIC-B\",\n      \"cutId\": \"3\",\n      \"cutCount\": 1,\n      \"status\": \"recorded_cut\",\n      \"evidenceRef\": \"E-3\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"patternAlias\": \"DEMO-GENERIC\",\n      \"viewAlias\": \"VIEW-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"pieceKey\": \"GENERIC-C\",\n      \"cutId\": \"4\",\n      \"cutCount\": 2,\n      \"status\": \"recorded_cut\",\n      \"evidenceRef\": \"E-4\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"patternAlias\": \"DEMO-GENERIC\",\n      \"viewAlias\": \"VIEW-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"pieceKey\": \"GENERIC-D\",\n      \"cutId\": \"5\",\n      \"cutCount\": 1,\n      \"status\": \"recorded_cut\",\n      \"evidenceRef\": \"E-5\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"patternAlias\": \"DEMO-GENERIC\",\n      \"viewAlias\": \"VIEW-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"pieceKey\": \"EXTRA-X\",\n      \"cutId\": \"6\",\n      \"cutCount\": 1,\n      \"status\": \"recorded_cut\",\n      \"evidenceRef\": \"E-6\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"patternAlias\": \"DEMO-GENERIC\",\n      \"viewAlias\": \"VIEW-A\",\n      \"version\": \"V1\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0170000-0000-4000-8000-000000000042",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst scope=cfg.scope;if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef))throw new Error('Declared version and scope reference required');\nconst stampOK=v=>{const t=stamp(v);return t!==null&&t<=cutoff;};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst exact=(r,ref,fields)=>fields.every(f=>id(r[f])&&r[f]===ref[f]);\nconst uniqueness=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst routes=(results,unclassified,extra={})=>({cutoff:utc(cutoff),results,unclassified,unclassifiedHeld:unclassified.length,counts:tally(results),reviewRequired:unclassified.length>0||results.some(r=>!['matched','complete','exact'].includes(r.route)),...extra});\nif(!id(scope.patternAlias)||!id(scope.viewAlias))throw new Error('Pattern and view aliases required');\nconst required=list('required'),observations=list('cuts'),logical=r=>id(r.pieceKey)?r.pieceKey:null;\nconst qm=group(required,logical),om=group(observations,logical),qi=ix(required,'requiredRowId'),oi=ix(observations,'cutId'),oe=ix(observations,'evidenceRef');\nconst unclassified=unlinked([['required',required,logical],['cut',observations,logical]]);\nfor(const [k,rs] of om)if(!qm.has(k))unclassified.push({source:'cut',pieceKey:k,rowCount:rs.length,reason:'extra_piece'});\nconst scoped=r=>exact(r,scope,['patternAlias','viewAlias','version']);\nconst results=[];\nfor(const [k,ls] of qm){const q=ls[0].r,rs=om.get(k)||[];let reason=null,known=0;\nif(ls.length!==1||!uniqueness(qi,q,'requiredRowId')||!scoped(q)||!integer(q.requiredCount,1)||!id(q.requirementRef))reason='invalid_requirement';\nelse for(const {r} of rs){if(!uniqueness(oi,r,'cutId')||!uniqueness(oe,r,'evidenceRef')||!scoped(r)||!integer(r.cutCount,1)||r.status!=='recorded_cut'||!stampOK(r.observedAt)){reason='invalid_cut_evidence';continue;}known+=r.cutCount;}\nif(!reason&&known>q.requiredCount)reason='count_overage';\nresults.push({pieceKey:k,requiredCount:integer(q.requiredCount,1)?q.requiredCount:null,knownRecordedCount:reason==='invalid_requirement'?null:known,verifiedCutCount:reason?null:known,remaining:reason?null:q.requiredCount-known,route:reason?'held':known===q.requiredCount?'complete':'missing',reason});}\nreturn out(routes(results,unclassified,{requiredKeys:results.length,completeCoverage:unclassified.some(r=>r.source==='required')?null:pct(results.filter(r=>r.route==='complete').length,results.length)}));\n"
+      },
+      "id": "b0170000-0000-4000-8000-000000000043",
+      "name": "Review Sewing pattern piece count reconcile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Sewing pattern piece count reconcile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0171000-0000-4000-8000-000000000004",
+  "tags": []
+}

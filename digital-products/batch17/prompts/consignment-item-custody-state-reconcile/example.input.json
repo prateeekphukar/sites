@@ -1,0 +1,138 @@
+{
+  "scope": {
+    "version": "V2",
+    "cutoff": "2026-12-29T00:00:00Z",
+    "inventory_complete": true,
+    "transitions": {
+      "intake": [
+        "owner",
+        "venue"
+      ],
+      "sold": [
+        "venue",
+        "sold_recorded"
+      ],
+      "returned": [
+        "venue",
+        "returned_recorded"
+      ]
+    }
+  },
+  "expected": [
+    {
+      "key": "I1",
+      "item": "I1",
+      "owner": "OWNER-X",
+      "venue": "VENUE-A",
+      "version": "V2",
+      "opening": "owner",
+      "opening_ref": "AUTH-I1"
+    },
+    {
+      "key": "I2",
+      "item": "I2",
+      "owner": "OWNER-X",
+      "venue": "VENUE-A",
+      "version": "V2",
+      "opening": "owner",
+      "opening_ref": "AUTH-I2"
+    },
+    {
+      "key": "I3",
+      "item": "I3",
+      "owner": "OWNER-X",
+      "venue": "VENUE-A",
+      "version": "V2",
+      "opening": "owner",
+      "opening_ref": "AUTH-I3"
+    },
+    {
+      "key": "I4",
+      "item": "I4",
+      "owner": "OWNER-X",
+      "venue": "VENUE-A",
+      "version": "V2",
+      "opening": "owner",
+      "opening_ref": "AUTH-I4"
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "I1",
+      "id": "C1",
+      "ref": "E1",
+      "item": "I1",
+      "owner": "OWNER-X",
+      "venue": "VENUE-A",
+      "version": "V2",
+      "at": "2026-12-27T08:00:00Z",
+      "event": "intake",
+      "from_state": "owner",
+      "to_state": "venue"
+    },
+    {
+      "type": "observation",
+      "key": "I1",
+      "id": "C2",
+      "ref": "E2",
+      "item": "I1",
+      "owner": "OWNER-X",
+      "venue": "VENUE-A",
+      "version": "V2",
+      "at": "2026-12-28T08:00:00Z",
+      "event": "sold",
+      "from_state": "venue",
+      "to_state": "sold_recorded"
+    },
+    {
+      "type": "observation",
+      "key": "I2",
+      "id": "C3",
+      "ref": "E3",
+      "item": "I2",
+      "owner": "OWNER-X",
+      "venue": "VENUE-A",
+      "version": "V2",
+      "at": "2026-12-28T08:00:00Z",
+      "event": "returned",
+      "from_state": "venue",
+      "to_state": "returned_recorded"
+    },
+    {
+      "type": "observation",
+      "key": "I3",
+      "id": "",
+      "ref": "E4",
+      "item": "I3",
+      "owner": "OWNER-X",
+      "venue": "VENUE-A",
+      "version": "V2",
+      "at": "2026-12-28T08:00:00Z",
+      "event": "intake",
+      "from_state": "owner",
+      "to_state": "venue"
+    },
+    {
+      "type": "observation",
+      "key": "I4",
+      "id": "C5",
+      "ref": "E5",
+      "item": "I4",
+      "owner": "OWNER-X",
+      "venue": "VENUE-A",
+      "version": "V1",
+      "at": "2026-12-27T08:00:00Z",
+      "event": "intake",
+      "from_state": "owner",
+      "to_state": "venue"
+    },
+    {
+      "type": "unknown",
+      "key": "",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

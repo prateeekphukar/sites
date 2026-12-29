@@ -1,0 +1,434 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "expected_sales": [
+        {
+          "sale_id": "S1",
+          "item": "I-A",
+          "owner": "O-A",
+          "venue": "V-A",
+          "version": "R1",
+          "period_start": "2027-01-01",
+          "period_end": "2027-02-01",
+          "currency": "USD",
+          "expected_minor": 1200,
+          "sale_ref": "SR1"
+        },
+        {
+          "sale_id": "S2",
+          "item": "I-B",
+          "owner": "O-B",
+          "venue": "V-A",
+          "version": "R1",
+          "period_start": "2027-01-01",
+          "period_end": "2027-02-01",
+          "currency": "USD",
+          "expected_minor": -200,
+          "sale_ref": "SR2"
+        },
+        {
+          "sale_id": null,
+          "item": "I-C",
+          "owner": "O-C",
+          "venue": "V-A",
+          "version": "R1",
+          "period_start": "2027-01-01",
+          "period_end": "2027-02-01",
+          "currency": "USD",
+          "expected_minor": 0,
+          "sale_ref": "SR3"
+        }
+      ],
+      "statement_lines": [
+        {
+          "line_id": "L1",
+          "item": "I-A",
+          "owner": "O-A",
+          "venue": "V-A",
+          "version": "R1",
+          "period_start": "2027-01-01",
+          "period_end": "2027-02-01",
+          "currency": "USD",
+          "observed_minor": 1200,
+          "line_ref": "LR1",
+          "record_type": "statement_line"
+        },
+        {
+          "line_id": "L2",
+          "item": "I-B",
+          "owner": "O-B",
+          "venue": "V-A",
+          "version": "R1",
+          "period_start": "2027-01-01",
+          "period_end": "2027-02-01",
+          "currency": "USD",
+          "observed_minor": -150,
+          "line_ref": "LR2",
+          "record_type": "statement_line"
+        },
+        {
+          "line_id": "L3",
+          "item": "I-C",
+          "owner": "O-C",
+          "venue": "V-A",
+          "version": "R1",
+          "period_start": "2027-01-01",
+          "period_end": "2027-02-01",
+          "currency": "USD",
+          "observed_minor": 0,
+          "line_ref": "LR3",
+          "record_type": "statement_line"
+        },
+        {
+          "line_id": "L4",
+          "item": null,
+          "owner": "O-C",
+          "venue": "V-A",
+          "version": "R1",
+          "period_start": "2027-01-01",
+          "period_end": "2027-02-01",
+          "currency": "USD",
+          "observed_minor": 0,
+          "line_ref": "LR4",
+          "record_type": "statement_line"
+        },
+        {
+          "line_id": null,
+          "item": null,
+          "owner": null,
+          "venue": null,
+          "version": null,
+          "period_start": null,
+          "period_end": null,
+          "currency": null,
+          "observed_minor": null,
+          "line_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two of three known expected sale keys assessed; one exact, one +50 minor-unit difference; one missing admin held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "I-A/O-A/V-A/R1/2027-01-01/2027-02-01/USD",
+          "state": "matched_recorded",
+          "expected_minor": 1200,
+          "observed_minor": 1200,
+          "difference_minor": 0,
+          "evidence_refs": [
+            "SR1",
+            "LR1"
+          ]
+        },
+        {
+          "key": "I-B/O-B/V-A/R1/2027-01-01/2027-02-01/USD",
+          "state": "difference_recorded",
+          "expected_minor": -200,
+          "observed_minor": -150,
+          "difference_minor": 50,
+          "evidence_refs": [
+            "SR2",
+            "LR2"
+          ]
+        },
+        {
+          "key": "I-C/O-C/V-A/R1/2027-01-01/2027-02-01/USD",
+          "state": "held_missing_admin",
+          "expected_minor": 0,
+          "observed_minor": null,
+          "difference_minor": null,
+          "evidence_refs": [
+            "SR3",
+            "LR3"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_sale_count": 3,
+      "assessed_count": 2,
+      "matched_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "expected_sales": [
+          {
+            "sale_id": "S1",
+            "item": "I-A",
+            "owner": "O-A",
+            "venue": "V-A",
+            "version": "R1",
+            "period_start": "2027-01-01",
+            "period_end": "2027-02-01",
+            "currency": "USD",
+            "expected_minor": 1200,
+            "sale_ref": "SR1"
+          },
+          {
+            "sale_id": "S2",
+            "item": "I-B",
+            "owner": "O-B",
+            "venue": "V-A",
+            "version": "R1",
+            "period_start": "2027-01-01",
+            "period_end": "2027-02-01",
+            "currency": "USD",
+            "expected_minor": -200,
+            "sale_ref": "SR2"
+          },
+          {
+            "sale_id": null,
+            "item": "I-C",
+            "owner": "O-C",
+            "venue": "V-A",
+            "version": "R1",
+            "period_start": "2027-01-01",
+            "period_end": "2027-02-01",
+            "currency": "USD",
+            "expected_minor": 0,
+            "sale_ref": "SR3"
+          }
+        ],
+        "statement_lines": [
+          {
+            "line_id": "L1",
+            "item": "I-A",
+            "owner": "O-A",
+            "venue": "V-A",
+            "version": "R1",
+            "period_start": "2027-01-01",
+            "period_end": "2027-02-01",
+            "currency": "USD",
+            "observed_minor": 1200,
+            "line_ref": "LR1",
+            "record_type": "statement_line"
+          },
+          {
+            "line_id": "L2",
+            "item": "I-B",
+            "owner": "O-B",
+            "venue": "V-A",
+            "version": "R1",
+            "period_start": "2027-01-01",
+            "period_end": "2027-02-01",
+            "currency": "USD",
+            "observed_minor": -150,
+            "line_ref": "LR2",
+            "record_type": "statement_line"
+          },
+          {
+            "line_id": "L3",
+            "item": "I-C",
+            "owner": "O-C",
+            "venue": "V-A",
+            "version": "R1",
+            "period_start": "2027-01-01",
+            "period_end": "2027-02-01",
+            "currency": "USD",
+            "observed_minor": 0,
+            "line_ref": "LR3",
+            "record_type": "statement_line"
+          },
+          {
+            "line_id": "L4",
+            "item": null,
+            "owner": "O-C",
+            "venue": "V-A",
+            "version": "R1",
+            "period_start": "2027-01-01",
+            "period_end": "2027-02-01",
+            "currency": "USD",
+            "observed_minor": 0,
+            "line_ref": "LR4",
+            "record_type": "statement_line"
+          },
+          {
+            "line_id": null,
+            "item": null,
+            "owner": null,
+            "venue": null,
+            "version": null,
+            "period_start": null,
+            "period_end": null,
+            "currency": null,
+            "observed_minor": null,
+            "line_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two of three known expected sale keys assessed; one exact, one +50 minor-unit difference; one missing admin held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "I-A/O-A/V-A/R1/2027-01-01/2027-02-01/USD",
+            "state": "matched_recorded",
+            "expected_minor": 1200,
+            "observed_minor": 1200,
+            "difference_minor": 0,
+            "evidence_refs": [
+              "SR1",
+              "LR1"
+            ]
+          },
+          {
+            "key": "I-B/O-B/V-A/R1/2027-01-01/2027-02-01/USD",
+            "state": "difference_recorded",
+            "expected_minor": -200,
+            "observed_minor": -150,
+            "difference_minor": 50,
+            "evidence_refs": [
+              "SR2",
+              "LR2"
+            ]
+          },
+          {
+            "key": "I-C/O-C/V-A/R1/2027-01-01/2027-02-01/USD",
+            "state": "held_missing_admin",
+            "expected_minor": 0,
+            "observed_minor": null,
+            "difference_minor": null,
+            "evidence_refs": [
+              "SR3",
+              "LR3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_sale_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "I-A/O-A/V-A/R1/2027-01-01/2027-02-01/USD",
+            "state": "matched_recorded",
+            "expected_minor": 1200,
+            "observed_minor": 1200,
+            "difference_minor": 0,
+            "evidence_refs": [
+              "SR1",
+              "LR1"
+            ]
+          },
+          {
+            "key": "I-B/O-B/V-A/R1/2027-01-01/2027-02-01/USD",
+            "state": "difference_recorded",
+            "expected_minor": -200,
+            "observed_minor": -150,
+            "difference_minor": 50,
+            "evidence_refs": [
+              "SR2",
+              "LR2"
+            ]
+          },
+          {
+            "key": "I-C/O-C/V-A/R1/2027-01-01/2027-02-01/USD",
+            "state": "held_missing_admin",
+            "expected_minor": 0,
+            "observed_minor": null,
+            "difference_minor": null,
+            "evidence_refs": [
+              "SR3",
+              "LR3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_sale_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Explicit zero vs blank",
+      "expected_behavior": "Zero valid only with full evidence; null held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Duplicate or mixed currency",
+      "expected_behavior": "Hold conflict, never convert.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Wrong period/end or revision",
+      "expected_behavior": "Hold wrong scope.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin, partial and blank",
+      "expected_behavior": "Known held denominator, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

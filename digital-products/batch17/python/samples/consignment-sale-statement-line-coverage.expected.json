@@ -1,0 +1,52 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "hold_lines": 2
+  },
+  "statements": [
+    {
+      "coverage": "0.333333",
+      "currency": "USD",
+      "lines": [
+        {
+          "difference_minor": 0,
+          "required": true,
+          "sale_key": "K1",
+          "status": "matched"
+        },
+        {
+          "difference_minor": 1,
+          "required": true,
+          "sale_key": "K2",
+          "status": "hold_amount_mismatch"
+        },
+        {
+          "difference_minor": null,
+          "required": true,
+          "sale_key": "K3",
+          "status": "hold_invalid"
+        }
+      ],
+      "matched": 1,
+      "required": 3,
+      "statement": "S1",
+      "status": "hold_lines"
+    },
+    {
+      "coverage": "0.000000",
+      "currency": "EUR",
+      "lines": [
+        {
+          "difference_minor": null,
+          "required": true,
+          "sale_key": "K4",
+          "status": "missing_required"
+        }
+      ],
+      "matched": 0,
+      "required": 1,
+      "statement": "S2",
+      "status": "hold_lines"
+    }
+  ]
+}

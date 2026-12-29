@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Opening exclusion",
+    "input_change": "Change opening volume 20 to 99",
+    "expected": "Ratio unchanged",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown intermediate",
+    "input_change": "Missing M1 volume",
+    "expected": "Hold F1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate evidence",
+    "input_change": "Repeat E2",
+    "expected": "Hold F1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero distance",
+    "input_change": "F2 opening=closing",
+    "expected": "Null ratio",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown anchor",
+    "input_change": "F3 closing partial",
+    "expected": "Hold F3",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

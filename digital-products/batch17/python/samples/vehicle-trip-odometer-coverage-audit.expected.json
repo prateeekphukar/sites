@@ -1,0 +1,53 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "aligned": 1,
+    "hold_gap_or_overlap": 1,
+    "hold_nonpositive_window": 1
+  },
+  "intervals": [
+    {
+      "covered_union": 8,
+      "distance_unit": "km",
+      "expected_distance": 10,
+      "gaps": [
+        {
+          "distance": 2,
+          "end": 108,
+          "start": 106
+        }
+      ],
+      "interval": "INT1",
+      "overlaps": [
+        {
+          "active_trips": 2,
+          "distance": 1,
+          "end": 104,
+          "start": 103
+        }
+      ],
+      "status": "hold_gap_or_overlap",
+      "vehicle": "VEH1"
+    },
+    {
+      "covered_union": 10,
+      "distance_unit": "mi",
+      "expected_distance": 10,
+      "gaps": [],
+      "interval": "INT1",
+      "overlaps": [],
+      "status": "aligned",
+      "vehicle": "VEH2"
+    },
+    {
+      "covered_union": null,
+      "distance_unit": "km",
+      "expected_distance": null,
+      "gaps": [],
+      "interval": "INT1",
+      "overlaps": [],
+      "status": "hold_nonpositive_window",
+      "vehicle": "VEH3"
+    }
+  ]
+}

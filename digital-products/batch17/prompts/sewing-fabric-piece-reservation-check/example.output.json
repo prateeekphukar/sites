@@ -1,0 +1,69 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "F1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Length 170 of 200; each width within 80",
+      "unit": "cm",
+      "reserved_length": 170,
+      "remaining_length": 30,
+      "max_width": 80
+    },
+    {
+      "key": "F2",
+      "status": "mismatch",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Length exceeds recorded available by 10",
+      "unit": "cm",
+      "reserved_length": 110,
+      "remaining_length": -10,
+      "max_width": 50
+    },
+    {
+      "key": "F3",
+      "status": "mismatch",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Individual width exceeds available 50 by 1",
+      "unit": "cm",
+      "reserved_length": 50,
+      "remaining_length": 70,
+      "max_width": 51
+    },
+    {
+      "key": "F4",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Missing reservation ID",
+      "unit": "cm",
+      "reserved_length": null,
+      "remaining_length": null,
+      "max_width": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "length_excess_keys": 1,
+    "width_excess_keys": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

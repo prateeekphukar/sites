@@ -1,0 +1,409 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "pattern": "PAT-A",
+          "version": "V1",
+          "view": "VIEW-A",
+          "piece": "PIECE-A",
+          "required_qty": 2,
+          "requirement_ref": "Q1"
+        },
+        {
+          "requirement_id": "R2",
+          "pattern": "PAT-A",
+          "version": "V1",
+          "view": "VIEW-A",
+          "piece": "PIECE-B",
+          "required_qty": 1,
+          "requirement_ref": "Q2"
+        },
+        {
+          "requirement_id": null,
+          "pattern": "PAT-A",
+          "version": "V1",
+          "view": "VIEW-A",
+          "piece": "PIECE-C",
+          "required_qty": 4,
+          "requirement_ref": "Q3"
+        }
+      ],
+      "cut_observations": [
+        {
+          "cut_id": "C1",
+          "pattern": "PAT-A",
+          "version": "V1",
+          "view": "VIEW-A",
+          "piece": "PIECE-A",
+          "cut_qty": 1,
+          "cut_ref": "E1",
+          "record_type": "cut_observation"
+        },
+        {
+          "cut_id": "C2",
+          "pattern": "PAT-A",
+          "version": "V1",
+          "view": "VIEW-A",
+          "piece": "PIECE-A",
+          "cut_qty": 1,
+          "cut_ref": "E2",
+          "record_type": "cut_observation"
+        },
+        {
+          "cut_id": "C3",
+          "pattern": "PAT-A",
+          "version": "V1",
+          "view": "VIEW-A",
+          "piece": "PIECE-B",
+          "cut_qty": 2,
+          "cut_ref": "E3",
+          "record_type": "cut_observation"
+        },
+        {
+          "cut_id": "C4",
+          "pattern": "PAT-A",
+          "version": "V1",
+          "view": "VIEW-A",
+          "piece": "PIECE-C",
+          "cut_qty": 4,
+          "cut_ref": "E4",
+          "record_type": "cut_observation"
+        },
+        {
+          "cut_id": "C5",
+          "pattern": "PAT-A",
+          "version": "V1",
+          "view": "VIEW-A",
+          "piece": null,
+          "cut_qty": 1,
+          "cut_ref": "E5",
+          "record_type": "cut_observation"
+        },
+        {
+          "cut_id": null,
+          "pattern": null,
+          "version": null,
+          "view": null,
+          "piece": null,
+          "cut_qty": null,
+          "cut_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One of three known required piece keys complete by record; one overage and one missing admin held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "PAT-A/V1/VIEW-A/PIECE-A",
+          "state": "complete_recorded",
+          "required_qty": 2,
+          "observed_qty": 2,
+          "remaining_qty": 0,
+          "evidence_refs": [
+            "Q1",
+            "E1",
+            "E2"
+          ]
+        },
+        {
+          "key": "PAT-A/V1/VIEW-A/PIECE-B",
+          "state": "held_overage",
+          "required_qty": 1,
+          "observed_qty": null,
+          "remaining_qty": null,
+          "evidence_refs": [
+            "Q2",
+            "E3"
+          ]
+        },
+        {
+          "key": "PAT-A/V1/VIEW-A/PIECE-C",
+          "state": "held_missing_admin",
+          "required_qty": 4,
+          "observed_qty": null,
+          "remaining_qty": null,
+          "evidence_refs": [
+            "Q3",
+            "E4"
+          ]
+        }
+      ],
+      "held_count": 2,
+      "unidentified_partial_rows": 1,
+      "known_required_count": 3,
+      "assessed_count": 1,
+      "complete_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "pattern": "PAT-A",
+            "version": "V1",
+            "view": "VIEW-A",
+            "piece": "PIECE-A",
+            "required_qty": 2,
+            "requirement_ref": "Q1"
+          },
+          {
+            "requirement_id": "R2",
+            "pattern": "PAT-A",
+            "version": "V1",
+            "view": "VIEW-A",
+            "piece": "PIECE-B",
+            "required_qty": 1,
+            "requirement_ref": "Q2"
+          },
+          {
+            "requirement_id": null,
+            "pattern": "PAT-A",
+            "version": "V1",
+            "view": "VIEW-A",
+            "piece": "PIECE-C",
+            "required_qty": 4,
+            "requirement_ref": "Q3"
+          }
+        ],
+        "cut_observations": [
+          {
+            "cut_id": "C1",
+            "pattern": "PAT-A",
+            "version": "V1",
+            "view": "VIEW-A",
+            "piece": "PIECE-A",
+            "cut_qty": 1,
+            "cut_ref": "E1",
+            "record_type": "cut_observation"
+          },
+          {
+            "cut_id": "C2",
+            "pattern": "PAT-A",
+            "version": "V1",
+            "view": "VIEW-A",
+            "piece": "PIECE-A",
+            "cut_qty": 1,
+            "cut_ref": "E2",
+            "record_type": "cut_observation"
+          },
+          {
+            "cut_id": "C3",
+            "pattern": "PAT-A",
+            "version": "V1",
+            "view": "VIEW-A",
+            "piece": "PIECE-B",
+            "cut_qty": 2,
+            "cut_ref": "E3",
+            "record_type": "cut_observation"
+          },
+          {
+            "cut_id": "C4",
+            "pattern": "PAT-A",
+            "version": "V1",
+            "view": "VIEW-A",
+            "piece": "PIECE-C",
+            "cut_qty": 4,
+            "cut_ref": "E4",
+            "record_type": "cut_observation"
+          },
+          {
+            "cut_id": "C5",
+            "pattern": "PAT-A",
+            "version": "V1",
+            "view": "VIEW-A",
+            "piece": null,
+            "cut_qty": 1,
+            "cut_ref": "E5",
+            "record_type": "cut_observation"
+          },
+          {
+            "cut_id": null,
+            "pattern": null,
+            "version": null,
+            "view": null,
+            "piece": null,
+            "cut_qty": null,
+            "cut_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One of three known required piece keys complete by record; one overage and one missing admin held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "PAT-A/V1/VIEW-A/PIECE-A",
+            "state": "complete_recorded",
+            "required_qty": 2,
+            "observed_qty": 2,
+            "remaining_qty": 0,
+            "evidence_refs": [
+              "Q1",
+              "E1",
+              "E2"
+            ]
+          },
+          {
+            "key": "PAT-A/V1/VIEW-A/PIECE-B",
+            "state": "held_overage",
+            "required_qty": 1,
+            "observed_qty": null,
+            "remaining_qty": null,
+            "evidence_refs": [
+              "Q2",
+              "E3"
+            ]
+          },
+          {
+            "key": "PAT-A/V1/VIEW-A/PIECE-C",
+            "state": "held_missing_admin",
+            "required_qty": 4,
+            "observed_qty": null,
+            "remaining_qty": null,
+            "evidence_refs": [
+              "Q3",
+              "E4"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 3,
+        "assessed_count": 1,
+        "complete_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "PAT-A/V1/VIEW-A/PIECE-A",
+            "state": "complete_recorded",
+            "required_qty": 2,
+            "observed_qty": 2,
+            "remaining_qty": 0,
+            "evidence_refs": [
+              "Q1",
+              "E1",
+              "E2"
+            ]
+          },
+          {
+            "key": "PAT-A/V1/VIEW-A/PIECE-B",
+            "state": "held_overage",
+            "required_qty": 1,
+            "observed_qty": null,
+            "remaining_qty": null,
+            "evidence_refs": [
+              "Q2",
+              "E3"
+            ]
+          },
+          {
+            "key": "PAT-A/V1/VIEW-A/PIECE-C",
+            "state": "held_missing_admin",
+            "required_qty": 4,
+            "observed_qty": null,
+            "remaining_qty": null,
+            "evidence_refs": [
+              "Q3",
+              "E4"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 3,
+        "assessed_count": 1,
+        "complete_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Required 2, two unique observations 1+1",
+      "expected_behavior": "Complete 2, remaining 0.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Overage or duplicate evidence",
+      "expected_behavior": "Hold, never cap.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Wrong view/revision or unknown type",
+      "expected_behavior": "Held; extra separate.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Explicit zero vs missing/admin/blank",
+      "expected_behavior": "Zero valid, missing held, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

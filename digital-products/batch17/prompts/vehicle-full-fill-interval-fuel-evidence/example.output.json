@@ -1,0 +1,76 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "F1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "reason": "Explicit full anchors, 3+7=10 L, 100 km; opening 20 excluded",
+      "distance_unit": "km",
+      "volume_unit": "L",
+      "distance": 100,
+      "counted_volume": 10,
+      "distance_per_volume": 10
+    },
+    {
+      "key": "F2",
+      "status": "hold",
+      "refs": [
+        "E4",
+        "E5"
+      ],
+      "reason": "Zero distance, ratio undefined",
+      "distance_unit": "km",
+      "volume_unit": "L",
+      "distance": 0,
+      "counted_volume": null,
+      "distance_per_volume": null
+    },
+    {
+      "key": "F3",
+      "status": "hold",
+      "refs": [
+        "E6",
+        "E7"
+      ],
+      "reason": "Closing not full",
+      "distance_unit": "km",
+      "volume_unit": "L",
+      "distance": 100,
+      "counted_volume": null,
+      "distance_per_volume": null
+    },
+    {
+      "key": "F4",
+      "status": "hold",
+      "refs": [
+        "E8",
+        "E9"
+      ],
+      "reason": "Closing evidence admin ID absent",
+      "distance_unit": "km",
+      "volume_unit": "L",
+      "distance": 100,
+      "counted_volume": null,
+      "distance_per_volume": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "complete_intervals": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

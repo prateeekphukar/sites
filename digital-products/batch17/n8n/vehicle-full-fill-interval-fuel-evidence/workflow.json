@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Vehicle full-fill interval fuel evidence",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0170000-0000-4000-8000-000000000061",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\"\n  },\n  \"intervals\": [\n    {\n      \"intervalKey\": \"A\",\n      \"intervalRowId\": \"I-A\",\n      \"vehicleAlias\": \"VEH-A\",\n      \"version\": \"V1\",\n      \"distanceUnit\": \"km\",\n      \"volumeUnit\": \"L\",\n      \"openingFillId\": \"A-OPEN\",\n      \"closingFillId\": \"A-CLOSE\",\n      \"intervalRef\": \"REF-A\",\n      \"recordSetComplete\": true\n    },\n    {\n      \"intervalKey\": \"B\",\n      \"intervalRowId\": \"I-B\",\n      \"vehicleAlias\": \"VEH-B\",\n      \"version\": \"V1\",\n      \"distanceUnit\": \"km\",\n      \"volumeUnit\": \"L\",\n      \"openingFillId\": \"B-OPEN\",\n      \"closingFillId\": \"B-CLOSE\",\n      \"intervalRef\": \"REF-B\",\n      \"recordSetComplete\": true\n    },\n    {\n      \"intervalKey\": \"C\",\n      \"intervalRowId\": \"I-C\",\n      \"vehicleAlias\": \"VEH-C\",\n      \"version\": \"V1\",\n      \"distanceUnit\": \"km\",\n      \"volumeUnit\": \"L\",\n      \"openingFillId\": \"C-OPEN\",\n      \"closingFillId\": \"C-CLOSE\",\n      \"intervalRef\": \"REF-C\",\n      \"recordSetComplete\": true\n    }\n  ],\n  \"fills\": [\n    {\n      \"intervalKey\": \"A\",\n      \"fillId\": \"A-OPEN\",\n      \"vehicleAlias\": \"VEH-A\",\n      \"version\": \"V1\",\n      \"distanceUnit\": \"km\",\n      \"volumeUnit\": \"L\",\n      \"fillType\": \"full\",\n      \"odometer\": 100,\n      \"volume\": 20,\n      \"evidenceRef\": \"E-A-OPEN\",\n      \"observedAt\": \"2027-01-20T09:00Z\"\n    },\n    {\n      \"intervalKey\": \"A\",\n      \"fillId\": \"A-PART\",\n      \"vehicleAlias\": \"VEH-A\",\n      \"version\": \"V1\",\n      \"distanceUnit\": \"km\",\n      \"volumeUnit\": \"L\",\n      \"fillType\": \"partial\",\n      \"odometer\": 150,\n      \"volume\": 5,\n      \"evidenceRef\": \"E-A-PART\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"intervalKey\": \"A\",\n      \"fillId\": \"A-CLOSE\",\n      \"vehicleAlias\": \"VEH-A\",\n      \"version\": \"V1\",\n      \"distanceUnit\": \"km\",\n      \"volumeUnit\": \"L\",\n      \"fillType\": \"full\",\n      \"odometer\": 200,\n      \"volume\": 15,\n      \"evidenceRef\": \"E-A-CLOSE\",\n      \"observedAt\": \"2027-01-24T09:00Z\"\n    },\n    {\n      \"intervalKey\": \"B\",\n      \"fillId\": \"B-OPEN\",\n      \"vehicleAlias\": \"VEH-B\",\n      \"version\": \"V1\",\n      \"distanceUnit\": \"km\",\n      \"volumeUnit\": \"L\",\n      \"fillType\": \"full\",\n      \"odometer\": 300,\n      \"volume\": 18,\n      \"evidenceRef\": \"E-B-OPEN\",\n      \"observedAt\": \"2027-01-20T09:00Z\"\n    },\n    {\n      \"intervalKey\": \"B\",\n      \"fillId\": \"B-CLOSE\",\n      \"vehicleAlias\": \"VEH-B\",\n      \"version\": \"V1\",\n      \"distanceUnit\": \"km\",\n      \"volumeUnit\": \"L\",\n      \"fillType\": \"full\",\n      \"odometer\": 300,\n      \"volume\": 10,\n      \"evidenceRef\": \"E-B-CLOSE\",\n      \"observedAt\": \"2027-01-24T09:00Z\"\n    },\n    {\n      \"intervalKey\": \"C\",\n      \"fillId\": \"C-OPEN\",\n      \"vehicleAlias\": \"VEH-C\",\n      \"version\": \"V1\",\n      \"distanceUnit\": \"km\",\n      \"volumeUnit\": \"L\",\n      \"fillType\": \"full\",\n      \"odometer\": 400,\n      \"volume\": 10,\n      \"evidenceRef\": \"E-C-OPEN\",\n      \"observedAt\": \"2027-01-20T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0170000-0000-4000-8000-000000000062",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst scope=cfg.scope;if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef))throw new Error('Declared version and scope reference required');\nconst stampOK=v=>{const t=stamp(v);return t!==null&&t<=cutoff;};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst exact=(r,ref,fields)=>fields.every(f=>id(r[f])&&r[f]===ref[f]);\nconst uniqueness=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst routes=(results,unclassified,extra={})=>({cutoff:utc(cutoff),results,unclassified,unclassifiedHeld:unclassified.length,counts:tally(results),reviewRequired:unclassified.length>0||results.some(r=>!['matched','complete','exact'].includes(r.route)),...extra});\nconst intervals=list('intervals'),fills=list('fills'),logical=r=>id(r.intervalKey)?r.intervalKey:null;\nconst im=group(intervals,logical),fm=group(fills,logical),ii=ix(intervals,'intervalRowId'),fi=ix(fills,'fillId'),fe=ix(fills,'evidenceRef');\nconst vehicleGroups=ix(intervals,'vehicleAlias');\nconst unclassified=unlinked([['interval',intervals,logical],['fill',fills,logical]]);\nfor(const [k,rs] of fm)if(!im.has(k))unclassified.push({source:'fill',intervalKey:k,rowCount:rs.length,reason:'unknown_interval'});\nconst results=[];\nfor(const [k,ls] of im){const i=ls[0].r,rs=fm.get(k)||[];let reason=null,distance=null,volume=null,ratio=null,partials=0;\nif(ls.length!==1||!uniqueness(ii,i,'intervalRowId')||i.version!==scope.version||!id(i.vehicleAlias)||dup(vehicleGroups,i.vehicleAlias)||!['km','mi'].includes(i.distanceUnit)||!['L','US-gal'].includes(i.volumeUnit)||!id(i.openingFillId)||!id(i.closingFillId)||i.openingFillId===i.closingFillId||!id(i.intervalRef)||i.recordSetComplete!==true)reason='invalid_interval';\nelse {const fs=rs.map(x=>x.r);for(const r of fs)if(!uniqueness(fi,r,'fillId')||!uniqueness(fe,r,'evidenceRef')||!exact(r,i,['intervalKey','vehicleAlias','distanceUnit','volumeUnit','version'])||!stampOK(r.observedAt)||!integer(r.odometer)||!positive(r.volume)||!['full','partial'].includes(r.fillType))reason='invalid_fill';\nif(!reason){const opening=fs.find(r=>r.fillId===i.openingFillId),closing=fs.find(r=>r.fillId===i.closingFillId);\nif(!opening||!closing||opening.fillType!=='full'||closing.fillType!=='full')reason='missing_full_anchor';\nelse{const ot=stamp(opening.observedAt),ct=stamp(closing.observedAt);\nif(ct<=ot||closing.odometer<=opening.odometer)reason='nonpositive_distance_or_time';\nelse{distance=closing.odometer-opening.odometer;let sum=closing.volume;const middle=fs.filter(r=>r!==opening&&r!==closing).sort((a,b)=>stamp(a.observedAt)-stamp(b.observedAt));let prevTime=ot,prevOdo=opening.odometer;\nfor(const r of middle){const t=stamp(r.observedAt);if(r.fillType!=='partial'||t<=prevTime||t>=ct||r.odometer<prevOdo||r.odometer>closing.odometer){reason='invalid_middle_fill';break;}sum+=r.volume;partials++;prevTime=t;prevOdo=r.odometer;}\nif(!reason){volume=sum;ratio=distance/volume;}}}}}\nresults.push({intervalKey:k,distanceUnit:i.distanceUnit??null,volumeUnit:i.volumeUnit??null,distance:reason?null:distance,closingPlusPartialVolume:reason?null:volume,distancePerVolume:reason?null:ratio,partialCount:reason?null:partials,route:reason?'held':'complete',reason});}\nreturn out(routes(results,unclassified));\n"
+      },
+      "id": "b0170000-0000-4000-8000-000000000063",
+      "name": "Review Vehicle full-fill interval fuel evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Vehicle full-fill interval fuel evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0171000-0000-4000-8000-000000000006",
+  "tags": []
+}

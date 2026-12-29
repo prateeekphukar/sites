@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "Wrong view",
+    "input_change": "K1 VIEW-B",
+    "expected": "Hold K1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate evidence",
+    "input_change": "Repeat E1",
+    "expected": "Hold K1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing count",
+    "input_change": "C3 null",
+    "expected": "Hold K2",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

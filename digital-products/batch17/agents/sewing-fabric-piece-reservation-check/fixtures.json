@@ -1,0 +1,421 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "available_pieces": [
+        {
+          "piece_id": "P1",
+          "piece": "FAB-A",
+          "unit": "mm",
+          "length": 1000,
+          "width": 400,
+          "reference_ref": "PR1"
+        },
+        {
+          "piece_id": "P2",
+          "piece": "FAB-B",
+          "unit": "mm",
+          "length": 500,
+          "width": 200,
+          "reference_ref": "PR2"
+        },
+        {
+          "piece_id": null,
+          "piece": "FAB-C",
+          "unit": "cm",
+          "length": 60,
+          "width": 30,
+          "reference_ref": "PR3"
+        }
+      ],
+      "reservations": [
+        {
+          "reservation_id": "R1",
+          "piece": "FAB-A",
+          "reservation_key": "RES-A",
+          "unit": "mm",
+          "length": 300,
+          "width": 200,
+          "status": "reserved",
+          "evidence_ref": "RR1",
+          "record_type": "reservation"
+        },
+        {
+          "reservation_id": "R2",
+          "piece": "FAB-A",
+          "reservation_key": "RES-B",
+          "unit": "mm",
+          "length": 500,
+          "width": 400,
+          "status": "reserved",
+          "evidence_ref": "RR2",
+          "record_type": "reservation"
+        },
+        {
+          "reservation_id": "R3",
+          "piece": "FAB-B",
+          "reservation_key": "RES-C",
+          "unit": "mm",
+          "length": 300,
+          "width": 250,
+          "status": "reserved",
+          "evidence_ref": "RR3",
+          "record_type": "reservation"
+        },
+        {
+          "reservation_id": "R4",
+          "piece": "FAB-C",
+          "reservation_key": "RES-D",
+          "unit": "cm",
+          "length": 20,
+          "width": 20,
+          "status": "reserved",
+          "evidence_ref": "RR4",
+          "record_type": "reservation"
+        },
+        {
+          "reservation_id": "R5",
+          "piece": null,
+          "reservation_key": "RES-E",
+          "unit": "mm",
+          "length": 1,
+          "width": 1,
+          "status": "reserved",
+          "evidence_ref": "RR5",
+          "record_type": "reservation"
+        },
+        {
+          "reservation_id": null,
+          "piece": null,
+          "reservation_key": null,
+          "unit": null,
+          "length": null,
+          "width": null,
+          "status": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "FAB-A has reserved length 800 mm and 200 mm remaining; FAB-B exceeds width, FAB-C missing admin held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "FAB-A/mm",
+          "state": "within_recorded_limits",
+          "available_length": 1000,
+          "reserved_length": 800,
+          "remaining_length": 200,
+          "width_check": "all_within",
+          "evidence_refs": [
+            "PR1",
+            "RR1",
+            "RR2"
+          ]
+        },
+        {
+          "key": "FAB-B/mm",
+          "state": "held_width",
+          "available_length": 500,
+          "reserved_length": null,
+          "remaining_length": null,
+          "width_check": "exceeds",
+          "evidence_refs": [
+            "PR2",
+            "RR3"
+          ]
+        },
+        {
+          "key": "FAB-C/cm",
+          "state": "held_missing_admin",
+          "available_length": 60,
+          "reserved_length": null,
+          "remaining_length": null,
+          "width_check": null,
+          "evidence_refs": [
+            "PR3",
+            "RR4"
+          ]
+        }
+      ],
+      "held_count": 2,
+      "unidentified_partial_rows": 1,
+      "known_piece_count": 3,
+      "assessed_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "available_pieces": [
+          {
+            "piece_id": "P1",
+            "piece": "FAB-A",
+            "unit": "mm",
+            "length": 1000,
+            "width": 400,
+            "reference_ref": "PR1"
+          },
+          {
+            "piece_id": "P2",
+            "piece": "FAB-B",
+            "unit": "mm",
+            "length": 500,
+            "width": 200,
+            "reference_ref": "PR2"
+          },
+          {
+            "piece_id": null,
+            "piece": "FAB-C",
+            "unit": "cm",
+            "length": 60,
+            "width": 30,
+            "reference_ref": "PR3"
+          }
+        ],
+        "reservations": [
+          {
+            "reservation_id": "R1",
+            "piece": "FAB-A",
+            "reservation_key": "RES-A",
+            "unit": "mm",
+            "length": 300,
+            "width": 200,
+            "status": "reserved",
+            "evidence_ref": "RR1",
+            "record_type": "reservation"
+          },
+          {
+            "reservation_id": "R2",
+            "piece": "FAB-A",
+            "reservation_key": "RES-B",
+            "unit": "mm",
+            "length": 500,
+            "width": 400,
+            "status": "reserved",
+            "evidence_ref": "RR2",
+            "record_type": "reservation"
+          },
+          {
+            "reservation_id": "R3",
+            "piece": "FAB-B",
+            "reservation_key": "RES-C",
+            "unit": "mm",
+            "length": 300,
+            "width": 250,
+            "status": "reserved",
+            "evidence_ref": "RR3",
+            "record_type": "reservation"
+          },
+          {
+            "reservation_id": "R4",
+            "piece": "FAB-C",
+            "reservation_key": "RES-D",
+            "unit": "cm",
+            "length": 20,
+            "width": 20,
+            "status": "reserved",
+            "evidence_ref": "RR4",
+            "record_type": "reservation"
+          },
+          {
+            "reservation_id": "R5",
+            "piece": null,
+            "reservation_key": "RES-E",
+            "unit": "mm",
+            "length": 1,
+            "width": 1,
+            "status": "reserved",
+            "evidence_ref": "RR5",
+            "record_type": "reservation"
+          },
+          {
+            "reservation_id": null,
+            "piece": null,
+            "reservation_key": null,
+            "unit": null,
+            "length": null,
+            "width": null,
+            "status": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "FAB-A has reserved length 800 mm and 200 mm remaining; FAB-B exceeds width, FAB-C missing admin held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "FAB-A/mm",
+            "state": "within_recorded_limits",
+            "available_length": 1000,
+            "reserved_length": 800,
+            "remaining_length": 200,
+            "width_check": "all_within",
+            "evidence_refs": [
+              "PR1",
+              "RR1",
+              "RR2"
+            ]
+          },
+          {
+            "key": "FAB-B/mm",
+            "state": "held_width",
+            "available_length": 500,
+            "reserved_length": null,
+            "remaining_length": null,
+            "width_check": "exceeds",
+            "evidence_refs": [
+              "PR2",
+              "RR3"
+            ]
+          },
+          {
+            "key": "FAB-C/cm",
+            "state": "held_missing_admin",
+            "available_length": 60,
+            "reserved_length": null,
+            "remaining_length": null,
+            "width_check": null,
+            "evidence_refs": [
+              "PR3",
+              "RR4"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_piece_count": 3,
+        "assessed_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "FAB-A/mm",
+            "state": "within_recorded_limits",
+            "available_length": 1000,
+            "reserved_length": 800,
+            "remaining_length": 200,
+            "width_check": "all_within",
+            "evidence_refs": [
+              "PR1",
+              "RR1",
+              "RR2"
+            ]
+          },
+          {
+            "key": "FAB-B/mm",
+            "state": "held_width",
+            "available_length": 500,
+            "reserved_length": null,
+            "remaining_length": null,
+            "width_check": "exceeds",
+            "evidence_refs": [
+              "PR2",
+              "RR3"
+            ]
+          },
+          {
+            "key": "FAB-C/cm",
+            "state": "held_missing_admin",
+            "available_length": 60,
+            "reserved_length": null,
+            "remaining_length": null,
+            "width_check": null,
+            "evidence_refs": [
+              "PR3",
+              "RR4"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_piece_count": 3,
+        "assessed_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Width over while length under",
+      "expected_behavior": "Hold width, null residual.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Total length exceeds available",
+      "expected_behavior": "Hold length, never cap.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate reservations or wrong unit",
+      "expected_behavior": "Hold piece aggregate.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin, partial, blank, unknown type",
+      "expected_behavior": "Known piece held, separate partial, ignore blank, unknown held.",
+      "executed": false
+    }
+  ]
+}

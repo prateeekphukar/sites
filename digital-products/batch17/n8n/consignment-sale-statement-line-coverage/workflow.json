@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Consignment sale statement line coverage",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0170000-0000-4000-8000-000000000021",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"statementKey\": \"STAT-A\",\n    \"periodKey\": \"PERIOD-A\",\n    \"currency\": \"USD\"\n  },\n  \"expectedSales\": [\n    {\n      \"saleKey\": \"A\",\n      \"expectedRowId\": \"Q-A\",\n      \"itemAlias\": \"ITEM-A\",\n      \"ownerAlias\": \"OWNER-A\",\n      \"venueAlias\": \"VENUE-A\",\n      \"expectedAmount\": 1000,\n      \"saleEvidenceRef\": \"SE-A\",\n      \"recordedAt\": \"2027-01-22T09:00Z\",\n      \"statementKey\": \"STAT-A\",\n      \"periodKey\": \"PERIOD-A\",\n      \"currency\": \"USD\",\n      \"version\": \"V1\"\n    },\n    {\n      \"saleKey\": \"B\",\n      \"expectedRowId\": \"Q-B\",\n      \"itemAlias\": \"ITEM-B\",\n      \"ownerAlias\": \"OWNER-B\",\n      \"venueAlias\": \"VENUE-A\",\n      \"expectedAmount\": -200,\n      \"saleEvidenceRef\": \"SE-B\",\n      \"recordedAt\": \"2027-01-22T09:00Z\",\n      \"statementKey\": \"STAT-A\",\n      \"periodKey\": \"PERIOD-A\",\n      \"currency\": \"USD\",\n      \"version\": \"V1\"\n    },\n    {\n      \"saleKey\": \"C\",\n      \"expectedRowId\": \"Q-C\",\n      \"itemAlias\": \"ITEM-C\",\n      \"ownerAlias\": \"OWNER-C\",\n      \"venueAlias\": \"VENUE-A\",\n      \"expectedAmount\": 0,\n      \"saleEvidenceRef\": \"SE-C\",\n      \"recordedAt\": \"2027-01-22T09:00Z\",\n      \"statementKey\": \"STAT-A\",\n      \"periodKey\": \"PERIOD-A\",\n      \"currency\": \"USD\",\n      \"version\": \"V1\"\n    },\n    {\n      \"saleKey\": \"D\",\n      \"expectedRowId\": null,\n      \"itemAlias\": \"ITEM-D\",\n      \"ownerAlias\": \"OWNER-D\",\n      \"venueAlias\": \"VENUE-A\",\n      \"expectedAmount\": 400,\n      \"saleEvidenceRef\": \"SE-D\",\n      \"recordedAt\": \"2027-01-22T09:00Z\",\n      \"statementKey\": \"STAT-A\",\n      \"periodKey\": \"PERIOD-A\",\n      \"currency\": \"USD\",\n      \"version\": \"V1\"\n    },\n    {\n      \"saleKey\": \"E\",\n      \"expectedRowId\": \"Q-E\",\n      \"itemAlias\": \"ITEM-E\",\n      \"ownerAlias\": \"OWNER-E\",\n      \"venueAlias\": \"VENUE-A\",\n      \"expectedAmount\": 900,\n      \"saleEvidenceRef\": \"SE-E\",\n      \"recordedAt\": \"2027-01-22T09:00Z\",\n      \"statementKey\": \"STAT-A\",\n      \"periodKey\": \"PERIOD-A\",\n      \"currency\": \"USD\",\n      \"version\": \"V1\"\n    }\n  ],\n  \"statementLines\": [\n    {\n      \"saleKey\": \"A\",\n      \"lineId\": \"1\",\n      \"itemAlias\": \"ITEM-A\",\n      \"ownerAlias\": \"OWNER-A\",\n      \"venueAlias\": \"VENUE-A\",\n      \"amount\": 1000,\n      \"evidenceRef\": \"E-1\",\n      \"recordedAt\": \"2027-01-22T09:00Z\",\n      \"statementKey\": \"STAT-A\",\n      \"periodKey\": \"PERIOD-A\",\n      \"currency\": \"USD\",\n      \"version\": \"V1\"\n    },\n    {\n      \"saleKey\": \"B\",\n      \"lineId\": \"2\",\n      \"itemAlias\": \"ITEM-B\",\n      \"ownerAlias\": \"OWNER-B\",\n      \"venueAlias\": \"VENUE-A\",\n      \"amount\": -150,\n      \"evidenceRef\": \"E-2\",\n      \"recordedAt\": \"2027-01-22T09:00Z\",\n      \"statementKey\": \"STAT-A\",\n      \"periodKey\": \"PERIOD-A\",\n      \"currency\": \"USD\",\n      \"version\": \"V1\"\n    },\n    {\n      \"saleKey\": \"C\",\n      \"lineId\": \"3\",\n      \"itemAlias\": \"ITEM-C\",\n      \"ownerAlias\": \"OWNER-C\",\n      \"venueAlias\": \"VENUE-A\",\n      \"amount\": 0,\n      \"evidenceRef\": \"E-3\",\n      \"recordedAt\": \"2027-01-22T09:00Z\",\n      \"statementKey\": \"STAT-A\",\n      \"periodKey\": \"PERIOD-A\",\n      \"currency\": \"USD\",\n      \"version\": \"V1\"\n    },\n    {\n      \"saleKey\": \"D\",\n      \"lineId\": \"4\",\n      \"itemAlias\": \"ITEM-D\",\n      \"ownerAlias\": \"OWNER-D\",\n      \"venueAlias\": \"VENUE-A\",\n      \"amount\": 400,\n      \"evidenceRef\": \"E-4\",\n      \"recordedAt\": \"2027-01-22T09:00Z\",\n      \"statementKey\": \"STAT-A\",\n      \"periodKey\": \"PERIOD-A\",\n      \"currency\": \"USD\",\n      \"version\": \"V1\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0170000-0000-4000-8000-000000000022",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst scope=cfg.scope;if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef))throw new Error('Declared version and scope reference required');\nconst stampOK=v=>{const t=stamp(v);return t!==null&&t<=cutoff;};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst exact=(r,ref,fields)=>fields.every(f=>id(r[f])&&r[f]===ref[f]);\nconst uniqueness=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst routes=(results,unclassified,extra={})=>({cutoff:utc(cutoff),results,unclassified,unclassifiedHeld:unclassified.length,counts:tally(results),reviewRequired:unclassified.length>0||results.some(r=>!['matched','complete','exact'].includes(r.route)),...extra});\nif(!id(scope.statementKey)||!id(scope.periodKey)||!['USD','EUR','INR','GBP','CAD','AUD','JPY','CHF'].includes(scope.currency))throw new Error('Declared statement/period/currency required');\nconst expected=list('expectedSales'),lines=list('statementLines'),logical=r=>id(r.saleKey)?r.saleKey:null;\nconst em=group(expected,logical),lm=group(lines,logical),ei=ix(expected,'expectedRowId'),ee=ix(expected,'saleEvidenceRef'),li=ix(lines,'lineId'),le=ix(lines,'evidenceRef');\nconst itemTuple=r=>id(r.itemAlias)&&id(r.ownerAlias)&&id(r.venueAlias)?key(r.itemAlias,r.ownerAlias,r.venueAlias):null;\nconst et=group(expected,itemTuple),lt=group(lines,itemTuple);\nconst unclassified=unlinked([['expected',expected,logical],['line',lines,logical]]);\nfor(const [k,rs] of lm)if(!em.has(k))unclassified.push({source:'line',saleKey:k,rowCount:rs.length,reason:'unknown_sale'});\nconst money=x=>integer(x,-1000000000,1000000000);\nconst scoped=r=>exact(r,scope,['statementKey','periodKey','version','currency']);\nconst results=[];\nfor(const [k,ls] of em){const e=ls[0].r,rs=lm.get(k)||[];let route='held',reason='invalid_expected_sale',observed=null,difference=null;\nif(ls.length===1&&uniqueness(ei,e,'expectedRowId')&&uniqueness(ee,e,'saleEvidenceRef')&&scoped(e)&&!dup(et,itemTuple(e))&&id(e.itemAlias)&&id(e.ownerAlias)&&id(e.venueAlias)&&money(e.expectedAmount)&&stampOK(e.recordedAt)){\nif(rs.length===0){route='missing';reason='missing_line';}\nelse if(rs.length>1)reason='repeated_or_conflicting_line';\nelse {const r=rs[0].r;if(!scoped(r)||dup(lt,itemTuple(r))||!exact(r,e,['saleKey','itemAlias','ownerAlias','venueAlias'])||!uniqueness(li,r,'lineId')||!uniqueness(le,r,'evidenceRef')||!money(r.amount)||!stampOK(r.recordedAt))reason='invalid_line';\nelse{observed=r.amount;difference=observed-e.expectedAmount;route=difference===0?'exact':'mismatch';reason=null;}}}\nresults.push({saleKey:k,itemAlias:e.itemAlias??null,ownerAlias:e.ownerAlias??null,venueAlias:e.venueAlias??null,currency:scope.currency,expectedAmount:money(e.expectedAmount)?e.expectedAmount:null,observedAmount:observed,difference,route,reason});}\nreturn out(routes(results,unclassified,{requiredSales:results.length,exactCoverage:unclassified.some(r=>r.source==='expected')?null:pct(results.filter(r=>r.route==='exact').length,results.length)}));\n"
+      },
+      "id": "b0170000-0000-4000-8000-000000000023",
+      "name": "Review Consignment sale statement line coverage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Consignment sale statement line coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0171000-0000-4000-8000-000000000002",
+  "tags": []
+}

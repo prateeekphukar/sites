@@ -1,0 +1,79 @@
+{
+  "category": "code",
+  "count": 6,
+  "runtime": "Node.js 18+; tested Node v24.24.0",
+  "dependencies": [],
+  "tests": {
+    "command": "node --test test.mjs",
+    "passed": 92,
+    "failed": 0
+  },
+  "kits": [
+    {
+      "id": "consignment-item-custody-state-reconcile",
+      "workflow_family": "consignment-item-custody-state-reconcile",
+      "entrypoint": "consignment-item-custody-state-reconcile/index.mjs",
+      "runner": "run.mjs",
+      "sample": "consignment-item-custody-state-reconcile/sample.json",
+      "expected": "consignment-item-custody-state-reconcile/expected.json",
+      "guide": "consignment-item-custody-state-reconcile/README.md",
+      "graphic": "consignment-item-custody-state-reconcile/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "consignment-sale-statement-line-coverage",
+      "workflow_family": "consignment-sale-statement-line-coverage",
+      "entrypoint": "consignment-sale-statement-line-coverage/index.mjs",
+      "runner": "run.mjs",
+      "sample": "consignment-sale-statement-line-coverage/sample.json",
+      "expected": "consignment-sale-statement-line-coverage/expected.json",
+      "guide": "consignment-sale-statement-line-coverage/README.md",
+      "graphic": "consignment-sale-statement-line-coverage/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "sewing-fabric-piece-reservation-check",
+      "workflow_family": "sewing-fabric-piece-reservation-check",
+      "entrypoint": "sewing-fabric-piece-reservation-check/index.mjs",
+      "runner": "run.mjs",
+      "sample": "sewing-fabric-piece-reservation-check/sample.json",
+      "expected": "sewing-fabric-piece-reservation-check/expected.json",
+      "guide": "sewing-fabric-piece-reservation-check/README.md",
+      "graphic": "sewing-fabric-piece-reservation-check/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "sewing-pattern-piece-cut-count-reconcile",
+      "workflow_family": "sewing-pattern-piece-cut-count-reconcile",
+      "entrypoint": "sewing-pattern-piece-cut-count-reconcile/index.mjs",
+      "runner": "run.mjs",
+      "sample": "sewing-pattern-piece-cut-count-reconcile/sample.json",
+      "expected": "sewing-pattern-piece-cut-count-reconcile/expected.json",
+      "guide": "sewing-pattern-piece-cut-count-reconcile/README.md",
+      "graphic": "sewing-pattern-piece-cut-count-reconcile/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "vehicle-trip-odometer-coverage-audit",
+      "workflow_family": "vehicle-trip-odometer-coverage-audit",
+      "entrypoint": "vehicle-trip-odometer-coverage-audit/index.mjs",
+      "runner": "run.mjs",
+      "sample": "vehicle-trip-odometer-coverage-audit/sample.json",
+      "expected": "vehicle-trip-odometer-coverage-audit/expected.json",
+      "guide": "vehicle-trip-odometer-coverage-audit/README.md",
+      "graphic": "vehicle-trip-odometer-coverage-audit/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "vehicle-full-fill-interval-fuel-evidence",
+      "workflow_family": "vehicle-full-fill-interval-fuel-evidence",
+      "entrypoint": "vehicle-full-fill-interval-fuel-evidence/index.mjs",
+      "runner": "run.mjs",
+      "sample": "vehicle-full-fill-interval-fuel-evidence/sample.json",
+      "expected": "vehicle-full-fill-interval-fuel-evidence/expected.json",
+      "guide": "vehicle-full-fill-interval-fuel-evidence/README.md",
+      "graphic": "vehicle-full-fill-interval-fuel-evidence/diagram.svg",
+      "qa": "test.mjs"
+    }
+  ]
+}

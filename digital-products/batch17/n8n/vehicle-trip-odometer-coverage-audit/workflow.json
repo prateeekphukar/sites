@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Vehicle trip odometer coverage audit",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0170000-0000-4000-8000-000000000051",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\"\n  },\n  \"windows\": [\n    {\n      \"windowKey\": \"A\",\n      \"windowRowId\": \"W-A\",\n      \"vehicleAlias\": \"VEH-A\",\n      \"version\": \"V1\",\n      \"unit\": \"km\",\n      \"opening\": 100,\n      \"closing\": 120,\n      \"openingRef\": \"OPEN-A\",\n      \"closingRef\": \"CLOSE-A\",\n      \"openedAt\": \"2027-01-20T09:00Z\",\n      \"closedAt\": \"2027-01-24T09:00Z\"\n    },\n    {\n      \"windowKey\": \"B\",\n      \"windowRowId\": \"W-B\",\n      \"vehicleAlias\": \"VEH-B\",\n      \"version\": \"V1\",\n      \"unit\": \"km\",\n      \"opening\": 200,\n      \"closing\": 210,\n      \"openingRef\": \"OPEN-B\",\n      \"closingRef\": \"CLOSE-B\",\n      \"openedAt\": \"2027-01-20T09:00Z\",\n      \"closedAt\": \"2027-01-24T09:00Z\"\n    },\n    {\n      \"windowKey\": \"C\",\n      \"windowRowId\": \"W-C\",\n      \"vehicleAlias\": \"VEH-C\",\n      \"version\": \"V1\",\n      \"unit\": \"km\",\n      \"opening\": 300,\n      \"closing\": 300,\n      \"openingRef\": \"OPEN-C\",\n      \"closingRef\": \"CLOSE-C\",\n      \"openedAt\": \"2027-01-20T09:00Z\",\n      \"closedAt\": \"2027-01-24T09:00Z\"\n    },\n    {\n      \"windowKey\": \"D\",\n      \"windowRowId\": \"W-D\",\n      \"vehicleAlias\": \"VEH-D\",\n      \"version\": \"V1\",\n      \"unit\": \"km\",\n      \"opening\": 400,\n      \"closing\": 410,\n      \"openingRef\": \"OPEN-D\",\n      \"closingRef\": \"CLOSE-D\",\n      \"openedAt\": \"2027-01-20T09:00Z\",\n      \"closedAt\": \"2027-01-24T09:00Z\"\n    }\n  ],\n  \"trips\": [\n    {\n      \"windowKey\": \"A\",\n      \"tripId\": \"1\",\n      \"vehicleAlias\": \"VEH-A\",\n      \"version\": \"V1\",\n      \"unit\": \"km\",\n      \"start\": 100,\n      \"end\": 108,\n      \"evidenceRef\": \"E-1\",\n      \"recordedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"windowKey\": \"A\",\n      \"tripId\": \"2\",\n      \"vehicleAlias\": \"VEH-A\",\n      \"version\": \"V1\",\n      \"unit\": \"km\",\n      \"start\": 106,\n      \"end\": 112,\n      \"evidenceRef\": \"E-2\",\n      \"recordedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"windowKey\": \"A\",\n      \"tripId\": \"3\",\n      \"vehicleAlias\": \"VEH-A\",\n      \"version\": \"V1\",\n      \"unit\": \"km\",\n      \"start\": 115,\n      \"end\": 120,\n      \"evidenceRef\": \"E-3\",\n      \"recordedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"windowKey\": \"A\",\n      \"tripId\": \"4\",\n      \"vehicleAlias\": \"VEH-A\",\n      \"version\": \"V1\",\n      \"unit\": \"km\",\n      \"start\": 120,\n      \"end\": 120,\n      \"evidenceRef\": \"E-4\",\n      \"recordedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"windowKey\": \"B\",\n      \"tripId\": \"5\",\n      \"vehicleAlias\": \"VEH-B\",\n      \"version\": \"V1\",\n      \"unit\": \"km\",\n      \"start\": 200,\n      \"end\": 205,\n      \"evidenceRef\": \"E-5\",\n      \"recordedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"windowKey\": \"B\",\n      \"tripId\": \"6\",\n      \"vehicleAlias\": \"VEH-B\",\n      \"version\": \"V1\",\n      \"unit\": \"km\",\n      \"start\": 205,\n      \"end\": 210,\n      \"evidenceRef\": \"E-6\",\n      \"recordedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"windowKey\": \"C\",\n      \"tripId\": \"7\",\n      \"vehicleAlias\": \"VEH-C\",\n      \"version\": \"V1\",\n      \"unit\": \"km\",\n      \"start\": 300,\n      \"end\": 300,\n      \"evidenceRef\": \"E-7\",\n      \"recordedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"windowKey\": \"D\",\n      \"tripId\": \"8\",\n      \"vehicleAlias\": \"VEH-D\",\n      \"version\": \"V1\",\n      \"unit\": \"km\",\n      \"start\": 409,\n      \"end\": 405,\n      \"evidenceRef\": \"E-8\",\n      \"recordedAt\": \"2027-01-22T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0170000-0000-4000-8000-000000000052",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst scope=cfg.scope;if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef))throw new Error('Declared version and scope reference required');\nconst stampOK=v=>{const t=stamp(v);return t!==null&&t<=cutoff;};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst exact=(r,ref,fields)=>fields.every(f=>id(r[f])&&r[f]===ref[f]);\nconst uniqueness=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst routes=(results,unclassified,extra={})=>({cutoff:utc(cutoff),results,unclassified,unclassifiedHeld:unclassified.length,counts:tally(results),reviewRequired:unclassified.length>0||results.some(r=>!['matched','complete','exact'].includes(r.route)),...extra});\nconst windows=list('windows'),trips=list('trips'),logical=r=>id(r.windowKey)?r.windowKey:null;\nconst wm=group(windows,logical),tm=group(trips,logical),wi=ix(windows,'windowRowId'),ti=ix(trips,'tripId'),te=ix(trips,'evidenceRef');\nconst unclassified=unlinked([['window',windows,logical],['trip',trips,logical]]);\nfor(const [k,rs] of tm)if(!wm.has(k))unclassified.push({source:'trip',windowKey:k,rowCount:rs.length,reason:'unknown_window'});\nconst results=[];\nfor(const [k,ls] of wm){const w=ls[0].r,rs=tm.get(k)||[];const a=w.opening,b=w.closing;let reason=null,covered=0,gaps=[],overlaps=[],zeros=0;\nif(ls.length!==1||!uniqueness(wi,w,'windowRowId')||w.version!==scope.version||!id(w.vehicleAlias)||!['km','mi'].includes(w.unit)||!integer(a)||!integer(b)||b<a||!id(w.openingRef)||!id(w.closingRef)||w.openingRef===w.closingRef||!stampOK(w.openedAt)||!stampOK(w.closedAt)||stamp(w.closedAt)<=stamp(w.openedAt))reason='invalid_window';\nelse{const points=new Map([[a,0],[b,0]]);\nfor(const {r} of rs){const x=r.start,y=r.end;if(!uniqueness(ti,r,'tripId')||!uniqueness(te,r,'evidenceRef')||!exact(r,w,['windowKey','vehicleAlias','unit','version'])||!integer(x)||!integer(y)||x>y||x<a||y>b||!stampOK(r.recordedAt)||stamp(r.recordedAt)<stamp(w.openedAt)||stamp(r.recordedAt)>stamp(w.closedAt)){reason='invalid_trip';continue;}\nif(x===y){zeros++;continue;}points.set(x,(points.get(x)||0)+1);points.set(y,(points.get(y)||0)-1);}\nlet prev=a,active=0;for(const [d,delta] of [...points.entries()].sort((x,y)=>x[0]-y[0])){if(d>prev){if(active===0)gaps.push({start:prev,end:d,distance:d-prev});else{covered+=d-prev;if(active>1)overlaps.push({start:prev,end:d,distance:d-prev,activeTrips:active});}}active+=delta;prev=d;}}\nconst distance=reason==='invalid_window'?null:b-a;\nresults.push({windowKey:k,unit:w.unit??null,declaredDistance:distance,coveredDistance:reason?null:covered,uncoveredDistance:reason?null:distance-covered,overlapDistance:reason?null:overlaps.reduce((n,x)=>n+x.distance,0),coverage:reason?null:pct(covered,distance),zeroDistanceTrips:reason?null:zeros,gaps:reason?null:gaps,overlaps:reason?null:overlaps,route:reason?'held':distance===0?'zero_distance':gaps.length||overlaps.length?'exception':'complete',reason});}\nreturn out(routes(results,unclassified));\n"
+      },
+      "id": "b0170000-0000-4000-8000-000000000053",
+      "name": "Review Vehicle trip odometer coverage audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Vehicle trip odometer coverage audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0171000-0000-4000-8000-000000000005",
+  "tags": []
+}

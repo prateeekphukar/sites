@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Sewing fabric piece reservation check",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0170000-0000-4000-8000-000000000031",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\"\n  },\n  \"pieces\": [\n    {\n      \"pieceKey\": \"A\",\n      \"pieceRowId\": \"P-A\",\n      \"version\": \"V1\",\n      \"unit\": \"cm\",\n      \"availableLength\": 100,\n      \"availableWidth\": 50,\n      \"measurementRef\": \"M-A\",\n      \"measuredAt\": \"2027-01-20T09:00Z\"\n    },\n    {\n      \"pieceKey\": \"B\",\n      \"pieceRowId\": \"P-B\",\n      \"version\": \"V1\",\n      \"unit\": \"cm\",\n      \"availableLength\": 60,\n      \"availableWidth\": 40,\n      \"measurementRef\": \"M-B\",\n      \"measuredAt\": \"2027-01-20T09:00Z\"\n    },\n    {\n      \"pieceKey\": \"C\",\n      \"pieceRowId\": \"P-C\",\n      \"version\": \"V1\",\n      \"unit\": \"cm\",\n      \"availableLength\": 20,\n      \"availableWidth\": 30,\n      \"measurementRef\": \"M-C\",\n      \"measuredAt\": \"2027-01-20T09:00Z\"\n    },\n    {\n      \"pieceKey\": \"D\",\n      \"pieceRowId\": \"P-D\",\n      \"version\": \"V1\",\n      \"unit\": \"cm\",\n      \"availableLength\": 30,\n      \"availableWidth\": 30,\n      \"measurementRef\": \"M-D\",\n      \"measuredAt\": \"2027-01-20T09:00Z\"\n    }\n  ],\n  \"reservations\": [\n    {\n      \"pieceKey\": \"A\",\n      \"reservationId\": \"1\",\n      \"version\": \"V1\",\n      \"unit\": \"cm\",\n      \"reservedLength\": 30,\n      \"requiredWidth\": 40,\n      \"status\": \"recorded_reservation\",\n      \"evidenceRef\": \"E-1\",\n      \"recordedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"pieceKey\": \"A\",\n      \"reservationId\": \"2\",\n      \"version\": \"V1\",\n      \"unit\": \"cm\",\n      \"reservedLength\": 40,\n      \"requiredWidth\": 45,\n      \"status\": \"recorded_reservation\",\n      \"evidenceRef\": \"E-2\",\n      \"recordedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"pieceKey\": \"B\",\n      \"reservationId\": \"3\",\n      \"version\": \"V1\",\n      \"unit\": \"cm\",\n      \"reservedLength\": 70,\n      \"requiredWidth\": 30,\n      \"status\": \"recorded_reservation\",\n      \"evidenceRef\": \"E-3\",\n      \"recordedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"pieceKey\": \"C\",\n      \"reservationId\": \"4\",\n      \"version\": \"V1\",\n      \"unit\": \"cm\",\n      \"reservedLength\": 10,\n      \"requiredWidth\": 40,\n      \"status\": \"recorded_reservation\",\n      \"evidenceRef\": \"E-4\",\n      \"recordedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"pieceKey\": \"D\",\n      \"reservationId\": \"5\",\n      \"version\": \"V1\",\n      \"unit\": \"mm\",\n      \"reservedLength\": 10,\n      \"requiredWidth\": 20,\n      \"status\": \"recorded_reservation\",\n      \"evidenceRef\": \"E-5\",\n      \"recordedAt\": \"2027-01-22T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0170000-0000-4000-8000-000000000032",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst scope=cfg.scope;if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef))throw new Error('Declared version and scope reference required');\nconst stampOK=v=>{const t=stamp(v);return t!==null&&t<=cutoff;};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst exact=(r,ref,fields)=>fields.every(f=>id(r[f])&&r[f]===ref[f]);\nconst uniqueness=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst routes=(results,unclassified,extra={})=>({cutoff:utc(cutoff),results,unclassified,unclassifiedHeld:unclassified.length,counts:tally(results),reviewRequired:unclassified.length>0||results.some(r=>!['matched','complete','exact'].includes(r.route)),...extra});\nconst pieces=list('pieces'),reservations=list('reservations'),logical=r=>id(r.pieceKey)?r.pieceKey:null;\nconst pm=group(pieces,logical),rm=group(reservations,logical),pi=ix(pieces,'pieceRowId'),ri=ix(reservations,'reservationId'),re=ix(reservations,'evidenceRef');\nconst unclassified=unlinked([['piece',pieces,logical],['reservation',reservations,logical]]);\nfor(const [k,rs] of rm)if(!pm.has(k))unclassified.push({source:'reservation',pieceKey:k,rowCount:rs.length,reason:'unknown_piece'});\nconst results=[];\nfor(const [k,ls] of pm){const p=ls[0].r,rs=rm.get(k)||[];let reason=null,known=0,widthExceptions=0;\nif(ls.length!==1||!uniqueness(pi,p,'pieceRowId')||p.version!==scope.version||!['mm','cm'].includes(p.unit)||!integer(p.availableLength,1)||!integer(p.availableWidth,1)||!id(p.measurementRef)||!stampOK(p.measuredAt))reason='invalid_piece';\nelse {for(const {r} of rs){if(!uniqueness(ri,r,'reservationId')||!uniqueness(re,r,'evidenceRef')||!exact(r,p,['pieceKey','unit','version'])||!integer(r.reservedLength,1)||!integer(r.requiredWidth,1)||!stampOK(r.recordedAt)||stamp(r.recordedAt)<stamp(p.measuredAt)||r.status!=='recorded_reservation'){reason='invalid_reservation';continue;}known+=r.reservedLength;if(r.requiredWidth>p.availableWidth)widthExceptions++;}}\nconst invalid=Boolean(reason);\nresults.push({pieceKey:k,unit:p.unit??null,availableLength:reason==='invalid_piece'?null:p.availableLength,availableWidth:reason==='invalid_piece'?null:p.availableWidth,reservedLength:invalid?null:known,lengthBalance:invalid?null:p.availableLength-known,widthExceptions:invalid?null:widthExceptions,route:invalid?'held':known>p.availableLength||widthExceptions>0?'exception':'complete',reason});}\nreturn out(routes(results,unclassified));\n"
+      },
+      "id": "b0170000-0000-4000-8000-000000000033",
+      "name": "Review Sewing fabric piece reservation check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Sewing fabric piece reservation check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0171000-0000-4000-8000-000000000003",
+  "tags": []
+}

@@ -1,0 +1,64 @@
+{
+  "version": "V1",
+  "distanceUnit": "km",
+  "volumeUnit": "mL",
+  "intervals": [
+    {
+      "type": "interval",
+      "id": "I-A",
+      "version": "V1",
+      "evidence": "I-A",
+      "interval": "I1",
+      "vehicle": "V-A",
+      "distanceUnit": "km",
+      "volumeUnit": "mL",
+      "opening": "F1",
+      "closing": "F3",
+      "completeRecords": true
+    }
+  ],
+  "fills": [
+    {
+      "type": "fill",
+      "id": "F1",
+      "version": "V1",
+      "evidence": "F1",
+      "interval": "I1",
+      "vehicle": "V-A",
+      "distanceUnit": "km",
+      "volumeUnit": "mL",
+      "state": "full",
+      "time": "2026-01-01T10:00Z",
+      "odometer": 100,
+      "volume": 5000
+    },
+    {
+      "type": "fill",
+      "id": "F2",
+      "version": "V1",
+      "evidence": "F2",
+      "interval": "I1",
+      "vehicle": "V-A",
+      "distanceUnit": "km",
+      "volumeUnit": "mL",
+      "state": "partial",
+      "time": "2026-01-01T11:00Z",
+      "odometer": 120,
+      "volume": 1000
+    },
+    {
+      "type": "fill",
+      "id": "F3",
+      "version": "V1",
+      "evidence": "F3",
+      "interval": "I1",
+      "vehicle": "V-A",
+      "distanceUnit": "km",
+      "volumeUnit": "mL",
+      "state": "full",
+      "time": "2026-01-01T12:00Z",
+      "odometer": 150,
+      "volume": 4000
+    }
+  ]
+}

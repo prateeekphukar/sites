@@ -1,0 +1,491 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "inventory_complete": true,
+      "intervals": [
+        {
+          "interval_id": "I1",
+          "vehicle": "VEH-A",
+          "version": "V1",
+          "distance_unit": "km",
+          "volume_unit": "L",
+          "opening_anchor": "A1",
+          "closing_anchor": "A3",
+          "opening_odometer": 100,
+          "closing_odometer": 200,
+          "reference_ref": "SC1"
+        },
+        {
+          "interval_id": "I2",
+          "vehicle": "VEH-B",
+          "version": "V1",
+          "distance_unit": "km",
+          "volume_unit": "L",
+          "opening_anchor": "B1",
+          "closing_anchor": "B2",
+          "opening_odometer": 50,
+          "closing_odometer": 50,
+          "reference_ref": "SC2"
+        },
+        {
+          "interval_id": null,
+          "vehicle": "VEH-C",
+          "version": "V1",
+          "distance_unit": "km",
+          "volume_unit": "L",
+          "opening_anchor": "C1",
+          "closing_anchor": "C2",
+          "opening_odometer": 20,
+          "closing_odometer": 70,
+          "reference_ref": "SC3"
+        }
+      ],
+      "fill_observations": [
+        {
+          "fill_id": "F1",
+          "vehicle": "VEH-A",
+          "version": "V1",
+          "distance_unit": "km",
+          "volume_unit": "L",
+          "anchor": "A1",
+          "odometer": 100,
+          "volume": 30,
+          "fill_type": "full",
+          "evidence_ref": "ER1",
+          "record_type": "fill"
+        },
+        {
+          "fill_id": "F2",
+          "vehicle": "VEH-A",
+          "version": "V1",
+          "distance_unit": "km",
+          "volume_unit": "L",
+          "anchor": "A2",
+          "odometer": 150,
+          "volume": 5,
+          "fill_type": "partial",
+          "evidence_ref": "ER2",
+          "record_type": "fill"
+        },
+        {
+          "fill_id": "F3",
+          "vehicle": "VEH-A",
+          "version": "V1",
+          "distance_unit": "km",
+          "volume_unit": "L",
+          "anchor": "A3",
+          "odometer": 200,
+          "volume": 10,
+          "fill_type": "full",
+          "evidence_ref": "ER3",
+          "record_type": "fill"
+        },
+        {
+          "fill_id": "F4",
+          "vehicle": "VEH-B",
+          "version": "V1",
+          "distance_unit": "km",
+          "volume_unit": "L",
+          "anchor": "B1",
+          "odometer": 50,
+          "volume": 12,
+          "fill_type": "full",
+          "evidence_ref": "ER4",
+          "record_type": "fill"
+        },
+        {
+          "fill_id": "F5",
+          "vehicle": "VEH-B",
+          "version": "V1",
+          "distance_unit": "km",
+          "volume_unit": "L",
+          "anchor": "B2",
+          "odometer": 50,
+          "volume": 3,
+          "fill_type": "full",
+          "evidence_ref": "ER5",
+          "record_type": "fill"
+        },
+        {
+          "fill_id": "F6",
+          "vehicle": null,
+          "version": "V1",
+          "distance_unit": "km",
+          "volume_unit": "L",
+          "anchor": "C2",
+          "odometer": 70,
+          "volume": 2,
+          "fill_type": "full",
+          "evidence_ref": "ER6",
+          "record_type": "fill"
+        },
+        {
+          "fill_id": null,
+          "vehicle": null,
+          "version": null,
+          "distance_unit": null,
+          "volume_unit": null,
+          "anchor": null,
+          "odometer": null,
+          "volume": null,
+          "fill_type": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "VEH-A 100 km, included volume 15 L, ratio .15 L/km; VEH-B zero distance and VEH-C missing admin held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "VEH-A/V1/km/L/A1/A3",
+          "state": "ratio_recorded",
+          "distance": 100,
+          "included_volume": 15,
+          "volume_per_distance": 0.15,
+          "evidence_refs": [
+            "SC1",
+            "ER1",
+            "ER2",
+            "ER3"
+          ]
+        },
+        {
+          "key": "VEH-B/V1/km/L/B1/B2",
+          "state": "held_zero_distance",
+          "distance": 0,
+          "included_volume": null,
+          "volume_per_distance": null,
+          "evidence_refs": [
+            "SC2",
+            "ER4",
+            "ER5"
+          ]
+        },
+        {
+          "key": "VEH-C/V1/km/L/C1/C2",
+          "state": "held_missing_admin",
+          "distance": 50,
+          "included_volume": null,
+          "volume_per_distance": null,
+          "evidence_refs": [
+            "SC3"
+          ]
+        }
+      ],
+      "held_count": 2,
+      "unidentified_partial_rows": 1,
+      "known_interval_count": 3,
+      "assessed_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "inventory_complete": true,
+        "intervals": [
+          {
+            "interval_id": "I1",
+            "vehicle": "VEH-A",
+            "version": "V1",
+            "distance_unit": "km",
+            "volume_unit": "L",
+            "opening_anchor": "A1",
+            "closing_anchor": "A3",
+            "opening_odometer": 100,
+            "closing_odometer": 200,
+            "reference_ref": "SC1"
+          },
+          {
+            "interval_id": "I2",
+            "vehicle": "VEH-B",
+            "version": "V1",
+            "distance_unit": "km",
+            "volume_unit": "L",
+            "opening_anchor": "B1",
+            "closing_anchor": "B2",
+            "opening_odometer": 50,
+            "closing_odometer": 50,
+            "reference_ref": "SC2"
+          },
+          {
+            "interval_id": null,
+            "vehicle": "VEH-C",
+            "version": "V1",
+            "distance_unit": "km",
+            "volume_unit": "L",
+            "opening_anchor": "C1",
+            "closing_anchor": "C2",
+            "opening_odometer": 20,
+            "closing_odometer": 70,
+            "reference_ref": "SC3"
+          }
+        ],
+        "fill_observations": [
+          {
+            "fill_id": "F1",
+            "vehicle": "VEH-A",
+            "version": "V1",
+            "distance_unit": "km",
+            "volume_unit": "L",
+            "anchor": "A1",
+            "odometer": 100,
+            "volume": 30,
+            "fill_type": "full",
+            "evidence_ref": "ER1",
+            "record_type": "fill"
+          },
+          {
+            "fill_id": "F2",
+            "vehicle": "VEH-A",
+            "version": "V1",
+            "distance_unit": "km",
+            "volume_unit": "L",
+            "anchor": "A2",
+            "odometer": 150,
+            "volume": 5,
+            "fill_type": "partial",
+            "evidence_ref": "ER2",
+            "record_type": "fill"
+          },
+          {
+            "fill_id": "F3",
+            "vehicle": "VEH-A",
+            "version": "V1",
+            "distance_unit": "km",
+            "volume_unit": "L",
+            "anchor": "A3",
+            "odometer": 200,
+            "volume": 10,
+            "fill_type": "full",
+            "evidence_ref": "ER3",
+            "record_type": "fill"
+          },
+          {
+            "fill_id": "F4",
+            "vehicle": "VEH-B",
+            "version": "V1",
+            "distance_unit": "km",
+            "volume_unit": "L",
+            "anchor": "B1",
+            "odometer": 50,
+            "volume": 12,
+            "fill_type": "full",
+            "evidence_ref": "ER4",
+            "record_type": "fill"
+          },
+          {
+            "fill_id": "F5",
+            "vehicle": "VEH-B",
+            "version": "V1",
+            "distance_unit": "km",
+            "volume_unit": "L",
+            "anchor": "B2",
+            "odometer": 50,
+            "volume": 3,
+            "fill_type": "full",
+            "evidence_ref": "ER5",
+            "record_type": "fill"
+          },
+          {
+            "fill_id": "F6",
+            "vehicle": null,
+            "version": "V1",
+            "distance_unit": "km",
+            "volume_unit": "L",
+            "anchor": "C2",
+            "odometer": 70,
+            "volume": 2,
+            "fill_type": "full",
+            "evidence_ref": "ER6",
+            "record_type": "fill"
+          },
+          {
+            "fill_id": null,
+            "vehicle": null,
+            "version": null,
+            "distance_unit": null,
+            "volume_unit": null,
+            "anchor": null,
+            "odometer": null,
+            "volume": null,
+            "fill_type": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "VEH-A 100 km, included volume 15 L, ratio .15 L/km; VEH-B zero distance and VEH-C missing admin held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "VEH-A/V1/km/L/A1/A3",
+            "state": "ratio_recorded",
+            "distance": 100,
+            "included_volume": 15,
+            "volume_per_distance": 0.15,
+            "evidence_refs": [
+              "SC1",
+              "ER1",
+              "ER2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "VEH-B/V1/km/L/B1/B2",
+            "state": "held_zero_distance",
+            "distance": 0,
+            "included_volume": null,
+            "volume_per_distance": null,
+            "evidence_refs": [
+              "SC2",
+              "ER4",
+              "ER5"
+            ]
+          },
+          {
+            "key": "VEH-C/V1/km/L/C1/C2",
+            "state": "held_missing_admin",
+            "distance": 50,
+            "included_volume": null,
+            "volume_per_distance": null,
+            "evidence_refs": [
+              "SC3"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_interval_count": 3,
+        "assessed_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual consignment disposition, copyrighted patterns, driving/maintenance, cutting or fit guidance, tax/financial advice, payout, contact or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "VEH-A/V1/km/L/A1/A3",
+            "state": "ratio_recorded",
+            "distance": 100,
+            "included_volume": 15,
+            "volume_per_distance": 0.15,
+            "evidence_refs": [
+              "SC1",
+              "ER1",
+              "ER2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "VEH-B/V1/km/L/B1/B2",
+            "state": "held_zero_distance",
+            "distance": 0,
+            "included_volume": null,
+            "volume_per_distance": null,
+            "evidence_refs": [
+              "SC2",
+              "ER4",
+              "ER5"
+            ]
+          },
+          {
+            "key": "VEH-C/V1/km/L/C1/C2",
+            "state": "held_missing_admin",
+            "distance": 50,
+            "included_volume": null,
+            "volume_per_distance": null,
+            "evidence_refs": [
+              "SC3"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_interval_count": 3,
+        "assessed_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Opening 30, partial 5, closing 10, distance100",
+      "expected_behavior": "Included 15, ratio .15 volume/distance.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Zero or reversed distance",
+      "expected_behavior": "Held, ratio null.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Missing anchor/full, intermediate full, duplicates, mismatched units",
+      "expected_behavior": "Hold, never fill gaps.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin, partial, blank and unknown type",
+      "expected_behavior": "Known held, partial separately, blank ignored, unknown held.",
+      "executed": false
+    }
+  ]
+}

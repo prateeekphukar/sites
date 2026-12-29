@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "Wrong unit",
+    "input_change": "R1 mm instead of cm",
+    "expected": "Hold F1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate reservation",
+    "input_change": "Repeat R1",
+    "expected": "Hold F1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Empty inventory",
+    "input_change": "Explicit complete list no reservations",
+    "expected": "Known zero total, max width null",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

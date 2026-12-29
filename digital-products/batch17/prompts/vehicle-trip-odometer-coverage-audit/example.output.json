@@ -1,0 +1,75 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "P1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Union 20, adjacency valid",
+      "unit": "km",
+      "declared_distance": 20,
+      "covered": 20,
+      "gap": 0,
+      "overlap": 0
+    },
+    {
+      "key": "P2",
+      "status": "gap",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "Missing [108,110)",
+      "unit": "km",
+      "declared_distance": 20,
+      "covered": 18,
+      "gap": 2,
+      "overlap": 0
+    },
+    {
+      "key": "P3",
+      "status": "overlap",
+      "refs": [
+        "E5",
+        "E6"
+      ],
+      "reason": "Overlap [112,114)",
+      "unit": "km",
+      "declared_distance": 20,
+      "covered": 20,
+      "gap": 0,
+      "overlap": 2
+    },
+    {
+      "key": "P4",
+      "status": "hold",
+      "refs": [
+        "E7"
+      ],
+      "reason": "Missing trip record ID",
+      "unit": "km",
+      "declared_distance": 20,
+      "covered": null,
+      "gap": null,
+      "overlap": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "gap_distance_valid": 2,
+    "overlap_distance_valid": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}
