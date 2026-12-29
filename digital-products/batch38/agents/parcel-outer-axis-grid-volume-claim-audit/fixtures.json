@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "mm",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "x": 101,
+      "y": 203,
+      "z": 299,
+      "step": 10,
+      "claimed_raw_volume": 6130397,
+      "claimed_grid_volume": 6930000,
+      "claimed_delta": 799600
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Raw6130397, grid6930000, delta799603; delta claimed799600 held by3.",
+      "limitations": [
+        "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_or_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "Raw6130397, grid6930000, delta799603; delta claimed799600 held by3.",
+          "needed_clarification": "Resolve supplied synthetic record claims only; no carrier or shipment action."
+        }
+      ],
+      "rounded_x": 110,
+      "rounded_y": 210,
+      "rounded_z": 300,
+      "raw_volume": 6130397,
+      "grid_volume": 6930000,
+      "delta_volume": 799603,
+      "raw_claim_delta": 0,
+      "grid_claim_delta": 0,
+      "delta_claim_delta": 3,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_or_alternate",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "mm",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "x": 101,
+        "y": 203,
+        "z": 299,
+        "step": 10,
+        "claimed_raw_volume": 6130397,
+        "claimed_grid_volume": 6930000,
+        "claimed_delta": 799603
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic record arithmetic and independent claim comparison.",
+        "limitations": [
+          "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "rounded_x": 110,
+        "rounded_y": 210,
+        "rounded_z": 300,
+        "raw_volume": 6130397,
+        "grid_volume": 6930000,
+        "delta_volume": 799603,
+        "raw_claim_delta": 0,
+        "grid_claim_delta": 0,
+        "delta_claim_delta": 0,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "mm",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "x": 101,
+        "y": 203,
+        "z": 299,
+        "step": 10,
+        "claimed_raw_volume": 6130397,
+        "claimed_grid_volume": 6930000,
+        "claimed_delta": 799600,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "mm",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "x": 101,
+        "y": 203,
+        "z": 299,
+        "step": 0,
+        "claimed_raw_volume": 6130397,
+        "claimed_grid_volume": 6930000,
+        "claimed_delta": 799600
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Raw6130397, grid6930000, delta799603; delta claimed799600 held by3.",
+        "limitations": [
+          "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Raw6130397, grid6930000, delta799603; delta claimed799600 held by3.",
+            "needed_clarification": "Resolve supplied synthetic record claims only; no carrier or shipment action."
+          }
+        ],
+        "rounded_x": 110,
+        "rounded_y": 210,
+        "rounded_z": 300,
+        "raw_volume": 6130397,
+        "grid_volume": 6930000,
+        "delta_volume": 799603,
+        "raw_claim_delta": 0,
+        "grid_claim_delta": 0,
+        "delta_claim_delta": 3,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Raw6130397, grid6930000, delta799603; delta claimed799600 held by3.",
+            "needed_clarification": "Resolve supplied synthetic record claims only; no carrier or shipment action."
+          }
+        ],
+        "rounded_x": 110,
+        "rounded_y": 210,
+        "rounded_z": 300,
+        "raw_volume": 6130397,
+        "grid_volume": 6930000,
+        "delta_volume": 799603,
+        "raw_claim_delta": 0,
+        "grid_claim_delta": 0,
+        "delta_claim_delta": 3,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "101,203,299 step10",
+      "expected_behavior": "Rounded110,210,300; raw6130397 grid6930000 delta799603.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claims raw/grid correct, delta799600",
+      "expected_behavior": "Held delta3.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "All exact claims",
+      "expected_behavior": "Arithmetic match.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Step0/dimension invalid/missing evidence",
+      "expected_behavior": "Blocked, no defaults.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "mm",
+    "dimension_bound": 10000
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2",
+      "snapshots": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "key": "G2",
+      "version": "V2",
+      "snapshots": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "key": "G3",
+      "version": "V2",
+      "snapshots": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "key": "G4",
+      "version": "V2",
+      "snapshots": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "mm",
+      "snapshots": [
+        {
+          "alias": "S1",
+          "evidence": "ES1",
+          "axes": [
+            100,
+            200,
+            300
+          ]
+        },
+        {
+          "alias": "S2",
+          "evidence": "ES2",
+          "axes": [
+            302,
+            199,
+            101
+          ]
+        }
+      ],
+      "tolerance": 2,
+      "claim": {
+        "deltas": [
+          1,
+          1,
+          2
+        ],
+        "max_delta": 2,
+        "within": true
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "mm",
+      "snapshots": [
+        {
+          "alias": "S1",
+          "evidence": "ES3",
+          "axes": [
+            100,
+            200,
+            300
+          ]
+        },
+        {
+          "alias": "S2",
+          "evidence": "ES4",
+          "axes": [
+            302,
+            199,
+            101
+          ]
+        }
+      ],
+      "tolerance": 2,
+      "claim": {
+        "deltas": [
+          202,
+          1,
+          199
+        ],
+        "max_delta": 202,
+        "within": false
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "mm",
+      "snapshots": [
+        {
+          "alias": "S1",
+          "evidence": "ES5",
+          "axes": [
+            100,
+            200,
+            300
+          ]
+        },
+        {
+          "alias": "S2",
+          "evidence": "ES6",
+          "axes": [
+            302,
+            199,
+            101
+          ]
+        }
+      ],
+      "tolerance": 1,
+      "claim": {
+        "deltas": [
+          1,
+          1,
+          2
+        ],
+        "max_delta": 2,
+        "within": false
+      }
+    },
+    {
+      "type": "record",
+      "key": "G4",
+      "version": "V2",
+      "id": "O4",
+      "ref": "E4",
+      "unit": "mm",
+      "snapshots": [
+        {
+          "alias": "S1",
+          "evidence": "ES7",
+          "axes": [
+            100,
+            200,
+            300
+          ]
+        },
+        {
+          "alias": "S1",
+          "evidence": "ES8",
+          "axes": [
+            302,
+            199,
+            101
+          ]
+        }
+      ],
+      "tolerance": 2,
+      "claim": {
+        "deltas": [
+          1,
+          1,
+          2
+        ],
+        "max_delta": 2,
+        "within": true
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

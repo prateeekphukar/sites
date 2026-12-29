@@ -1,0 +1,62 @@
+{
+  "scope": "Supplied fictional parcel-record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "EP1",
+        "EP2"
+      ],
+      "reason": "Piece maxima8+9=17; grouped max(10,12)=12 gap5.",
+      "piece_max_sum": 17,
+      "group_max": 12,
+      "gap": 5,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "mismatch",
+      "refs": [
+        "E2",
+        "EP3",
+        "EP4"
+      ],
+      "reason": "Grouped max cannot replace sum of itemwise maxima.",
+      "piece_max_sum": 17,
+      "group_max": 12,
+      "gap": 5,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3",
+        "EP5",
+        "EP6"
+      ],
+      "reason": "Explicit zero pair valid; both conventions9 gap0.",
+      "piece_max_sum": 9,
+      "group_max": 9,
+      "gap": 0,
+      "claims_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "valid_groups": 3,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded synthetic metadata arithmetic only; no actual carrier, rate, fee, measurement, packing, shipment or dispute verification."
+  ],
+  "external_action_taken": false
+}

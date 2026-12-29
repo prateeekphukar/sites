@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "mm",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "x": 210,
+      "y": 100,
+      "z": 300,
+      "claimed_longest": 210,
+      "claimed_girth": 800,
+      "claimed_total": 1010
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Longest300, girth2×(210+100)=620, total920. First-axis assumption claims210/800/1010 held.",
+      "limitations": [
+        "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_or_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "Longest300, girth2×(210+100)=620, total920. First-axis assumption claims210/800/1010 held.",
+          "needed_clarification": "Resolve supplied synthetic record claims only; no carrier or shipment action."
+        }
+      ],
+      "longest": 300,
+      "girth": 620,
+      "length_plus_girth": 920,
+      "longest_delta": 90,
+      "girth_delta": -180,
+      "total_delta": -90,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_or_alternate",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "mm",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "x": 210,
+        "y": 100,
+        "z": 300,
+        "claimed_longest": 300,
+        "claimed_girth": 620,
+        "claimed_total": 920
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic record arithmetic and independent claim comparison.",
+        "limitations": [
+          "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "longest": 300,
+        "girth": 620,
+        "length_plus_girth": 920,
+        "longest_delta": 0,
+        "girth_delta": 0,
+        "total_delta": 0,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "mm",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "x": 210,
+        "y": 100,
+        "z": 300,
+        "claimed_longest": 210,
+        "claimed_girth": 800,
+        "claimed_total": 1010,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "mm",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "x": 0,
+        "y": 100,
+        "z": 300,
+        "claimed_longest": 210,
+        "claimed_girth": 800,
+        "claimed_total": 1010
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Longest300, girth2×(210+100)=620, total920. First-axis assumption claims210/800/1010 held.",
+        "limitations": [
+          "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Longest300, girth2×(210+100)=620, total920. First-axis assumption claims210/800/1010 held.",
+            "needed_clarification": "Resolve supplied synthetic record claims only; no carrier or shipment action."
+          }
+        ],
+        "longest": 300,
+        "girth": 620,
+        "length_plus_girth": 920,
+        "longest_delta": 90,
+        "girth_delta": -180,
+        "total_delta": -90,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Longest300, girth2×(210+100)=620, total920. First-axis assumption claims210/800/1010 held.",
+            "needed_clarification": "Resolve supplied synthetic record claims only; no carrier or shipment action."
+          }
+        ],
+        "longest": 300,
+        "girth": 620,
+        "length_plus_girth": 920,
+        "longest_delta": 90,
+        "girth_delta": -180,
+        "total_delta": -90,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "210,100,300",
+      "expected_behavior": "Longest300, girth620, total920.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Treat first axis210 as longest",
+      "expected_behavior": "Claims210/800/1010 wrong, held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Correct300/620/920",
+      "expected_behavior": "All match.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Zero/noninteger/missing dimension",
+      "expected_behavior": "Blocked, no inferred side.",
+      "executed": false
+    }
+  ]
+}

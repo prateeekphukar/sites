@@ -1,0 +1,86 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "mm",
+    "dimension_bound": 10000
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2"
+    },
+    {
+      "key": "G2",
+      "version": "V2"
+    },
+    {
+      "key": "G3",
+      "version": "V2"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "mm",
+      "axes": [
+        101,
+        203,
+        299
+      ],
+      "step": 10,
+      "claim": {
+        "raw": 6130397,
+        "quantized": 6930000,
+        "delta": 799603
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "mm",
+      "axes": [
+        101,
+        203,
+        299
+      ],
+      "step": 10,
+      "claim": {
+        "raw": 6130397,
+        "quantized": 6130400,
+        "delta": 3
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "",
+      "ref": "E3",
+      "unit": "mm",
+      "axes": [
+        101,
+        203,
+        299
+      ],
+      "step": 10,
+      "claim": {
+        "raw": 6130397,
+        "quantized": 6930000,
+        "delta": 799603
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

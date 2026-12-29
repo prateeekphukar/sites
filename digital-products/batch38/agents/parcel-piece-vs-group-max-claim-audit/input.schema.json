@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Parcel Piece Versus Group Max Claim Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parcels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "actual": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "proxy": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "alias",
+          "actual",
+          "proxy",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "claimed_piece_max_sum": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000000
+    },
+    "claimed_group_max": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000000
+    },
+    "claimed_gap": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "parcels",
+    "claimed_piece_max_sum",
+    "claimed_group_max",
+    "claimed_gap"
+  ],
+  "additionalProperties": false
+}

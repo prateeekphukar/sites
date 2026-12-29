@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old first-axis counterexample",
+    "input_change": "210,100,300",
+    "expected": "Longest300 girth620 total920, not210/800/1010",
+    "model_executed": false
+  },
+  {
+    "scenario": "Permutation",
+    "input_change": "300,210,100",
+    "expected": "Same derived quantities",
+    "model_executed": false
+  },
+  {
+    "scenario": "Equal axes",
+    "input_change": "100,100,100",
+    "expected": "Longest100 girth400 total500",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero dimension",
+    "input_change": "axis0",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing claim",
+    "input_change": "girth blank",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear record ID while preserving required key",
+    "expected": "Hold known group, null arithmetic",
+    "model_executed": false
+  }
+]

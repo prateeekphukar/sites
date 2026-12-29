@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old aggregate rounding counterexample",
+    "input_change": "101×203×299 raw6130397 rounded to nearest10/ceil6130400",
+    "expected": "Axis ceiling product6930000, mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact grid",
+    "input_change": "101,203,299 step10",
+    "expected": "110,210,300",
+    "model_executed": false
+  },
+  {
+    "scenario": "Step 1",
+    "input_change": "step1",
+    "expected": "Quantized raw, delta0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero length",
+    "input_change": "axis0",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing ID",
+    "input_change": "G3",
+    "expected": "Hold null outputs",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear record ID while preserving required key",
+    "expected": "Hold known group, null arithmetic",
+    "model_executed": false
+  }
+]

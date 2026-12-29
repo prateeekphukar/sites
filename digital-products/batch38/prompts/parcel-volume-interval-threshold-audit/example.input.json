@@ -1,0 +1,130 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "mm",
+    "threshold_unit": "synthetic cubic mm",
+    "dimension_bound": 10000
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2"
+    },
+    {
+      "key": "G2",
+      "version": "V2"
+    },
+    {
+      "key": "G3",
+      "version": "V2"
+    },
+    {
+      "key": "G4",
+      "version": "V2"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "mm",
+      "lower": [
+        10,
+        10,
+        10
+      ],
+      "upper": [
+        10,
+        10,
+        11
+      ],
+      "threshold": 1050,
+      "claim": {
+        "min": 1000,
+        "max": 1100,
+        "class": "STRADDLES"
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "mm",
+      "lower": [
+        10,
+        10,
+        10
+      ],
+      "upper": [
+        10,
+        10,
+        11
+      ],
+      "threshold": 1100,
+      "claim": {
+        "min": 1000,
+        "max": 1100,
+        "class": "BELOW"
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "mm",
+      "lower": [
+        10,
+        10,
+        10
+      ],
+      "upper": [
+        10,
+        10,
+        11
+      ],
+      "threshold": 1000,
+      "claim": {
+        "min": 1000,
+        "max": 1100,
+        "class": "AT_OR_ABOVE"
+      }
+    },
+    {
+      "type": "record",
+      "key": "G4",
+      "version": "V2",
+      "id": "O4",
+      "ref": "E4",
+      "unit": "mm",
+      "lower": [
+        10,
+        10,
+        10
+      ],
+      "upper": [
+        10,
+        10,
+        11
+      ],
+      "threshold": 1101,
+      "claim": {
+        "min": 1000,
+        "max": 1100,
+        "class": "BELOW"
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

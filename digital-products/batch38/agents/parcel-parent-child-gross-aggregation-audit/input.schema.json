@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Parcel Parent Child Gross Aggregation Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "g"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gross": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "alias": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "gross": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "alias",
+                "gross",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "alias",
+          "gross",
+          "evidence",
+          "children"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "claimed_residual_a": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_residual_b": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_parent_total": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000000
+    },
+    "claimed_mixed_total": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000000
+    },
+    "claimed_double_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "parents",
+    "claimed_residual_a",
+    "claimed_residual_b",
+    "claimed_parent_total",
+    "claimed_mixed_total",
+    "claimed_double_count"
+  ],
+  "additionalProperties": false
+}

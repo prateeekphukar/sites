@@ -1,0 +1,80 @@
+{
+  "scope": "Supplied fictional parcel-record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "EP1",
+        "EP2",
+        "EC1",
+        "EC2",
+        "EC3",
+        "EC4"
+      ],
+      "reason": "Parent residuals300 each, parent-only1800, mixed3000, double count1200.",
+      "residual1": 300,
+      "residual2": 300,
+      "parent_only": 1800,
+      "mixed_total": 3000,
+      "double_count": 1200,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "mismatch",
+      "refs": [
+        "E2",
+        "EP1B",
+        "EP2B",
+        "EC1B",
+        "EC2B",
+        "EC3B",
+        "EC4B"
+      ],
+      "reason": "Claimed mixed3000 as parent-only, double-counting child mass.",
+      "residual1": 300,
+      "residual2": 300,
+      "parent_only": 1800,
+      "mixed_total": 3000,
+      "double_count": 1200,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "EP1C",
+        "EP2C",
+        "EC1C",
+        "EC2C",
+        "EC3C",
+        "EC4C"
+      ],
+      "reason": "Parent P1 gross600 smaller than its own child total700, invalid hierarchy.",
+      "residual1": null,
+      "residual2": null,
+      "parent_only": null,
+      "mixed_total": null,
+      "double_count": null,
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "coherent_groups": 2,
+    "exact_claims": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded synthetic metadata arithmetic only; no actual carrier, rate, fee, measurement, packing, shipment or dispute verification."
+  ],
+  "external_action_taken": false
+}

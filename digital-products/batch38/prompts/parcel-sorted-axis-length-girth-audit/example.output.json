@@ -1,0 +1,56 @@
+{
+  "scope": "Supplied fictional parcel-record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Longest300, remaining axes100+210=310, girth620 total920.",
+      "longest": 300,
+      "girth": 620,
+      "total": 920,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "mismatch",
+      "refs": [
+        "E2"
+      ],
+      "reason": "First listed210 not longest, claims incorrect.",
+      "longest": 300,
+      "girth": 620,
+      "total": 920,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Axis ties allowed, max100; girth400 total500.",
+      "longest": 100,
+      "girth": 400,
+      "total": 500,
+      "claims_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "valid_records": 3,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded synthetic metadata arithmetic only; no actual carrier, rate, fee, measurement, packing, shipment or dispute verification."
+  ],
+  "external_action_taken": false
+}

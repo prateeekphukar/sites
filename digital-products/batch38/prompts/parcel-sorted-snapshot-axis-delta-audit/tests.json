@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old input-order counterexample",
+    "input_change": "100,200,300 vs302,199,101",
+    "expected": "Sorted paired deltas1,1,2 not202,1,199",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact tolerance equality",
+    "input_change": "G1 max2 tol2",
+    "expected": "Pass",
+    "model_executed": false
+  },
+  {
+    "scenario": "Tighter tolerance",
+    "input_change": "G3 tol1",
+    "expected": "Hold correct claims",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate alias",
+    "input_change": "G4 both S1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero tolerance",
+    "input_change": "tol0",
+    "expected": "Valid condition exact equality only",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear record ID while preserving required key",
+    "expected": "Hold known group, null arithmetic",
+    "model_executed": false
+  }
+]

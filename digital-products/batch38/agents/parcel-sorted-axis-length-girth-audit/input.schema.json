@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Parcel Sorted Axis Length Girth Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "mm"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "x": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "y": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "z": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "claimed_longest": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "claimed_girth": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 40000
+    },
+    "claimed_total": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "x",
+    "y",
+    "z",
+    "claimed_longest",
+    "claimed_girth",
+    "claimed_total"
+  ],
+  "additionalProperties": false
+}

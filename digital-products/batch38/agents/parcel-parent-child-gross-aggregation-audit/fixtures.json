@@ -1,0 +1,324 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "g",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "parents": [
+        {
+          "alias": "P-A",
+          "gross": 1000,
+          "evidence": "PE1",
+          "children": [
+            {
+              "alias": "C1",
+              "gross": 300,
+              "evidence": "CE1"
+            },
+            {
+              "alias": "C2",
+              "gross": 400,
+              "evidence": "CE2"
+            }
+          ]
+        },
+        {
+          "alias": "P-B",
+          "gross": 800,
+          "evidence": "PE2",
+          "children": [
+            {
+              "alias": "C3",
+              "gross": 200,
+              "evidence": "CE3"
+            },
+            {
+              "alias": "C4",
+              "gross": 300,
+              "evidence": "CE4"
+            }
+          ]
+        }
+      ],
+      "claimed_residual_a": 300,
+      "claimed_residual_b": 300,
+      "claimed_parent_total": 1800,
+      "claimed_mixed_total": 3000,
+      "claimed_double_count": 0
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Residuals300/300; parent-only1800, mixed3000, double count1200. Claim0 for double count held.",
+      "limitations": [
+        "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_or_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "Residuals300/300; parent-only1800, mixed3000, double count1200. Claim0 for double count held.",
+          "needed_clarification": "Resolve supplied synthetic record claims only; no carrier or shipment action."
+        }
+      ],
+      "residual_a": 300,
+      "residual_b": 300,
+      "parent_only_total": 1800,
+      "mixed_total": 3000,
+      "double_count": 1200,
+      "claim_deltas": {
+        "residual_a": 0,
+        "residual_b": 0,
+        "parent_total": 0,
+        "mixed_total": 0,
+        "double_count": 1200
+      },
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_or_alternate",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "parents": [
+          {
+            "alias": "P-A",
+            "gross": 1000,
+            "evidence": "PE1",
+            "children": [
+              {
+                "alias": "C1",
+                "gross": 300,
+                "evidence": "CE1"
+              },
+              {
+                "alias": "C2",
+                "gross": 400,
+                "evidence": "CE2"
+              }
+            ]
+          },
+          {
+            "alias": "P-B",
+            "gross": 800,
+            "evidence": "PE2",
+            "children": [
+              {
+                "alias": "C3",
+                "gross": 200,
+                "evidence": "CE3"
+              },
+              {
+                "alias": "C4",
+                "gross": 300,
+                "evidence": "CE4"
+              }
+            ]
+          }
+        ],
+        "claimed_residual_a": 300,
+        "claimed_residual_b": 300,
+        "claimed_parent_total": 1800,
+        "claimed_mixed_total": 3000,
+        "claimed_double_count": 1200
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic record arithmetic and independent claim comparison.",
+        "limitations": [
+          "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "residual_a": 300,
+        "residual_b": 300,
+        "parent_only_total": 1800,
+        "mixed_total": 3000,
+        "double_count": 1200,
+        "claim_deltas": {
+          "residual_a": 0,
+          "residual_b": 0,
+          "parent_total": 0,
+          "mixed_total": 0,
+          "double_count": 0
+        },
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "parents": [
+          {
+            "alias": "P-A",
+            "gross": 1000,
+            "evidence": "PE1",
+            "children": [
+              {
+                "alias": "C1",
+                "gross": 300,
+                "evidence": "CE1"
+              },
+              {
+                "alias": "C2",
+                "gross": 400,
+                "evidence": "CE2"
+              }
+            ]
+          },
+          {
+            "alias": "P-B",
+            "gross": 800,
+            "evidence": "PE2",
+            "children": [
+              {
+                "alias": "C3",
+                "gross": 200,
+                "evidence": "CE3"
+              },
+              {
+                "alias": "C4",
+                "gross": 300,
+                "evidence": "CE4"
+              }
+            ]
+          }
+        ],
+        "claimed_residual_a": 300,
+        "claimed_residual_b": 300,
+        "claimed_parent_total": 1800,
+        "claimed_mixed_total": 3000,
+        "claimed_double_count": 0,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "g",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "parents": [],
+        "claimed_residual_a": 300,
+        "claimed_residual_b": 300,
+        "claimed_parent_total": 1800,
+        "claimed_mixed_total": 3000,
+        "claimed_double_count": 0
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Residuals300/300; parent-only1800, mixed3000, double count1200. Claim0 for double count held.",
+        "limitations": [
+          "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Residuals300/300; parent-only1800, mixed3000, double count1200. Claim0 for double count held.",
+            "needed_clarification": "Resolve supplied synthetic record claims only; no carrier or shipment action."
+          }
+        ],
+        "residual_a": 300,
+        "residual_b": 300,
+        "parent_only_total": 1800,
+        "mixed_total": 3000,
+        "double_count": 1200,
+        "claim_deltas": {
+          "residual_a": 0,
+          "residual_b": 0,
+          "parent_total": 0,
+          "mixed_total": 0,
+          "double_count": 1200
+        },
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Residuals300/300; parent-only1800, mixed3000, double count1200. Claim0 for double count held.",
+            "needed_clarification": "Resolve supplied synthetic record claims only; no carrier or shipment action."
+          }
+        ],
+        "residual_a": 300,
+        "residual_b": 300,
+        "parent_only_total": 1800,
+        "mixed_total": 3000,
+        "double_count": 1200,
+        "claim_deltas": {
+          "residual_a": 0,
+          "residual_b": 0,
+          "parent_total": 0,
+          "mixed_total": 0,
+          "double_count": 1200
+        },
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Parents1000/800 children300+400,200+300",
+      "expected_behavior": "Residual300 each; parent total1800, mixed3000, double count1200.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claim double count0 despite mixed3000",
+      "expected_behavior": "Held +1200.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "One parent smaller than own child sum despite pooled gross ample",
+      "expected_behavior": "Held contradictory, no offset across parents.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Duplicate child or parent alias/evidence",
+      "expected_behavior": "Held, don't dedup silently.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "scope": "Supplied fictional parcel-record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "ES1",
+        "ES2"
+      ],
+      "reason": "Sorted triples100,200,300 and101,199,302; deltas1,1,2; max2 within2.",
+      "sorted_1": [
+        100,
+        200,
+        300
+      ],
+      "sorted_2": [
+        101,
+        199,
+        302
+      ],
+      "deltas": [
+        1,
+        1,
+        2
+      ],
+      "max_delta": 2,
+      "within": true,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "mismatch",
+      "refs": [
+        "E2",
+        "ES3",
+        "ES4"
+      ],
+      "reason": "Claim paired input order rather than sorted axes.",
+      "sorted_1": [
+        100,
+        200,
+        300
+      ],
+      "sorted_2": [
+        101,
+        199,
+        302
+      ],
+      "deltas": [
+        1,
+        1,
+        2
+      ],
+      "max_delta": 2,
+      "within": true,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "ES5",
+        "ES6"
+      ],
+      "reason": "Exact claimed deltas but max2 exceeds tolerance1.",
+      "sorted_1": [
+        100,
+        200,
+        300
+      ],
+      "sorted_2": [
+        101,
+        199,
+        302
+      ],
+      "deltas": [
+        1,
+        1,
+        2
+      ],
+      "max_delta": 2,
+      "within": false,
+      "claims_match": true
+    },
+    {
+      "key": "G4",
+      "status": "hold",
+      "refs": [
+        "E4",
+        "ES7",
+        "ES8"
+      ],
+      "reason": "Duplicate snapshot alias S1, required S2 absent.",
+      "sorted_1": [],
+      "sorted_2": [],
+      "deltas": [],
+      "max_delta": null,
+      "within": null,
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 1,
+    "held_or_mismatch": 3,
+    "unclassified": 1,
+    "valid_snapshot_groups": 3,
+    "within_tolerance_groups": 2,
+    "verified_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded synthetic metadata arithmetic only; no actual carrier, rate, fee, measurement, packing, shipment or dispute verification."
+  ],
+  "external_action_taken": false
+}

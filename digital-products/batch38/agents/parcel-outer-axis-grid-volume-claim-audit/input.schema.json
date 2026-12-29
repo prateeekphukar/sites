@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Parcel Outer Axis Grid Volume Claim Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "mm"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "x": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "y": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "z": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "step": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "claimed_raw_volume": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000000000
+    },
+    "claimed_grid_volume": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1331000000000
+    },
+    "claimed_delta": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1331000000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "x",
+    "y",
+    "z",
+    "step",
+    "claimed_raw_volume",
+    "claimed_grid_volume",
+    "claimed_delta"
+  ],
+  "additionalProperties": false
+}

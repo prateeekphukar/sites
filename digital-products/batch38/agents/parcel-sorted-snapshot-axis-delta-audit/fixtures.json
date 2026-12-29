@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "mm",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "snapshots": [
+        {
+          "id": "S-A",
+          "evidence": "SE1",
+          "scope_alias": "DEMO-A",
+          "revision": "V1",
+          "unit": "mm",
+          "axes": [
+            100,
+            200,
+            300
+          ]
+        },
+        {
+          "id": "S-B",
+          "evidence": "SE2",
+          "scope_alias": "DEMO-A",
+          "revision": "V1",
+          "unit": "mm",
+          "axes": [
+            302,
+            199,
+            101
+          ]
+        }
+      ],
+      "tolerance": 2,
+      "claimed_deltas": [
+        1,
+        1,
+        2
+      ],
+      "claimed_max_delta": 2,
+      "claimed_within": true
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Sorted B101,199,302 versus100,200,300 =>1,1,2 max2, tolerance2 passes; tolerance1 holds even accurate flag false.",
+      "limitations": [
+        "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "sorted_a": [
+        100,
+        200,
+        300
+      ],
+      "sorted_b": [
+        101,
+        199,
+        302
+      ],
+      "paired_abs_deltas": [
+        1,
+        1,
+        2
+      ],
+      "max_delta": 2,
+      "within_tolerance": true,
+      "delta_claim_differences": [
+        0,
+        0,
+        0
+      ],
+      "max_claim_difference": 0,
+      "flag_matches": true,
+      "claims_match": true
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_or_alternate",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "mm",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "snapshots": [
+          {
+            "id": "S-A",
+            "evidence": "SE1",
+            "scope_alias": "DEMO-A",
+            "revision": "V1",
+            "unit": "mm",
+            "axes": [
+              100,
+              200,
+              300
+            ]
+          },
+          {
+            "id": "S-B",
+            "evidence": "SE2",
+            "scope_alias": "DEMO-A",
+            "revision": "V1",
+            "unit": "mm",
+            "axes": [
+              302,
+              199,
+              101
+            ]
+          }
+        ],
+        "tolerance": 1,
+        "claimed_deltas": [
+          1,
+          1,
+          2
+        ],
+        "claimed_max_delta": 2,
+        "claimed_within": false
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Alternate synthetic record arithmetic and independent claim comparison.",
+        "limitations": [
+          "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Alternate synthetic record arithmetic and independent claim comparison.",
+            "needed_clarification": "Resolve supplied synthetic record claims only; no carrier or shipment action."
+          }
+        ],
+        "sorted_a": [
+          100,
+          200,
+          300
+        ],
+        "sorted_b": [
+          101,
+          199,
+          302
+        ],
+        "paired_abs_deltas": [
+          1,
+          1,
+          2
+        ],
+        "max_delta": 2,
+        "within_tolerance": false,
+        "delta_claim_differences": [
+          0,
+          0,
+          0
+        ],
+        "max_claim_difference": 0,
+        "flag_matches": true,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "mm",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "snapshots": [
+          {
+            "id": "S-A",
+            "evidence": "SE1",
+            "scope_alias": "DEMO-A",
+            "revision": "V1",
+            "unit": "mm",
+            "axes": [
+              100,
+              200,
+              300
+            ]
+          },
+          {
+            "id": "S-B",
+            "evidence": "SE2",
+            "scope_alias": "DEMO-A",
+            "revision": "V1",
+            "unit": "mm",
+            "axes": [
+              302,
+              199,
+              101
+            ]
+          }
+        ],
+        "tolerance": 2,
+        "claimed_deltas": [
+          1,
+          1,
+          2
+        ],
+        "claimed_max_delta": 2,
+        "claimed_within": true,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "mm",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "snapshots": [],
+        "tolerance": 2,
+        "claimed_deltas": [
+          1,
+          1,
+          2
+        ],
+        "claimed_max_delta": 2,
+        "claimed_within": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Sorted B101,199,302 versus100,200,300 =>1,1,2 max2, tolerance2 passes; tolerance1 holds even accurate flag false.",
+        "limitations": [
+          "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "sorted_a": [
+          100,
+          200,
+          300
+        ],
+        "sorted_b": [
+          101,
+          199,
+          302
+        ],
+        "paired_abs_deltas": [
+          1,
+          1,
+          2
+        ],
+        "max_delta": 2,
+        "within_tolerance": true,
+        "delta_claim_differences": [
+          0,
+          0,
+          0
+        ],
+        "max_claim_difference": 0,
+        "flag_matches": true,
+        "claims_match": true
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "ready",
+        "limitations": [
+          "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "sorted_a": [
+          100,
+          200,
+          300
+        ],
+        "sorted_b": [
+          101,
+          199,
+          302
+        ],
+        "paired_abs_deltas": [
+          1,
+          1,
+          2
+        ],
+        "max_delta": 2,
+        "within_tolerance": true,
+        "delta_claim_differences": [
+          0,
+          0,
+          0
+        ],
+        "max_claim_difference": 0,
+        "flag_matches": true,
+        "claims_match": true
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "100,200,300 vs302,199,101 tol2",
+      "expected_behavior": "Sorted B101,199,302; deltas1,1,2 max2 passes.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Tolerance1, false claimed correctly",
+      "expected_behavior": "Claims exact but outside tolerance held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Axis order only changes",
+      "expected_behavior": "Sorted comparison zeros valid.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Duplicate snapshot/evidence, wrong scope/unit",
+      "expected_behavior": "Held before arithmetic.",
+      "executed": false
+    }
+  ]
+}

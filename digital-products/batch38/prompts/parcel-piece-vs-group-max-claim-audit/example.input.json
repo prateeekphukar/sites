@@ -1,0 +1,122 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "synthetic units",
+    "parcel_count": 2
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2",
+      "parcels": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "key": "G2",
+      "version": "V2",
+      "parcels": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "key": "G3",
+      "version": "V2",
+      "parcels": [
+        "P1",
+        "P2"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "synthetic units",
+      "parcels": [
+        {
+          "alias": "P1",
+          "evidence": "EP1",
+          "actual": 8,
+          "proxy": 3
+        },
+        {
+          "alias": "P2",
+          "evidence": "EP2",
+          "actual": 2,
+          "proxy": 9
+        }
+      ],
+      "claim": {
+        "piece_max_sum": 17,
+        "group_max": 12,
+        "gap": 5
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "synthetic units",
+      "parcels": [
+        {
+          "alias": "P1",
+          "evidence": "EP3",
+          "actual": 8,
+          "proxy": 3
+        },
+        {
+          "alias": "P2",
+          "evidence": "EP4",
+          "actual": 2,
+          "proxy": 9
+        }
+      ],
+      "claim": {
+        "piece_max_sum": 12,
+        "group_max": 12,
+        "gap": 0
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "synthetic units",
+      "parcels": [
+        {
+          "alias": "P1",
+          "evidence": "EP5",
+          "actual": 0,
+          "proxy": 0
+        },
+        {
+          "alias": "P2",
+          "evidence": "EP6",
+          "actual": 2,
+          "proxy": 9
+        }
+      ],
+      "claim": {
+        "piece_max_sum": 9,
+        "group_max": 9,
+        "gap": 0
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

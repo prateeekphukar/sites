@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old group aggregation counterexample",
+    "input_change": "(8,3),(2,9)",
+    "expected": "P17 G12 gap5, claim P12 fails",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit zero pair",
+    "input_change": "G3 first pair0/0",
+    "expected": "Valid P=G9",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate alias",
+    "input_change": "Both P1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate evidence",
+    "input_change": "Both EP1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Negative proxy",
+    "input_change": "proxy−1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear record ID while preserving required key",
+    "expected": "Hold known group, null arithmetic",
+    "model_executed": false
+  }
+]

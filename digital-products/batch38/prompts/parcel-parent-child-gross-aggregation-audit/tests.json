@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old mixed sum counterexample",
+    "input_change": "Parents1000/800 and children300/400/200/300",
+    "expected": "Parent-only1800, mixed3000, double1200; not mixed as gross",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact residual",
+    "input_change": "300 each",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Contradictory parent",
+    "input_change": "P1 gross600 <children700",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate child alias",
+    "input_change": "Same C1 two parents",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate evidence",
+    "input_change": "EP1 equals child evidence",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear record ID while preserving required key",
+    "expected": "Hold known group, null arithmetic",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old boundary counterexample",
+    "input_change": "G2 max=T1100 min1000",
+    "expected": "STRADDLES not BELOW",
+    "model_executed": false
+  },
+  {
+    "scenario": "Min equality",
+    "input_change": "G3 min=T1000",
+    "expected": "AT_OR_ABOVE",
+    "model_executed": false
+  },
+  {
+    "scenario": "Strict below",
+    "input_change": "G4 T1101",
+    "expected": "BELOW",
+    "model_executed": false
+  },
+  {
+    "scenario": "Reversed axis interval",
+    "input_change": "lower11 upper10",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero threshold",
+    "input_change": "T0",
+    "expected": "Hold invalid",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear record ID while preserving required key",
+    "expected": "Hold known group, null arithmetic",
+    "model_executed": false
+  }
+]

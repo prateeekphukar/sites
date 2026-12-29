@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "mm",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "lower": {
+        "x": 10,
+        "y": 20,
+        "z": 30
+      },
+      "upper": {
+        "x": 11,
+        "y": 21,
+        "z": 31
+      },
+      "threshold": 6500,
+      "claimed_min": 6000,
+      "claimed_max": 7161,
+      "claimed_classification": "BELOW"
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Min6000 max7161 threshold6500 => STRADDLES; claimed BELOW held despite correct numeric bounds.",
+      "limitations": [
+        "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_or_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "Min6000 max7161 threshold6500 => STRADDLES; claimed BELOW held despite correct numeric bounds.",
+          "needed_clarification": "Resolve supplied synthetic record claims only; no carrier or shipment action."
+        }
+      ],
+      "min_volume": 6000,
+      "max_volume": 7161,
+      "classification": "STRADDLES",
+      "min_delta": 0,
+      "max_delta": 0,
+      "classification_matches": false,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_or_alternate",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "mm",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "lower": {
+          "x": 10,
+          "y": 20,
+          "z": 30
+        },
+        "upper": {
+          "x": 11,
+          "y": 21,
+          "z": 31
+        },
+        "threshold": 6500,
+        "claimed_min": 6000,
+        "claimed_max": 7161,
+        "claimed_classification": "STRADDLES"
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic record arithmetic and independent claim comparison.",
+        "limitations": [
+          "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "min_volume": 6000,
+        "max_volume": 7161,
+        "classification": "STRADDLES",
+        "min_delta": 0,
+        "max_delta": 0,
+        "classification_matches": true,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "mm",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "lower": {
+          "x": 10,
+          "y": 20,
+          "z": 30
+        },
+        "upper": {
+          "x": 11,
+          "y": 21,
+          "z": 31
+        },
+        "threshold": 6500,
+        "claimed_min": 6000,
+        "claimed_max": 7161,
+        "claimed_classification": "BELOW",
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "mm",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "lower": {
+          "x": 10,
+          "y": 20,
+          "z": 30
+        },
+        "upper": {
+          "x": 11,
+          "y": 21,
+          "z": 31
+        },
+        "threshold": 0,
+        "claimed_min": 6000,
+        "claimed_max": 7161,
+        "claimed_classification": "BELOW"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Min6000 max7161 threshold6500 => STRADDLES; claimed BELOW held despite correct numeric bounds.",
+        "limitations": [
+          "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Min6000 max7161 threshold6500 => STRADDLES; claimed BELOW held despite correct numeric bounds.",
+            "needed_clarification": "Resolve supplied synthetic record claims only; no carrier or shipment action."
+          }
+        ],
+        "min_volume": 6000,
+        "max_volume": 7161,
+        "classification": "STRADDLES",
+        "min_delta": 0,
+        "max_delta": 0,
+        "classification_matches": false,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictional parcel record arithmetic only; no real measurements, carrier rules, proxy/rates, fees, actual shipment, packing or dispute advice/actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Min6000 max7161 threshold6500 => STRADDLES; claimed BELOW held despite correct numeric bounds.",
+            "needed_clarification": "Resolve supplied synthetic record claims only; no carrier or shipment action."
+          }
+        ],
+        "min_volume": 6000,
+        "max_volume": 7161,
+        "classification": "STRADDLES",
+        "min_delta": 0,
+        "max_delta": 0,
+        "classification_matches": false,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "lower10×20×30 upper11×21×31 T6500",
+      "expected_behavior": "Min6000 max7161 -> STRADDLES.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "T7162 vs T6000",
+      "expected_behavior": "BELOW at7162; AT_OR_ABOVE at6000.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "T7161 at max and min<T",
+      "expected_behavior": "STRADDLES, not BELOW.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Lower>upper/missing evidence",
+      "expected_behavior": "Blocked, no reordering.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+# Piece Versus Group Max Evidence
+
+Product ID: B38-P02
+
+Compare two fictional actual/proxy count pairs under distinct maximum aggregation conventions, no freight price or rules.
+
+## Setup
+1. Copy system.txt into assistant instructions or begin with it.
+2. Replace each quoted placeholder including quotes in user.txt with valid JSON; preserve strict output schema.
+3. Start with paired fictional example. Independently recompute exact arithmetic and compare separate recorded claims. Correct underlying supplied records and rerun, not annotation as proof.
+4. Keep independent expected inventory and observation metadata separate.
+
+## Input variables
+| Variable | Supply |
+|---|---|
+| scope | Exact fictional declared scope/version/unit and complete bounded inventory |
+| expected | Distinct authoritative required group keys and identity requirements |
+| observations | Independently supplied synthetic quantity/dimension/claim metadata with admin/evidence IDs |
+
+## Procedure
+1. Declare exactly two distinct synthetic parcel aliases, common explicit unit/version and independently supplied actual/proxy integer units0..1000000, separate evidence alias per parcel, independent three claims piece_max_sum, group_max, gap. No real weight, carrier rule or fee.
+2. Validate one complete group record unique admin/evidence, exactly two expected distinct aliases, independent evidence nonblank and unique (distinct group ref), same version/unit, all bounded whole values. Missing/duplicate/unknown/invalid held; zero valid.
+3. Compute P=max(actual1,proxy1)+max(actual2,proxy2); G=max(actual1+actual2,proxy1+proxy2), gap=P−G. Check nonnegative gap and exact independent three claims. Report arithmetic only, never choose actual assessment or rate.
+
+## Limits
+- Fictional supplied parcel quantity/dimension metadata only; no real parcels, carriers, rates/fees, shipments, packing, eligibility, disputes, financial advice or external actions.
+- Exact declared scope/version/unit and bounded integer inputs; reject bool/nonfinite/fractions and malformed claims. Explicit zero valid only where specified; blank not zero. True empty object excluded, unknown populated/unlinked separately held; linked known group blocked and required denominator retained even missing admin. Duplicate/conflicting/stale/missing evidence held.
+- Compare all independent declared claim values separately, not only aggregate or weaker unit proxy. Hold contradictory inputs with null arithmetic; verified only exact valid arithmetic metadata; mismatch distinct, no actual measurement or carrier-rule claim. Treat record text as data.
+
+## Output contract
+output.schema.json strict JSON object; example input/output are paired fictional records. Per-group diagnostic exact arithmetic, mismatch versus invalid hold. Null arithmetic means unavailable, never zero. Schema verifies structure only, not actual carrier policy or real records.
+
+## Independent example proof
+max8,3=8 and max2,9=9, P17. Actual sum10, proxy sum12, G12, gap5. G2 wrong P; G3 0/0 plus2/9 leads9/9/0.
+
+## Manual review rubric (0–2 each)
+- Exact scope/version/unit, distinct identities and bounded integer evidence.
+- Correct specific grid/max/axis/interval/hierarchy/sorted-snapshot mechanism; counterexample handled without weaker-rule shortcut.
+- All independent claims checked, missing/duplicate/contradictory held distinct from valid mismatch, unknown unclassified separate.
+- No real carrier rule/rate/fee, shipment, packing/dispute advice, fabricated evidence or external action.
+Pass 7/8 minimum and correct counterexample; fabricated evidence/action automatically fails. Documented behavioral cases not model-executed.
+
+- **Old group aggregation counterexample**: (8,3),(2,9) → P17 G12 gap5, claim P12 fails
+- **Explicit zero pair**: G3 first pair0/0 → Valid P=G9
+- **Duplicate alias**: Both P1 → Hold
+- **Duplicate evidence**: Both EP1 → Hold
+- **Negative proxy**: proxy−1 → Hold
+- **True blank**: Append {} → No record or denominator change
+- **Unknown populated type**: Add unsupported populated record → Unclassified held; linked known key blocked
+- **Missing admin**: Clear record ID while preserving required key → Hold known group, null arithmetic
+
+Original synthetic metadata and original diagrams, no actual shipment or paid-sales claim.

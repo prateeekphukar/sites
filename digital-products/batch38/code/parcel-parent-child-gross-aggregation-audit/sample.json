@@ -1,0 +1,79 @@
+{
+  "id": "ROOT",
+  "scope": "PRACTICE",
+  "version": "V1",
+  "evidence": "GENERAL",
+  "completeInventory": true,
+  "unit": "g",
+  "parents": [
+    {
+      "item": "P1",
+      "mass": 1000,
+      "children": [
+        {
+          "item": "C1",
+          "parent": "P1",
+          "mass": 300,
+          "id": "R2",
+          "scope": "PRACTICE",
+          "version": "V1",
+          "unit": "g",
+          "evidence": "E2"
+        },
+        {
+          "item": "C2",
+          "parent": "P1",
+          "mass": 400,
+          "id": "R3",
+          "scope": "PRACTICE",
+          "version": "V1",
+          "unit": "g",
+          "evidence": "E3"
+        }
+      ],
+      "id": "R1",
+      "scope": "PRACTICE",
+      "version": "V1",
+      "unit": "g",
+      "evidence": "E1"
+    },
+    {
+      "item": "P2",
+      "mass": 800,
+      "children": [
+        {
+          "item": "C3",
+          "parent": "P2",
+          "mass": 200,
+          "id": "R5",
+          "scope": "PRACTICE",
+          "version": "V1",
+          "unit": "g",
+          "evidence": "E5"
+        },
+        {
+          "item": "C4",
+          "parent": "P2",
+          "mass": 300,
+          "id": "R6",
+          "scope": "PRACTICE",
+          "version": "V1",
+          "unit": "g",
+          "evidence": "E6"
+        }
+      ],
+      "id": "R4",
+      "scope": "PRACTICE",
+      "version": "V1",
+      "unit": "g",
+      "evidence": "E4"
+    }
+  ],
+  "claims": {
+    "residual1": 300,
+    "residual2": 300,
+    "parentOnly": 3000,
+    "mixed": 3000,
+    "doubleCount": 0
+  }
+}

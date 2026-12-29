@@ -1,0 +1,225 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "g",
+    "parents": 2,
+    "children_each": 2
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2",
+      "parents": [
+        "P1",
+        "P2"
+      ],
+      "children": {
+        "P1": [
+          "C1",
+          "C2"
+        ],
+        "P2": [
+          "C3",
+          "C4"
+        ]
+      }
+    },
+    {
+      "key": "G2",
+      "version": "V2",
+      "parents": [
+        "P1",
+        "P2"
+      ],
+      "children": {
+        "P1": [
+          "C1",
+          "C2"
+        ],
+        "P2": [
+          "C3",
+          "C4"
+        ]
+      }
+    },
+    {
+      "key": "G3",
+      "version": "V2",
+      "parents": [
+        "P1",
+        "P2"
+      ],
+      "children": {
+        "P1": [
+          "C1",
+          "C2"
+        ],
+        "P2": [
+          "C3",
+          "C4"
+        ]
+      }
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "g",
+      "parents": [
+        {
+          "alias": "P1",
+          "evidence": "EP1",
+          "gross": 1000,
+          "children": [
+            {
+              "alias": "C1",
+              "evidence": "EC1",
+              "mass": 300
+            },
+            {
+              "alias": "C2",
+              "evidence": "EC2",
+              "mass": 400
+            }
+          ]
+        },
+        {
+          "alias": "P2",
+          "evidence": "EP2",
+          "gross": 800,
+          "children": [
+            {
+              "alias": "C3",
+              "evidence": "EC3",
+              "mass": 200
+            },
+            {
+              "alias": "C4",
+              "evidence": "EC4",
+              "mass": 300
+            }
+          ]
+        }
+      ],
+      "claim": {
+        "residual1": 300,
+        "residual2": 300,
+        "parent_only": 1800,
+        "mixed_total": 3000,
+        "double_count": 1200
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "g",
+      "parents": [
+        {
+          "alias": "P1",
+          "evidence": "EP1B",
+          "gross": 1000,
+          "children": [
+            {
+              "alias": "C1",
+              "evidence": "EC1B",
+              "mass": 300
+            },
+            {
+              "alias": "C2",
+              "evidence": "EC2B",
+              "mass": 400
+            }
+          ]
+        },
+        {
+          "alias": "P2",
+          "evidence": "EP2B",
+          "gross": 800,
+          "children": [
+            {
+              "alias": "C3",
+              "evidence": "EC3B",
+              "mass": 200
+            },
+            {
+              "alias": "C4",
+              "evidence": "EC4B",
+              "mass": 300
+            }
+          ]
+        }
+      ],
+      "claim": {
+        "residual1": 300,
+        "residual2": 300,
+        "parent_only": 3000,
+        "mixed_total": 3000,
+        "double_count": 1200
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "g",
+      "parents": [
+        {
+          "alias": "P1",
+          "evidence": "EP1C",
+          "gross": 600,
+          "children": [
+            {
+              "alias": "C1",
+              "evidence": "EC1C",
+              "mass": 300
+            },
+            {
+              "alias": "C2",
+              "evidence": "EC2C",
+              "mass": 400
+            }
+          ]
+        },
+        {
+          "alias": "P2",
+          "evidence": "EP2C",
+          "gross": 800,
+          "children": [
+            {
+              "alias": "C3",
+              "evidence": "EC3C",
+              "mass": 200
+            },
+            {
+              "alias": "C4",
+              "evidence": "EC4C",
+              "mass": 300
+            }
+          ]
+        }
+      ],
+      "claim": {
+        "residual1": 300,
+        "residual2": 300,
+        "parent_only": 1800,
+        "mixed_total": 3000,
+        "double_count": 1200
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

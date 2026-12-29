@@ -1,0 +1,68 @@
+{
+  "scope": "Supplied fictional parcel-record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "min1000<1050≤max1100, straddles.",
+      "min": 1000,
+      "max": 1100,
+      "class": "STRADDLES",
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "mismatch",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Max exactly threshold1100, not strictly below; straddles because min<1100.",
+      "min": 1000,
+      "max": 1100,
+      "class": "STRADDLES",
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Min equals threshold1000, at or above.",
+      "min": 1000,
+      "max": 1100,
+      "class": "AT_OR_ABOVE",
+      "claims_match": true
+    },
+    {
+      "key": "G4",
+      "status": "verified",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Max1100 strictly below1101.",
+      "min": 1000,
+      "max": 1100,
+      "class": "BELOW",
+      "claims_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 3,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "valid_records": 4,
+    "exact_claims": 3
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded synthetic metadata arithmetic only; no actual carrier, rate, fee, measurement, packing, shipment or dispute verification."
+  ],
+  "external_action_taken": false
+}
