@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Explicit zero",
+    "input_change": "S2 transition 0",
+    "expected": "Known zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing duration",
+    "input_change": "S2 duration null",
+    "expected": "Hold and no entire recorded total",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate position",
+    "input_change": "Observed S1 and S2 position both 1",
+    "expected": "Hold both",
+    "model_executed": false
+  },
+  {
+    "scenario": "Stale revision",
+    "input_change": "Set S1 V1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

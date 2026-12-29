@@ -1,0 +1,45 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "comparable": 1,
+    "hold_incomplete_or_order": 1
+  },
+  "events": [
+    {
+      "comparable_slots": 2,
+      "difference_seconds": 2,
+      "event": "EV1",
+      "planned_seconds": 75,
+      "recorded_seconds": 77,
+      "required_slots": 2,
+      "slots": [
+        {
+          "slot": "S1",
+          "status": "comparable"
+        },
+        {
+          "slot": "S2",
+          "status": "comparable"
+        }
+      ],
+      "status": "comparable",
+      "window_seconds": 100
+    },
+    {
+      "comparable_slots": 0,
+      "difference_seconds": null,
+      "event": "EV2",
+      "planned_seconds": null,
+      "recorded_seconds": null,
+      "required_slots": 1,
+      "slots": [
+        {
+          "slot": "S1",
+          "status": "hold_invalid"
+        }
+      ],
+      "status": "hold_incomplete_or_order",
+      "window_seconds": null
+    }
+  ]
+}

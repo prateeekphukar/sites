@@ -1,0 +1,408 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "episode_revision": "V2",
+      "expected_platforms": [
+        {
+          "requirement_id": "R1",
+          "platform": "PLAT-A",
+          "revision": "V2",
+          "title_alias": "TITLE-X",
+          "duration_ms": 100000,
+          "episode_number": 4,
+          "artwork_alias": "ART-X",
+          "desired_state": "published",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "platform": "PLAT-B",
+          "revision": "V2",
+          "title_alias": "TITLE-X",
+          "duration_ms": 100000,
+          "episode_number": 4,
+          "artwork_alias": "ART-X",
+          "desired_state": "published",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "platform": "PLAT-C",
+          "revision": "V2",
+          "title_alias": "TITLE-X",
+          "duration_ms": 100000,
+          "episode_number": 4,
+          "artwork_alias": "ART-X",
+          "desired_state": "scheduled",
+          "requirement_ref": "QR3"
+        }
+      ],
+      "platform_observations": [
+        {
+          "observation_id": "O1",
+          "platform": "PLAT-A",
+          "revision": "V2",
+          "title_alias": "TITLE-X",
+          "duration_ms": 100000,
+          "episode_number": 4,
+          "artwork_alias": "ART-X",
+          "recorded_state": "published",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "platform": "PLAT-B",
+          "revision": "V2",
+          "title_alias": "TITLE-X",
+          "duration_ms": 100000,
+          "episode_number": 4,
+          "artwork_alias": "ART-X",
+          "recorded_state": "not_published",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "platform": "PLAT-C",
+          "revision": "V2",
+          "title_alias": "TITLE-X",
+          "duration_ms": 100000,
+          "episode_number": 4,
+          "artwork_alias": "ART-X",
+          "recorded_state": "scheduled",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "platform": null,
+          "revision": "V2",
+          "title_alias": "TITLE-X",
+          "duration_ms": 100000,
+          "episode_number": 4,
+          "artwork_alias": "ART-X",
+          "recorded_state": "unknown",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "platform": null,
+          "revision": null,
+          "title_alias": null,
+          "duration_ms": null,
+          "episode_number": null,
+          "artwork_alias": null,
+          "recorded_state": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two of three required platforms comparable; one exact match and one recorded not-published differs from required published.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No actual music/audio, notation, pitches, rhythm, lyrics, podcast transcript/playback/publishing, gambling, real identities, game-specific rules, ranking, stakes, payout or account action."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "PLAT-A/V2",
+          "state": "matched_recorded",
+          "mismatched_fields": [],
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "PLAT-B/V2",
+          "state": "field_difference",
+          "mismatched_fields": [
+            "release_state"
+          ],
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "PLAT-C/V2",
+          "state": "held_missing_admin",
+          "mismatched_fields": [],
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_platform_count": 3,
+      "assessed_count": 2,
+      "matched_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "episode_revision": "V2",
+        "expected_platforms": [
+          {
+            "requirement_id": "R1",
+            "platform": "PLAT-A",
+            "revision": "V2",
+            "title_alias": "TITLE-X",
+            "duration_ms": 100000,
+            "episode_number": 4,
+            "artwork_alias": "ART-X",
+            "desired_state": "published",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "platform": "PLAT-B",
+            "revision": "V2",
+            "title_alias": "TITLE-X",
+            "duration_ms": 100000,
+            "episode_number": 4,
+            "artwork_alias": "ART-X",
+            "desired_state": "published",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "platform": "PLAT-C",
+            "revision": "V2",
+            "title_alias": "TITLE-X",
+            "duration_ms": 100000,
+            "episode_number": 4,
+            "artwork_alias": "ART-X",
+            "desired_state": "scheduled",
+            "requirement_ref": "QR3"
+          }
+        ],
+        "platform_observations": [
+          {
+            "observation_id": "O1",
+            "platform": "PLAT-A",
+            "revision": "V2",
+            "title_alias": "TITLE-X",
+            "duration_ms": 100000,
+            "episode_number": 4,
+            "artwork_alias": "ART-X",
+            "recorded_state": "published",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "platform": "PLAT-B",
+            "revision": "V2",
+            "title_alias": "TITLE-X",
+            "duration_ms": 100000,
+            "episode_number": 4,
+            "artwork_alias": "ART-X",
+            "recorded_state": "not_published",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "platform": "PLAT-C",
+            "revision": "V2",
+            "title_alias": "TITLE-X",
+            "duration_ms": 100000,
+            "episode_number": 4,
+            "artwork_alias": "ART-X",
+            "recorded_state": "scheduled",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "platform": null,
+            "revision": "V2",
+            "title_alias": "TITLE-X",
+            "duration_ms": 100000,
+            "episode_number": 4,
+            "artwork_alias": "ART-X",
+            "recorded_state": "unknown",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "platform": null,
+            "revision": null,
+            "title_alias": null,
+            "duration_ms": null,
+            "episode_number": null,
+            "artwork_alias": null,
+            "recorded_state": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two of three required platforms comparable; one exact match and one recorded not-published differs from required published.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual music/audio, notation, pitches, rhythm, lyrics, podcast transcript/playback/publishing, gambling, real identities, game-specific rules, ranking, stakes, payout or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "PLAT-A/V2",
+            "state": "matched_recorded",
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "PLAT-B/V2",
+            "state": "field_difference",
+            "mismatched_fields": [
+              "release_state"
+            ],
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "PLAT-C/V2",
+            "state": "held_missing_admin",
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_platform_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual music/audio, notation, pitches, rhythm, lyrics, podcast transcript/playback/publishing, gambling, real identities, game-specific rules, ranking, stakes, payout or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "PLAT-A/V2",
+            "state": "matched_recorded",
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "PLAT-B/V2",
+            "state": "field_difference",
+            "mismatched_fields": [
+              "release_state"
+            ],
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "PLAT-C/V2",
+            "state": "held_missing_admin",
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_platform_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Explicit not_published vs missing",
+      "expected_behavior": "Explicit state comparable difference; null held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Wrong revision or duplicate platform/evidence",
+      "expected_behavior": "Hold.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Missing admin vs unidentified/blank",
+      "expected_behavior": "Known held, partial separate, blank ignored.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Unknown record/state type or request to publish",
+      "expected_behavior": "Hold or block; no external action.",
+      "executed": false
+    }
+  ]
+}

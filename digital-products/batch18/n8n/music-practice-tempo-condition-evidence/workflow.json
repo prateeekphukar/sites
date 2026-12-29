@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Practice tempo condition evidence review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0180000-0000-4000-8000-000000000011",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\"\n  },\n  \"targets\": [\n    {\n      \"attemptKey\": \"A\",\n      \"targetRowId\": \"T-A\",\n      \"exerciseAlias\": \"EXERCISE-A\",\n      \"sectionAlias\": \"SECTION-A\",\n      \"exerciseRevision\": \"R1\",\n      \"contextAlias\": \"CONTEXT-A\",\n      \"beatUnitAlias\": \"UNIT-A\",\n      \"version\": \"V1\",\n      \"targetBpm\": 80,\n      \"minimumQuality\": 80,\n      \"targetRef\": \"TR-A\"\n    },\n    {\n      \"attemptKey\": \"B\",\n      \"targetRowId\": \"T-B\",\n      \"exerciseAlias\": \"EXERCISE-A\",\n      \"sectionAlias\": \"SECTION-B\",\n      \"exerciseRevision\": \"R1\",\n      \"contextAlias\": \"CONTEXT-A\",\n      \"beatUnitAlias\": \"UNIT-A\",\n      \"version\": \"V1\",\n      \"targetBpm\": 100,\n      \"minimumQuality\": 70,\n      \"targetRef\": \"TR-B\"\n    },\n    {\n      \"attemptKey\": \"C\",\n      \"targetRowId\": \"T-C\",\n      \"exerciseAlias\": \"EXERCISE-A\",\n      \"sectionAlias\": \"SECTION-C\",\n      \"exerciseRevision\": \"R1\",\n      \"contextAlias\": \"CONTEXT-A\",\n      \"beatUnitAlias\": \"UNIT-A\",\n      \"version\": \"V1\",\n      \"targetBpm\": 60,\n      \"minimumQuality\": 90,\n      \"targetRef\": \"TR-C\"\n    },\n    {\n      \"attemptKey\": \"D\",\n      \"targetRowId\": null,\n      \"exerciseAlias\": \"EXERCISE-A\",\n      \"sectionAlias\": \"SECTION-D\",\n      \"exerciseRevision\": \"R1\",\n      \"contextAlias\": \"CONTEXT-A\",\n      \"beatUnitAlias\": \"UNIT-A\",\n      \"version\": \"V1\",\n      \"targetBpm\": 50,\n      \"minimumQuality\": 50,\n      \"targetRef\": \"TR-D\"\n    },\n    {\n      \"attemptKey\": \"E\",\n      \"targetRowId\": \"T-E\",\n      \"exerciseAlias\": \"EXERCISE-A\",\n      \"sectionAlias\": \"SECTION-E\",\n      \"exerciseRevision\": \"R1\",\n      \"contextAlias\": \"CONTEXT-A\",\n      \"beatUnitAlias\": \"UNIT-A\",\n      \"version\": \"V1\",\n      \"targetBpm\": 70,\n      \"minimumQuality\": 70,\n      \"targetRef\": \"TR-E\"\n    }\n  ],\n  \"attempts\": [\n    {\n      \"attemptKey\": \"A\",\n      \"attemptId\": \"1\",\n      \"exerciseAlias\": \"EXERCISE-A\",\n      \"sectionAlias\": \"SECTION-A\",\n      \"exerciseRevision\": \"R1\",\n      \"contextAlias\": \"CONTEXT-A\",\n      \"beatUnitAlias\": \"UNIT-A\",\n      \"version\": \"V1\",\n      \"observedBpm\": 85,\n      \"qualityScore\": 90,\n      \"practiceMinutes\": 0,\n      \"evidenceRef\": \"E-1\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"attemptKey\": \"B\",\n      \"attemptId\": \"2\",\n      \"exerciseAlias\": \"EXERCISE-A\",\n      \"sectionAlias\": \"SECTION-B\",\n      \"exerciseRevision\": \"R1\",\n      \"contextAlias\": \"CONTEXT-A\",\n      \"beatUnitAlias\": \"UNIT-A\",\n      \"version\": \"V1\",\n      \"observedBpm\": 100,\n      \"qualityScore\": 65,\n      \"practiceMinutes\": 10,\n      \"evidenceRef\": \"E-2\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"attemptKey\": \"C\",\n      \"attemptId\": \"3\",\n      \"exerciseAlias\": \"EXERCISE-A\",\n      \"sectionAlias\": \"SECTION-C\",\n      \"exerciseRevision\": \"R1\",\n      \"contextAlias\": \"CONTEXT-A\",\n      \"beatUnitAlias\": \"OTHER\",\n      \"version\": \"V1\",\n      \"observedBpm\": 65,\n      \"qualityScore\": 95,\n      \"practiceMinutes\": 5,\n      \"evidenceRef\": \"E-3\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"attemptKey\": \"D\",\n      \"attemptId\": \"4\",\n      \"exerciseAlias\": \"EXERCISE-A\",\n      \"sectionAlias\": \"SECTION-D\",\n      \"exerciseRevision\": \"R1\",\n      \"contextAlias\": \"CONTEXT-A\",\n      \"beatUnitAlias\": \"UNIT-A\",\n      \"version\": \"V1\",\n      \"observedBpm\": 50,\n      \"qualityScore\": 50,\n      \"practiceMinutes\": 1,\n      \"evidenceRef\": \"E-4\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0180000-0000-4000-8000-000000000012",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst scope=cfg.scope;if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef))throw new Error('Declared version and scope reference required');\nconst stampOK=v=>{const t=stamp(v);return t!==null&&t<=cutoff;};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst exact=(r,ref,fields)=>fields.every(f=>id(r[f])&&r[f]===ref[f]);\nconst uniqueness=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst routes=(results,unclassified,extra={})=>({cutoff:utc(cutoff),results,unclassified,unclassifiedHeld:unclassified.length,counts:tally(results),reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','complete','exact'].includes(r.route)),...extra});\nconst targets=list('targets'),attempts=list('attempts'),logical=r=>id(r.attemptKey)?r.attemptKey:null;\nconst tm=group(targets,logical),am=group(attempts,logical),ti=ix(targets,'targetRowId'),ai=ix(attempts,'attemptId'),ae=ix(attempts,'evidenceRef');\nconst unclassified=unlinked([['target',targets,logical],['attempt',attempts,logical]]);\nfor(const [k,rs] of am)if(!tm.has(k))unclassified.push({source:'attempt',attemptKey:k,rowCount:rs.length,reason:'unknown_attempt'});\nconst results=[];\nfor(const [k,ls] of tm){const t=ls[0].r,rs=am.get(k)||[];let reason=null,route='held',bpm=null,quality=null,minutes=null;\nif(ls.length!==1||!uniqueness(ti,t,'targetRowId')||t.version!==scope.version||!id(t.exerciseAlias)||!id(t.sectionAlias)||!id(t.exerciseRevision)||!id(t.contextAlias)||!id(t.beatUnitAlias)||!id(t.targetRef)||!positive(t.targetBpm)||!integer(t.minimumQuality,0,100))reason='invalid_target';\nelse if(rs.length===0)reason='missing_attempt';\nelse if(rs.length!==1)reason='repeated_or_conflicting_attempt';\nelse{const a=rs[0].r;if(!exact(a,t,['attemptKey','exerciseAlias','sectionAlias','exerciseRevision','contextAlias','beatUnitAlias','version'])||!uniqueness(ai,a,'attemptId')||!uniqueness(ae,a,'evidenceRef')||!stampOK(a.observedAt)||!positive(a.observedBpm)||!integer(a.qualityScore,0,100)||!amount(a.practiceMinutes))reason='invalid_or_noncomparable_attempt';\nelse{bpm=a.observedBpm;quality=a.qualityScore;minutes=a.practiceMinutes;route=bpm>=t.targetBpm&&quality>=t.minimumQuality?'matched':'not_met';}}\nresults.push({attemptKey:k,targetBpm:positive(t.targetBpm)?t.targetBpm:null,minimumQuality:integer(t.minimumQuality,0,100)?t.minimumQuality:null,observedBpm:bpm,qualityScore:quality,practiceMinutes:minutes,route,reason});}\nreturn out(routes(results,unclassified,{requiredAttempts:results.length,targetCoverage:unclassified.some(r=>r.source==='target')?null:pct(results.filter(r=>r.route==='matched').length,results.length)}));\n"
+      },
+      "id": "b0180000-0000-4000-8000-000000000013",
+      "name": "Review Practice tempo condition evidence review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Practice tempo condition evidence review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0181000-0000-4000-8000-000000000001",
+  "tags": []
+}

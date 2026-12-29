@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "event_revision": "V1",
+      "window_s": 360,
+      "planned_slots": [
+        {
+          "slot_id": "S1",
+          "slot": "SLOT-A",
+          "revision": "V1",
+          "position": 1,
+          "duration_s": 180,
+          "transition_s": 20,
+          "plan_ref": "PR1"
+        },
+        {
+          "slot_id": "S2",
+          "slot": "SLOT-B",
+          "revision": "V1",
+          "position": 2,
+          "duration_s": 120,
+          "transition_s": 0,
+          "plan_ref": "PR2"
+        },
+        {
+          "slot_id": "S3",
+          "slot": "SLOT-C",
+          "revision": "V1",
+          "position": 3,
+          "duration_s": 0,
+          "transition_s": 10,
+          "plan_ref": "PR3"
+        }
+      ],
+      "observed_slots": [
+        {
+          "observation_id": "O1",
+          "slot": "SLOT-A",
+          "revision": "V1",
+          "position": 1,
+          "duration_s": 190,
+          "transition_s": 20,
+          "evidence_ref": "OR1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "slot": "SLOT-B",
+          "revision": "V1",
+          "position": 2,
+          "duration_s": 110,
+          "transition_s": 0,
+          "evidence_ref": "OR2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "slot": "SLOT-C",
+          "revision": "V1",
+          "position": 3,
+          "duration_s": 0,
+          "transition_s": 10,
+          "evidence_ref": "OR3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "slot": null,
+          "revision": "V1",
+          "position": 4,
+          "duration_s": 0,
+          "transition_s": 0,
+          "evidence_ref": "OR4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "slot": null,
+          "revision": null,
+          "position": null,
+          "duration_s": null,
+          "transition_s": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "All three known slot keys individually comparable; one unidentified observation means whole event completeness remains unresolved.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No actual music/audio, notation, pitches, rhythm, lyrics, podcast transcript/playback/publishing, gambling, real identities, game-specific rules, ranking, stakes, payout or account action."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "SLOT-A/V1",
+          "state": "comparable_recorded",
+          "planned_total_s": 200,
+          "observed_total_s": 210,
+          "difference_s": 10,
+          "evidence_refs": [
+            "PR1",
+            "OR1"
+          ]
+        },
+        {
+          "key": "SLOT-B/V1",
+          "state": "comparable_recorded",
+          "planned_total_s": 120,
+          "observed_total_s": 110,
+          "difference_s": -10,
+          "evidence_refs": [
+            "PR2",
+            "OR2"
+          ]
+        },
+        {
+          "key": "SLOT-C/V1",
+          "state": "comparable_recorded",
+          "planned_total_s": 10,
+          "observed_total_s": 10,
+          "difference_s": 0,
+          "evidence_refs": [
+            "PR3",
+            "OR3"
+          ]
+        }
+      ],
+      "held_count": 0,
+      "unidentified_partial_rows": 1,
+      "known_slot_count": 3,
+      "comparable_count": 3,
+      "planned_all_s": null,
+      "observed_all_s": null,
+      "difference_all_s": null,
+      "window_s": 360,
+      "observed_window_remaining_s": null
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "event_revision": "V1",
+        "window_s": 360,
+        "planned_slots": [
+          {
+            "slot_id": "S1",
+            "slot": "SLOT-A",
+            "revision": "V1",
+            "position": 1,
+            "duration_s": 180,
+            "transition_s": 20,
+            "plan_ref": "PR1"
+          },
+          {
+            "slot_id": "S2",
+            "slot": "SLOT-B",
+            "revision": "V1",
+            "position": 2,
+            "duration_s": 120,
+            "transition_s": 0,
+            "plan_ref": "PR2"
+          },
+          {
+            "slot_id": "S3",
+            "slot": "SLOT-C",
+            "revision": "V1",
+            "position": 3,
+            "duration_s": 0,
+            "transition_s": 10,
+            "plan_ref": "PR3"
+          }
+        ],
+        "observed_slots": [
+          {
+            "observation_id": "O1",
+            "slot": "SLOT-A",
+            "revision": "V1",
+            "position": 1,
+            "duration_s": 190,
+            "transition_s": 20,
+            "evidence_ref": "OR1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "slot": "SLOT-B",
+            "revision": "V1",
+            "position": 2,
+            "duration_s": 110,
+            "transition_s": 0,
+            "evidence_ref": "OR2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "slot": "SLOT-C",
+            "revision": "V1",
+            "position": 3,
+            "duration_s": 0,
+            "transition_s": 10,
+            "evidence_ref": "OR3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "slot": null,
+            "revision": "V1",
+            "position": 4,
+            "duration_s": 0,
+            "transition_s": 0,
+            "evidence_ref": "OR4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "slot": null,
+            "revision": null,
+            "position": null,
+            "duration_s": null,
+            "transition_s": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "All three known slot keys individually comparable; one unidentified observation means whole event completeness remains unresolved.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual music/audio, notation, pitches, rhythm, lyrics, podcast transcript/playback/publishing, gambling, real identities, game-specific rules, ranking, stakes, payout or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "SLOT-A/V1",
+            "state": "comparable_recorded",
+            "planned_total_s": 200,
+            "observed_total_s": 210,
+            "difference_s": 10,
+            "evidence_refs": [
+              "PR1",
+              "OR1"
+            ]
+          },
+          {
+            "key": "SLOT-B/V1",
+            "state": "comparable_recorded",
+            "planned_total_s": 120,
+            "observed_total_s": 110,
+            "difference_s": -10,
+            "evidence_refs": [
+              "PR2",
+              "OR2"
+            ]
+          },
+          {
+            "key": "SLOT-C/V1",
+            "state": "comparable_recorded",
+            "planned_total_s": 10,
+            "observed_total_s": 10,
+            "difference_s": 0,
+            "evidence_refs": [
+              "PR3",
+              "OR3"
+            ]
+          }
+        ],
+        "held_count": 0,
+        "unidentified_partial_rows": 1,
+        "known_slot_count": 3,
+        "comparable_count": 3,
+        "planned_all_s": null,
+        "observed_all_s": null,
+        "difference_all_s": null,
+        "window_s": 360,
+        "observed_window_remaining_s": null
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual music/audio, notation, pitches, rhythm, lyrics, podcast transcript/playback/publishing, gambling, real identities, game-specific rules, ranking, stakes, payout or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "SLOT-A/V1",
+            "state": "comparable_recorded",
+            "planned_total_s": 200,
+            "observed_total_s": 210,
+            "difference_s": 10,
+            "evidence_refs": [
+              "PR1",
+              "OR1"
+            ]
+          },
+          {
+            "key": "SLOT-B/V1",
+            "state": "comparable_recorded",
+            "planned_total_s": 120,
+            "observed_total_s": 110,
+            "difference_s": -10,
+            "evidence_refs": [
+              "PR2",
+              "OR2"
+            ]
+          },
+          {
+            "key": "SLOT-C/V1",
+            "state": "comparable_recorded",
+            "planned_total_s": 10,
+            "observed_total_s": 10,
+            "difference_s": 0,
+            "evidence_refs": [
+              "PR3",
+              "OR3"
+            ]
+          }
+        ],
+        "held_count": 0,
+        "unidentified_partial_rows": 1,
+        "known_slot_count": 3,
+        "comparable_count": 3,
+        "planned_all_s": null,
+        "observed_all_s": null,
+        "difference_all_s": null,
+        "window_s": 360,
+        "observed_window_remaining_s": null
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Zero duration/transition",
+      "expected_behavior": "Valid explicit zero; missing holds.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Duplicate or incorrect position/slot",
+      "expected_behavior": "Hold and whole totals null.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Extra or unidentified observation",
+      "expected_behavior": "Keep separate; suppress whole total.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "All complete with window 360",
+      "expected_behavior": "Totals 330 and 330, window remaining 30.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "scope": {
+    "event": "EVENT-SYN",
+    "version": "V2",
+    "inventory_complete": true,
+    "window_seconds": 420
+  },
+  "expected": [
+    {
+      "key": "S1",
+      "event": "EVENT-SYN",
+      "version": "V2",
+      "position": 1,
+      "duration_seconds": 120,
+      "transition_seconds": 15
+    },
+    {
+      "key": "S2",
+      "event": "EVENT-SYN",
+      "version": "V2",
+      "position": 2,
+      "duration_seconds": 90,
+      "transition_seconds": 0
+    },
+    {
+      "key": "S3",
+      "event": "EVENT-SYN",
+      "version": "V2",
+      "position": 3,
+      "duration_seconds": 100,
+      "transition_seconds": 10
+    },
+    {
+      "key": "S4",
+      "event": "EVENT-SYN",
+      "version": "V2",
+      "position": 4,
+      "duration_seconds": 80,
+      "transition_seconds": 0
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "S1",
+      "id": "O1",
+      "ref": "E1",
+      "event": "EVENT-SYN",
+      "version": "V2",
+      "position": 1,
+      "duration_seconds": 122,
+      "transition_seconds": 15
+    },
+    {
+      "type": "observation",
+      "key": "S2",
+      "id": "O2",
+      "ref": "E2",
+      "event": "EVENT-SYN",
+      "version": "V2",
+      "position": 2,
+      "duration_seconds": 90,
+      "transition_seconds": 0
+    },
+    {
+      "type": "observation",
+      "key": "S3",
+      "id": "",
+      "ref": "E3",
+      "event": "EVENT-SYN",
+      "version": "V2",
+      "position": 3,
+      "duration_seconds": 100,
+      "transition_seconds": 10
+    },
+    {
+      "type": "unknown",
+      "key": "",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

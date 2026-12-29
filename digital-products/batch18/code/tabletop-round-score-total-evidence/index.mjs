@@ -1,0 +1,10 @@
+import {object,records,alias,recordType,logical,keyOf,groups,duplicateSet,heldCount,int,pct} from '../common.mjs';
+export function run(input){
+ const x=object(input),session=alias(x.session),game=alias(x.game),version=alias(x.version),participant=alias(x.participant),reported=int(x.reportedTotal,-1e12,1e12,'reported total'),expected=records(x.expected,'expected'),scores=records(x.scores,'scores'),eg=groups(expected.filter(r=>logical(r,['round'])),r=>r.round),sg=groups(scores.filter(r=>logical(r,['round'])),r=>r.round),ei=duplicateSet(expected,r=>r.id),si=duplicateSet(scores,r=>r.id),se=duplicateSet(scores,r=>r.evidence),rows=[];
+ const unidentified=[...expected.filter(r=>!logical(r,['round'])).map(r=>({type:'expected',id:r.id??null})),...scores.filter(r=>!logical(r,['round'])).map(r=>({type:'score',id:r.id??null}))];
+ const scope=r=>r.session===session&&r.game===game&&r.version===version&&r.participant===participant;
+ for(const [round,es] of eg){const e=es[0];let reason=null,points=null;try{recordType(e,'expected');if(es.length!==1||ei.has(alias(e.id)))throw Error('duplicate expected round');if(!scope(e))throw Error('wrong expected scope');const ss=sg.get(round)||[];if(ss.length!==1)throw Error(ss.length?'duplicate/conflicting score':'missing score');const s=ss[0];recordType(s,'score');if(si.has(alias(s.id))||se.has(alias(s.evidence)))throw Error('duplicate score ID/evidence');if(!scope(s))throw Error('wrong score scope');points=int(s.points,-1e12,1e12,'recorded points')
+ }catch(err){reason=err.message}rows.push({round,points,status:reason?'held':'verified',reason})}
+ const extras=[...sg.keys()].filter(k=>!eg.has(k)),verified=rows.filter(r=>r.status==='verified').length,complete=rows.length>0&&verified===rows.length&&!unidentified.length&&!extras.length,total=complete?rows.reduce((n,r)=>n+r.points,0):null,difference=complete?total-reported:null;
+ return {session,game,version,participant,reportedTotal:reported,required:rows.length,verified,coveragePct:pct(verified,rows.length),total,difference,rows,unidentified,extras,unclassifiedHeld:unidentified.length+extras.length,status:complete&&difference===0?'reconciled':'held'};
+}

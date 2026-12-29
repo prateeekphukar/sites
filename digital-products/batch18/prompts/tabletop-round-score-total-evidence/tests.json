@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Explicit zero",
+    "input_change": "K1 R2=0",
+    "expected": "Valid complete",
+    "model_executed": false
+  },
+  {
+    "scenario": "Negative points",
+    "input_change": "K2 R2=-1",
+    "expected": "Signed arithmetic valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Extra round",
+    "input_change": "Add R3 to K1",
+    "expected": "Hold K1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "K4 R2 known missing id",
+    "expected": "Hold entire K4",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

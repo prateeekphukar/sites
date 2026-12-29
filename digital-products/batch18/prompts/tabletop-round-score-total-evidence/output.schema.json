@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "hold",
+              "gap",
+              "overlap",
+              "mismatch"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_round_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reported_total": {
+            "type": "integer"
+          },
+          "recorded_sum": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "difference": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "status",
+          "refs",
+          "reason",
+          "required_round_count",
+          "reported_total",
+          "recorded_sum",
+          "difference"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "logical_keys": {
+          "type": "integer"
+        },
+        "verified": {
+          "type": "integer"
+        },
+        "held_or_exception": {
+          "type": "integer"
+        },
+        "unclassified": {
+          "type": "integer"
+        },
+        "complete_subjects": {
+          "type": "integer"
+        },
+        "exact_matches": {
+          "type": "integer"
+        },
+        "mismatches": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "logical_keys",
+        "verified",
+        "held_or_exception",
+        "unclassified",
+        "complete_subjects",
+        "exact_matches",
+        "mismatches"
+      ],
+      "additionalProperties": false
+    },
+    "unmatched_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "results",
+    "metrics",
+    "unmatched_evidence_refs",
+    "limitations",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

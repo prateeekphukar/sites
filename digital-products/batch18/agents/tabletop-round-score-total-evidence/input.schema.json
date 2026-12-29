@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tabletop Round Score Total Evidence Input",
+  "type": "object",
+  "properties": {
+    "non_gambling": {
+      "type": "boolean"
+    },
+    "declared_totals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "total_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "session": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "game": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "participant": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "declared_total": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "total_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "total_id",
+          "session",
+          "game",
+          "revision",
+          "participant",
+          "declared_total",
+          "total_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "expected_rounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "session": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "game": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "participant": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "round": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "requirement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "requirement_id",
+          "session",
+          "game",
+          "revision",
+          "participant",
+          "round",
+          "requirement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "score_observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "score_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "session": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "game": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "participant": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "round": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "points": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "score_id",
+          "session",
+          "game",
+          "revision",
+          "participant",
+          "round",
+          "points",
+          "evidence_ref",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "non_gambling",
+    "declared_totals",
+    "expected_rounds",
+    "score_observations"
+  ],
+  "additionalProperties": false
+}

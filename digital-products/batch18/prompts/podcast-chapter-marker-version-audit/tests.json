@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Explicit first zero",
+    "input_change": "C1=0",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Equal starts",
+    "input_change": "C3 start=30000",
+    "expected": "Not increasing, mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Outside bound",
+    "input_change": "C2 start=100000",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing preceding marker",
+    "input_change": "Remove C2",
+    "expected": "C3 adjacency unknown and held",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

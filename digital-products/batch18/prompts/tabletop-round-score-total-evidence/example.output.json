@@ -1,0 +1,72 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "K1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "4 + explicit 0 equals reported 4",
+      "required_round_count": 2,
+      "reported_total": 4,
+      "recorded_sum": 4,
+      "difference": 0
+    },
+    {
+      "key": "K2",
+      "status": "mismatch",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "6 + (-1)=5 vs declared 3; difference +2",
+      "required_round_count": 2,
+      "reported_total": 3,
+      "recorded_sum": 5,
+      "difference": 2
+    },
+    {
+      "key": "K3",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Second required round absent; no sum/difference",
+      "required_round_count": 2,
+      "reported_total": 5,
+      "recorded_sum": null,
+      "difference": null
+    },
+    {
+      "key": "K4",
+      "status": "hold",
+      "refs": [
+        "E6",
+        "E7"
+      ],
+      "reason": "Second round known key has missing admin ID",
+      "required_round_count": 2,
+      "reported_total": 0,
+      "recorded_sum": null,
+      "difference": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "complete_subjects": 2,
+    "exact_matches": 1,
+    "mismatches": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

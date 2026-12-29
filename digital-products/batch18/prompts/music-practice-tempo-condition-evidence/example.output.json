@@ -1,0 +1,86 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "A1",
+      "status": "verified",
+      "refs": [
+        "REF1"
+      ],
+      "reason": "Same conditions, 85>=80 and 95>=90",
+      "comparable": true,
+      "target_bpm": 80,
+      "observed_bpm": 85,
+      "quality": 95,
+      "minutes": 15
+    },
+    {
+      "key": "A2",
+      "status": "mismatch",
+      "refs": [
+        "REF2"
+      ],
+      "reason": "Tempo not met; quality met",
+      "comparable": true,
+      "target_bpm": 80,
+      "observed_bpm": 75,
+      "quality": 95,
+      "minutes": 10
+    },
+    {
+      "key": "A3",
+      "status": "mismatch",
+      "refs": [
+        "REF3"
+      ],
+      "reason": "Quality below threshold; explicit zero minutes retained",
+      "comparable": true,
+      "target_bpm": 80,
+      "observed_bpm": 80,
+      "quality": 89,
+      "minutes": 0
+    },
+    {
+      "key": "A4",
+      "status": "hold",
+      "refs": [
+        "REF4"
+      ],
+      "reason": "Missing observation admin ID",
+      "comparable": false,
+      "target_bpm": 80,
+      "observed_bpm": null,
+      "quality": null,
+      "minutes": null
+    },
+    {
+      "key": "A5",
+      "status": "hold",
+      "refs": [
+        "REF5"
+      ],
+      "reason": "Wrong beat unit and minutes absent",
+      "comparable": false,
+      "target_bpm": 80,
+      "observed_bpm": null,
+      "quality": null,
+      "minutes": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 5,
+    "verified": 1,
+    "held_or_exception": 4,
+    "unclassified": 1,
+    "comparable_attempts": 3,
+    "target_met": 1,
+    "target_not_met": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

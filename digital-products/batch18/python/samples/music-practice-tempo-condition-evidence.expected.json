@@ -1,0 +1,73 @@
+{
+  "all_aligned": false,
+  "attempts": [
+    {
+      "attempt_id": "A1",
+      "bpm_recorded": 80,
+      "context": "CTX1",
+      "exercise": "EX1",
+      "minutes_recorded": 0,
+      "quality_recorded": 70,
+      "section": "SEC1",
+      "status": "target_met"
+    },
+    {
+      "attempt_id": "A2",
+      "bpm_recorded": 90,
+      "context": "CTX1",
+      "exercise": "EX1",
+      "minutes_recorded": 5,
+      "quality_recorded": 50,
+      "section": "SEC1",
+      "status": "target_not_met"
+    },
+    {
+      "attempt_id": "A3",
+      "bpm_recorded": null,
+      "context": "CTX1",
+      "exercise": "EX1",
+      "minutes_recorded": null,
+      "quality_recorded": null,
+      "section": "SEC1",
+      "status": "hold_invalid_attempt"
+    },
+    {
+      "attempt_id": "A4",
+      "bpm_recorded": null,
+      "context": "CTX1",
+      "exercise": "EX2",
+      "minutes_recorded": null,
+      "quality_recorded": null,
+      "section": "SEC1",
+      "status": "hold_condition"
+    }
+  ],
+  "conditions": [
+    {
+      "context": "CTX1",
+      "exercise": "EX1",
+      "section": "SEC1",
+      "status": "attempt_records_present"
+    },
+    {
+      "context": "CTX1",
+      "exercise": "EX2",
+      "section": "SEC1",
+      "status": "hold_condition"
+    },
+    {
+      "context": "CTX1",
+      "exercise": "EX3",
+      "section": "SEC1",
+      "status": "missing_attempt"
+    }
+  ],
+  "counts": {
+    "attempt_records_present": 1,
+    "hold_condition": 2,
+    "hold_invalid_attempt": 1,
+    "missing_attempt": 1,
+    "target_met": 1,
+    "target_not_met": 1
+  }
+}

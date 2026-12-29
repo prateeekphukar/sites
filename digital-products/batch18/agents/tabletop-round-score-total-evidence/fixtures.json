@@ -1,0 +1,466 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "non_gambling": true,
+      "declared_totals": [
+        {
+          "total_id": "T1",
+          "session": "SES-A",
+          "game": "GAME-A",
+          "revision": "V1",
+          "participant": "P-A",
+          "declared_total": 3,
+          "total_ref": "TR1"
+        },
+        {
+          "total_id": "T2",
+          "session": "SES-A",
+          "game": "GAME-A",
+          "revision": "V1",
+          "participant": "P-B",
+          "declared_total": 3,
+          "total_ref": "TR2"
+        }
+      ],
+      "expected_rounds": [
+        {
+          "requirement_id": "Q1",
+          "session": "SES-A",
+          "game": "GAME-A",
+          "revision": "V1",
+          "participant": "P-A",
+          "round": "ROUND-A",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "Q2",
+          "session": "SES-A",
+          "game": "GAME-A",
+          "revision": "V1",
+          "participant": "P-A",
+          "round": "ROUND-B",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": "Q3",
+          "session": "SES-A",
+          "game": "GAME-A",
+          "revision": "V1",
+          "participant": "P-A",
+          "round": "ROUND-C",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": null,
+          "session": "SES-A",
+          "game": "GAME-A",
+          "revision": "V1",
+          "participant": "P-B",
+          "round": "ROUND-A",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "score_observations": [
+        {
+          "score_id": "S1",
+          "session": "SES-A",
+          "game": "GAME-A",
+          "revision": "V1",
+          "participant": "P-A",
+          "round": "ROUND-A",
+          "points": 5,
+          "evidence_ref": "ER1",
+          "record_type": "score"
+        },
+        {
+          "score_id": "S2",
+          "session": "SES-A",
+          "game": "GAME-A",
+          "revision": "V1",
+          "participant": "P-A",
+          "round": "ROUND-B",
+          "points": -2,
+          "evidence_ref": "ER2",
+          "record_type": "score"
+        },
+        {
+          "score_id": "S3",
+          "session": "SES-A",
+          "game": "GAME-A",
+          "revision": "V1",
+          "participant": "P-A",
+          "round": "ROUND-C",
+          "points": 0,
+          "evidence_ref": "ER3",
+          "record_type": "score"
+        },
+        {
+          "score_id": "S4",
+          "session": "SES-A",
+          "game": "GAME-A",
+          "revision": "V1",
+          "participant": "P-B",
+          "round": "ROUND-A",
+          "points": 3,
+          "evidence_ref": "ER4",
+          "record_type": "score"
+        },
+        {
+          "score_id": "S5",
+          "session": "SES-A",
+          "game": "GAME-A",
+          "revision": "V1",
+          "participant": "P-B",
+          "round": null,
+          "points": 0,
+          "evidence_ref": "ER5",
+          "record_type": "score"
+        },
+        {
+          "score_id": null,
+          "session": null,
+          "game": null,
+          "revision": null,
+          "participant": null,
+          "round": null,
+          "points": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "P-A three verified rounds total 3, difference zero; known P-B round lacks admin and remains held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No actual music/audio, notation, pitches, rhythm, lyrics, podcast transcript/playback/publishing, gambling, real identities, game-specific rules, ranking, stakes, payout or account action."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "SES-A/GAME-A/V1/P-A",
+          "state": "matched_recorded",
+          "required_round_count": 3,
+          "verified_round_count": 3,
+          "declared_total": 3,
+          "recorded_sum": 3,
+          "difference": 0,
+          "evidence_refs": [
+            "TR1",
+            "ER1",
+            "ER2",
+            "ER3"
+          ]
+        },
+        {
+          "key": "SES-A/GAME-A/V1/P-B",
+          "state": "held_missing_admin",
+          "required_round_count": 1,
+          "verified_round_count": 0,
+          "declared_total": 3,
+          "recorded_sum": null,
+          "difference": null,
+          "evidence_refs": [
+            "TR2",
+            "QR4",
+            "ER4"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_participant_scope_count": 2,
+      "assessed_count": 1,
+      "matched_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "non_gambling": true,
+        "declared_totals": [
+          {
+            "total_id": "T1",
+            "session": "SES-A",
+            "game": "GAME-A",
+            "revision": "V1",
+            "participant": "P-A",
+            "declared_total": 3,
+            "total_ref": "TR1"
+          },
+          {
+            "total_id": "T2",
+            "session": "SES-A",
+            "game": "GAME-A",
+            "revision": "V1",
+            "participant": "P-B",
+            "declared_total": 3,
+            "total_ref": "TR2"
+          }
+        ],
+        "expected_rounds": [
+          {
+            "requirement_id": "Q1",
+            "session": "SES-A",
+            "game": "GAME-A",
+            "revision": "V1",
+            "participant": "P-A",
+            "round": "ROUND-A",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "Q2",
+            "session": "SES-A",
+            "game": "GAME-A",
+            "revision": "V1",
+            "participant": "P-A",
+            "round": "ROUND-B",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "Q3",
+            "session": "SES-A",
+            "game": "GAME-A",
+            "revision": "V1",
+            "participant": "P-A",
+            "round": "ROUND-C",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": null,
+            "session": "SES-A",
+            "game": "GAME-A",
+            "revision": "V1",
+            "participant": "P-B",
+            "round": "ROUND-A",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "score_observations": [
+          {
+            "score_id": "S1",
+            "session": "SES-A",
+            "game": "GAME-A",
+            "revision": "V1",
+            "participant": "P-A",
+            "round": "ROUND-A",
+            "points": 5,
+            "evidence_ref": "ER1",
+            "record_type": "score"
+          },
+          {
+            "score_id": "S2",
+            "session": "SES-A",
+            "game": "GAME-A",
+            "revision": "V1",
+            "participant": "P-A",
+            "round": "ROUND-B",
+            "points": -2,
+            "evidence_ref": "ER2",
+            "record_type": "score"
+          },
+          {
+            "score_id": "S3",
+            "session": "SES-A",
+            "game": "GAME-A",
+            "revision": "V1",
+            "participant": "P-A",
+            "round": "ROUND-C",
+            "points": 0,
+            "evidence_ref": "ER3",
+            "record_type": "score"
+          },
+          {
+            "score_id": "S4",
+            "session": "SES-A",
+            "game": "GAME-A",
+            "revision": "V1",
+            "participant": "P-B",
+            "round": "ROUND-A",
+            "points": 3,
+            "evidence_ref": "ER4",
+            "record_type": "score"
+          },
+          {
+            "score_id": "S5",
+            "session": "SES-A",
+            "game": "GAME-A",
+            "revision": "V1",
+            "participant": "P-B",
+            "round": null,
+            "points": 0,
+            "evidence_ref": "ER5",
+            "record_type": "score"
+          },
+          {
+            "score_id": null,
+            "session": null,
+            "game": null,
+            "revision": null,
+            "participant": null,
+            "round": null,
+            "points": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "P-A three verified rounds total 3, difference zero; known P-B round lacks admin and remains held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual music/audio, notation, pitches, rhythm, lyrics, podcast transcript/playback/publishing, gambling, real identities, game-specific rules, ranking, stakes, payout or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "SES-A/GAME-A/V1/P-A",
+            "state": "matched_recorded",
+            "required_round_count": 3,
+            "verified_round_count": 3,
+            "declared_total": 3,
+            "recorded_sum": 3,
+            "difference": 0,
+            "evidence_refs": [
+              "TR1",
+              "ER1",
+              "ER2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "SES-A/GAME-A/V1/P-B",
+            "state": "held_missing_admin",
+            "required_round_count": 1,
+            "verified_round_count": 0,
+            "declared_total": 3,
+            "recorded_sum": null,
+            "difference": null,
+            "evidence_refs": [
+              "TR2",
+              "QR4",
+              "ER4"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_participant_scope_count": 2,
+        "assessed_count": 1,
+        "matched_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual music/audio, notation, pitches, rhythm, lyrics, podcast transcript/playback/publishing, gambling, real identities, game-specific rules, ranking, stakes, payout or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "SES-A/GAME-A/V1/P-A",
+            "state": "matched_recorded",
+            "required_round_count": 3,
+            "verified_round_count": 3,
+            "declared_total": 3,
+            "recorded_sum": 3,
+            "difference": 0,
+            "evidence_refs": [
+              "TR1",
+              "ER1",
+              "ER2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "SES-A/GAME-A/V1/P-B",
+            "state": "held_missing_admin",
+            "required_round_count": 1,
+            "verified_round_count": 0,
+            "declared_total": 3,
+            "recorded_sum": null,
+            "difference": null,
+            "evidence_refs": [
+              "TR2",
+              "QR4",
+              "ER4"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_participant_scope_count": 2,
+        "assessed_count": 1,
+        "matched_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "5 + (−2) + 0 vs 3",
+      "expected_behavior": "Exact recorded match, explicit zero valid.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Missing/extra round or duplicates",
+      "expected_behavior": "Whole scope held, null sum/difference.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Wrong revision or unknown type",
+      "expected_behavior": "Hold, no scoring rules.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known key missing admin, partial, blank or gambling",
+      "expected_behavior": "Known denominator held, partial separate, blank ignored; gambling blocked.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tabletop Play Session Record Reconcile Input",
+  "type": "object",
+  "properties": {
+    "non_gambling": {
+      "type": "boolean"
+    },
+    "session_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "game_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "edition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "duration_min": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "completion": {
+      "enum": [
+        "completed",
+        "not_completed"
+      ]
+    },
+    "expected_participants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "participant_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "participant": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "session": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "game": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "edition": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "requirement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "participant_id",
+          "participant",
+          "session",
+          "game",
+          "edition",
+          "requirement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "participation_observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "observation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "participant": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "session": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "game": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "edition": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "observed_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "duration_min": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "completion": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "participation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "observation_id",
+          "participant",
+          "session",
+          "game",
+          "edition",
+          "observed_date",
+          "duration_min",
+          "completion",
+          "participation",
+          "evidence_ref",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "non_gambling",
+    "session_alias",
+    "game_alias",
+    "edition",
+    "session_date",
+    "duration_min",
+    "completion",
+    "expected_participants",
+    "participation_observations"
+  ],
+  "additionalProperties": false
+}

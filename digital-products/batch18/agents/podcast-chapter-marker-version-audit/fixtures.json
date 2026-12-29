@@ -1,0 +1,344 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "final_revision": "V2",
+      "duration_ms": 120000,
+      "first_zero_required": true,
+      "min_spacing_ms": 10000,
+      "expected_chapters": [
+        {
+          "chapter_id": "C1",
+          "chapter": "CH-A",
+          "revision": "V2",
+          "position": 1,
+          "requirement_ref": "QR1"
+        },
+        {
+          "chapter_id": "C2",
+          "chapter": "CH-B",
+          "revision": "V2",
+          "position": 2,
+          "requirement_ref": "QR2"
+        },
+        {
+          "chapter_id": null,
+          "chapter": "CH-C",
+          "revision": "V2",
+          "position": 3,
+          "requirement_ref": "QR3"
+        }
+      ],
+      "markers": [
+        {
+          "marker_id": "M1",
+          "chapter": "CH-A",
+          "revision": "V2",
+          "start_ms": 0,
+          "evidence_ref": "ER1",
+          "record_type": "marker"
+        },
+        {
+          "marker_id": "M2",
+          "chapter": "CH-B",
+          "revision": "V2",
+          "start_ms": 40000,
+          "evidence_ref": "ER2",
+          "record_type": "marker"
+        },
+        {
+          "marker_id": "M3",
+          "chapter": "CH-C",
+          "revision": "V2",
+          "start_ms": 80000,
+          "evidence_ref": "ER3",
+          "record_type": "marker"
+        },
+        {
+          "marker_id": "M4",
+          "chapter": null,
+          "revision": "V2",
+          "start_ms": 90000,
+          "evidence_ref": "ER4",
+          "record_type": "marker"
+        },
+        {
+          "marker_id": null,
+          "chapter": null,
+          "revision": null,
+          "start_ms": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two of three known chapter positions have individually verified markers; full order not verified.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No actual music/audio, notation, pitches, rhythm, lyrics, podcast transcript/playback/publishing, gambling, real identities, game-specific rules, ranking, stakes, payout or account action."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "CH-A/V2",
+          "state": "marker_recorded",
+          "start_ms": 0,
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "CH-B/V2",
+          "state": "marker_recorded",
+          "start_ms": 40000,
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "CH-C/V2",
+          "state": "held_missing_admin",
+          "start_ms": null,
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_chapter_count": 3,
+      "verified_marker_count": 2,
+      "full_order_verified": false
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "final_revision": "V2",
+        "duration_ms": 120000,
+        "first_zero_required": true,
+        "min_spacing_ms": 10000,
+        "expected_chapters": [
+          {
+            "chapter_id": "C1",
+            "chapter": "CH-A",
+            "revision": "V2",
+            "position": 1,
+            "requirement_ref": "QR1"
+          },
+          {
+            "chapter_id": "C2",
+            "chapter": "CH-B",
+            "revision": "V2",
+            "position": 2,
+            "requirement_ref": "QR2"
+          },
+          {
+            "chapter_id": null,
+            "chapter": "CH-C",
+            "revision": "V2",
+            "position": 3,
+            "requirement_ref": "QR3"
+          }
+        ],
+        "markers": [
+          {
+            "marker_id": "M1",
+            "chapter": "CH-A",
+            "revision": "V2",
+            "start_ms": 0,
+            "evidence_ref": "ER1",
+            "record_type": "marker"
+          },
+          {
+            "marker_id": "M2",
+            "chapter": "CH-B",
+            "revision": "V2",
+            "start_ms": 40000,
+            "evidence_ref": "ER2",
+            "record_type": "marker"
+          },
+          {
+            "marker_id": "M3",
+            "chapter": "CH-C",
+            "revision": "V2",
+            "start_ms": 80000,
+            "evidence_ref": "ER3",
+            "record_type": "marker"
+          },
+          {
+            "marker_id": "M4",
+            "chapter": null,
+            "revision": "V2",
+            "start_ms": 90000,
+            "evidence_ref": "ER4",
+            "record_type": "marker"
+          },
+          {
+            "marker_id": null,
+            "chapter": null,
+            "revision": null,
+            "start_ms": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two of three known chapter positions have individually verified markers; full order not verified.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual music/audio, notation, pitches, rhythm, lyrics, podcast transcript/playback/publishing, gambling, real identities, game-specific rules, ranking, stakes, payout or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "CH-A/V2",
+            "state": "marker_recorded",
+            "start_ms": 0,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "CH-B/V2",
+            "state": "marker_recorded",
+            "start_ms": 40000,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "CH-C/V2",
+            "state": "held_missing_admin",
+            "start_ms": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_chapter_count": 3,
+        "verified_marker_count": 2,
+        "full_order_verified": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual music/audio, notation, pitches, rhythm, lyrics, podcast transcript/playback/publishing, gambling, real identities, game-specific rules, ranking, stakes, payout or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "CH-A/V2",
+            "state": "marker_recorded",
+            "start_ms": 0,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "CH-B/V2",
+            "state": "marker_recorded",
+            "start_ms": 40000,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "CH-C/V2",
+            "state": "held_missing_admin",
+            "start_ms": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_chapter_count": 3,
+        "verified_marker_count": 2,
+        "full_order_verified": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "First marker zero",
+      "expected_behavior": "Valid only explicit zero; missing held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Same start/reversed order/spacing",
+      "expected_behavior": "Hold both involved marker endpoints.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Wrong revision, duplicate marker or unknown type",
+      "expected_behavior": "Hold, no auto playback.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known missing admin and unidentified/blank",
+      "expected_behavior": "Known held, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

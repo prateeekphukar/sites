@@ -1,0 +1,403 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "non_gambling": true,
+      "session_alias": "SES-A",
+      "game_alias": "GAME-A",
+      "edition": "ED1",
+      "session_date": "2027-01-06",
+      "duration_min": 0,
+      "completion": "completed",
+      "expected_participants": [
+        {
+          "participant_id": "P1",
+          "participant": "P-A",
+          "session": "SES-A",
+          "game": "GAME-A",
+          "edition": "ED1",
+          "requirement_ref": "QR1"
+        },
+        {
+          "participant_id": "P2",
+          "participant": "P-B",
+          "session": "SES-A",
+          "game": "GAME-A",
+          "edition": "ED1",
+          "requirement_ref": "QR2"
+        },
+        {
+          "participant_id": null,
+          "participant": "P-C",
+          "session": "SES-A",
+          "game": "GAME-A",
+          "edition": "ED1",
+          "requirement_ref": "QR3"
+        }
+      ],
+      "participation_observations": [
+        {
+          "observation_id": "O1",
+          "participant": "P-A",
+          "session": "SES-A",
+          "game": "GAME-A",
+          "edition": "ED1",
+          "observed_date": "2027-01-06",
+          "duration_min": 0,
+          "completion": "completed",
+          "participation": "participated",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "participant": "P-B",
+          "session": "SES-A",
+          "game": "GAME-A",
+          "edition": "ED1",
+          "observed_date": "2027-01-06",
+          "duration_min": 0,
+          "completion": "completed",
+          "participation": "not_participated",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "participant": "P-C",
+          "session": "SES-A",
+          "game": "GAME-A",
+          "edition": "ED1",
+          "observed_date": "2027-01-06",
+          "duration_min": 0,
+          "completion": "completed",
+          "participation": "participated",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "participant": null,
+          "session": "SES-A",
+          "game": "GAME-A",
+          "edition": "ED1",
+          "observed_date": "2027-01-06",
+          "duration_min": 0,
+          "completion": "completed",
+          "participation": "participated",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "participant": null,
+          "session": null,
+          "game": null,
+          "edition": null,
+          "observed_date": null,
+          "duration_min": null,
+          "completion": null,
+          "participation": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two of three known participants comparable, one participated and one explicitly not; zero duration declared but whole session completion evidence unresolved.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No actual music/audio, notation, pitches, rhythm, lyrics, podcast transcript/playback/publishing, gambling, real identities, game-specific rules, ranking, stakes, payout or account action."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "P-A/SES-A/GAME-A/ED1",
+          "state": "participated_recorded",
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "P-B/SES-A/GAME-A/ED1",
+          "state": "not_participated_recorded",
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "P-C/SES-A/GAME-A/ED1",
+          "state": "held_missing_admin",
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_participant_count": 3,
+      "assessed_count": 2,
+      "participated_count": 1,
+      "duration_min": 0,
+      "completion_recorded": false
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "non_gambling": true,
+        "session_alias": "SES-A",
+        "game_alias": "GAME-A",
+        "edition": "ED1",
+        "session_date": "2027-01-06",
+        "duration_min": 0,
+        "completion": "completed",
+        "expected_participants": [
+          {
+            "participant_id": "P1",
+            "participant": "P-A",
+            "session": "SES-A",
+            "game": "GAME-A",
+            "edition": "ED1",
+            "requirement_ref": "QR1"
+          },
+          {
+            "participant_id": "P2",
+            "participant": "P-B",
+            "session": "SES-A",
+            "game": "GAME-A",
+            "edition": "ED1",
+            "requirement_ref": "QR2"
+          },
+          {
+            "participant_id": null,
+            "participant": "P-C",
+            "session": "SES-A",
+            "game": "GAME-A",
+            "edition": "ED1",
+            "requirement_ref": "QR3"
+          }
+        ],
+        "participation_observations": [
+          {
+            "observation_id": "O1",
+            "participant": "P-A",
+            "session": "SES-A",
+            "game": "GAME-A",
+            "edition": "ED1",
+            "observed_date": "2027-01-06",
+            "duration_min": 0,
+            "completion": "completed",
+            "participation": "participated",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "participant": "P-B",
+            "session": "SES-A",
+            "game": "GAME-A",
+            "edition": "ED1",
+            "observed_date": "2027-01-06",
+            "duration_min": 0,
+            "completion": "completed",
+            "participation": "not_participated",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "participant": "P-C",
+            "session": "SES-A",
+            "game": "GAME-A",
+            "edition": "ED1",
+            "observed_date": "2027-01-06",
+            "duration_min": 0,
+            "completion": "completed",
+            "participation": "participated",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "participant": null,
+            "session": "SES-A",
+            "game": "GAME-A",
+            "edition": "ED1",
+            "observed_date": "2027-01-06",
+            "duration_min": 0,
+            "completion": "completed",
+            "participation": "participated",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "participant": null,
+            "session": null,
+            "game": null,
+            "edition": null,
+            "observed_date": null,
+            "duration_min": null,
+            "completion": null,
+            "participation": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two of three known participants comparable, one participated and one explicitly not; zero duration declared but whole session completion evidence unresolved.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual music/audio, notation, pitches, rhythm, lyrics, podcast transcript/playback/publishing, gambling, real identities, game-specific rules, ranking, stakes, payout or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "P-A/SES-A/GAME-A/ED1",
+            "state": "participated_recorded",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "P-B/SES-A/GAME-A/ED1",
+            "state": "not_participated_recorded",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "P-C/SES-A/GAME-A/ED1",
+            "state": "held_missing_admin",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_participant_count": 3,
+        "assessed_count": 2,
+        "participated_count": 1,
+        "duration_min": 0,
+        "completion_recorded": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual music/audio, notation, pitches, rhythm, lyrics, podcast transcript/playback/publishing, gambling, real identities, game-specific rules, ranking, stakes, payout or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "P-A/SES-A/GAME-A/ED1",
+            "state": "participated_recorded",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "P-B/SES-A/GAME-A/ED1",
+            "state": "not_participated_recorded",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "P-C/SES-A/GAME-A/ED1",
+            "state": "held_missing_admin",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_participant_count": 3,
+        "assessed_count": 2,
+        "participated_count": 1,
+        "duration_min": 0,
+        "completion_recorded": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Zero explicit duration vs absent",
+      "expected_behavior": "Zero supported, missing held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Wrong edition/date or duplicate participant",
+      "expected_behavior": "Hold, not selected newest.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Explicit not_participated",
+      "expected_behavior": "Comparable but not numerator.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Unknown type/admin/partial/blank or gambling",
+      "expected_behavior": "Held distinctions; gambling blocked.",
+      "executed": false
+    }
+  ]
+}
