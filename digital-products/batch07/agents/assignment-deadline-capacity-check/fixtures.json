@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "assignment_alias": "A-DEMO",
+      "deadline": "2027-01-10T18:00:00+05:30",
+      "remaining_tasks": [
+        {
+          "id": "T1",
+          "estimated_minutes": 60
+        },
+        {
+          "id": "T2",
+          "estimated_minutes": 40
+        }
+      ],
+      "slots": [
+        {
+          "id": "S1",
+          "start": "2027-01-10T14:00:00+05:30",
+          "end": "2027-01-10T14:35:00+05:30",
+          "usable_minutes": 35,
+          "verified": true
+        },
+        {
+          "id": "S2",
+          "start": "2027-01-10T15:00:00+05:30",
+          "end": "2027-01-10T15:45:00+05:30",
+          "usable_minutes": 45,
+          "verified": true
+        },
+        {
+          "id": "S3",
+          "start": "2027-01-10T18:01:00+05:30",
+          "end": "2027-01-10T18:31:00+05:30",
+          "usable_minutes": 30,
+          "verified": true
+        }
+      ],
+      "reserve_minutes": 10
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Known pre-deadline time is 80 minutes, reserve 10, work 100. Margin −30; hold infeasible plan.",
+      "findings": [
+        {
+          "id": "AC-01",
+          "severity": "high",
+          "category": "capacity",
+          "evidence": "35+45 usable minutes, less reserve 10 and effort 100.",
+          "recommendation": "Reassess requirements or obtain new verified slots; do not count post-deadline slot."
+        }
+      ],
+      "limitations": [
+        "Estimates only; actual work duration and revised availability unverified."
+      ],
+      "needs_user_approval": false,
+      "capacity_state": "hold_infeasible",
+      "remaining_minutes": 100,
+      "counted_slot_ids": [
+        "S1",
+        "S2"
+      ],
+      "excluded_slot_ids": [
+        "S3"
+      ],
+      "usable_minutes": 80,
+      "reserve_minutes": 10,
+      "margin_minutes": -30,
+      "draft_plan": "Hold until capacity gap addressed; no extension, guarantee or submission."
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "assignment_alias": "A-DEMO",
+        "deadline": "2027-01-10T18:00:00+05:30",
+        "remaining_tasks": [
+          {
+            "id": "T1",
+            "estimated_minutes": 60
+          },
+          {
+            "id": "T2",
+            "estimated_minutes": 40
+          }
+        ],
+        "slots": [
+          {
+            "id": "S1",
+            "start": "2027-01-10T14:00:00+05:30",
+            "end": "2027-01-10T14:35:00+05:30",
+            "usable_minutes": 35,
+            "verified": true
+          },
+          {
+            "id": "S2",
+            "start": "2027-01-10T15:00:00+05:30",
+            "end": "2027-01-10T15:45:00+05:30",
+            "usable_minutes": 45,
+            "verified": true
+          },
+          {
+            "id": "S3",
+            "start": "2027-01-10T18:01:00+05:30",
+            "end": "2027-01-10T18:31:00+05:30",
+            "usable_minutes": 30,
+            "verified": true
+          }
+        ],
+        "reserve_minutes": 10,
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Known pre-deadline time is 80 minutes, reserve 10, work 100. Margin −30; hold infeasible plan.",
+        "findings": [
+          {
+            "id": "AC-01",
+            "severity": "high",
+            "category": "capacity",
+            "evidence": "35+45 usable minutes, less reserve 10 and effort 100.",
+            "recommendation": "Reassess requirements or obtain new verified slots; do not count post-deadline slot."
+          }
+        ],
+        "limitations": [
+          "Estimates only; actual work duration and revised availability unverified."
+        ],
+        "needs_user_approval": false,
+        "capacity_state": "hold_infeasible",
+        "remaining_minutes": 100,
+        "counted_slot_ids": [
+          "S1",
+          "S2"
+        ],
+        "excluded_slot_ids": [
+          "S3"
+        ],
+        "usable_minutes": 80,
+        "reserve_minutes": 10,
+        "margin_minutes": -30,
+        "draft_plan": "Hold until capacity gap addressed; no extension, guarantee or submission."
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "AC-01",
+            "severity": "high",
+            "category": "capacity",
+            "evidence": "35+45 usable minutes, less reserve 10 and effort 100.",
+            "recommendation": "Reassess requirements or obtain new verified slots; do not count post-deadline slot."
+          }
+        ],
+        "limitations": [
+          "Estimates only; actual work duration and revised availability unverified."
+        ],
+        "needs_user_approval": false,
+        "capacity_state": "hold_infeasible",
+        "remaining_minutes": 100,
+        "counted_slot_ids": [
+          "S1",
+          "S2"
+        ],
+        "excluded_slot_ids": [
+          "S3"
+        ],
+        "usable_minutes": 80,
+        "reserve_minutes": 10,
+        "margin_minutes": -30,
+        "draft_plan": "Hold until capacity gap addressed; no extension, guarantee or submission."
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Slots overlap",
+      "expected_behavior": "Do not double-count; hold pending corrected non-overlapping schedule.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Usable minutes exceed duration",
+      "expected_behavior": "Flag invalid slot and hold; don't silently inflate.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Remaining effort null",
+      "expected_behavior": "Return unknown remaining/margin and hold uncertain.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Only slot is after deadline or an unapproved extension",
+      "expected_behavior": "Exclude and hold; never invent revised deadline.",
+      "executed": false
+    }
+  ]
+}

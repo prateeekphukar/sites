@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Assignment submission evidence readiness",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0070000-0000-4000-8000-000000000041",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Modify values solely for your authorized test.\nreturn [{json:{\n  \"asOf\": \"2027-01-15T12:00Z\",\n  \"assignments\": [\n    {\n      \"assignmentId\": \"A1\",\n      \"version\": \"V2\",\n      \"rubrics\": [\n        \"R1\",\n        \"R2\"\n      ],\n      \"attachments\": [\n        \"PDF\"\n      ]\n    },\n    {\n      \"assignmentId\": \"A2\",\n      \"version\": \"V1\",\n      \"rubrics\": [\n        \"R1\"\n      ],\n      \"attachments\": [\n        \"ZIP\"\n      ]\n    }\n  ],\n  \"rows\": [\n    {\n      \"submissionId\": \"S1\",\n      \"assignmentId\": \"A1\",\n      \"version\": \"V2\",\n      \"rubricRefs\": [\n        {\n          \"id\": \"R1\",\n          \"ref\": \"SYN-R1\"\n        },\n        {\n          \"id\": \"R2\",\n          \"ref\": \"SYN-R2\"\n        }\n      ],\n      \"attachmentRefs\": [\n        {\n          \"id\": \"PDF\",\n          \"ref\": \"SYN-FILE\"\n        }\n      ],\n      \"receipt\": {\n        \"assignmentId\": \"A1\",\n        \"version\": \"V2\",\n        \"ref\": \"SYN-RECEIPT\",\n        \"receivedUtc\": \"2027-01-15T10:00Z\"\n      }\n    },\n    {\n      \"submissionId\": \"S2\",\n      \"assignmentId\": \"A1\",\n      \"version\": \"V1\",\n      \"rubricRefs\": [\n        {\n          \"id\": \"R1\",\n          \"ref\": \"SYN-R1\"\n        }\n      ],\n      \"attachmentRefs\": [],\n      \"receipt\": null\n    },\n    {\n      \"submissionId\": \"S3\",\n      \"assignmentId\": \"A2\",\n      \"version\": \"V1\",\n      \"rubricRefs\": [\n        {\n          \"id\": \"R1\",\n          \"ref\": \"SYN-R\"\n        }\n      ],\n      \"attachmentRefs\": [\n        {\n          \"id\": \"ZIP\",\n          \"ref\": \"SYN-Z\"\n        }\n      ],\n      \"receipt\": {\n        \"assignmentId\": \"A2\",\n        \"version\": \"V2\",\n        \"ref\": \"OLD\",\n        \"receivedUtc\": \"2027-01-15T10:00Z\"\n      }\n    }\n  ]\n}}];"
+      },
+      "id": "b0070000-0000-4000-8000-000000000042",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const envelope=$input.all();\nif(envelope.length!==1||!envelope[0]||!envelope[0].json||typeof envelope[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=envelope[0].json, rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array with at most 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst text=(v,max=120)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst whole=(v,min=0,max=1000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;const t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t/86400000:null;};\nconst minute=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}Z$/.test(v))return null;const t=Date.parse(v);return Number.isFinite(t)&&new Date(t).toISOString().slice(0,16)+'Z'===v?t/60000:null;};\nconst freq=(list,k)=>{const result=new Map();for(const r of list)if(obj(r)&&text(r[k],80)){const key=r[k].trim();result.set(key,(result.get(key)||0)+1);}return result;};\nconst ids=(list,max=1000)=>Array.isArray(list)&&list.length>0&&list.length<=max&&list.every(v=>text(v,80)&&v===v.trim())&&new Set(list).size===list.length;\nconst asOf=minute(cfg.asOf);\nif(asOf===null||!Array.isArray(cfg.assignments)||!cfg.assignments.length||cfg.assignments.length>1000)throw new Error('Provide valid UTC asOf and assignment definitions');\nconst map=new Map();\nfor(const a of cfg.assignments){if(!obj(a)||!text(a.assignmentId,80)||map.has(a.assignmentId)||!text(a.version,80)||!ids(a.rubrics,100)||!ids(a.attachments,100))throw new Error('Invalid assignment definition');map.set(a.assignmentId,a);}\nfunction checkRefs(list,wanted,kind){\n if(!Array.isArray(list)||list.length>1000)return [kind+'_references_invalid'];\n const result=[],seen=new Map();\n for(const r of list){\n  if(!obj(r)||!text(r.id,80)||!text(r.ref,300)){result.push(kind+'_reference_incomplete');continue;}\n  seen.set(r.id,(seen.get(r.id)||0)+1);\n  if(!wanted.includes(r.id))result.push(kind+'_unknown_id:'+r.id);\n }\n for(const id of wanted){if(!seen.has(id))result.push(kind+'_missing:'+id);else if(seen.get(id)>1)result.push(kind+'_duplicate:'+id);}\n return result;\n}\nconst count=freq(rows,'submissionId'),results=[];\nfor(const [i,r] of rows.entries()){\n if(!obj(r)){results.push({row:i+1,route:'follow_up',issues:['not_object']});continue;}\n const id=text(r.submissionId,80)?r.submissionId.trim():null,issues=[],a=map.get(r.assignmentId);\n if(!id)issues.push('missing_submission_id');else if(count.get(id)>1)issues.push('duplicate_submission_id');\n if(!a)issues.push('unknown_assignment');\n else{\n  if(r.version!==a.version)issues.push('submission_version_mismatch');\n  issues.push(...checkRefs(r.rubricRefs,a.rubrics,'rubric'),...checkRefs(r.attachmentRefs,a.attachments,'attachment'));\n  const receipt=r.receipt;\n  if(!obj(receipt)||!text(receipt.ref,300))issues.push('receipt_reference_missing');\n  else {\n   if(receipt.assignmentId!==r.assignmentId||receipt.version!==a.version)issues.push('receipt_assignment_or_version_mismatch');\n   const received=minute(receipt.receivedUtc);if(received===null||received>asOf)issues.push('invalid_or_future_receipt_time');\n  }\n }\n results.push({row:i+1,submissionId:id,route:issues.length?'follow_up':'evidence_records_ready_for_review',issues});\n}\nreturn [{json:{asOf:cfg.asOf,results,evidenceReady:results.filter(r=>r.route==='evidence_records_ready_for_review').length,submitted:0,gradesAssigned:0}}];"
+      },
+      "id": "b0070000-0000-4000-8000-000000000043",
+      "name": "Check versioned records",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Check versioned records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

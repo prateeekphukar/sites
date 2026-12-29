@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Warranty Evidence Readiness Reviewer Input",
+  "type": "object",
+  "properties": {
+    "item_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "item_model_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "purchase_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "delivery_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "receipt_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "terms_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "start_basis": {
+      "enum": [
+        "purchase_date",
+        "delivery_date",
+        "unknown"
+      ]
+    },
+    "term_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "item_alias",
+    "item_model_reference",
+    "purchase_date",
+    "delivery_date",
+    "receipt_reference",
+    "terms_version",
+    "start_basis",
+    "term_text",
+    "review_date"
+  ],
+  "additionalProperties": false
+}

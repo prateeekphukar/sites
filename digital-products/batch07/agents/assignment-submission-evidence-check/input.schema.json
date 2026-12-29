@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Assignment Submission Evidence Checker Input",
+  "type": "object",
+  "properties": {
+    "assignment_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rubric_requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_artifact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version_constraint": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "required_artifact",
+          "version_constraint"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "provided_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "artifact_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "artifact_alias",
+          "version",
+          "evidence_reference"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "receipt_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "receipt_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "assignment_alias",
+    "rubric_requirements",
+    "provided_artifacts",
+    "receipt_reference",
+    "receipt_version"
+  ],
+  "additionalProperties": false
+}

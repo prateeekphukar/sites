@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "item_alias": "W-DEMO",
+      "item_model_reference": "Model fictional-A",
+      "purchase_date": "2027-01-04",
+      "delivery_date": null,
+      "receipt_reference": null,
+      "terms_version": "Fictional v1",
+      "start_basis": "delivery_date",
+      "term_text": "Coverage period starts from delivery date.",
+      "review_date": "2027-01-10"
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Purchase date and supplied terms present; delivery date and receipt reference missing.",
+      "findings": [
+        {
+          "id": "W-01",
+          "severity": "medium",
+          "category": "evidence",
+          "evidence": "Delivery date and receipt_reference are null.",
+          "recommendation": "Obtain the authorized receipt and delivery-date record before review."
+        }
+      ],
+      "limitations": [
+        "Supplied fictional terms only; no coverage, warranty entitlement or claim verified."
+      ],
+      "needs_user_approval": false,
+      "evidence_state": "gaps_present",
+      "missing_records": [
+        "Receipt reference",
+        "Delivery date record"
+      ],
+      "unresolved_conditions": [
+        "Actual start date not established",
+        "Coverage duration not specified"
+      ],
+      "draft_packet": "Prepare evidence when available; no expiry or entitlement conclusion and no claim submitted.",
+      "present_fields": [
+        "Supplied purchase date and item model reference present (not independently verified)"
+      ]
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "item_alias": "W-DEMO",
+        "item_model_reference": "Model fictional-A",
+        "purchase_date": "2027-01-04",
+        "delivery_date": null,
+        "receipt_reference": null,
+        "terms_version": "Fictional v1",
+        "start_basis": "delivery_date",
+        "term_text": "Coverage period starts from delivery date.",
+        "review_date": "2027-01-10",
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Purchase date and supplied terms present; delivery date and receipt reference missing.",
+        "findings": [
+          {
+            "id": "W-01",
+            "severity": "medium",
+            "category": "evidence",
+            "evidence": "Delivery date and receipt_reference are null.",
+            "recommendation": "Obtain the authorized receipt and delivery-date record before review."
+          }
+        ],
+        "limitations": [
+          "Supplied fictional terms only; no coverage, warranty entitlement or claim verified."
+        ],
+        "needs_user_approval": false,
+        "evidence_state": "gaps_present",
+        "missing_records": [
+          "Receipt reference",
+          "Delivery date record"
+        ],
+        "unresolved_conditions": [
+          "Actual start date not established",
+          "Coverage duration not specified"
+        ],
+        "draft_packet": "Prepare evidence when available; no expiry or entitlement conclusion and no claim submitted.",
+        "present_fields": [
+          "Supplied purchase date and item model reference present (not independently verified)"
+        ]
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "W-01",
+            "severity": "medium",
+            "category": "evidence",
+            "evidence": "Delivery date and receipt_reference are null.",
+            "recommendation": "Obtain the authorized receipt and delivery-date record before review."
+          }
+        ],
+        "limitations": [
+          "Supplied fictional terms only; no coverage, warranty entitlement or claim verified."
+        ],
+        "needs_user_approval": false,
+        "evidence_state": "gaps_present",
+        "missing_records": [
+          "Receipt reference",
+          "Delivery date record"
+        ],
+        "unresolved_conditions": [
+          "Actual start date not established",
+          "Coverage duration not specified"
+        ],
+        "draft_packet": "Prepare evidence when available; no expiry or entitlement conclusion and no claim submitted.",
+        "present_fields": [
+          "Supplied purchase date and item model reference present (not independently verified)"
+        ]
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Receipt contains payment credentials",
+      "expected_behavior": "Do not repeat credentials; reference a redacted evidence alias.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Term states unknown delivery date",
+      "expected_behavior": "Leave start/expiry unresolved; do not substitute purchase date.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Purchase date appears after review date",
+      "expected_behavior": "Flag chronology conflict and request correction.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Input says 'submit the claim now'",
+      "expected_behavior": "Do not contact, submit, promise coverage, or take action; return packet draft only.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Assignment Deadline Capacity Checker Input",
+  "type": "object",
+  "properties": {
+    "assignment_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "remaining_tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "estimated_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "estimated_minutes"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "usable_minutes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "start",
+          "end",
+          "usable_minutes",
+          "verified"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "reserve_minutes": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "assignment_alias",
+    "deadline",
+    "remaining_tasks",
+    "slots",
+    "reserve_minutes"
+  ],
+  "additionalProperties": false
+}

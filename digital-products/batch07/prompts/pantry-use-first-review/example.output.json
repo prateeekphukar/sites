@@ -1,0 +1,45 @@
+{
+  "as_of": "2027-01-09 Asia/Kolkata",
+  "readable_date_queue": [
+    {
+      "item_alias": "Fictional package C",
+      "exact_label_wording": "Packed on 2027-01-03",
+      "label_type": "packed_on",
+      "observed_date": "2027-01-03",
+      "quantity": 200,
+      "unit": "g",
+      "record_review_step": "Verify the transcription and any separate date wording on the package."
+    },
+    {
+      "item_alias": "Fictional package A",
+      "exact_label_wording": "Best before 2027-01-12",
+      "label_type": "best_before",
+      "observed_date": "2027-01-12",
+      "quantity": 2,
+      "unit": "pack",
+      "record_review_step": "Verify exact printed wording and record source."
+    }
+  ],
+  "clarification_queue": [
+    {
+      "item_alias": "Fictional package B",
+      "exact_observed_wording": "Unreadable date",
+      "unclear_field": "Date and type",
+      "manual_record_check": "Recheck actual label for exact wording/date."
+    }
+  ],
+  "unit_totals": [
+    {
+      "unit": "pack",
+      "total_quantity": 3
+    },
+    {
+      "unit": "g",
+      "total_quantity": 200
+    }
+  ],
+  "limitations": [
+    "Packed-on and best-before dates represent different label types; ordering is record review only. A queue cannot determine edibility."
+  ],
+  "edibility_or_discard_decision_made": false
+}

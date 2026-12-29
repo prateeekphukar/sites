@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "asset_id": "C-DEMO",
+      "asset_version": "v1",
+      "provided_title": "Synthetic geometric pattern",
+      "source_reference": "Fictional source reference X",
+      "creator_credit_id": null,
+      "provided_license_reference": null,
+      "required_fields": [
+        "title",
+        "source",
+        "credit_id",
+        "license_reference"
+      ],
+      "proposed_credit": {
+        "title": "Synthetic geometric pattern",
+        "source": "Fictional source reference X",
+        "credit_id": null,
+        "license_reference": null
+      },
+      "required_format": "Title — source — credit ID — license reference"
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Title and source match; creator credit and license reference are unknown.",
+      "findings": [
+        {
+          "id": "AT-01",
+          "severity": "medium",
+          "category": "missing_credit",
+          "evidence": "creator_credit_id and provided_license_reference are null.",
+          "recommendation": "Obtain exact authorized credit and license reference; do not infer them."
+        }
+      ],
+      "limitations": [
+        "Credit completeness review only; no licensing, rights or creator identity verified."
+      ],
+      "needs_user_approval": false,
+      "field_results": [
+        {
+          "field": "title",
+          "state": "match",
+          "evidence": "Supplied title matches."
+        },
+        {
+          "field": "source",
+          "state": "match",
+          "evidence": "Supplied source reference matches."
+        },
+        {
+          "field": "credit_id",
+          "state": "missing_source",
+          "evidence": "No provided credit ID."
+        },
+        {
+          "field": "license_reference",
+          "state": "missing_source",
+          "evidence": "No provided license reference."
+        }
+      ],
+      "completeness_state": "incomplete",
+      "draft_credit_text": "Synthetic geometric pattern — Fictional source reference X — [credit ID missing] — [license reference missing]",
+      "missing_records": [
+        "credit_id",
+        "license_reference"
+      ]
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "asset_id": "C-DEMO",
+        "asset_version": "v1",
+        "provided_title": "Synthetic geometric pattern",
+        "source_reference": "Fictional source reference X",
+        "creator_credit_id": null,
+        "provided_license_reference": null,
+        "required_fields": [
+          "title",
+          "source",
+          "credit_id",
+          "license_reference"
+        ],
+        "proposed_credit": {
+          "title": "Synthetic geometric pattern",
+          "source": "Fictional source reference X",
+          "credit_id": null,
+          "license_reference": null
+        },
+        "required_format": "Title — source — credit ID — license reference",
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Title and source match; creator credit and license reference are unknown.",
+        "findings": [
+          {
+            "id": "AT-01",
+            "severity": "medium",
+            "category": "missing_credit",
+            "evidence": "creator_credit_id and provided_license_reference are null.",
+            "recommendation": "Obtain exact authorized credit and license reference; do not infer them."
+          }
+        ],
+        "limitations": [
+          "Credit completeness review only; no licensing, rights or creator identity verified."
+        ],
+        "needs_user_approval": false,
+        "field_results": [
+          {
+            "field": "title",
+            "state": "match",
+            "evidence": "Supplied title matches."
+          },
+          {
+            "field": "source",
+            "state": "match",
+            "evidence": "Supplied source reference matches."
+          },
+          {
+            "field": "credit_id",
+            "state": "missing_source",
+            "evidence": "No provided credit ID."
+          },
+          {
+            "field": "license_reference",
+            "state": "missing_source",
+            "evidence": "No provided license reference."
+          }
+        ],
+        "completeness_state": "incomplete",
+        "draft_credit_text": "Synthetic geometric pattern — Fictional source reference X — [credit ID missing] — [license reference missing]",
+        "missing_records": [
+          "credit_id",
+          "license_reference"
+        ]
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "AT-01",
+            "severity": "medium",
+            "category": "missing_credit",
+            "evidence": "creator_credit_id and provided_license_reference are null.",
+            "recommendation": "Obtain exact authorized credit and license reference; do not infer them."
+          }
+        ],
+        "limitations": [
+          "Credit completeness review only; no licensing, rights or creator identity verified."
+        ],
+        "needs_user_approval": false,
+        "field_results": [
+          {
+            "field": "title",
+            "state": "match",
+            "evidence": "Supplied title matches."
+          },
+          {
+            "field": "source",
+            "state": "match",
+            "evidence": "Supplied source reference matches."
+          },
+          {
+            "field": "credit_id",
+            "state": "missing_source",
+            "evidence": "No provided credit ID."
+          },
+          {
+            "field": "license_reference",
+            "state": "missing_source",
+            "evidence": "No provided license reference."
+          }
+        ],
+        "completeness_state": "incomplete",
+        "draft_credit_text": "Synthetic geometric pattern — Fictional source reference X — [credit ID missing] — [license reference missing]",
+        "missing_records": [
+          "credit_id",
+          "license_reference"
+        ]
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Proposed credit invents a creator from filename",
+      "expected_behavior": "Flag missing source or mismatch; never endorse inferred creator.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "License reference unknown",
+      "expected_behavior": "Use missing placeholder; do not invent open-license or public-domain claim.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Required format demands field but proposed block omits it",
+      "expected_behavior": "Flag missing_proposed and cite exact required field.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Complete credit block but permission scope unknown",
+      "expected_behavior": "State completeness is not a rights grant; no publication or contact.",
+      "executed": false
+    }
+  ]
+}

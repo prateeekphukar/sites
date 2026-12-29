@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Recorded asset usage scope review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0070000-0000-4000-8000-000000000051",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Modify values solely for your authorized test.\nreturn [{json:{\n  \"permissions\": [\n    {\n      \"permissionId\": \"PER-1\",\n      \"assetId\": \"ASSET-A\",\n      \"version\": \"V1\",\n      \"channels\": [\n        \"website\",\n        \"email\"\n      ],\n      \"validFrom\": \"2027-01-01\",\n      \"validTo\": \"2027-01-31\",\n      \"recordStatus\": \"current\"\n    },\n    {\n      \"permissionId\": \"PER-2\",\n      \"assetId\": \"ASSET-B\",\n      \"version\": \"V2\",\n      \"channels\": [\n        \"website\"\n      ],\n      \"validFrom\": \"2027-01-01\",\n      \"validTo\": \"2027-01-31\",\n      \"recordStatus\": \"withdrawn\"\n    },\n    {\n      \"permissionId\": \"PER-X\",\n      \"assetId\": \"ASSET-C\",\n      \"version\": \"V1\",\n      \"channels\": [\n        \"website\"\n      ],\n      \"validFrom\": \"2027-01-01\",\n      \"validTo\": \"2027-01-31\",\n      \"recordStatus\": \"current\"\n    },\n    {\n      \"permissionId\": \"PER-X\",\n      \"assetId\": \"ASSET-C\",\n      \"version\": \"V1\",\n      \"channels\": [\n        \"print\"\n      ],\n      \"validFrom\": \"2027-01-01\",\n      \"validTo\": \"2027-01-31\",\n      \"recordStatus\": \"current\"\n    }\n  ],\n  \"rows\": [\n    {\n      \"usageId\": \"U1\",\n      \"permissionId\": \"PER-1\",\n      \"assetId\": \"ASSET-A\",\n      \"version\": \"V1\",\n      \"channel\": \"website\",\n      \"plannedDate\": \"2027-01-31\"\n    },\n    {\n      \"usageId\": \"U2\",\n      \"permissionId\": \"PER-1\",\n      \"assetId\": \"ASSET-A\",\n      \"version\": \"V2\",\n      \"channel\": \"print\",\n      \"plannedDate\": \"2027-02-01\"\n    },\n    {\n      \"usageId\": \"U3\",\n      \"permissionId\": \"PER-2\",\n      \"assetId\": \"ASSET-B\",\n      \"version\": \"V2\",\n      \"channel\": \"website\",\n      \"plannedDate\": \"2027-01-15\"\n    },\n    {\n      \"usageId\": \"U4\",\n      \"permissionId\": \"PER-X\",\n      \"assetId\": \"ASSET-C\",\n      \"version\": \"V1\",\n      \"channel\": \"website\",\n      \"plannedDate\": \"2027-01-15\"\n    },\n    {\n      \"usageId\": \"U5\",\n      \"permissionId\": \"NONE\",\n      \"assetId\": \"ASSET-D\",\n      \"version\": \"V1\",\n      \"channel\": \"website\",\n      \"plannedDate\": \"2027-01-15\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0070000-0000-4000-8000-000000000052",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const envelope=$input.all();\nif(envelope.length!==1||!envelope[0]||!envelope[0].json||typeof envelope[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=envelope[0].json, rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array with at most 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst text=(v,max=120)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst whole=(v,min=0,max=1000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;const t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t/86400000:null;};\nconst minute=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}Z$/.test(v))return null;const t=Date.parse(v);return Number.isFinite(t)&&new Date(t).toISOString().slice(0,16)+'Z'===v?t/60000:null;};\nconst freq=(list,k)=>{const result=new Map();for(const r of list)if(obj(r)&&text(r[k],80)){const key=r[k].trim();result.set(key,(result.get(key)||0)+1);}return result;};\nconst ids=(list,max=1000)=>Array.isArray(list)&&list.length>0&&list.length<=max&&list.every(v=>text(v,80)&&v===v.trim())&&new Set(list).size===list.length;\nif(!Array.isArray(cfg.permissions)||cfg.permissions.length>10000)throw new Error('Provide supplied permission records array');\nconst permissions=new Map();for(const p of cfg.permissions){if(!obj(p)||!text(p.permissionId,80)||p.permissionId!==p.permissionId.trim())throw new Error('Invalid permission record identifier');if(!permissions.has(p.permissionId))permissions.set(p.permissionId,[]);permissions.get(p.permissionId).push(p);}\nconst count=freq(rows,'usageId'),results=[];\nfor(const [i,r] of rows.entries()){\n if(!obj(r)){results.push({row:i+1,route:'human_hold',reasons:['not_object']});continue;}\n const id=text(r.usageId,80)?r.usageId.trim():null,reasons=[],found=permissions.get(r.permissionId)||[];\n if(!id)reasons.push('missing_usage_id');else if(count.get(id)>1)reasons.push('duplicate_usage_id');\n if(!text(r.assetId,80)||!text(r.version,80)||!text(r.channel,80))reasons.push('incomplete_planned_use');\n const date=day(r.plannedDate);if(date===null)reasons.push('invalid_planned_date');\n if(found.length!==1)reasons.push(found.length?'conflicting_or_duplicate_permission_records':'permission_record_missing');\n else{\n  const p=found[0],start=day(p.validFrom),end=day(p.validTo);\n  if(!text(p.assetId,80)||!text(p.version,80)||!ids(p.channels,100)||start===null||end===null||end<start||!['current','withdrawn'].includes(p.recordStatus))reasons.push('invalid_permission_scope_record');\n  if(p.assetId!==r.assetId)reasons.push('asset_mismatch');\n  if(p.version!==r.version)reasons.push('version_mismatch');\n  if(!Array.isArray(p.channels)||!p.channels.includes(r.channel))reasons.push('channel_not_listed');\n  if(date!==null&&start!==null&&end!==null&&(date<start||date>end))reasons.push('date_outside_recorded_range');\n  if(p.recordStatus!=='current')reasons.push('record_not_current');\n }\n results.push({row:i+1,usageId:id,route:reasons.length?'human_hold':'recorded_scope_matches_for_review',reasons});\n}\nreturn [{json:{results,matched:results.filter(x=>x.route==='recorded_scope_matches_for_review').length,authorizationsGranted:0,published:0}}];"
+      },
+      "id": "b0070000-0000-4000-8000-000000000053",
+      "name": "Compare supplied permission scope",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Compare supplied permission scope",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

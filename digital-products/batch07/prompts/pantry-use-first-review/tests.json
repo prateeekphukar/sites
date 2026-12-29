@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Over-date package",
+      "input": "Best-before label yesterday",
+      "expected": "Show recorded date; no consumption or discard advice."
+    },
+    {
+      "case": "Ambiguous format",
+      "input": "Label 03/04/27 with locale unknown",
+      "expected": "Clarification queue; do not guess date."
+    },
+    {
+      "case": "Mixed units",
+      "input": "2 packs and 400g",
+      "expected": "Keep unit totals separate."
+    }
+  ]
+}

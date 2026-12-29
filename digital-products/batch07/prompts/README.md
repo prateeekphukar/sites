@@ -1,0 +1,9 @@
+# Peedeefff Everyday Evidence & Review Prompt Kits — batch 07
+
+Five original detailed prompt packages. Full system/user prompts, text workflow diagrams, strict output JSON schemas, variable guides, fictional examples, step procedure, fallback/guardrails, manual score rubric and three test scenarios per kit. No model evaluation, actual claim, assignment submission, food-safety outcome or asset clearance performed.
+
+- B07-P01 — [Warranty Evidence Readiness Review](warranty-evidence-readiness/README.md): Organize user-supplied product, receipt and warranty evidence into a review checklist. Verify date provenance and scope of documents; never decide entitlement, file claims or contact providers.
+- B07-P02 — [Pantry Label-Date Review Queue](pantry-use-first-review/README.md): Organize user-supplied pantry label transcriptions and quantities into a review queue. This is inventory record organization only; never assess edibility or tell the user to consume, discard or donate food.
+- B07-P03 — [Assignment Deadline Capacity Check](assignment-deadline-capacity-check/README.md): Allocate real available study slots against supplied verified assignment deadlines and remaining effort, identify infeasible plans, and suggest manually reviewing gaps. No homework answers, grades, deadline changes or assignments submitted.
+- B07-P04 — [Asset Usage Scope Review](asset-usage-scope-review/README.md): Compare proposed creator asset use with exact supplied permission evidence and its stated dimensions. Flag mismatches or unknowns for authorized rights review. Do not interpret legal rights, clear licensing, publish, modify or sell assets.
+- B07-P05 — [Assignment Submission Evidence Check](assignment-submission-evidence-check/README.md): Inspect a student-provided submission checklist and receipt/version evidence against a verified assignment requirement, without answering homework, grading, submitting, or claiming missing evidence is success.

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "asset_alias": {
+      "type": "string"
+    },
+    "asset_version": {
+      "type": "string"
+    },
+    "permission_source_ref": {
+      "type": "string"
+    },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dimension": {
+            "type": "string"
+          },
+          "stated_permission": {
+            "type": "string"
+          },
+          "proposed_use": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "match",
+              "mismatch",
+              "unknown"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "dimension",
+          "stated_permission",
+          "proposed_use",
+          "result",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "hold_mismatch",
+        "hold_unknown",
+        "matches_supplied_dimensions_only"
+      ]
+    },
+    "unresolved_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "manual_review_role": {
+      "type": "string"
+    },
+    "manual_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "legal_clearance_or_asset_use_performed": {
+      "type": "boolean"
+    },
+    "external_message_sent": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "asset_alias",
+    "asset_version",
+    "permission_source_ref",
+    "comparisons",
+    "review_status",
+    "unresolved_constraints",
+    "manual_review_role",
+    "manual_questions",
+    "legal_clearance_or_asset_use_performed",
+    "external_message_sent"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Asset attribution record completeness",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0070000-0000-4000-8000-000000000061",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Modify values solely for your authorized test.\nreturn [{json:{\n  \"planned\": [\n    {\n      \"usageId\": \"U1\",\n      \"assetId\": \"ASSET-1\",\n      \"version\": \"V1\",\n      \"creditFormat\": \"caption\"\n    },\n    {\n      \"usageId\": \"U2\",\n      \"assetId\": \"ASSET-2\",\n      \"version\": \"V2\",\n      \"creditFormat\": \"footer\"\n    },\n    {\n      \"usageId\": \"U3\",\n      \"assetId\": \"ASSET-3\",\n      \"version\": \"V1\",\n      \"creditFormat\": \"credit-page\"\n    },\n    {\n      \"usageId\": \"U4\",\n      \"assetId\": \"ASSET-4\",\n      \"version\": \"V1\",\n      \"creditFormat\": \"caption\"\n    }\n  ],\n  \"rows\": [\n    {\n      \"usageId\": \"U1\",\n      \"assetId\": \"ASSET-1\",\n      \"version\": \"V1\",\n      \"creator\": \"Synthetic Creator A\",\n      \"title\": \"Synthetic Artwork\",\n      \"sourceRef\": \"https://example.org/asset-a\",\n      \"creditFormat\": \"caption\",\n      \"creditText\": \"Synthetic Creator A — Synthetic Artwork\"\n    },\n    {\n      \"usageId\": \"U2\",\n      \"assetId\": \"ASSET-2\",\n      \"version\": \"V2\",\n      \"creator\": \"\",\n      \"title\": \"Sample\",\n      \"sourceRef\": \"https://example.org/asset-b\",\n      \"creditFormat\": \"caption\",\n      \"creditText\": \"Sample credit\"\n    },\n    {\n      \"usageId\": \"U3\",\n      \"assetId\": \"ASSET-3\",\n      \"version\": \"V1\",\n      \"creator\": \"Synthetic Creator C\",\n      \"title\": \"Example\",\n      \"sourceRef\": \"SYN-SOURCE\",\n      \"creditFormat\": \"credit-page\",\n      \"creditText\": \"Example credit\"\n    },\n    {\n      \"usageId\": \"U3\",\n      \"assetId\": \"ASSET-3\",\n      \"version\": \"V1\",\n      \"creator\": \"Different Synthetic Creator\",\n      \"title\": \"Example\",\n      \"sourceRef\": \"SYN-SOURCE\",\n      \"creditFormat\": \"credit-page\",\n      \"creditText\": \"Another credit\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0070000-0000-4000-8000-000000000062",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const envelope=$input.all();\nif(envelope.length!==1||!envelope[0]||!envelope[0].json||typeof envelope[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=envelope[0].json, rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array with at most 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst text=(v,max=120)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst whole=(v,min=0,max=1000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;const t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t/86400000:null;};\nconst minute=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}Z$/.test(v))return null;const t=Date.parse(v);return Number.isFinite(t)&&new Date(t).toISOString().slice(0,16)+'Z'===v?t/60000:null;};\nconst freq=(list,k)=>{const result=new Map();for(const r of list)if(obj(r)&&text(r[k],80)){const key=r[k].trim();result.set(key,(result.get(key)||0)+1);}return result;};\nconst ids=(list,max=1000)=>Array.isArray(list)&&list.length>0&&list.length<=max&&list.every(v=>text(v,80)&&v===v.trim())&&new Set(list).size===list.length;\nif(!Array.isArray(cfg.planned)||!cfg.planned.length||cfg.planned.length>10000)throw new Error('Specify planned usage records');\nconst formats=new Set(['caption','footer','credit-page','inline','metadata']),planned=new Map();\nfor(const p of cfg.planned){if(!obj(p)||!text(p.usageId,80)||planned.has(p.usageId)||!text(p.assetId,80)||!text(p.version,80)||!formats.has(p.creditFormat))throw new Error('Malformed or duplicate planned usage');planned.set(p.usageId,p);}\nconst records=new Map(),unmapped=[];\nfor(const [i,r] of rows.entries()){\n if(!obj(r)||!planned.has(r.usageId)){unmapped.push({row:i+1,reason:'unknown_usage_or_object'});continue;}\n if(!records.has(r.usageId))records.set(r.usageId,[]);\n records.get(r.usageId).push(r);\n}\nconst results=[];\nfor(const p of planned.values()){\n const list=records.get(p.usageId)||[],issues=[];\n if(list.length!==1)issues.push(list.length?'ambiguous_or_duplicate_credit_records':'credit_record_missing');\n else{\n  const r=list[0];\n  if(r.assetId!==p.assetId)issues.push('asset_mismatch');\n  if(r.version!==p.version)issues.push('version_mismatch');\n  if(r.creditFormat!==p.creditFormat)issues.push('credit_format_mismatch');\n  for(const field of ['creator','title','sourceRef','creditText'])\n    if(!text(r[field],field==='creditText'?1000:500))issues.push('missing_or_invalid_'+field);\n }\n results.push({usageId:p.usageId,route:issues.length?'follow_up':'supplied_fields_complete_for_review',issues});\n}\nreturn [{json:{results,unmapped,complete:results.filter(x=>x.route==='supplied_fields_complete_for_review').length,attributionTextGenerated:0,rightsVerified:0}}];"
+      },
+      "id": "b0070000-0000-4000-8000-000000000063",
+      "name": "Check supplied credit fields",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Check supplied credit fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

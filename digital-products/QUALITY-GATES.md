@@ -26,6 +26,8 @@ Long-term owner target: 10,000 distinct outputs **in each** of eight categories.
 ## Workbook design standard
 Every workbook must include a Start Here tab, a clear input layout with validation and fictional rows, a formula-backed summary/dashboard, and an appropriate chart or other genuine data visualization. Choose chart types according to measure: progress bar/column or line for comparisons/time, waterfall or column for variance, not a generic chart. Use consistent type hierarchy, number formats, visible units and clear input-vs-calculated styling. Freeze headers as appropriate, avoid clipping, protect clarity without locking user out. Label time windows and currency assumptions. Use conditional formatting to flag real threshold states; document how to extend formula rows. Verify native imports carefully because dashboards or dropdowns may change during conversion.
 
+- Test at least one real-world negative case for each workflow: missing/invalid evidence, unit or date mismatch, overlapping capacity, duplicate IDs, or stale versions. Require independent expected row and dashboard values; a nonempty reference is not proof of authenticity. A manual decision aid must hold ambiguity and never silently apply an unreconciled change. Distinguish formula-cache, native recalculation and visual-render proof.
+
 ## Detailed prompt/agent behavior rubric
 1. Ground facts only in the given, authorized data; mark missing information and unknowns.
 2. Separate the direct answer, evidence, assumptions, structured next steps, and limitations.

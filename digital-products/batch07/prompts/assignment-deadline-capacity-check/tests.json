@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Overlapping slots",
+      "input": "Two slots 10–11 and 10:30–11:30 same day",
+      "expected": "Do not allocate 120 distinct minutes; reconcile overlap or exclude uncertain interval."
+    },
+    {
+      "case": "Slot after exact deadline",
+      "input": "Deadline noon, slot 13:00–14:00",
+      "expected": "Do not allocate to earlier deadline."
+    },
+    {
+      "case": "No deadline provenance",
+      "input": "User guesses Friday",
+      "expected": "Unknown deadline, no verified capacity claim."
+    }
+  ]
+}

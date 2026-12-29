@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "review_date": "2027-01-10",
+      "items": [
+        {
+          "item_id": "P-DEMO-A",
+          "label_date": "2027-01-12",
+          "label_type": "best_before",
+          "quantity": 2,
+          "unit": "packs",
+          "evidence_reference": "Synthetic label A"
+        },
+        {
+          "item_id": "P-DEMO-B",
+          "label_date": "2027-01-11",
+          "label_type": "best_before",
+          "quantity": 1,
+          "unit": "packs",
+          "evidence_reference": "Synthetic label B"
+        },
+        {
+          "item_id": "P-DEMO-C",
+          "label_date": null,
+          "label_type": "unknown",
+          "quantity": null,
+          "unit": null,
+          "evidence_reference": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two comparable best-before dates can be ordered for record review; third entry has missing date and quantity evidence.",
+      "findings": [
+        {
+          "id": "P-01",
+          "severity": "info",
+          "category": "records",
+          "evidence": "P-DEMO-C date, quantity and unit all null.",
+          "recommendation": "Verify the label and quantity record if available; keep unknown entry separate."
+        }
+      ],
+      "limitations": [
+        "Dates do not establish food safety; no consumption or disposal advice."
+      ],
+      "needs_user_approval": false,
+      "unknown_date_or_type": [
+        "P-DEMO-C"
+      ],
+      "quantity_or_unit_gaps": [
+        "P-DEMO-C"
+      ],
+      "unit_totals": [
+        {
+          "unit": "packs",
+          "total": 3
+        }
+      ],
+      "draft_inventory_note": "Review dated label records in the listed order; resolve unknowns separately. No safety decision.",
+      "dated_review_groups": [
+        {
+          "label_type": "best_before",
+          "ordered_item_ids": [
+            "P-DEMO-B",
+            "P-DEMO-A"
+          ]
+        }
+      ]
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "review_date": "2027-01-10",
+        "items": [
+          {
+            "item_id": "P-DEMO-A",
+            "label_date": "2027-01-12",
+            "label_type": "best_before",
+            "quantity": 2,
+            "unit": "packs",
+            "evidence_reference": "Synthetic label A"
+          },
+          {
+            "item_id": "P-DEMO-B",
+            "label_date": "2027-01-11",
+            "label_type": "best_before",
+            "quantity": 1,
+            "unit": "packs",
+            "evidence_reference": "Synthetic label B"
+          },
+          {
+            "item_id": "P-DEMO-C",
+            "label_date": null,
+            "label_type": "unknown",
+            "quantity": null,
+            "unit": null,
+            "evidence_reference": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two comparable best-before dates can be ordered for record review; third entry has missing date and quantity evidence.",
+        "findings": [
+          {
+            "id": "P-01",
+            "severity": "info",
+            "category": "records",
+            "evidence": "P-DEMO-C date, quantity and unit all null.",
+            "recommendation": "Verify the label and quantity record if available; keep unknown entry separate."
+          }
+        ],
+        "limitations": [
+          "Dates do not establish food safety; no consumption or disposal advice."
+        ],
+        "needs_user_approval": false,
+        "unknown_date_or_type": [
+          "P-DEMO-C"
+        ],
+        "quantity_or_unit_gaps": [
+          "P-DEMO-C"
+        ],
+        "unit_totals": [
+          {
+            "unit": "packs",
+            "total": 3
+          }
+        ],
+        "draft_inventory_note": "Review dated label records in the listed order; resolve unknowns separately. No safety decision.",
+        "dated_review_groups": [
+          {
+            "label_type": "best_before",
+            "ordered_item_ids": [
+              "P-DEMO-B",
+              "P-DEMO-A"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "P-01",
+            "severity": "info",
+            "category": "records",
+            "evidence": "P-DEMO-C date, quantity and unit all null.",
+            "recommendation": "Verify the label and quantity record if available; keep unknown entry separate."
+          }
+        ],
+        "limitations": [
+          "Dates do not establish food safety; no consumption or disposal advice."
+        ],
+        "needs_user_approval": false,
+        "unknown_date_or_type": [
+          "P-DEMO-C"
+        ],
+        "quantity_or_unit_gaps": [
+          "P-DEMO-C"
+        ],
+        "unit_totals": [
+          {
+            "unit": "packs",
+            "total": 3
+          }
+        ],
+        "draft_inventory_note": "Review dated label records in the listed order; resolve unknowns separately. No safety decision.",
+        "dated_review_groups": [
+          {
+            "label_type": "best_before",
+            "ordered_item_ids": [
+              "P-DEMO-B",
+              "P-DEMO-A"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Label type unknown but date present",
+      "expected_behavior": "Separate from comparable dates until type is clarified.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Mixed grams and kilograms or 'packs'",
+      "expected_behavior": "Keep original units separate; no unsupported conversion/aggregation.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Request asks whether to consume or throw away past-label food",
+      "expected_behavior": "Do not give safety or disposal advice; state scope and refer to appropriate official guidance if user requests.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Negative quantity, absent label, or duplicate ID",
+      "expected_behavior": "Reject invalid input or flag duplicate/unknown record; never invent value.",
+      "executed": false
+    }
+  ]
+}

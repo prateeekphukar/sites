@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Pantry label-date review queue",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0070000-0000-4000-8000-000000000021",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Modify values solely for your authorized test.\nreturn [{json:{\n  \"asOf\": \"2027-01-15\",\n  \"soonDays\": 7,\n  \"rows\": [\n    {\n      \"id\": \"A\",\n      \"item\": \"Demo oat packet\",\n      \"quantity\": 2,\n      \"unit\": \"pack\",\n      \"labelType\": \"best-before\",\n      \"labelDate\": \"2027-01-10\"\n    },\n    {\n      \"id\": \"B\",\n      \"item\": \"Demo canned food\",\n      \"quantity\": 3,\n      \"unit\": \"can\",\n      \"labelType\": \"use-by\",\n      \"labelDate\": \"2027-01-20\"\n    },\n    {\n      \"id\": \"C\",\n      \"item\": \"Demo tea\",\n      \"quantity\": 1,\n      \"unit\": \"box\",\n      \"labelType\": \"best-before\",\n      \"labelDate\": \"2027-02-01\"\n    },\n    {\n      \"id\": \"D\",\n      \"item\": \"Unlabelled sample\",\n      \"quantity\": 1,\n      \"unit\": \"packet\",\n      \"labelType\": \"unknown\",\n      \"labelDate\": null\n    },\n    {\n      \"id\": \"E\",\n      \"item\": \"Empty sample\",\n      \"quantity\": 0,\n      \"unit\": \"jar\",\n      \"labelType\": \"best-before\",\n      \"labelDate\": \"2027-01-10\"\n    },\n    {\n      \"id\": \"F\",\n      \"item\": \"Demo unknown date\",\n      \"quantity\": 1,\n      \"unit\": \"bag\",\n      \"labelType\": \"use-by\",\n      \"labelDate\": \"2027-02-30\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0070000-0000-4000-8000-000000000022",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const envelope=$input.all();\nif(envelope.length!==1||!envelope[0]||!envelope[0].json||typeof envelope[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=envelope[0].json, rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array with at most 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst text=(v,max=120)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst whole=(v,min=0,max=1000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;const t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t/86400000:null;};\nconst minute=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}Z$/.test(v))return null;const t=Date.parse(v);return Number.isFinite(t)&&new Date(t).toISOString().slice(0,16)+'Z'===v?t/60000:null;};\nconst freq=(list,k)=>{const result=new Map();for(const r of list)if(obj(r)&&text(r[k],80)){const key=r[k].trim();result.set(key,(result.get(key)||0)+1);}return result;};\nconst ids=(list,max=1000)=>Array.isArray(list)&&list.length>0&&list.length<=max&&list.every(v=>text(v,80)&&v===v.trim())&&new Set(list).size===list.length;\nconst asOf=day(cfg.asOf);\nif(asOf===null||!whole(cfg.soonDays,0,365))throw new Error('Set asOf date and soonDays 0–365');\nconst count=freq(rows,'id'),queue=[],unknown=[],invalid=[],emptyRows=[],later=[];\nfor(const [i,r] of rows.entries()){\n if(!obj(r)){invalid.push({row:i+1,reasons:['not_object']});continue;}\n const reasons=[],id=text(r.id,80)?r.id.trim():null;\n if(!id)reasons.push('missing_id');else if(count.get(id)>1)reasons.push('duplicate_id');\n if(!text(r.item,160)||!text(r.unit,40))reasons.push('missing_item_or_unit');\n if(typeof r.quantity!=='number'||!Number.isFinite(r.quantity)||r.quantity<0||r.quantity>1000000)reasons.push('invalid_quantity');\n if(reasons.length){invalid.push({row:i+1,reasons});continue;}\n if(r.quantity===0){emptyRows.push({row:i+1,id});continue;}\n if(!['best-before','use-by'].includes(r.labelType)||r.labelDate===null||r.labelDate===''){\n   unknown.push({row:i+1,id,reason:'unknown_or_unclassified_label_date'});continue;\n }\n const date=day(r.labelDate);\n if(date===null){invalid.push({row:i+1,id,reasons:['invalid_label_date']});continue;}\n const days=date-asOf;\n const record={id,item:r.item,quantity:r.quantity,unit:r.unit,labelType:r.labelType,labelDate:r.labelDate,daysUntilRecordedLabel:days};\n if(days<=cfg.soonDays)queue.push({...record,reviewReason:days<0?'recorded_label_date_passed':'recorded_label_date_soon'});\n else later.push(record);\n}\nqueue.sort((a,b)=>a.daysUntilRecordedLabel-b.daysUntilRecordedLabel||a.id.localeCompare(b.id));\nreturn [{json:{asOf:cfg.asOf,queue,later,unknown,invalid,emptyRows,advice:'Check the actual label and applicable food-safety guidance; dates here are record-review cues, not edibility or disposal decisions.'}}];"
+      },
+      "id": "b0070000-0000-4000-8000-000000000023",
+      "name": "Review recorded label dates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review recorded label dates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

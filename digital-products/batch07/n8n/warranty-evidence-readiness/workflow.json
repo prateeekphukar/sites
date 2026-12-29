@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Warranty evidence record readiness",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0070000-0000-4000-8000-000000000011",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Modify values solely for your authorized test.\nreturn [{json:{\n  \"asOf\": \"2027-01-15\",\n  \"purchases\": [\n    {\n      \"purchaseId\": \"P1\",\n      \"itemId\": \"KETTLE-01\",\n      \"purchaseDate\": \"2026-10-02\",\n      \"receiptRef\": \"SYN-R1\"\n    },\n    {\n      \"purchaseId\": \"P2\",\n      \"itemId\": \"LAMP-02\",\n      \"purchaseDate\": \"2026-12-04\",\n      \"receiptRef\": \"SYN-R2\"\n    }\n  ],\n  \"rows\": [\n    {\n      \"claimId\": \"C1\",\n      \"purchaseId\": \"P1\",\n      \"itemId\": \"KETTLE-01\",\n      \"purchaseDate\": \"2026-10-02\",\n      \"claimDate\": \"2027-01-10\",\n      \"receiptRef\": \"SYN-R1\",\n      \"issueEvidenceRef\": \"SYN-E1\"\n    },\n    {\n      \"claimId\": \"C2\",\n      \"purchaseId\": \"P2\",\n      \"itemId\": \"LAMP-02\",\n      \"purchaseDate\": \"2026-12-04\",\n      \"claimDate\": \"2027-01-12\",\n      \"receiptRef\": \"SYN-WRONG\",\n      \"issueEvidenceRef\": \"\"\n    },\n    {\n      \"claimId\": \"C3\",\n      \"purchaseId\": \"P9\",\n      \"itemId\": \"SAMPLE\",\n      \"purchaseDate\": \"2026-12-10\",\n      \"claimDate\": \"2027-01-16\",\n      \"receiptRef\": \"SYN-R9\",\n      \"issueEvidenceRef\": \"SYN-E9\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0070000-0000-4000-8000-000000000012",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const envelope=$input.all();\nif(envelope.length!==1||!envelope[0]||!envelope[0].json||typeof envelope[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=envelope[0].json, rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array with at most 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst text=(v,max=120)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst whole=(v,min=0,max=1000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;const t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t/86400000:null;};\nconst minute=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}Z$/.test(v))return null;const t=Date.parse(v);return Number.isFinite(t)&&new Date(t).toISOString().slice(0,16)+'Z'===v?t/60000:null;};\nconst freq=(list,k)=>{const result=new Map();for(const r of list)if(obj(r)&&text(r[k],80)){const key=r[k].trim();result.set(key,(result.get(key)||0)+1);}return result;};\nconst ids=(list,max=1000)=>Array.isArray(list)&&list.length>0&&list.length<=max&&list.every(v=>text(v,80)&&v===v.trim())&&new Set(list).size===list.length;\nconst asOf=day(cfg.asOf);\nif(asOf===null||!Array.isArray(cfg.purchases)||cfg.purchases.length>10000)throw new Error('Specify asOf and purchase evidence array');\nconst purchaseMap=new Map();\nfor(const p of cfg.purchases){if(!obj(p)||!text(p.purchaseId,80)||p.purchaseId!==p.purchaseId.trim())throw new Error('Invalid purchase record ID');if(!purchaseMap.has(p.purchaseId))purchaseMap.set(p.purchaseId,[]);purchaseMap.get(p.purchaseId).push(p);}\nconst counts=freq(rows,'claimId'),results=[];\nfor(const [i,r] of rows.entries()){\n if(!obj(r)){results.push({row:i+1,route:'human_review',reasons:['not_object']});continue;}\n const reasons=[],id=text(r.claimId,80)?r.claimId.trim():null;\n if(!id)reasons.push('missing_claim_id');else if(counts.get(id)>1)reasons.push('duplicate_claim_id');\n const records=purchaseMap.get(r.purchaseId)||[],purchase=records.length===1?records[0]:null;\n if(!purchase)reasons.push(records.length?'ambiguous_purchase_id':'purchase_record_missing');\n const purchased=day(r.purchaseDate),claimed=day(r.claimDate);\n if(purchased===null||claimed===null||claimed<purchased||claimed>asOf)reasons.push('invalid_date_sequence');\n if(!text(r.itemId,80)||!text(r.receiptRef,300)||!text(r.issueEvidenceRef,300))reasons.push('missing_item_receipt_or_issue_reference');\n if(purchase){\n  if(!text(purchase.itemId,80)||day(purchase.purchaseDate)===null||!text(purchase.receiptRef,300))reasons.push('incomplete_purchase_record');\n  if(purchase.itemId!==r.itemId)reasons.push('item_mismatch');\n  if(purchase.purchaseDate!==r.purchaseDate)reasons.push('purchase_date_mismatch');\n  if(purchase.receiptRef!==r.receiptRef)reasons.push('receipt_reference_mismatch');\n }\n results.push({row:i+1,claimId:id,route:reasons.length?'human_review':'document_record_ready_for_review',reasons});\n}\nreturn [{json:{asOf:cfg.asOf,results,ready:results.filter(x=>x.route==='document_record_ready_for_review').length,claimsFiled:0,eligibilityDecided:0}}];"
+      },
+      "id": "b0070000-0000-4000-8000-000000000013",
+      "name": "Check claim evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Check claim evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "as_of": "2027-01-12T09:00:00+05:30",
+  "assignments": [
+    {
+      "assignment_id": "A1",
+      "deadline": "2027-01-12T18:00:00+05:30",
+      "deadline_ref": "Fictional syllabus S1",
+      "deadline_status": "verified",
+      "remaining_estimated_minutes": 150,
+      "allocated_minutes": 120,
+      "gap_minutes": -30,
+      "capacity_status": "gap",
+      "allocated_intervals": [
+        {
+          "slot_id": "SLOT1",
+          "start": "2027-01-12T10:00:00+05:30",
+          "end": "2027-01-12T11:00:00+05:30",
+          "minutes": 60
+        },
+        {
+          "slot_id": "SLOT2",
+          "start": "2027-01-12T14:00:00+05:30",
+          "end": "2027-01-12T15:00:00+05:30",
+          "minutes": 60
+        }
+      ],
+      "next_manual_step": "Identify another confirmed 30-minute slot before the A1 deadline or reassess remaining work."
+    },
+    {
+      "assignment_id": "A2",
+      "deadline": "2027-01-13T12:00:00+05:30",
+      "deadline_ref": "Fictional sheet S2",
+      "deadline_status": "verified",
+      "remaining_estimated_minutes": 60,
+      "allocated_minutes": 60,
+      "gap_minutes": 0,
+      "capacity_status": "exact",
+      "allocated_intervals": [
+        {
+          "slot_id": "SLOT3",
+          "start": "2027-01-13T09:00:00+05:30",
+          "end": "2027-01-13T10:00:00+05:30",
+          "minutes": 60
+        }
+      ],
+      "next_manual_step": "Monitor actual effort; no buffer allocated."
+    }
+  ],
+  "unused_slots": [],
+  "excluded_slots": [],
+  "unknowns": [
+    "Actual tasks may take longer than estimates."
+  ],
+  "homework_completed_or_submitted": false,
+  "calendar_modified": false
+}

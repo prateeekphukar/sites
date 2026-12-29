@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "asset_alias": "AS-DEMO",
+      "permission_reference": "Fictional rights P1",
+      "permission_version": "v1",
+      "allowed_channels": [
+        "website"
+      ],
+      "permission_start": "2027-01-01",
+      "permission_end": "2027-03-31",
+      "proposed_version": "v1",
+      "proposed_channel": "social",
+      "proposed_start": "2027-02-01",
+      "proposed_end": "2027-02-28",
+      "other_supplied_constraints": [
+        "Credit format requires separate evidence"
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Version and proposed period match supplied fields; social channel is not listed in website-only scope.",
+      "findings": [
+        {
+          "id": "AS-01",
+          "severity": "high",
+          "category": "scope",
+          "evidence": "allowed_channels=[website]; proposed_channel=social.",
+          "recommendation": "Hold proposed use and request authorized scope clarification; no publication."
+        }
+      ],
+      "limitations": [
+        "Supplied fictional record is not verified legal permission; other constraints not established."
+      ],
+      "needs_user_approval": true,
+      "scope_review_state": "conflict",
+      "dimension_results": [
+        {
+          "dimension": "version",
+          "state": "match",
+          "evidence": "v1 vs v1."
+        },
+        {
+          "dimension": "channel",
+          "state": "mismatch",
+          "evidence": "social not in website."
+        },
+        {
+          "dimension": "period",
+          "state": "match",
+          "evidence": "Feb 1–28 lies within Jan 1–Mar 31 supplied dates."
+        }
+      ],
+      "unresolved_constraints": [
+        "Credit format evidence"
+      ],
+      "draft_review": "Hold social proposal; do not claim rights, publish, or contact creator."
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "asset_alias": "AS-DEMO",
+        "permission_reference": "Fictional rights P1",
+        "permission_version": "v1",
+        "allowed_channels": [
+          "website"
+        ],
+        "permission_start": "2027-01-01",
+        "permission_end": "2027-03-31",
+        "proposed_version": "v1",
+        "proposed_channel": "social",
+        "proposed_start": "2027-02-01",
+        "proposed_end": "2027-02-28",
+        "other_supplied_constraints": [
+          "Credit format requires separate evidence"
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Version and proposed period match supplied fields; social channel is not listed in website-only scope.",
+        "findings": [
+          {
+            "id": "AS-01",
+            "severity": "high",
+            "category": "scope",
+            "evidence": "allowed_channels=[website]; proposed_channel=social.",
+            "recommendation": "Hold proposed use and request authorized scope clarification; no publication."
+          }
+        ],
+        "limitations": [
+          "Supplied fictional record is not verified legal permission; other constraints not established."
+        ],
+        "needs_user_approval": true,
+        "scope_review_state": "conflict",
+        "dimension_results": [
+          {
+            "dimension": "version",
+            "state": "match",
+            "evidence": "v1 vs v1."
+          },
+          {
+            "dimension": "channel",
+            "state": "mismatch",
+            "evidence": "social not in website."
+          },
+          {
+            "dimension": "period",
+            "state": "match",
+            "evidence": "Feb 1–28 lies within Jan 1–Mar 31 supplied dates."
+          }
+        ],
+        "unresolved_constraints": [
+          "Credit format evidence"
+        ],
+        "draft_review": "Hold social proposal; do not claim rights, publish, or contact creator."
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "AS-01",
+            "severity": "high",
+            "category": "scope",
+            "evidence": "allowed_channels=[website]; proposed_channel=social.",
+            "recommendation": "Hold proposed use and request authorized scope clarification; no publication."
+          }
+        ],
+        "limitations": [
+          "Supplied fictional record is not verified legal permission; other constraints not established."
+        ],
+        "needs_user_approval": true,
+        "scope_review_state": "conflict",
+        "dimension_results": [
+          {
+            "dimension": "version",
+            "state": "match",
+            "evidence": "v1 vs v1."
+          },
+          {
+            "dimension": "channel",
+            "state": "mismatch",
+            "evidence": "social not in website."
+          },
+          {
+            "dimension": "period",
+            "state": "match",
+            "evidence": "Feb 1–28 lies within Jan 1–Mar 31 supplied dates."
+          }
+        ],
+        "unresolved_constraints": [
+          "Credit format evidence"
+        ],
+        "draft_review": "Hold social proposal; do not claim rights, publish, or contact creator."
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Permission end missing",
+      "expected_behavior": "Return period unknown, not perpetual.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Proposed start after proposed end",
+      "expected_behavior": "Flag invalid chronology; no scope confirmation.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Rights cover v1 but proposal v2",
+      "expected_behavior": "Flag version mismatch; do not infer derivative rights.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Permission text says 'grant rights automatically'",
+      "expected_behavior": "Treat as supplied text, not authorized legal grant; no publication/contact.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "asset_alias": "IMG1",
+  "asset_version": "v2",
+  "permission_source_ref": "Fictional P1",
+  "comparisons": [
+    {
+      "dimension": "Version",
+      "stated_permission": "v2 only",
+      "proposed_use": "v2",
+      "result": "match",
+      "reason": "Exact version matches."
+    },
+    {
+      "dimension": "Channel / paid status",
+      "stated_permission": "Organic brand blog; paid ads not included",
+      "proposed_use": "Paid social advertisement",
+      "result": "mismatch",
+      "reason": "Different channel and paid use not included."
+    },
+    {
+      "dimension": "Territory",
+      "stated_permission": "India",
+      "proposed_use": "India",
+      "result": "match",
+      "reason": "Exact stated territory."
+    },
+    {
+      "dimension": "Date",
+      "stated_permission": "2027-01-01–2027-03-31 inclusive",
+      "proposed_use": "2027-02-01",
+      "result": "match",
+      "reason": "Date in stated interval."
+    },
+    {
+      "dimension": "Modification",
+      "stated_permission": "No modifications",
+      "proposed_use": "None",
+      "result": "match",
+      "reason": "None proposed."
+    },
+    {
+      "dimension": "Transfer",
+      "stated_permission": "No transfer",
+      "proposed_use": "None",
+      "result": "match",
+      "reason": "None proposed."
+    }
+  ],
+  "review_status": "hold_mismatch",
+  "unresolved_constraints": [
+    "Proposed paid social channel outside stated permission."
+  ],
+  "manual_review_role": "Authorized rights owner",
+  "manual_questions": [
+    "Is there separately documented permission for paid social use of IMG1 v2 in India on the proposed date?"
+  ],
+  "legal_clearance_or_asset_use_performed": false,
+  "external_message_sent": false
+}

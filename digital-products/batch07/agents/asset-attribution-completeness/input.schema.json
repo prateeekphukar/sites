@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asset Attribution Completeness Reviewer Input",
+  "type": "object",
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provided_title": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "creator_credit_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provided_license_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "required_fields": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "title",
+          "source",
+          "credit_id",
+          "license_reference"
+        ]
+      },
+      "minItems": 1
+    },
+    "proposed_credit": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "credit_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "source",
+        "credit_id",
+        "license_reference"
+      ],
+      "additionalProperties": false
+    },
+    "required_format": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "asset_id",
+    "asset_version",
+    "provided_title",
+    "source_reference",
+    "creator_credit_id",
+    "provided_license_reference",
+    "required_fields",
+    "proposed_credit",
+    "required_format"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asset Usage Scope Reviewer Input",
+  "type": "object",
+  "properties": {
+    "asset_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "permission_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "permission_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "allowed_channels": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "permission_start": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "permission_end": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "proposed_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "proposed_channel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "proposed_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "proposed_end": {
+      "type": "string",
+      "format": "date"
+    },
+    "other_supplied_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "asset_alias",
+    "permission_reference",
+    "permission_version",
+    "allowed_channels",
+    "permission_start",
+    "permission_end",
+    "proposed_version",
+    "proposed_channel",
+    "proposed_start",
+    "proposed_end",
+    "other_supplied_constraints"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Assignment deadline capacity check",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0070000-0000-4000-8000-000000000031",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Modify values solely for your authorized test.\nreturn [{json:{\n  \"asOf\": \"2027-01-15T09:00Z\",\n  \"slots\": [\n    {\n      \"id\": \"S1\",\n      \"start\": \"2027-01-15T09:00Z\",\n      \"end\": \"2027-01-15T11:00Z\"\n    },\n    {\n      \"id\": \"S2\",\n      \"start\": \"2027-01-15T10:30Z\",\n      \"end\": \"2027-01-15T12:00Z\"\n    },\n    {\n      \"id\": \"S3\",\n      \"start\": \"2027-01-15T13:00Z\",\n      \"end\": \"2027-01-15T15:00Z\"\n    },\n    {\n      \"id\": \"S4\",\n      \"start\": \"2027-01-16T09:00Z\",\n      \"end\": \"2027-01-16T11:00Z\"\n    }\n  ],\n  \"rows\": [\n    {\n      \"id\": \"A1\",\n      \"due\": \"2027-01-15T15:00Z\",\n      \"remainingMinutes\": 90\n    },\n    {\n      \"id\": \"A2\",\n      \"due\": \"2027-01-15T15:00Z\",\n      \"remainingMinutes\": 60\n    },\n    {\n      \"id\": \"A3\",\n      \"due\": \"2027-01-16T11:00Z\",\n      \"remainingMinutes\": 60\n    }\n  ]\n}}];"
+      },
+      "id": "b0070000-0000-4000-8000-000000000032",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const envelope=$input.all();\nif(envelope.length!==1||!envelope[0]||!envelope[0].json||typeof envelope[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=envelope[0].json, rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array with at most 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst text=(v,max=120)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst whole=(v,min=0,max=1000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;const t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t/86400000:null;};\nconst minute=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}Z$/.test(v))return null;const t=Date.parse(v);return Number.isFinite(t)&&new Date(t).toISOString().slice(0,16)+'Z'===v?t/60000:null;};\nconst freq=(list,k)=>{const result=new Map();for(const r of list)if(obj(r)&&text(r[k],80)){const key=r[k].trim();result.set(key,(result.get(key)||0)+1);}return result;};\nconst ids=(list,max=1000)=>Array.isArray(list)&&list.length>0&&list.length<=max&&list.every(v=>text(v,80)&&v===v.trim())&&new Set(list).size===list.length;\nconst asOf=minute(cfg.asOf);\nif(asOf===null||!Array.isArray(cfg.slots)||cfg.slots.length>500)throw new Error('Supply asOf UTC minute and at most 500 slots');\nconst slotCounts=freq(cfg.slots,'id'),validSlots=[],excludedSlots=[];\nfor(const [i,s] of cfg.slots.entries()){\n const start=obj(s)?minute(s.start):null,end=obj(s)?minute(s.end):null,id=obj(s)&&text(s.id,80)?s.id.trim():null;\n if(!id||slotCounts.get(id)>1||start===null||end===null||end<=start){excludedSlots.push({row:i+1,id,reason:'invalid_or_duplicate_slot'});continue;}\n validSlots.push({id,row:i+1,start,end});\n}\nvalidSlots.sort((a,b)=>a.start-b.start||a.end-b.end);\nconst overlap=new Set();\nfor(let i=0;i<validSlots.length;i++)for(let j=i+1;j<validSlots.length&&validSlots[j].start<validSlots[i].end;j++){overlap.add(validSlots[i].row);overlap.add(validSlots[j].row);}\nfor(const s of validSlots)if(overlap.has(s.row))excludedSlots.push({row:s.row,id:s.id,reason:'overlapping_slot'});\nconst usable=validSlots.filter(s=>!overlap.has(s.row));\nconst assignmentCounts=freq(rows,'id'),valid=[],held=[];\nfor(const [i,r] of rows.entries()){\n const id=obj(r)&&text(r.id,80)?r.id.trim():null,due=obj(r)?minute(r.due):null;\n if(!id||assignmentCounts.get(id)>1||due===null||!whole(r.remainingMinutes,0,1000000)){held.push({row:i+1,id,reason:'invalid_or_duplicate_assignment'});continue;}\n valid.push({id,due,remainingMinutes:r.remainingMinutes,dueLabel:r.due});\n}\nvalid.sort((a,b)=>a.due-b.due||a.id.localeCompare(b.id));\nconst byDeadline=new Map();\nlet cumulative=0;\nfor(const r of valid){cumulative+=r.remainingMinutes;byDeadline.set(r.due,{deadline:r.dueLabel,cumulativeKnownRemainingMinutes:cumulative});}\nconst checkpoints=[];\nfor(const [due,c] of byDeadline){\n const usableMinutes=usable.reduce((sum,s)=>sum+Math.max(0,Math.min(due,s.end)-Math.max(asOf,s.start)),0);\n checkpoints.push({...c,usableMinutes,shortfallMinutes:Math.max(0,c.cumulativeKnownRemainingMinutes-usableMinutes),slackMinutes:Math.max(0,usableMinutes-c.cumulativeKnownRemainingMinutes)});\n}\nreturn [{json:{asOf:cfg.asOf,excludedSlots,held,checkpoints,planningCaveat:'Capacity includes only validated nonoverlapping slots; cumulative demand covers only valid listed assignments and includes overdue remaining work. No schedule is created.'}}];"
+      },
+      "id": "b0070000-0000-4000-8000-000000000033",
+      "name": "Compare effort and capacity",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Compare effort and capacity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
