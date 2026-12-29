@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Supplier Performance Evidence Summarizer Input",
+  "type": "object",
+  "properties": {
+    "supplier_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "period": {
+      "type": "string",
+      "minLength": 1
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "promised_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "actual_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "delivered_quantity": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "accepted_quantity": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "evidence_reference": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "record_id",
+          "promised_date",
+          "actual_date",
+          "delivered_quantity",
+          "accepted_quantity",
+          "evidence_reference"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "supplier_alias",
+    "period",
+    "records"
+  ],
+  "additionalProperties": false
+}

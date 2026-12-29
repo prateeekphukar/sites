@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "case_reference": {
+      "type": "string"
+    },
+    "policy_basis": {
+      "type": "string"
+    },
+    "timing": {
+      "type": "object",
+      "properties": {
+        "start_date": {
+          "type": "string"
+        },
+        "request_date": {
+          "type": "string"
+        },
+        "elapsed_days": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "deadline": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "within_supplied_window",
+            "outside_supplied_window",
+            "unknown"
+          ]
+        },
+        "calculation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "start_date",
+        "request_date",
+        "elapsed_days",
+        "deadline",
+        "status",
+        "calculation"
+      ],
+      "additionalProperties": false
+    },
+    "condition_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "met",
+              "not_met",
+              "unknown"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requirement",
+          "status",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "triage": {
+      "type": "string",
+      "enum": [
+        "appears_eligible_for_review",
+        "appears_outside_supplied_policy",
+        "needs_clarification"
+      ]
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "manual_next_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision_or_refund_made": {
+      "type": "boolean"
+    },
+    "message_sent": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "case_reference",
+    "policy_basis",
+    "timing",
+    "condition_checks",
+    "triage",
+    "uncertainties",
+    "manual_next_steps",
+    "decision_or_refund_made",
+    "message_sent"
+  ],
+  "additionalProperties": false
+}

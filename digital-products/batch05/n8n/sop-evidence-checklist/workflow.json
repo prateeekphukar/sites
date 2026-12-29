@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | SOP evidence gap checklist",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0050000-0000-4000-8000-000000000031",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic fixture: revise only for authorized test input.\nreturn [{json:{\n  \"asOf\": \"2027-01-15\",\n  \"people\": [\n    \"WORKER-A\",\n    \"WORKER-B\"\n  ],\n  \"competencies\": [\n    \"SOP-01\",\n    \"SOP-02\"\n  ],\n  \"rows\": [\n    {\n      \"person\": \"WORKER-A\",\n      \"competency\": \"SOP-01\",\n      \"status\": \"verified\",\n      \"reference\": \"Synthetic ref A\",\n      \"validThrough\": \"2027-02-01\"\n    },\n    {\n      \"person\": \"WORKER-A\",\n      \"competency\": \"SOP-02\",\n      \"status\": \"pending\",\n      \"reference\": \"\",\n      \"validThrough\": \"2027-02-01\"\n    },\n    {\n      \"person\": \"WORKER-B\",\n      \"competency\": \"SOP-01\",\n      \"status\": \"verified\",\n      \"reference\": \"Synthetic ref B\",\n      \"validThrough\": \"2027-01-10\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0050000-0000-4000-8000-000000000032",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=input[0].json, rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array, up to 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst str=(v,max=120)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst integer=(v,min=0,max=1000000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;const t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t/86400000:null;};\nconst frequencies=(key)=>{const counts=new Map();for(const r of rows)if(obj(r)&&str(r[key],80)){const k=r[key].trim();counts.set(k,(counts.get(k)||0)+1);}return counts;};\nconst asOf=day(cfg.asOf);\nfunction identifiers(v){return Array.isArray(v)&&v.length>0&&v.length<=100&&v.every(x=>str(x,80)&&x===x.trim())&&new Set(v).size===v.length;}\nif(asOf===null||!identifiers(cfg.people)||!identifiers(cfg.competencies))throw new Error('Provide valid asOf and distinct people/competencies arrays of 1–100 identifiers');\nconst people=new Set(cfg.people),competencies=new Set(cfg.competencies),map=new Map(),held=[];\nfor(const [i,r] of rows.entries()){\n if(!obj(r)||!people.has(r.person)||!competencies.has(r.competency)){held.push({row:i+1,reason:'unknown_pair_or_object'});continue;}\n const key=JSON.stringify([r.person,r.competency]);\n if(!map.has(key))map.set(key,[]);\n map.get(key).push({row:i+1,r});\n}\nconst gaps=[],complete=[];\nfor(const person of cfg.people)for(const competency of cfg.competencies){\n const list=map.get(JSON.stringify([person,competency]))||[];\n let reason=null;\n if(!list.length)reason='missing_record';\n else if(list.length>1)reason='ambiguous_duplicate_records';\n else{\n  const r=list[0].r,through=day(r.validThrough);\n  if(!['pending','verified'].includes(r.status))reason='invalid_status';\n  else if(r.status!=='verified')reason='not_verified';\n  else if(!str(r.reference,300))reason='missing_reference';\n  else if(through===null)reason='invalid_valid_through';\n  else if(through<asOf)reason='expired_reference';\n }\n if(reason)gaps.push({person,competency,reason});else complete.push({person,competency,evidenceRecordPresent:true});\n}\nreturn [{json:{asOf:cfg.asOf,pairsChecked:cfg.people.length*cfg.competencies.length,complete,gaps,held,certificationsIssued:0}}];"
+      },
+      "id": "b0050000-0000-4000-8000-000000000033",
+      "name": "Check evidence matrix",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Check evidence matrix",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

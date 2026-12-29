@@ -1,0 +1,47 @@
+{
+  "currencyCode": "USD",
+  "demandUnits": 125,
+  "comparisons": [
+    {
+      "label": "Standard carton",
+      "orderUnits": 125,
+      "surplusUnits": 0,
+      "goodsMinor": 30000,
+      "freightMinor": 1600,
+      "explicitDutyMinor": 600,
+      "otherFixedMinor": 400,
+      "totalMinor": 32600,
+      "landedPerPurchasedUnit": {
+        "numeratorMinor": 32600,
+        "denominatorUnits": 125
+      },
+      "costPerDemandUnitIfSurplusHasZeroCredit": {
+        "numeratorMinor": 32600,
+        "denominatorUnits": 125
+      }
+    },
+    {
+      "label": "Bulk carton",
+      "orderUnits": 200,
+      "surplusUnits": 75,
+      "goodsMinor": 36000,
+      "freightMinor": 1800,
+      "explicitDutyMinor": 900,
+      "otherFixedMinor": 500,
+      "totalMinor": 39200,
+      "landedPerPurchasedUnit": {
+        "numeratorMinor": 39200,
+        "denominatorUnits": 200
+      },
+      "costPerDemandUnitIfSurplusHasZeroCredit": {
+        "numeratorMinor": 39200,
+        "denominatorUnits": 125
+      }
+    }
+  ],
+  "lowestSubmittedTotalMinor": 32600,
+  "lowestTotalOptions": [
+    "Standard carton"
+  ],
+  "note": "Amounts are exact integer minor units. Per-unit values are reported as fractions, not rounded. Only caller-provided fixed costs and tier assumptions are considered; no tax/duty/currency calculations or procurement action."
+}

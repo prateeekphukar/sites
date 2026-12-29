@@ -1,0 +1,44 @@
+{
+  "totalItems": 3,
+  "requiredItems": 2,
+  "requiredSupported": 1,
+  "allRequiredChecksHavePassAndReference": false,
+  "reviewItemIds": [
+    "REQ-02",
+    "OPT-01"
+  ],
+  "checklist": [
+    {
+      "id": "REQ-01",
+      "title": "Layout proof reviewed",
+      "required": true,
+      "status": "pass",
+      "evidenceReferenceCount": 1,
+      "passWithAtLeastOneReference": true,
+      "flags": []
+    },
+    {
+      "id": "REQ-02",
+      "title": "Import row counts reconciled",
+      "required": true,
+      "status": "pass",
+      "evidenceReferenceCount": 0,
+      "passWithAtLeastOneReference": false,
+      "flags": [
+        "missing-evidence-reference"
+      ]
+    },
+    {
+      "id": "OPT-01",
+      "title": "Optional handoff walkthrough",
+      "required": false,
+      "status": "pending",
+      "evidenceReferenceCount": 0,
+      "passWithAtLeastOneReference": false,
+      "flags": [
+        "status-pending"
+      ]
+    }
+  ],
+  "note": "This checks declared statuses and presence of supplied references only. It does not access evidence, validate truth, issue approval or certify acceptance."
+}

@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Purchase request review routing",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0050000-0000-4000-8000-000000000011",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic fixture: revise only for authorized test input.\nreturn [{json:{\n  \"currency\": \"INR\",\n  \"thresholdMinor\": 100000,\n  \"rows\": [\n    {\n      \"id\": \"P1\",\n      \"item\": \"Office stationery\",\n      \"supplier\": \"Demo A\",\n      \"quantity\": 5,\n      \"unitMinor\": 10000,\n      \"reason\": \"Restock\",\n      \"currency\": \"INR\"\n    },\n    {\n      \"id\": \"P2\",\n      \"item\": \"Sample monitor\",\n      \"supplier\": \"Demo B\",\n      \"quantity\": 1,\n      \"unitMinor\": 100000,\n      \"reason\": \"New hire\",\n      \"currency\": \"INR\"\n    },\n    {\n      \"id\": \"P3\",\n      \"item\": \"Demo paper\",\n      \"supplier\": \"\",\n      \"quantity\": 1,\n      \"unitMinor\": 5000,\n      \"reason\": \"Restock\",\n      \"currency\": \"INR\"\n    },\n    {\n      \"id\": \"P4\",\n      \"item\": \"Practice\",\n      \"supplier\": \"Demo\",\n      \"quantity\": 1,\n      \"unitMinor\": 5,\n      \"reason\": \"Example\",\n      \"currency\": \"USD\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0050000-0000-4000-8000-000000000012",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=input[0].json, rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array, up to 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst str=(v,max=120)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst integer=(v,min=0,max=1000000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;const t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t/86400000:null;};\nconst frequencies=(key)=>{const counts=new Map();for(const r of rows)if(obj(r)&&str(r[key],80)){const k=r[key].trim();counts.set(k,(counts.get(k)||0)+1);}return counts;};\nconst currencies=new Set(['USD','EUR','GBP','INR','CAD','AUD']);\nif(!currencies.has(cfg.currency)||!integer(cfg.thresholdMinor,1))throw new Error('Use supported currency and positive thresholdMinor');\nconst held=[],routes=[],counts=frequencies('id');\nfor(const [i,r] of rows.entries()){\n if(!obj(r)){held.push({row:i+1,reasons:['not_object']});continue;}\n const reasons=[], id=str(r.id,80)?r.id.trim():null;\n if(!id)reasons.push('invalid_id');else if(counts.get(id)>1)reasons.push('duplicate_id');\n for(const field of ['item','supplier','reason'])if(!str(r[field],300))reasons.push('missing_'+field);\n if(!integer(r.quantity,1,100000))reasons.push('invalid_quantity');\n if(!integer(r.unitMinor,1))reasons.push('invalid_unit_minor');\n if(r.currency!==cfg.currency)reasons.push('currency_mismatch');\n if(reasons.length){held.push({row:i+1,reasons});continue;}\n const totalMinor=r.quantity*r.unitMinor;\n if(!Number.isSafeInteger(totalMinor)){held.push({row:i+1,reasons:['total_overflow']});continue;}\n routes.push({id,totalMinor,currency:cfg.currency,draftRoute:totalMinor>=cfg.thresholdMinor?'enhanced_review':'standard_review'});\n}\nreturn [{json:{currency:cfg.currency,thresholdMinor:cfg.thresholdMinor,routes,held,approved:0,purchased:0}}];"
+      },
+      "id": "b0050000-0000-4000-8000-000000000013",
+      "name": "Classify draft routes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Classify draft routes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

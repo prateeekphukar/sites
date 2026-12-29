@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Packaging dimensional mismatch review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0050000-0000-4000-8000-000000000051",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic fixture: revise only for authorized test input.\nreturn [{json:{\n  \"toleranceMm\": 2,\n  \"allowRotation\": true,\n  \"rows\": [\n    {\n      \"id\": \"B1\",\n      \"units\": \"mm\",\n      \"expected\": [\n        100,\n        80,\n        40\n      ],\n      \"measured\": [\n        40,\n        100,\n        81\n      ]\n    },\n    {\n      \"id\": \"B2\",\n      \"units\": \"mm\",\n      \"expected\": [\n        100,\n        80,\n        40\n      ],\n      \"measured\": [\n        105,\n        80,\n        40\n      ]\n    },\n    {\n      \"id\": \"B3\",\n      \"units\": \"cm\",\n      \"expected\": [\n        10,\n        8,\n        4\n      ],\n      \"measured\": [\n        10,\n        8,\n        4\n      ]\n    },\n    {\n      \"id\": \"B4\",\n      \"units\": \"mm\",\n      \"expected\": [\n        100,\n        80,\n        40\n      ],\n      \"measured\": [\n        0,\n        80,\n        40\n      ]\n    }\n  ]\n}}];"
+      },
+      "id": "b0050000-0000-4000-8000-000000000052",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=input[0].json, rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array, up to 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst str=(v,max=120)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst integer=(v,min=0,max=1000000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;const t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t/86400000:null;};\nconst frequencies=(key)=>{const counts=new Map();for(const r of rows)if(obj(r)&&str(r[key],80)){const k=r[key].trim();counts.set(k,(counts.get(k)||0)+1);}return counts;};\nif(!integer(cfg.toleranceMm,0,10000)||typeof cfg.allowRotation!=='boolean')throw new Error('Set toleranceMm nonnegative integer <=10000 and allowRotation Boolean');\nconst counts=frequencies('id'),results=[],held=[];\nconst dims=v=>Array.isArray(v)&&v.length===3&&v.every(x=>integer(x,1,10000000));\nfor(const [i,r] of rows.entries()){\n if(!obj(r)){held.push({row:i+1,reasons:['not_object']});continue;}\n const reasons=[],id=str(r.id,80)?r.id.trim():null;\n if(!id)reasons.push('invalid_id');else if(counts.get(id)>1)reasons.push('duplicate_id');\n if(r.units!=='mm')reasons.push('units_must_be_mm');\n if(!dims(r.expected)||!dims(r.measured))reasons.push('invalid_dimensions');\n if(reasons.length){held.push({row:i+1,reasons});continue;}\n const compare=v=>cfg.allowRotation?[...v].sort((a,b)=>b-a):[...v];\n const expected=compare(r.expected),measured=compare(r.measured);\n const deltaMm=measured.map((v,j)=>v-expected[j]);\n results.push({id,comparison:cfg.allowRotation?'largest_to_smallest':'axis_order',expected,measured,deltaMm,withinTolerance:deltaMm.every(d=>Math.abs(d)<=cfg.toleranceMm)});\n}\nreturn [{json:{toleranceMm:cfg.toleranceMm,allowRotation:cfg.allowRotation,results,held,within:results.filter(r=>r.withinTolerance).length,mismatch:results.filter(r=>!r.withinTolerance).length,changesMade:0}}];"
+      },
+      "id": "b0050000-0000-4000-8000-000000000053",
+      "name": "Compare millimetre dimensions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Compare millimetre dimensions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

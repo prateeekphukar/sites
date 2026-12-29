@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Zero denominator",
+      "input": "No due orders or inspected units",
+      "expected": "Both rates null, not zero."
+    },
+    {
+      "case": "Invalid acceptance",
+      "input": "Accepted 8, inspected 6",
+      "expected": "Record invalid, exclusion visible, no fabricated corrected rate."
+    },
+    {
+      "case": "Conflicting duplicates",
+      "input": "Same order ID with different receipt dates",
+      "expected": "Flag conflict; classify outcome unknown until reconciled."
+    }
+  ]
+}

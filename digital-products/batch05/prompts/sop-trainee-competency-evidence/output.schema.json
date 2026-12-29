@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "assessment_status": {
+      "type": "string",
+      "enum": [
+        "evidence_review_complete",
+        "partial",
+        "not_assessed",
+        "defer_qualified_reviewer"
+      ]
+    },
+    "sop_version": {
+      "type": "string"
+    },
+    "criteria_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "criterion": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_quality": {
+            "type": "string",
+            "enum": [
+              "direct",
+              "self_report",
+              "missing",
+              "conflicting"
+            ]
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "evidence_sufficient",
+              "needs_practice",
+              "insufficient",
+              "not_applicable"
+            ]
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "max_score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "criterion",
+          "evidence_refs",
+          "evidence_quality",
+          "result",
+          "score",
+          "max_score",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "assessment_summary": {
+      "type": "string"
+    },
+    "followup_practice": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reviewer_checklist": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "formal_certification_or_permission_granted": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "assessment_status",
+    "sop_version",
+    "criteria_results",
+    "assessment_summary",
+    "followup_practice",
+    "reviewer_checklist",
+    "formal_certification_or_permission_granted"
+  ],
+  "additionalProperties": false
+}

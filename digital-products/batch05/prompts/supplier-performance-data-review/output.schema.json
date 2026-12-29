@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "partial",
+        "insufficient"
+      ]
+    },
+    "period": {
+      "type": "string"
+    },
+    "suppliers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "supplier_alias": {
+            "type": "string"
+          },
+          "due_order_rows_eligible": {
+            "type": "number"
+          },
+          "order_denominator": {
+            "type": "number"
+          },
+          "on_time_orders": {
+            "type": "number"
+          },
+          "order_unknown_or_excluded": {
+            "type": "number"
+          },
+          "on_time_rate_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "inspection_records_valid": {
+            "type": "number"
+          },
+          "inspection_records_invalid": {
+            "type": "number"
+          },
+          "inspected_units": {
+            "type": "number"
+          },
+          "accepted_units": {
+            "type": "number"
+          },
+          "acceptance_rate_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "supplier_alias",
+          "due_order_rows_eligible",
+          "order_denominator",
+          "on_time_orders",
+          "order_unknown_or_excluded",
+          "on_time_rate_pct",
+          "inspection_records_valid",
+          "inspection_records_invalid",
+          "inspected_units",
+          "accepted_units",
+          "acceptance_rate_pct",
+          "evidence_refs",
+          "limitations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "data_issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "manual_review_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "changes_or_messages_made": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "review_status",
+    "period",
+    "suppliers",
+    "data_issues",
+    "manual_review_actions",
+    "changes_or_messages_made"
+  ],
+  "additionalProperties": false
+}

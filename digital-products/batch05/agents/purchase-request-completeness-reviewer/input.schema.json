@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Purchase Request Completeness Reviewer Input",
+  "type": "object",
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "business_need": {
+      "type": "string",
+      "minLength": 1
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "required_specs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "description",
+          "quantity",
+          "required_specs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "budget_ceiling": {
+      "type": "number",
+      "minimum": 0
+    },
+    "supplier_quote": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "supplier_alias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "item_total": {
+          "type": "number",
+          "minimum": 0
+        },
+        "additional_cost": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "supplier_alias",
+        "item_total",
+        "additional_cost",
+        "valid_until"
+      ],
+      "additionalProperties": false
+    },
+    "required_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "approval_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "request_id",
+    "business_need",
+    "items",
+    "currency",
+    "budget_ceiling",
+    "supplier_quote",
+    "required_date",
+    "approval_reference"
+  ],
+  "additionalProperties": false
+}

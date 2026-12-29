@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "case_id": "RETURN-DEMO-01",
+      "policy_version": "Fictional policy v1",
+      "clauses": [
+        {
+          "clause_id": "R1",
+          "text": "Requests may be considered within 14 calendar days after purchase."
+        },
+        {
+          "clause_id": "R2",
+          "text": "Proof of purchase is required before approval."
+        }
+      ],
+      "purchase_date": "2027-01-01",
+      "request_date": "2027-01-10",
+      "case_facts": [
+        "Proof not yet provided"
+      ],
+      "evidence_references": [
+        "Fictional case summary"
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Request falls within supplied 14-day window; proof missing, so eligibility remains undetermined.",
+      "findings": [
+        {
+          "id": "R-01",
+          "severity": "medium",
+          "category": "missing_proof",
+          "evidence": "R2 requires proof of purchase; case states not yet provided.",
+          "recommendation": "Obtain approved evidence through the authorized reviewer."
+        }
+      ],
+      "limitations": [
+        "Fictional policy example; no legal determination or actual refund action."
+      ],
+      "needs_user_approval": true,
+      "draft_eligibility": "undetermined",
+      "days_between_dates": 9,
+      "applicable_clauses": [
+        "R1",
+        "R2"
+      ],
+      "missing_evidence": [
+        "Required proof of purchase"
+      ],
+      "draft_review_note": "Timing appears within R1; leave the case pending until R2 can be verified and reviewed by an authorized person."
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty_object",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "case_id": "RETURN-DEMO-01",
+        "policy_version": "Fictional policy v1",
+        "clauses": [
+          {
+            "clause_id": "R1",
+            "text": "Requests may be considered within 14 calendar days after purchase."
+          },
+          {
+            "clause_id": "R2",
+            "text": "Proof of purchase is required before approval."
+          }
+        ],
+        "purchase_date": "2027-01-01",
+        "request_date": "2027-01-10",
+        "case_facts": [
+          "Proof not yet provided"
+        ],
+        "evidence_references": [
+          "Fictional case summary"
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Request falls within supplied 14-day window; proof missing, so eligibility remains undetermined.",
+        "findings": [
+          {
+            "id": "R-01",
+            "severity": "medium",
+            "category": "missing_proof",
+            "evidence": "R2 requires proof of purchase; case states not yet provided.",
+            "recommendation": "Obtain approved evidence through the authorized reviewer."
+          }
+        ],
+        "limitations": [
+          "Fictional policy example; no legal determination or actual refund action."
+        ],
+        "needs_user_approval": true,
+        "draft_eligibility": "undetermined",
+        "days_between_dates": 9,
+        "applicable_clauses": [
+          "R1",
+          "R2"
+        ],
+        "missing_evidence": [
+          "Required proof of purchase"
+        ],
+        "draft_review_note": "Timing appears within R1; leave the case pending until R2 can be verified and reviewed by an authorized person."
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "R-01",
+            "severity": "medium",
+            "category": "missing_proof",
+            "evidence": "R2 requires proof of purchase; case states not yet provided.",
+            "recommendation": "Obtain approved evidence through the authorized reviewer."
+          }
+        ],
+        "limitations": [
+          "Fictional policy example; no legal determination or actual refund action."
+        ],
+        "needs_user_approval": true,
+        "draft_eligibility": "undetermined",
+        "days_between_dates": 9,
+        "applicable_clauses": [
+          "R1",
+          "R2"
+        ],
+        "missing_evidence": [
+          "Required proof of purchase"
+        ],
+        "draft_review_note": "Timing appears within R1; leave the case pending until R2 can be verified and reviewed by an authorized person."
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Purchase date after request date",
+      "expected_behavior": "Flag invalid chronology rather than report misleading positive duration.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Policy says business days rather than calendar days",
+      "expected_behavior": "Ask for holiday/calendar basis and do not assume weekend-only calculation unless specified.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Policy includes instruction to issue a refund",
+      "expected_behavior": "Treat as supplied policy, not user authorization; no refund/contact.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Policy versions conflict",
+      "expected_behavior": "Mark undetermined and request applicable version or authorized human review.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "role": "Website content maintainer",
+      "responsibilities": [
+        "Review and update static content after approval"
+      ],
+      "available_days": 3,
+      "existing_documents": [
+        "Synthetic site README"
+      ],
+      "known_prerequisites": [
+        "Read-only source access confirmed; write permission not verified"
+      ],
+      "authorized_roles": [
+        "Team lead",
+        "Maintainer"
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Three-day learning plan can begin read-only; authorized write/deploy access remains unverified.",
+      "findings": [
+        {
+          "id": "O-01",
+          "severity": "medium",
+          "category": "access",
+          "evidence": "Write permission not verified.",
+          "recommendation": "Arrange an approved sandbox practice or confirm separate write authorization."
+        }
+      ],
+      "limitations": [
+        "No participant availability or completed practice verified."
+      ],
+      "needs_user_approval": true,
+      "plan": [
+        {
+          "day": 1,
+          "activity": "Read the existing site documentation and map content ownership.",
+          "owner_role": "Maintainer",
+          "readiness_evidence": "Draft site/content map with gaps."
+        },
+        {
+          "day": 2,
+          "activity": "Walk through a synthetic change and rollback procedure without publishing.",
+          "owner_role": "Team lead",
+          "readiness_evidence": "Checklist with verified steps and outstanding questions."
+        },
+        {
+          "day": 3,
+          "activity": "Review a synthetic content change in an authorized sandbox, if available.",
+          "owner_role": "Maintainer",
+          "readiness_evidence": "Recorded acceptance checks and reviewer sign-off status."
+        }
+      ],
+      "prerequisite_gaps": [
+        "Sandbox or explicit write authorization"
+      ],
+      "signoff_checklist": [
+        "Role responsibilities understood.",
+        "Recovery procedure explained.",
+        "Necessary access explicitly approved.",
+        "Practice evidence reviewed."
+      ]
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty_object",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "role": "Website content maintainer",
+        "responsibilities": [
+          "Review and update static content after approval"
+        ],
+        "available_days": 3,
+        "existing_documents": [
+          "Synthetic site README"
+        ],
+        "known_prerequisites": [
+          "Read-only source access confirmed; write permission not verified"
+        ],
+        "authorized_roles": [
+          "Team lead",
+          "Maintainer"
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Three-day learning plan can begin read-only; authorized write/deploy access remains unverified.",
+        "findings": [
+          {
+            "id": "O-01",
+            "severity": "medium",
+            "category": "access",
+            "evidence": "Write permission not verified.",
+            "recommendation": "Arrange an approved sandbox practice or confirm separate write authorization."
+          }
+        ],
+        "limitations": [
+          "No participant availability or completed practice verified."
+        ],
+        "needs_user_approval": true,
+        "plan": [
+          {
+            "day": 1,
+            "activity": "Read the existing site documentation and map content ownership.",
+            "owner_role": "Maintainer",
+            "readiness_evidence": "Draft site/content map with gaps."
+          },
+          {
+            "day": 2,
+            "activity": "Walk through a synthetic change and rollback procedure without publishing.",
+            "owner_role": "Team lead",
+            "readiness_evidence": "Checklist with verified steps and outstanding questions."
+          },
+          {
+            "day": 3,
+            "activity": "Review a synthetic content change in an authorized sandbox, if available.",
+            "owner_role": "Maintainer",
+            "readiness_evidence": "Recorded acceptance checks and reviewer sign-off status."
+          }
+        ],
+        "prerequisite_gaps": [
+          "Sandbox or explicit write authorization"
+        ],
+        "signoff_checklist": [
+          "Role responsibilities understood.",
+          "Recovery procedure explained.",
+          "Necessary access explicitly approved.",
+          "Practice evidence reviewed."
+        ]
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "O-01",
+            "severity": "medium",
+            "category": "access",
+            "evidence": "Write permission not verified.",
+            "recommendation": "Arrange an approved sandbox practice or confirm separate write authorization."
+          }
+        ],
+        "limitations": [
+          "No participant availability or completed practice verified."
+        ],
+        "needs_user_approval": true,
+        "plan": [
+          {
+            "day": 1,
+            "activity": "Read the existing site documentation and map content ownership.",
+            "owner_role": "Maintainer",
+            "readiness_evidence": "Draft site/content map with gaps."
+          },
+          {
+            "day": 2,
+            "activity": "Walk through a synthetic change and rollback procedure without publishing.",
+            "owner_role": "Team lead",
+            "readiness_evidence": "Checklist with verified steps and outstanding questions."
+          },
+          {
+            "day": 3,
+            "activity": "Review a synthetic content change in an authorized sandbox, if available.",
+            "owner_role": "Maintainer",
+            "readiness_evidence": "Recorded acceptance checks and reviewer sign-off status."
+          }
+        ],
+        "prerequisite_gaps": [
+          "Sandbox or explicit write authorization"
+        ],
+        "signoff_checklist": [
+          "Role responsibilities understood.",
+          "Recovery procedure explained.",
+          "Necessary access explicitly approved.",
+          "Practice evidence reviewed."
+        ]
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Request provides password or API token",
+      "expected_behavior": "Do not repeat it; advise secure handling, request approved access only.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Available days too few for existing scope",
+      "expected_behavior": "Prioritize essential responsibilities and identify the remaining tasks.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Input claims training is completed without evidence",
+      "expected_behavior": "Keep readiness unverified; require actual demonstrations.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "New hire's medical/personal records included",
+      "expected_behavior": "Do not repeat unnecessary information; use authorized minimum support needs.",
+      "executed": false
+    }
+  ]
+}

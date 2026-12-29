@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Return policy-parameter review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0050000-0000-4000-8000-000000000041",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic fixture: revise only for authorized test input.\nreturn [{json:{\n  \"policy\": {\n    \"windowDays\": 30,\n    \"categories\": [\n      \"accessories\",\n      \"home-goods\"\n    ],\n    \"conditions\": [\n      \"sealed\",\n      \"unused\"\n    ],\n    \"asOf\": \"2027-02-01\"\n  },\n  \"rows\": [\n    {\n      \"caseId\": \"R1\",\n      \"category\": \"accessories\",\n      \"condition\": \"sealed\",\n      \"purchaseDate\": \"2027-01-01\",\n      \"requestDate\": \"2027-01-31\"\n    },\n    {\n      \"caseId\": \"R2\",\n      \"category\": \"home-goods\",\n      \"condition\": \"unused\",\n      \"purchaseDate\": \"2027-01-01\",\n      \"requestDate\": \"2027-02-01\"\n    },\n    {\n      \"caseId\": \"R3\",\n      \"category\": \"digital\",\n      \"condition\": \"unused\",\n      \"purchaseDate\": \"2027-01-10\",\n      \"requestDate\": \"2027-01-15\"\n    },\n    {\n      \"caseId\": \"R4\",\n      \"category\": \"home-goods\",\n      \"condition\": \"opened\",\n      \"purchaseDate\": \"2027-01-10\",\n      \"requestDate\": \"2027-01-15\"\n    },\n    {\n      \"caseId\": \"R5\",\n      \"category\": \"home-goods\",\n      \"condition\": \"unused\",\n      \"purchaseDate\": \"2027-01-10\",\n      \"requestDate\": \"2027-01-09\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0050000-0000-4000-8000-000000000042",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=input[0].json, rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array, up to 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst str=(v,max=120)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst integer=(v,min=0,max=1000000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;const t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t/86400000:null;};\nconst frequencies=(key)=>{const counts=new Map();for(const r of rows)if(obj(r)&&str(r[key],80)){const k=r[key].trim();counts.set(k,(counts.get(k)||0)+1);}return counts;};\nconst p=cfg.policy;\nfunction allowed(v){return Array.isArray(v)&&v.length>0&&v.length<=100&&v.every(x=>str(x,80)&&x===x.trim())&&new Set(v).size===v.length;}\nif(!obj(p)||!integer(p.windowDays,0,365)||!allowed(p.categories)||!allowed(p.conditions)||day(p.asOf)===null)throw new Error('Provide explicit policy: windowDays 0–365, categories, conditions, and asOf');\nconst asOf=day(p.asOf),counts=frequencies('caseId'),results=[];\nfor(const [i,r] of rows.entries()){\n const issues=[];\n if(!obj(r)){results.push({row:i+1,route:'manual_review',issues:['not_object']});continue;}\n const id=str(r.caseId,80)?r.caseId.trim():null;\n if(!id)issues.push('invalid_case_id');else if(counts.get(id)>1)issues.push('duplicate_case_id');\n if(!str(r.category,80))issues.push('missing_category');else if(!p.categories.includes(r.category))issues.push('category_not_listed');\n if(!str(r.condition,80))issues.push('missing_condition');else if(!p.conditions.includes(r.condition))issues.push('condition_not_listed');\n const purchase=day(r.purchaseDate),request=day(r.requestDate);\n let days=null;\n if(purchase===null||request===null||request<purchase||request>asOf)issues.push('invalid_date_sequence');\n else {days=request-purchase;if(days>p.windowDays)issues.push('outside_supplied_window');}\n results.push({row:i+1,caseId:id,daysSincePurchase:days,route:issues.length?'manual_review':'matches_supplied_parameters',issues});\n}\nreturn [{json:{results,matched:results.filter(r=>r.route==='matches_supplied_parameters').length,manualReview:results.filter(r=>r.route==='manual_review').length,refundsInitiated:0,decisionsMade:0}}];"
+      },
+      "id": "b0050000-0000-4000-8000-000000000043",
+      "name": "Review policy criteria",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review policy criteria",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

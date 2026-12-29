@@ -1,0 +1,414 @@
+{
+  "automation_commands": [
+    {
+      "entrypoint": "automations/mini_automations.py",
+      "name": "invoices",
+      "qa": "8 shared unit tests; CLI synthetic example executed and JSON parsed",
+      "sample": "automations/samples/invoices.csv"
+    },
+    {
+      "entrypoint": "automations/mini_automations.py",
+      "name": "renewals",
+      "qa": "8 shared unit tests; CLI synthetic example executed and JSON parsed",
+      "sample": "automations/samples/renewals.csv"
+    },
+    {
+      "entrypoint": "automations/mini_automations.py",
+      "name": "habits",
+      "qa": "8 shared unit tests; CLI synthetic example executed and JSON parsed",
+      "sample": "automations/samples/habits.csv"
+    },
+    {
+      "entrypoint": "automations/mini_automations.py",
+      "name": "tasks",
+      "qa": "8 shared unit tests; CLI synthetic example executed and JSON parsed",
+      "sample": "automations/samples/tasks.csv"
+    },
+    {
+      "entrypoint": "automations/mini_automations.py",
+      "name": "expenses",
+      "qa": "8 shared unit tests; CLI synthetic example executed and JSON parsed",
+      "sample": "automations/samples/expenses.csv"
+    }
+  ],
+  "automation_files": [
+    {
+      "path": "automations/README.md",
+      "sha256": "d81c210af831251adfeee095b8d4eb3d4ca92aec365983661777006b959a3c56"
+    },
+    {
+      "path": "automations/mini_automations.py",
+      "sha256": "86fc3441aa08a84c4ffa886ddaf06d39a948e0992b50ba84970230c51edcbf59"
+    },
+    {
+      "path": "automations/samples/expenses.csv",
+      "sha256": "9458882fb55fa8d9e1a7acfaea776b95708303bbb9eab5e3d5202a28bc5d52c1"
+    },
+    {
+      "path": "automations/samples/habits.csv",
+      "sha256": "07fc41ef9e58a9568ad3c9475424096a291632b61aee2e3c413aab3e9421bcf9"
+    },
+    {
+      "path": "automations/samples/invoices.csv",
+      "sha256": "0a8513c286d7bcc3e07dca74811f81733d9f3618fba7a455d3fd9b5974d8ca67"
+    },
+    {
+      "path": "automations/samples/renewals.csv",
+      "sha256": "5bc0d8e93c88d7a5dabc3264fd1ec7c4e93c5c7a28322c23a41213f682975b3c"
+    },
+    {
+      "path": "automations/samples/tasks.csv",
+      "sha256": "6d08935c11feb4541127677d556bd8ab5b3c7364adec8fcda97d6f70a233ea9c"
+    },
+    {
+      "path": "automations/test_mini_automations.py",
+      "sha256": "c5fb177f09348aee065598beec1baa9e26807f0bee87878d326926bb85060db3"
+    }
+  ],
+  "batch": "01",
+  "product_kits": [],
+  "sales_packages": [],
+  "shared_product_files": [],
+  "templates": [
+    {
+      "files": [
+        {
+          "path": "notion/resolution-compass-2027/README.md",
+          "sha256": "371b436e5bfc021f02b168c4eaf4a7b1ade1f4232606b02b58b3102d1004fb47"
+        },
+        {
+          "path": "notion/resolution-compass-2027/cover.svg",
+          "sha256": "574ecacfcca9e1f6b210c1119e58cacb630d1a111f2c39a0b07b12cf5e991788"
+        },
+        {
+          "path": "notion/resolution-compass-2027/data.csv",
+          "sha256": "915f84f543069f03486af73ef683e9317843f8d77403594528a5d13da2b259e0"
+        }
+      ],
+      "id": "notion/resolution-compass-2027",
+      "platform": "notion",
+      "qa": "CSV/Markdown/SVG structure validated; native Notion import not tested",
+      "workflow_family": "goal-planning"
+    },
+    {
+      "files": [
+        {
+          "path": "notion/habit-experiment-lab/README.md",
+          "sha256": "d8a5ca98eaf3150f20d7a0f6efab1753c80b1b315258c7655a390c1c9942e026"
+        },
+        {
+          "path": "notion/habit-experiment-lab/cover.svg",
+          "sha256": "7fcde1e4e505cb3a594c57ea5580d3f6cadb3a82ee619b204b333700fe9fa5dc"
+        },
+        {
+          "path": "notion/habit-experiment-lab/data.csv",
+          "sha256": "e119e6283c53fee8551f8603e63e913c5095c5048c6a413111f8e019bc865c93"
+        }
+      ],
+      "id": "notion/habit-experiment-lab",
+      "platform": "notion",
+      "qa": "CSV/Markdown/SVG structure validated; native Notion import not tested",
+      "workflow_family": "habit-experiment"
+    },
+    {
+      "files": [
+        {
+          "path": "notion/weekly-reset-dashboard/README.md",
+          "sha256": "36287670915d9840acc0f1ed5f6655ea829e8068acc8342a51e914bb622ce2ae"
+        },
+        {
+          "path": "notion/weekly-reset-dashboard/cover.svg",
+          "sha256": "b53cf7b2f9d718b745ffb6f80c809a6a665ae885fffe6143350d5d9d2938058d"
+        },
+        {
+          "path": "notion/weekly-reset-dashboard/data.csv",
+          "sha256": "a65eb7dc689c838e4c5d7801dffb76bee7503b7b41fc6fdf7e0892270e86cabe"
+        }
+      ],
+      "id": "notion/weekly-reset-dashboard",
+      "platform": "notion",
+      "qa": "CSV/Markdown/SVG structure validated; native Notion import not tested",
+      "workflow_family": "weekly-capacity"
+    },
+    {
+      "files": [
+        {
+          "path": "notion/focus-sprint-ledger/README.md",
+          "sha256": "78f5f3d21685ab0019b774d9053d6fe732fa4893ee72d08ae12c1d53d81de0f3"
+        },
+        {
+          "path": "notion/focus-sprint-ledger/cover.svg",
+          "sha256": "1e4318ea1c769d0b28c7004afbe264b4ddf5f8eed6821794fa426355a29a1682"
+        },
+        {
+          "path": "notion/focus-sprint-ledger/data.csv",
+          "sha256": "b5321f70d9733977bd80f8b42db6a4b143e9730388cd9062b548797d9affcf5c"
+        }
+      ],
+      "id": "notion/focus-sprint-ledger",
+      "platform": "notion",
+      "qa": "CSV/Markdown/SVG structure validated; native Notion import not tested",
+      "workflow_family": "focus-session-audit"
+    },
+    {
+      "files": [
+        {
+          "path": "notion/skill-learning-roadmap/README.md",
+          "sha256": "c5b544a6bb79f316c35a83136cbfaa001cc013efb22e2eee6834fc63af540a69"
+        },
+        {
+          "path": "notion/skill-learning-roadmap/cover.svg",
+          "sha256": "f0bf5659cde095505f1d81375895af7130d5c18f6018bed31f902dfacbbf8831"
+        },
+        {
+          "path": "notion/skill-learning-roadmap/data.csv",
+          "sha256": "e5a2e8cc7289b0e8493a250be04e9903b1fc05db1fb994be5bc702a6fb835c95"
+        }
+      ],
+      "id": "notion/skill-learning-roadmap",
+      "platform": "notion",
+      "qa": "CSV/Markdown/SVG structure validated; native Notion import not tested",
+      "workflow_family": "skill-evidence"
+    },
+    {
+      "files": [
+        {
+          "path": "notion/reading-to-action/README.md",
+          "sha256": "cbd7c022d85e0fb637fef2f416f043269868f4dfd4a0966e09adfbedc8278cb9"
+        },
+        {
+          "path": "notion/reading-to-action/cover.svg",
+          "sha256": "f39d2483eca34c3cde94546a8c34be85525ae36fd5420eb77487ebdd5a7eb983"
+        },
+        {
+          "path": "notion/reading-to-action/data.csv",
+          "sha256": "969abb5b92efcbeb005b27d924f03db852201404ae0a53d4cc14e2a5c3470672"
+        }
+      ],
+      "id": "notion/reading-to-action",
+      "platform": "notion",
+      "qa": "CSV/Markdown/SVG structure validated; native Notion import not tested",
+      "workflow_family": "reading-experiments"
+    },
+    {
+      "files": [
+        {
+          "path": "notion/digital-declutter/README.md",
+          "sha256": "7ea7125211b94e12fd6dd867039ab7505a9f2492e521fd93a7673efde1a2d279"
+        },
+        {
+          "path": "notion/digital-declutter/cover.svg",
+          "sha256": "b30d4c4be25d3a26b3073c6724c1ea5426146ab04ea1908423f33b0fff7f6740"
+        },
+        {
+          "path": "notion/digital-declutter/data.csv",
+          "sha256": "d661a46714e0429285a9f0e72022216098b352709fcf6bc99fea82638f4ac1ba"
+        }
+      ],
+      "id": "notion/digital-declutter",
+      "platform": "notion",
+      "qa": "CSV/Markdown/SVG structure validated; native Notion import not tested",
+      "workflow_family": "digital-declutter"
+    },
+    {
+      "files": [
+        {
+          "path": "notion/energy-capacity-planner/README.md",
+          "sha256": "89e4091b60ec1eb248d28906ec50f348f1332b2372a6e80f1c9e8eb2b30cffdb"
+        },
+        {
+          "path": "notion/energy-capacity-planner/cover.svg",
+          "sha256": "da81961ab02b0d277d4273f99b14487a6c3ed47eb1a610a3d5cae3bcc8f65d75"
+        },
+        {
+          "path": "notion/energy-capacity-planner/data.csv",
+          "sha256": "f6a1384a2d9a2eb341fb5a6d75ae7c91a138e5690baf2cd43bb40e9393bf3eb9"
+        }
+      ],
+      "id": "notion/energy-capacity-planner",
+      "platform": "notion",
+      "qa": "CSV/Markdown/SVG structure validated; native Notion import not tested",
+      "workflow_family": "energy-matched-scheduling"
+    },
+    {
+      "files": [
+        {
+          "path": "obsidian/2027-yearly-compass.md",
+          "sha256": "2d4f15a18a037e17b7c7ee39e6a462ba85cec1ebc0a1467ea5f401145eb9721b"
+        }
+      ],
+      "id": "obsidian/2027-yearly-compass.md",
+      "platform": "obsidian",
+      "qa": "YAML and Markdown checks, manual formulas, native app not tested",
+      "workflow_family": "goal-planning"
+    },
+    {
+      "files": [
+        {
+          "path": "obsidian/habit-experiment.md",
+          "sha256": "b211b1da300b3d1cd064c42df3b22aeec4b08ab7dba32688ad69975cb5a77bbe"
+        }
+      ],
+      "id": "obsidian/habit-experiment.md",
+      "platform": "obsidian",
+      "qa": "YAML and Markdown checks, manual formulas, native app not tested",
+      "workflow_family": "habit-experiment"
+    },
+    {
+      "files": [
+        {
+          "path": "obsidian/weekly-reset.md",
+          "sha256": "1e1c64ccd1d904c5361a9c29bce10498f1acbfa47b00d8417716b7002cbc7697"
+        }
+      ],
+      "id": "obsidian/weekly-reset.md",
+      "platform": "obsidian",
+      "qa": "YAML and Markdown checks, manual formulas, native app not tested",
+      "workflow_family": "weekly-capacity"
+    },
+    {
+      "files": [
+        {
+          "path": "obsidian/90-day-project-sprint.md",
+          "sha256": "f0f1ebe7722f77e691e95ac6eeafdf2a0bb707808b1ecff11277490c380b7eb6"
+        }
+      ],
+      "id": "obsidian/90-day-project-sprint.md",
+      "platform": "obsidian",
+      "qa": "YAML and Markdown checks, manual formulas, native app not tested",
+      "workflow_family": "project-sprint"
+    },
+    {
+      "files": [
+        {
+          "path": "obsidian/decision-journal.md",
+          "sha256": "ae6f78d598cba661a95e9b679771a02a7ded7063ec04532a6e96828ecee1b897"
+        }
+      ],
+      "id": "obsidian/decision-journal.md",
+      "platform": "obsidian",
+      "qa": "YAML and Markdown checks, manual formulas, native app not tested",
+      "workflow_family": "decision-calibration"
+    },
+    {
+      "files": [
+        {
+          "path": "obsidian/invoice-aging.md",
+          "sha256": "65a442045bbf499f3a2897cfe33ff94d7448afa34ca6358ef560dc47b704333c"
+        }
+      ],
+      "id": "obsidian/invoice-aging.md",
+      "platform": "obsidian",
+      "qa": "YAML and Markdown checks, manual formulas, native app not tested",
+      "workflow_family": "invoice-receivables"
+    },
+    {
+      "files": [
+        {
+          "path": "obsidian/monthly-cash-runway.md",
+          "sha256": "a91ff8690caf55f1050f256248fbc7a4b367093f0e1ca3e8cb266154c52e6551"
+        }
+      ],
+      "id": "obsidian/monthly-cash-runway.md",
+      "platform": "obsidian",
+      "qa": "YAML and Markdown checks, manual formulas, native app not tested",
+      "workflow_family": "cash-runway"
+    },
+    {
+      "files": [
+        {
+          "path": "obsidian/monthly-close-checklist.md",
+          "sha256": "8bfc9e31a9cf8bcf9e73dcdba926c48145e039a967963a85bd196f2fe4e63319"
+        }
+      ],
+      "id": "obsidian/monthly-close-checklist.md",
+      "platform": "obsidian",
+      "qa": "YAML and Markdown checks, manual formulas, native app not tested",
+      "workflow_family": "monthly-close"
+    },
+    {
+      "files": [
+        {
+          "path": "sheets/2027-resolution-milestones.xlsx",
+          "sha256": "8e65052d202a30d24d9f14cc1ace4fdd46edbdf3dd3966bd35fa9dbec20af613"
+        }
+      ],
+      "id": "sheets/2027-resolution-milestones.xlsx",
+      "platform": "sheets",
+      "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested; one native Google Sheets import subsequently verified: chart and cell validation present; fictional input 3 to 6 changed row progress 25% to 50%, dashboard 44.6667% to 49.6667%, restored original values. Visual rendering not checked.",
+      "workflow_family": "goal-planning"
+    },
+    {
+      "files": [
+        {
+          "path": "sheets/weekly-habit-scorecard.xlsx",
+          "sha256": "3a917e779914e0da90e6c19d42a922735c9e41aac5bf773399883c65bb970dc3"
+        }
+      ],
+      "id": "sheets/weekly-habit-scorecard.xlsx",
+      "platform": "sheets",
+      "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested; subsequently imported natively to Google Sheets, chart/validation metadata verified, changed and restored a synthetic input; row and dashboard recalculate correctly. Visual rendering untested.",
+      "workflow_family": "habit-experiment"
+    },
+    {
+      "files": [
+        {
+          "path": "sheets/weekly-time-budget-audit.xlsx",
+          "sha256": "80d1a3b13665399e38fdf60cba85e216fb4be9101d828865d92496659b13aa93"
+        }
+      ],
+      "id": "sheets/weekly-time-budget-audit.xlsx",
+      "platform": "sheets",
+      "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested; subsequently imported natively to Google Sheets, chart/validation metadata verified, changed and restored a synthetic input; row and dashboard recalculate correctly. Visual rendering untested.",
+      "workflow_family": "weekly-capacity"
+    },
+    {
+      "files": [
+        {
+          "path": "sheets/cash-movement-ledger.xlsx",
+          "sha256": "7bbd340c72d7dd23745fe80cb6ca975d3f61c31a8739fd2eea29950a19a8f5b7"
+        }
+      ],
+      "id": "sheets/cash-movement-ledger.xlsx",
+      "platform": "sheets",
+      "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested",
+      "workflow_family": "cash-movement"
+    },
+    {
+      "files": [
+        {
+          "path": "sheets/invoice-follow-up-desk.xlsx",
+          "sha256": "6fba1b6313254029d9d53235691a6ddecd27374cb010d544e0009576f248ab8f"
+        }
+      ],
+      "id": "sheets/invoice-follow-up-desk.xlsx",
+      "platform": "sheets",
+      "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested",
+      "workflow_family": "invoice-receivables"
+    },
+    {
+      "files": [
+        {
+          "path": "sheets/subscription-renewal-cost-planner.xlsx",
+          "sha256": "80af40b4854ddfbb55953ca8ad4d3f0a1a120c5adc349a321f7eb7c5fc1edb07"
+        }
+      ],
+      "id": "sheets/subscription-renewal-cost-planner.xlsx",
+      "platform": "sheets",
+      "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested",
+      "workflow_family": "subscription-renewals"
+    },
+    {
+      "files": [
+        {
+          "path": "sheets/freelance-project-profitability.xlsx",
+          "sha256": "af11a31473aa3567127b664c0e3e14542788dc04b764bd67de7f626c215b098f"
+        }
+      ],
+      "id": "sheets/freelance-project-profitability.xlsx",
+      "platform": "sheets",
+      "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested",
+      "workflow_family": "freelance-profitability"
+    }
+  ]
+}

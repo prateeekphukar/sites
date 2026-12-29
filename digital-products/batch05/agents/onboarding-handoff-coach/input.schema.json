@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Onboarding Handoff Coach Input",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "minLength": 1
+    },
+    "responsibilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "available_days": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "existing_documents": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "known_prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "authorized_roles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "role",
+    "responsibilities",
+    "available_days",
+    "existing_documents",
+    "known_prerequisites",
+    "authorized_roles"
+  ],
+  "additionalProperties": false
+}

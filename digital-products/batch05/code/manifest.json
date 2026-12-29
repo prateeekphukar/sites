@@ -1,0 +1,68 @@
+{
+  "category": "code",
+  "count": 5,
+  "runtime": "Node.js 18+; tested Node v24.24.0",
+  "dependencies": [],
+  "tests": {
+    "command": "node --test test.mjs",
+    "passed": 36,
+    "failed": 0
+  },
+  "kits": [
+    {
+      "id": "box-fit",
+      "workflow_family": "box-fit",
+      "entrypoint": "box-fit/index.mjs",
+      "runner": "run.mjs",
+      "sample": "box-fit/sample.json",
+      "expected": "box-fit/expected.json",
+      "guide": "box-fit/README.md",
+      "graphic": "box-fit/diagram.svg",
+      "qa": "6 behavior tests and 1 actual CLI test"
+    },
+    {
+      "id": "landed-tiers",
+      "workflow_family": "landed-tiers",
+      "entrypoint": "landed-tiers/index.mjs",
+      "runner": "run.mjs",
+      "sample": "landed-tiers/sample.json",
+      "expected": "landed-tiers/expected.json",
+      "guide": "landed-tiers/README.md",
+      "graphic": "landed-tiers/diagram.svg",
+      "qa": "6 behavior tests and 1 actual CLI test"
+    },
+    {
+      "id": "sku-checksum",
+      "workflow_family": "sku-checksum",
+      "entrypoint": "sku-checksum/index.mjs",
+      "runner": "run.mjs",
+      "sample": "sku-checksum/sample.json",
+      "expected": "sku-checksum/expected.json",
+      "guide": "sku-checksum/README.md",
+      "graphic": "sku-checksum/diagram.svg",
+      "qa": "6 behavior tests and 1 actual CLI test"
+    },
+    {
+      "id": "sla-deadline",
+      "workflow_family": "sla-deadline",
+      "entrypoint": "sla-deadline/index.mjs",
+      "runner": "run.mjs",
+      "sample": "sla-deadline/sample.json",
+      "expected": "sla-deadline/expected.json",
+      "guide": "sla-deadline/README.md",
+      "graphic": "sla-deadline/diagram.svg",
+      "qa": "6 behavior tests and 1 actual CLI test"
+    },
+    {
+      "id": "acceptance-evidence",
+      "workflow_family": "acceptance-evidence",
+      "entrypoint": "acceptance-evidence/index.mjs",
+      "runner": "run.mjs",
+      "sample": "acceptance-evidence/sample.json",
+      "expected": "acceptance-evidence/expected.json",
+      "guide": "acceptance-evidence/README.md",
+      "graphic": "acceptance-evidence/diagram.svg",
+      "qa": "6 behavior tests and 1 actual CLI test"
+    }
+  ]
+}

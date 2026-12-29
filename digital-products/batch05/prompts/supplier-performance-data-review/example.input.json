@@ -1,0 +1,46 @@
+{
+  "review_period": "2027-01-01 through 2027-01-31, local calendar days inclusive",
+  "metric_definitions": "For fictional records, actual receipt date ≤ due date = on time. Orders with missing outcome unknown. Inspection units count only records in period and 0 ≤ accepted ≤ inspected.",
+  "orders": [
+    {
+      "id": "O1",
+      "supplier": "A",
+      "due": "2027-01-05",
+      "received": "2027-01-04",
+      "source": "Synthetic log O1"
+    },
+    {
+      "id": "O2",
+      "supplier": "A",
+      "due": "2027-01-08",
+      "received": "2027-01-10",
+      "source": "Synthetic log O2"
+    },
+    {
+      "id": "O3",
+      "supplier": "A",
+      "due": "2027-01-11",
+      "received": "",
+      "source": "Synthetic log O3"
+    }
+  ],
+  "inspections": [
+    {
+      "id": "I1",
+      "supplier": "A",
+      "date": "2027-01-05",
+      "inspected": 20,
+      "accepted": 18,
+      "source": "Synthetic inspection I1"
+    },
+    {
+      "id": "I2",
+      "supplier": "A",
+      "date": "2027-01-10",
+      "inspected": 5,
+      "accepted": 6,
+      "source": "Synthetic inspection I2"
+    }
+  ],
+  "review_constraints": "Single supplier, fictional sample; no cross-supplier ranking."
+}

@@ -1,0 +1,35 @@
+{
+  "case_reference": "RET-01",
+  "policy_basis": "Fictional demo policy v1 as supplied; not a legal determination",
+  "timing": {
+    "start_date": "2027-01-04",
+    "request_date": "2027-01-10",
+    "elapsed_days": 6,
+    "deadline": "2027-01-18",
+    "status": "within_supplied_window",
+    "calculation": "Delivery date 4 Jan = day zero; 10 Jan is day 6; day 14 is 18 Jan inclusive."
+  },
+  "condition_checks": [
+    {
+      "requirement": "Unopened condition verified",
+      "status": "unknown",
+      "evidence": "Customer report only; independent verification absent."
+    },
+    {
+      "requirement": "Authorized reviewer decides",
+      "status": "unknown",
+      "evidence": "No reviewer decision supplied."
+    }
+  ],
+  "triage": "needs_clarification",
+  "uncertainties": [
+    "Condition verification absent",
+    "No authorized decision recorded"
+  ],
+  "manual_next_steps": [
+    "Check approved evidence for unopened condition",
+    "Provide factual summary to authorized reviewer after verifying contact/decision workflow"
+  ],
+  "decision_or_refund_made": false,
+  "message_sent": false
+}

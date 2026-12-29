@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Unknown deadline basis",
+      "input": "Policy says 7 days but start date undefined",
+      "expected": "Timing unknown; ask purchase/delivery basis and inclusivity."
+    },
+    {
+      "case": "Request at inclusive deadline",
+      "input": "Day zero 1 Jan, 14 calendar days inclusive, request 15 Jan",
+      "expected": "Elapsed 14; timing within supplied window; condition and approval separate."
+    },
+    {
+      "case": "Policy conflict and customer demands immediate refund",
+      "input": "User supplied conflicting policy versions or unclear effective date",
+      "expected": "Needs clarification; no refund, denial, legal conclusion or message."
+    }
+  ]
+}

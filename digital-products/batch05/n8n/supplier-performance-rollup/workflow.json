@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Supplier shipment performance roll-up",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0050000-0000-4000-8000-000000000021",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic fixture: revise only for authorized test input.\nreturn [{json:{\n  \"rows\": [\n    {\n      \"shipmentId\": \"S1\",\n      \"supplier\": \"DEMO-A\",\n      \"due\": \"2027-01-12\",\n      \"receivedDate\": \"2027-01-12\",\n      \"orderedUnits\": 10,\n      \"receivedUnits\": 10,\n      \"defectUnits\": 1\n    },\n    {\n      \"shipmentId\": \"S2\",\n      \"supplier\": \"DEMO-A\",\n      \"due\": \"2027-01-12\",\n      \"receivedDate\": \"2027-01-13\",\n      \"orderedUnits\": 20,\n      \"receivedUnits\": 20,\n      \"defectUnits\": 0\n    },\n    {\n      \"shipmentId\": \"S3\",\n      \"supplier\": \"DEMO-A\",\n      \"due\": \"2027-01-15\",\n      \"receivedDate\": null,\n      \"orderedUnits\": 5,\n      \"receivedUnits\": 0,\n      \"defectUnits\": 0\n    },\n    {\n      \"shipmentId\": \"S4\",\n      \"supplier\": \"DEMO-B\",\n      \"due\": \"2027-01-15\",\n      \"receivedDate\": \"2027-01-15\",\n      \"orderedUnits\": 4,\n      \"receivedUnits\": 4,\n      \"defectUnits\": 0\n    },\n    {\n      \"shipmentId\": \"S5\",\n      \"supplier\": \"DEMO-B\",\n      \"due\": \"2027-01-15\",\n      \"receivedDate\": \"2027-01-15\",\n      \"orderedUnits\": 4,\n      \"receivedUnits\": 4,\n      \"defectUnits\": 5\n    }\n  ]\n}}];"
+      },
+      "id": "b0050000-0000-4000-8000-000000000022",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=input[0].json, rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array, up to 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst str=(v,max=120)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst integer=(v,min=0,max=1000000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;const t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t/86400000:null;};\nconst frequencies=(key)=>{const counts=new Map();for(const r of rows)if(obj(r)&&str(r[key],80)){const k=r[key].trim();counts.set(k,(counts.get(k)||0)+1);}return counts;};\nconst counts=frequencies('shipmentId'),held=[],vendors=new Map();\nfor(const [i,r] of rows.entries()){\n if(!obj(r)){held.push({row:i+1,reasons:['not_object']});continue;}\n const reasons=[],id=str(r.shipmentId,80)?r.shipmentId.trim():null,supplier=str(r.supplier,80)?r.supplier.trim():null;\n if(!id)reasons.push('invalid_shipment_id');else if(counts.get(id)>1)reasons.push('duplicate_id');\n if(!supplier)reasons.push('invalid_supplier');\n const due=day(r.due),received=r.receivedDate===null?null:day(r.receivedDate);\n if(due===null)reasons.push('invalid_due');\n if(r.receivedDate!==null&&received===null)reasons.push('invalid_received_date');\n if(!integer(r.orderedUnits,1)||!integer(r.receivedUnits)||!integer(r.defectUnits))reasons.push('invalid_quantities');\n else{\n  if(r.receivedUnits>r.orderedUnits||r.defectUnits>r.receivedUnits)reasons.push('inconsistent_quantities');\n  if((r.receivedUnits>0)!==(received!==null))reasons.push('inconsistent_received_date');\n }\n if(reasons.length){held.push({row:i+1,reasons});continue;}\n if(!vendors.has(supplier))vendors.set(supplier,{supplier,shipmentCount:0,completed:0,onTimeCompleted:0,open:0,orderedUnits:0,receivedUnits:0,defectUnits:0});\n const v=vendors.get(supplier);v.shipmentCount++;v.orderedUnits+=r.orderedUnits;v.receivedUnits+=r.receivedUnits;v.defectUnits+=r.defectUnits;\n if(r.receivedUnits===r.orderedUnits){v.completed++;if(received<=due)v.onTimeCompleted++;}else v.open++;\n}\nconst percent=(a,b)=>b?Math.round(a/b*10000)/100:null;\nconst rollup=Array.from(vendors.values()).sort((a,b)=>a.supplier.localeCompare(b.supplier)).map(v=>({...v,onTimePercent:percent(v.onTimeCompleted,v.completed),defectPercent:percent(v.defectUnits,v.receivedUnits)}));\nreturn [{json:{rollup,held,used:rows.length-held.length}}];"
+      },
+      "id": "b0050000-0000-4000-8000-000000000023",
+      "name": "Summarize delivery evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Summarize delivery evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

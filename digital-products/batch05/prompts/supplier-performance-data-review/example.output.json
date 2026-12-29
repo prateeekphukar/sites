@@ -1,0 +1,39 @@
+{
+  "review_status": "partial",
+  "period": "2027-01-01 through 2027-01-31 inclusive",
+  "suppliers": [
+    {
+      "supplier_alias": "A",
+      "due_order_rows_eligible": 3,
+      "order_denominator": 2,
+      "on_time_orders": 1,
+      "order_unknown_or_excluded": 1,
+      "on_time_rate_pct": 50,
+      "inspection_records_valid": 1,
+      "inspection_records_invalid": 1,
+      "inspected_units": 20,
+      "accepted_units": 18,
+      "acceptance_rate_pct": 90,
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "I1",
+        "I2"
+      ],
+      "limitations": [
+        "One of three due-order outcomes unknown",
+        "One invalid inspection excluded; rate is partial, not a complete period metric"
+      ]
+    }
+  ],
+  "data_issues": [
+    "O3 receipt outcome missing",
+    "I2 accepted=6 exceeds inspected=5; excluded pending correction"
+  ],
+  "manual_review_actions": [
+    "Confirm O3 outcome and correct I2 with accountable records",
+    "Recalculate period rates before making supplier comparisons"
+  ],
+  "changes_or_messages_made": false
+}

@@ -1,0 +1,48 @@
+{
+  "review_recommendation": "ask_for_review",
+  "cost_review": {
+    "currency": "INR",
+    "known_total": 1600,
+    "unknown_costs": [
+      "Taxes or other mandatory fees not stated"
+    ],
+    "budget_remaining": 2000,
+    "remaining_after_known_cost": 400,
+    "budget_fit": "unknown"
+  },
+  "policy_checks": [
+    {
+      "requirement": "Ordinary packaging allowed",
+      "status": "met",
+      "evidence": "Fictional P1"
+    },
+    {
+      "requirement": "Budget owner approval required",
+      "status": "not_met",
+      "evidence": "Fictional P1; none supplied"
+    },
+    {
+      "requirement": "Complete landed quote",
+      "status": "unknown",
+      "evidence": "Q1 omits tax/fees"
+    }
+  ],
+  "approval_evidence_status": "not_provided",
+  "risks": [
+    "Unknown fees could exceed the INR 400 remaining after known costs",
+    "Approval not recorded"
+  ],
+  "review_draft": {
+    "recipient_role": "Budget owner",
+    "subject": "Review request: packaging sleeves",
+    "body": "Could you review the proposed purchase of 100 ordinary packaging sleeves? The known quoted cost is INR 1,600, excluding any unstated tax or fees. The recorded budget balance is INR 2,000. I recommend confirming the final landed cost before deciding. No order has been placed."
+  },
+  "manual_next_steps": [
+    "Confirm final all-in quote",
+    "Check budget after verified total",
+    "Record decision from the authorized budget owner before any order"
+  ],
+  "approved_by_assistant": false,
+  "ordered": false,
+  "sent": false
+}
