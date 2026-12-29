@@ -1,5 +1,5 @@
 {
-  "batch": "01",
+  "batch": "02",
   "templates": [
     {
       "id": "notion/resolution-compass-2027",
@@ -267,7 +267,7 @@
           "sha256": "8e65052d202a30d24d9f14cc1ace4fdd46edbdf3dd3966bd35fa9dbec20af613"
         }
       ],
-      "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested"
+      "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested; one native Google Sheets import subsequently verified: chart and cell validation present; fictional input 3 to 6 changed row progress 25% to 50%, dashboard 44.6667% to 49.6667%, restored original values. Visual rendering not checked."
     },
     {
       "id": "sheets/weekly-habit-scorecard.xlsx",
@@ -340,10 +340,350 @@
         }
       ],
       "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested"
+    },
+    {
+      "id": "batch02/notion/lead-fit-qualification",
+      "platform": "notion",
+      "workflow_family": "lead-fit-qualification",
+      "files": [
+        {
+          "path": "batch02/notion/lead-fit-qualification/README.md",
+          "sha256": "2167d21c5b85cf3347cccc8b3d44c30d5977f7421ed58156b88a92edf09cc07f"
+        },
+        {
+          "path": "batch02/notion/lead-fit-qualification/cover.svg",
+          "sha256": "aa470ffd6f6dfb7f74a093ffd78031fa06fe852ef86801154d76207d0ea567df"
+        },
+        {
+          "path": "batch02/notion/lead-fit-qualification/data.csv",
+          "sha256": "874182a22b7f3c26de1e34b699b7ea0a730baac658f1e088aac36872cee7f895"
+        }
+      ],
+      "qa": "CSV rows/headers, Markdown, SVG, fictional records and example calculations checked; native Notion import not tested"
+    },
+    {
+      "id": "batch02/notion/client-onboarding-intake",
+      "platform": "notion",
+      "workflow_family": "client-intake",
+      "files": [
+        {
+          "path": "batch02/notion/client-onboarding-intake/README.md",
+          "sha256": "72bce160b5c420fd18fd17bfa044d741f78d0d4d3125849731c50593f3b0cb09"
+        },
+        {
+          "path": "batch02/notion/client-onboarding-intake/cover.svg",
+          "sha256": "65a2e56dd256b39ad748c7ffd99e487dd6ea303d94843a5b47168e9afea0d269"
+        },
+        {
+          "path": "batch02/notion/client-onboarding-intake/data.csv",
+          "sha256": "b58a3ed9acfe4f3bc90544176a608506e5c1496d9ac686995c3032084fc51501"
+        }
+      ],
+      "qa": "CSV rows/headers, Markdown, SVG, fictional records and example calculations checked; native Notion import not tested"
+    },
+    {
+      "id": "batch02/notion/content-brief-approval",
+      "platform": "notion",
+      "workflow_family": "content-approval",
+      "files": [
+        {
+          "path": "batch02/notion/content-brief-approval/README.md",
+          "sha256": "935833e67fa34dc51dc144734656f71d8ef99e3bf401054db4b82790b67266d2"
+        },
+        {
+          "path": "batch02/notion/content-brief-approval/cover.svg",
+          "sha256": "a68e0a83b3691aadce0173f2f7d8e5be998c9c0722fe36b682ee5202e4d20cca"
+        },
+        {
+          "path": "batch02/notion/content-brief-approval/data.csv",
+          "sha256": "0f5a6db03617d65cfa3789aa4ed96fda52e83335fce4355c705eed70d7f0eb3c"
+        }
+      ],
+      "qa": "CSV rows/headers, Markdown, SVG, fictional records and example calculations checked; native Notion import not tested"
+    },
+    {
+      "id": "batch02/notion/referral-followup-register",
+      "platform": "notion",
+      "workflow_family": "referral-followup",
+      "files": [
+        {
+          "path": "batch02/notion/referral-followup-register/README.md",
+          "sha256": "b4208da10a4868ac52749bd2a6aa2f85b0663c9eb1688888008babedcd346229"
+        },
+        {
+          "path": "batch02/notion/referral-followup-register/cover.svg",
+          "sha256": "763cad8891dcaacc0cc3358fdb306e0a7a41a6bd91113ab974f43f6d785ea5f7"
+        },
+        {
+          "path": "batch02/notion/referral-followup-register/data.csv",
+          "sha256": "1e4f68040cea89eafdc307f3060ee4638bd54ab8b9e7753b35da40695f281ec3"
+        }
+      ],
+      "qa": "CSV rows/headers, Markdown, SVG, fictional records and example calculations checked; native Notion import not tested"
+    },
+    {
+      "id": "batch02/notion/product-launch-readiness",
+      "platform": "notion",
+      "workflow_family": "product-launch",
+      "files": [
+        {
+          "path": "batch02/notion/product-launch-readiness/README.md",
+          "sha256": "c53b184d7f27e2a48bfd21217f99cdaa7d1baff97e02d0b4ff9b613f51e21e44"
+        },
+        {
+          "path": "batch02/notion/product-launch-readiness/cover.svg",
+          "sha256": "df8707bf17317febc5e1f0a3823d6a96010e41ad49ceb9e6c21ac5a7ce727a5c"
+        },
+        {
+          "path": "batch02/notion/product-launch-readiness/data.csv",
+          "sha256": "ea01fa73b22f36960b8a705de40388c1b3cfcaf2863591a1062b64257d11ea20"
+        }
+      ],
+      "qa": "CSV rows/headers, Markdown, SVG, fictional records and example calculations checked; native Notion import not tested"
+    },
+    {
+      "id": "batch02/notion/stock-replenishment-board",
+      "platform": "notion",
+      "workflow_family": "stock-replenishment",
+      "files": [
+        {
+          "path": "batch02/notion/stock-replenishment-board/README.md",
+          "sha256": "4fbb1108b92a70a54debd18ed01219870124dc6f7b6994535a09d71d75c24fb4"
+        },
+        {
+          "path": "batch02/notion/stock-replenishment-board/cover.svg",
+          "sha256": "d9c9d19a2078841e36f1186854ba464a10f8be6fd20613c11aac250c40e13d31"
+        },
+        {
+          "path": "batch02/notion/stock-replenishment-board/data.csv",
+          "sha256": "b830b41cb7507d08c345cac0d7f21e6420f984eac69af201408b2c0de2639fa7"
+        }
+      ],
+      "qa": "CSV rows/headers, Markdown, SVG, fictional records and example calculations checked; native Notion import not tested"
+    },
+    {
+      "id": "batch02/notion/support-ticket-triage",
+      "platform": "notion",
+      "workflow_family": "support-triage",
+      "files": [
+        {
+          "path": "batch02/notion/support-ticket-triage/README.md",
+          "sha256": "c12d7fe3088bffd44158b6c036f59bfd17955f88bfaef84417f7529788c5de57"
+        },
+        {
+          "path": "batch02/notion/support-ticket-triage/cover.svg",
+          "sha256": "1b14d68aa1b3503fde6c153f1c5f99c775d0186c4da4bceda5fe1ffa4f8192a9"
+        },
+        {
+          "path": "batch02/notion/support-ticket-triage/data.csv",
+          "sha256": "85d5aa25d61a0d790c0348931eedf2a048b84fee68c91c5503e810e2bf0bf77f"
+        }
+      ],
+      "qa": "CSV rows/headers, Markdown, SVG, fictional records and example calculations checked; native Notion import not tested"
+    },
+    {
+      "id": "batch02/notion/meeting-action-followthrough",
+      "platform": "notion",
+      "workflow_family": "meeting-action-followthrough",
+      "files": [
+        {
+          "path": "batch02/notion/meeting-action-followthrough/README.md",
+          "sha256": "3f0c68b1aebcbf0636733497654ed3d0773e721aaa71d18f04947d8d38e3b316"
+        },
+        {
+          "path": "batch02/notion/meeting-action-followthrough/cover.svg",
+          "sha256": "70a7f7331ee0ae001984c77a48a9dcd40dade6620ce980e3f60295456c94b8d4"
+        },
+        {
+          "path": "batch02/notion/meeting-action-followthrough/data.csv",
+          "sha256": "4f755cdb73b8e9edbf6414f7f90d7e75f95c61866fc97b3a931fc16be2725574"
+        }
+      ],
+      "qa": "CSV rows/headers, Markdown, SVG, fictional records and example calculations checked; native Notion import not tested"
+    },
+    {
+      "id": "batch02/obsidian/literature-evidence-review.md",
+      "platform": "obsidian",
+      "workflow_family": "literature-evidence-review",
+      "files": [
+        {
+          "path": "batch02/obsidian/literature-evidence-review.md",
+          "sha256": "95329fcabc7f42a38d64775908441ba03c2b710c36c96f6e4c78615cc220496d"
+        }
+      ],
+      "qa": "valid YAML, Markdown structure, example checks, manual workflows; native app not tested"
+    },
+    {
+      "id": "batch02/obsidian/product-feedback-synthesis.md",
+      "platform": "obsidian",
+      "workflow_family": "product-feedback-synthesis",
+      "files": [
+        {
+          "path": "batch02/obsidian/product-feedback-synthesis.md",
+          "sha256": "7de9c591d385e542be521ec45235ba28ab2bf8bc6af437c79437667fd6dae524"
+        }
+      ],
+      "qa": "valid YAML, Markdown structure, example checks, manual workflows; native app not tested"
+    },
+    {
+      "id": "batch02/obsidian/incident-postmortem.md",
+      "platform": "obsidian",
+      "workflow_family": "incident-postmortem",
+      "files": [
+        {
+          "path": "batch02/obsidian/incident-postmortem.md",
+          "sha256": "bdcb4e580c9af164beb071edb47db38fd00fae3f7d8fa594a560538af8df0a92"
+        }
+      ],
+      "qa": "valid YAML, Markdown structure, example checks, manual workflows; native app not tested"
+    },
+    {
+      "id": "batch02/obsidian/meeting-preparation-agenda.md",
+      "platform": "obsidian",
+      "workflow_family": "meeting-preparation",
+      "files": [
+        {
+          "path": "batch02/obsidian/meeting-preparation-agenda.md",
+          "sha256": "e73d0778728ebcb844a5193a3e8583f8a7d997cdcc54f885e3f2dc81b2787a4d"
+        }
+      ],
+      "qa": "valid YAML, Markdown structure, example checks, manual workflows; native app not tested"
+    },
+    {
+      "id": "batch02/obsidian/standard-operating-procedure.md",
+      "platform": "obsidian",
+      "workflow_family": "sop-authoring",
+      "files": [
+        {
+          "path": "batch02/obsidian/standard-operating-procedure.md",
+          "sha256": "5935d2606767fa8d6d1013afead6beccb3cba2cfcec89f5e86a57a611a82d328"
+        }
+      ],
+      "qa": "valid YAML, Markdown structure, example checks, manual workflows; native app not tested"
+    },
+    {
+      "id": "batch02/obsidian/digital-security-audit.md",
+      "platform": "obsidian",
+      "workflow_family": "digital-security-audit",
+      "files": [
+        {
+          "path": "batch02/obsidian/digital-security-audit.md",
+          "sha256": "faf5099727c0bdf29165419600f1835391358b3d095b8212503793eb7c309a47"
+        }
+      ],
+      "qa": "valid YAML, Markdown structure, example checks, manual workflows; native app not tested"
+    },
+    {
+      "id": "batch02/obsidian/travel-packing-readiness.md",
+      "platform": "obsidian",
+      "workflow_family": "travel-packing",
+      "files": [
+        {
+          "path": "batch02/obsidian/travel-packing-readiness.md",
+          "sha256": "cab0474ad45f89fde5fbe0c72434e211bf71ce902e1a655e313985a1b76035cd"
+        }
+      ],
+      "qa": "valid YAML, Markdown structure, example checks, manual workflows; native app not tested"
+    },
+    {
+      "id": "batch02/obsidian/creative-writing-plan.md",
+      "platform": "obsidian",
+      "workflow_family": "creative-writing",
+      "files": [
+        {
+          "path": "batch02/obsidian/creative-writing-plan.md",
+          "sha256": "2b0f797aaccfa6b47e005ef263c40b9830511138325c66222eda607dc248c31d"
+        }
+      ],
+      "qa": "valid YAML, Markdown structure, example checks, manual workflows; native app not tested"
+    },
+    {
+      "id": "batch02/sheets/inventory-value-restock-planner.xlsx",
+      "platform": "sheets",
+      "workflow_family": "stock-replenishment",
+      "files": [
+        {
+          "path": "batch02/sheets/inventory-value-restock-planner.xlsx",
+          "sha256": "a8425995b0bac983fdf1cd666374812bbd0df32979c3ed990e3c644eed3b4f1f"
+        }
+      ],
+      "qa": "XLSX file/chart/validation/52 sample formulas and 21 independently expected KPI metrics across batch; native Sheets import/recalculation not tested"
+    },
+    {
+      "id": "batch02/sheets/order-fulfilment-backlog.xlsx",
+      "platform": "sheets",
+      "workflow_family": "order-fulfilment",
+      "files": [
+        {
+          "path": "batch02/sheets/order-fulfilment-backlog.xlsx",
+          "sha256": "3cfce2cd98af47f5508787da3e5315d7f27294c3fde913f0d9dde501798ea335"
+        }
+      ],
+      "qa": "XLSX file/chart/validation/52 sample formulas and 21 independently expected KPI metrics across batch; native Sheets import/recalculation not tested"
+    },
+    {
+      "id": "batch02/sheets/break-even-units-scenario-lab.xlsx",
+      "platform": "sheets",
+      "workflow_family": "break-even-units",
+      "files": [
+        {
+          "path": "batch02/sheets/break-even-units-scenario-lab.xlsx",
+          "sha256": "0af1b6fadd2579ee2b48135d00749dbed3a9d80ee1a5871185bef601e6774a31"
+        }
+      ],
+      "qa": "XLSX file/chart/validation/52 sample formulas and 21 independently expected KPI metrics across batch; native Sheets import/recalculation not tested"
+    },
+    {
+      "id": "batch02/sheets/payment-fee-scenario-estimator.xlsx",
+      "platform": "sheets",
+      "workflow_family": "payment-fee-estimation",
+      "files": [
+        {
+          "path": "batch02/sheets/payment-fee-scenario-estimator.xlsx",
+          "sha256": "6f6ac70c08163c3a34226fb903ad7558264d88903d43b18db40dc98c966e72e3"
+        }
+      ],
+      "qa": "XLSX file/chart/validation/52 sample formulas and 21 independently expected KPI metrics across batch; native Sheets import/recalculation not tested"
+    },
+    {
+      "id": "batch02/sheets/stocktake-variance-register.xlsx",
+      "platform": "sheets",
+      "workflow_family": "stocktake-variance",
+      "files": [
+        {
+          "path": "batch02/sheets/stocktake-variance-register.xlsx",
+          "sha256": "09937aacf4a4431bf293cf1d6359d5894921a20e5e5831743eae24c7c079d965"
+        }
+      ],
+      "qa": "XLSX file/chart/validation/52 sample formulas and 21 independently expected KPI metrics across batch; native Sheets import/recalculation not tested"
+    },
+    {
+      "id": "batch02/sheets/purchase-order-receiving-reconciliation.xlsx",
+      "platform": "sheets",
+      "workflow_family": "po-receiving",
+      "files": [
+        {
+          "path": "batch02/sheets/purchase-order-receiving-reconciliation.xlsx",
+          "sha256": "3606c0f29f37a55c29dbd36e196de9063baf8439bbb0d35dd6c4a3ce8855bcb6"
+        }
+      ],
+      "qa": "XLSX file/chart/validation/52 sample formulas and 21 independently expected KPI metrics across batch; native Sheets import/recalculation not tested"
+    },
+    {
+      "id": "batch02/sheets/campaign-utm-performance-log.xlsx",
+      "platform": "sheets",
+      "workflow_family": "utm-performance",
+      "files": [
+        {
+          "path": "batch02/sheets/campaign-utm-performance-log.xlsx",
+          "sha256": "0d1c9babc6d3c2fa748b7ee15bcf8dcb0e78081c11540f058b4e12753abd3d5c"
+        }
+      ],
+      "qa": "XLSX file/chart/validation/52 sample formulas and 21 independently expected KPI metrics across batch; native Sheets import/recalculation not tested"
     }
   ],
-  "template_filesets": 23,
-  "unique_workflow_families": 16,
+  "template_filesets": 46,
+  "unique_workflow_families": 38,
   "automation_commands": [
     {
       "name": "invoices",
@@ -374,6 +714,36 @@
       "entrypoint": "automations/mini_automations.py",
       "sample": "automations/samples/expenses.csv",
       "qa": "8 shared unit tests; CLI synthetic example executed and JSON parsed"
+    },
+    {
+      "name": "schema",
+      "entrypoint": "batch02/automations/mini_automations_02.py",
+      "sample": "batch02/automations/samples/schema.csv",
+      "qa": "10 shared unit tests passed; CLI synthetic example executed and JSON parsed"
+    },
+    {
+      "name": "filenames",
+      "entrypoint": "batch02/automations/mini_automations_02.py",
+      "sample": "batch02/automations/samples/name-demo",
+      "qa": "10 shared unit tests passed; CLI synthetic example executed and JSON parsed"
+    },
+    {
+      "name": "stock",
+      "entrypoint": "batch02/automations/mini_automations_02.py",
+      "sample": "batch02/automations/samples/stock.csv",
+      "qa": "10 shared unit tests passed; CLI synthetic example executed and JSON parsed"
+    },
+    {
+      "name": "utm",
+      "entrypoint": "batch02/automations/mini_automations_02.py",
+      "sample": "batch02/automations/samples/utm.csv",
+      "qa": "10 shared unit tests passed; CLI synthetic example executed and JSON parsed"
+    },
+    {
+      "name": "timesheets",
+      "entrypoint": "batch02/automations/mini_automations_02.py",
+      "sample": "batch02/automations/samples/timesheets.csv",
+      "qa": "10 shared unit tests passed; CLI synthetic example executed and JSON parsed"
     }
   ],
   "native_marketplace_publication": false,
@@ -409,6 +779,42 @@
     {
       "path": "automations/test_mini_automations.py",
       "sha256": "c5fb177f09348aee065598beec1baa9e26807f0bee87878d326926bb85060db3"
+    },
+    {
+      "path": "batch02/automations/README.md",
+      "sha256": "f96788d039515fd2c133c4da19502d5ce56fd54b7a30ce38d0a77db0020eb28a"
+    },
+    {
+      "path": "batch02/automations/mini_automations_02.py",
+      "sha256": "47df90121c1e8c457e3672a89bda59c2a21a2519c291b645d02c00c8fe8a669e"
+    },
+    {
+      "path": "batch02/automations/samples/name-demo/one/Report.txt",
+      "sha256": "fece67b80a140fe9811064bb21f1dd73fed9c60349e3eed41854761e434a8c03"
+    },
+    {
+      "path": "batch02/automations/samples/name-demo/two/report.txt",
+      "sha256": "be4f99a8baa227e58fcb0d9916c9acc948d5aa5b57b98563036b847ff6f96342"
+    },
+    {
+      "path": "batch02/automations/samples/schema.csv",
+      "sha256": "354f79e59a062d59b39874a7eda9d8f0b79628bdb2ba23608bf52bf31240355a"
+    },
+    {
+      "path": "batch02/automations/samples/stock.csv",
+      "sha256": "cdeb417924de8c5f2aebf620acdf07a734931228fd2e32bd49e07a9c3b4c77da"
+    },
+    {
+      "path": "batch02/automations/samples/timesheets.csv",
+      "sha256": "ca2259d0e45c5bb6fc02ef1495c59fc89849ab676eab961195c43568c445522f"
+    },
+    {
+      "path": "batch02/automations/samples/utm.csv",
+      "sha256": "ca23542d886b86de88219c7426fe2446aa750369dfe10415196e5c976c6fddbb"
+    },
+    {
+      "path": "batch02/automations/test_mini_automations_02.py",
+      "sha256": "ef4af0307297e4be5180fbd501574ec271e13d3fbe24044a40e3d87b835eb34f"
     }
   ]
 }
