@@ -1,72 +1,178 @@
 {
-  "scope": "Supplied synthetic evidence review only",
+  "scope": "Supplied synthetic independent evidence only",
   "results": [
     {
       "key": "K1",
       "status": "verified",
       "refs": [
-        "E1"
+        "STATE-1",
+        "SEAL-R1",
+        "BLIND-1",
+        "REVEAL-1"
       ],
-      "reason": "Exact code/sample within round",
+      "reason": "Exact code/sample, seal≤entry≤close≤reveal≤cutoff.",
       "recorded_state": "revealed",
-      "observed_sample": "SAMPLE-A"
+      "observed_sample": "SAMPLE-A",
+      "chronology_gate": "valid",
+      "conflicting_keys": []
     },
     {
       "key": "K2",
       "status": "hold",
       "refs": [
-        "E2",
-        "E3"
+        "STATE-2",
+        "SEAL-R1",
+        "BLIND-2",
+        "REVEAL-2"
       ],
-      "reason": "Two distinct codes claim same sample in R1",
-      "recorded_state": null,
-      "observed_sample": null
+      "reason": "Exact code/sample but reveal 08:50Z before round close 09:00Z.",
+      "recorded_state": "revealed",
+      "observed_sample": null,
+      "chronology_gate": "out_of_order",
+      "conflicting_keys": []
     },
     {
       "key": "K3",
       "status": "hold",
       "refs": [
-        "E2",
-        "E3"
+        "STATE-3",
+        "SEAL-R1",
+        "BLIND-3",
+        "REVEAL-3"
       ],
-      "reason": "Mismatched sample and within-round conflict",
-      "recorded_state": null,
-      "observed_sample": null
+      "reason": "Seal 08:00Z occurs after independent blind entry 07:50Z.",
+      "recorded_state": "revealed",
+      "observed_sample": null,
+      "chronology_gate": "out_of_order",
+      "conflicting_keys": []
     },
     {
       "key": "K4",
-      "status": "verified",
+      "status": "hold",
       "refs": [
-        "E4"
+        "STATE-4",
+        "SEAL-R1",
+        "REVEAL-4"
       ],
-      "reason": "Different-round reuse valid",
+      "reason": "Blind-entry timestamp present but independent evidence absent.",
       "recorded_state": "revealed",
-      "observed_sample": "SAMPLE-A"
+      "observed_sample": null,
+      "chronology_gate": "missing_evidence",
+      "conflicting_keys": []
     },
     {
       "key": "K5",
       "status": "hold",
       "refs": [
-        "E5"
+        "STATE-5",
+        "SEAL-R1",
+        "BLIND-5"
       ],
-      "reason": "Missing observation ID, unrevealed not established",
+      "reason": "Explicit unrevealed state; valid seal/entry/close by cutoff and absent reveal.",
+      "recorded_state": "unrevealed",
+      "observed_sample": null,
+      "chronology_gate": "valid_unrevealed",
+      "conflicting_keys": []
+    },
+    {
+      "key": "K6",
+      "status": "hold",
+      "refs": [
+        "STATE-6",
+        "SEAL-R1",
+        "BLIND-6",
+        "REVEAL-6",
+        "STATE-7",
+        "REVEAL-7"
+      ],
+      "reason": "Valid timing but same-round SAMPLE-F claimed by K7.",
+      "recorded_state": "revealed",
+      "observed_sample": null,
+      "chronology_gate": "valid",
+      "conflicting_keys": [
+        "K7"
+      ]
+    },
+    {
+      "key": "K7",
+      "status": "hold",
+      "refs": [
+        "STATE-7",
+        "SEAL-R1",
+        "BLIND-7",
+        "REVEAL-7",
+        "STATE-6",
+        "REVEAL-6"
+      ],
+      "reason": "Valid timing; wrong expected sample and conflicting R1 SAMPLE-F.",
+      "recorded_state": "revealed",
+      "observed_sample": null,
+      "chronology_gate": "valid",
+      "conflicting_keys": [
+        "K6"
+      ]
+    },
+    {
+      "key": "K8",
+      "status": "verified",
+      "refs": [
+        "STATE-8",
+        "SEAL-R2",
+        "BLIND-8",
+        "REVEAL-8"
+      ],
+      "reason": "Exact code/sample and valid chronology; round-2 reuse legitimate.",
+      "recorded_state": "revealed",
+      "observed_sample": "SAMPLE-A",
+      "chronology_gate": "valid",
+      "conflicting_keys": []
+    },
+    {
+      "key": "K9",
+      "status": "hold",
+      "refs": [
+        "STATE-9",
+        "SEAL-R2",
+        "BLIND-9",
+        "REVEAL-9"
+      ],
+      "reason": "Missing administrative observation ID, chronology attested but no verified reveal.",
       "recorded_state": null,
-      "observed_sample": null
+      "observed_sample": null,
+      "chronology_gate": "valid",
+      "conflicting_keys": []
+    },
+    {
+      "key": "K10",
+      "status": "hold",
+      "refs": [
+        "STATE-10",
+        "SEAL-R2",
+        "BLIND-10",
+        "REVEAL-10"
+      ],
+      "reason": "Reveal at 12:01Z after supplied cutoff 12:00Z.",
+      "recorded_state": "revealed",
+      "observed_sample": null,
+      "chronology_gate": "after_cutoff",
+      "conflicting_keys": []
     }
   ],
   "metrics": {
-    "logical_required_keys": 5,
+    "logical_required_keys": 10,
     "verified": 2,
-    "held_or_mismatch": 3,
+    "held": 8,
     "unclassified": 1,
-    "exact_reveal_records": 2,
+    "exact_reveal_all_gates": 2,
+    "valid_reveal_chronology": 5,
+    "explicit_valid_unrevealed": 1,
     "conflicting_keys": 2
   },
   "unmatched_evidence_refs": [
     "UNCLASSIFIED"
   ],
   "limitations": [
-    "Supplied fictional evidence only; no independent verification of real-world records or outcomes."
+    "No independent real-world verification or actual action. Held and unclassified records remain unresolved."
   ],
   "external_action_taken": false
 }

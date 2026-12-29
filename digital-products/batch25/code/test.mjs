@@ -68,7 +68,7 @@ check(4,'expected sample alias same round held',x=>x.expected[1].sample='SAM-A',
 check(4,'observed sample alias reuse within round holds both',x=>{x.observed[1].state='revealed';x.observed[1].sample='SAM-A'},eq('rows.0.reason','observed sample reused in round'));
 check(4,'wrong version held',x=>x.observed[0].revision='V2',eq('rows.0.reason','wrong observed scope'));
 check(4,'case-sensitive alias mismatch held',x=>x.observed[0].sample='sam-a',eq('rows.0.reason','sample alias mismatch'));
-check(4,'all exact code mappings recorded',x=>{x.observed[1].state='revealed';x.observed[1].sample='SAM-B'},eq('status','complete'));
+check(4,'all exact code mappings recorded',x=>{x.observed[1].state='revealed';x.observed[1].sample='SAM-B';x.observed[1].revealEvidence='REVEAL-2';x.observed[1].revealTime='2026-01-01T11:30Z'},eq('status','complete'));
 check(5,'missing expected replicate admin retains denominator',x=>delete x.expected[0].id,r=>{assert.equal(r.knownRequired,2);assert.equal(r.mean,null)});
 check(5,'missing reviewer logical key unclassified',x=>delete x.observed[0].reviewer,eq('unclassifiedHeld',1));
 check(5,'empty replicate ignored',x=>x.expected.push({id:'',replicate:null}),eq('knownRequired',2));
@@ -84,4 +84,34 @@ check(5,'duplicate replicate across reviewers held',x=>x.observed.push({...x.obs
 check(5,'wrong rubric revision held',x=>x.observed[0].revision='V2',eq('rows.0.reason','wrong observed scope'));
 check(5,'duplicate score evidence held both',x=>x.observed[1].evidence=x.observed[0].evidence,eq('recorded',0));
 check(5,'complete ordinal arithmetic mean',()=>{},eq('mean',3.5));
+
+// Corrective novelty regression: original booth/code identity checks remain exact, new evidence rule alone must hold.
+check(3,'old exact board rule passes tuple but stale accepted abstract revision held',x=>x.observed[0].decisionAbstractRevision='AB-OLD',r=>{assert.equal(r.rows[0].observedPoster,r.rows[0].expectedPoster);assert.equal(r.rows[0].state,'assigned');assert.equal(r.rows[0].reason,'accepted abstract revision/scope mismatch')});
+check(3,'old exact board rule passes tuple but stale final poster asset held',x=>x.observed[0].assetRevision='AS-OLD',r=>{assert.equal(r.rows[0].observedPoster,r.rows[0].expectedPoster);assert.equal(r.rows[0].reason,'final asset revision/link mismatch')});
+check(3,'linked abstract revision stale independently of asset revision',x=>x.observed[0].assetAbstractRevision='AB-OLD',eq('rows.0.reason','final asset revision/link mismatch'));
+check(3,'pending decision holds exact assignment',x=>x.observed[0].decisionState='pending',eq('rows.0.reason','decision not recorded accepted'));
+check(3,'declined decision holds exact assignment',x=>x.observed[0].decisionState='declined',eq('rows.0.reason','decision not recorded accepted'));
+check(3,'missing decision receipt holds',x=>delete x.observed[0].decisionReceipt,eq('rows.0.status','held'));
+check(3,'missing independent asset evidence holds',x=>delete x.observed[0].assetEvidence,eq('rows.0.status','held'));
+check(3,'wrong decision event held',x=>x.observed[0].decisionEvent='EV9',eq('rows.0.reason','accepted abstract revision/scope mismatch'));
+check(3,'wrong poster asset link held',x=>x.observed[0].assetPoster='P9',eq('rows.0.reason','final asset revision/link mismatch'));
+check(3,'same acceptance or asset evidence across exact same poster different session allowed',()=>{},r=>{assert.equal(r.rows[0].status,'matched');assert.equal(r.rows[2].status,'matched')});
+check(3,'receipt reused for different abstract claim holds matching row',x=>x.observed[1].decisionReceipt=x.observed[0].decisionReceipt,eq('rows.0.reason','conflicting decision receipt'));
+check(3,'asset evidence reused for different poster claim holds matching row',x=>x.observed[1].assetEvidence=x.observed[0].assetEvidence,eq('rows.0.reason','conflicting asset evidence'));
+check(3,'assignment evidence cannot serve as separate receipt',x=>x.observed[0].decisionReceipt=x.observed[0].evidence,eq('rows.0.reason','independent evidence IDs required'));
+check(4,'old exact reveal rule passes alias but reveal pre-close held',x=>x.observed[0].revealTime='2026-01-01T10:30Z',r=>{assert.equal(r.rows[0].expectedSample,r.rows[0].observedSample);assert.equal(r.rows[0].reason,'reveal outside close/cutoff sequence')});
+check(4,'old exact reveal rule passes alias but seal later than blind entry held',x=>x.observed[0].blindTime='2026-01-01T08:59Z',r=>{assert.equal(r.rows[0].expectedSample,r.rows[0].observedSample);assert.equal(r.rows[0].reason,'blind entry outside seal/close sequence')});
+check(4,'seal time after entry despite consistent round seal data held',x=>x.expected.filter(e=>e.round==='R1').forEach(e=>e.sealTime='2026-01-01T10:30Z'),eq('rows.0.reason','blind entry outside seal/close sequence'));
+check(4,'missing seal evidence holds exact revealed code',x=>delete x.expected[0].sealEvidence,eq('rows.0.status','held'));
+check(4,'missing blind evidence holds exact revealed code',x=>delete x.observed[0].blindEvidence,eq('rows.0.status','held'));
+check(4,'missing reveal timestamp holds exact alias',x=>delete x.observed[0].revealTime,eq('rows.0.status','held'));
+check(4,'missing reveal evidence holds exact alias',x=>delete x.observed[0].revealEvidence,eq('rows.0.status','held'));
+check(4,'reveal after cutoff held',x=>x.observed[0].revealTime='2026-01-03T00:00Z',eq('rows.0.reason','reveal outside close/cutoff sequence'));
+check(4,'explicit unrevealed requires closed round by cutoff',x=>x.cutoff='2026-01-01T10:30Z',eq('rows.1.reason','invalid seal/close/cutoff sequence'));
+check(4,'unrevealed with reveal timestamp held',x=>x.observed[1].revealTime='2026-01-01T11:30Z',eq('rows.1.reason','unrevealed with reveal metadata'));
+check(4,'mixed evidence roles held',x=>x.observed[0].revealEvidence=x.observed[1].blindEvidence,eq('rows.0.reason','duplicate/nonindependent reveal evidence'));
+check(4,'conflicting declared round close holds same-round aliases',x=>x.expected[1].roundClose='2026-01-01T11:15Z',eq('rows.0.reason','conflicting round seal/close'));
+check(4,'UTC explicit Z required',x=>x.observed[0].blindTime='2026-01-01T10:00+00:00',eq('rows.0.status','held'));
+check(4,'all five boundary instants may equal',x=>{const t='2026-01-01T10:00Z';x.expected.filter(e=>e.round==='R1').forEach(e=>{e.sealTime=t;e.roundClose=t});x.observed.filter(o=>o.round==='R1').forEach(o=>o.blindTime=t);x.observed[0].revealTime=t},eq('rows.0.status','matched'));
+
 test('invalid CLI command',()=>assert.equal(spawnSync(process.execPath,['run.mjs','unknown','x']).status,1));test('missing file CLI',()=>assert.equal(spawnSync(process.execPath,['run.mjs',m.kits[0].id,'unknown']).status,1));

@@ -13,10 +13,17 @@ Compare fictional blind sample code and independently recorded reveal alias. No 
 4. Adapt only with authorized synthetic metadata. One JSON envelope; bounded arrays (10,000 each); identifiers are exact trimmed nonblank aliases up to 80 chars. Cutoff and scope.effectiveAt are explicit ISO minute timestamps offset/Z, effectiveAt ≤ cutoff. Observation time must be within these inclusive bounds. No inferred timezone or locale.
 
 ## Configuration
-scope sessionAlias/keyVersion/version/scopeRef/effectiveAt; expectedCodes roundAlias/blindCode/sampleAlias/codeRowId/same scope/requirementRef; revealRecords roundAlias/blindCode/sampleAlias required when revealed and null when unrevealed/state revealed/unrevealed/recordId/same scope/evidenceRef/observedAt. One code and one sample per round; reuse across different rounds permitted. Unrevealed explicitly recorded distinct from absent. No real samples/ratings.
+scope sessionAlias/keyVersion/version/scopeRef/effectiveAt and cutoff as before; expectedCodes roundAlias/blindCode/sampleAlias/codeRowId/same scope/requirementRef/sealEvidenceId unique per code/sealAt UTC ISO minute Z/roundCloseAt UTC ISO minute Z. Expected round close must agree across all code rows in that round.
+
+revealRecords roundAlias/blindCode/sampleAlias exact (nonblank for revealed; explicit null for unrevealed), same scope/state revealed or unrevealed/recordId/evidenceRef/observedAt UTC ISO minute Z, and explicit chronology:
+- sealEvidenceId and sealAt must exactly match declared code seal evidence and UTC instant.
+- blindEntryEvidenceId independently unique and blindEntryAt explicit UTC minute.
+- roundCloseAt independently recorded UTC minute equals declared round close.
+- revealAt and revealEvidenceId explicit UTC minute and unique evidence when revealed; both null when unrevealed.
+- Effective scope ≤ seal ≤ blind entry ≤ round close ≤ reveal ≤ observation ≤ cutoff; same instant permitted. Unrevealed requires valid closed round by observation/cutoff and explicit state evidence; no reveal timestamp, alias or evidence. Blank does not imply unrevealed. Evidence labels for seal, blind entry, reveal and state distinct. One-to-one code/sample within round; different-round reuse permitted; invalid, stale, conflicting or unlinked held. No actual reveal or sensory method.
 
 ## Independent expected synthetic result
-ROUND-A CODE-1 matched, CODE-2 explicitly unrevealed; ROUND-B CODE-1 reused exact, CODE-2 missing admin held, CODE-3 missing. 2/5 matched=40%.
+ROUND-A CODE-1 matched with seal then blind entry then close/reveal at same instant; CODE-2 expressly unrevealed with full seal/entry/close and null reveal fields. ROUND-B CODE-1 reuses same synthetic sample in another round and matches. CODE-2 missing admin held, CODE-3 missing. 2/5 matched=40%. Adverse regression tests hold exact code/sample when reveal is pre-close, seal after blind entry, seal/blind evidence absent or explicit unrevealed has contradictory reveal fields; prior one-to-one identity rule would match an exact code/sample despite failed chronology.
 
 Review results, reason, unclassified records, and reviewRequired. Known logical keys remain in the denominator when administrative ID missing; unknown required identities make coverage undefined. Unclassified records separate from valid assessed values. A match is narrow supplied-record evidence, not independent authenticity or real-world approval. No external actions.
 

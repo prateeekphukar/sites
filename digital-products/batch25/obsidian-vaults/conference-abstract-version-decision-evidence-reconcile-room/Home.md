@@ -5,7 +5,7 @@ status: draft
 ---
 # Conference Abstract Version Decision Evidence Reconcile Domain Room
 
-Reconcile explicit decision records against synthetic required abstract revision scope. Companion: Conference Poster Board Session Assignment Audit. Synthetic manual evidence review only.
+Reconcile explicit decision records against synthetic required abstract revision scope. Companion: Conference Poster Board Session Assignment Audit (independent accepted-abstract revision, final poster asset revision and board evidence). Synthetic manual evidence review only.
 
 ![[Assets/workflow.svg]]
 

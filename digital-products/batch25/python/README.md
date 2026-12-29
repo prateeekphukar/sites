@@ -52,13 +52,13 @@ Compare with samples/conference-abstract-version-decision-evidence-reconcile.exp
 
 ## Conference Poster Board Session Assignment Audit
 
-Synthetic event/layout/session/board slot and poster alias, explicit capacity exactly one. Exact observation links planned poster alias even for unassigned/withdrawn; only confirmed counts. Poster exclusivity within session and separate-session reuse allowed. No physical layout, floorplan, site/crowd/safety advice, actual assignment, communications or presenter data.
+Synthetic board/session records only. Exact layout, slot, poster and current accepted abstract revision plus independently recorded accepted decision receipt AND final poster asset version linked to that abstract revision required before confirmation. The assignment is not evidence of acceptance or asset revision. Reused identical decision/asset references across distinct sessions allowed; conflicting evidence IDs or role collisions held. Pending/declined, absent receipt/evidence, stale abstract/asset versions or wrong scope held even when board and poster match. Explicit withdrawn/unassigned never confirm; missing admin retains required denominator. No actual judgment, submissions, venue advice, identities, media files or external action.
 
 Input CSV columns:
 
-- conference-poster-board-session-assignment-audit.required.csv: event layout_revision session board_slot poster_alias capacity board_admin evidence_from snapshot_at evidence
+- conference-poster-board-session-assignment-audit.required.csv: event layout_revision session board_slot poster_alias abstract_alias accepted_abstract_revision final_asset_revision capacity board_admin evidence_from snapshot_at evidence
 
-- conference-poster-board-session-assignment-audit.observations.csv: event layout_revision session board_slot poster_alias state observation_id observed_at evidence
+- conference-poster-board-session-assignment-audit.observations.csv: event layout_revision session board_slot poster_alias state decision_event decision_abstract decision_revision decision_state decision_receipt asset_event asset_poster asset_revision asset_abstract asset_abstract_revision asset_evidence observation_id observed_at evidence
 
 Example: python conference_poster_board_session_assignment_audit.py samples/conference-poster-board-session-assignment-audit.required.csv samples/conference-poster-board-session-assignment-audit.observations.csv --as-of 2027-01-01T12:00:00+00:00
 
@@ -66,13 +66,13 @@ Compare with samples/conference-poster-board-session-assignment-audit.expected.j
 
 ## Coffee Blind Sample Code Reveal Reconcile
 
-Fictional session/key-version/round/code and sample aliases only. One code→one sample and one sample per round in expected and revealed records; distinct rounds independent. Explicit unrevealed with absent alias differs from missing. Exact version and fresh evidence, no actual reveal action, coffee preparation, sensory quality, health/safety or recommendations.
+Fictional blind-code/sample aliases only, one-to-one within each exact session/key-version/round. Independently evidenced seal timestamp and common round-close, individual blind-entry timestamp/evidence and reveal timestamp/evidence, all strict UTC ISO. Sequence seal <= entry <= close <= reveal <= recorded observation <= cutoff; equality valid. A shared seal may support codes in its own round, conflicting seal claims or cross-phase evidence reuse held. Explicit unrevealed requires closed round and valid seal/entry, blank reveal alias/time/evidence, plus independent recorded state. Missing, stale or premature evidence holds even if exact code/alias matches. Separate rounds may reuse sample aliases. No actual reveal, sensory quality, preparation, health/safety or external actions.
 
 Input CSV columns:
 
-- coffee-blind-sample-code-reveal-reconcile.required.csv: session key_version round blind_code sample_alias code_admin evidence_from snapshot_at evidence
+- coffee-blind-sample-code-reveal-reconcile.required.csv: session key_version round blind_code sample_alias code_admin evidence_from snapshot_at evidence seal_evidence_id seal_at round_close_at
 
-- coffee-blind-sample-code-reveal-reconcile.observations.csv: session key_version round blind_code reveal_state revealed_alias observation_id observed_at evidence
+- coffee-blind-sample-code-reveal-reconcile.observations.csv: session key_version round blind_code reveal_state revealed_alias observation_id observed_at evidence blind_entry_at blind_entry_evidence_id reveal_at reveal_evidence_id
 
 Example: python coffee_blind_sample_code_reveal_reconcile.py samples/coffee-blind-sample-code-reveal-reconcile.required.csv samples/coffee-blind-sample-code-reveal-reconcile.observations.csv --as-of 2027-01-01T12:00:00+00:00
 
@@ -95,4 +95,4 @@ Example: python coffee_replicate_score_record_coverage_audit.py samples/coffee-r
 Compare with samples/coffee-replicate-score-record-coverage-audit.expected.json. Workflow diagram: diagrams/coffee-replicate-score-record-coverage-audit.svg.
 
 
-**Local QA:** Eight unittest methods passed, including six actual exact CLI examples, 12 malformed/cutoff checks and 51 targeted actual CLI mutations.
+**Local QA:** Eight unittest methods passed, including six actual exact CLI examples, 12 malformed/cutoff checks and 75 targeted actual CLI mutations.

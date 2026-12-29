@@ -10,4 +10,6 @@ Six original dependency-free JavaScript tools. Node.js 18+, synthetic metadata o
 - [coffee-replicate-score-record-coverage-audit](coffee-replicate-score-record-coverage-audit/README.md)
 
 
-**Local QA:** 103/103 local Node tests passed, including all six exact CLI fixtures and 42 referenced paths.
+**Local QA:** 130/130 local Node tests passed, including all six exact CLI fixtures and 42 referenced paths.
+
+Corrective evidence gates: poster board assignment requires independent current accepted abstract receipt and final poster asset linkage. Blind codes require independent UTC seal, blind entry, closed round and reveal chronology; an exact alias alone is insufficient. See each family guide and regression cases.

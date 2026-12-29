@@ -1,6 +1,6 @@
 # Batch 25 • Portable skill-specific agent packs
 
-Six original read-only agent definitions, strict schemas, synthetic fixtures, original SVG diagrams, detailed procedures and four planned behavior tests/rubric each. No actual manuscript, abstract, identities, real submissions, coffee preparation or sensory/quality/health advice, deployment or external action. 48 schema/fixture validations and six independent example calculations passed; 24 behavioral cases documented, not executed by a model.
+Six original read-only agent definitions, strict schemas, synthetic fixtures, original SVG diagrams, detailed procedures and planned behavioral counterexamples and rubric each. No actual manuscript, abstract, identities, real submissions, coffee preparation or sensory/quality/health advice, deployment or external action. 51 schema/fixture validations and six independent example calculations passed; 34 behavioral cases documented, not executed by a model.
 
 - [Manuscript Chapter Revision Word Count Reconcile](manuscript-chapter-revision-word-count-reconcile/SYSTEM.md) — Compare synthetic chapter revision planned and independently recorded word-count metadata.
 - [Manuscript Cross Reference Target Coverage Audit](manuscript-cross-reference-target-coverage-audit/SYSTEM.md) — Compare abstract reference occurrence mappings to independently recorded target inventory.

@@ -10,4 +10,4 @@ Original synthetic record-review sources. Native import or model execution unver
 - [Coffee Replicate Score Record Evidence](coffee-replicate-score-record-coverage-audit/README.md): Calculate coverage and simple mean of supplied fictional ordinal 0–10 replicate scores only; not a quality standard or evaluation.
 
 
-**Local QA:** Six output schemas, 18 malformed output rejections and six authored sample calculations independently passed. 43 planned behavioral cases documented (not executed by a model).
+**Local QA:** Six output schemas, 18 malformed output rejections and six authored sample calculations independently passed. 62 planned behavioral cases documented (not executed by a model).

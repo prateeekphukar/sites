@@ -1,5 +1,11 @@
-event,layout_revision,session,board_slot,poster_alias,state,observation_id,observed_at,evidence
-EV1,v1,S1,B1,POST1,confirmed,O1,2027-01-01T10:00:00+00:00,o1
-EV1,v1,S1,B2,POST2,withdrawn,O2,2027-01-01T10:00:00+00:00,o2
-EV1,v1,S1,B3,POST3,confirmed,O3,2027-01-01T10:00:00+00:00,o3
-EV1,v1,S2,B1,POST1,confirmed,O4,2027-01-01T10:00:00+00:00,o4
+event,layout_revision,session,board_slot,poster_alias,state,decision_event,decision_abstract,decision_revision,decision_state,decision_receipt,asset_event,asset_poster,asset_revision,asset_abstract,asset_abstract_revision,asset_evidence,observation_id,observed_at,evidence
+EV1,v1,S1,B1,POST1,confirmed,EV1,ABS1,ABS-V2,accepted,REC-1,EV1,POST1,ASSET-V2,ABS1,ABS-V2,ASSET-E-1,OBS-S1-B1,2027-01-01T10:00:00+00:00,obs-e-S1-B1
+EV1,v1,S1,B2,POST2,confirmed,EV1,ABS2,ABS-V1,accepted,REC-2,EV1,POST2,ASSET-V1,ABS2,ABS-V2,ASSET-E-2,OBS-S1-B2,2027-01-01T10:00:00+00:00,obs-e-S1-B2
+EV1,v1,S1,B3,POST3,confirmed,EV1,ABS3,ABS-V2,accepted,REC-3,EV1,POST3,ASSET-V1,ABS3,ABS-V2,ASSET-E-3,OBS-S1-B3,2027-01-01T10:00:00+00:00,obs-e-S1-B3
+EV1,v1,S1,B4,POST4,confirmed,EV1,ABS4,ABS-V2,pending,,EV1,POST4,ASSET-V2,ABS4,ABS-V2,ASSET-E-4,OBS-S1-B4,2027-01-01T10:00:00+00:00,obs-e-S1-B4
+EV1,v1,S1,B5,POST5,confirmed,EV1,ABS5,ABS-V2,accepted,,EV1,POST5,ASSET-V2,ABS5,ABS-V2,ASSET-E-5,OBS-S1-B5,2027-01-01T10:00:00+00:00,obs-e-S1-B5
+EV1,v1,S1,B6,POST6,withdrawn,EV1,ABS6,ABS-V2,accepted,REC-6,EV1,POST6,ASSET-V2,ABS6,ABS-V2,ASSET-E-6,OBS-S1-B6,2027-01-01T10:00:00+00:00,obs-e-S1-B6
+EV1,v1,S1,B7,POST7,confirmed,EV1,ABS7,ABS-V2,accepted,REC-7,EV1,POST7,ASSET-V2,ABS7,ABS-V2,ASSET-E-7,OBS-S1-B7,2027-01-01T10:00:00+00:00,obs-e-S1-B7
+EV1,v1,S1,B8,POST8,confirmed,EV1,ABS8,ABS-V2,accepted,REC-8,EV1,POST8,ASSET-V2,ABS8,ABS-V2,ASSET-E-8,OBS-S1-B8,2027-01-01T10:00:00+00:00,obs-e-S1-B8
+EV1,v1,S1,B9,POST8,confirmed,EV1,ABS9,ABS-V2,accepted,REC-9,EV1,POST9,ASSET-V2,ABS9,ABS-V2,ASSET-E-9,OBS-S1-B9,2027-01-01T10:00:00+00:00,obs-e-S1-B9
+EV1,v1,S2,B1,POST1,confirmed,EV1,ABS1,ABS-V2,accepted,REC-1,EV1,POST1,ASSET-V2,ABS1,ABS-V2,ASSET-E-1,OBS-S2-B1,2027-01-01T10:00:00+00:00,obs-e-S2-B1

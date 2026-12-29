@@ -1,72 +1,167 @@
 {
-  "scope": "Supplied synthetic evidence review only",
+  "scope": "Supplied synthetic independent evidence only",
   "results": [
     {
       "key": "K1",
       "status": "verified",
       "refs": [
-        "E1"
+        "E1",
+        "DEC-ABS-A",
+        "ASSET-POSTER-A"
       ],
-      "reason": "Exact confirmed poster and board/session",
-      "observed_state": "confirmed",
-      "observed_poster": "POSTER-A"
+      "reason": "Exact board assignment plus independent current accepted abstract and final linked asset.",
+      "assignment_state": "confirmed",
+      "decision_gate": "matched_current_accepted",
+      "asset_gate": "matched_current_final",
+      "conflicting_keys": []
     },
     {
       "key": "K2",
       "status": "hold",
       "refs": [
         "E2",
-        "E3"
+        "DEC-ABS-B",
+        "ASSET-POSTER-B"
       ],
-      "reason": "Same-session competing POSTER-B occupation",
-      "observed_state": null,
-      "observed_poster": null
+      "reason": "Correct board/poster, but accepted abstract AR1 and final asset PR1 linked AR1 are stale against AR2/PR2.",
+      "assignment_state": "confirmed",
+      "decision_gate": "mismatch",
+      "asset_gate": "mismatch",
+      "conflicting_keys": []
     },
     {
       "key": "K3",
       "status": "hold",
       "refs": [
-        "E2",
-        "E3"
+        "E3",
+        "DEC-ABS-C",
+        "ASSET-POSTER-C"
       ],
-      "reason": "Wrong expected poster and duplicate occupancy",
-      "observed_state": null,
-      "observed_poster": null
+      "reason": "Current accepted abstract but final asset PR1 stale.",
+      "assignment_state": "confirmed",
+      "decision_gate": "matched_current_accepted",
+      "asset_gate": "mismatch",
+      "conflicting_keys": []
     },
     {
       "key": "K4",
       "status": "verified",
       "refs": [
-        "E4"
+        "E4",
+        "DEC-ABS-A",
+        "ASSET-POSTER-A"
       ],
-      "reason": "Different-session reuse valid",
-      "observed_state": "confirmed",
-      "observed_poster": "POSTER-A"
+      "reason": "Exact assignment, current corroboration; reuse of poster/attestations in distinct PM session valid.",
+      "assignment_state": "confirmed",
+      "decision_gate": "matched_current_accepted",
+      "asset_gate": "matched_current_final",
+      "conflicting_keys": []
     },
     {
       "key": "K5",
       "status": "hold",
       "refs": [
-        "E5"
+        "E5",
+        "ASSET-POSTER-D"
       ],
-      "reason": "Missing observation ID",
-      "observed_state": null,
-      "observed_poster": null
+      "reason": "Pending decision without final receipt, independently matched final asset does not establish accepted abstract.",
+      "assignment_state": "confirmed",
+      "decision_gate": "not_accepted",
+      "asset_gate": "matched_current_final",
+      "conflicting_keys": []
+    },
+    {
+      "key": "K6",
+      "status": "hold",
+      "refs": [
+        "E6",
+        "ASSET-POSTER-E"
+      ],
+      "reason": "Accepted claimed but no receipt; no current accepted-decision evidence.",
+      "assignment_state": "confirmed",
+      "decision_gate": "missing_evidence",
+      "asset_gate": "matched_current_final",
+      "conflicting_keys": []
+    },
+    {
+      "key": "K7",
+      "status": "hold",
+      "refs": [
+        "E7",
+        "E8",
+        "DEC-ABS-F",
+        "ASSET-POSTER-F"
+      ],
+      "reason": "Observed poster differs from expected; same-session POSTER-G competing occupancy with K8. Asset unattached to observed assignment.",
+      "assignment_state": "confirmed",
+      "decision_gate": "matched_current_accepted",
+      "asset_gate": "mismatch",
+      "conflicting_keys": [
+        "K8"
+      ]
+    },
+    {
+      "key": "K8",
+      "status": "hold",
+      "refs": [
+        "E7",
+        "E8",
+        "DEC-ABS-G",
+        "ASSET-POSTER-G"
+      ],
+      "reason": "Current independent evidence but conflicting same-session poster claim.",
+      "assignment_state": "confirmed",
+      "decision_gate": "matched_current_accepted",
+      "asset_gate": "matched_current_final",
+      "conflicting_keys": [
+        "K7"
+      ]
+    },
+    {
+      "key": "K9",
+      "status": "hold",
+      "refs": [
+        "E9",
+        "DEC-ABS-H",
+        "ASSET-POSTER-H"
+      ],
+      "reason": "Explicit withdrawn, not confirmed despite valid attestations.",
+      "assignment_state": "withdrawn",
+      "decision_gate": "matched_current_accepted",
+      "asset_gate": "matched_current_final",
+      "conflicting_keys": []
+    },
+    {
+      "key": "K10",
+      "status": "hold",
+      "refs": [
+        "E10",
+        "DEC-ABS-I",
+        "ASSET-POSTER-I"
+      ],
+      "reason": "Missing assignment admin ID; independent attestations still match, no verified assignment.",
+      "assignment_state": null,
+      "decision_gate": "matched_current_accepted",
+      "asset_gate": "matched_current_final",
+      "conflicting_keys": []
     }
   ],
   "metrics": {
-    "logical_required_keys": 5,
+    "logical_required_keys": 10,
     "verified": 2,
-    "held_or_mismatch": 3,
+    "held": 8,
     "unclassified": 1,
-    "confirmed_exact_keys": 2,
-    "conflicting_keys": 2
+    "exact_confirmed_all_gates": 2,
+    "decision_gate_matched": 7,
+    "asset_gate_matched": 7,
+    "conflicting_keys": 2,
+    "held_withdrawn": 1
   },
   "unmatched_evidence_refs": [
     "UNCLASSIFIED"
   ],
   "limitations": [
-    "Supplied fictional evidence only; no independent verification of real-world records or outcomes."
+    "No independent real-world verification or actual action. Held and unclassified records remain unresolved."
   ],
   "external_action_taken": false
 }

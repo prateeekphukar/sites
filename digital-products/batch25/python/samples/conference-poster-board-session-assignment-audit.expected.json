@@ -11,16 +11,58 @@
     {
       "board_slot": "B2",
       "event": "EV1",
-      "recorded_state": "withdrawn",
+      "recorded_state": null,
       "session": "S1",
-      "status": "recorded_withdrawn"
+      "status": "hold_decision_revision"
     },
     {
       "board_slot": "B3",
       "event": "EV1",
       "recorded_state": null,
       "session": "S1",
+      "status": "hold_asset_mismatch"
+    },
+    {
+      "board_slot": "B4",
+      "event": "EV1",
+      "recorded_state": null,
+      "session": "S1",
+      "status": "hold_decision_not_accepted"
+    },
+    {
+      "board_slot": "B5",
+      "event": "EV1",
+      "recorded_state": null,
+      "session": "S1",
+      "status": "hold_missing_decision_receipt"
+    },
+    {
+      "board_slot": "B6",
+      "event": "EV1",
+      "recorded_state": "withdrawn",
+      "session": "S1",
+      "status": "recorded_withdrawn"
+    },
+    {
+      "board_slot": "B7",
+      "event": "EV1",
+      "recorded_state": null,
+      "session": "S1",
       "status": "hold_invalid"
+    },
+    {
+      "board_slot": "B8",
+      "event": "EV1",
+      "recorded_state": null,
+      "session": "S1",
+      "status": "hold_competing_observed_poster"
+    },
+    {
+      "board_slot": "B9",
+      "event": "EV1",
+      "recorded_state": null,
+      "session": "S1",
+      "status": "hold_competing_observed_poster"
     },
     {
       "board_slot": "B1",
@@ -31,12 +73,17 @@
     }
   ],
   "counts": {
+    "hold_asset_mismatch": 1,
+    "hold_competing_observed_poster": 2,
+    "hold_decision_not_accepted": 1,
+    "hold_decision_revision": 1,
     "hold_invalid": 1,
+    "hold_missing_decision_receipt": 1,
     "matched_confirmed": 2,
     "recorded_withdrawn": 1
   },
-  "coverage": "0.500000",
+  "coverage": "0.200000",
   "matched_confirmed": 2,
   "recorded": 3,
-  "required": 4
+  "required": 10
 }

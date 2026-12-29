@@ -8,4 +8,4 @@ Original synthetic record-review sources. Native import or model execution unver
 - [Coffee Replicate Score Record Evidence](coffee-replicate-score-record-coverage-audit/README.md): Calculate coverage and simple mean of supplied fictional ordinal 0–10 replicate scores only; not a quality standard or evaluation.
 
 
-**Local QA:** Four CSV files passed rectangular/header checks, 26 synthetic rows; native Notion import unverified.
+**Local QA:** Four CSV files passed rectangular/header checks, 31 synthetic rows; native Notion import unverified.

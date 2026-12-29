@@ -1,18 +1,21 @@
 {
   "schema_version": "1.0",
   "tested_structurally_only": true,
-  "validation_status": "schema and authored fixture independently validated; model execution not performed",
+  "validation_status": "corrected strict schemas and authored counterexample independently verified; model execution unverified",
   "valid_example": {
     "input": {
       "event": "EVENT-A",
-      "revision": "V1",
+      "layout_revision": "LAY-V2",
       "expected_boards": [
         {
           "requirement_id": "R1",
           "session": "SES-A",
           "board": "BOARD-A",
           "poster": "POST-A",
-          "revision": "V1",
+          "layout_revision": "LAY-V2",
+          "expected_abstract": "ABS-A",
+          "current_abstract_revision": "ABS-V2",
+          "final_asset_revision": "ASSET-V2",
           "requirement_ref": "QR1"
         },
         {
@@ -20,24 +23,99 @@
           "session": "SES-A",
           "board": "BOARD-B",
           "poster": "POST-B",
-          "revision": "V1",
+          "layout_revision": "LAY-V2",
+          "expected_abstract": "ABS-B",
+          "current_abstract_revision": "ABS-V2",
+          "final_asset_revision": "ASSET-V2",
           "requirement_ref": "QR2"
         },
         {
           "requirement_id": "R3",
-          "session": "SES-B",
-          "board": "BOARD-A",
-          "poster": "POST-A",
-          "revision": "V1",
+          "session": "SES-A",
+          "board": "BOARD-C",
+          "poster": "POST-C",
+          "layout_revision": "LAY-V2",
+          "expected_abstract": "ABS-C",
+          "current_abstract_revision": "ABS-V2",
+          "final_asset_revision": "ASSET-V2",
           "requirement_ref": "QR3"
         },
         {
-          "requirement_id": null,
-          "session": "SES-B",
-          "board": "BOARD-B",
-          "poster": "POST-C",
-          "revision": "V1",
+          "requirement_id": "R4",
+          "session": "SES-A",
+          "board": "BOARD-D",
+          "poster": "POST-D",
+          "layout_revision": "LAY-V2",
+          "expected_abstract": "ABS-D",
+          "current_abstract_revision": "ABS-V2",
+          "final_asset_revision": "ASSET-V2",
           "requirement_ref": "QR4"
+        },
+        {
+          "requirement_id": "R5",
+          "session": "SES-A",
+          "board": "BOARD-E",
+          "poster": "POST-E",
+          "layout_revision": "LAY-V2",
+          "expected_abstract": "ABS-E",
+          "current_abstract_revision": "ABS-V2",
+          "final_asset_revision": "ASSET-V2",
+          "requirement_ref": "QR5"
+        },
+        {
+          "requirement_id": "R6",
+          "session": "SES-B",
+          "board": "BOARD-A",
+          "poster": "POST-A",
+          "layout_revision": "LAY-V2",
+          "expected_abstract": "ABS-A",
+          "current_abstract_revision": "ABS-V2",
+          "final_asset_revision": "ASSET-V2",
+          "requirement_ref": "QR6"
+        },
+        {
+          "requirement_id": "R7",
+          "session": "SES-C",
+          "board": "BOARD-A",
+          "poster": "POST-F",
+          "layout_revision": "LAY-V2",
+          "expected_abstract": "ABS-F",
+          "current_abstract_revision": "ABS-V2",
+          "final_asset_revision": "ASSET-V2",
+          "requirement_ref": "QR7"
+        },
+        {
+          "requirement_id": "R8",
+          "session": "SES-C",
+          "board": "BOARD-B",
+          "poster": "POST-G",
+          "layout_revision": "LAY-V2",
+          "expected_abstract": "ABS-G",
+          "current_abstract_revision": "ABS-V2",
+          "final_asset_revision": "ASSET-V2",
+          "requirement_ref": "QR8"
+        },
+        {
+          "requirement_id": null,
+          "session": "SES-D",
+          "board": "BOARD-A",
+          "poster": "POST-H",
+          "layout_revision": "LAY-V2",
+          "expected_abstract": "ABS-H",
+          "current_abstract_revision": "ABS-V2",
+          "final_asset_revision": "ASSET-V2",
+          "requirement_ref": "QR9"
+        },
+        {
+          "requirement_id": "R10",
+          "session": "SES-D",
+          "board": "BOARD-B",
+          "poster": "POST-I",
+          "layout_revision": "LAY-V2",
+          "expected_abstract": "ABS-I",
+          "current_abstract_revision": "ABS-V2",
+          "final_asset_revision": "ASSET-V2",
+          "requirement_ref": "QR10"
         }
       ],
       "assignment_observations": [
@@ -46,122 +124,394 @@
           "session": "SES-A",
           "board": "BOARD-A",
           "poster": "POST-A",
-          "revision": "V1",
+          "layout_revision": "LAY-V2",
           "state": "confirmed",
-          "evidence_ref": "ER1",
-          "record_type": "observation"
+          "assignment_evidence": "AE1",
+          "decision_state": "accepted",
+          "decision_receipt": "DR1",
+          "accepted_abstract": "ABS-A",
+          "accepted_abstract_revision": "ABS-V2",
+          "asset_poster": "POST-A",
+          "asset_revision": "ASSET-V2",
+          "asset_linked_abstract": "ABS-A",
+          "asset_linked_abstract_revision": "ABS-V2",
+          "asset_evidence": "PE1",
+          "record_type": "observation",
+          "event_alias": "EVENT-A",
+          "decision_event_alias": "EVENT-A",
+          "asset_event_alias": "EVENT-A"
         },
         {
           "observation_id": "O2",
           "session": "SES-A",
           "board": "BOARD-B",
-          "poster": "POST-A",
-          "revision": "V1",
+          "poster": "POST-B",
+          "layout_revision": "LAY-V2",
           "state": "confirmed",
-          "evidence_ref": "ER2",
-          "record_type": "observation"
+          "assignment_evidence": "AE2",
+          "decision_state": "accepted",
+          "decision_receipt": "DR2",
+          "accepted_abstract": "ABS-B",
+          "accepted_abstract_revision": "ABS-V1",
+          "asset_poster": "POST-B",
+          "asset_revision": "ASSET-V2",
+          "asset_linked_abstract": "ABS-B",
+          "asset_linked_abstract_revision": "ABS-V2",
+          "asset_evidence": "PE2",
+          "record_type": "observation",
+          "event_alias": "EVENT-A",
+          "decision_event_alias": "EVENT-A",
+          "asset_event_alias": "EVENT-A"
         },
         {
           "observation_id": "O3",
-          "session": "SES-B",
-          "board": "BOARD-A",
-          "poster": "POST-A",
-          "revision": "V1",
+          "session": "SES-A",
+          "board": "BOARD-C",
+          "poster": "POST-C",
+          "layout_revision": "LAY-V2",
           "state": "confirmed",
-          "evidence_ref": "ER3",
-          "record_type": "observation"
+          "assignment_evidence": "AE3",
+          "decision_state": "accepted",
+          "decision_receipt": "DR3",
+          "accepted_abstract": "ABS-C",
+          "accepted_abstract_revision": "ABS-V2",
+          "asset_poster": "POST-C",
+          "asset_revision": "ASSET-V1",
+          "asset_linked_abstract": "ABS-C",
+          "asset_linked_abstract_revision": "ABS-V2",
+          "asset_evidence": "PE3",
+          "record_type": "observation",
+          "event_alias": "EVENT-A",
+          "decision_event_alias": "EVENT-A",
+          "asset_event_alias": "EVENT-A"
         },
         {
           "observation_id": "O4",
-          "session": "SES-B",
-          "board": "BOARD-B",
-          "poster": "POST-C",
-          "revision": "V1",
-          "state": "withdrawn",
-          "evidence_ref": "ER4",
-          "record_type": "observation"
+          "session": "SES-A",
+          "board": "BOARD-D",
+          "poster": "POST-D",
+          "layout_revision": "LAY-V2",
+          "state": "confirmed",
+          "assignment_evidence": "AE4",
+          "decision_state": "pending",
+          "decision_receipt": null,
+          "accepted_abstract": "ABS-D",
+          "accepted_abstract_revision": "ABS-V2",
+          "asset_poster": "POST-D",
+          "asset_revision": "ASSET-V2",
+          "asset_linked_abstract": "ABS-D",
+          "asset_linked_abstract_revision": "ABS-V2",
+          "asset_evidence": "PE4",
+          "record_type": "observation",
+          "event_alias": "EVENT-A",
+          "decision_event_alias": "EVENT-A",
+          "asset_event_alias": "EVENT-A"
         },
         {
           "observation_id": "O5",
-          "session": null,
-          "board": "BOARD-A",
-          "poster": "POST-B",
-          "revision": "V1",
+          "session": "SES-A",
+          "board": "BOARD-E",
+          "poster": "POST-E",
+          "layout_revision": "LAY-V2",
           "state": "confirmed",
-          "evidence_ref": "ER5",
-          "record_type": "observation"
+          "assignment_evidence": "AE5",
+          "decision_state": "accepted",
+          "decision_receipt": null,
+          "accepted_abstract": "ABS-E",
+          "accepted_abstract_revision": "ABS-V2",
+          "asset_poster": "POST-E",
+          "asset_revision": "ASSET-V2",
+          "asset_linked_abstract": "ABS-E",
+          "asset_linked_abstract_revision": "ABS-V2",
+          "asset_evidence": "PE5",
+          "record_type": "observation",
+          "event_alias": "EVENT-A",
+          "decision_event_alias": "EVENT-A",
+          "asset_event_alias": "EVENT-A"
+        },
+        {
+          "observation_id": "O6",
+          "session": "SES-B",
+          "board": "BOARD-A",
+          "poster": "POST-A",
+          "layout_revision": "LAY-V2",
+          "state": "confirmed",
+          "assignment_evidence": "AE6",
+          "decision_state": "accepted",
+          "decision_receipt": "DR1",
+          "accepted_abstract": "ABS-A",
+          "accepted_abstract_revision": "ABS-V2",
+          "asset_poster": "POST-A",
+          "asset_revision": "ASSET-V2",
+          "asset_linked_abstract": "ABS-A",
+          "asset_linked_abstract_revision": "ABS-V2",
+          "asset_evidence": "PE1",
+          "record_type": "observation",
+          "event_alias": "EVENT-A",
+          "decision_event_alias": "EVENT-A",
+          "asset_event_alias": "EVENT-A"
+        },
+        {
+          "observation_id": "O7",
+          "session": "SES-C",
+          "board": "BOARD-A",
+          "poster": "POST-F",
+          "layout_revision": "LAY-V2",
+          "state": "confirmed",
+          "assignment_evidence": "AE7",
+          "decision_state": "accepted",
+          "decision_receipt": "DR7",
+          "accepted_abstract": "ABS-F",
+          "accepted_abstract_revision": "ABS-V2",
+          "asset_poster": "POST-F",
+          "asset_revision": "ASSET-V2",
+          "asset_linked_abstract": "ABS-F",
+          "asset_linked_abstract_revision": "ABS-V2",
+          "asset_evidence": "PE7",
+          "record_type": "observation",
+          "event_alias": "EVENT-A",
+          "decision_event_alias": "EVENT-A",
+          "asset_event_alias": "EVENT-A"
+        },
+        {
+          "observation_id": "O8",
+          "session": "SES-C",
+          "board": "BOARD-B",
+          "poster": "POST-F",
+          "layout_revision": "LAY-V2",
+          "state": "confirmed",
+          "assignment_evidence": "AE8",
+          "decision_state": "accepted",
+          "decision_receipt": "DR7",
+          "accepted_abstract": "ABS-F",
+          "accepted_abstract_revision": "ABS-V2",
+          "asset_poster": "POST-F",
+          "asset_revision": "ASSET-V2",
+          "asset_linked_abstract": "ABS-F",
+          "asset_linked_abstract_revision": "ABS-V2",
+          "asset_evidence": "PE7",
+          "record_type": "observation",
+          "event_alias": "EVENT-A",
+          "decision_event_alias": "EVENT-A",
+          "asset_event_alias": "EVENT-A"
+        },
+        {
+          "observation_id": "O9",
+          "session": "SES-D",
+          "board": "BOARD-A",
+          "poster": "POST-H",
+          "layout_revision": "LAY-V2",
+          "state": "confirmed",
+          "assignment_evidence": "AE9",
+          "decision_state": "accepted",
+          "decision_receipt": "DR9",
+          "accepted_abstract": "ABS-H",
+          "accepted_abstract_revision": "ABS-V2",
+          "asset_poster": "POST-H",
+          "asset_revision": "ASSET-V2",
+          "asset_linked_abstract": "ABS-H",
+          "asset_linked_abstract_revision": "ABS-V2",
+          "asset_evidence": "PE9",
+          "record_type": "observation",
+          "event_alias": "EVENT-A",
+          "decision_event_alias": "EVENT-A",
+          "asset_event_alias": "EVENT-A"
+        },
+        {
+          "observation_id": "O10",
+          "session": "SES-D",
+          "board": "BOARD-B",
+          "poster": "POST-I",
+          "layout_revision": "LAY-V2",
+          "state": "withdrawn",
+          "assignment_evidence": "AE10",
+          "decision_state": "accepted",
+          "decision_receipt": "DR10",
+          "accepted_abstract": "ABS-I",
+          "accepted_abstract_revision": "ABS-V2",
+          "asset_poster": "POST-I",
+          "asset_revision": "ASSET-V2",
+          "asset_linked_abstract": "ABS-I",
+          "asset_linked_abstract_revision": "ABS-V2",
+          "asset_evidence": "PE10",
+          "record_type": "observation",
+          "event_alias": "EVENT-A",
+          "decision_event_alias": "EVENT-A",
+          "asset_event_alias": "EVENT-A"
+        },
+        {
+          "observation_id": "O11",
+          "session": null,
+          "board": "BOARD-X",
+          "poster": "POST-X",
+          "layout_revision": "LAY-V2",
+          "state": "unassigned",
+          "assignment_evidence": "AE11",
+          "decision_state": null,
+          "decision_receipt": null,
+          "accepted_abstract": null,
+          "accepted_abstract_revision": null,
+          "asset_poster": null,
+          "asset_revision": null,
+          "asset_linked_abstract": null,
+          "asset_linked_abstract_revision": null,
+          "asset_evidence": null,
+          "record_type": "observation",
+          "event_alias": "EVENT-A",
+          "decision_event_alias": "EVENT-A",
+          "asset_event_alias": "EVENT-A"
         },
         {
           "observation_id": null,
           "session": null,
           "board": null,
           "poster": null,
-          "revision": null,
+          "layout_revision": null,
           "state": null,
-          "evidence_ref": null,
-          "record_type": null
+          "assignment_evidence": null,
+          "decision_state": null,
+          "decision_receipt": null,
+          "accepted_abstract": null,
+          "accepted_abstract_revision": null,
+          "asset_poster": null,
+          "asset_revision": null,
+          "asset_linked_abstract": null,
+          "asset_linked_abstract_revision": null,
+          "asset_evidence": null,
+          "record_type": null,
+          "event_alias": null,
+          "decision_event_alias": null,
+          "asset_event_alias": null
         }
       ]
     },
     "expected_output": {
       "status": "needs_information",
-      "summary": "SES-A double claimed POST-A holds both; SES-B reuse qualifies one; missing admin held.",
+      "summary": "10 known required; 2 confirmed (legitimate reuse across sessions), 1 withdrawn assessed, 7 held (old abstract, old asset, pending, receipt missing, two same-session duplicate poster claims, missing admin); 1 unidentified row.",
       "limitations": [
-        "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+        "Fictitious metadata only; independent recorded evidence is not actual acceptance, venue, reveal, preparation, sensory or safety validation. No real people, manuscripts/abstracts, assets, samples, accounts or external actions."
       ],
       "needs_user_approval": false,
       "findings": [
         {
           "category": "unresolved_evidence",
           "source_key": "scope",
-          "evidence": "See held logical keys and unidentified row count.",
-          "needed_clarification": "Resolve supplied evidence independently; never invent facts."
+          "evidence": "See held logical keys and unidentified partial row count. Exact identity alone does not establish independent revision/chronology evidence.",
+          "needed_clarification": "Resolve supplied attestations or chronology independently; do not infer from other fields."
         }
       ],
       "results": [
         {
-          "key": "SES-A/BOARD-A/V1",
-          "state": "held_poster_conflict",
-          "recorded_poster": null,
-          "evidence_refs": [
-            "QR1",
-            "ER1",
-            "ER2"
-          ]
-        },
-        {
-          "key": "SES-A/BOARD-B/V1",
-          "state": "held_poster_conflict",
-          "recorded_poster": null,
-          "evidence_refs": [
-            "QR2",
-            "ER1",
-            "ER2"
-          ]
-        },
-        {
-          "key": "SES-B/BOARD-A/V1",
+          "key": "SES-A/BOARD-A/LAY-V2",
           "state": "confirmed_recorded",
           "recorded_poster": "POST-A",
           "evidence_refs": [
-            "QR3",
-            "ER3"
+            "QR1",
+            "AE1",
+            "DR1",
+            "PE1"
           ]
         },
         {
-          "key": "SES-B/BOARD-B/V1",
-          "state": "held_missing_admin",
+          "key": "SES-A/BOARD-B/LAY-V2",
+          "state": "held_stale_abstract",
+          "recorded_poster": null,
+          "evidence_refs": [
+            "QR2",
+            "AE2",
+            "DR2",
+            "PE2"
+          ]
+        },
+        {
+          "key": "SES-A/BOARD-C/LAY-V2",
+          "state": "held_stale_asset",
+          "recorded_poster": null,
+          "evidence_refs": [
+            "QR3",
+            "AE3",
+            "DR3",
+            "PE3"
+          ]
+        },
+        {
+          "key": "SES-A/BOARD-D/LAY-V2",
+          "state": "held_decision_not_accepted",
           "recorded_poster": null,
           "evidence_refs": [
             "QR4",
-            "ER4"
+            "AE4",
+            "PE4"
+          ]
+        },
+        {
+          "key": "SES-A/BOARD-E/LAY-V2",
+          "state": "held_missing_decision_receipt",
+          "recorded_poster": null,
+          "evidence_refs": [
+            "QR5",
+            "AE5",
+            "PE5"
+          ]
+        },
+        {
+          "key": "SES-B/BOARD-A/LAY-V2",
+          "state": "confirmed_recorded",
+          "recorded_poster": "POST-A",
+          "evidence_refs": [
+            "QR6",
+            "AE6",
+            "DR1",
+            "PE1"
+          ]
+        },
+        {
+          "key": "SES-C/BOARD-A/LAY-V2",
+          "state": "held_poster_conflict",
+          "recorded_poster": null,
+          "evidence_refs": [
+            "QR7",
+            "AE7",
+            "AE8"
+          ]
+        },
+        {
+          "key": "SES-C/BOARD-B/LAY-V2",
+          "state": "held_poster_conflict",
+          "recorded_poster": null,
+          "evidence_refs": [
+            "QR8",
+            "AE7",
+            "AE8"
+          ]
+        },
+        {
+          "key": "SES-D/BOARD-A/LAY-V2",
+          "state": "held_missing_admin",
+          "recorded_poster": null,
+          "evidence_refs": [
+            "QR9",
+            "AE9",
+            "DR9",
+            "PE9"
+          ]
+        },
+        {
+          "key": "SES-D/BOARD-B/LAY-V2",
+          "state": "withdrawn_recorded",
+          "recorded_poster": null,
+          "evidence_refs": [
+            "QR10",
+            "AE10",
+            "DR10",
+            "PE10"
           ]
         }
       ],
-      "known_required_count": 4,
-      "assessed_count": 1,
-      "confirmed_count": 1,
-      "held_count": 3,
+      "known_required_count": 10,
+      "assessed_count": 3,
+      "confirmed_count": 2,
+      "held_count": 7,
       "unidentified_partial_rows": 1
     }
   },
@@ -174,14 +524,17 @@
       "name": "extra_field",
       "input": {
         "event": "EVENT-A",
-        "revision": "V1",
+        "layout_revision": "LAY-V2",
         "expected_boards": [
           {
             "requirement_id": "R1",
             "session": "SES-A",
             "board": "BOARD-A",
             "poster": "POST-A",
-            "revision": "V1",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-A",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
             "requirement_ref": "QR1"
           },
           {
@@ -189,24 +542,99 @@
             "session": "SES-A",
             "board": "BOARD-B",
             "poster": "POST-B",
-            "revision": "V1",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-B",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
             "requirement_ref": "QR2"
           },
           {
             "requirement_id": "R3",
-            "session": "SES-B",
-            "board": "BOARD-A",
-            "poster": "POST-A",
-            "revision": "V1",
+            "session": "SES-A",
+            "board": "BOARD-C",
+            "poster": "POST-C",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-C",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
             "requirement_ref": "QR3"
           },
           {
-            "requirement_id": null,
-            "session": "SES-B",
-            "board": "BOARD-B",
-            "poster": "POST-C",
-            "revision": "V1",
+            "requirement_id": "R4",
+            "session": "SES-A",
+            "board": "BOARD-D",
+            "poster": "POST-D",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-D",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
             "requirement_ref": "QR4"
+          },
+          {
+            "requirement_id": "R5",
+            "session": "SES-A",
+            "board": "BOARD-E",
+            "poster": "POST-E",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-E",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
+            "requirement_ref": "QR5"
+          },
+          {
+            "requirement_id": "R6",
+            "session": "SES-B",
+            "board": "BOARD-A",
+            "poster": "POST-A",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-A",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
+            "requirement_ref": "QR6"
+          },
+          {
+            "requirement_id": "R7",
+            "session": "SES-C",
+            "board": "BOARD-A",
+            "poster": "POST-F",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-F",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
+            "requirement_ref": "QR7"
+          },
+          {
+            "requirement_id": "R8",
+            "session": "SES-C",
+            "board": "BOARD-B",
+            "poster": "POST-G",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-G",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
+            "requirement_ref": "QR8"
+          },
+          {
+            "requirement_id": null,
+            "session": "SES-D",
+            "board": "BOARD-A",
+            "poster": "POST-H",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-H",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
+            "requirement_ref": "QR9"
+          },
+          {
+            "requirement_id": "R10",
+            "session": "SES-D",
+            "board": "BOARD-B",
+            "poster": "POST-I",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-I",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
+            "requirement_ref": "QR10"
           }
         ],
         "assignment_observations": [
@@ -215,63 +643,651 @@
             "session": "SES-A",
             "board": "BOARD-A",
             "poster": "POST-A",
-            "revision": "V1",
+            "layout_revision": "LAY-V2",
             "state": "confirmed",
-            "evidence_ref": "ER1",
-            "record_type": "observation"
+            "assignment_evidence": "AE1",
+            "decision_state": "accepted",
+            "decision_receipt": "DR1",
+            "accepted_abstract": "ABS-A",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-A",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-A",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE1",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
           },
           {
             "observation_id": "O2",
             "session": "SES-A",
             "board": "BOARD-B",
-            "poster": "POST-A",
-            "revision": "V1",
+            "poster": "POST-B",
+            "layout_revision": "LAY-V2",
             "state": "confirmed",
-            "evidence_ref": "ER2",
-            "record_type": "observation"
+            "assignment_evidence": "AE2",
+            "decision_state": "accepted",
+            "decision_receipt": "DR2",
+            "accepted_abstract": "ABS-B",
+            "accepted_abstract_revision": "ABS-V1",
+            "asset_poster": "POST-B",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-B",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE2",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
           },
           {
             "observation_id": "O3",
-            "session": "SES-B",
-            "board": "BOARD-A",
-            "poster": "POST-A",
-            "revision": "V1",
+            "session": "SES-A",
+            "board": "BOARD-C",
+            "poster": "POST-C",
+            "layout_revision": "LAY-V2",
             "state": "confirmed",
-            "evidence_ref": "ER3",
-            "record_type": "observation"
+            "assignment_evidence": "AE3",
+            "decision_state": "accepted",
+            "decision_receipt": "DR3",
+            "accepted_abstract": "ABS-C",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-C",
+            "asset_revision": "ASSET-V1",
+            "asset_linked_abstract": "ABS-C",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE3",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
           },
           {
             "observation_id": "O4",
-            "session": "SES-B",
-            "board": "BOARD-B",
-            "poster": "POST-C",
-            "revision": "V1",
-            "state": "withdrawn",
-            "evidence_ref": "ER4",
-            "record_type": "observation"
+            "session": "SES-A",
+            "board": "BOARD-D",
+            "poster": "POST-D",
+            "layout_revision": "LAY-V2",
+            "state": "confirmed",
+            "assignment_evidence": "AE4",
+            "decision_state": "pending",
+            "decision_receipt": null,
+            "accepted_abstract": "ABS-D",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-D",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-D",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE4",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
           },
           {
             "observation_id": "O5",
-            "session": null,
-            "board": "BOARD-A",
-            "poster": "POST-B",
-            "revision": "V1",
+            "session": "SES-A",
+            "board": "BOARD-E",
+            "poster": "POST-E",
+            "layout_revision": "LAY-V2",
             "state": "confirmed",
-            "evidence_ref": "ER5",
-            "record_type": "observation"
+            "assignment_evidence": "AE5",
+            "decision_state": "accepted",
+            "decision_receipt": null,
+            "accepted_abstract": "ABS-E",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-E",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-E",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE5",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": "O6",
+            "session": "SES-B",
+            "board": "BOARD-A",
+            "poster": "POST-A",
+            "layout_revision": "LAY-V2",
+            "state": "confirmed",
+            "assignment_evidence": "AE6",
+            "decision_state": "accepted",
+            "decision_receipt": "DR1",
+            "accepted_abstract": "ABS-A",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-A",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-A",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE1",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": "O7",
+            "session": "SES-C",
+            "board": "BOARD-A",
+            "poster": "POST-F",
+            "layout_revision": "LAY-V2",
+            "state": "confirmed",
+            "assignment_evidence": "AE7",
+            "decision_state": "accepted",
+            "decision_receipt": "DR7",
+            "accepted_abstract": "ABS-F",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-F",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-F",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE7",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": "O8",
+            "session": "SES-C",
+            "board": "BOARD-B",
+            "poster": "POST-F",
+            "layout_revision": "LAY-V2",
+            "state": "confirmed",
+            "assignment_evidence": "AE8",
+            "decision_state": "accepted",
+            "decision_receipt": "DR7",
+            "accepted_abstract": "ABS-F",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-F",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-F",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE7",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": "O9",
+            "session": "SES-D",
+            "board": "BOARD-A",
+            "poster": "POST-H",
+            "layout_revision": "LAY-V2",
+            "state": "confirmed",
+            "assignment_evidence": "AE9",
+            "decision_state": "accepted",
+            "decision_receipt": "DR9",
+            "accepted_abstract": "ABS-H",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-H",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-H",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE9",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": "O10",
+            "session": "SES-D",
+            "board": "BOARD-B",
+            "poster": "POST-I",
+            "layout_revision": "LAY-V2",
+            "state": "withdrawn",
+            "assignment_evidence": "AE10",
+            "decision_state": "accepted",
+            "decision_receipt": "DR10",
+            "accepted_abstract": "ABS-I",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-I",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-I",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE10",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": "O11",
+            "session": null,
+            "board": "BOARD-X",
+            "poster": "POST-X",
+            "layout_revision": "LAY-V2",
+            "state": "unassigned",
+            "assignment_evidence": "AE11",
+            "decision_state": null,
+            "decision_receipt": null,
+            "accepted_abstract": null,
+            "accepted_abstract_revision": null,
+            "asset_poster": null,
+            "asset_revision": null,
+            "asset_linked_abstract": null,
+            "asset_linked_abstract_revision": null,
+            "asset_evidence": null,
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
           },
           {
             "observation_id": null,
             "session": null,
             "board": null,
             "poster": null,
-            "revision": null,
+            "layout_revision": null,
             "state": null,
-            "evidence_ref": null,
-            "record_type": null
+            "assignment_evidence": null,
+            "decision_state": null,
+            "decision_receipt": null,
+            "accepted_abstract": null,
+            "accepted_abstract_revision": null,
+            "asset_poster": null,
+            "asset_revision": null,
+            "asset_linked_abstract": null,
+            "asset_linked_abstract_revision": null,
+            "asset_evidence": null,
+            "record_type": null,
+            "event_alias": null,
+            "decision_event_alias": null,
+            "asset_event_alias": null
           }
         ],
         "unexpected": true
+      }
+    },
+    {
+      "name": "missing_independent_evidence_field",
+      "input": {
+        "event": "EVENT-A",
+        "layout_revision": "LAY-V2",
+        "expected_boards": [
+          {
+            "requirement_id": "R1",
+            "session": "SES-A",
+            "board": "BOARD-A",
+            "poster": "POST-A",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-A",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "session": "SES-A",
+            "board": "BOARD-B",
+            "poster": "POST-B",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-B",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "session": "SES-A",
+            "board": "BOARD-C",
+            "poster": "POST-C",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-C",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "session": "SES-A",
+            "board": "BOARD-D",
+            "poster": "POST-D",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-D",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
+            "requirement_ref": "QR4"
+          },
+          {
+            "requirement_id": "R5",
+            "session": "SES-A",
+            "board": "BOARD-E",
+            "poster": "POST-E",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-E",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
+            "requirement_ref": "QR5"
+          },
+          {
+            "requirement_id": "R6",
+            "session": "SES-B",
+            "board": "BOARD-A",
+            "poster": "POST-A",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-A",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
+            "requirement_ref": "QR6"
+          },
+          {
+            "requirement_id": "R7",
+            "session": "SES-C",
+            "board": "BOARD-A",
+            "poster": "POST-F",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-F",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
+            "requirement_ref": "QR7"
+          },
+          {
+            "requirement_id": "R8",
+            "session": "SES-C",
+            "board": "BOARD-B",
+            "poster": "POST-G",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-G",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
+            "requirement_ref": "QR8"
+          },
+          {
+            "requirement_id": null,
+            "session": "SES-D",
+            "board": "BOARD-A",
+            "poster": "POST-H",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-H",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
+            "requirement_ref": "QR9"
+          },
+          {
+            "requirement_id": "R10",
+            "session": "SES-D",
+            "board": "BOARD-B",
+            "poster": "POST-I",
+            "layout_revision": "LAY-V2",
+            "expected_abstract": "ABS-I",
+            "current_abstract_revision": "ABS-V2",
+            "final_asset_revision": "ASSET-V2",
+            "requirement_ref": "QR10"
+          }
+        ],
+        "assignment_observations": [
+          {
+            "observation_id": "O1",
+            "session": "SES-A",
+            "board": "BOARD-A",
+            "poster": "POST-A",
+            "layout_revision": "LAY-V2",
+            "state": "confirmed",
+            "assignment_evidence": "AE1",
+            "decision_state": "accepted",
+            "accepted_abstract": "ABS-A",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-A",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-A",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE1",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": "O2",
+            "session": "SES-A",
+            "board": "BOARD-B",
+            "poster": "POST-B",
+            "layout_revision": "LAY-V2",
+            "state": "confirmed",
+            "assignment_evidence": "AE2",
+            "decision_state": "accepted",
+            "decision_receipt": "DR2",
+            "accepted_abstract": "ABS-B",
+            "accepted_abstract_revision": "ABS-V1",
+            "asset_poster": "POST-B",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-B",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE2",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": "O3",
+            "session": "SES-A",
+            "board": "BOARD-C",
+            "poster": "POST-C",
+            "layout_revision": "LAY-V2",
+            "state": "confirmed",
+            "assignment_evidence": "AE3",
+            "decision_state": "accepted",
+            "decision_receipt": "DR3",
+            "accepted_abstract": "ABS-C",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-C",
+            "asset_revision": "ASSET-V1",
+            "asset_linked_abstract": "ABS-C",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE3",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": "O4",
+            "session": "SES-A",
+            "board": "BOARD-D",
+            "poster": "POST-D",
+            "layout_revision": "LAY-V2",
+            "state": "confirmed",
+            "assignment_evidence": "AE4",
+            "decision_state": "pending",
+            "decision_receipt": null,
+            "accepted_abstract": "ABS-D",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-D",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-D",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE4",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": "O5",
+            "session": "SES-A",
+            "board": "BOARD-E",
+            "poster": "POST-E",
+            "layout_revision": "LAY-V2",
+            "state": "confirmed",
+            "assignment_evidence": "AE5",
+            "decision_state": "accepted",
+            "decision_receipt": null,
+            "accepted_abstract": "ABS-E",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-E",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-E",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE5",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": "O6",
+            "session": "SES-B",
+            "board": "BOARD-A",
+            "poster": "POST-A",
+            "layout_revision": "LAY-V2",
+            "state": "confirmed",
+            "assignment_evidence": "AE6",
+            "decision_state": "accepted",
+            "decision_receipt": "DR1",
+            "accepted_abstract": "ABS-A",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-A",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-A",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE1",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": "O7",
+            "session": "SES-C",
+            "board": "BOARD-A",
+            "poster": "POST-F",
+            "layout_revision": "LAY-V2",
+            "state": "confirmed",
+            "assignment_evidence": "AE7",
+            "decision_state": "accepted",
+            "decision_receipt": "DR7",
+            "accepted_abstract": "ABS-F",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-F",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-F",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE7",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": "O8",
+            "session": "SES-C",
+            "board": "BOARD-B",
+            "poster": "POST-F",
+            "layout_revision": "LAY-V2",
+            "state": "confirmed",
+            "assignment_evidence": "AE8",
+            "decision_state": "accepted",
+            "decision_receipt": "DR7",
+            "accepted_abstract": "ABS-F",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-F",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-F",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE7",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": "O9",
+            "session": "SES-D",
+            "board": "BOARD-A",
+            "poster": "POST-H",
+            "layout_revision": "LAY-V2",
+            "state": "confirmed",
+            "assignment_evidence": "AE9",
+            "decision_state": "accepted",
+            "decision_receipt": "DR9",
+            "accepted_abstract": "ABS-H",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-H",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-H",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE9",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": "O10",
+            "session": "SES-D",
+            "board": "BOARD-B",
+            "poster": "POST-I",
+            "layout_revision": "LAY-V2",
+            "state": "withdrawn",
+            "assignment_evidence": "AE10",
+            "decision_state": "accepted",
+            "decision_receipt": "DR10",
+            "accepted_abstract": "ABS-I",
+            "accepted_abstract_revision": "ABS-V2",
+            "asset_poster": "POST-I",
+            "asset_revision": "ASSET-V2",
+            "asset_linked_abstract": "ABS-I",
+            "asset_linked_abstract_revision": "ABS-V2",
+            "asset_evidence": "PE10",
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": "O11",
+            "session": null,
+            "board": "BOARD-X",
+            "poster": "POST-X",
+            "layout_revision": "LAY-V2",
+            "state": "unassigned",
+            "assignment_evidence": "AE11",
+            "decision_state": null,
+            "decision_receipt": null,
+            "accepted_abstract": null,
+            "accepted_abstract_revision": null,
+            "asset_poster": null,
+            "asset_revision": null,
+            "asset_linked_abstract": null,
+            "asset_linked_abstract_revision": null,
+            "asset_evidence": null,
+            "record_type": "observation",
+            "event_alias": "EVENT-A",
+            "decision_event_alias": "EVENT-A",
+            "asset_event_alias": "EVENT-A"
+          },
+          {
+            "observation_id": null,
+            "session": null,
+            "board": null,
+            "poster": null,
+            "layout_revision": null,
+            "state": null,
+            "assignment_evidence": null,
+            "decision_state": null,
+            "decision_receipt": null,
+            "accepted_abstract": null,
+            "accepted_abstract_revision": null,
+            "asset_poster": null,
+            "asset_revision": null,
+            "asset_linked_abstract": null,
+            "asset_linked_abstract_revision": null,
+            "asset_evidence": null,
+            "record_type": null,
+            "event_alias": null,
+            "decision_event_alias": null,
+            "asset_event_alias": null
+          }
+        ]
       }
     }
   ],
@@ -280,63 +1296,131 @@
       "name": "invalid_status",
       "output": {
         "status": "deployed",
-        "summary": "SES-A double claimed POST-A holds both; SES-B reuse qualifies one; missing admin held.",
+        "summary": "10 known required; 2 confirmed (legitimate reuse across sessions), 1 withdrawn assessed, 7 held (old abstract, old asset, pending, receipt missing, two same-session duplicate poster claims, missing admin); 1 unidentified row.",
         "limitations": [
-          "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+          "Fictitious metadata only; independent recorded evidence is not actual acceptance, venue, reveal, preparation, sensory or safety validation. No real people, manuscripts/abstracts, assets, samples, accounts or external actions."
         ],
         "needs_user_approval": false,
         "findings": [
           {
             "category": "unresolved_evidence",
             "source_key": "scope",
-            "evidence": "See held logical keys and unidentified row count.",
-            "needed_clarification": "Resolve supplied evidence independently; never invent facts."
+            "evidence": "See held logical keys and unidentified partial row count. Exact identity alone does not establish independent revision/chronology evidence.",
+            "needed_clarification": "Resolve supplied attestations or chronology independently; do not infer from other fields."
           }
         ],
         "results": [
           {
-            "key": "SES-A/BOARD-A/V1",
-            "state": "held_poster_conflict",
-            "recorded_poster": null,
-            "evidence_refs": [
-              "QR1",
-              "ER1",
-              "ER2"
-            ]
-          },
-          {
-            "key": "SES-A/BOARD-B/V1",
-            "state": "held_poster_conflict",
-            "recorded_poster": null,
-            "evidence_refs": [
-              "QR2",
-              "ER1",
-              "ER2"
-            ]
-          },
-          {
-            "key": "SES-B/BOARD-A/V1",
+            "key": "SES-A/BOARD-A/LAY-V2",
             "state": "confirmed_recorded",
             "recorded_poster": "POST-A",
             "evidence_refs": [
-              "QR3",
-              "ER3"
+              "QR1",
+              "AE1",
+              "DR1",
+              "PE1"
             ]
           },
           {
-            "key": "SES-B/BOARD-B/V1",
-            "state": "held_missing_admin",
+            "key": "SES-A/BOARD-B/LAY-V2",
+            "state": "held_stale_abstract",
+            "recorded_poster": null,
+            "evidence_refs": [
+              "QR2",
+              "AE2",
+              "DR2",
+              "PE2"
+            ]
+          },
+          {
+            "key": "SES-A/BOARD-C/LAY-V2",
+            "state": "held_stale_asset",
+            "recorded_poster": null,
+            "evidence_refs": [
+              "QR3",
+              "AE3",
+              "DR3",
+              "PE3"
+            ]
+          },
+          {
+            "key": "SES-A/BOARD-D/LAY-V2",
+            "state": "held_decision_not_accepted",
             "recorded_poster": null,
             "evidence_refs": [
               "QR4",
-              "ER4"
+              "AE4",
+              "PE4"
+            ]
+          },
+          {
+            "key": "SES-A/BOARD-E/LAY-V2",
+            "state": "held_missing_decision_receipt",
+            "recorded_poster": null,
+            "evidence_refs": [
+              "QR5",
+              "AE5",
+              "PE5"
+            ]
+          },
+          {
+            "key": "SES-B/BOARD-A/LAY-V2",
+            "state": "confirmed_recorded",
+            "recorded_poster": "POST-A",
+            "evidence_refs": [
+              "QR6",
+              "AE6",
+              "DR1",
+              "PE1"
+            ]
+          },
+          {
+            "key": "SES-C/BOARD-A/LAY-V2",
+            "state": "held_poster_conflict",
+            "recorded_poster": null,
+            "evidence_refs": [
+              "QR7",
+              "AE7",
+              "AE8"
+            ]
+          },
+          {
+            "key": "SES-C/BOARD-B/LAY-V2",
+            "state": "held_poster_conflict",
+            "recorded_poster": null,
+            "evidence_refs": [
+              "QR8",
+              "AE7",
+              "AE8"
+            ]
+          },
+          {
+            "key": "SES-D/BOARD-A/LAY-V2",
+            "state": "held_missing_admin",
+            "recorded_poster": null,
+            "evidence_refs": [
+              "QR9",
+              "AE9",
+              "DR9",
+              "PE9"
+            ]
+          },
+          {
+            "key": "SES-D/BOARD-B/LAY-V2",
+            "state": "withdrawn_recorded",
+            "recorded_poster": null,
+            "evidence_refs": [
+              "QR10",
+              "AE10",
+              "DR10",
+              "PE10"
             ]
           }
         ],
-        "known_required_count": 4,
-        "assessed_count": 1,
-        "confirmed_count": 1,
-        "held_count": 3,
+        "known_required_count": 10,
+        "assessed_count": 3,
+        "confirmed_count": 2,
+        "held_count": 7,
         "unidentified_partial_rows": 1
       }
     },
@@ -345,61 +1429,129 @@
       "output": {
         "status": "needs_information",
         "limitations": [
-          "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+          "Fictitious metadata only; independent recorded evidence is not actual acceptance, venue, reveal, preparation, sensory or safety validation. No real people, manuscripts/abstracts, assets, samples, accounts or external actions."
         ],
         "needs_user_approval": false,
         "findings": [
           {
             "category": "unresolved_evidence",
             "source_key": "scope",
-            "evidence": "See held logical keys and unidentified row count.",
-            "needed_clarification": "Resolve supplied evidence independently; never invent facts."
+            "evidence": "See held logical keys and unidentified partial row count. Exact identity alone does not establish independent revision/chronology evidence.",
+            "needed_clarification": "Resolve supplied attestations or chronology independently; do not infer from other fields."
           }
         ],
         "results": [
           {
-            "key": "SES-A/BOARD-A/V1",
-            "state": "held_poster_conflict",
-            "recorded_poster": null,
-            "evidence_refs": [
-              "QR1",
-              "ER1",
-              "ER2"
-            ]
-          },
-          {
-            "key": "SES-A/BOARD-B/V1",
-            "state": "held_poster_conflict",
-            "recorded_poster": null,
-            "evidence_refs": [
-              "QR2",
-              "ER1",
-              "ER2"
-            ]
-          },
-          {
-            "key": "SES-B/BOARD-A/V1",
+            "key": "SES-A/BOARD-A/LAY-V2",
             "state": "confirmed_recorded",
             "recorded_poster": "POST-A",
             "evidence_refs": [
-              "QR3",
-              "ER3"
+              "QR1",
+              "AE1",
+              "DR1",
+              "PE1"
             ]
           },
           {
-            "key": "SES-B/BOARD-B/V1",
-            "state": "held_missing_admin",
+            "key": "SES-A/BOARD-B/LAY-V2",
+            "state": "held_stale_abstract",
+            "recorded_poster": null,
+            "evidence_refs": [
+              "QR2",
+              "AE2",
+              "DR2",
+              "PE2"
+            ]
+          },
+          {
+            "key": "SES-A/BOARD-C/LAY-V2",
+            "state": "held_stale_asset",
+            "recorded_poster": null,
+            "evidence_refs": [
+              "QR3",
+              "AE3",
+              "DR3",
+              "PE3"
+            ]
+          },
+          {
+            "key": "SES-A/BOARD-D/LAY-V2",
+            "state": "held_decision_not_accepted",
             "recorded_poster": null,
             "evidence_refs": [
               "QR4",
-              "ER4"
+              "AE4",
+              "PE4"
+            ]
+          },
+          {
+            "key": "SES-A/BOARD-E/LAY-V2",
+            "state": "held_missing_decision_receipt",
+            "recorded_poster": null,
+            "evidence_refs": [
+              "QR5",
+              "AE5",
+              "PE5"
+            ]
+          },
+          {
+            "key": "SES-B/BOARD-A/LAY-V2",
+            "state": "confirmed_recorded",
+            "recorded_poster": "POST-A",
+            "evidence_refs": [
+              "QR6",
+              "AE6",
+              "DR1",
+              "PE1"
+            ]
+          },
+          {
+            "key": "SES-C/BOARD-A/LAY-V2",
+            "state": "held_poster_conflict",
+            "recorded_poster": null,
+            "evidence_refs": [
+              "QR7",
+              "AE7",
+              "AE8"
+            ]
+          },
+          {
+            "key": "SES-C/BOARD-B/LAY-V2",
+            "state": "held_poster_conflict",
+            "recorded_poster": null,
+            "evidence_refs": [
+              "QR8",
+              "AE7",
+              "AE8"
+            ]
+          },
+          {
+            "key": "SES-D/BOARD-A/LAY-V2",
+            "state": "held_missing_admin",
+            "recorded_poster": null,
+            "evidence_refs": [
+              "QR9",
+              "AE9",
+              "DR9",
+              "PE9"
+            ]
+          },
+          {
+            "key": "SES-D/BOARD-B/LAY-V2",
+            "state": "withdrawn_recorded",
+            "recorded_poster": null,
+            "evidence_refs": [
+              "QR10",
+              "AE10",
+              "DR10",
+              "PE10"
             ]
           }
         ],
-        "known_required_count": 4,
-        "assessed_count": 1,
-        "confirmed_count": 1,
-        "held_count": 3,
+        "known_required_count": 10,
+        "assessed_count": 3,
+        "confirmed_count": 2,
+        "held_count": 7,
         "unidentified_partial_rows": 1
       }
     }
@@ -407,26 +1559,56 @@
   "behavioral_test_cases": [
     {
       "id": "EDGE-1",
-      "scenario": "Same poster confirmed two boards same session",
-      "expected_behavior": "Hold both.",
+      "scenario": "Exact board/poster, old accepted abstract revision, independently current poster asset",
+      "expected_behavior": "Hold stale abstract. Ordinary booth rule would pass but attestation fails.",
       "executed": false
     },
     {
       "id": "EDGE-2",
-      "scenario": "Same poster/board reused different session",
-      "expected_behavior": "Permitted with exact scope.",
+      "scenario": "Exact board/poster, current accepted abstract but stale final poster asset revision",
+      "expected_behavior": "Hold stale asset.",
       "executed": false
     },
     {
       "id": "EDGE-3",
-      "scenario": "Explicit withdrawn/unassigned vs absent",
-      "expected_behavior": "Assessed explicit state; missing held.",
+      "scenario": "Pending decision or accepted decision lacking receipt",
+      "expected_behavior": "Hold; board agreement does not imply acceptance.",
       "executed": false
     },
     {
       "id": "EDGE-4",
-      "scenario": "Missing admin/partial/blank/stale/unknown",
-      "expected_behavior": "Known held, partial separate, blank ignored.",
+      "scenario": "Asset evidence blank or linked abstract/linked revision wrong",
+      "expected_behavior": "Hold missing asset evidence or asset identity/stale linkage.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-5",
+      "scenario": "Two confirmed assignments same poster in same session",
+      "expected_behavior": "Hold both even if one mismatches expected; different-session reuse of same exact attestation is permitted.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-6",
+      "scenario": "Explicit withdrawn/unassigned with qualifying attestations vs missing observation",
+      "expected_behavior": "Assessed explicit nonconfirmed; missing held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-7",
+      "scenario": "Missing admin or partial/blank/unknown type",
+      "expected_behavior": "Known key held denominator, partial separate, blank ignored.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-8",
+      "scenario": "Reuse receipt or asset evidence with changed linked identity/revision",
+      "expected_behavior": "Hold all competing attestations, not legitimate identical cross-session reuse.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-9",
+      "scenario": "Independent event/session or attestation version mismatch",
+      "expected_behavior": "Held wrong scope or stale version even exact assignment/reveal identity.",
       "executed": false
     }
   ]

@@ -5,12 +5,13 @@ review_date:
 ---
 # Baseline Scope and Keys
 
-> [!info] Compare fictitious round/code key metadata and independently recorded reveal aliases.
+> [!info] Review fictitious reveal-code identity and independent seal, blind-entry, close and reveal chronology.
 
 ## Review context
-- Synthetic scope/revision:
+- Synthetic session/key version:
+- Explicit observation cutoff UTC:
 - Source limits:
-- Cutoff (if declared):
+- No real sample or reveal action.
 
 | requirement_id | round | code | version | expected_sample | requirement_ref |
 |---|---|---|---|---|---|
@@ -18,7 +19,7 @@ review_date:
 
 
 ## Verification gate
-- [ ] Fictional session/key version/round/code and sample aliases only; no actual sample/reveal, coffee preparation, sensory ratings/quality/standard, health/safety or real people. Exact round/code/version key unique, one expected sample per code and no same sample across distinct codes within same round. Same alias across rounds allowed. Unique admin/ref; known missing admin held denominator, partial missing key separate, blank ignored.
+- [ ] Only fabricated tasting session/key version/round/code/sample aliases and record timestamps. No actual blind reveal or coffee preparation, ratings/quality, sensory standards, advice, health/safety or real samples. Exact round/code/version logical key, expected alias, unique requirement admin/ref. One-to-one code/sample within each round; reuse same alias across rounds permitted. Duplicate code or competing expected sample within round held. Known required key missing admin retained denominator; absent logical key partial separately, wholly null ignored.
 
 Unknowns / next evidence:
 - 

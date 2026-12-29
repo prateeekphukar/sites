@@ -3,7 +3,7 @@
     "event": "EVENT-SYN",
     "layout_revision": "V2",
     "inventory_complete": true,
-    "capacity": 1
+    "capacity_per_board_session": 1
   },
   "expected": [
     {
@@ -11,6 +11,9 @@
       "session": "AM",
       "board": "B1",
       "poster": "POSTER-A",
+      "abstract": "ABS-A",
+      "abstract_revision": "AR2",
+      "asset_revision": "PR2",
       "event": "EVENT-SYN",
       "layout_revision": "V2"
     },
@@ -19,6 +22,9 @@
       "session": "AM",
       "board": "B2",
       "poster": "POSTER-B",
+      "abstract": "ABS-B",
+      "abstract_revision": "AR2",
+      "asset_revision": "PR2",
       "event": "EVENT-SYN",
       "layout_revision": "V2"
     },
@@ -27,6 +33,9 @@
       "session": "AM",
       "board": "B3",
       "poster": "POSTER-C",
+      "abstract": "ABS-C",
+      "abstract_revision": "AR2",
+      "asset_revision": "PR2",
       "event": "EVENT-SYN",
       "layout_revision": "V2"
     },
@@ -35,14 +44,75 @@
       "session": "PM",
       "board": "B1",
       "poster": "POSTER-A",
+      "abstract": "ABS-A",
+      "abstract_revision": "AR2",
+      "asset_revision": "PR2",
       "event": "EVENT-SYN",
       "layout_revision": "V2"
     },
     {
       "key": "K5",
+      "session": "AM",
+      "board": "B4",
+      "poster": "POSTER-D",
+      "abstract": "ABS-D",
+      "abstract_revision": "AR2",
+      "asset_revision": "PR2",
+      "event": "EVENT-SYN",
+      "layout_revision": "V2"
+    },
+    {
+      "key": "K6",
+      "session": "AM",
+      "board": "B5",
+      "poster": "POSTER-E",
+      "abstract": "ABS-E",
+      "abstract_revision": "AR2",
+      "asset_revision": "PR2",
+      "event": "EVENT-SYN",
+      "layout_revision": "V2"
+    },
+    {
+      "key": "K7",
+      "session": "AM",
+      "board": "B6",
+      "poster": "POSTER-F",
+      "abstract": "ABS-F",
+      "abstract_revision": "AR2",
+      "asset_revision": "PR2",
+      "event": "EVENT-SYN",
+      "layout_revision": "V2"
+    },
+    {
+      "key": "K8",
+      "session": "AM",
+      "board": "B7",
+      "poster": "POSTER-G",
+      "abstract": "ABS-G",
+      "abstract_revision": "AR2",
+      "asset_revision": "PR2",
+      "event": "EVENT-SYN",
+      "layout_revision": "V2"
+    },
+    {
+      "key": "K9",
+      "session": "AM",
+      "board": "B8",
+      "poster": "POSTER-H",
+      "abstract": "ABS-H",
+      "abstract_revision": "AR2",
+      "asset_revision": "PR2",
+      "event": "EVENT-SYN",
+      "layout_revision": "V2"
+    },
+    {
+      "key": "K10",
       "session": "PM",
       "board": "B2",
-      "poster": "POSTER-D",
+      "poster": "POSTER-I",
+      "abstract": "ABS-I",
+      "abstract_revision": "AR2",
+      "asset_revision": "PR2",
       "event": "EVENT-SYN",
       "layout_revision": "V2"
     }
@@ -53,60 +123,280 @@
       "key": "K1",
       "id": "O1",
       "ref": "E1",
+      "event": "EVENT-SYN",
+      "layout_revision": "V2",
       "session": "AM",
       "board": "B1",
       "poster": "POSTER-A",
       "state": "confirmed",
-      "event": "EVENT-SYN",
-      "layout_revision": "V2"
+      "decision": {
+        "event": "EVENT-SYN",
+        "abstract": "ABS-A",
+        "abstract_revision": "AR2",
+        "state": "accepted",
+        "receipt": "DEC-ABS-A"
+      },
+      "asset": {
+        "event": "EVENT-SYN",
+        "poster": "POSTER-A",
+        "asset_revision": "PR2",
+        "linked_abstract": "ABS-A",
+        "linked_abstract_revision": "AR2",
+        "state": "final",
+        "evidence": "ASSET-POSTER-A"
+      }
     },
     {
       "type": "observation",
       "key": "K2",
       "id": "O2",
       "ref": "E2",
+      "event": "EVENT-SYN",
+      "layout_revision": "V2",
       "session": "AM",
       "board": "B2",
       "poster": "POSTER-B",
       "state": "confirmed",
-      "event": "EVENT-SYN",
-      "layout_revision": "V2"
+      "decision": {
+        "event": "EVENT-SYN",
+        "abstract": "ABS-B",
+        "abstract_revision": "AR1",
+        "state": "accepted",
+        "receipt": "DEC-ABS-B"
+      },
+      "asset": {
+        "event": "EVENT-SYN",
+        "poster": "POSTER-B",
+        "asset_revision": "PR1",
+        "linked_abstract": "ABS-B",
+        "linked_abstract_revision": "AR1",
+        "state": "final",
+        "evidence": "ASSET-POSTER-B"
+      }
     },
     {
       "type": "observation",
       "key": "K3",
       "id": "O3",
       "ref": "E3",
+      "event": "EVENT-SYN",
+      "layout_revision": "V2",
       "session": "AM",
       "board": "B3",
-      "poster": "POSTER-B",
+      "poster": "POSTER-C",
       "state": "confirmed",
-      "event": "EVENT-SYN",
-      "layout_revision": "V2"
+      "decision": {
+        "event": "EVENT-SYN",
+        "abstract": "ABS-C",
+        "abstract_revision": "AR2",
+        "state": "accepted",
+        "receipt": "DEC-ABS-C"
+      },
+      "asset": {
+        "event": "EVENT-SYN",
+        "poster": "POSTER-C",
+        "asset_revision": "PR1",
+        "linked_abstract": "ABS-C",
+        "linked_abstract_revision": "AR2",
+        "state": "final",
+        "evidence": "ASSET-POSTER-C"
+      }
     },
     {
       "type": "observation",
       "key": "K4",
       "id": "O4",
       "ref": "E4",
+      "event": "EVENT-SYN",
+      "layout_revision": "V2",
       "session": "PM",
       "board": "B1",
       "poster": "POSTER-A",
       "state": "confirmed",
-      "event": "EVENT-SYN",
-      "layout_revision": "V2"
+      "decision": {
+        "event": "EVENT-SYN",
+        "abstract": "ABS-A",
+        "abstract_revision": "AR2",
+        "state": "accepted",
+        "receipt": "DEC-ABS-A"
+      },
+      "asset": {
+        "event": "EVENT-SYN",
+        "poster": "POSTER-A",
+        "asset_revision": "PR2",
+        "linked_abstract": "ABS-A",
+        "linked_abstract_revision": "AR2",
+        "state": "final",
+        "evidence": "ASSET-POSTER-A"
+      }
     },
     {
       "type": "observation",
       "key": "K5",
-      "id": "",
+      "id": "O5",
       "ref": "E5",
+      "event": "EVENT-SYN",
+      "layout_revision": "V2",
+      "session": "AM",
+      "board": "B4",
+      "poster": "POSTER-D",
+      "state": "confirmed",
+      "decision": {
+        "event": "EVENT-SYN",
+        "abstract": "ABS-D",
+        "abstract_revision": "AR2",
+        "state": "pending",
+        "receipt": null
+      },
+      "asset": {
+        "event": "EVENT-SYN",
+        "poster": "POSTER-D",
+        "asset_revision": "PR2",
+        "linked_abstract": "ABS-D",
+        "linked_abstract_revision": "AR2",
+        "state": "final",
+        "evidence": "ASSET-POSTER-D"
+      }
+    },
+    {
+      "type": "observation",
+      "key": "K6",
+      "id": "O6",
+      "ref": "E6",
+      "event": "EVENT-SYN",
+      "layout_revision": "V2",
+      "session": "AM",
+      "board": "B5",
+      "poster": "POSTER-E",
+      "state": "confirmed",
+      "decision": {
+        "event": "EVENT-SYN",
+        "abstract": "ABS-E",
+        "abstract_revision": "AR2",
+        "state": "accepted",
+        "receipt": null
+      },
+      "asset": {
+        "event": "EVENT-SYN",
+        "poster": "POSTER-E",
+        "asset_revision": "PR2",
+        "linked_abstract": "ABS-E",
+        "linked_abstract_revision": "AR2",
+        "state": "final",
+        "evidence": "ASSET-POSTER-E"
+      }
+    },
+    {
+      "type": "observation",
+      "key": "K7",
+      "id": "O7",
+      "ref": "E7",
+      "event": "EVENT-SYN",
+      "layout_revision": "V2",
+      "session": "AM",
+      "board": "B6",
+      "poster": "POSTER-G",
+      "state": "confirmed",
+      "decision": {
+        "event": "EVENT-SYN",
+        "abstract": "ABS-F",
+        "abstract_revision": "AR2",
+        "state": "accepted",
+        "receipt": "DEC-ABS-F"
+      },
+      "asset": {
+        "event": "EVENT-SYN",
+        "poster": "POSTER-F",
+        "asset_revision": "PR2",
+        "linked_abstract": "ABS-F",
+        "linked_abstract_revision": "AR2",
+        "state": "final",
+        "evidence": "ASSET-POSTER-F"
+      }
+    },
+    {
+      "type": "observation",
+      "key": "K8",
+      "id": "O8",
+      "ref": "E8",
+      "event": "EVENT-SYN",
+      "layout_revision": "V2",
+      "session": "AM",
+      "board": "B7",
+      "poster": "POSTER-G",
+      "state": "confirmed",
+      "decision": {
+        "event": "EVENT-SYN",
+        "abstract": "ABS-G",
+        "abstract_revision": "AR2",
+        "state": "accepted",
+        "receipt": "DEC-ABS-G"
+      },
+      "asset": {
+        "event": "EVENT-SYN",
+        "poster": "POSTER-G",
+        "asset_revision": "PR2",
+        "linked_abstract": "ABS-G",
+        "linked_abstract_revision": "AR2",
+        "state": "final",
+        "evidence": "ASSET-POSTER-G"
+      }
+    },
+    {
+      "type": "observation",
+      "key": "K9",
+      "id": "O9",
+      "ref": "E9",
+      "event": "EVENT-SYN",
+      "layout_revision": "V2",
+      "session": "AM",
+      "board": "B8",
+      "poster": "POSTER-H",
+      "state": "withdrawn",
+      "decision": {
+        "event": "EVENT-SYN",
+        "abstract": "ABS-H",
+        "abstract_revision": "AR2",
+        "state": "accepted",
+        "receipt": "DEC-ABS-H"
+      },
+      "asset": {
+        "event": "EVENT-SYN",
+        "poster": "POSTER-H",
+        "asset_revision": "PR2",
+        "linked_abstract": "ABS-H",
+        "linked_abstract_revision": "AR2",
+        "state": "final",
+        "evidence": "ASSET-POSTER-H"
+      }
+    },
+    {
+      "type": "observation",
+      "key": "K10",
+      "id": "",
+      "ref": "E10",
+      "event": "EVENT-SYN",
+      "layout_revision": "V2",
       "session": "PM",
       "board": "B2",
-      "poster": "POSTER-D",
-      "state": "withdrawn",
-      "event": "EVENT-SYN",
-      "layout_revision": "V2"
+      "poster": "POSTER-I",
+      "state": "confirmed",
+      "decision": {
+        "event": "EVENT-SYN",
+        "abstract": "ABS-I",
+        "abstract_revision": "AR2",
+        "state": "accepted",
+        "receipt": "DEC-ABS-I"
+      },
+      "asset": {
+        "event": "EVENT-SYN",
+        "poster": "POSTER-I",
+        "asset_revision": "PR2",
+        "linked_abstract": "ABS-I",
+        "linked_abstract_revision": "AR2",
+        "state": "final",
+        "evidence": "ASSET-POSTER-I"
+      }
     },
     {
       "type": "unknown",

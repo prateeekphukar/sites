@@ -1,44 +1,104 @@
 [
   {
-    "scenario": "Within-round reuse",
-    "input_change": "K2/K3 SAMPLE-B R1",
+    "scenario": "Aligned all gates",
+    "input_change": "K1 seal 08:00, entry 08:20, close 09:00, reveal 09:10 before cutoff",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Ordinary crosswalk counterexample: early reveal",
+    "input_change": "K2 exact sample, reveal 08:50 before close 09:00",
+    "expected": "Hold out_of_order",
+    "model_executed": false
+  },
+  {
+    "scenario": "Seal after entry",
+    "input_change": "K3 seal 08:00, entry 07:50",
+    "expected": "Hold out_of_order",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing blind evidence",
+    "input_change": "K4 blind entry time present but no evidence ID",
+    "expected": "Hold missing_evidence",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit unrevealed",
+    "input_change": "K5 state unrevealed, null reveal, close before cutoff",
+    "expected": "Known unrevealed held, chronology valid_unrevealed",
+    "model_executed": false
+  },
+  {
+    "scenario": "Within-round duplicate sample",
+    "input_change": "K6/K7 SAMPLE-F R1",
     "expected": "Hold both",
     "model_executed": false
   },
   {
     "scenario": "Across-round reuse",
-    "input_change": "K1/K4 same sample",
-    "expected": "Valid",
+    "input_change": "K1/K8 SAMPLE-A in R1/R2",
+    "expected": "Verified",
     "model_executed": false
   },
   {
-    "scenario": "Explicit unrevealed",
-    "input_change": "Restore K5 admin",
-    "expected": "Known unrevealed",
+    "scenario": "Missing administrative ID",
+    "input_change": "K9 blank admin",
+    "expected": "Hold known required key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Future reveal",
+    "input_change": "K10 reveal 12:01 cutoff 12:00",
+    "expected": "Hold after_cutoff",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing seal evidence",
+    "input_change": "Clear K1 seal evidence",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Same instant permitted",
+    "input_change": "Set valid seal=entry=close=reveal within cutoff",
+    "expected": "Valid chronology",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unrevealed with reveal timestamp",
+    "input_change": "K5 adds nonnull reveal record",
+    "expected": "Hold contradiction",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unrevealed future close",
+    "input_change": "K5 close after cutoff",
+    "expected": "Hold",
     "model_executed": false
   },
   {
     "scenario": "Wrong key version",
-    "input_change": "K1 V1",
-    "expected": "Hold",
+    "input_change": "K1 seal V1",
+    "expected": "Hold scope mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Non UTC time",
+    "input_change": "Replace K1 entry with naive date/time",
+    "expected": "Hold invalid",
     "model_executed": false
   },
   {
     "scenario": "True blank",
     "input_change": "Append {}",
-    "expected": "No change to denominator or populated counts",
+    "expected": "No change",
     "model_executed": false
   },
   {
-    "scenario": "Unknown record type",
-    "input_change": "Add populated unsupported record type",
-    "expected": "Separate unclassified held, known key blocked",
-    "model_executed": false
-  },
-  {
-    "scenario": "Missing admin",
-    "input_change": "Clear record ID for known key",
-    "expected": "Hold key, never remove required denominator",
+    "scenario": "Unknown type",
+    "input_change": "Append populated unknown record",
+    "expected": "Unclassified held; known key blocked",
     "model_executed": false
   }
 ]

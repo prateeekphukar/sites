@@ -10,7 +10,10 @@
       "session": "SES1",
       "round": "R1",
       "code": "CODE-A",
-      "sample": "SAM-A"
+      "sample": "SAM-A",
+      "sealEvidence": "SEAL-1",
+      "sealTime": "2026-01-01T09:00Z",
+      "roundClose": "2026-01-01T11:00Z"
     },
     {
       "type": "expected",
@@ -20,7 +23,10 @@
       "session": "SES1",
       "round": "R1",
       "code": "CODE-B",
-      "sample": "SAM-B"
+      "sample": "SAM-B",
+      "sealEvidence": "SEAL-1",
+      "sealTime": "2026-01-01T09:00Z",
+      "roundClose": "2026-01-01T11:00Z"
     },
     {
       "type": "expected",
@@ -30,7 +36,10 @@
       "session": "SES1",
       "round": "R2",
       "code": "CODE-A",
-      "sample": "SAM-A"
+      "sample": "SAM-A",
+      "sealEvidence": "SEAL-2",
+      "sealTime": "2026-01-01T13:00Z",
+      "roundClose": "2026-01-01T15:00Z"
     }
   ],
   "observed": [
@@ -43,7 +52,11 @@
       "round": "R1",
       "code": "CODE-A",
       "sample": "SAM-A",
-      "state": "revealed"
+      "state": "revealed",
+      "blindEvidence": "BLIND-1",
+      "blindTime": "2026-01-01T10:00Z",
+      "revealEvidence": "REVEAL-1",
+      "revealTime": "2026-01-01T11:30Z"
     },
     {
       "type": "observed",
@@ -54,7 +67,9 @@
       "round": "R1",
       "code": "CODE-B",
       "sample": null,
-      "state": "unrevealed"
+      "state": "unrevealed",
+      "blindEvidence": "BLIND-2",
+      "blindTime": "2026-01-01T10:00Z"
     },
     {
       "type": "observed",
@@ -65,7 +80,12 @@
       "round": "R2",
       "code": "CODE-A",
       "sample": "SAM-A",
-      "state": "revealed"
+      "state": "revealed",
+      "blindEvidence": "BLIND-3",
+      "blindTime": "2026-01-01T14:00Z",
+      "revealEvidence": "REVEAL-3",
+      "revealTime": "2026-01-01T15:30Z"
     }
-  ]
+  ],
+  "cutoff": "2026-01-02T12:00Z"
 }

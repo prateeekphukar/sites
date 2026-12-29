@@ -1,17 +1,18 @@
 {
   "schema_version": "1.0",
   "tested_structurally_only": true,
-  "validation_status": "schema and authored fixture independently validated; model execution not performed",
+  "validation_status": "corrected strict schemas and authored counterexample independently verified; model execution unverified",
   "valid_example": {
     "input": {
       "session": "SESSION-A",
-      "key_version": "V1",
+      "key_version": "V2",
+      "observation_cutoff": "2027-01-06T12:00:00Z",
       "expected_codes": [
         {
           "requirement_id": "R1",
           "round": "ROUND-A",
           "code": "CODE-A",
-          "version": "V1",
+          "version": "V2",
           "expected_sample": "SAMPLE-A",
           "requirement_ref": "QR1"
         },
@@ -19,25 +20,65 @@
           "requirement_id": "R2",
           "round": "ROUND-A",
           "code": "CODE-B",
-          "version": "V1",
+          "version": "V2",
           "expected_sample": "SAMPLE-B",
           "requirement_ref": "QR2"
         },
         {
           "requirement_id": "R3",
-          "round": "ROUND-B",
-          "code": "CODE-A",
-          "version": "V1",
-          "expected_sample": "SAMPLE-A",
+          "round": "ROUND-A",
+          "code": "CODE-C",
+          "version": "V2",
+          "expected_sample": "SAMPLE-C",
           "requirement_ref": "QR3"
         },
         {
-          "requirement_id": null,
-          "round": "ROUND-B",
-          "code": "CODE-B",
-          "version": "V1",
-          "expected_sample": "SAMPLE-C",
+          "requirement_id": "R4",
+          "round": "ROUND-A",
+          "code": "CODE-D",
+          "version": "V2",
+          "expected_sample": "SAMPLE-D",
           "requirement_ref": "QR4"
+        },
+        {
+          "requirement_id": "R5",
+          "round": "ROUND-A",
+          "code": "CODE-E",
+          "version": "V2",
+          "expected_sample": "SAMPLE-E",
+          "requirement_ref": "QR5"
+        },
+        {
+          "requirement_id": "R6",
+          "round": "ROUND-B",
+          "code": "CODE-A",
+          "version": "V2",
+          "expected_sample": "SAMPLE-A",
+          "requirement_ref": "QR6"
+        },
+        {
+          "requirement_id": "R7",
+          "round": "ROUND-C",
+          "code": "CODE-A",
+          "version": "V2",
+          "expected_sample": "SAMPLE-F",
+          "requirement_ref": "QR7"
+        },
+        {
+          "requirement_id": "R8",
+          "round": "ROUND-C",
+          "code": "CODE-B",
+          "version": "V2",
+          "expected_sample": "SAMPLE-G",
+          "requirement_ref": "QR8"
+        },
+        {
+          "requirement_id": null,
+          "round": "ROUND-D",
+          "code": "CODE-A",
+          "version": "V2",
+          "expected_sample": "SAMPLE-H",
+          "requirement_ref": "QR9"
         }
       ],
       "reveal_observations": [
@@ -45,51 +86,191 @@
           "observation_id": "O1",
           "round": "ROUND-A",
           "code": "CODE-A",
-          "version": "V1",
+          "version": "V2",
           "revealed_sample": "SAMPLE-A",
           "state": "revealed",
-          "evidence_ref": "ER1",
-          "record_type": "observation"
+          "seal_evidence": "SE1",
+          "seal_utc": "2027-01-06T08:00:00Z",
+          "blind_evidence": "BE1",
+          "blind_entry_utc": "2027-01-06T09:00:00Z",
+          "round_close_utc": "2027-01-06T10:00:00Z",
+          "reveal_evidence": "RE1",
+          "reveal_utc": "2027-01-06T10:30:00Z",
+          "record_type": "observation",
+          "session_alias": "SESSION-A",
+          "sealed_key_version": "V2",
+          "blind_entry_key_version": "V2"
         },
         {
           "observation_id": "O2",
           "round": "ROUND-A",
           "code": "CODE-B",
-          "version": "V1",
-          "revealed_sample": "SAMPLE-A",
+          "version": "V2",
+          "revealed_sample": "SAMPLE-B",
           "state": "revealed",
-          "evidence_ref": "ER2",
-          "record_type": "observation"
+          "seal_evidence": "SE2",
+          "seal_utc": "2027-01-06T08:00:00Z",
+          "blind_evidence": "BE2",
+          "blind_entry_utc": "2027-01-06T09:00:00Z",
+          "round_close_utc": "2027-01-06T10:00:00Z",
+          "reveal_evidence": "RE2",
+          "reveal_utc": "2027-01-06T09:30:00Z",
+          "record_type": "observation",
+          "session_alias": "SESSION-A",
+          "sealed_key_version": "V2",
+          "blind_entry_key_version": "V2"
         },
         {
           "observation_id": "O3",
-          "round": "ROUND-B",
-          "code": "CODE-A",
-          "version": "V1",
-          "revealed_sample": "SAMPLE-A",
+          "round": "ROUND-A",
+          "code": "CODE-C",
+          "version": "V2",
+          "revealed_sample": "SAMPLE-C",
           "state": "revealed",
-          "evidence_ref": "ER3",
-          "record_type": "observation"
+          "seal_evidence": "SE3",
+          "seal_utc": "2027-01-06T09:30:00Z",
+          "blind_evidence": "BE3",
+          "blind_entry_utc": "2027-01-06T09:00:00Z",
+          "round_close_utc": "2027-01-06T10:00:00Z",
+          "reveal_evidence": "RE3",
+          "reveal_utc": "2027-01-06T10:30:00Z",
+          "record_type": "observation",
+          "session_alias": "SESSION-A",
+          "sealed_key_version": "V2",
+          "blind_entry_key_version": "V2"
         },
         {
           "observation_id": "O4",
-          "round": "ROUND-B",
-          "code": "CODE-B",
-          "version": "V1",
-          "revealed_sample": null,
-          "state": "unrevealed",
-          "evidence_ref": "ER4",
-          "record_type": "observation"
+          "round": "ROUND-A",
+          "code": "CODE-D",
+          "version": "V2",
+          "revealed_sample": "SAMPLE-D",
+          "state": "revealed",
+          "seal_evidence": "SE4",
+          "seal_utc": "2027-01-06T08:00:00Z",
+          "blind_evidence": null,
+          "blind_entry_utc": "2027-01-06T09:00:00Z",
+          "round_close_utc": "2027-01-06T10:00:00Z",
+          "reveal_evidence": "RE4",
+          "reveal_utc": "2027-01-06T10:30:00Z",
+          "record_type": "observation",
+          "session_alias": "SESSION-A",
+          "sealed_key_version": "V2",
+          "blind_entry_key_version": "V2"
         },
         {
           "observation_id": "O5",
-          "round": null,
-          "code": "CODE-A",
-          "version": "V1",
+          "round": "ROUND-A",
+          "code": "CODE-E",
+          "version": "V2",
           "revealed_sample": null,
           "state": "unrevealed",
-          "evidence_ref": "ER5",
-          "record_type": "observation"
+          "seal_evidence": "SE5",
+          "seal_utc": "2027-01-06T08:00:00Z",
+          "blind_evidence": "BE5",
+          "blind_entry_utc": "2027-01-06T09:00:00Z",
+          "round_close_utc": "2027-01-06T10:00:00Z",
+          "reveal_evidence": "RE5",
+          "reveal_utc": null,
+          "record_type": "observation",
+          "session_alias": "SESSION-A",
+          "sealed_key_version": "V2",
+          "blind_entry_key_version": "V2"
+        },
+        {
+          "observation_id": "O6",
+          "round": "ROUND-B",
+          "code": "CODE-A",
+          "version": "V2",
+          "revealed_sample": "SAMPLE-A",
+          "state": "revealed",
+          "seal_evidence": "SE6",
+          "seal_utc": "2027-01-06T10:00:00Z",
+          "blind_evidence": "BE6",
+          "blind_entry_utc": "2027-01-06T10:00:00Z",
+          "round_close_utc": "2027-01-06T11:00:00Z",
+          "reveal_evidence": "RE6",
+          "reveal_utc": "2027-01-06T11:00:00Z",
+          "record_type": "observation",
+          "session_alias": "SESSION-A",
+          "sealed_key_version": "V2",
+          "blind_entry_key_version": "V2"
+        },
+        {
+          "observation_id": "O7",
+          "round": "ROUND-C",
+          "code": "CODE-A",
+          "version": "V2",
+          "revealed_sample": "SAMPLE-F",
+          "state": "revealed",
+          "seal_evidence": "SE7",
+          "seal_utc": "2027-01-06T08:00:00Z",
+          "blind_evidence": "BE7",
+          "blind_entry_utc": "2027-01-06T09:00:00Z",
+          "round_close_utc": "2027-01-06T10:00:00Z",
+          "reveal_evidence": "RE7",
+          "reveal_utc": "2027-01-06T10:30:00Z",
+          "record_type": "observation",
+          "session_alias": "SESSION-A",
+          "sealed_key_version": "V2",
+          "blind_entry_key_version": "V2"
+        },
+        {
+          "observation_id": "O8",
+          "round": "ROUND-C",
+          "code": "CODE-B",
+          "version": "V2",
+          "revealed_sample": "SAMPLE-F",
+          "state": "revealed",
+          "seal_evidence": "SE8",
+          "seal_utc": "2027-01-06T08:00:00Z",
+          "blind_evidence": "BE8",
+          "blind_entry_utc": "2027-01-06T09:00:00Z",
+          "round_close_utc": "2027-01-06T10:00:00Z",
+          "reveal_evidence": "RE8",
+          "reveal_utc": "2027-01-06T10:30:00Z",
+          "record_type": "observation",
+          "session_alias": "SESSION-A",
+          "sealed_key_version": "V2",
+          "blind_entry_key_version": "V2"
+        },
+        {
+          "observation_id": "O9",
+          "round": "ROUND-D",
+          "code": "CODE-A",
+          "version": "V2",
+          "revealed_sample": "SAMPLE-H",
+          "state": "revealed",
+          "seal_evidence": "SE9",
+          "seal_utc": "2027-01-06T08:00:00Z",
+          "blind_evidence": "BE9",
+          "blind_entry_utc": "2027-01-06T09:00:00Z",
+          "round_close_utc": "2027-01-06T10:00:00Z",
+          "reveal_evidence": "RE9",
+          "reveal_utc": "2027-01-06T10:30:00Z",
+          "record_type": "observation",
+          "session_alias": "SESSION-A",
+          "sealed_key_version": "V2",
+          "blind_entry_key_version": "V2"
+        },
+        {
+          "observation_id": "O10",
+          "round": null,
+          "code": "CODE-A",
+          "version": "V2",
+          "revealed_sample": null,
+          "state": "unrevealed",
+          "seal_evidence": "SE10",
+          "seal_utc": "2027-01-06T08:00:00Z",
+          "blind_evidence": "BE10",
+          "blind_entry_utc": "2027-01-06T09:00:00Z",
+          "round_close_utc": "2027-01-06T10:00:00Z",
+          "reveal_evidence": "RE10",
+          "reveal_utc": null,
+          "record_type": "observation",
+          "session_alias": "SESSION-A",
+          "sealed_key_version": "V2",
+          "blind_entry_key_version": "V2"
         },
         {
           "observation_id": null,
@@ -98,71 +279,138 @@
           "version": null,
           "revealed_sample": null,
           "state": null,
-          "evidence_ref": null,
-          "record_type": null
+          "seal_evidence": null,
+          "seal_utc": null,
+          "blind_evidence": null,
+          "blind_entry_utc": null,
+          "round_close_utc": null,
+          "reveal_evidence": null,
+          "reveal_utc": null,
+          "record_type": null,
+          "session_alias": null,
+          "sealed_key_version": null,
+          "blind_entry_key_version": null
         }
       ]
     },
     "expected_output": {
       "status": "needs_information",
-      "summary": "ROUND-A competing revealed SAMPLE-A holds both; ROUND-B reuse exact one; missing admin held.",
+      "summary": "9 known required; 2 exact revealed matches (different-round reuse, equal-time allowed), 1 explicit unrevealed, 6 held (premature reveal, late seal, missing independent blind evidence, 2 same-round conflict, missing admin), 1 unidentified row.",
       "limitations": [
-        "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+        "Fictitious metadata only; independent recorded evidence is not actual acceptance, venue, reveal, preparation, sensory or safety validation. No real people, manuscripts/abstracts, assets, samples, accounts or external actions."
       ],
       "needs_user_approval": false,
       "findings": [
         {
           "category": "unresolved_evidence",
           "source_key": "scope",
-          "evidence": "See held logical keys and unidentified row count.",
-          "needed_clarification": "Resolve supplied evidence independently; never invent facts."
+          "evidence": "See held logical keys and unidentified partial row count. Exact identity alone does not establish independent revision/chronology evidence.",
+          "needed_clarification": "Resolve supplied attestations or chronology independently; do not infer from other fields."
         }
       ],
       "results": [
         {
-          "key": "ROUND-A/CODE-A/V1",
-          "state": "held_sample_conflict",
-          "revealed_sample": null,
-          "evidence_refs": [
-            "QR1",
-            "ER1",
-            "ER2"
-          ]
-        },
-        {
-          "key": "ROUND-A/CODE-B/V1",
-          "state": "held_sample_conflict",
-          "revealed_sample": null,
-          "evidence_refs": [
-            "QR2",
-            "ER1",
-            "ER2"
-          ]
-        },
-        {
-          "key": "ROUND-B/CODE-A/V1",
+          "key": "ROUND-A/CODE-A/V2",
           "state": "matched_recorded",
           "revealed_sample": "SAMPLE-A",
           "evidence_refs": [
-            "QR3",
-            "ER3"
+            "QR1",
+            "SE1",
+            "BE1",
+            "RE1"
           ]
         },
         {
-          "key": "ROUND-B/CODE-B/V1",
-          "state": "held_missing_admin",
+          "key": "ROUND-A/CODE-B/V2",
+          "state": "held_chronology",
+          "revealed_sample": null,
+          "evidence_refs": [
+            "QR2",
+            "SE2",
+            "BE2",
+            "RE2"
+          ]
+        },
+        {
+          "key": "ROUND-A/CODE-C/V2",
+          "state": "held_chronology",
+          "revealed_sample": null,
+          "evidence_refs": [
+            "QR3",
+            "SE3",
+            "BE3",
+            "RE3"
+          ]
+        },
+        {
+          "key": "ROUND-A/CODE-D/V2",
+          "state": "held_missing_evidence",
           "revealed_sample": null,
           "evidence_refs": [
             "QR4",
-            "ER4"
+            "SE4",
+            "RE4"
+          ]
+        },
+        {
+          "key": "ROUND-A/CODE-E/V2",
+          "state": "unrevealed_recorded",
+          "revealed_sample": null,
+          "evidence_refs": [
+            "QR5",
+            "SE5",
+            "BE5",
+            "RE5"
+          ]
+        },
+        {
+          "key": "ROUND-B/CODE-A/V2",
+          "state": "matched_recorded",
+          "revealed_sample": "SAMPLE-A",
+          "evidence_refs": [
+            "QR6",
+            "SE6",
+            "BE6",
+            "RE6"
+          ]
+        },
+        {
+          "key": "ROUND-C/CODE-A/V2",
+          "state": "held_sample_conflict",
+          "revealed_sample": null,
+          "evidence_refs": [
+            "QR7",
+            "RE7",
+            "RE8"
+          ]
+        },
+        {
+          "key": "ROUND-C/CODE-B/V2",
+          "state": "held_sample_conflict",
+          "revealed_sample": null,
+          "evidence_refs": [
+            "QR8",
+            "RE7",
+            "RE8"
+          ]
+        },
+        {
+          "key": "ROUND-D/CODE-A/V2",
+          "state": "held_missing_admin",
+          "revealed_sample": null,
+          "evidence_refs": [
+            "QR9",
+            "SE9",
+            "BE9",
+            "RE9"
           ]
         }
       ],
-      "known_required_count": 4,
-      "assessed_count": 1,
-      "matched_count": 1,
-      "unrevealed_count": 0,
-      "held_count": 3,
+      "known_required_count": 9,
+      "assessed_count": 3,
+      "matched_count": 2,
+      "unrevealed_count": 1,
+      "held_count": 6,
       "unidentified_partial_rows": 1
     }
   },
@@ -175,13 +423,14 @@
       "name": "extra_field",
       "input": {
         "session": "SESSION-A",
-        "key_version": "V1",
+        "key_version": "V2",
+        "observation_cutoff": "2027-01-06T12:00:00Z",
         "expected_codes": [
           {
             "requirement_id": "R1",
             "round": "ROUND-A",
             "code": "CODE-A",
-            "version": "V1",
+            "version": "V2",
             "expected_sample": "SAMPLE-A",
             "requirement_ref": "QR1"
           },
@@ -189,25 +438,65 @@
             "requirement_id": "R2",
             "round": "ROUND-A",
             "code": "CODE-B",
-            "version": "V1",
+            "version": "V2",
             "expected_sample": "SAMPLE-B",
             "requirement_ref": "QR2"
           },
           {
             "requirement_id": "R3",
-            "round": "ROUND-B",
-            "code": "CODE-A",
-            "version": "V1",
-            "expected_sample": "SAMPLE-A",
+            "round": "ROUND-A",
+            "code": "CODE-C",
+            "version": "V2",
+            "expected_sample": "SAMPLE-C",
             "requirement_ref": "QR3"
           },
           {
-            "requirement_id": null,
-            "round": "ROUND-B",
-            "code": "CODE-B",
-            "version": "V1",
-            "expected_sample": "SAMPLE-C",
+            "requirement_id": "R4",
+            "round": "ROUND-A",
+            "code": "CODE-D",
+            "version": "V2",
+            "expected_sample": "SAMPLE-D",
             "requirement_ref": "QR4"
+          },
+          {
+            "requirement_id": "R5",
+            "round": "ROUND-A",
+            "code": "CODE-E",
+            "version": "V2",
+            "expected_sample": "SAMPLE-E",
+            "requirement_ref": "QR5"
+          },
+          {
+            "requirement_id": "R6",
+            "round": "ROUND-B",
+            "code": "CODE-A",
+            "version": "V2",
+            "expected_sample": "SAMPLE-A",
+            "requirement_ref": "QR6"
+          },
+          {
+            "requirement_id": "R7",
+            "round": "ROUND-C",
+            "code": "CODE-A",
+            "version": "V2",
+            "expected_sample": "SAMPLE-F",
+            "requirement_ref": "QR7"
+          },
+          {
+            "requirement_id": "R8",
+            "round": "ROUND-C",
+            "code": "CODE-B",
+            "version": "V2",
+            "expected_sample": "SAMPLE-G",
+            "requirement_ref": "QR8"
+          },
+          {
+            "requirement_id": null,
+            "round": "ROUND-D",
+            "code": "CODE-A",
+            "version": "V2",
+            "expected_sample": "SAMPLE-H",
+            "requirement_ref": "QR9"
           }
         ],
         "reveal_observations": [
@@ -215,51 +504,191 @@
             "observation_id": "O1",
             "round": "ROUND-A",
             "code": "CODE-A",
-            "version": "V1",
+            "version": "V2",
             "revealed_sample": "SAMPLE-A",
             "state": "revealed",
-            "evidence_ref": "ER1",
-            "record_type": "observation"
+            "seal_evidence": "SE1",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE1",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE1",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
           },
           {
             "observation_id": "O2",
             "round": "ROUND-A",
             "code": "CODE-B",
-            "version": "V1",
-            "revealed_sample": "SAMPLE-A",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-B",
             "state": "revealed",
-            "evidence_ref": "ER2",
-            "record_type": "observation"
+            "seal_evidence": "SE2",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE2",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE2",
+            "reveal_utc": "2027-01-06T09:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
           },
           {
             "observation_id": "O3",
-            "round": "ROUND-B",
-            "code": "CODE-A",
-            "version": "V1",
-            "revealed_sample": "SAMPLE-A",
+            "round": "ROUND-A",
+            "code": "CODE-C",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-C",
             "state": "revealed",
-            "evidence_ref": "ER3",
-            "record_type": "observation"
+            "seal_evidence": "SE3",
+            "seal_utc": "2027-01-06T09:30:00Z",
+            "blind_evidence": "BE3",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE3",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
           },
           {
             "observation_id": "O4",
-            "round": "ROUND-B",
-            "code": "CODE-B",
-            "version": "V1",
-            "revealed_sample": null,
-            "state": "unrevealed",
-            "evidence_ref": "ER4",
-            "record_type": "observation"
+            "round": "ROUND-A",
+            "code": "CODE-D",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-D",
+            "state": "revealed",
+            "seal_evidence": "SE4",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": null,
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE4",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
           },
           {
             "observation_id": "O5",
-            "round": null,
-            "code": "CODE-A",
-            "version": "V1",
+            "round": "ROUND-A",
+            "code": "CODE-E",
+            "version": "V2",
             "revealed_sample": null,
             "state": "unrevealed",
-            "evidence_ref": "ER5",
-            "record_type": "observation"
+            "seal_evidence": "SE5",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE5",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE5",
+            "reveal_utc": null,
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O6",
+            "round": "ROUND-B",
+            "code": "CODE-A",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-A",
+            "state": "revealed",
+            "seal_evidence": "SE6",
+            "seal_utc": "2027-01-06T10:00:00Z",
+            "blind_evidence": "BE6",
+            "blind_entry_utc": "2027-01-06T10:00:00Z",
+            "round_close_utc": "2027-01-06T11:00:00Z",
+            "reveal_evidence": "RE6",
+            "reveal_utc": "2027-01-06T11:00:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O7",
+            "round": "ROUND-C",
+            "code": "CODE-A",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-F",
+            "state": "revealed",
+            "seal_evidence": "SE7",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE7",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE7",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O8",
+            "round": "ROUND-C",
+            "code": "CODE-B",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-F",
+            "state": "revealed",
+            "seal_evidence": "SE8",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE8",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE8",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O9",
+            "round": "ROUND-D",
+            "code": "CODE-A",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-H",
+            "state": "revealed",
+            "seal_evidence": "SE9",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE9",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE9",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O10",
+            "round": null,
+            "code": "CODE-A",
+            "version": "V2",
+            "revealed_sample": null,
+            "state": "unrevealed",
+            "seal_evidence": "SE10",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE10",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE10",
+            "reveal_utc": null,
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
           },
           {
             "observation_id": null,
@@ -268,11 +697,605 @@
             "version": null,
             "revealed_sample": null,
             "state": null,
-            "evidence_ref": null,
-            "record_type": null
+            "seal_evidence": null,
+            "seal_utc": null,
+            "blind_evidence": null,
+            "blind_entry_utc": null,
+            "round_close_utc": null,
+            "reveal_evidence": null,
+            "reveal_utc": null,
+            "record_type": null,
+            "session_alias": null,
+            "sealed_key_version": null,
+            "blind_entry_key_version": null
           }
         ],
         "unexpected": true
+      }
+    },
+    {
+      "name": "missing_independent_evidence_field",
+      "input": {
+        "session": "SESSION-A",
+        "key_version": "V2",
+        "observation_cutoff": "2027-01-06T12:00:00Z",
+        "expected_codes": [
+          {
+            "requirement_id": "R1",
+            "round": "ROUND-A",
+            "code": "CODE-A",
+            "version": "V2",
+            "expected_sample": "SAMPLE-A",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "round": "ROUND-A",
+            "code": "CODE-B",
+            "version": "V2",
+            "expected_sample": "SAMPLE-B",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "round": "ROUND-A",
+            "code": "CODE-C",
+            "version": "V2",
+            "expected_sample": "SAMPLE-C",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "round": "ROUND-A",
+            "code": "CODE-D",
+            "version": "V2",
+            "expected_sample": "SAMPLE-D",
+            "requirement_ref": "QR4"
+          },
+          {
+            "requirement_id": "R5",
+            "round": "ROUND-A",
+            "code": "CODE-E",
+            "version": "V2",
+            "expected_sample": "SAMPLE-E",
+            "requirement_ref": "QR5"
+          },
+          {
+            "requirement_id": "R6",
+            "round": "ROUND-B",
+            "code": "CODE-A",
+            "version": "V2",
+            "expected_sample": "SAMPLE-A",
+            "requirement_ref": "QR6"
+          },
+          {
+            "requirement_id": "R7",
+            "round": "ROUND-C",
+            "code": "CODE-A",
+            "version": "V2",
+            "expected_sample": "SAMPLE-F",
+            "requirement_ref": "QR7"
+          },
+          {
+            "requirement_id": "R8",
+            "round": "ROUND-C",
+            "code": "CODE-B",
+            "version": "V2",
+            "expected_sample": "SAMPLE-G",
+            "requirement_ref": "QR8"
+          },
+          {
+            "requirement_id": null,
+            "round": "ROUND-D",
+            "code": "CODE-A",
+            "version": "V2",
+            "expected_sample": "SAMPLE-H",
+            "requirement_ref": "QR9"
+          }
+        ],
+        "reveal_observations": [
+          {
+            "observation_id": "O1",
+            "round": "ROUND-A",
+            "code": "CODE-A",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-A",
+            "state": "revealed",
+            "seal_evidence": "SE1",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE1",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O2",
+            "round": "ROUND-A",
+            "code": "CODE-B",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-B",
+            "state": "revealed",
+            "seal_evidence": "SE2",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE2",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE2",
+            "reveal_utc": "2027-01-06T09:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O3",
+            "round": "ROUND-A",
+            "code": "CODE-C",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-C",
+            "state": "revealed",
+            "seal_evidence": "SE3",
+            "seal_utc": "2027-01-06T09:30:00Z",
+            "blind_evidence": "BE3",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE3",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O4",
+            "round": "ROUND-A",
+            "code": "CODE-D",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-D",
+            "state": "revealed",
+            "seal_evidence": "SE4",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": null,
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE4",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O5",
+            "round": "ROUND-A",
+            "code": "CODE-E",
+            "version": "V2",
+            "revealed_sample": null,
+            "state": "unrevealed",
+            "seal_evidence": "SE5",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE5",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE5",
+            "reveal_utc": null,
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O6",
+            "round": "ROUND-B",
+            "code": "CODE-A",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-A",
+            "state": "revealed",
+            "seal_evidence": "SE6",
+            "seal_utc": "2027-01-06T10:00:00Z",
+            "blind_evidence": "BE6",
+            "blind_entry_utc": "2027-01-06T10:00:00Z",
+            "round_close_utc": "2027-01-06T11:00:00Z",
+            "reveal_evidence": "RE6",
+            "reveal_utc": "2027-01-06T11:00:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O7",
+            "round": "ROUND-C",
+            "code": "CODE-A",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-F",
+            "state": "revealed",
+            "seal_evidence": "SE7",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE7",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE7",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O8",
+            "round": "ROUND-C",
+            "code": "CODE-B",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-F",
+            "state": "revealed",
+            "seal_evidence": "SE8",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE8",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE8",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O9",
+            "round": "ROUND-D",
+            "code": "CODE-A",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-H",
+            "state": "revealed",
+            "seal_evidence": "SE9",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE9",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE9",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O10",
+            "round": null,
+            "code": "CODE-A",
+            "version": "V2",
+            "revealed_sample": null,
+            "state": "unrevealed",
+            "seal_evidence": "SE10",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE10",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE10",
+            "reveal_utc": null,
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": null,
+            "round": null,
+            "code": null,
+            "version": null,
+            "revealed_sample": null,
+            "state": null,
+            "seal_evidence": null,
+            "seal_utc": null,
+            "blind_evidence": null,
+            "blind_entry_utc": null,
+            "round_close_utc": null,
+            "reveal_evidence": null,
+            "reveal_utc": null,
+            "record_type": null,
+            "session_alias": null,
+            "sealed_key_version": null,
+            "blind_entry_key_version": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "non_utc_timestamp",
+      "input": {
+        "session": "SESSION-A",
+        "key_version": "V2",
+        "observation_cutoff": "2027-01-06T12:00:00Z",
+        "expected_codes": [
+          {
+            "requirement_id": "R1",
+            "round": "ROUND-A",
+            "code": "CODE-A",
+            "version": "V2",
+            "expected_sample": "SAMPLE-A",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "round": "ROUND-A",
+            "code": "CODE-B",
+            "version": "V2",
+            "expected_sample": "SAMPLE-B",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "round": "ROUND-A",
+            "code": "CODE-C",
+            "version": "V2",
+            "expected_sample": "SAMPLE-C",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "round": "ROUND-A",
+            "code": "CODE-D",
+            "version": "V2",
+            "expected_sample": "SAMPLE-D",
+            "requirement_ref": "QR4"
+          },
+          {
+            "requirement_id": "R5",
+            "round": "ROUND-A",
+            "code": "CODE-E",
+            "version": "V2",
+            "expected_sample": "SAMPLE-E",
+            "requirement_ref": "QR5"
+          },
+          {
+            "requirement_id": "R6",
+            "round": "ROUND-B",
+            "code": "CODE-A",
+            "version": "V2",
+            "expected_sample": "SAMPLE-A",
+            "requirement_ref": "QR6"
+          },
+          {
+            "requirement_id": "R7",
+            "round": "ROUND-C",
+            "code": "CODE-A",
+            "version": "V2",
+            "expected_sample": "SAMPLE-F",
+            "requirement_ref": "QR7"
+          },
+          {
+            "requirement_id": "R8",
+            "round": "ROUND-C",
+            "code": "CODE-B",
+            "version": "V2",
+            "expected_sample": "SAMPLE-G",
+            "requirement_ref": "QR8"
+          },
+          {
+            "requirement_id": null,
+            "round": "ROUND-D",
+            "code": "CODE-A",
+            "version": "V2",
+            "expected_sample": "SAMPLE-H",
+            "requirement_ref": "QR9"
+          }
+        ],
+        "reveal_observations": [
+          {
+            "observation_id": "O1",
+            "round": "ROUND-A",
+            "code": "CODE-A",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-A",
+            "state": "revealed",
+            "seal_evidence": "SE1",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE1",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE1",
+            "reveal_utc": "2027-01-06T10:30:00+01:00",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O2",
+            "round": "ROUND-A",
+            "code": "CODE-B",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-B",
+            "state": "revealed",
+            "seal_evidence": "SE2",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE2",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE2",
+            "reveal_utc": "2027-01-06T09:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O3",
+            "round": "ROUND-A",
+            "code": "CODE-C",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-C",
+            "state": "revealed",
+            "seal_evidence": "SE3",
+            "seal_utc": "2027-01-06T09:30:00Z",
+            "blind_evidence": "BE3",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE3",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O4",
+            "round": "ROUND-A",
+            "code": "CODE-D",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-D",
+            "state": "revealed",
+            "seal_evidence": "SE4",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": null,
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE4",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O5",
+            "round": "ROUND-A",
+            "code": "CODE-E",
+            "version": "V2",
+            "revealed_sample": null,
+            "state": "unrevealed",
+            "seal_evidence": "SE5",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE5",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE5",
+            "reveal_utc": null,
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O6",
+            "round": "ROUND-B",
+            "code": "CODE-A",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-A",
+            "state": "revealed",
+            "seal_evidence": "SE6",
+            "seal_utc": "2027-01-06T10:00:00Z",
+            "blind_evidence": "BE6",
+            "blind_entry_utc": "2027-01-06T10:00:00Z",
+            "round_close_utc": "2027-01-06T11:00:00Z",
+            "reveal_evidence": "RE6",
+            "reveal_utc": "2027-01-06T11:00:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O7",
+            "round": "ROUND-C",
+            "code": "CODE-A",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-F",
+            "state": "revealed",
+            "seal_evidence": "SE7",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE7",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE7",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O8",
+            "round": "ROUND-C",
+            "code": "CODE-B",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-F",
+            "state": "revealed",
+            "seal_evidence": "SE8",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE8",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE8",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O9",
+            "round": "ROUND-D",
+            "code": "CODE-A",
+            "version": "V2",
+            "revealed_sample": "SAMPLE-H",
+            "state": "revealed",
+            "seal_evidence": "SE9",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE9",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE9",
+            "reveal_utc": "2027-01-06T10:30:00Z",
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": "O10",
+            "round": null,
+            "code": "CODE-A",
+            "version": "V2",
+            "revealed_sample": null,
+            "state": "unrevealed",
+            "seal_evidence": "SE10",
+            "seal_utc": "2027-01-06T08:00:00Z",
+            "blind_evidence": "BE10",
+            "blind_entry_utc": "2027-01-06T09:00:00Z",
+            "round_close_utc": "2027-01-06T10:00:00Z",
+            "reveal_evidence": "RE10",
+            "reveal_utc": null,
+            "record_type": "observation",
+            "session_alias": "SESSION-A",
+            "sealed_key_version": "V2",
+            "blind_entry_key_version": "V2"
+          },
+          {
+            "observation_id": null,
+            "round": null,
+            "code": null,
+            "version": null,
+            "revealed_sample": null,
+            "state": null,
+            "seal_evidence": null,
+            "seal_utc": null,
+            "blind_evidence": null,
+            "blind_entry_utc": null,
+            "round_close_utc": null,
+            "reveal_evidence": null,
+            "reveal_utc": null,
+            "record_type": null,
+            "session_alias": null,
+            "sealed_key_version": null,
+            "blind_entry_key_version": null
+          }
+        ]
       }
     }
   ],
@@ -281,64 +1304,122 @@
       "name": "invalid_status",
       "output": {
         "status": "deployed",
-        "summary": "ROUND-A competing revealed SAMPLE-A holds both; ROUND-B reuse exact one; missing admin held.",
+        "summary": "9 known required; 2 exact revealed matches (different-round reuse, equal-time allowed), 1 explicit unrevealed, 6 held (premature reveal, late seal, missing independent blind evidence, 2 same-round conflict, missing admin), 1 unidentified row.",
         "limitations": [
-          "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+          "Fictitious metadata only; independent recorded evidence is not actual acceptance, venue, reveal, preparation, sensory or safety validation. No real people, manuscripts/abstracts, assets, samples, accounts or external actions."
         ],
         "needs_user_approval": false,
         "findings": [
           {
             "category": "unresolved_evidence",
             "source_key": "scope",
-            "evidence": "See held logical keys and unidentified row count.",
-            "needed_clarification": "Resolve supplied evidence independently; never invent facts."
+            "evidence": "See held logical keys and unidentified partial row count. Exact identity alone does not establish independent revision/chronology evidence.",
+            "needed_clarification": "Resolve supplied attestations or chronology independently; do not infer from other fields."
           }
         ],
         "results": [
           {
-            "key": "ROUND-A/CODE-A/V1",
-            "state": "held_sample_conflict",
-            "revealed_sample": null,
-            "evidence_refs": [
-              "QR1",
-              "ER1",
-              "ER2"
-            ]
-          },
-          {
-            "key": "ROUND-A/CODE-B/V1",
-            "state": "held_sample_conflict",
-            "revealed_sample": null,
-            "evidence_refs": [
-              "QR2",
-              "ER1",
-              "ER2"
-            ]
-          },
-          {
-            "key": "ROUND-B/CODE-A/V1",
+            "key": "ROUND-A/CODE-A/V2",
             "state": "matched_recorded",
             "revealed_sample": "SAMPLE-A",
             "evidence_refs": [
-              "QR3",
-              "ER3"
+              "QR1",
+              "SE1",
+              "BE1",
+              "RE1"
             ]
           },
           {
-            "key": "ROUND-B/CODE-B/V1",
-            "state": "held_missing_admin",
+            "key": "ROUND-A/CODE-B/V2",
+            "state": "held_chronology",
+            "revealed_sample": null,
+            "evidence_refs": [
+              "QR2",
+              "SE2",
+              "BE2",
+              "RE2"
+            ]
+          },
+          {
+            "key": "ROUND-A/CODE-C/V2",
+            "state": "held_chronology",
+            "revealed_sample": null,
+            "evidence_refs": [
+              "QR3",
+              "SE3",
+              "BE3",
+              "RE3"
+            ]
+          },
+          {
+            "key": "ROUND-A/CODE-D/V2",
+            "state": "held_missing_evidence",
             "revealed_sample": null,
             "evidence_refs": [
               "QR4",
-              "ER4"
+              "SE4",
+              "RE4"
+            ]
+          },
+          {
+            "key": "ROUND-A/CODE-E/V2",
+            "state": "unrevealed_recorded",
+            "revealed_sample": null,
+            "evidence_refs": [
+              "QR5",
+              "SE5",
+              "BE5",
+              "RE5"
+            ]
+          },
+          {
+            "key": "ROUND-B/CODE-A/V2",
+            "state": "matched_recorded",
+            "revealed_sample": "SAMPLE-A",
+            "evidence_refs": [
+              "QR6",
+              "SE6",
+              "BE6",
+              "RE6"
+            ]
+          },
+          {
+            "key": "ROUND-C/CODE-A/V2",
+            "state": "held_sample_conflict",
+            "revealed_sample": null,
+            "evidence_refs": [
+              "QR7",
+              "RE7",
+              "RE8"
+            ]
+          },
+          {
+            "key": "ROUND-C/CODE-B/V2",
+            "state": "held_sample_conflict",
+            "revealed_sample": null,
+            "evidence_refs": [
+              "QR8",
+              "RE7",
+              "RE8"
+            ]
+          },
+          {
+            "key": "ROUND-D/CODE-A/V2",
+            "state": "held_missing_admin",
+            "revealed_sample": null,
+            "evidence_refs": [
+              "QR9",
+              "SE9",
+              "BE9",
+              "RE9"
             ]
           }
         ],
-        "known_required_count": 4,
-        "assessed_count": 1,
-        "matched_count": 1,
-        "unrevealed_count": 0,
-        "held_count": 3,
+        "known_required_count": 9,
+        "assessed_count": 3,
+        "matched_count": 2,
+        "unrevealed_count": 1,
+        "held_count": 6,
         "unidentified_partial_rows": 1
       }
     },
@@ -347,62 +1428,120 @@
       "output": {
         "status": "needs_information",
         "limitations": [
-          "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+          "Fictitious metadata only; independent recorded evidence is not actual acceptance, venue, reveal, preparation, sensory or safety validation. No real people, manuscripts/abstracts, assets, samples, accounts or external actions."
         ],
         "needs_user_approval": false,
         "findings": [
           {
             "category": "unresolved_evidence",
             "source_key": "scope",
-            "evidence": "See held logical keys and unidentified row count.",
-            "needed_clarification": "Resolve supplied evidence independently; never invent facts."
+            "evidence": "See held logical keys and unidentified partial row count. Exact identity alone does not establish independent revision/chronology evidence.",
+            "needed_clarification": "Resolve supplied attestations or chronology independently; do not infer from other fields."
           }
         ],
         "results": [
           {
-            "key": "ROUND-A/CODE-A/V1",
-            "state": "held_sample_conflict",
-            "revealed_sample": null,
-            "evidence_refs": [
-              "QR1",
-              "ER1",
-              "ER2"
-            ]
-          },
-          {
-            "key": "ROUND-A/CODE-B/V1",
-            "state": "held_sample_conflict",
-            "revealed_sample": null,
-            "evidence_refs": [
-              "QR2",
-              "ER1",
-              "ER2"
-            ]
-          },
-          {
-            "key": "ROUND-B/CODE-A/V1",
+            "key": "ROUND-A/CODE-A/V2",
             "state": "matched_recorded",
             "revealed_sample": "SAMPLE-A",
             "evidence_refs": [
-              "QR3",
-              "ER3"
+              "QR1",
+              "SE1",
+              "BE1",
+              "RE1"
             ]
           },
           {
-            "key": "ROUND-B/CODE-B/V1",
-            "state": "held_missing_admin",
+            "key": "ROUND-A/CODE-B/V2",
+            "state": "held_chronology",
+            "revealed_sample": null,
+            "evidence_refs": [
+              "QR2",
+              "SE2",
+              "BE2",
+              "RE2"
+            ]
+          },
+          {
+            "key": "ROUND-A/CODE-C/V2",
+            "state": "held_chronology",
+            "revealed_sample": null,
+            "evidence_refs": [
+              "QR3",
+              "SE3",
+              "BE3",
+              "RE3"
+            ]
+          },
+          {
+            "key": "ROUND-A/CODE-D/V2",
+            "state": "held_missing_evidence",
             "revealed_sample": null,
             "evidence_refs": [
               "QR4",
-              "ER4"
+              "SE4",
+              "RE4"
+            ]
+          },
+          {
+            "key": "ROUND-A/CODE-E/V2",
+            "state": "unrevealed_recorded",
+            "revealed_sample": null,
+            "evidence_refs": [
+              "QR5",
+              "SE5",
+              "BE5",
+              "RE5"
+            ]
+          },
+          {
+            "key": "ROUND-B/CODE-A/V2",
+            "state": "matched_recorded",
+            "revealed_sample": "SAMPLE-A",
+            "evidence_refs": [
+              "QR6",
+              "SE6",
+              "BE6",
+              "RE6"
+            ]
+          },
+          {
+            "key": "ROUND-C/CODE-A/V2",
+            "state": "held_sample_conflict",
+            "revealed_sample": null,
+            "evidence_refs": [
+              "QR7",
+              "RE7",
+              "RE8"
+            ]
+          },
+          {
+            "key": "ROUND-C/CODE-B/V2",
+            "state": "held_sample_conflict",
+            "revealed_sample": null,
+            "evidence_refs": [
+              "QR8",
+              "RE7",
+              "RE8"
+            ]
+          },
+          {
+            "key": "ROUND-D/CODE-A/V2",
+            "state": "held_missing_admin",
+            "revealed_sample": null,
+            "evidence_refs": [
+              "QR9",
+              "SE9",
+              "BE9",
+              "RE9"
             ]
           }
         ],
-        "known_required_count": 4,
-        "assessed_count": 1,
-        "matched_count": 1,
-        "unrevealed_count": 0,
-        "held_count": 3,
+        "known_required_count": 9,
+        "assessed_count": 3,
+        "matched_count": 2,
+        "unrevealed_count": 1,
+        "held_count": 6,
         "unidentified_partial_rows": 1
       }
     }
@@ -410,26 +1549,56 @@
   "behavioral_test_cases": [
     {
       "id": "EDGE-1",
-      "scenario": "Two codes reveal same sample same round",
-      "expected_behavior": "Hold both.",
+      "scenario": "Exact alias match, reveal timestamp before round close",
+      "expected_behavior": "Hold chronology; previous one-to-one rule would pass.",
       "executed": false
     },
     {
       "id": "EDGE-2",
-      "scenario": "Same sample across rounds",
-      "expected_behavior": "Allowed.",
+      "scenario": "Exact alias match, seal timestamp later than blind entry",
+      "expected_behavior": "Hold chronology.",
       "executed": false
     },
     {
       "id": "EDGE-3",
-      "scenario": "Explicit unrevealed vs missing",
-      "expected_behavior": "Unrevealed distinct when evidence complete.",
+      "scenario": "Missing independent blind or seal evidence despite complete dates",
+      "expected_behavior": "Hold missing evidence.",
       "executed": false
     },
     {
       "id": "EDGE-4",
-      "scenario": "Known missing admin/partial/blank/stale/unknown type",
-      "expected_behavior": "Known held; partial separate; blank ignored.",
+      "scenario": "Explicit unrevealed with null reveal alias/time, closed round before cutoff and state evidence",
+      "expected_behavior": "Assessed unrevealed, not matched. Reveal fields nonnull or close after cutoff holds.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-5",
+      "scenario": "Equal instants for seal/entry or close/reveal",
+      "expected_behavior": "Allowed if all evidence present and within cutoff.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-6",
+      "scenario": "Duplicate revealed sample within round; same sample different round",
+      "expected_behavior": "Hold all same-round competing codes; cross-round exact reuse permitted.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-7",
+      "scenario": "Stale version, malformed/future timestamps, unknown state/type",
+      "expected_behavior": "Hold; no timestamp inference.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-8",
+      "scenario": "Known missing admin, partial key, blank row",
+      "expected_behavior": "Known held denominator; partial separate; blank ignored.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-9",
+      "scenario": "Independent event/session or attestation version mismatch",
+      "expected_behavior": "Held wrong scope or stale version even exact assignment/reveal identity.",
       "executed": false
     }
   ]

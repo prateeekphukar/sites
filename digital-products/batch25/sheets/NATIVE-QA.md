@@ -1,4 +1,6 @@
-# Batch 25 — exact native synthetic Google Sheets QA
+# Batch 25 — initial exact native synthetic Google Sheets QA
+
+**Supersession note:** initial native proofs for the poster and blind-code workbooks below refer to the original versions. Both are replaced by exact revised sources with new native testing documented in [corrective QA](../CORRECTIVE-QA.md). The other four source proofs remain exact and current.
 
 All six frozen original XLSX workbooks imported into private native synthetic QA copies. Three tabs and one chart per workbook; five returned 14 conditional-format rules, cross-reference returned 28. Eighteen isolated synthetic edits passed, each measured baseline restored. Exact replicate source full native formula-value comparison: **814/814** cells matched. Source SHA256 and observed vectors below; no actual content, identities, submissions, publishing, tasting/preparation or external action. Native visual appearance and LibreOffice unverified. Local generator's verification.json concerns static checks only, not native runtime.
 

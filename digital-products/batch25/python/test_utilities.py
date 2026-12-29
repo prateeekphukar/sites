@@ -60,20 +60,50 @@ class TestUtilities(unittest.TestCase):
         v=changed(slug,0,lambda d:d.append({k:"" for k in d[0]}));self.assertEqual(v["required"],5)
     def test_boards(self):
         slug="conference-poster-board-session-assignment-audit"
+        # Exact old board rule passes, but accepted-decision / final-asset evidence gates hold.
+        for fn,status in [
+            (lambda d:d[0].update(decision_revision="ABS-V1",decision_receipt="REC-OLD"),"hold_decision_revision"),
+            (lambda d:d[0].update(asset_revision="ASSET-V1",asset_evidence="ASSET-OLD"),"hold_asset_mismatch"),
+            (lambda d:d[0].update(asset_abstract_revision="ABS-V1",asset_evidence="ASSET-OLD"),"hold_asset_mismatch"),
+            (lambda d:d[0].update(decision_state="pending",decision_receipt=""),"hold_decision_not_accepted"),
+            (lambda d:d[0].update(decision_receipt=""),"hold_missing_decision_receipt"),
+            (lambda d:d[0].update(asset_evidence=""),"hold_missing_asset_evidence"),
+            (lambda d:d[0].update(decision_event="EV9",decision_receipt="REC-OTHER"),"hold_decision_revision"),
+            (lambda d:d[0].update(asset_event="EV9",asset_evidence="ASSET-OTHER"),"hold_asset_mismatch")]:
+            v=changed(slug,1,fn);self.assertEqual(v["boards"][0]["status"],status);self.assertEqual(v["matched_confirmed"],1);self.assertEqual(v["required"],10)
         for fn in [lambda d:d[0].update(layout_revision="v9"),lambda d:d.append(d[0].copy()),lambda d:d[0].update(observed_at="2027-01-01T08:59:59+00:00"),lambda d:d[0].update(poster_alias="POST9")]:
             v=changed(slug,1,fn);self.assertEqual(v["matched_confirmed"],1)
         v=changed(slug,1,lambda d:d[1].update(poster_alias="POST1",state="confirmed"));self.assertEqual(v["matched_confirmed"],1);self.assertEqual(v["boards"][0]["status"],"hold_competing_observed_poster")
-        v=changed(slug,0,lambda d:d[1].update(poster_alias="POST1"));self.assertEqual(v["matched_confirmed"],1)
+        v=changed(slug,0,lambda d:d[1].update(poster_alias="POST1"));self.assertEqual(v["matched_confirmed"],0);self.assertEqual(v["boards"][0]["status"],"hold_competing_expected_poster")
         v=changed(slug,0,lambda d:d[0].update(capacity="2"));self.assertEqual(v["matched_confirmed"],1)
-        v=changed(slug,0,lambda d:d[0].update(board_admin=""));self.assertEqual(v["required"],4);self.assertEqual(v["matched_confirmed"],1)
+        v=changed(slug,0,lambda d:d[0].update(board_admin=""));self.assertEqual(v["required"],10);self.assertEqual(v["matched_confirmed"],1)
+        v=changed(slug,1,lambda d:d[0].update(state="unassigned"));self.assertEqual(v["boards"][0]["status"],"recorded_unassigned");self.assertEqual(v["matched_confirmed"],1)
+        v=changed(slug,1,lambda d:d[0].update(asset_evidence=d[0]["decision_receipt"]));self.assertEqual(v["boards"][0]["status"],"hold_conflicting_independent_evidence");self.assertEqual(v["matched_confirmed"],0)
+        v=changed(slug,1,lambda d:d[0].update(decision_revision="ABS-V1"));self.assertEqual(v["boards"][0]["status"],"hold_decision_revision");self.assertEqual(v["boards"][-1]["status"],"hold_conflicting_independent_evidence")
     def test_reveal(self):
         slug="coffee-blind-sample-code-reveal-reconcile"
+        # Same correct code/sample as old rule, but chronology or independent evidence invalid.
+        for fn,status in [
+            (lambda d:d[0].update(reveal_at="2027-01-01T09:59:59+00:00"),"hold_chronology"),
+            (lambda d:d[0].update(blind_entry_at="2027-01-01T08:59:59+00:00"),"hold_chronology"),
+            (lambda d:d[0].update(blind_entry_evidence_id=""),"hold_missing_chain_evidence"),
+            (lambda d:d[0].update(reveal_evidence_id=""),"hold_missing_chain_evidence"),
+            (lambda d:d[0].update(reveal_at=""),"hold_missing_chain_evidence"),
+            (lambda d:d[0].update(reveal_at="2027-01-01T11:00:01+00:00"),"hold_chronology"),
+            (lambda d:d[0].update(blind_entry_at="2027-01-01T09:15:00+01:00"),"hold_invalid")]:
+            v=changed(slug,1,fn);self.assertEqual(v["codes"][0]["status"],status);self.assertEqual(v["matched"],1);self.assertEqual(v["required"],10)
         for fn in [lambda d:d[0].update(key_version="v9"),lambda d:d.append(d[0].copy()),lambda d:d[0].update(observed_at="2027-01-01T08:59:59+00:00"),lambda d:d[0].update(reveal_state="unrevealed")]:
             v=changed(slug,1,fn);self.assertEqual(v["matched"],1)
-        v=changed(slug,1,lambda d:d[2].update(revealed_alias="SAMPLE-A"));self.assertEqual(v["matched"],1);self.assertEqual(v["codes"][0]["status"],"hold_competing_revealed_alias")
+        v=changed(slug,1,lambda d:d[5].update(revealed_alias="SAMPLE-A"));self.assertEqual(v["matched"],1);self.assertEqual(v["codes"][0]["status"],"hold_competing_revealed_alias")
         v=changed(slug,0,lambda d:d[1].update(sample_alias="SAMPLE-A"));self.assertEqual(v["matched"],1)
-        v=changed(slug,0,lambda d:d[0].update(code_admin=""));self.assertEqual(v["required"],5);self.assertEqual(v["matched"],1)
-        v=changed(slug,1,lambda d:d[1].update(reveal_state="revealed",revealed_alias="SAMPLE-B"));self.assertEqual(v["matched"],3)
+        v=changed(slug,0,lambda d:d[0].update(code_admin=""));self.assertEqual(v["required"],10);self.assertEqual(v["matched"],1)
+        v=changed(slug,0,lambda d:d[0].update(seal_evidence_id=""));self.assertEqual(v["codes"][0]["status"],"hold_missing_chain_evidence");self.assertEqual(v["matched"],1)
+        v=changed(slug,0,lambda d:d[0].update(round_close_at="2027-01-01T10:30:00+00:00"));self.assertEqual(v["codes"][0]["status"],"hold_conflicting_seal");self.assertEqual(v["matched"],1)
+        v=changed(slug,1,lambda d:d[0].update(blind_entry_evidence_id=d[4]["blind_entry_evidence_id"]));self.assertEqual(v["codes"][0]["status"],"hold_conflicting_phase_evidence");self.assertEqual(v["matched"],1)
+        v=changed(slug,1,lambda d:d[0].update(reveal_state="unrevealed",revealed_alias="",reveal_at="",reveal_evidence_id=""));self.assertEqual(v["codes"][0]["status"],"recorded_unrevealed");self.assertEqual(v["matched"],1)
+        v=changed(slug,1,lambda d:d[4].update(observed_at="2027-01-01T09:59:59+00:00"));self.assertEqual(v["codes"][4]["status"],"hold_chronology")
+        v=changed(slug,1,lambda d:d[0].update(blind_entry_at="2027-01-01T09:00:00+00:00",reveal_at="2027-01-01T10:00:00+00:00"));self.assertEqual(v["matched"],2);self.assertEqual(v["codes"][0]["status"],"matched")
+        v=changed(slug,1,lambda d:d[1].update(reveal_at="2027-01-01T10:15:00+00:00"));self.assertEqual(v["matched"],3)
     def test_replicates(self):
         slug="coffee-replicate-score-record-coverage-audit"
         for fn in [lambda d:d[0].update(score=""),lambda d:d[0].update(score="-1"),lambda d:d[0].update(score="11"),lambda d:d[0].update(score="1.5"),lambda d:d.append(d[0].copy()),lambda d:d[0].update(reviewer_alias="REV-X"),lambda d:d[0].update(observed_at="2027-01-01T08:59:59+00:00")]:

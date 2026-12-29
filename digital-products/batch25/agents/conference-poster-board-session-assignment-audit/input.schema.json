@@ -7,7 +7,7 @@
       "type": "string",
       "minLength": 1
     },
-    "revision": {
+    "layout_revision": {
       "type": "string",
       "minLength": 1
     },
@@ -44,7 +44,28 @@
             ],
             "minLength": 1
           },
-          "revision": {
+          "layout_revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "expected_abstract": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "current_abstract_revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "final_asset_revision": {
             "type": [
               "string",
               "null"
@@ -64,7 +85,10 @@
           "session",
           "board",
           "poster",
-          "revision",
+          "layout_revision",
+          "expected_abstract",
+          "current_abstract_revision",
+          "final_asset_revision",
           "requirement_ref"
         ],
         "additionalProperties": false
@@ -103,7 +127,7 @@
             ],
             "minLength": 1
           },
-          "revision": {
+          "layout_revision": {
             "type": [
               "string",
               "null"
@@ -117,7 +141,70 @@
             ],
             "minLength": 1
           },
-          "evidence_ref": {
+          "assignment_evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "decision_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "decision_receipt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "accepted_abstract": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "accepted_abstract_revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "asset_poster": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "asset_revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "asset_linked_abstract": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "asset_linked_abstract_revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "asset_evidence": {
             "type": [
               "string",
               "null"
@@ -130,6 +217,27 @@
               "null"
             ],
             "minLength": 1
+          },
+          "event_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "decision_event_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "asset_event_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
           }
         },
         "required": [
@@ -137,10 +245,22 @@
           "session",
           "board",
           "poster",
-          "revision",
+          "layout_revision",
           "state",
-          "evidence_ref",
-          "record_type"
+          "assignment_evidence",
+          "decision_state",
+          "decision_receipt",
+          "accepted_abstract",
+          "accepted_abstract_revision",
+          "asset_poster",
+          "asset_revision",
+          "asset_linked_abstract",
+          "asset_linked_abstract_revision",
+          "asset_evidence",
+          "record_type",
+          "event_alias",
+          "decision_event_alias",
+          "asset_event_alias"
         ],
         "additionalProperties": false
       }
@@ -148,7 +268,7 @@
   },
   "required": [
     "event",
-    "revision",
+    "layout_revision",
     "expected_boards",
     "assignment_observations"
   ],

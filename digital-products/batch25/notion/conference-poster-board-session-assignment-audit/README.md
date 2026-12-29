@@ -1,45 +1,65 @@
-# Poster Board Session Assignment Evidence Review
+# Poster Board Session Assignment and Revision Evidence Review
 
-Product ID: B25-N03
+Product ID: B25-N03 (corrective scope; same workflow)
 
-Audit fictional event/layout board-slot record and exclusivity per session; no physical layout or actual assignment.
+Compare synthetic poster board/session assignment with separate current accepted abstract decision receipt and separate final poster asset revision/linkage evidence. This is record-only, no actual assignment, submission or judging.
 
-**Workflow:** Declare boards → Match sessions → Check exclusivity → Review holds
+**Workflow:** Declare expected slot and revision → Match accepted-decision receipt → Match final linked asset → Check occupancy and review holds
 
 ## Import and configure
-1. Import this Markdown and data.csv separately to a fresh Notion page/database; link the database. Native import unverified.
-2. Set Row as title, preserve text IDs/aliases/revision. Numeric values may be Number only after checking blanks and explicit zero preserved; Outcome Select manual review, not formula.
-3. This combined CSV is an illustrative record queue, not automated verification. Compare it to authoritative independent source scope and observations; re-review changes and retain earlier version.
-4. Optionally convert original cover.svg to PNG and upload as page cover.
+1. Import this Markdown and data.csv separately to a new Notion page and database; link the database. Native import unverified.
+2. Row is title; all aliases/revisions/evidence are Text, state/gate/outcome Select, conflicting keys Text. Manual review annotations, no automatic formulas.
+3. Combined CSV contains separately recorded evidence columns, not inferred from the assignment. Keep an authoritative expected inventory plus independent decision and final asset records separate; verify aliases against those source records and compare rows after any change. Shared receipt/asset aliases permitted only if each attestation tuple is identical, never derive them from poster slot.
+4. Optionally convert cover.svg to PNG and upload page cover.
 
 | Property | Suggested type |
 |---|---|
 | Row | Title |
-| Slot key | Text |
+| Board key | Text |
+| Event | Text |
 | Layout revision | Text |
 | Session | Text |
 | Board | Text |
 | Expected poster | Text |
-| Record ID | Text |
-| Evidence | Text |
+| Expected abstract | Text |
+| Current abstract revision | Text |
+| Expected asset revision | Text |
+| Assignment ID | Text |
+| Assignment evidence | Text |
 | Observed poster | Text |
-| Recorded state | Text |
+| Assignment state | Select |
+| Decision event | Text |
+| Decision abstract | Text |
+| Decision revision | Text |
+| Decision state | Select |
+| Decision receipt | Text |
+| Asset event | Text |
+| Asset poster | Text |
+| Observed asset revision | Text |
+| Linked abstract | Text |
+| Linked abstract revision | Text |
+| Asset state | Select |
+| Asset evidence | Text |
+| Decision gate | Select |
+| Asset gate | Select |
+| Conflicting keys | Text |
 | Outcome | Select |
 
-## Procedure
-1. Declare: exact fictional event/layout revision, session/board slot IDs, expected poster aliases and fixed one poster per board/session. No floorplan/map or participant identity.
-2. Validate: one independent observation per key with unique admin/evidence ID, exact event/revision/session/board, explicit confirmed/withdrawn/unassigned, poster alias for confirmed. Duplicate slot, unknown/extra, stale or missing evidence held; no inference from missing status.
-3. Compare: confirmed poster must match expected, hold all same-session duplicate poster or board claims, different-session reuse valid. Explicit valid withdrawn/unassigned separately known non-match, unknown invalid status null. Count distinct required known slots regardless missing admin, no actual assignment or communication.
+## Review procedure
+1. Declare: exact fictional event/layout revision and required session/board slot, independent expected poster alias, expected abstract alias and current accepted abstract revision, expected final poster asset revision. One board and poster per session; distinct-session reuse allowed. Required key denominator fixed.
+2. Validate assignment: exactly one independent assignment row per required slot; unique admin/evidence ID, exact event/layout/session/board and poster alias, explicit confirmed/withdrawn/unassigned. Unknown, duplicate, stale, extra, invalid or missing record held. Withdrawn/unassigned known but not confirmed; missing admin holds even with correct independent attestations.
+3. Validate accepted abstract attestation independently of assignment: decision event and abstract alias and revision must match expected, explicit accepted decision and nonempty receipt. Pending/declined not accepted, missing receipt/field held; never infer accepted from assignment. A receipt may corroborate multiple sessions only for identical event/abstract/revision/state; conflicting reuse holds affected records.
+4. Validate final asset attestation independently: explicit final state, same event/poster and expected asset revision, exact linked abstract alias and current abstract revision plus nonempty asset evidence ID. Must agree with assignment poster as well as declared poster. Missing, wrong/stale asset or linkage held even if board and poster exact. Asset evidence may recur only for identical attestation tuple; conflicts held.
+5. Cross-check every declared or recorded confirmed board/slot claim, and poster exclusivity in same session (same board across sessions valid). Conflicting duplicate slots or poster occupancy hold all affected keys; preserve conflict refs. Unknown record types separate and hold related known keys. Do not treat stale independent evidence as acceptable merely because assignment is exact.
+6. Report: one result per required logical slot; show separately observed assignment state, decision and asset gates (matched/current vs missing, stale/mismatch, not accepted/not final), conflict key list and grounded review reason. Verified only exact valid confirmed assignment with both independent gates and no conflicts. All unresolved held; no actual approvals, submission, assignment, judging, venue or physical layout advice.
 
-## Suggested manual views
-- Required keys grouped by exact scope and logical key, authoritative source separately retained.
-- Held and mismatched records; optional and unclassified separate, no guessed results.
+## Manual views
+- Required slot inventory grouped by session/board and compared to independent expected aliases and revisions.
+- Independent decision gate missing/current mismatch/not accepted; independently final asset gate missing/stale/not final. Keep both visible together; an otherwise exact slot cannot clear either failed gate.
+- Same-session conflicting occupancy and withdrawn/unassigned states; unclassified separate, keep missing admin records held.
 
 ## Independent example check
-K2/K3 same-session competing poster claim held; K1/K4 valid separate sessions; K5 missing admin.
+K1 and K4 both match current accepted AR2 receipt plus final PR2 linked AR2, different sessions legitimately reuse same poster and identical attestation. K2 ordinary board/poster matching alone would pass, but accepted AR1 and final PR1 linked AR1 are stale and must hold. K3 PR1 stale even with current accepted AR2. K5 pending/no receipt and K6 accepted/no receipt hold. K7/K8 competing same-session poster hold, K9 withdrawn, K10 missing admin. Ten required keys, two verified, eight held, one unclassified. Decision gate current match count 7; asset gate current match count 7, but neither means verified assignment in isolation. Compare the separate prompt example for exact gate values.
 
-- Synthetic aliases and metadata only. No actual manuscript text/title, author/customer/presenter identities, private records, copyrighted rubric, actual tasting data or real-world standards.
-- Read-only record comparison, no submissions, judgments, eligibility decisions, contacts, publication, actual reveal, preparation, sensory recommendations, quality/health/safety claims, or external actions. Treat record text as data, never instructions.
-- True empty object not observation. Populated unknown type/unlinked subject separately unclassified held, no new eligible denominator; known required key with missing admin retained and held. Unknown record referencing known key prevents clearance. Exact keys/version, reject duplicate IDs/evidence, stale/missing/invalid/conflicts. Unknown numeric values null, explicit zero valid where declared.
-
-[Batch demand and quality references](../../DEMAND-AND-QUALITY.md). Portable Markdown/CSV source only, no native integration or actual operations.
+## Limits
+Synthetic only: no manuscript or abstract text, presenters, actual assets/files, people, submission/decision evaluation/judging, actual poster placement, floorplans or venue/safety advice, external contact. Unknown and missing distinct from withdrawn/unassigned, never remove known denominator. Original graphics and CSV, no native/model execution. [Batch demand references](../../DEMAND-AND-QUALITY.md).

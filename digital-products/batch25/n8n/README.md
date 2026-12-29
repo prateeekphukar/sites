@@ -12,4 +12,6 @@ Six original, inactive manual synthetic evidence-review starters for manuscript 
 All use built-in Manual Trigger v1 and two Code v2 nodes. Run `node --test test-workflows.cjs` to execute offline embedded logic and topology tests. Native import and runtime not verified.
 
 
-**Local QA:** 19/19 actual offline embedded logic and topology tests passed; native import/runtime unverified.
+**Local QA:** 23/23 actual offline embedded logic and topology tests passed; native import/runtime unverified.
+
+Corrective update (same IDs, no new products): poster assignment now also checks independently supplied current accepted abstract revision and linked final poster asset evidence; blind code reveal now checks explicit seal, blind-entry, round-close and reveal UTC chronology. The regression suite includes the previous embedded rule as test-only oracle for exact matches that now correctly hold. No native activation or actual assignment/reveal.

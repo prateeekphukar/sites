@@ -10,24 +10,59 @@
     },
     {
       "blind_code": "CODE2",
-      "recorded_state": "unrevealed",
+      "recorded_state": null,
       "round": "R1",
       "session": "SE1",
-      "status": "recorded_unrevealed"
+      "status": "hold_chronology"
     },
     {
       "blind_code": "CODE3",
-      "recorded_state": "revealed",
+      "recorded_state": null,
       "round": "R1",
       "session": "SE1",
-      "status": "hold_alias_mismatch"
+      "status": "hold_chronology"
     },
     {
       "blind_code": "CODE4",
       "recorded_state": null,
       "round": "R1",
       "session": "SE1",
+      "status": "hold_missing_chain_evidence"
+    },
+    {
+      "blind_code": "CODE5",
+      "recorded_state": "unrevealed",
+      "round": "R1",
+      "session": "SE1",
+      "status": "recorded_unrevealed"
+    },
+    {
+      "blind_code": "CODE6",
+      "recorded_state": "revealed",
+      "round": "R1",
+      "session": "SE1",
+      "status": "hold_alias_mismatch"
+    },
+    {
+      "blind_code": "CODE7",
+      "recorded_state": null,
+      "round": "R1",
+      "session": "SE1",
       "status": "hold_invalid"
+    },
+    {
+      "blind_code": "CODE8",
+      "recorded_state": null,
+      "round": "R1",
+      "session": "SE1",
+      "status": "hold_competing_revealed_alias"
+    },
+    {
+      "blind_code": "CODE9",
+      "recorded_state": null,
+      "round": "R1",
+      "session": "SE1",
+      "status": "hold_competing_revealed_alias"
     },
     {
       "blind_code": "CODE1",
@@ -39,12 +74,15 @@
   ],
   "counts": {
     "hold_alias_mismatch": 1,
+    "hold_chronology": 2,
+    "hold_competing_revealed_alias": 2,
     "hold_invalid": 1,
+    "hold_missing_chain_evidence": 1,
     "matched": 2,
     "recorded_unrevealed": 1
   },
-  "coverage": "0.400000",
+  "coverage": "0.200000",
   "matched": 2,
   "recorded": 4,
-  "required": 5
+  "required": 10
 }

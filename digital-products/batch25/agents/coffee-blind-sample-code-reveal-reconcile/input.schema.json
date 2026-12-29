@@ -11,6 +11,11 @@
       "type": "string",
       "minLength": 1
     },
+    "observation_cutoff": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
     "expected_codes": {
       "type": "array",
       "items": {
@@ -117,14 +122,81 @@
             ],
             "minLength": 1
           },
-          "evidence_ref": {
+          "seal_evidence": {
             "type": [
               "string",
               "null"
             ],
             "minLength": 1
           },
+          "seal_utc": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          },
+          "blind_evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "blind_entry_utc": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          },
+          "round_close_utc": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          },
+          "reveal_evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "reveal_utc": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          },
           "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "session_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "sealed_key_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "blind_entry_key_version": {
             "type": [
               "string",
               "null"
@@ -139,8 +211,17 @@
           "version",
           "revealed_sample",
           "state",
-          "evidence_ref",
-          "record_type"
+          "seal_evidence",
+          "seal_utc",
+          "blind_evidence",
+          "blind_entry_utc",
+          "round_close_utc",
+          "reveal_evidence",
+          "reveal_utc",
+          "record_type",
+          "session_alias",
+          "sealed_key_version",
+          "blind_entry_key_version"
         ],
         "additionalProperties": false
       }
@@ -149,6 +230,7 @@
   "required": [
     "session",
     "key_version",
+    "observation_cutoff",
     "expected_codes",
     "reveal_observations"
   ],

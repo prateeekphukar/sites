@@ -5,7 +5,7 @@ status: draft
 ---
 # Coffee Blind Sample Code Reveal Reconcile Domain Room
 
-Compare fictitious round/code key metadata and independently recorded reveal aliases. Companion: Coffee Replicate Score Record Coverage Audit. Synthetic manual evidence review only.
+Compare fictitious round/code key metadata and independent sealed-key, blind-entry, round-close and reveal chronology. Companion: Coffee Replicate Score Record Coverage Audit. Synthetic manual evidence review only.
 
 ![[Assets/workflow.svg]]
 

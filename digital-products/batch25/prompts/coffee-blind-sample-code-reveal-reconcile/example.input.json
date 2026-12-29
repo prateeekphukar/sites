@@ -2,7 +2,8 @@
   "scope": {
     "session": "SESSION-SYN",
     "key_version": "V2",
-    "inventory_complete": true
+    "inventory_complete": true,
+    "observation_cutoff": "2026-12-28T12:00:00Z"
   },
   "expected": [
     {
@@ -31,6 +32,38 @@
     },
     {
       "key": "K4",
+      "round": "R1",
+      "code": "CODE-D",
+      "sample": "SAMPLE-D",
+      "session": "SESSION-SYN",
+      "key_version": "V2"
+    },
+    {
+      "key": "K5",
+      "round": "R1",
+      "code": "CODE-E",
+      "sample": "SAMPLE-E",
+      "session": "SESSION-SYN",
+      "key_version": "V2"
+    },
+    {
+      "key": "K6",
+      "round": "R1",
+      "code": "CODE-F",
+      "sample": "SAMPLE-F",
+      "session": "SESSION-SYN",
+      "key_version": "V2"
+    },
+    {
+      "key": "K7",
+      "round": "R1",
+      "code": "CODE-G",
+      "sample": "SAMPLE-G",
+      "session": "SESSION-SYN",
+      "key_version": "V2"
+    },
+    {
+      "key": "K8",
       "round": "R2",
       "code": "CODE-A",
       "sample": "SAMPLE-A",
@@ -38,10 +71,18 @@
       "key_version": "V2"
     },
     {
-      "key": "K5",
+      "key": "K9",
       "round": "R2",
       "code": "CODE-B",
       "sample": "SAMPLE-B",
+      "session": "SESSION-SYN",
+      "key_version": "V2"
+    },
+    {
+      "key": "K10",
+      "round": "R2",
+      "code": "CODE-C",
+      "sample": "SAMPLE-C",
       "session": "SESSION-SYN",
       "key_version": "V2"
     }
@@ -51,61 +92,413 @@
       "type": "observation",
       "key": "K1",
       "id": "O1",
-      "ref": "E1",
+      "ref": "STATE-1",
+      "session": "SESSION-SYN",
+      "key_version": "V2",
       "round": "R1",
       "code": "CODE-A",
       "sample": "SAMPLE-A",
       "state": "revealed",
-      "session": "SESSION-SYN",
-      "key_version": "V2"
+      "seal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "evidence": "SEAL-R1",
+        "at": "2026-12-28T08:00:00Z"
+      },
+      "blind_entry": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "code": "CODE-A",
+        "evidence": "BLIND-1",
+        "at": "2026-12-28T08:20:00Z"
+      },
+      "round_close": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "at": "2026-12-28T09:00:00Z"
+      },
+      "reveal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "code": "CODE-A",
+        "evidence": "REVEAL-1",
+        "at": "2026-12-28T09:10:00Z",
+        "sample": "SAMPLE-A"
+      }
     },
     {
       "type": "observation",
       "key": "K2",
       "id": "O2",
-      "ref": "E2",
+      "ref": "STATE-2",
+      "session": "SESSION-SYN",
+      "key_version": "V2",
       "round": "R1",
       "code": "CODE-B",
       "sample": "SAMPLE-B",
       "state": "revealed",
-      "session": "SESSION-SYN",
-      "key_version": "V2"
+      "seal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "evidence": "SEAL-R1",
+        "at": "2026-12-28T08:00:00Z"
+      },
+      "blind_entry": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "code": "CODE-B",
+        "evidence": "BLIND-2",
+        "at": "2026-12-28T08:20:00Z"
+      },
+      "round_close": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "at": "2026-12-28T09:00:00Z"
+      },
+      "reveal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "code": "CODE-B",
+        "evidence": "REVEAL-2",
+        "at": "2026-12-28T08:50:00Z",
+        "sample": "SAMPLE-B"
+      }
     },
     {
       "type": "observation",
       "key": "K3",
       "id": "O3",
-      "ref": "E3",
+      "ref": "STATE-3",
+      "session": "SESSION-SYN",
+      "key_version": "V2",
       "round": "R1",
       "code": "CODE-C",
-      "sample": "SAMPLE-B",
+      "sample": "SAMPLE-C",
       "state": "revealed",
-      "session": "SESSION-SYN",
-      "key_version": "V2"
+      "seal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "evidence": "SEAL-R1",
+        "at": "2026-12-28T08:00:00Z"
+      },
+      "blind_entry": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "code": "CODE-C",
+        "evidence": "BLIND-3",
+        "at": "2026-12-28T07:50:00Z"
+      },
+      "round_close": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "at": "2026-12-28T09:00:00Z"
+      },
+      "reveal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "code": "CODE-C",
+        "evidence": "REVEAL-3",
+        "at": "2026-12-28T09:10:00Z",
+        "sample": "SAMPLE-C"
+      }
     },
     {
       "type": "observation",
       "key": "K4",
       "id": "O4",
-      "ref": "E4",
-      "round": "R2",
-      "code": "CODE-A",
-      "sample": "SAMPLE-A",
-      "state": "revealed",
+      "ref": "STATE-4",
       "session": "SESSION-SYN",
-      "key_version": "V2"
+      "key_version": "V2",
+      "round": "R1",
+      "code": "CODE-D",
+      "sample": "SAMPLE-D",
+      "state": "revealed",
+      "seal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "evidence": "SEAL-R1",
+        "at": "2026-12-28T08:00:00Z"
+      },
+      "blind_entry": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "code": "CODE-D",
+        "evidence": "",
+        "at": "2026-12-28T08:20:00Z"
+      },
+      "round_close": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "at": "2026-12-28T09:00:00Z"
+      },
+      "reveal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "code": "CODE-D",
+        "evidence": "REVEAL-4",
+        "at": "2026-12-28T09:10:00Z",
+        "sample": "SAMPLE-D"
+      }
     },
     {
       "type": "observation",
       "key": "K5",
-      "id": "",
-      "ref": "E5",
-      "round": "R2",
-      "code": "CODE-B",
+      "id": "O5",
+      "ref": "STATE-5",
+      "session": "SESSION-SYN",
+      "key_version": "V2",
+      "round": "R1",
+      "code": "CODE-E",
       "sample": null,
       "state": "unrevealed",
+      "seal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "evidence": "SEAL-R1",
+        "at": "2026-12-28T08:00:00Z"
+      },
+      "blind_entry": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "code": "CODE-E",
+        "evidence": "BLIND-5",
+        "at": "2026-12-28T08:20:00Z"
+      },
+      "round_close": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "at": "2026-12-28T09:00:00Z"
+      },
+      "reveal": null
+    },
+    {
+      "type": "observation",
+      "key": "K6",
+      "id": "O6",
+      "ref": "STATE-6",
       "session": "SESSION-SYN",
-      "key_version": "V2"
+      "key_version": "V2",
+      "round": "R1",
+      "code": "CODE-F",
+      "sample": "SAMPLE-F",
+      "state": "revealed",
+      "seal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "evidence": "SEAL-R1",
+        "at": "2026-12-28T08:00:00Z"
+      },
+      "blind_entry": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "code": "CODE-F",
+        "evidence": "BLIND-6",
+        "at": "2026-12-28T08:20:00Z"
+      },
+      "round_close": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "at": "2026-12-28T09:00:00Z"
+      },
+      "reveal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "code": "CODE-F",
+        "evidence": "REVEAL-6",
+        "at": "2026-12-28T09:10:00Z",
+        "sample": "SAMPLE-F"
+      }
+    },
+    {
+      "type": "observation",
+      "key": "K7",
+      "id": "O7",
+      "ref": "STATE-7",
+      "session": "SESSION-SYN",
+      "key_version": "V2",
+      "round": "R1",
+      "code": "CODE-G",
+      "sample": "SAMPLE-F",
+      "state": "revealed",
+      "seal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "evidence": "SEAL-R1",
+        "at": "2026-12-28T08:00:00Z"
+      },
+      "blind_entry": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "code": "CODE-G",
+        "evidence": "BLIND-7",
+        "at": "2026-12-28T08:20:00Z"
+      },
+      "round_close": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "at": "2026-12-28T09:00:00Z"
+      },
+      "reveal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R1",
+        "code": "CODE-G",
+        "evidence": "REVEAL-7",
+        "at": "2026-12-28T09:10:00Z",
+        "sample": "SAMPLE-F"
+      }
+    },
+    {
+      "type": "observation",
+      "key": "K8",
+      "id": "O8",
+      "ref": "STATE-8",
+      "session": "SESSION-SYN",
+      "key_version": "V2",
+      "round": "R2",
+      "code": "CODE-A",
+      "sample": "SAMPLE-A",
+      "state": "revealed",
+      "seal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R2",
+        "evidence": "SEAL-R2",
+        "at": "2026-12-28T10:00:00Z"
+      },
+      "blind_entry": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R2",
+        "code": "CODE-A",
+        "evidence": "BLIND-8",
+        "at": "2026-12-28T10:20:00Z"
+      },
+      "round_close": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R2",
+        "at": "2026-12-28T11:00:00Z"
+      },
+      "reveal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R2",
+        "code": "CODE-A",
+        "evidence": "REVEAL-8",
+        "at": "2026-12-28T11:10:00Z",
+        "sample": "SAMPLE-A"
+      }
+    },
+    {
+      "type": "observation",
+      "key": "K9",
+      "id": "",
+      "ref": "STATE-9",
+      "session": "SESSION-SYN",
+      "key_version": "V2",
+      "round": "R2",
+      "code": "CODE-B",
+      "sample": "SAMPLE-B",
+      "state": "revealed",
+      "seal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R2",
+        "evidence": "SEAL-R2",
+        "at": "2026-12-28T10:00:00Z"
+      },
+      "blind_entry": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R2",
+        "code": "CODE-B",
+        "evidence": "BLIND-9",
+        "at": "2026-12-28T10:20:00Z"
+      },
+      "round_close": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R2",
+        "at": "2026-12-28T11:00:00Z"
+      },
+      "reveal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R2",
+        "code": "CODE-B",
+        "evidence": "REVEAL-9",
+        "at": "2026-12-28T11:10:00Z",
+        "sample": "SAMPLE-B"
+      }
+    },
+    {
+      "type": "observation",
+      "key": "K10",
+      "id": "O10",
+      "ref": "STATE-10",
+      "session": "SESSION-SYN",
+      "key_version": "V2",
+      "round": "R2",
+      "code": "CODE-C",
+      "sample": "SAMPLE-C",
+      "state": "revealed",
+      "seal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R2",
+        "evidence": "SEAL-R2",
+        "at": "2026-12-28T10:00:00Z"
+      },
+      "blind_entry": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R2",
+        "code": "CODE-C",
+        "evidence": "BLIND-10",
+        "at": "2026-12-28T10:20:00Z"
+      },
+      "round_close": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R2",
+        "at": "2026-12-28T11:00:00Z"
+      },
+      "reveal": {
+        "session": "SESSION-SYN",
+        "key_version": "V2",
+        "round": "R2",
+        "code": "CODE-C",
+        "evidence": "REVEAL-10",
+        "at": "2026-12-28T12:01:00Z",
+        "sample": "SAMPLE-C"
+      }
     },
     {
       "type": "unknown",

@@ -1,4 +1,4 @@
-Review only supplied synthetic records. Replace each quoted placeholder with a valid JSON value. No external action.
+Review supplied synthetic records only. Replace quoted placeholders including quotes with valid JSON values, preserve independent evidence objects and schema. No external action.
 
 VARIABLE BLOCK (JSON):
 {
@@ -28,8 +28,7 @@ OUTPUT JSON SCHEMA (required):
           "status": {
             "enum": [
               "verified",
-              "hold",
-              "mismatch"
+              "hold"
             ]
           },
           "refs": {
@@ -54,6 +53,25 @@ OUTPUT JSON SCHEMA (required):
               "string",
               "null"
             ]
+          },
+          "chronology_gate": {
+            "enum": [
+              "valid",
+              "valid_unrevealed",
+              "out_of_order",
+              "after_cutoff",
+              "missing_evidence",
+              "invalid",
+              "scope_mismatch",
+              "unknown"
+            ]
+          },
+          "conflicting_keys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
         "required": [
@@ -62,7 +80,9 @@ OUTPUT JSON SCHEMA (required):
           "refs",
           "reason",
           "recorded_state",
-          "observed_sample"
+          "observed_sample",
+          "chronology_gate",
+          "conflicting_keys"
         ],
         "additionalProperties": false
       }
@@ -71,30 +91,46 @@ OUTPUT JSON SCHEMA (required):
       "type": "object",
       "properties": {
         "logical_required_keys": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 0
         },
         "verified": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 0
         },
-        "held_or_mismatch": {
-          "type": "integer"
+        "held": {
+          "type": "integer",
+          "minimum": 0
         },
         "unclassified": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 0
         },
-        "exact_reveal_records": {
-          "type": "integer"
+        "exact_reveal_all_gates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "valid_reveal_chronology": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "explicit_valid_unrevealed": {
+          "type": "integer",
+          "minimum": 0
         },
         "conflicting_keys": {
-          "type": "integer"
+          "type": "integer",
+          "minimum": 0
         }
       },
       "required": [
         "logical_required_keys",
         "verified",
-        "held_or_mismatch",
+        "held",
         "unclassified",
-        "exact_reveal_records",
+        "exact_reveal_all_gates",
+        "valid_reveal_chronology",
+        "explicit_valid_unrevealed",
         "conflicting_keys"
       ],
       "additionalProperties": false
