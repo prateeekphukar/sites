@@ -1,0 +1,306 @@
+{
+  "test": "Independent Python integer arithmetic and status checks against exact original synthetic cache rows; no new spreadsheet runtime claim",
+  "sample_rows": 30,
+  "comparable_rows": 17,
+  "held_blank_rows": 13,
+  "numeric_text_or_blank_cells": 183,
+  "rows": [
+    {
+      "file": "parcel-outer-axis-grid-volume-claim-audit.xlsx",
+      "row": 6,
+      "status": "Volume claims matched",
+      "independent_expected": [
+        110,
+        210,
+        300,
+        6130397,
+        6930000,
+        799603
+      ]
+    },
+    {
+      "file": "parcel-outer-axis-grid-volume-claim-audit.xlsx",
+      "row": 7,
+      "status": "Held volume claim mismatch",
+      "independent_expected": [
+        110,
+        210,
+        300,
+        6130397,
+        6930000,
+        799603
+      ]
+    },
+    {
+      "file": "parcel-outer-axis-grid-volume-claim-audit.xlsx",
+      "row": 8,
+      "status": "Volume claims matched",
+      "independent_expected": [
+        100,
+        200,
+        300,
+        6000000,
+        6000000,
+        0
+      ]
+    },
+    {
+      "file": "parcel-outer-axis-grid-volume-claim-audit.xlsx",
+      "row": 9,
+      "status": "Volume claims matched",
+      "independent_expected": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "file": "parcel-outer-axis-grid-volume-claim-audit.xlsx",
+      "row": 10,
+      "status": "Held missing record ID",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "parcel-outer-axis-grid-volume-claim-audit.xlsx",
+      "row": 11,
+      "status": "Held invalid dimensions/claims",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "parcel-outer-axis-grid-volume-claim-audit.xlsx",
+      "row": 12,
+      "status": "Held observed scope/version/unit mismatch",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "parcel-sorted-axis-length-girth-audit.xlsx",
+      "row": 6,
+      "status": "Axis claims matched",
+      "independent_expected": [
+        300,
+        620,
+        920
+      ]
+    },
+    {
+      "file": "parcel-sorted-axis-length-girth-audit.xlsx",
+      "row": 7,
+      "status": "Held axis claim mismatch",
+      "independent_expected": [
+        300,
+        620,
+        920
+      ]
+    },
+    {
+      "file": "parcel-sorted-axis-length-girth-audit.xlsx",
+      "row": 8,
+      "status": "Axis claims matched",
+      "independent_expected": [
+        300,
+        800,
+        1100
+      ]
+    },
+    {
+      "file": "parcel-sorted-axis-length-girth-audit.xlsx",
+      "row": 9,
+      "status": "Axis claims matched",
+      "independent_expected": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "file": "parcel-sorted-axis-length-girth-audit.xlsx",
+      "row": 10,
+      "status": "Held missing record ID",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "parcel-sorted-axis-length-girth-audit.xlsx",
+      "row": 11,
+      "status": "Held invalid axes/claims",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "parcel-sorted-axis-length-girth-audit.xlsx",
+      "row": 12,
+      "status": "Held observed scope/version/unit mismatch",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "parcel-volume-interval-threshold-audit.xlsx",
+      "row": 6,
+      "status": "Interval claims matched",
+      "independent_expected": [
+        6000,
+        8448,
+        7000,
+        "STRADDLES"
+      ]
+    },
+    {
+      "file": "parcel-volume-interval-threshold-audit.xlsx",
+      "row": 7,
+      "status": "Held threshold claim mismatch",
+      "independent_expected": [
+        6000,
+        8448,
+        7000,
+        "STRADDLES"
+      ]
+    },
+    {
+      "file": "parcel-volume-interval-threshold-audit.xlsx",
+      "row": 8,
+      "status": "Interval claims matched",
+      "independent_expected": [
+        6000,
+        8448,
+        8449,
+        "BELOW"
+      ]
+    },
+    {
+      "file": "parcel-volume-interval-threshold-audit.xlsx",
+      "row": 9,
+      "status": "Interval claims matched",
+      "independent_expected": [
+        6000,
+        8448,
+        6000,
+        "AT_OR_ABOVE"
+      ]
+    },
+    {
+      "file": "parcel-volume-interval-threshold-audit.xlsx",
+      "row": 10,
+      "status": "Interval claims matched",
+      "independent_expected": [
+        6000,
+        8448,
+        8448,
+        "STRADDLES"
+      ]
+    },
+    {
+      "file": "parcel-volume-interval-threshold-audit.xlsx",
+      "row": 11,
+      "status": "Held missing record ID",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "parcel-volume-interval-threshold-audit.xlsx",
+      "row": 12,
+      "status": "Held invalid bounds/claims",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "parcel-volume-interval-threshold-audit.xlsx",
+      "row": 13,
+      "status": "Held observed scope/version/unit mismatch",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "parcel-sorted-snapshot-axis-delta-audit.xlsx",
+      "row": 6,
+      "status": "Snapshot claims matched",
+      "independent_expected": [
+        100,
+        200,
+        300,
+        101,
+        199,
+        302,
+        1,
+        1,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "file": "parcel-sorted-snapshot-axis-delta-audit.xlsx",
+      "row": 7,
+      "status": "Held tolerance exceedance",
+      "independent_expected": [
+        100,
+        200,
+        300,
+        101,
+        199,
+        302,
+        1,
+        1,
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "file": "parcel-sorted-snapshot-axis-delta-audit.xlsx",
+      "row": 8,
+      "status": "Held snapshot claim mismatch",
+      "independent_expected": [
+        100,
+        200,
+        300,
+        101,
+        199,
+        302,
+        1,
+        1,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "file": "parcel-sorted-snapshot-axis-delta-audit.xlsx",
+      "row": 9,
+      "status": "Snapshot claims matched",
+      "independent_expected": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "file": "parcel-sorted-snapshot-axis-delta-audit.xlsx",
+      "row": 10,
+      "status": "Held missing record ID",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "parcel-sorted-snapshot-axis-delta-audit.xlsx",
+      "row": 11,
+      "status": "Held duplicate snapshot alias",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "parcel-sorted-snapshot-axis-delta-audit.xlsx",
+      "row": 12,
+      "status": "Held repeated snapshot evidence",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "parcel-sorted-snapshot-axis-delta-audit.xlsx",
+      "row": 13,
+      "status": "Held observed scope/version/unit mismatch",
+      "independent_expected": "all blank"
+    }
+  ]
+}
