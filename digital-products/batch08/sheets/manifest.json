@@ -1,0 +1,114 @@
+[
+  {
+    "slug": "appointment-attendance-outcome-audit",
+    "title": "Appointment Attendance Outcome Audit",
+    "file": "appointment-attendance-outcome-audit.xlsx",
+    "sample_rows": 10,
+    "ready_rows": 200,
+    "formula_columns": 2,
+    "has_chart": true,
+    "native_google_sheets": false,
+    "metrics": {
+      "Attendance denominator (not cancellations)": 3,
+      "No-show fraction (eligible)": 0.3333333333333333,
+      "Cancelled bookings in period": 1,
+      "Completed booked minutes": 150,
+      "Held input records (exclude review)": 5
+    },
+    "workflow_family": "appointment-attendance-outcome-audit",
+    "demand_reference": "https://www.etsy.com/listing/4514550857/salon-appointment-booking-calendar-excel",
+    "dedup_note": "Treat matching workflows in other formats as format variants, not additional unique families.",
+    "zero_eligible_denominator": "blank/not assessable; verified static formula and logic fixture"
+  },
+  {
+    "slug": "cancelled-slot-waitlist-match",
+    "title": "Cancelled Slot Waitlist Match",
+    "file": "cancelled-slot-waitlist-match.xlsx",
+    "sample_rows": 11,
+    "ready_rows": 200,
+    "formula_columns": 1,
+    "has_chart": true,
+    "native_google_sheets": false,
+    "metrics": {
+      "Candidate/slot pairs reviewed": 11,
+      "Matched facts for review": 1,
+      "Held comparisons": 10
+    },
+    "workflow_family": "cancelled-slot-waitlist-match",
+    "demand_reference": "https://n8n.io/workflows/21340-fill-cancelled-appointment-slots-from-a-google-sheets-waitlist-via-gmail/",
+    "dedup_note": "Treat matching workflows in other formats as format variants, not additional unique families."
+  },
+  {
+    "slug": "appointment-buffer-conflict-check",
+    "title": "Appointment Buffer Conflict Check",
+    "file": "appointment-buffer-conflict-check.xlsx",
+    "sample_rows": 8,
+    "ready_rows": 200,
+    "formula_columns": 5,
+    "has_chart": true,
+    "native_google_sheets": false,
+    "metrics": {
+      "Valid rows with detected overlap": 3,
+      "No overlap among valid rows": 2,
+      "Held invalid rows (unknown conflicts)": 3
+    },
+    "workflow_family": "appointment-buffer-conflict-check",
+    "demand_reference": "https://www.etsy.com/listing/4514550857/salon-appointment-booking-calendar-excel",
+    "dedup_note": "Treat matching workflows in other formats as format variants, not additional unique families."
+  },
+  {
+    "slug": "appointment-reschedule-state-reconcile",
+    "title": "Appointment Reschedule State Reconcile",
+    "file": "appointment-reschedule-state-reconcile.xlsx",
+    "sample_rows": 7,
+    "ready_rows": 200,
+    "formula_columns": 1,
+    "has_chart": true,
+    "native_google_sheets": false,
+    "metrics": {
+      "Pair reviews recorded": 7,
+      "Single active linked pairs": 1,
+      "Held pairs": 6
+    },
+    "workflow_family": "appointment-reschedule-state-reconcile",
+    "demand_reference": "https://creatortree.gumroad.com/l/gmfdd",
+    "dedup_note": "Treat matching workflows in other formats as format variants, not additional unique families."
+  },
+  {
+    "slug": "service-session-credit-reconcile",
+    "title": "Service Session Credit Reconcile",
+    "file": "service-session-credit-reconcile.xlsx",
+    "sample_rows": 11,
+    "ready_rows": 200,
+    "formula_columns": 4,
+    "has_chart": true,
+    "native_google_sheets": false,
+    "metrics": {
+      "Allowances reconciled": 3,
+      "Reconciled completed units": 5,
+      "Reconciled remaining units": 7,
+      "Held input or overage rows": 8
+    },
+    "workflow_family": "service-session-credit-reconcile",
+    "demand_reference": "https://www.etsy.com/listing/4583181195/tutoring-business-tracker-session-log",
+    "dedup_note": "Treat matching workflows in other formats as format variants, not additional unique families."
+  },
+  {
+    "slug": "appointment-confirmation-evidence-gate",
+    "title": "Appointment Confirmation Evidence Gate",
+    "file": "appointment-confirmation-evidence-gate.xlsx",
+    "sample_rows": 8,
+    "ready_rows": 200,
+    "formula_columns": 1,
+    "has_chart": true,
+    "native_google_sheets": false,
+    "metrics": {
+      "Confirmation records reviewed": 8,
+      "Evidence recorded": 1,
+      "Held records": 7
+    },
+    "workflow_family": "appointment-confirmation-evidence-gate",
+    "demand_reference": "https://creatortree.gumroad.com/l/gmfdd",
+    "dedup_note": "Treat matching workflows in other formats as format variants, not additional unique families."
+  }
+]

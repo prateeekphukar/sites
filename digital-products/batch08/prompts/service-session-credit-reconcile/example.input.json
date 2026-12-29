@@ -1,0 +1,55 @@
+{
+  "package": "Fictional Package A, 2027-01, allowance 2 comparable session units, source AL1",
+  "session_rows": [
+    {
+      "ref": "R1",
+      "id": "S1",
+      "package": "A",
+      "status": "completed",
+      "units": 1,
+      "evidence": "Fictional completion C1"
+    },
+    {
+      "ref": "R2",
+      "id": "S2",
+      "package": "A",
+      "status": "completed",
+      "units": 2,
+      "evidence": "Fictional completion C2"
+    },
+    {
+      "ref": "R3",
+      "id": "S3",
+      "package": "A",
+      "status": "pending",
+      "units": 1,
+      "evidence": "Fictional pending P3"
+    },
+    {
+      "ref": "R4",
+      "id": "S4",
+      "package": "A",
+      "status": "voided",
+      "units": 1,
+      "evidence": "Fictional void V4"
+    },
+    {
+      "ref": "R5",
+      "id": "S5",
+      "package": "A",
+      "status": "completed",
+      "units": 1,
+      "evidence": "Conflicting fictional ref C5"
+    },
+    {
+      "ref": "R6",
+      "id": "S5",
+      "package": "A",
+      "status": "pending",
+      "units": 1,
+      "evidence": "Conflicting fictional ref P5"
+    }
+  ],
+  "definitions": "Fictional all completed records with evidence occurred in relevant window; no payment associated; hold unresolved duplicates.",
+  "constraints": "Unit reconciliation only."
+}

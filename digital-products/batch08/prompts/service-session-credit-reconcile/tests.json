@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Allowance missing",
+      "input": "Two completed units but no supplied allowance",
+      "expected": "Remaining and overage null, unknown allowance."
+    },
+    {
+      "case": "Duplicate conflict",
+      "input": "Same ID completed and pending",
+      "expected": "Hold distinct unresolved ID; do not count."
+    },
+    {
+      "case": "Overage",
+      "input": "Allowance 2, verified completed 3",
+      "expected": "Remaining 0 and overage 1 held; do not charge or adjust."
+    }
+  ]
+}

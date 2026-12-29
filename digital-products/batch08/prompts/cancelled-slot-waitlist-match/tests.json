@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Cancellation stale",
+      "input": "Cancelled yesterday but new slot status unknown",
+      "expected": "All held; cancellation alone not current availability."
+    },
+    {
+      "case": "Opted out",
+      "input": "Candidate otherwise fits but clear opt-out",
+      "expected": "Held; no contact."
+    },
+    {
+      "case": "Short overlap",
+      "input": "45-minute slot but candidate available 25 minutes for 30-minute service",
+      "expected": "Availability fails; held."
+    }
+  ]
+}

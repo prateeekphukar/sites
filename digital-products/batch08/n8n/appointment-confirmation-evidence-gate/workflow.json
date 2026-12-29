@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Current slot confirmation evidence gate",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0080000-0000-4000-8000-000000000061",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Use test identifiers and explicit timezone timestamps.\nreturn [{json:{\n  \"asOf\": \"2027-01-15T10:00Z\",\n  \"allowedChannels\": [\n    \"email\",\n    \"app\"\n  ],\n  \"bookings\": [\n    {\n      \"bookingId\": \"B1\",\n      \"slotId\": \"S1\",\n      \"version\": \"V2\",\n      \"state\": \"active\"\n    },\n    {\n      \"bookingId\": \"B2\",\n      \"slotId\": \"S2\",\n      \"version\": \"V3\",\n      \"state\": \"active\"\n    },\n    {\n      \"bookingId\": \"B3\",\n      \"slotId\": \"S3\",\n      \"version\": \"V1\",\n      \"state\": \"cancelled\"\n    },\n    {\n      \"bookingId\": \"B4\",\n      \"slotId\": \"S4\",\n      \"version\": \"V2\",\n      \"state\": \"active\"\n    }\n  ],\n  \"rows\": [\n    {\n      \"confirmationId\": \"C1\",\n      \"bookingId\": \"B1\",\n      \"slotId\": \"S1\",\n      \"version\": \"V2\",\n      \"confirmationRef\": \"SYN-C1\",\n      \"channel\": \"email\",\n      \"recordedAt\": \"2027-01-15T09:00Z\"\n    },\n    {\n      \"confirmationId\": \"C2\",\n      \"bookingId\": \"B2\",\n      \"slotId\": \"OLD\",\n      \"version\": \"V2\",\n      \"confirmationRef\": \"SYN-C2\",\n      \"channel\": \"sms\",\n      \"recordedAt\": \"2027-01-15T09:00Z\"\n    },\n    {\n      \"confirmationId\": \"C3\",\n      \"bookingId\": \"B3\",\n      \"slotId\": \"S3\",\n      \"version\": \"V1\",\n      \"confirmationRef\": \"SYN-C3\",\n      \"channel\": \"app\",\n      \"recordedAt\": \"2027-01-15T09:00Z\"\n    },\n    {\n      \"confirmationId\": \"C4\",\n      \"bookingId\": \"B4\",\n      \"slotId\": \"S4\",\n      \"version\": \"V2\",\n      \"confirmationRef\": \"\",\n      \"channel\": \"app\",\n      \"recordedAt\": \"2027-01-15T12:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0080000-0000-4000-8000-000000000062",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();if(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=input[0].json,rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array, at most 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst text=(v,max=80)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst whole=(v,min=0,max=1000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const base=Date.parse(m[1]+'Z');if(!Number.isFinite(base)||new Date(base).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return base/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return base/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst counts=(list,k)=>{const m=new Map();for(const r of list)if(obj(r)&&text(r[k])){const v=r[k].trim();m.set(v,(m.get(v)||0)+1);}return m;};\nconst ids=(list,max=1000)=>Array.isArray(list)&&list.length>0&&list.length<=max&&list.every(x=>text(x)&&x.trim()===x)&&new Set(list).size===list.length;\nconst asOf=stamp(cfg.asOf);\nif(asOf===null||!ids(cfg.allowedChannels,20)||!Array.isArray(cfg.bookings)||cfg.bookings.length>10000)throw new Error('Specify asOf, distinct allowed channels, and booking records');\nconst map=new Map();\nfor(const b of cfg.bookings){if(!obj(b)||!text(b.bookingId)||b.bookingId!==b.bookingId.trim())throw new Error('Invalid booking record identifier');if(!map.has(b.bookingId))map.set(b.bookingId,[]);map.get(b.bookingId).push(b);}\nconst count=counts(rows,'confirmationId'),results=[];\nfor(const [i,r] of rows.entries()){\n if(!obj(r)){results.push({row:i+1,route:'held',reasons:['not_object']});continue;}\n const id=text(r.confirmationId)?r.confirmationId.trim():null,found=map.get(r.bookingId)||[],reasons=[];\n if(!id)reasons.push('missing_confirmation_id');else if(count.get(id)>1)reasons.push('duplicate_confirmation_id');\n if(found.length!==1)reasons.push('missing_or_ambiguous_booking');\n else{\n  const b=found[0];\n  if(!text(b.slotId)||!text(b.version))reasons.push('invalid_current_booking');\n  if(b.state!=='active')reasons.push('booking_not_active');\n  if(r.slotId!==b.slotId)reasons.push('slot_mismatch');\n  if(r.version!==b.version)reasons.push('version_mismatch');\n }\n if(!text(r.confirmationRef,300))reasons.push('confirmation_reference_missing');\n if(!cfg.allowedChannels.includes(r.channel))reasons.push('channel_not_listed');\n const at=stamp(r.recordedAt);if(at===null||at>asOf)reasons.push('invalid_or_future_recorded_at');\n results.push({row:i+1,confirmationId:id,route:reasons.length?'held':'evidence_record_matches_for_review',reasons});\n}\nreturn [{json:{asOf:cfg.asOf,results,matched:results.filter(r=>r.route==='evidence_record_matches_for_review').length,confirmationsSent:0,appointmentsChanged:0}}];"
+      },
+      "id": "b0080000-0000-4000-8000-000000000063",
+      "name": "Review confirmation records",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review confirmation records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

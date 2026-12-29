@@ -1,0 +1,44 @@
+{
+  "chain_alias": "DEMO-CHAIN",
+  "nodes": [
+    {
+      "appointment_id": "OLD-A",
+      "version": "v2",
+      "slot_id": "S1",
+      "reported_state": "Active",
+      "state_evidence_ref": "R1",
+      "state_check": "conflicting"
+    },
+    {
+      "appointment_id": "NEW-B",
+      "version": "v1",
+      "slot_id": "S2",
+      "reported_state": "Active",
+      "state_evidence_ref": "R2",
+      "state_check": "conflicting"
+    }
+  ],
+  "transitions": [
+    {
+      "old_id": "OLD-A",
+      "new_id": "NEW-B",
+      "transition_ref": "T1",
+      "verification": "pending",
+      "reason": "Requested only; old release and replacement activation not verified."
+    }
+  ],
+  "reported_active_ids": [
+    "OLD-A",
+    "NEW-B"
+  ],
+  "verified_single_active_id": "",
+  "chain_status": "held_duplicate_active",
+  "holds": [
+    "Both records reported active; transition pending, current authority effect not verified."
+  ],
+  "manual_next_steps": [
+    "Verify approved transition proof and exact current source versions; reconcile old release and new activation in authorized workflow.",
+    "Do not cancel, activate, send or change either appointment from this report."
+  ],
+  "appointment_or_message_changed": false
+}

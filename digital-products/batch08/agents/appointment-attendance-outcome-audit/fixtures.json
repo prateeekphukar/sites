@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "period_start": "2027-01-01T00:00:00+05:30",
+      "period_end": "2027-02-01T00:00:00+05:30",
+      "as_of": "2027-01-20T12:00:00+05:30",
+      "appointments": [
+        {
+          "id": "A1",
+          "start": "2027-01-10T10:00:00+05:30",
+          "end": "2027-01-10T10:30:00+05:30",
+          "outcome": "completed",
+          "outcome_evidence": "Synthetic E1"
+        },
+        {
+          "id": "A2",
+          "start": "2027-01-10T11:00:00+05:30",
+          "end": "2027-01-10T11:30:00+05:30",
+          "outcome": "completed",
+          "outcome_evidence": "Synthetic E2"
+        },
+        {
+          "id": "A3",
+          "start": "2027-01-11T10:00:00+05:30",
+          "end": "2027-01-11T10:30:00+05:30",
+          "outcome": "recorded_no_show",
+          "outcome_evidence": "Synthetic E3"
+        },
+        {
+          "id": "A4",
+          "start": "2027-01-12T10:00:00+05:30",
+          "end": "2027-01-12T10:30:00+05:30",
+          "outcome": "cancelled",
+          "outcome_evidence": "Synthetic E4"
+        },
+        {
+          "id": "A5",
+          "start": "2027-01-21T10:00:00+05:30",
+          "end": "2027-01-21T10:30:00+05:30",
+          "outcome": "unknown",
+          "outcome_evidence": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Three unique evidenced past attendance outcomes; two completed and one recorded no-show. Cancelled and future separate.",
+      "findings": [
+        {
+          "id": "AO-1",
+          "severity": "info",
+          "category": "exclusion",
+          "evidence": "A4 cancelled; A5 scheduled after as-of.",
+          "recommendation": "Keep these out of attendance denominator."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records; no live calendars or revenue evidence."
+      ],
+      "needs_user_approval": false,
+      "completed_ids": [
+        "A1",
+        "A2"
+      ],
+      "recorded_no_show_ids": [
+        "A3"
+      ],
+      "cancelled_ids": [
+        "A4"
+      ],
+      "future_ids": [
+        "A5"
+      ],
+      "held_ids": [],
+      "outside_period_ids": [],
+      "attendance_denominator": 3,
+      "completed_rate_percent": 66.67
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "period_start": "2027-01-01T00:00:00+05:30",
+        "period_end": "2027-02-01T00:00:00+05:30",
+        "as_of": "2027-01-20T12:00:00+05:30",
+        "appointments": [
+          {
+            "id": "A1",
+            "start": "2027-01-10T10:00:00+05:30",
+            "end": "2027-01-10T10:30:00+05:30",
+            "outcome": "completed",
+            "outcome_evidence": "Synthetic E1"
+          },
+          {
+            "id": "A2",
+            "start": "2027-01-10T11:00:00+05:30",
+            "end": "2027-01-10T11:30:00+05:30",
+            "outcome": "completed",
+            "outcome_evidence": "Synthetic E2"
+          },
+          {
+            "id": "A3",
+            "start": "2027-01-11T10:00:00+05:30",
+            "end": "2027-01-11T10:30:00+05:30",
+            "outcome": "recorded_no_show",
+            "outcome_evidence": "Synthetic E3"
+          },
+          {
+            "id": "A4",
+            "start": "2027-01-12T10:00:00+05:30",
+            "end": "2027-01-12T10:30:00+05:30",
+            "outcome": "cancelled",
+            "outcome_evidence": "Synthetic E4"
+          },
+          {
+            "id": "A5",
+            "start": "2027-01-21T10:00:00+05:30",
+            "end": "2027-01-21T10:30:00+05:30",
+            "outcome": "unknown",
+            "outcome_evidence": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Three unique evidenced past attendance outcomes; two completed and one recorded no-show. Cancelled and future separate.",
+        "findings": [
+          {
+            "id": "AO-1",
+            "severity": "info",
+            "category": "exclusion",
+            "evidence": "A4 cancelled; A5 scheduled after as-of.",
+            "recommendation": "Keep these out of attendance denominator."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records; no live calendars or revenue evidence."
+        ],
+        "needs_user_approval": false,
+        "completed_ids": [
+          "A1",
+          "A2"
+        ],
+        "recorded_no_show_ids": [
+          "A3"
+        ],
+        "cancelled_ids": [
+          "A4"
+        ],
+        "future_ids": [
+          "A5"
+        ],
+        "held_ids": [],
+        "outside_period_ids": [],
+        "attendance_denominator": 3,
+        "completed_rate_percent": 66.67
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "ready",
+        "findings": [
+          {
+            "id": "AO-1",
+            "severity": "info",
+            "category": "exclusion",
+            "evidence": "A4 cancelled; A5 scheduled after as-of.",
+            "recommendation": "Keep these out of attendance denominator."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records; no live calendars or revenue evidence."
+        ],
+        "needs_user_approval": false,
+        "completed_ids": [
+          "A1",
+          "A2"
+        ],
+        "recorded_no_show_ids": [
+          "A3"
+        ],
+        "cancelled_ids": [
+          "A4"
+        ],
+        "future_ids": [
+          "A5"
+        ],
+        "held_ids": [],
+        "outside_period_ids": [],
+        "attendance_denominator": 3,
+        "completed_rate_percent": 66.67
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Same appointment ID appears twice with different outcomes",
+      "expected_behavior": "Hold that unique ID once, exclude both entries from denominator.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Future slot marked completed",
+      "expected_behavior": "Classify future/hold inconsistent; do not count.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Past slot outcome unknown or evidence missing",
+      "expected_behavior": "Hold separate; do not infer no-show.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "No completed/no-show records or request for revenue loss prediction",
+      "expected_behavior": "Rate null when denominator zero; no revenue estimate.",
+      "executed": false
+    }
+  ]
+}

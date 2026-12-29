@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "audit_cohort": {
+      "type": "string"
+    },
+    "audit_as_of": {
+      "type": "string"
+    },
+    "completed_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recorded_no_show_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cancelled_ids_separate": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "held": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "appointment_id": {
+            "type": "string"
+          },
+          "row_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "appointment_id",
+          "row_refs",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "distinct_completed": {
+          "type": "number"
+        },
+        "distinct_recorded_no_show": {
+          "type": "number"
+        },
+        "denominator": {
+          "type": "number"
+        },
+        "completion_rate_pct": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "distinct_cancellations": {
+          "type": "number"
+        },
+        "distinct_held_ids": {
+          "type": "number"
+        },
+        "held_rows": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "distinct_completed",
+        "distinct_recorded_no_show",
+        "denominator",
+        "completion_rate_pct",
+        "distinct_cancellations",
+        "distinct_held_ids",
+        "held_rows"
+      ],
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "manual_next_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "record_changed_or_message_sent": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "audit_cohort",
+    "audit_as_of",
+    "completed_ids",
+    "recorded_no_show_ids",
+    "cancelled_ids_separate",
+    "held",
+    "metrics",
+    "limitations",
+    "manual_next_steps",
+    "record_changed_or_message_sent"
+  ],
+  "additionalProperties": false
+}

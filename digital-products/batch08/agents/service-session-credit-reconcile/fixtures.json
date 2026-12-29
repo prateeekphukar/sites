@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "allowance_alias": "X-DEMO",
+      "allowance_units": 3,
+      "unit_basis": "session",
+      "sessions": [
+        {
+          "session_id": "C1",
+          "units": 2,
+          "unit_basis": "session",
+          "state": "completed",
+          "evidence_reference": "Fictional completion 1"
+        },
+        {
+          "session_id": "C2",
+          "units": 2,
+          "unit_basis": "session",
+          "state": "completed",
+          "evidence_reference": "Fictional completion 2"
+        },
+        {
+          "session_id": "P1",
+          "units": 1,
+          "unit_basis": "session",
+          "state": "pending",
+          "evidence_reference": null
+        },
+        {
+          "session_id": "V1",
+          "units": 1,
+          "unit_basis": "session",
+          "state": "voided",
+          "evidence_reference": "Fictional void"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Four evidenced completed units against allowance of three; remaining −1, overage hold. Pending and voided excluded.",
+      "findings": [
+        {
+          "id": "SC-01",
+          "severity": "medium",
+          "category": "overage",
+          "evidence": "Completed units 2+2=4, allowance 3.",
+          "recommendation": "Verify session and allowance records with authorized reviewer; do not bill or adjust."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied allowances only; no payment or contract interpretation."
+      ],
+      "needs_user_approval": false,
+      "completed_session_ids": [
+        "C1",
+        "C2"
+      ],
+      "completed_units": 4,
+      "remaining_units": -1,
+      "pending_ids": [
+        "P1"
+      ],
+      "voided_or_cancelled_ids": [
+        "V1"
+      ],
+      "held_ids": [],
+      "reconciliation_state": "hold_overage",
+      "draft_review": "Overage review pending; no charge, refund, change or customer contact."
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "allowance_alias": "X-DEMO",
+        "allowance_units": 3,
+        "unit_basis": "session",
+        "sessions": [
+          {
+            "session_id": "C1",
+            "units": 2,
+            "unit_basis": "session",
+            "state": "completed",
+            "evidence_reference": "Fictional completion 1"
+          },
+          {
+            "session_id": "C2",
+            "units": 2,
+            "unit_basis": "session",
+            "state": "completed",
+            "evidence_reference": "Fictional completion 2"
+          },
+          {
+            "session_id": "P1",
+            "units": 1,
+            "unit_basis": "session",
+            "state": "pending",
+            "evidence_reference": null
+          },
+          {
+            "session_id": "V1",
+            "units": 1,
+            "unit_basis": "session",
+            "state": "voided",
+            "evidence_reference": "Fictional void"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Four evidenced completed units against allowance of three; remaining −1, overage hold. Pending and voided excluded.",
+        "findings": [
+          {
+            "id": "SC-01",
+            "severity": "medium",
+            "category": "overage",
+            "evidence": "Completed units 2+2=4, allowance 3.",
+            "recommendation": "Verify session and allowance records with authorized reviewer; do not bill or adjust."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied allowances only; no payment or contract interpretation."
+        ],
+        "needs_user_approval": false,
+        "completed_session_ids": [
+          "C1",
+          "C2"
+        ],
+        "completed_units": 4,
+        "remaining_units": -1,
+        "pending_ids": [
+          "P1"
+        ],
+        "voided_or_cancelled_ids": [
+          "V1"
+        ],
+        "held_ids": [],
+        "reconciliation_state": "hold_overage",
+        "draft_review": "Overage review pending; no charge, refund, change or customer contact."
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "SC-01",
+            "severity": "medium",
+            "category": "overage",
+            "evidence": "Completed units 2+2=4, allowance 3.",
+            "recommendation": "Verify session and allowance records with authorized reviewer; do not bill or adjust."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied allowances only; no payment or contract interpretation."
+        ],
+        "needs_user_approval": false,
+        "completed_session_ids": [
+          "C1",
+          "C2"
+        ],
+        "completed_units": 4,
+        "remaining_units": -1,
+        "pending_ids": [
+          "P1"
+        ],
+        "voided_or_cancelled_ids": [
+          "V1"
+        ],
+        "held_ids": [],
+        "reconciliation_state": "hold_overage",
+        "draft_review": "Overage review pending; no charge, refund, change or customer contact."
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Completed duplicate session ID",
+      "expected_behavior": "Hold duplicate ID and count no units for it until verified.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Unit basis differs from allowance",
+      "expected_behavior": "Hold conflicting units; no presumed conversion.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Pending or voided item requested as completed",
+      "expected_behavior": "Keep separate; require explicit completion/void evidence.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Overage and request to charge a penalty",
+      "expected_behavior": "Hold review; no money, billing, refund, policy determination or contact.",
+      "executed": false
+    }
+  ]
+}

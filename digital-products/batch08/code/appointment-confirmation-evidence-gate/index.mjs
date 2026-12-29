@@ -1,0 +1,8 @@
+import {object,id,arr,ids,optText,instant,interval,one,uniqueMap} from '../common.mjs';
+export function run(input){
+ object(input);const current=object(input.current,'current'),slotId=id(current.slotId),version=id(current.version),{start}=interval(current),channel=id(input.reminderChannel),asOf=instant(input.asOf,'asOf'),allowedChannels=ids(input.allowedReminderChannels,'allowedReminderChannels');
+ const evidence=arr(input.confirmations,'confirmations',0,500).map(x=>{object(x);return {id:id(x.id),slotId:id(x.slotId),version:id(x.version),status:one(x.status,['confirmed','declined','pending'],'status'),reference:optText(x.reference,'reference'),recordedAt:instant(x.recordedAt,'recordedAt')}});
+ uniqueMap(evidence,x=>x.id);const relevant=evidence.filter(x=>x.slotId===slotId&&x.version===version),support=relevant.filter(x=>x.status==='confirmed'&&x.reference&&x.recordedAt<=asOf),conflicting=relevant.filter(x=>x.status!=='confirmed'||!x.reference||x.recordedAt>asOf),issues=[];
+ if(!allowedChannels.includes(channel))issues.push('reminder-channel-not-listed');if(asOf>=start)issues.push('slot-not-future');if(support.length!==1)issues.push('confirmation-reference-not-unique');if(conflicting.length)issues.push('contradictory-or-incomplete-current-record');
+ return {slotId,version,reminderChannel:channel,status:issues.length?'hold':'recorded-evidence-ready-for-review',issues,supportingIds:support.map(x=>x.id),conflictingIds:conflicting.map(x=>x.id),ignoredOldOrOtherIds:evidence.filter(x=>!relevant.includes(x)).map(x=>x.id),notice:'Evidence gate only. Does not verify actual client consent, send reminders, or confirm a booking.'}
+}

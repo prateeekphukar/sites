@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "package_alias": {
+      "type": "string"
+    },
+    "allowance_units": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "allowance_evidence": {
+      "type": "string"
+    },
+    "counted_completed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "units": {
+            "type": "number"
+          },
+          "evidence_ref": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "units",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pending_held_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "voided_ids_separate": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolved_id_holds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string"
+          },
+          "row_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "row_refs",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verified_completed_units": {
+      "type": "number"
+    },
+    "reported_remaining_units": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "over_allowance_units_held": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "ready_for_manual_review",
+        "partial_hold",
+        "over_allowance_hold",
+        "unknown_allowance"
+      ]
+    },
+    "manual_next_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "balance_or_account_changed": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "package_alias",
+    "allowance_units",
+    "allowance_evidence",
+    "counted_completed",
+    "pending_held_ids",
+    "voided_ids_separate",
+    "unresolved_id_holds",
+    "verified_completed_units",
+    "reported_remaining_units",
+    "over_allowance_units_held",
+    "review_status",
+    "manual_next_steps",
+    "balance_or_account_changed"
+  ],
+  "additionalProperties": false
+}

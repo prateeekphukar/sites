@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Appointment Reschedule State Reconciler Input",
+  "type": "object",
+  "properties": {
+    "chain_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "old_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "old_expected_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "new_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "new_expected_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "link_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confirmation": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "confirmed",
+            "pending",
+            "unknown"
+          ]
+        },
+        "appointment_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "appointment_id",
+        "version",
+        "evidence_reference"
+      ],
+      "additionalProperties": false
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "appointment_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "active",
+              "inactive",
+              "replaced",
+              "pending",
+              "unknown"
+            ]
+          },
+          "current": {
+            "enum": [
+              "yes",
+              "no",
+              "unknown"
+            ]
+          },
+          "evidence_reference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "appointment_id",
+          "version",
+          "state",
+          "current",
+          "evidence_reference"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "chain_id",
+    "old_id",
+    "old_expected_version",
+    "new_id",
+    "new_expected_version",
+    "link_reference",
+    "confirmation",
+    "records"
+  ],
+  "additionalProperties": false
+}

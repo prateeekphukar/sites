@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Recorded service session credit reconciliation",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0080000-0000-4000-8000-000000000051",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Use test identifiers and explicit timezone timestamps.\nreturn [{json:{\n  \"packages\": [\n    {\n      \"packageId\": \"PK1\",\n      \"service\": \"tutoring\",\n      \"allowanceUnits\": 5\n    },\n    {\n      \"packageId\": \"PK2\",\n      \"service\": \"salon\",\n      \"allowanceUnits\": 2\n    },\n    {\n      \"packageId\": \"PK3\",\n      \"service\": \"tutoring\",\n      \"allowanceUnits\": 4\n    }\n  ],\n  \"rows\": [\n    {\n      \"sessionId\": \"S1\",\n      \"packageId\": \"PK1\",\n      \"service\": \"tutoring\",\n      \"status\": \"completed\",\n      \"units\": 2,\n      \"evidenceRef\": \"SYN-1\"\n    },\n    {\n      \"sessionId\": \"S2\",\n      \"packageId\": \"PK1\",\n      \"service\": \"tutoring\",\n      \"status\": \"completed\",\n      \"units\": 1,\n      \"evidenceRef\": \"SYN-2\"\n    },\n    {\n      \"sessionId\": \"S3\",\n      \"packageId\": \"PK1\",\n      \"service\": \"tutoring\",\n      \"status\": \"pending\",\n      \"units\": 1\n    },\n    {\n      \"sessionId\": \"S4\",\n      \"packageId\": \"PK1\",\n      \"service\": \"tutoring\",\n      \"status\": \"voided\",\n      \"units\": 1\n    },\n    {\n      \"sessionId\": \"S5\",\n      \"packageId\": \"PK2\",\n      \"service\": \"salon\",\n      \"status\": \"completed\",\n      \"units\": 3,\n      \"evidenceRef\": \"SYN-5\"\n    },\n    {\n      \"sessionId\": \"S6\",\n      \"packageId\": \"PK3\",\n      \"service\": \"tutoring\",\n      \"status\": \"completed\",\n      \"units\": 2,\n      \"evidenceRef\": \"\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0080000-0000-4000-8000-000000000052",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();if(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=input[0].json,rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array, at most 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst text=(v,max=80)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst whole=(v,min=0,max=1000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const base=Date.parse(m[1]+'Z');if(!Number.isFinite(base)||new Date(base).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return base/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return base/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst counts=(list,k)=>{const m=new Map();for(const r of list)if(obj(r)&&text(r[k])){const v=r[k].trim();m.set(v,(m.get(v)||0)+1);}return m;};\nconst ids=(list,max=1000)=>Array.isArray(list)&&list.length>0&&list.length<=max&&list.every(x=>text(x)&&x.trim()===x)&&new Set(list).size===list.length;\nif(!Array.isArray(cfg.packages)||!cfg.packages.length||cfg.packages.length>10000)throw new Error('Provide package allowance records');\nconst packages=new Map();\nfor(const p of cfg.packages){if(!obj(p)||!text(p.packageId)||packages.has(p.packageId)||!text(p.service)||!whole(p.allowanceUnits))throw new Error('Malformed/duplicate package');packages.set(p.packageId,{...p,completedUnits:0,pendingRows:0,voidedRows:0,heldRows:0});}\nconst count=counts(rows,'sessionId'),held=[];\nfor(const [i,r] of rows.entries()){\n if(!obj(r)){held.push({row:i+1,reasons:['not_object']});continue;}\n const reasons=[],id=text(r.sessionId)?r.sessionId.trim():null,p=packages.get(r.packageId);\n if(!id)reasons.push('missing_session_id');else if(count.get(id)>1)reasons.push('duplicate_session_id');\n if(!p)reasons.push('unknown_package');else if(r.service!==p.service)reasons.push('service_mismatch');\n if(!['completed','pending','voided'].includes(r.status)||!whole(r.units,1))reasons.push('invalid_status_or_units');\n if(r.status==='completed'&&!text(r.evidenceRef,300))reasons.push('completed_evidence_missing');\n if(reasons.length){held.push({row:i+1,reasons});if(p)p.heldRows++;continue;}\n if(r.status==='completed')p.completedUnits+=r.units;\n else if(r.status==='pending')p.pendingRows++;\n else p.voidedRows++;\n}\nconst rollup=Array.from(packages.values()).map(p=>({packageId:p.packageId,service:p.service,allowanceUnits:p.allowanceUnits,completedUnits:p.completedUnits,pendingRows:p.pendingRows,voidedRows:p.voidedRows,heldRows:p.heldRows,remainingBasedOnValidRecords:p.allowanceUnits-p.completedUnits,route:p.heldRows?'incomplete_hold':p.completedUnits>p.allowanceUnits?'overage_hold':'review_recorded_balance'}));\nreturn [{json:{rollup,held,creditsChanged:0,paymentsInitiated:0}}];"
+      },
+      "id": "b0080000-0000-4000-8000-000000000053",
+      "name": "Review allowance and usage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review allowance and usage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

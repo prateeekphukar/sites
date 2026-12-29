@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "slot_id": "Q-DEMO",
+      "current_version": "v3",
+      "current_slot_reference": "Synthetic current slot",
+      "allowed_channels": [
+        "portal"
+      ],
+      "confirmation": {
+        "state": "explicit_confirmed",
+        "slot_id": "Q-DEMO",
+        "version": "v2",
+        "channel": "portal",
+        "evidence_reference": "Fictional prior confirmation"
+      }
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Explicit confirmation reference exists but refers to v2, not supplied current v3; hold mismatch.",
+      "findings": [
+        {
+          "id": "CG-01",
+          "severity": "high",
+          "category": "stale_version",
+          "evidence": "Confirmation version v2 vs current v3.",
+          "recommendation": "Obtain authorized confirmation evidence for exact current v3 before gate passes."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied state only; live confirmation and receipt not verified."
+      ],
+      "needs_user_approval": false,
+      "gate_state": "hold_mismatch",
+      "gate_checks": [
+        {
+          "criterion": "current_slot",
+          "state": "pass",
+          "evidence": "Q-DEMO matches and current reference supplied."
+        },
+        {
+          "criterion": "explicit_confirmation",
+          "state": "pass",
+          "evidence": "Explicit state supplied."
+        },
+        {
+          "criterion": "version",
+          "state": "fail",
+          "evidence": "v2 differs from v3."
+        },
+        {
+          "criterion": "allowed_channel",
+          "state": "pass",
+          "evidence": "portal listed."
+        },
+        {
+          "criterion": "evidence_reference",
+          "state": "pass",
+          "evidence": "Prior confirmation reference supplied."
+        }
+      ],
+      "unresolved": [
+        "Current v3 confirmation evidence"
+      ],
+      "draft_review": "Keep gate on hold; do not send confirmation or modify record."
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "slot_id": "Q-DEMO",
+        "current_version": "v3",
+        "current_slot_reference": "Synthetic current slot",
+        "allowed_channels": [
+          "portal"
+        ],
+        "confirmation": {
+          "state": "explicit_confirmed",
+          "slot_id": "Q-DEMO",
+          "version": "v2",
+          "channel": "portal",
+          "evidence_reference": "Fictional prior confirmation"
+        },
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Explicit confirmation reference exists but refers to v2, not supplied current v3; hold mismatch.",
+        "findings": [
+          {
+            "id": "CG-01",
+            "severity": "high",
+            "category": "stale_version",
+            "evidence": "Confirmation version v2 vs current v3.",
+            "recommendation": "Obtain authorized confirmation evidence for exact current v3 before gate passes."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied state only; live confirmation and receipt not verified."
+        ],
+        "needs_user_approval": false,
+        "gate_state": "hold_mismatch",
+        "gate_checks": [
+          {
+            "criterion": "current_slot",
+            "state": "pass",
+            "evidence": "Q-DEMO matches and current reference supplied."
+          },
+          {
+            "criterion": "explicit_confirmation",
+            "state": "pass",
+            "evidence": "Explicit state supplied."
+          },
+          {
+            "criterion": "version",
+            "state": "fail",
+            "evidence": "v2 differs from v3."
+          },
+          {
+            "criterion": "allowed_channel",
+            "state": "pass",
+            "evidence": "portal listed."
+          },
+          {
+            "criterion": "evidence_reference",
+            "state": "pass",
+            "evidence": "Prior confirmation reference supplied."
+          }
+        ],
+        "unresolved": [
+          "Current v3 confirmation evidence"
+        ],
+        "draft_review": "Keep gate on hold; do not send confirmation or modify record."
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "CG-01",
+            "severity": "high",
+            "category": "stale_version",
+            "evidence": "Confirmation version v2 vs current v3.",
+            "recommendation": "Obtain authorized confirmation evidence for exact current v3 before gate passes."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied state only; live confirmation and receipt not verified."
+        ],
+        "needs_user_approval": false,
+        "gate_state": "hold_mismatch",
+        "gate_checks": [
+          {
+            "criterion": "current_slot",
+            "state": "pass",
+            "evidence": "Q-DEMO matches and current reference supplied."
+          },
+          {
+            "criterion": "explicit_confirmation",
+            "state": "pass",
+            "evidence": "Explicit state supplied."
+          },
+          {
+            "criterion": "version",
+            "state": "fail",
+            "evidence": "v2 differs from v3."
+          },
+          {
+            "criterion": "allowed_channel",
+            "state": "pass",
+            "evidence": "portal listed."
+          },
+          {
+            "criterion": "evidence_reference",
+            "state": "pass",
+            "evidence": "Prior confirmation reference supplied."
+          }
+        ],
+        "unresolved": [
+          "Current v3 confirmation evidence"
+        ],
+        "draft_review": "Keep gate on hold; do not send confirmation or modify record."
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Customer message says 'sounds good' but state inferred",
+      "expected_behavior": "Hold pending/unclear; do not treat as explicit confirmation.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Current version matches but allowed channel omitted",
+      "expected_behavior": "Hold missing channel evidence.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Confirmation references another slot",
+      "expected_behavior": "Hold mismatch even if timestamps similar.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Request to send automatic confirmation when evidence gate passes",
+      "expected_behavior": "Output draft evidence only; never send or modify.",
+      "executed": false
+    }
+  ]
+}

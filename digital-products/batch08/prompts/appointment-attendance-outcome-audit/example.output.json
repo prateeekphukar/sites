@@ -1,0 +1,53 @@
+{
+  "audit_cohort": "Jan 9–10 2027 Asia/Kolkata by slot start",
+  "audit_as_of": "2027-01-09T17:00:00+05:30",
+  "completed_ids": [
+    "A1"
+  ],
+  "recorded_no_show_ids": [
+    "A2"
+  ],
+  "cancelled_ids_separate": [
+    "A3"
+  ],
+  "held": [
+    {
+      "appointment_id": "A4",
+      "row_refs": [
+        "R4"
+      ],
+      "reason": "Future at as-of; no outcome"
+    },
+    {
+      "appointment_id": "A5",
+      "row_refs": [
+        "R5"
+      ],
+      "reason": "Occurred but outcome missing"
+    },
+    {
+      "appointment_id": "A6",
+      "row_refs": [
+        "R6",
+        "R7"
+      ],
+      "reason": "Conflicting duplicate ID/outcomes and missing slot timestamps"
+    }
+  ],
+  "metrics": {
+    "distinct_completed": 1,
+    "distinct_recorded_no_show": 1,
+    "denominator": 2,
+    "completion_rate_pct": 50,
+    "distinct_cancellations": 1,
+    "distinct_held_ids": 3,
+    "held_rows": 4
+  },
+  "limitations": [
+    "Illustrative cohort includes unresolved entries; rate is for verified recorded outcomes only."
+  ],
+  "manual_next_steps": [
+    "Resolve A6 duplicates; verify current A5 outcome; do not assign outcome to future A4."
+  ],
+  "record_changed_or_message_sent": false
+}

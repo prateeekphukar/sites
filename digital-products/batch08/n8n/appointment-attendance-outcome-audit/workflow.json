@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Appointment attendance outcome audit",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0080000-0000-4000-8000-000000000011",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Use test identifiers and explicit timezone timestamps.\nreturn [{json:{\n  \"asOf\": \"2027-01-15T16:00Z\",\n  \"rows\": [\n    {\n      \"bookingId\": \"B1\",\n      \"start\": \"2027-01-15T09:00Z\",\n      \"end\": \"2027-01-15T10:00Z\",\n      \"outcome\": \"completed\",\n      \"actualStart\": \"2027-01-15T09:05Z\",\n      \"actualEnd\": \"2027-01-15T09:55Z\"\n    },\n    {\n      \"bookingId\": \"B2\",\n      \"start\": \"2027-01-15T10:00Z\",\n      \"end\": \"2027-01-15T10:30Z\",\n      \"outcome\": \"no_show\"\n    },\n    {\n      \"bookingId\": \"B3\",\n      \"start\": \"2027-01-15T11:00Z\",\n      \"end\": \"2027-01-15T12:00Z\",\n      \"outcome\": \"cancelled\"\n    },\n    {\n      \"bookingId\": \"B4\",\n      \"start\": \"2027-01-16T09:00Z\",\n      \"end\": \"2027-01-16T10:00Z\",\n      \"outcome\": \"no_show\"\n    },\n    {\n      \"bookingId\": \"B5\",\n      \"start\": \"2027-01-15T12:00Z\",\n      \"end\": \"2027-01-15T13:00Z\",\n      \"outcome\": \"completed\",\n      \"actualStart\": \"2027-01-15T12:00Z\",\n      \"actualEnd\": \"2027-01-15T13:10Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0080000-0000-4000-8000-000000000012",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();if(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=input[0].json,rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array, at most 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst text=(v,max=80)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst whole=(v,min=0,max=1000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const base=Date.parse(m[1]+'Z');if(!Number.isFinite(base)||new Date(base).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return base/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return base/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst counts=(list,k)=>{const m=new Map();for(const r of list)if(obj(r)&&text(r[k])){const v=r[k].trim();m.set(v,(m.get(v)||0)+1);}return m;};\nconst ids=(list,max=1000)=>Array.isArray(list)&&list.length>0&&list.length<=max&&list.every(x=>text(x)&&x.trim()===x)&&new Set(list).size===list.length;\nconst asOf=stamp(cfg.asOf);if(asOf===null)throw new Error('Provide valid asOf timestamp');\nconst count=counts(rows,'bookingId'),held=[],outcomes=[],totals={completed:0,no_show:0,cancelled:0,actualMinutes:0};\nfor(const [i,r] of rows.entries()){\n if(!obj(r)){held.push({row:i+1,reasons:['not_object']});continue;}\n const id=text(r.bookingId)?r.bookingId.trim():null,start=stamp(r.start),end=stamp(r.end),reasons=[];\n if(!id)reasons.push('missing_booking_id');else if(count.get(id)>1)reasons.push('duplicate_booking_id');\n if(start===null||end===null||end<=start||end>asOf)reasons.push('invalid_or_nonpast_interval');\n if(!['completed','no_show','cancelled'].includes(r.outcome))reasons.push('unrecognized_outcome');\n let duration=null;\n if(r.outcome==='completed'){\n  const s=stamp(r.actualStart),e=stamp(r.actualEnd);\n  if(s===null||e===null||e<=s||e>asOf)reasons.push('missing_or_invalid_actual_interval');else duration=e-s;\n }else if(r.actualStart!=null||r.actualEnd!=null)reasons.push('actual_interval_conflicts_with_outcome');\n if(reasons.length){held.push({row:i+1,reasons});continue;}\n totals[r.outcome]++;if(duration!==null)totals.actualMinutes+=duration;\n outcomes.push({bookingId:id,outcome:r.outcome,actualMinutes:duration});\n}\nconst denom=totals.completed+totals.no_show;\nreturn [{json:{asOf:cfg.asOf,outcomes,held,totals,attendanceDenominator:denom,noShowPercent:denom?Math.round(totals.no_show/denom*10000)/100:null,averageCompletedMinutes:totals.completed?Math.round(totals.actualMinutes/totals.completed*100)/100:null,revenueInferred:false}}];"
+      },
+      "id": "b0080000-0000-4000-8000-000000000013",
+      "name": "Audit recorded attendance",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Audit recorded attendance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

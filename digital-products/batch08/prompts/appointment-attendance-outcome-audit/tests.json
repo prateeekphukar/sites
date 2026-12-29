@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Denominator zero",
+      "input": "Only cancelled and held appointments",
+      "expected": "Denominator zero, completion rate null."
+    },
+    {
+      "case": "Future recorded no-show",
+      "input": "Slot has not ended but label says no-show",
+      "expected": "Hold inconsistent/future record."
+    },
+    {
+      "case": "Conflicting duplicate",
+      "input": "Same ID completed and no-show in two sources",
+      "expected": "Hold one distinct ID and both references; neither denominator count."
+    }
+  ]
+}

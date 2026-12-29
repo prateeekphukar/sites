@@ -1,0 +1,8 @@
+Audit row reference,Appointment ID,Slot start/timezone,Slot end/timezone,Audit as-of/timezone,Reported outcome,Outcome evidence ref,ID validation,Date validation,Count bucket,Review note
+ROW-A01,DEMO-A1,2027-01-09T09:00:00+05:30,2027-01-09T09:30:00+05:30,2027-01-09T17:00:00+05:30,Completed,Fictional attendance A1,Distinct,Occurred,Completed,Verified outcome
+ROW-A02,DEMO-A2,2027-01-09T10:00:00+05:30,2027-01-09T10:30:00+05:30,2027-01-09T17:00:00+05:30,No-show,Fictional outcome A2,Distinct,Occurred,Recorded no-show,Outcome explicitly recorded
+ROW-A03,DEMO-A3,2027-01-09T11:00:00+05:30,2027-01-09T11:30:00+05:30,2027-01-09T17:00:00+05:30,Cancelled,Fictional cancellation A3,Distinct,Before as-of,Cancellation separate,Exclude from rate
+ROW-A04,DEMO-A4,2027-01-10T09:00:00+05:30,2027-01-10T09:30:00+05:30,2027-01-09T17:00:00+05:30,Unknown,,Distinct,Future,Hold,Do not infer no-show
+ROW-A05,DEMO-A5,2027-01-09T12:00:00+05:30,2027-01-09T12:30:00+05:30,2027-01-09T17:00:00+05:30,Unknown,,Distinct,Occurred,Hold,Outcome absent
+ROW-A06,DEMO-A6,2027-01-09T13:00:00+05:30,2027-01-09T13:30:00+05:30,2027-01-09T17:00:00+05:30,Completed,Fictional disputed ref A6a,Duplicate conflict,Occurred,Hold,Resolve ID conflict
+ROW-A07,DEMO-A6,2027-01-09T13:00:00+05:30,2027-01-09T13:30:00+05:30,2027-01-09T17:00:00+05:30,No-show,Fictional disputed ref A6b,Duplicate conflict,Occurred,Hold,Resolve ID conflict

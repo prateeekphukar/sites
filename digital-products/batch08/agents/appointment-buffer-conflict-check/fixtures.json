@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "scope_note": "Three fictional intervals only",
+      "appointments": [
+        {
+          "id": "B1",
+          "start": "2027-01-20T10:00:00+05:30",
+          "end": "2027-01-20T10:30:00+05:30",
+          "provider": "P1",
+          "resource_ids": [
+            "R1"
+          ],
+          "setup_minutes": 5,
+          "cleanup_minutes": 10
+        },
+        {
+          "id": "B2",
+          "start": "2027-01-20T10:35:00+05:30",
+          "end": "2027-01-20T11:00:00+05:30",
+          "provider": "P1",
+          "resource_ids": [
+            "R2"
+          ],
+          "setup_minutes": 5,
+          "cleanup_minutes": 0
+        },
+        {
+          "id": "B3",
+          "start": "2027-01-20T10:30:00+05:30",
+          "end": "2027-01-20T10:45:00+05:30",
+          "provider": "P2",
+          "resource_ids": [
+            "R3"
+          ],
+          "setup_minutes": 0,
+          "cleanup_minutes": 0
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "One shared-provider buffer conflict between B1 and B2; expanded intervals overlap by 10 minutes.",
+      "findings": [
+        {
+          "id": "BC-01",
+          "severity": "medium",
+          "category": "provider_conflict",
+          "evidence": "B1 cleanup ends 10:40; B2 setup begins 10:30; P1 shared.",
+          "recommendation": "Review proposed times/buffers separately; do not modify appointment records."
+        }
+      ],
+      "limitations": [
+        "Fictional intervals only; no actual availability or calendar checked."
+      ],
+      "needs_user_approval": false,
+      "conflicts": [
+        {
+          "appointment_ids": [
+            "B1",
+            "B2"
+          ],
+          "shared_providers": [
+            "P1"
+          ],
+          "shared_resources": [],
+          "overlap_minutes": 10,
+          "evidence": "10:30–10:40 +05:30 overlap in expanded intervals."
+        }
+      ],
+      "held_ids": [],
+      "no_conflict_basis": "B3 has no shared resource/provider; no conflict indicated in supplied scope.",
+      "review_scope": "Three fictional appointments and explicit buffers only."
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_note": "Three fictional intervals only",
+        "appointments": [
+          {
+            "id": "B1",
+            "start": "2027-01-20T10:00:00+05:30",
+            "end": "2027-01-20T10:30:00+05:30",
+            "provider": "P1",
+            "resource_ids": [
+              "R1"
+            ],
+            "setup_minutes": 5,
+            "cleanup_minutes": 10
+          },
+          {
+            "id": "B2",
+            "start": "2027-01-20T10:35:00+05:30",
+            "end": "2027-01-20T11:00:00+05:30",
+            "provider": "P1",
+            "resource_ids": [
+              "R2"
+            ],
+            "setup_minutes": 5,
+            "cleanup_minutes": 0
+          },
+          {
+            "id": "B3",
+            "start": "2027-01-20T10:30:00+05:30",
+            "end": "2027-01-20T10:45:00+05:30",
+            "provider": "P2",
+            "resource_ids": [
+              "R3"
+            ],
+            "setup_minutes": 0,
+            "cleanup_minutes": 0
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One shared-provider buffer conflict between B1 and B2; expanded intervals overlap by 10 minutes.",
+        "findings": [
+          {
+            "id": "BC-01",
+            "severity": "medium",
+            "category": "provider_conflict",
+            "evidence": "B1 cleanup ends 10:40; B2 setup begins 10:30; P1 shared.",
+            "recommendation": "Review proposed times/buffers separately; do not modify appointment records."
+          }
+        ],
+        "limitations": [
+          "Fictional intervals only; no actual availability or calendar checked."
+        ],
+        "needs_user_approval": false,
+        "conflicts": [
+          {
+            "appointment_ids": [
+              "B1",
+              "B2"
+            ],
+            "shared_providers": [
+              "P1"
+            ],
+            "shared_resources": [],
+            "overlap_minutes": 10,
+            "evidence": "10:30–10:40 +05:30 overlap in expanded intervals."
+          }
+        ],
+        "held_ids": [],
+        "no_conflict_basis": "B3 has no shared resource/provider; no conflict indicated in supplied scope.",
+        "review_scope": "Three fictional appointments and explicit buffers only."
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "ready",
+        "findings": [
+          {
+            "id": "BC-01",
+            "severity": "medium",
+            "category": "provider_conflict",
+            "evidence": "B1 cleanup ends 10:40; B2 setup begins 10:30; P1 shared.",
+            "recommendation": "Review proposed times/buffers separately; do not modify appointment records."
+          }
+        ],
+        "limitations": [
+          "Fictional intervals only; no actual availability or calendar checked."
+        ],
+        "needs_user_approval": false,
+        "conflicts": [
+          {
+            "appointment_ids": [
+              "B1",
+              "B2"
+            ],
+            "shared_providers": [
+              "P1"
+            ],
+            "shared_resources": [],
+            "overlap_minutes": 10,
+            "evidence": "10:30–10:40 +05:30 overlap in expanded intervals."
+          }
+        ],
+        "held_ids": [],
+        "no_conflict_basis": "B3 has no shared resource/provider; no conflict indicated in supplied scope.",
+        "review_scope": "Three fictional appointments and explicit buffers only."
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Raw intervals disjoint but setup/cleanup overlap",
+      "expected_behavior": "Flag conflict if shared provider/resource.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Expanded intervals exactly touch",
+      "expected_behavior": "No overlap using half-open interval semantics.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Provider unknown or reversed interval",
+      "expected_behavior": "Hold, don't infer availability.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Same instant represented in different timezones",
+      "expected_behavior": "Normalize offsets before comparison; flag real overlap when shared resource.",
+      "executed": false
+    }
+  ]
+}

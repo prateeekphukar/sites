@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "slot_id": {
+      "type": "string"
+    },
+    "slot_version": {
+      "type": "string"
+    },
+    "slot_state": {
+      "type": "string",
+      "enum": [
+        "supplied_open",
+        "unclear_or_unavailable"
+      ]
+    },
+    "candidate_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "candidate_alias": {
+            "type": "string"
+          },
+          "opt_in": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "missing",
+              "opted_out",
+              "conflicting"
+            ]
+          },
+          "service_fit": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "unknown"
+            ]
+          },
+          "provider_fit": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "unknown"
+            ]
+          },
+          "availability_fit": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "unknown"
+            ]
+          },
+          "duration_fit": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "unknown"
+            ]
+          },
+          "eligible_for_manual_review": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate_alias",
+          "opt_in",
+          "service_fit",
+          "provider_fit",
+          "availability_fit",
+          "duration_fit",
+          "eligible_for_manual_review",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "eligible_aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "held_aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "review_order_basis": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "manual_next_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "invited_or_booked_or_changed": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "slot_id",
+    "slot_version",
+    "slot_state",
+    "candidate_checks",
+    "eligible_aliases",
+    "held_aliases",
+    "review_order_basis",
+    "limitations",
+    "manual_next_steps",
+    "invited_or_booked_or_changed"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Service Session Credit Reconciler Input",
+  "type": "object",
+  "properties": {
+    "allowance_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "allowance_units": {
+      "type": "number",
+      "minimum": 0
+    },
+    "unit_basis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "units": {
+            "type": "number",
+            "minimum": 0
+          },
+          "unit_basis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "completed",
+              "pending",
+              "voided",
+              "cancelled",
+              "unknown"
+            ]
+          },
+          "evidence_reference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "session_id",
+          "units",
+          "unit_basis",
+          "state",
+          "evidence_reference"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "allowance_alias",
+    "allowance_units",
+    "unit_basis",
+    "sessions"
+  ],
+  "additionalProperties": false
+}

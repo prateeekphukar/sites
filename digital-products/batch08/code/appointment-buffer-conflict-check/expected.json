@@ -1,0 +1,47 @@
+{
+  "status": "recorded-conflicts",
+  "conflicts": [
+    {
+      "ids": [
+        "A",
+        "B"
+      ],
+      "sharedProviders": [],
+      "sharedResources": [
+        "CHAIR1"
+      ],
+      "kind": "buffer-overlap",
+      "overlapSeconds": 600
+    },
+    {
+      "ids": [
+        "A",
+        "C"
+      ],
+      "sharedProviders": [
+        "P1"
+      ],
+      "sharedResources": [],
+      "kind": "buffer-overlap",
+      "overlapSeconds": 600
+    }
+  ],
+  "intervals": [
+    {
+      "id": "A",
+      "setupStartUTC": "2027-01-05T03:20:00.000Z",
+      "cleanupEndUTC": "2027-01-05T04:45:00.000Z"
+    },
+    {
+      "id": "B",
+      "setupStartUTC": "2027-01-05T04:35:00.000Z",
+      "cleanupEndUTC": "2027-01-05T05:35:00.000Z"
+    },
+    {
+      "id": "C",
+      "setupStartUTC": "2027-01-05T04:35:00.000Z",
+      "cleanupEndUTC": "2027-01-05T05:30:00.000Z"
+    }
+  ],
+  "notice": "Only compares supplied provider/resource intervals; not a live availability or booking check."
+}

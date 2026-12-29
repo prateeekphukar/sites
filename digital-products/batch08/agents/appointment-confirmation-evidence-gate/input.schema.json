@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Appointment Confirmation Evidence Gate Input",
+  "type": "object",
+  "properties": {
+    "slot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current_slot_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "allowed_channels": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "confirmation": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "explicit_confirmed",
+            "pending",
+            "inferred",
+            "unknown"
+          ]
+        },
+        "slot_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "channel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "slot_id",
+        "version",
+        "channel",
+        "evidence_reference"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "slot_id",
+    "current_version",
+    "current_slot_reference",
+    "allowed_channels",
+    "confirmation"
+  ],
+  "additionalProperties": false
+}

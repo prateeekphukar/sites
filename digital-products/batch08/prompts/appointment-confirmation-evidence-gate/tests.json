@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Stale version",
+      "input": "Confirmation refers v1 but current v2",
+      "expected": "Hold stale, current confirmation unknown/not established."
+    },
+    {
+      "case": "Channel basis missing",
+      "input": "Matching slot/version but no permission evidence for recorded channel",
+      "expected": "Hold missing; no send."
+    },
+    {
+      "case": "Draft only",
+      "input": "Proposed confirmation text with no recorded outcome",
+      "expected": "Not confirmed by supplied proof; hold."
+    }
+  ]
+}

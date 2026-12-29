@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Cancelled slot and opted-in waitlist review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0080000-0000-4000-8000-000000000021",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Use test identifiers and explicit timezone timestamps.\nreturn [{json:{\n  \"asOf\": \"2027-01-15T08:00Z\",\n  \"slots\": [\n    {\n      \"slotId\": \"S1\",\n      \"status\": \"cancelled\",\n      \"service\": \"haircut\",\n      \"provider\": \"PROVIDER-A\",\n      \"start\": \"2027-01-15T10:00Z\",\n      \"end\": \"2027-01-15T11:00Z\"\n    },\n    {\n      \"slotId\": \"S2\",\n      \"status\": \"active\",\n      \"service\": \"haircut\",\n      \"provider\": \"PROVIDER-A\",\n      \"start\": \"2027-01-15T11:00Z\",\n      \"end\": \"2027-01-15T12:00Z\"\n    }\n  ],\n  \"rows\": [\n    {\n      \"waitId\": \"W1\",\n      \"optIn\": true,\n      \"service\": \"haircut\",\n      \"provider\": \"PROVIDER-A\",\n      \"earliest\": \"2027-01-15T10:20Z\",\n      \"latest\": \"2027-01-15T11:00Z\",\n      \"durationMinutes\": 30\n    },\n    {\n      \"waitId\": \"W2\",\n      \"optIn\": false,\n      \"service\": \"haircut\",\n      \"provider\": \"PROVIDER-A\",\n      \"earliest\": \"2027-01-15T10:00Z\",\n      \"latest\": \"2027-01-15T11:00Z\",\n      \"durationMinutes\": 30\n    },\n    {\n      \"waitId\": \"W3\",\n      \"optIn\": true,\n      \"service\": \"haircut\",\n      \"provider\": \"PROVIDER-B\",\n      \"earliest\": \"2027-01-15T10:00Z\",\n      \"latest\": \"2027-01-15T11:00Z\",\n      \"durationMinutes\": 30\n    },\n    {\n      \"waitId\": \"W4\",\n      \"optIn\": true,\n      \"service\": \"haircut\",\n      \"provider\": \"PROVIDER-A\",\n      \"earliest\": \"2027-01-15T10:40Z\",\n      \"latest\": \"2027-01-15T11:00Z\",\n      \"durationMinutes\": 30\n    }\n  ]\n}}];"
+      },
+      "id": "b0080000-0000-4000-8000-000000000022",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();if(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=input[0].json,rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array, at most 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst text=(v,max=80)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst whole=(v,min=0,max=1000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const base=Date.parse(m[1]+'Z');if(!Number.isFinite(base)||new Date(base).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return base/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return base/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst counts=(list,k)=>{const m=new Map();for(const r of list)if(obj(r)&&text(r[k])){const v=r[k].trim();m.set(v,(m.get(v)||0)+1);}return m;};\nconst ids=(list,max=1000)=>Array.isArray(list)&&list.length>0&&list.length<=max&&list.every(x=>text(x)&&x.trim()===x)&&new Set(list).size===list.length;\nconst asOf=stamp(cfg.asOf);if(asOf===null||!Array.isArray(cfg.slots)||cfg.slots.length>500)throw new Error('Provide asOf and <=500 slot records');\nconst slotCounts=counts(cfg.slots,'slotId'),slots=[],heldSlots=[];\nfor(const [i,s] of cfg.slots.entries()){\n const id=obj(s)&&text(s.slotId)?s.slotId.trim():null,a=obj(s)?stamp(s.start):null,b=obj(s)?stamp(s.end):null;\n if(!id||slotCounts.get(id)>1||!text(s.service)||!text(s.provider)||a===null||b===null||b<=a||a<asOf||s.status!=='cancelled'){heldSlots.push({row:i+1,reason:'invalid_nonfuture_or_noncancelled_slot'});continue;}\n slots.push({id,service:s.service,provider:s.provider,a,b});\n}\nconst count=counts(rows,'waitId'),valid=[],held=[],notOptedIn=[];\nfor(const [i,r] of rows.entries()){\n const id=obj(r)&&text(r.waitId)?r.waitId.trim():null,a=obj(r)?stamp(r.earliest):null,b=obj(r)?stamp(r.latest):null;\n if(!id||count.get(id)>1||!text(r.service)||!text(r.provider)||a===null||b===null||b<=a||!whole(r.durationMinutes,1,10080)||typeof r.optIn!=='boolean'){held.push({row:i+1,reason:'invalid_or_duplicate_waitlist_row'});continue;}\n if(!r.optIn){notOptedIn.push({row:i+1,waitId:id});continue;}\n valid.push({id,service:r.service,provider:r.provider,a,b,duration:r.durationMinutes});\n}\nlet candidateCount=0;const matches=slots.map(s=>{const candidates=[];for(const w of valid){if(s.service!==w.service||s.provider!==w.provider)continue;const earliest=Math.max(s.a,w.a,asOf),latest=Math.min(s.b,w.b);if(earliest+w.duration<=latest){if(++candidateCount>10000)throw new Error('Too many candidate matches; narrow fixture');candidates.push({waitId:w.id,candidateStart:utc(earliest),candidateEnd:utc(earliest+w.duration)});}}return {slotId:s.id,candidates};});\nreturn [{json:{asOf:cfg.asOf,matches,heldSlots,held,notOptedIn,booked:0,messagesSent:0}}];"
+      },
+      "id": "b0080000-0000-4000-8000-000000000023",
+      "name": "Match opted-in candidates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Match opted-in candidates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

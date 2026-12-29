@@ -1,0 +1,53 @@
+{
+  "slot_id": "S1",
+  "slot_version": "v2",
+  "slot_state": "supplied_open",
+  "candidate_checks": [
+    {
+      "candidate_alias": "C1",
+      "opt_in": "verified",
+      "service_fit": "pass",
+      "provider_fit": "pass",
+      "availability_fit": "pass",
+      "duration_fit": "pass",
+      "eligible_for_manual_review": true,
+      "reason": "Explicit opt-in and all supplied fit constraints pass."
+    },
+    {
+      "candidate_alias": "C2",
+      "opt_in": "missing",
+      "service_fit": "pass",
+      "provider_fit": "pass",
+      "availability_fit": "pass",
+      "duration_fit": "pass",
+      "eligible_for_manual_review": false,
+      "reason": "Missing current opt-in evidence."
+    },
+    {
+      "candidate_alias": "C3",
+      "opt_in": "verified",
+      "service_fit": "pass",
+      "provider_fit": "pass",
+      "availability_fit": "fail",
+      "duration_fit": "pass",
+      "eligible_for_manual_review": false,
+      "reason": "Candidate availability only 25 min; 30 min required (slot itself is 45 min)."
+    }
+  ],
+  "eligible_aliases": [
+    "C1"
+  ],
+  "held_aliases": [
+    "C2",
+    "C3"
+  ],
+  "review_order_basis": "Unranked; no supplied ranking policy.",
+  "limitations": [
+    "Current open evidence is fictional and no live recheck performed."
+  ],
+  "manual_next_steps": [
+    "Verify live slot/current version and authorization before any separate contact or booking.",
+    "Do not contact C2 or offer C3 a 30-minute appointment in 25 available minutes."
+  ],
+  "invited_or_booked_or_changed": false
+}

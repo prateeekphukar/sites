@@ -1,0 +1,79 @@
+{
+  "category": "code",
+  "count": 6,
+  "runtime": "Node.js 18+; tested Node v24.24.0",
+  "dependencies": [],
+  "tests": {
+    "command": "node --test test.mjs",
+    "passed": 47,
+    "failed": 0
+  },
+  "kits": [
+    {
+      "id": "appointment-attendance-outcome-audit",
+      "workflow_family": "appointment-attendance-outcome-audit",
+      "entrypoint": "appointment-attendance-outcome-audit/index.mjs",
+      "runner": "run.mjs",
+      "sample": "appointment-attendance-outcome-audit/sample.json",
+      "expected": "appointment-attendance-outcome-audit/expected.json",
+      "guide": "appointment-attendance-outcome-audit/README.md",
+      "graphic": "appointment-attendance-outcome-audit/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "cancelled-slot-waitlist-match",
+      "workflow_family": "cancelled-slot-waitlist-match",
+      "entrypoint": "cancelled-slot-waitlist-match/index.mjs",
+      "runner": "run.mjs",
+      "sample": "cancelled-slot-waitlist-match/sample.json",
+      "expected": "cancelled-slot-waitlist-match/expected.json",
+      "guide": "cancelled-slot-waitlist-match/README.md",
+      "graphic": "cancelled-slot-waitlist-match/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "appointment-buffer-conflict-check",
+      "workflow_family": "appointment-buffer-conflict-check",
+      "entrypoint": "appointment-buffer-conflict-check/index.mjs",
+      "runner": "run.mjs",
+      "sample": "appointment-buffer-conflict-check/sample.json",
+      "expected": "appointment-buffer-conflict-check/expected.json",
+      "guide": "appointment-buffer-conflict-check/README.md",
+      "graphic": "appointment-buffer-conflict-check/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "appointment-reschedule-state-reconcile",
+      "workflow_family": "appointment-reschedule-state-reconcile",
+      "entrypoint": "appointment-reschedule-state-reconcile/index.mjs",
+      "runner": "run.mjs",
+      "sample": "appointment-reschedule-state-reconcile/sample.json",
+      "expected": "appointment-reschedule-state-reconcile/expected.json",
+      "guide": "appointment-reschedule-state-reconcile/README.md",
+      "graphic": "appointment-reschedule-state-reconcile/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "service-session-credit-reconcile",
+      "workflow_family": "service-session-credit-reconcile",
+      "entrypoint": "service-session-credit-reconcile/index.mjs",
+      "runner": "run.mjs",
+      "sample": "service-session-credit-reconcile/sample.json",
+      "expected": "service-session-credit-reconcile/expected.json",
+      "guide": "service-session-credit-reconcile/README.md",
+      "graphic": "service-session-credit-reconcile/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "appointment-confirmation-evidence-gate",
+      "workflow_family": "appointment-confirmation-evidence-gate",
+      "entrypoint": "appointment-confirmation-evidence-gate/index.mjs",
+      "runner": "run.mjs",
+      "sample": "appointment-confirmation-evidence-gate/sample.json",
+      "expected": "appointment-confirmation-evidence-gate/expected.json",
+      "guide": "appointment-confirmation-evidence-gate/README.md",
+      "graphic": "appointment-confirmation-evidence-gate/diagram.svg",
+      "qa": "test.mjs"
+    }
+  ]
+}

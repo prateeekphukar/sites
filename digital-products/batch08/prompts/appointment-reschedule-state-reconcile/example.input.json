@@ -1,0 +1,29 @@
+{
+  "chain": {
+    "alias": "DEMO-CHAIN",
+    "nodes": [
+      {
+        "id": "OLD-A",
+        "version": "v2",
+        "slot": "S1",
+        "start": "2027-01-14T10:00:00+05:30",
+        "end": "2027-01-14T10:30:00+05:30",
+        "reported_state": "Active",
+        "evidence": "Fictional current R1"
+      },
+      {
+        "id": "NEW-B",
+        "version": "v1",
+        "slot": "S2",
+        "start": "2027-01-15T11:00:00+05:30",
+        "end": "2027-01-15T11:30:00+05:30",
+        "reported_state": "Active",
+        "evidence": "Fictional current R2"
+      }
+    ],
+    "transition": "Fictional T1 links OLD-A→NEW-B as requested only; no verified old release or replacement activation."
+  },
+  "policy": "Fictional model: old remains active until release evidence; replacement activates only after approved linked transition. Pending request does not establish activation; both active is conflict.",
+  "as_of": "2027-01-12T10:00:00+05:30",
+  "constraints": "Non-medical audit only."
+}

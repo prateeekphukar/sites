@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Pending replacement",
+      "input": "Old active; request new but status pending",
+      "expected": "Pending transition, do not treat replacement as active."
+    },
+    {
+      "case": "Duplicate active",
+      "input": "Both old/new active, no completed transition",
+      "expected": "Hold duplicate-active; no single active ID."
+    },
+    {
+      "case": "Stale transition evidence",
+      "input": "Approval refers earlier version, current changed",
+      "expected": "Hold stale/unknown; request exact version proof."
+    }
+  ]
+}

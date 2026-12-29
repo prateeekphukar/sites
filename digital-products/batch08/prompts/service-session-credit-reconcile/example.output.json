@@ -1,0 +1,42 @@
+{
+  "package_alias": "A",
+  "allowance_units": 2,
+  "allowance_evidence": "Fictional AL1",
+  "counted_completed": [
+    {
+      "session_id": "S1",
+      "units": 1,
+      "evidence_ref": "C1"
+    },
+    {
+      "session_id": "S2",
+      "units": 2,
+      "evidence_ref": "C2"
+    }
+  ],
+  "pending_held_ids": [
+    "S3"
+  ],
+  "voided_ids_separate": [
+    "S4"
+  ],
+  "unresolved_id_holds": [
+    {
+      "session_id": "S5",
+      "row_refs": [
+        "R5",
+        "R6"
+      ],
+      "reason": "Conflicting completion status"
+    }
+  ],
+  "verified_completed_units": 3,
+  "reported_remaining_units": 0,
+  "over_allowance_units_held": 1,
+  "review_status": "over_allowance_hold",
+  "manual_next_steps": [
+    "Review one over-allowance unit with authorized record owner; no actual credit adjustment.",
+    "Resolve S5 conflict and confirm S3 outcome separately."
+  ],
+  "balance_or_account_changed": false
+}

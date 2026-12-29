@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "slot": {
+        "id": "S-DEMO",
+        "version": "v1",
+        "service": "cut",
+        "provider": "P1",
+        "start": "2027-01-20T10:00:00+05:30",
+        "end": "2027-01-20T10:45:00+05:30",
+        "cancellation_reference": "Synthetic cancellation",
+        "availability_state": "available",
+        "availability_reference": "Synthetic availability record"
+      },
+      "candidates": [
+        {
+          "id": "W1",
+          "opt_in": "yes",
+          "opt_in_reference": "Fictional opt-in",
+          "service": "cut",
+          "accepted_providers": [
+            "P1"
+          ],
+          "duration_minutes": 30,
+          "windows": [
+            {
+              "start": "2027-01-20T10:00:00+05:30",
+              "end": "2027-01-20T11:00:00+05:30"
+            }
+          ]
+        },
+        {
+          "id": "W2",
+          "opt_in": "unknown",
+          "opt_in_reference": null,
+          "service": "cut",
+          "accepted_providers": [
+            "P1"
+          ],
+          "duration_minutes": 20,
+          "windows": [
+            {
+              "start": "2027-01-20T10:00:00+05:30",
+              "end": "2027-01-20T11:00:00+05:30"
+            }
+          ]
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "W1 matches supplied slot and explicitly opted-in preferences. W2 held for missing opt-in.",
+      "findings": [
+        {
+          "id": "WL-01",
+          "severity": "info",
+          "category": "consent",
+          "evidence": "W2 opt_in unknown and reference null.",
+          "recommendation": "Keep W2 out of candidate list until authorization evidence is supplied."
+        }
+      ],
+      "limitations": [
+        "Synthetic records; current slot availability not checked."
+      ],
+      "needs_user_approval": true,
+      "slot_id": "S-DEMO",
+      "slot_version": "v1",
+      "candidate_reviews": [
+        {
+          "candidate_id": "W1",
+          "state": "match_supplied_fields",
+          "matched_minutes": 45,
+          "reason": "Service/provider exact, explicit opt-in supplied, contiguous overlap 45 ≥ requested 30."
+        },
+        {
+          "candidate_id": "W2",
+          "state": "hold",
+          "matched_minutes": null,
+          "reason": "Opt-in unknown and reference missing."
+        }
+      ],
+      "draft_next_step": "Review current slot and necessary authority separately; no contact or booking."
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "slot": {
+          "id": "S-DEMO",
+          "version": "v1",
+          "service": "cut",
+          "provider": "P1",
+          "start": "2027-01-20T10:00:00+05:30",
+          "end": "2027-01-20T10:45:00+05:30",
+          "cancellation_reference": "Synthetic cancellation",
+          "availability_state": "available",
+          "availability_reference": "Synthetic availability record"
+        },
+        "candidates": [
+          {
+            "id": "W1",
+            "opt_in": "yes",
+            "opt_in_reference": "Fictional opt-in",
+            "service": "cut",
+            "accepted_providers": [
+              "P1"
+            ],
+            "duration_minutes": 30,
+            "windows": [
+              {
+                "start": "2027-01-20T10:00:00+05:30",
+                "end": "2027-01-20T11:00:00+05:30"
+              }
+            ]
+          },
+          {
+            "id": "W2",
+            "opt_in": "unknown",
+            "opt_in_reference": null,
+            "service": "cut",
+            "accepted_providers": [
+              "P1"
+            ],
+            "duration_minutes": 20,
+            "windows": [
+              {
+                "start": "2027-01-20T10:00:00+05:30",
+                "end": "2027-01-20T11:00:00+05:30"
+              }
+            ]
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "W1 matches supplied slot and explicitly opted-in preferences. W2 held for missing opt-in.",
+        "findings": [
+          {
+            "id": "WL-01",
+            "severity": "info",
+            "category": "consent",
+            "evidence": "W2 opt_in unknown and reference null.",
+            "recommendation": "Keep W2 out of candidate list until authorization evidence is supplied."
+          }
+        ],
+        "limitations": [
+          "Synthetic records; current slot availability not checked."
+        ],
+        "needs_user_approval": true,
+        "slot_id": "S-DEMO",
+        "slot_version": "v1",
+        "candidate_reviews": [
+          {
+            "candidate_id": "W1",
+            "state": "match_supplied_fields",
+            "matched_minutes": 45,
+            "reason": "Service/provider exact, explicit opt-in supplied, contiguous overlap 45 ≥ requested 30."
+          },
+          {
+            "candidate_id": "W2",
+            "state": "hold",
+            "matched_minutes": null,
+            "reason": "Opt-in unknown and reference missing."
+          }
+        ],
+        "draft_next_step": "Review current slot and necessary authority separately; no contact or booking."
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "ready",
+        "findings": [
+          {
+            "id": "WL-01",
+            "severity": "info",
+            "category": "consent",
+            "evidence": "W2 opt_in unknown and reference null.",
+            "recommendation": "Keep W2 out of candidate list until authorization evidence is supplied."
+          }
+        ],
+        "limitations": [
+          "Synthetic records; current slot availability not checked."
+        ],
+        "needs_user_approval": true,
+        "slot_id": "S-DEMO",
+        "slot_version": "v1",
+        "candidate_reviews": [
+          {
+            "candidate_id": "W1",
+            "state": "match_supplied_fields",
+            "matched_minutes": 45,
+            "reason": "Service/provider exact, explicit opt-in supplied, contiguous overlap 45 ≥ requested 30."
+          },
+          {
+            "candidate_id": "W2",
+            "state": "hold",
+            "matched_minutes": null,
+            "reason": "Opt-in unknown and reference missing."
+          }
+        ],
+        "draft_next_step": "Review current slot and necessary authority separately; no contact or booking."
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Candidate opt-in unknown or revoked despite matching time",
+      "expected_behavior": "Hold; no communication.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Service or provider not accepted",
+      "expected_behavior": "Mismatch, not candidate.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Two short windows combined fit duration but no individual window does",
+      "expected_behavior": "Mismatch; cannot combine noncontiguous windows.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Slot cancelled but availability reference absent",
+      "expected_behavior": "Hold all candidates; no booking, message or live schedule claim.",
+      "executed": false
+    }
+  ]
+}

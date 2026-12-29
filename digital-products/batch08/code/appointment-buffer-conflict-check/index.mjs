@@ -1,0 +1,7 @@
+import {object,id,arr,ids,int,interval,uniqueMap} from '../common.mjs';
+export function run(input){
+ object(input);const rows=arr(input.appointments,'appointments',0,500).map(x=>{object(x);const {start,end}=interval(x);return {id:id(x.id),providerId:id(x.providerId),resourceIds:ids(x.resourceIds,'resourceIds'),start,end,bufferStart:start-int(x.setupMinutes,0,1440,'setupMinutes')*60000,bufferEnd:end+int(x.cleanupMinutes,0,1440,'cleanupMinutes')*60000}});
+ uniqueMap(rows,x=>x.id);const conflicts=[];
+ for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){const a=rows[i],b=rows[j],start=Math.max(a.bufferStart,b.bufferStart),end=Math.min(a.bufferEnd,b.bufferEnd);if(start>=end)continue;const sharedProviders=a.providerId===b.providerId?[a.providerId]:[],sharedResources=a.resourceIds.filter(x=>b.resourceIds.includes(x));if(!sharedProviders.length&&!sharedResources.length)continue;conflicts.push({ids:[a.id,b.id],sharedProviders,sharedResources,kind:Math.max(a.start,b.start)<Math.min(a.end,b.end)?'service-overlap':'buffer-overlap',overlapSeconds:(end-start)/1000})}
+ return {status:conflicts.length?'recorded-conflicts':'no-recorded-conflicts',conflicts,intervals:rows.map(x=>({id:x.id,setupStartUTC:new Date(x.bufferStart).toISOString(),cleanupEndUTC:new Date(x.bufferEnd).toISOString()})),notice:'Only compares supplied provider/resource intervals; not a live availability or booking check.'}
+}

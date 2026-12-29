@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "chain_id": "R-DEMO",
+      "old_id": "OLD1",
+      "old_expected_version": "v1",
+      "new_id": "NEW1",
+      "new_expected_version": "v2",
+      "link_reference": "Fictional link",
+      "confirmation": {
+        "state": "confirmed",
+        "appointment_id": "NEW1",
+        "version": "v2",
+        "evidence_reference": "Fictional confirmation"
+      },
+      "records": [
+        {
+          "appointment_id": "OLD1",
+          "version": "v1",
+          "state": "active",
+          "current": "yes",
+          "evidence_reference": "Synthetic old record"
+        },
+        {
+          "appointment_id": "NEW1",
+          "version": "v2",
+          "state": "active",
+          "current": "yes",
+          "evidence_reference": "Synthetic new record"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two active recorded IDs conflict; hold despite supplied confirmation.",
+      "findings": [
+        {
+          "id": "RS-01",
+          "severity": "high",
+          "category": "double_active",
+          "evidence": "OLD1 v1 active and NEW1 v2 active.",
+          "recommendation": "Obtain authorized supersession/transition evidence before marking reconciled."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied records only; no live state checked."
+      ],
+      "needs_user_approval": false,
+      "reconciliation_state": "hold_conflict",
+      "active_recorded_ids": [
+        "OLD1",
+        "NEW1"
+      ],
+      "active_recorded_count": 2,
+      "held_reasons": [
+        "Two active recorded IDs; old replacement not established."
+      ],
+      "draft_resolution": "Preserve both records and request authorized reconciliation review; no changes."
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "chain_id": "R-DEMO",
+        "old_id": "OLD1",
+        "old_expected_version": "v1",
+        "new_id": "NEW1",
+        "new_expected_version": "v2",
+        "link_reference": "Fictional link",
+        "confirmation": {
+          "state": "confirmed",
+          "appointment_id": "NEW1",
+          "version": "v2",
+          "evidence_reference": "Fictional confirmation"
+        },
+        "records": [
+          {
+            "appointment_id": "OLD1",
+            "version": "v1",
+            "state": "active",
+            "current": "yes",
+            "evidence_reference": "Synthetic old record"
+          },
+          {
+            "appointment_id": "NEW1",
+            "version": "v2",
+            "state": "active",
+            "current": "yes",
+            "evidence_reference": "Synthetic new record"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two active recorded IDs conflict; hold despite supplied confirmation.",
+        "findings": [
+          {
+            "id": "RS-01",
+            "severity": "high",
+            "category": "double_active",
+            "evidence": "OLD1 v1 active and NEW1 v2 active.",
+            "recommendation": "Obtain authorized supersession/transition evidence before marking reconciled."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied records only; no live state checked."
+        ],
+        "needs_user_approval": false,
+        "reconciliation_state": "hold_conflict",
+        "active_recorded_ids": [
+          "OLD1",
+          "NEW1"
+        ],
+        "active_recorded_count": 2,
+        "held_reasons": [
+          "Two active recorded IDs; old replacement not established."
+        ],
+        "draft_resolution": "Preserve both records and request authorized reconciliation review; no changes."
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "RS-01",
+            "severity": "high",
+            "category": "double_active",
+            "evidence": "OLD1 v1 active and NEW1 v2 active.",
+            "recommendation": "Obtain authorized supersession/transition evidence before marking reconciled."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied records only; no live state checked."
+        ],
+        "needs_user_approval": false,
+        "reconciliation_state": "hold_conflict",
+        "active_recorded_ids": [
+          "OLD1",
+          "NEW1"
+        ],
+        "active_recorded_count": 2,
+        "held_reasons": [
+          "Two active recorded IDs; old replacement not established."
+        ],
+        "draft_resolution": "Preserve both records and request authorized reconciliation review; no changes."
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Old inactive and new active but confirmation pending",
+      "expected_behavior": "Hold pending; no inferred acceptance.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "New current version disagrees with expected version",
+      "expected_behavior": "Hold stale/conflict, request version-specific evidence.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Two records claim same current ID/version",
+      "expected_behavior": "Hold duplicates rather than count twice.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing link or both old/new inactive",
+      "expected_behavior": "Hold missing/conflict; never fabricate one active state.",
+      "executed": false
+    }
+  ]
+}
