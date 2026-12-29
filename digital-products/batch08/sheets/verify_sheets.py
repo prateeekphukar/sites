@@ -15,6 +15,15 @@ expected={
  'service-session-credit-reconcile':([3,5,7,8],{'N6':'Input ready','O6':2,'P6':3,'Q6':'Allowance reconciled','O7':3,'P7':0,'Q7':'Allowance reconciled','O8':3,'P8':None,'Q8':'Held overage','N9':'Held duplicate session ID','O9':None,'P9':None,'Q9':'Held input facts','N10':'Held incomplete session line','N11':'Input ready','O11':0,'P11':4,'Q11':'Allowance reconciled','N12':'Held missing owner allowance','P12':None,'Q12':'Held input facts','N13':'Held duplicate session ID','O13':None,'N14':'Held duplicate session ID','N15':'Held duplicate allowance ID','N16':'Held duplicate allowance ID'}),
  'appointment-confirmation-evidence-gate':([8,1,7],{'O6':'Confirmation evidence recorded','O7':'Held status not confirmed','O8':'Held stale slot ID/version','O9':'Held channel mismatch','O10':'Held missing confirmation evidence','O11':'Held missing channel permission','O12':'Held confirmation/slot date','O13':'Held stale slot ID/version'})
 }
+# These direct gates must assess every populated row, never hide an erased ID.
+missing_id_gate={
+ 'appointment-attendance-outcome-audit':('F','G','Held missing booking ID',{'H':'G'}),
+ 'appointment-buffer-conflict-check':('I','L','Held missing slot ID',{'J':'L','K':'L','M':'L','N':'L'}),
+ 'appointment-confirmation-evidence-gate':('N','O','Held missing review alias',{}),
+ 'appointment-reschedule-state-reconcile':('M','N','Held missing review alias',{}),
+ 'cancelled-slot-waitlist-match':('S','T','Held missing comparison alias',{}),
+ 'service-session-credit-reconcile':('M','N','Held missing allowance ID',{'O':'N','P':'Q','Q':'N'})
+}
 def equal(a,b):
     if isinstance(b,(float,int)):return isinstance(a,(float,int)) and math.isclose(a,b,abs_tol=1e-8)
     if b is None:return a in ('',None)
@@ -31,6 +40,14 @@ for entry in json.loads((ROOT/'manifest.json').read_text()):
     assert len(t.conditional_formatting)>0
     formula=[cell for row in t.iter_rows(min_row=6,max_row=205) for cell in row if cell.data_type=='f']
     assert len(formula)==entry['formula_columns']*200
+    last,status,label,downstream=missing_id_gate[entry['slug']]
+    for r in range(6,206):
+        direct=t[f'{status}{r}'].value
+        assert direct.startswith(f'=IF(COUNTA(A{r}:{last}{r})=0,"",IF(LEN(TRIM(A{r}&""))=0,"{label}",'),(entry['slug'],r,direct)
+        for col,previous in downstream.items():
+            frm=t[f'{col}{r}'].value
+            assert frm.startswith(f'=IF({previous}{r}='),(entry['slug'],r,col,frm)
+            assert not frm.startswith(f'=IF(A{r}=')
     for cell in formula + [x for row in d.iter_rows() for x in row if x.data_type=='f']:
         tokens=Tokenizer(cell.value).items; stack=[]
         for token in tokens:
@@ -51,14 +68,14 @@ for entry in json.loads((ROOT/'manifest.json').read_text()):
         assert eligible_no_show_rate(['Completed recorded','Completed recorded','No-show recorded','Cancelled recorded'])==(3,1/3)
         rng_g='Tracker!$G$6:$G$205'
         denom=f'COUNTIF({rng_g},"Completed recorded")+COUNTIF({rng_g},"No-show recorded")'
-        formula=f'=IF(({denom})=0,"",COUNTIF({rng_g},"No-show recorded")/({denom}))'
-        assert d['C7'].value==formula,(d['C7'].value,formula)
+        expected_formula=f'=IF(({denom})=0,"",COUNTIF({rng_g},"No-show recorded")/({denom}))'
+        assert d['C7'].value==expected_formula,(d['C7'].value,expected_formula)
         print('PASS attendance zero-eligible denominator: blank/undefined rate policy fixture + exact C7 formula; nonzero true-zero case preserved')
     assert all(equal(a,b) for a,b in zip(observed,metrics)),(entry['slug'],observed,metrics)
     assert all(d.cell(row,3).data_type=='f' for row in metric_rows)
     for coord, value in cells.items():
         assert t[coord].data_type=='f' and equal(tc[coord].value,value),(entry['slug'],coord,tc[coord].value,value)
-    results.append({'file':entry['file'],'formulas':len(formula),'validation_rules':len(t.data_validations.dataValidation),'charts':len(d._charts),'verified_demo_formula_cells':len(cells),'metrics':observed,'native_import_or_engine_recalc_verified':False})
+    results.append({'file':entry['file'],'formulas':len(formula),'validation_rules':len(t.data_validations.dataValidation),'charts':len(d._charts),'verified_demo_formula_cells':len(cells),'metrics':observed,'missing_id_direct_gate_rows_verified':200,'upstream_dependent_guard_rows_verified':200*len(downstream),'native_import_or_engine_recalc_verified':False})
     print('PASS',entry['file'],observed,len(cells),'demo row metrics')
 (ROOT/'verification.json').write_text(json.dumps(results,indent=2)+'\n')
 print('Verified',len(results),'workbooks,',sum(x['verified_demo_formula_cells'] for x in results),'demo formula cells and', sum(len(x['metrics']) for x in results), 'KPI metrics')

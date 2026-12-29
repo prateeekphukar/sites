@@ -884,11 +884,11 @@
     },
     {
       "path": "batch07/sheets/README.md",
-      "sha256": "67f5ef5bffb68bf0acd800047aae10a1e57466e6c87fc4e9214f747e05cdd764"
+      "sha256": "02b6e969395c392c6178a3eac469d2028aaa851197a22ec36bd6e4a875988660"
     },
     {
       "path": "batch07/sheets/build_sheets.py",
-      "sha256": "deec0ab172b9c5214fd52a5067ed5ca84eb15e1efb123faa6f8aabb891b6b481"
+      "sha256": "f468118203254fa081182d66f2f861d0fac91040d5ccd0a71f81f90e676a3418"
     },
     {
       "path": "batch07/sheets/manifest.json",
@@ -925,6 +925,14 @@
     {
       "path": "batch07/sheets/verify_sheets.py",
       "sha256": "beeb722db9bfc1039f44bb7b6f554800df04bc059de19d4ee1be33a1762affeb"
+    },
+    {
+      "path": "batch07/sheets/verify_missing_id_recalc.py",
+      "sha256": "dc84ff444b21389d4439e2dbbecfdd6b6d97422d4cedda165509f13bf8f75f58"
+    },
+    {
+      "path": "batch07/sheets/NATIVE-REPAIR-QA.md",
+      "sha256": "9e601c65e1ea133ea83426c73d64cd5797f9bbdd9085f10edadfc64fcf2d9d62"
     }
   ],
   "templates": [
@@ -1132,72 +1140,72 @@
       "files": [
         {
           "path": "batch07/sheets/warranty-evidence-readiness.xlsx",
-          "sha256": "d3e638a71a04c694299602bb7190ab39e13787463d69fbf5ff0a0ba7b69f2107"
+          "sha256": "24322e4576dd83ab5d788ee41923f0e01b6c8a457abe8e5c474b93b3e04c82a1"
         }
       ],
       "id": "batch07/sheets/warranty-evidence-readiness.xlsx",
       "platform": "sheets",
-      "qa": "69 cached sample formula checks and 18 KPIs across six; chart, validation, negative samples and local dashboard visual preview inspected. Native import and visual rendering not verified.",
+      "qa": "69 cached sample formula checks and 18 KPIs across six; chart, validation, negative samples and local dashboard visual preview inspected. Native import and visual rendering not verified. Corrective revision 29 Dec: Exact revised source missing-ID mutation validated with independent Calc including partly populated and wholly empty rows. Normal sample caches, Dashboard and chart/style XML identical to earlier source; prior QA proof applies to original tested version unless independently rerun.",
       "workflow_family": "warranty-evidence-readiness"
     },
     {
       "files": [
         {
           "path": "batch07/sheets/pantry-use-first-label-date-review.xlsx",
-          "sha256": "0a079c0f54084401c60c1d308eeeff7377177e539555774b6c5e05eb7aefb982"
+          "sha256": "536198a8ffc867853c857af8d89c9dfb18a144e3feec204e15f05faa829d8dbb"
         }
       ],
       "id": "batch07/sheets/pantry-use-first-label-date-review.xlsx",
       "platform": "sheets",
-      "qa": "69 cached sample formula checks and 18 KPIs across six; chart, validation, negative samples and local dashboard visual preview inspected. Native import and visual rendering not verified.",
+      "qa": "69 cached sample formula checks and 18 KPIs across six; chart, validation, negative samples and local dashboard visual preview inspected. Native import and visual rendering not verified. Corrective revision 29 Dec: Missing-ID guard regression verified in exact corrected native Sheets (partial row held, no date arithmetic, empty row blank, restored). Calc conversion unverified. Normal sample caches, Dashboard and chart/style XML identical to earlier source; prior QA proof applies to original tested version unless independently rerun.",
       "workflow_family": "pantry-use-first-review"
     },
     {
       "files": [
         {
           "path": "batch07/sheets/assignment-deadline-capacity-check.xlsx",
-          "sha256": "c6900e737442afca0883e411d2815da8a467785add06c8b8ce7f3a013617ef05"
+          "sha256": "80056fb8e022fc3ff959b14b09e8441a41b808325908c209ebf199c522805979"
         }
       ],
       "id": "batch07/sheets/assignment-deadline-capacity-check.xlsx",
       "platform": "sheets",
-      "qa": "69 cached sample formula checks and 18 KPIs across six; chart, validation, negative samples and local dashboard visual preview inspected. Native Sheets import, chart metadata and deadline capacity recalculation/restore verified; rendering not inspected.",
+      "qa": "69 cached sample formula checks and 18 KPIs across six; chart, validation, negative samples and local dashboard visual preview inspected. Native Sheets import, chart metadata and deadline capacity recalculation/restore verified; rendering not inspected. Corrective revision 29 Dec: Exact revised source missing-ID mutation passed independent Calc and native Sheets including partial and empty rows; restored native sample. Normal sample caches, Dashboard and chart/style XML identical to earlier source; prior QA proof applies to original tested version unless independently rerun.",
       "workflow_family": "assignment-deadline-capacity-check"
     },
     {
       "files": [
         {
           "path": "batch07/sheets/assignment-submission-evidence-check.xlsx",
-          "sha256": "40293ccea744e5697f552281a2377894b9c9174b1fec87d4779822d599e6522a"
+          "sha256": "d4ae84fb77509fbaedca8093e1752eb98bf95359bd21c4e0f8776a8dcd1d0038"
         }
       ],
       "id": "batch07/sheets/assignment-submission-evidence-check.xlsx",
       "platform": "sheets",
-      "qa": "69 cached sample formula checks and 18 KPIs across six; chart, validation, negative samples and local dashboard visual preview inspected. Native import and visual rendering not verified.",
+      "qa": "69 cached sample formula checks and 18 KPIs across six; chart, validation, negative samples and local dashboard visual preview inspected. Native import and visual rendering not verified. Corrective revision 29 Dec: Exact revised source missing-ID mutation validated with independent Calc including partly populated and wholly empty rows. Normal sample caches, Dashboard and chart/style XML identical to earlier source; prior QA proof applies to original tested version unless independently rerun.",
       "workflow_family": "assignment-submission-evidence-check"
     },
     {
       "files": [
         {
           "path": "batch07/sheets/asset-usage-scope-review.xlsx",
-          "sha256": "5364ddae549d4ae0d5a88f571e9b7240406a592db2184a9f480bc9a93bf787cd"
+          "sha256": "11fb481a5b06b36981166008b0836a3bcfbd6a274eb6306909a59daa058febee"
         }
       ],
       "id": "batch07/sheets/asset-usage-scope-review.xlsx",
       "platform": "sheets",
-      "qa": "69 cached sample formula checks and 18 KPIs across six; chart, validation, negative samples and local dashboard visual preview inspected. Native import and visual rendering not verified.",
+      "qa": "69 cached sample formula checks and 18 KPIs across six; chart, validation, negative samples and local dashboard visual preview inspected. Native import and visual rendering not verified. Corrective revision 29 Dec: Exact revised source missing-ID mutation validated with independent Calc including partly populated and wholly empty rows. Normal sample caches, Dashboard and chart/style XML identical to earlier source; prior QA proof applies to original tested version unless independently rerun.",
       "workflow_family": "asset-usage-scope-review"
     },
     {
       "files": [
         {
           "path": "batch07/sheets/asset-attribution-completeness.xlsx",
-          "sha256": "9d55dfcd5e9c72d559b845e59667b86429dd1ac5fe5ca82757899fa490ee6cfc"
+          "sha256": "399062af7e3af1cef34b764f0ccdc9f56feb245495251a1408f352af022e7134"
         }
       ],
       "id": "batch07/sheets/asset-attribution-completeness.xlsx",
       "platform": "sheets",
-      "qa": "69 cached sample formula checks and 18 KPIs across six; chart, validation, negative samples and local dashboard visual preview inspected. Native import and visual rendering not verified.",
+      "qa": "69 cached sample formula checks and 18 KPIs across six; chart, validation, negative samples and local dashboard visual preview inspected. Native import and visual rendering not verified. Corrective revision 29 Dec: Exact revised source missing-ID mutation validated with independent Calc including partly populated and wholly empty rows. Normal sample caches, Dashboard and chart/style XML identical to earlier source; prior QA proof applies to original tested version unless independently rerun.",
       "workflow_family": "asset-attribution-completeness"
     }
   ]

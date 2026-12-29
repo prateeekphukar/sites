@@ -1,0 +1,28 @@
+{
+  "engine": "LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5",
+  "scenario": "independently specified baseline caches compared with actual Calc recalculation of temporary copies with only input A6 cleared, stale formula caches discarded, and OOXML hard-recalc profile; no final output produced by Calc",
+  "results": [
+    {
+      "file": "appointment-confirmation-evidence-gate.xlsx",
+      "final_source_sha256": "bf3c9748ac8c4d900746112d9c2101f61deb714c9801a6196f5fbd9a9e5e04f7",
+      "baseline_cached_dashboard": [
+        8,
+        1,
+        7
+      ],
+      "cleared_A6_dashboard_actual_calc": [
+        8,
+        0,
+        8
+      ],
+      "cleared_A6_and_dependents": {
+        "O6": "Held missing review alias"
+      },
+      "wholly_empty_rows_verified": [
+        14,
+        205
+      ]
+    }
+  ],
+  "attempted_not_verified_this_run": []
+}

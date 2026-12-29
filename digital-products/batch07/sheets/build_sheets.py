@@ -13,8 +13,12 @@ def dateval():return {"validate":"date","criteria":"between","minimum":datetime(
 def positive(n=1e12):return {"validate":"decimal","criteria":"between","minimum":0,"maximum":n}
 def integer(n):return {"validate":"integer","criteria":"between","minimum":0,"maximum":n}
 def options(values):return {"validate":"list","source":list(values)}
-def guard(expr):
-    return lambda r:f'=IF(A{r}="","",{expr(r)})'
+def input_guard(expr,last_input,missing_id):
+    """Ignore only wholly empty input rows; missing administrative IDs are reviewable data gaps."""
+    return lambda r:f'=IF(COUNTA(A{r}:{last_input}{r})=0,"",IF({blank(f"A{r}")},{q(missing_id)},{expr(r)}))'
+def status_calc(expr):
+    """Derived calculation depends on its validated status, not raw administrative ID."""
+    return lambda r:'='+expr(r)
 def total(rows,c):return sum(x[c] for x in rows)
 def cnt():return f'=COUNTA({rng("A")})'
 def metric(label,formula,value,kind="n"):return label,formula,value,kind
@@ -176,7 +180,7 @@ def warranty():
           ('Dashboard!$C$3>'+E1,'Review supplied dates ended')],success)
     return make('Warranty Evidence Readiness','warranty-evidence-readiness','Prepare an evidence checklist against explicitly supplied period dates, item and receipt identifiers and a manually entered issue description.',
       ['Record alias','Item category','Item identifier alias','Supplied start date','Supplied end date','Issue observed date','Receipt item alias','Receipt reference alias','Issue description (synthetic)','Readiness outcome'],rows,
-      {9:(guard(expr),state)},
+      {9:(input_guard(expr,"I","Review missing record alias"),state)},
       {1:options(groups),3:dateval(),4:dateval(),5:dateval()},{3:'d',4:'d',5:'d'},
       review_metrics('J',rows,state,success),groups,['Ready for human review','Held / review'],review_chart('B','J',success),lambda g,j:sum(x[1]==g and (state(x)==success)==(j==0) for x in rows),
       ['Enter only synthetic aliases or private local references: no receipt image, address, serial number or personal information in shared copies. Provide period dates from the supplied terms, observed issue date, matching item/receipt alias, receipt reference and issue description. Set the reporting date.','Exact item identifiers are case-sensitive; reversed dates, issue date outside supplied terms, ended supplied period and missing evidence are review flags. Readiness is only data consistency, not warranty coverage, a legal conclusion, eligibility, repair safety or a claim submission.'],asof,chart_title='Evidence-ready vs Review-required Item Records')
@@ -206,7 +210,7 @@ def pantry():
           (C+'=0','No stock recorded'),(E+'<Dashboard!$C$3','Recorded date passed'),(E+'-Dashboard!$C$3<=7','Recorded date ≤7 days')],'Later recorded date')
     return make('Pantry Use-first Label-date Review','pantry-use-first-label-date-review','Sort attention by recorded label dates and stock quantity; hold missing or invalid entries for verification rather than guessing.',
       ['Item alias','Location','Quantity','Unit','Recorded label date','Label date type','Days until recorded date','Date review outcome'],rows,
-      {6:(guard(lambda r:f'IF(OR(H{r}="",LEFT(H{r},6)="Review"),"",E{r}-Dashboard!$C$3)'),days),7:(guard(expr),state)},
+      {6:(status_calc(lambda r:f'IF(OR(H{r}="",LEFT(H{r},6)="Review"),"",E{r}-Dashboard!$C$3)'),days),7:(input_guard(expr,"F","Review missing item alias"),state)},
       {1:options(groups),2:positive(),3:options(units),4:dateval(),5:options(labeltypes)},{2:'n',4:'d',6:'i'},
       [metric('Recorded date passed (positive stock)',f'=COUNTIF({rng("H")},"Recorded date passed")',sum(state(x)=='Recorded date passed' for x in rows),'i'),metric('Recorded date today–7 days',f'=COUNTIF({rng("H")},"Recorded date ≤7 days")',sum(state(x)=='Recorded date ≤7 days' for x in rows),'i'),metric('Missing or invalid input rows',f'=COUNTIF({rng("H")},"Review*")',sum(state(x).startswith('Review') for x in rows),'i')],
       groups,['Date passed','Date ≤7 days','Missing or invalid'],lambda r,j:f'=COUNTIFS({rng("B")},B{r},{rng("H")},"{["Recorded date passed","Recorded date ≤7 days","Review*"][j]}")',lambda g,j:sum(x[1]==g and (state(x)==['Recorded date passed','Recorded date ≤7 days','Review'][j] if j<2 else state(x).startswith('Review')) for x in rows),
@@ -249,9 +253,9 @@ def capacity():
           (anyx(neg(valid_num(D0)),*invalid),'Review invalid slot or effort'),(anyx(*late),'Review slot outside deadline window'),(anyx(*duplicate),'Review duplicate slot dates')],'Input ready')
     return make('Assignment Deadline Capacity Check','assignment-deadline-capacity-check','Compare estimated assignment effort remaining with up to three explicit available daily slots before the supplied calendar-date deadline.',
       ['Assignment alias','Course','Due date','Remaining hours estimate','Available date 1','Available hours 1','Available date 2','Available hours 2','Available date 3','Available hours 3','Counted availability','Shortfall hours','Input gate','Capacity outcome'],rows,
-      {10:(guard(lambda r:f'IF(M{r}="Input ready",SUM(F{r},H{r},J{r}),"")'),hours),
-       11:(guard(lambda r:f'IF(M{r}="Input ready",MAX(0,D{r}-K{r}),"")'),gap),12:(guard(expr),gate),
-       13:(guard(lambda r:f'IF(M{r}="","",IF(M{r}<>"Input ready","Held for review",IF(L{r}>0,"Shortfall","Enough entered hours")))'),state)},
+      {10:(status_calc(lambda r:f'IF(M{r}="Input ready",SUM(F{r},H{r},J{r}),"")'),hours),
+       11:(status_calc(lambda r:f'IF(M{r}="Input ready",MAX(0,D{r}-K{r}),"")'),gap),12:(input_guard(expr,"J","Review missing assignment alias"),gate),
+       13:(status_calc(lambda r:f'IF(M{r}="","",IF(M{r}<>"Input ready","Held for review",IF(L{r}>0,"Shortfall","Enough entered hours")))'),state)},
       {1:options(groups),2:dateval(),3:positive(),4:dateval(),5:positive(24),6:dateval(),7:positive(24),8:dateval(),9:positive(24)},{2:'d',3:'n',4:'d',5:'n',6:'d',7:'n',8:'d',9:'n',10:'n',11:'n'},
       [metric('Assignment checks recorded',f'=COUNTIF({rng("N")},"?*")',len(rows),'i'),metric('Explicit-hour shortfalls',f'=COUNTIF({rng("N")},"Shortfall")',sum(state(x)=='Shortfall' for x in rows),'i'),metric('Held input checks',f'=COUNTIF({rng("N")},"Held for review")',sum(state(x)=='Held for review' for x in rows),'i')],
       groups,['Enough entered hours','Shortfall','Held input'],lambda r,j:f'=COUNTIFS({rng("B")},B{r},{rng("N")},"{["Enough entered hours","Shortfall","Held for review"][j]}")',lambda g,j:sum(x[1]==g and state(x)==['Enough entered hours','Shortfall','Held for review'][j] for x in rows),
@@ -282,7 +286,7 @@ def submission():
           (anyx(blank(L),neg(exact(C,L))),'Review receipt version')],success)
     return make('Assignment Submission Evidence Check','assignment-submission-evidence-check','Review manually supplied evidence for the exact artifact version, rubric reference, required attachment list and version-specific receipt.',
       ['Assignment alias','Course','Target version','Checked artifact version','Rubric reference ID','Rubric reviewed?','Required attachment count','Observed required count','Exact required list verified?','Attachment list evidence alias','Receipt confirmed?','Receipt version','Receipt evidence alias','Submission evidence outcome'],rows,
-      {13:(guard(expr),state)},
+      {13:(input_guard(expr,"M","Review missing assignment alias"),state)},
       {1:options(groups),5:options(['Yes','No']),6:integer(100000),7:integer(100000),8:options(['Yes','No']),10:options(['Yes','No'])},{6:'i',7:'i'},
       review_metrics('N',rows,state,success),groups,['Evidence checklist ready','Held / review'],review_chart('B','N',success),lambda g,j:sum(x[1]==g and (state(x)==success)==(j==0) for x in rows),
       ['Enter source aliases for the rubric and attachment manifest. Count only required attachments, and manually check the exact required list (including zero required). A count alone is not evidence of matching files. Record receipt reference and version only after verifying actual receipt.','Case-sensitive target, artifact and receipt versions must match; missing evidence holds readiness. This does not inspect attachments, submit homework, answer assignments, assess work or establish grades, deadlines met, or acceptance.'],chart_title='Submission Evidence Completeness by Course')
@@ -318,7 +322,7 @@ def usage():
           (anyx(neg(valid_choice(K,groups)),neg(valid_choice(L,groups)),neg(exact(K,L))),'Review channel mismatch')],success)
     return make('Asset Usage Scope Review','asset-usage-scope-review','Compare manually supplied permission ID/revision, asset ID/version, date window and permitted channel against one planned use; flag missing facts or conflicts.',
       ['Usage record alias','Planned asset ID','Planned asset version','Supplied permission ID','Supplied permission revision','Planned permission revision','Permitted asset ID','Permitted asset version','Supplied start date','Supplied end date','Permitted channel','Planned channel','Planned use date','Conflicting evidence?','Scope review outcome'],rows,
-      {14:(guard(expr),state)},
+      {14:(input_guard(expr,"N","Review missing usage record alias"),state)},
       {8:dateval(),9:dateval(),10:options(groups),11:options(groups),12:dateval(),13:options(['Yes','No'])},{8:'d',9:'d',12:'d'},
       review_metrics('O',rows,state,success,('Usage records reviewed','Matching supplied scope records','Held for review')),groups,['Scope match recorded','Held / review'],review_chart('L','O',success),lambda g,j:sum(x[11]==g and (state(x)==success)==(j==0) for x in rows),
       ['One planned asset use per row. Transcribe explicit supplied permission record ID/revision and permitted asset ID/version, dates and single named channel. Pin the planned permission revision and planned asset version. Exact ID and revision matching is case-sensitive. Planned dates must be on/after reporting date and within the supplied inclusive date range.','This verifies matching supplied facts, not the meaning, authenticity, validity or scope of a license/contract. Missing, conflicting, stale, out-of-window or different-channel evidence holds readiness. Human legal/rights review remains necessary; the workbook does not grant rights or publish assets.'],asof,chart_title='Matching Supplied Scope vs Held Uses by Planned Channel')
@@ -348,7 +352,7 @@ def attribution():
           (neg(exact(F,J)),'Review credit format revision'),(neg(exact(K,q('Yes'))),'Review credit format check')],success)
     return make('Asset Attribution Completeness','asset-attribution-completeness','Compare manually supplied creator and source facts, credit instruction ID and format revision with the recorded credit details.',
       ['Asset alias','Media type','Supplied creator alias','Supplied source alias','Supplied credit rule ID','Supplied format revision','Recorded creator alias','Recorded source alias','Applied credit rule ID','Applied format revision','Format manually checked?','Conflicting evidence?','Completeness outcome'],rows,
-      {12:(guard(expr),state)},
+      {12:(input_guard(expr,"L","Review missing asset alias"),state)},
       {1:options(groups),10:options(['Yes','No']),11:options(['Yes','No'])},{},
       review_metrics('M',rows,state,success,('Credit records reviewed','Completeness recorded','Held for review')),groups,['Completeness recorded','Held / review'],review_chart('B','M',success),lambda g,j:sum(x[1]==g and (state(x)==success)==(j==0) for x in rows),
       ['Use only supplied usable names or aliases, source reference, credit instruction ID and revision; do not invent a creator or licence. Match the internal applied credit/source/rule fields exactly and manually check the format against the actual credit text. Use aliases in shared/public copies.','Separate creator/source/rule mismatches, missing facts, stale format revision, conflict and unchecked format. Completeness records a human-checked checklist, not licence/authorship validation, permission or copyright/legal compliance. The workbook does not generate or publish credits.'],chart_title='Credit Completeness vs Held Records by Media Type')

@@ -1008,11 +1008,11 @@
     },
     {
       "path": "batch10/sheets/README.md",
-      "sha256": "98f5096b2182df387cc218be8191448d02ac735e60e4d6bec46fe1b12d48e464"
+      "sha256": "5f31b5dd8d1604a02bf87493a5f3c1d1d9a04f1fe40299636cfd4bcce3968201"
     },
     {
       "path": "batch10/sheets/build_sheets.py",
-      "sha256": "d1071ad9897a58816fb956d418f9b833f0d45ecc412830fcb12ad3298955c8f1"
+      "sha256": "09aa3877bc2dc3b8ca08b41de6d178949040302a80443d25ab689c4e55006c5a"
     },
     {
       "path": "batch10/sheets/manifest.json",
@@ -1053,6 +1053,10 @@
     {
       "path": "batch10/CATALOG.md",
       "sha256": "2941dba26d3ec95a2d77a6141ba4e1ee7af557a6823c6014f63d0cc407f10a7d"
+    },
+    {
+      "path": "batch10/sheets/verify_missing_row_id_batch10_12.py",
+      "sha256": "4cc70e1b181ba6d1f1a30a9941e8154769f65cd8784ed41dd4c6b0f44e9a0f99"
     }
   ],
   "templates": [
@@ -1284,12 +1288,12 @@
       "files": [
         {
           "path": "batch10/sheets/report-required-partition-coverage.xlsx",
-          "sha256": "e29dd5c2d20155d0cec8ac77cd6f1abda9ae947a733aee71c9038027376aad3e"
+          "sha256": "ad9fc6dafe5c40565f3c8523b640f1c31e61c4870c4466e4b07de74fbaa9939e"
         }
       ],
       "id": "batch10/sheets/report-required-partition-coverage.xlsx",
       "platform": "sheets",
-      "qa": "121 independently expected cached sample formula cells and 29 KPIs across six; formula, chart, validation, negative cases and six local source dashboard previews checked. Native import and visual rendering not verified.",
+      "qa": "121 independently expected cached sample formula cells and 29 KPIs across six; formula, chart, validation, negative cases and six local source dashboard previews checked. Native import and visual rendering not verified. Corrective revision 29 Dec: Exact revised source missing administrative row-ID regression passed independent LibreOffice Calc, distinct known required key preserved or held partial row visible; wholly empty inputs remain blank. Normal sample caches, Dashboard and chart/style XML identical to earlier source; prior QA proof applies to original tested version unless independently rerun.",
       "workflow_family": "report-required-partition-coverage"
     },
     {

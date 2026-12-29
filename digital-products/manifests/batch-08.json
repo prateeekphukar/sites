@@ -853,7 +853,7 @@
         },
         {
           "path": "batch08/ready-to-sell/attendance-review-starter/Peedeefff-Attendance-Review-Starter.zip",
-          "sha256": "fdcb69da5c2043cdccfb896e13f2eb46fa1250c3b6cb4a5db4974c7c0b256305"
+          "sha256": "65a91d1f9c36fcabf4d8a23a3ee7366a60f5084593b1bdec9cebc92f94272efc"
         },
         {
           "path": "batch08/ready-to-sell/attendance-review-starter/Quick-start.md",
@@ -923,11 +923,11 @@
     },
     {
       "path": "batch08/sheets/README.md",
-      "sha256": "93ef6acf4a61f27807e4d337e9be015ff8708e7a845394cff588a24a0cd5a2f1"
+      "sha256": "3b49f74167c5437d1ba587f31f5f4c18e4fdf2d1f6334c47a69eb4974cf02aae"
     },
     {
       "path": "batch08/sheets/build_sheets.py",
-      "sha256": "1ccf90b35be75045b66b9fa31c57c216ce73fa80db95677050d312eb7356ef02"
+      "sha256": "86a42bf0fda15252c5df72f35946a89beba881d5354b4627d945bd1c7a524494"
     },
     {
       "path": "batch08/sheets/manifest.json",
@@ -959,15 +959,27 @@
     },
     {
       "path": "batch08/sheets/verification.json",
-      "sha256": "2ec4ca2afec72c8bebf015cbb657a4b6164f426b50bd762c3c50366c0b26b35d"
+      "sha256": "f9ccc9ec334ee1c232266822aab083afe521f6fce1151022d11cd8ea91c36c1a"
     },
     {
       "path": "batch08/sheets/verify_sheets.py",
-      "sha256": "63daeddbf06da22e46ef8fc083f0701e34eb7905c7b7b059d6efd77de4d94afe"
+      "sha256": "6d164c8d1b55ca22831c44b200817c31c836a28f7f6d4aa28301d96691cf5e88"
     },
     {
       "path": "batch08/CATALOG.md",
       "sha256": "7bcc5266b26067081fd388cbcac4893b6ae68e3d91f7551aad5c2c51f3062178"
+    },
+    {
+      "path": "batch08/sheets/verify_missing_id_recalc.py",
+      "sha256": "e965b3d5ecc86920aacf9f54606df0adff04f6cabf6684ab5b6f30bab846e41e"
+    },
+    {
+      "path": "batch08/sheets/missing-id-recalc.json",
+      "sha256": "75f72e00680c206620c1ab953da97df9f63fdc0e00cf124baeaee5613ef98423"
+    },
+    {
+      "path": "batch08/sheets/NATIVE-REPAIR-QA.md",
+      "sha256": "8bfece6e7a7eaf0f9fa56b6204d83a3e9a1f6e1d7d9eac1c364219069b9033bc"
     }
   ],
   "templates": [
@@ -1175,72 +1187,72 @@
       "files": [
         {
           "path": "batch08/sheets/appointment-attendance-outcome-audit.xlsx",
-          "sha256": "685c98bcad56282f1908726bc4947f0260d4cb14c5afe66c3cf259858aeed9b4"
+          "sha256": "915aad75ba01bbfac9e93da0e84c9cae45c5b64fc468e441a652a1bbff927b12"
         }
       ],
       "id": "batch08/sheets/appointment-attendance-outcome-audit.xlsx",
       "platform": "sheets",
-      "qa": "89 independently expected cached sample formula cells and 21 KPI checks across six; chart, validation, negative examples and local dashboard previews inspected. Native initial import, chart metadata, attendance denominator recalculation/restore and exact corrected zero-denominator formula verified; final changed XLSX not independently re-imported; native render uninspected.",
+      "qa": "89 independently expected cached sample formula cells and 21 KPI checks across six; chart, validation, negative examples and local dashboard previews inspected. Native initial import, chart metadata, attendance denominator recalculation/restore and exact corrected zero-denominator formula verified; final changed XLSX not independently re-imported; native render uninspected. Corrective revision 29 Dec: Exact revised source missing-ID mutation and restoration verified in native Sheets, explicit held status and no invented eligible subject, empty row blank. Native visual render unverified. Normal sample caches, Dashboard and chart/style XML identical to earlier source; prior QA proof applies to original tested version unless independently rerun.",
       "workflow_family": "appointment-attendance-outcome-audit"
     },
     {
       "files": [
         {
           "path": "batch08/sheets/cancelled-slot-waitlist-match.xlsx",
-          "sha256": "94f80a7f993db70312272525cfb8748a0c1690cfb9e3ccf825cdc255e65e48b1"
+          "sha256": "ffe1f75667ff23634c17a0ceee275468e3bc5f82df24f97b2f35fb79c3a5631c"
         }
       ],
       "id": "batch08/sheets/cancelled-slot-waitlist-match.xlsx",
       "platform": "sheets",
-      "qa": "89 independently expected cached sample formula cells and 21 KPI checks across six; chart, validation, negative examples and local dashboard previews inspected. Native import and visual rendering not verified.",
+      "qa": "89 independently expected cached sample formula cells and 21 KPI checks across six; chart, validation, negative examples and local dashboard previews inspected. Native import and visual rendering not verified. Corrective revision 29 Dec: Exact revised source missing-ID mutation and restoration verified in native Sheets, explicit held status and no invented eligible subject, empty row blank. Native visual render unverified. Normal sample caches, Dashboard and chart/style XML identical to earlier source; prior QA proof applies to original tested version unless independently rerun.",
       "workflow_family": "cancelled-slot-waitlist-match"
     },
     {
       "files": [
         {
           "path": "batch08/sheets/appointment-buffer-conflict-check.xlsx",
-          "sha256": "69f198a430aae520f364cd72954f0daafaf56d0248921e9d58ea8c85b320ebe2"
+          "sha256": "1c68015dcf297679717e38771197a57743dda0715025681c980209d681a88d2a"
         }
       ],
       "id": "batch08/sheets/appointment-buffer-conflict-check.xlsx",
       "platform": "sheets",
-      "qa": "89 independently expected cached sample formula cells and 21 KPI checks across six; chart, validation, negative examples and local dashboard previews inspected. Native import and visual rendering not verified.",
+      "qa": "89 independently expected cached sample formula cells and 21 KPI checks across six; chart, validation, negative examples and local dashboard previews inspected. Native import and visual rendering not verified. Corrective revision 29 Dec: Exact revised source missing-ID mutation and restoration verified in native Sheets, explicit held status and no invented eligible subject, empty row blank. Native visual render unverified. Normal sample caches, Dashboard and chart/style XML identical to earlier source; prior QA proof applies to original tested version unless independently rerun.",
       "workflow_family": "appointment-buffer-conflict-check"
     },
     {
       "files": [
         {
           "path": "batch08/sheets/appointment-reschedule-state-reconcile.xlsx",
-          "sha256": "1b39944576843f75ac5af53a868122d1e7dde3ca10bf91c836dc62bcc3049ad8"
+          "sha256": "3c01ca47c7766bbc827913bc3b4058f24ed3db6a2929894e452c4c9a1be87c71"
         }
       ],
       "id": "batch08/sheets/appointment-reschedule-state-reconcile.xlsx",
       "platform": "sheets",
-      "qa": "89 independently expected cached sample formula cells and 21 KPI checks across six; chart, validation, negative examples and local dashboard previews inspected. Native import and visual rendering not verified.",
+      "qa": "89 independently expected cached sample formula cells and 21 KPI checks across six; chart, validation, negative examples and local dashboard previews inspected. Native import and visual rendering not verified. Corrective revision 29 Dec: Exact revised source missing-ID mutation and restoration verified in native Sheets, explicit held status and no invented eligible subject, empty row blank. Native visual render unverified. Normal sample caches, Dashboard and chart/style XML identical to earlier source; prior QA proof applies to original tested version unless independently rerun.",
       "workflow_family": "appointment-reschedule-state-reconcile"
     },
     {
       "files": [
         {
           "path": "batch08/sheets/service-session-credit-reconcile.xlsx",
-          "sha256": "29545d1d02d49909c860188067fdd3e27406f6c1210c675ba636dc2c246519fd"
+          "sha256": "f5c8c8898471dd5265feb59e5a552018ba6e2b585da632643329b3129f923740"
         }
       ],
       "id": "batch08/sheets/service-session-credit-reconcile.xlsx",
       "platform": "sheets",
-      "qa": "89 independently expected cached sample formula cells and 21 KPI checks across six; chart, validation, negative examples and local dashboard previews inspected. Native import and visual rendering not verified.",
+      "qa": "89 independently expected cached sample formula cells and 21 KPI checks across six; chart, validation, negative examples and local dashboard previews inspected. Native import and visual rendering not verified. Corrective revision 29 Dec: Exact revised source missing-ID mutation and restoration verified in native Sheets, explicit held status and no invented eligible subject, empty row blank. Native visual render unverified. Normal sample caches, Dashboard and chart/style XML identical to earlier source; prior QA proof applies to original tested version unless independently rerun.",
       "workflow_family": "service-session-credit-reconcile"
     },
     {
       "files": [
         {
           "path": "batch08/sheets/appointment-confirmation-evidence-gate.xlsx",
-          "sha256": "3314585364fc55728fb5e27101f14fa75fd3c2049a71d6ac74e19d64081c4c8f"
+          "sha256": "bf3c9748ac8c4d900746112d9c2101f61deb714c9801a6196f5fbd9a9e5e04f7"
         }
       ],
       "id": "batch08/sheets/appointment-confirmation-evidence-gate.xlsx",
       "platform": "sheets",
-      "qa": "89 independently expected cached sample formula cells and 21 KPI checks across six; chart, validation, negative examples and local dashboard previews inspected. Native import and visual rendering not verified.",
+      "qa": "89 independently expected cached sample formula cells and 21 KPI checks across six; chart, validation, negative examples and local dashboard previews inspected. Native import and visual rendering not verified. Corrective revision 29 Dec: Exact revised source missing-ID mutation and restoration verified in native Sheets, explicit held status and no invented eligible subject, empty row blank. Native visual render unverified. Independent forced Calc mutation also passed. Normal sample caches, Dashboard and chart/style XML identical to earlier source; prior QA proof applies to original tested version unless independently rerun.",
       "workflow_family": "appointment-confirmation-evidence-gate"
     }
   ]

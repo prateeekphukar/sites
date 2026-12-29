@@ -13,15 +13,27 @@ def dateval():return {"validate":"date","criteria":"between","minimum":datetime(
 def positive(n=1e12):return {"validate":"decimal","criteria":"between","minimum":0,"maximum":n}
 def integer(n):return {"validate":"integer","criteria":"between","minimum":0,"maximum":n}
 def options(values):return {"validate":"list","source":list(values)}
-def guard(expr):
-    return lambda r:f'=IF(A{r}="","",{expr(r)})'
+def status_guard(expr,last_input,missing_id):
+    # Only a wholly empty input record is invisible; partial rows join review.
+    return lambda r:f'=IF(COUNTA(A{r}:{last_input}{r})=0,"",IF(LEN(TRIM(A{r}&""))=0,"{missing_id}",{expr(r)}))'
+def dependent(expr):
+    # Depend on the upstream status, not the raw ID.
+    return lambda r:'='+expr(r)
 def total(rows,c):return sum(x[c] for x in rows)
 def cnt():return f'=COUNTA({rng("A")})'
 def metric(label,formula,value,kind="n"):return label,formula,value,kind
 
 def make(title,slug,description,headers,rows,formulas,validation,types,metrics,groups,series,gs,gv,instructions,asof=None,chart_title="At a glance",chart_pct=False,period=None):
     wb=xlsxwriter.Workbook(OUT/(slug+'.xlsx'))
-    wb.set_properties({'title':title,'author':'Peedeefff','comments':'Original template with fictional example data. No macros.'})
+    # Fixed original creation timestamps keep unrelated package parts byte-identical.
+    created={
+      'appointment-attendance-outcome-audit':datetime(2026,12,29,2,37,42),
+      'appointment-buffer-conflict-check':datetime(2026,12,29,2,35,42),
+      'appointment-confirmation-evidence-gate':datetime(2026,12,29,2,35,43),
+      'appointment-reschedule-state-reconcile':datetime(2026,12,29,2,35,42),
+      'cancelled-slot-waitlist-match':datetime(2026,12,29,2,35,42),
+      'service-session-credit-reconcile':datetime(2026,12,29,2,35,43)}[slug]
+    wb.set_properties({'title':title,'author':'Peedeefff','comments':'Original template with fictional example data. No macros.','created':created})
     wb.set_calc_mode('auto')
     navy,teal,ink,light='#122D3B','#087F78','#233849','#E6F5F2'
     title_style=wb.add_format({'font_name':'Aptos Display','font_size':22,'bold':True,'font_color':'#FFFFFF','bg_color':navy,'valign':'vcenter'})
@@ -176,6 +188,7 @@ def attendance():
        ('APT-DEMO-09','Salon',D(2027,1,22),90,'Completed','EVT-9',None,None),
     ]
     def state(x):
+        if not x[0] or not str(x[0]).strip():return 'Held missing booking ID'
         if sum(y[0].casefold()==x[0].casefold() for y in rows)>1:return 'Held duplicate booking ID'
         if not x[5].strip():return 'Held missing evidence'
         if x[2]>=asof:return 'Held not past date'
@@ -193,7 +206,7 @@ def attendance():
     denomf=f'COUNTIF({rng("G")},"Completed recorded")+COUNTIF({rng("G")},"No-show recorded")'
     return make('Appointment Attendance Outcome Audit','appointment-attendance-outcome-audit','Audit uniquely recorded past booked appointments in an explicit UTC date range, separating cancellations, attendance denominator, held data and booked service minutes.',
       ['Booked ID alias','Service','Booked UTC date','Booked duration minutes','Recorded outcome','Outcome evidence alias','Audit outcome','Completed booked minutes'],rows,
-      {6:(guard(expr),state),7:(guard(lambda r:f'IF(G{r}="","",IF(G{r}="Completed recorded",D{r},0))'),completed)},
+      {6:(status_guard(expr,'F','Held missing booking ID'),state),7:(dependent(lambda r:f'IF(G{r}="","",IF(G{r}="Completed recorded",D{r},0))'),completed)},
       {1:options(SERVICES),2:dateval(),3:integer(1440),4:options(['Completed','No-show','Cancelled','Unknown'])},{2:'d',3:'i',7:'i'},
       [metric('Attendance denominator (not cancellations)','='+denomf,denom,'i'),metric('No-show fraction (eligible)',f'=IF(({denomf})=0,"",COUNTIF({rng("G")},"No-show recorded")/({denomf}))',cached_rate,'p'),metric('Cancelled bookings in period',f'=COUNTIF({rng("G")},"Cancelled recorded")',sum(state(x)=='Cancelled recorded' for x in rows),'i'),metric('Completed booked minutes',f'=SUM({rng("H")})',sum(map(completed,rows)),'i'),metric('Held input records (exclude review)',f'=COUNTIF({rng("G")},"Held*")',sum(state(x).startswith('Held') for x in rows),'i')],
       SERVICES,['Completed','No-show','Cancelled'],lambda r,j:f'=COUNTIFS({rng("B")},B{r},{rng("G")},"{["Completed recorded","No-show recorded","Cancelled recorded"][j]}")',lambda g,j:sum(x[1]==g and state(x)==['Completed recorded','No-show recorded','Cancelled recorded'][j] for x in rows),
@@ -216,6 +229,7 @@ def waitlist():
     ]
     success='Matched for human review'
     def state(x):
+        if not x[0] or not str(x[0]).strip():return 'Held missing comparison alias'
         if x[2]!='Cancelled' or not x[3].strip():return 'Held cancellation evidence'
         if x[16]!='Yes' or not x[17].strip():return 'Held opt-in evidence'
         if not x[18].strip():return 'Held candidate requirement evidence'
@@ -242,7 +256,7 @@ def waitlist():
           (anyx(G+'<>'+M,H+'<'+N,H+'+'+P+'>'+O),'Held availability mismatch')],success)
     return make('Cancelled Slot Waitlist Match','cancelled-slot-waitlist-match','Compare a recorded cancelled slot against one explicitly opted-in candidate with a service, provider, UTC date, availability and duration requirement.',
       ['Comparison alias','Cancelled slot ID','Slot status','Cancellation evidence alias','Slot service','Slot provider alias','Slot UTC date','Slot start minute UTC','Slot duration min','Waitlist candidate alias','Candidate service','Candidate provider alias','Available UTC date','Available start min UTC','Available end min UTC','Required duration min','Opt-in recorded?','Opt-in evidence alias','Requirement evidence alias','Match gate'],rows,
-      {19:(guard(expr),state)},
+      {19:(status_guard(expr,'S','Held missing comparison alias'),state)},
       {2:options(['Cancelled','Active','Unknown']),4:options(SERVICES),6:dateval(),7:integer(1439),8:integer(1440),10:options(SERVICES),12:dateval(),13:integer(1439),14:integer(1440),15:integer(1440),16:options(['Yes','No'])},{6:'d',7:'i',8:'i',12:'d',13:'i',14:'i',15:'i'},
       review_metrics('T',rows,state,success,('Candidate/slot pairs reviewed','Matched facts for review','Held comparisons')),SERVICES,['Matched facts','Held'],review_chart('E','T',success),lambda g,j:sum(x[4]==g and (state(x)==success)==(j==0) for x in rows),
       ['UTC only: all start/end times are whole minutes since midnight on the stated UTC date (600 = 10:00 UTC, 1440 = exclusive midnight). Same-day slots relative to as-of are deliberately held. Candidate must be available from slot start through required duration; duration must fit. Use exact service/provider aliases; compare one candidate and slot per row; repeated pairs are held.','Record cancellation/slot-facts evidence, explicit opt-in evidence and separate candidate requirement/availability evidence manually. A repeated slot ID with conflicting supplied facts is held. Multiple matched candidates do not reserve a slot, establish priority, verify permission or justify contacting a candidate. Recheck current availability/opt-in in authorized source. No booking or sending.'],asof,chart_title='Candidate/Slot Matches vs Holds by Service')
@@ -259,6 +273,7 @@ def buffer():
        ('SLOT-DEMO-06','Consultation','P3','R3',D(2027,2,1),730,30,0,0,None,None,None,None,None),
     ]
     def valid(x):
+        if not x[0] or not str(x[0]).strip():return 'Held missing slot ID'
         if sum(y[0].casefold()==x[0].casefold() for y in rows)>1:return 'Held duplicate slot ID'
         if x[4]<=asof:return 'Held not future date'
         if x[5]-x[7]<0 or x[5]+x[6]+x[8]>1440:return 'Held cross-midnight buffer'
@@ -285,9 +300,9 @@ def buffer():
     conflict_formula=lambda r:f'IF(L{r}="Input ready",{cf(r,"C")}+{cf(r,"D")}-{cf(r,"CD")}-1,"")'
     return make('Appointment Buffer Conflict Check','appointment-buffer-conflict-check','Check supplied appointment intervals including setup/cleanup against every valid row on the same UTC date with a shared provider OR resource.',
       ['Slot ID alias','Service','Provider alias','Resource alias','UTC date','Start minute UTC','Duration minutes','Setup minutes','Cleanup minutes','Buffered start UTC','Buffered end UTC','Input gate','Other overlapping slots','Conflict outcome'],rows,
-      {9:(guard(lambda r:f'IF(L{r}="Input ready",F{r}-H{r},"")'),start),10:(guard(lambda r:f'IF(L{r}="Input ready",F{r}+G{r}+I{r},"")'),end),
-       11:(guard(expr),valid),12:(guard(conflict_formula),conflicts),
-       13:(guard(lambda r:f'IF(L{r}="","",IF(L{r}<>"Input ready","Held invalid interval",IF(M{r}>0,"Overlap detected","No overlap in valid rows")))'),state)},
+      {9:(dependent(lambda r:f'IF(L{r}="Input ready",F{r}-H{r},"")'),start),10:(dependent(lambda r:f'IF(L{r}="Input ready",F{r}+G{r}+I{r},"")'),end),
+       11:(status_guard(expr,'I','Held missing slot ID'),valid),12:(dependent(conflict_formula),conflicts),
+       13:(dependent(lambda r:f'IF(L{r}="","",IF(L{r}<>"Input ready","Held invalid interval",IF(M{r}>0,"Overlap detected","No overlap in valid rows")))'),state)},
       {1:options(SERVICES),4:dateval(),5:integer(1439),6:integer(1440),7:integer(1440),8:integer(1440)},{4:'d',5:'i',6:'i',7:'i',8:'i',9:'i',10:'i',12:'i'},
       [metric('Valid rows with detected overlap',f'=COUNTIF({rng("N")},"Overlap detected")',sum(state(x)=='Overlap detected' for x in rows),'i'),metric('No overlap among valid rows',f'=COUNTIF({rng("N")},"No overlap in valid rows")',sum(state(x)=='No overlap in valid rows' for x in rows),'i'),metric('Held invalid rows (unknown conflicts)',f'=COUNTIF({rng("N")},"Held invalid interval")',sum(state(x)=='Held invalid interval' for x in rows),'i')],
       SERVICES,['Detected overlap','No overlap in valid rows','Held invalid'],lambda r,j:f'=COUNTIFS({rng("B")},B{r},{rng("N")},"{["Overlap detected","No overlap in valid rows","Held invalid interval"][j]}")',lambda g,j:sum(x[1]==g and state(x)==['Overlap detected','No overlap in valid rows','Held invalid interval'][j] for x in rows),
@@ -305,6 +320,7 @@ def reschedule():
     success='Reschedule evidence reconciled'
     def idcount(v):return sum(y[2].casefold()==v.casefold() for y in rows)+sum(y[5].casefold()==v.casefold() for y in rows)
     def state(x):
+        if not x[0] or not str(x[0]).strip():return 'Held missing review alias'
         if x[2].casefold()==x[5].casefold() or idcount(x[2])>1 or idcount(x[5])>1:return 'Held duplicate or linked chain'
         if not x[8].strip():return 'Held missing linkage evidence'
         if (x[2],x[3],x[5],x[6])!=(x[9],x[10],x[11],x[12]):return 'Held stale linkage ID/version'
@@ -321,7 +337,7 @@ def reschedule():
           (anyx(neg(valid_choice(E,['Cancelled','Superseded'])),neg(exact(H,q('Active')))),'Held no confirmed single active')],success)
     return make('Appointment Reschedule State Reconcile','appointment-reschedule-state-reconcile','Check a versioned old/new appointment pair against supplied linkage evidence and exactly one active new record.',
       ['Review alias','Service','Old record ID','Old record version','Old recorded status','New record ID','New record version','New recorded status','Linkage evidence alias','Linked old ID','Linked old version','Linked new ID','Linked new version','Reconciliation outcome'],rows,
-      {13:(guard(expr),state)},
+      {13:(status_guard(expr,'M','Held missing review alias'),state)},
       {1:options(SERVICES),4:options(['Active','Cancelled','Superseded','Pending','Unknown']),7:options(['Active','Cancelled','Superseded','Pending','Unknown'])},{},
       review_metrics('N',rows,state,success,('Pair reviews recorded','Single active linked pairs','Held pairs')),SERVICES,['Reconciled evidence','Held'],review_chart('B','N',success),lambda g,j:sum(x[1]==g and (state(x)==success)==(j==0) for x in rows),
       ['Enter one isolated old/new pair; exact version and linked record identifiers must match the human-verified linkage evidence. Old must be Cancelled or Superseded and new Active. Duplicate or reused IDs (case-insensitive) across all pair rows, including chains, are held for manual reconciliation rather than assumed independent.','A pending or two-active state never qualifies. This is a snapshot of supplied records, not live calendar state, cancellation or rescheduling authorization. Chains and conflicts require manually reviewing complete source history. No scheduling action.'],chart_title='Single-active Linked Pairs vs Held Pairs')
@@ -342,6 +358,7 @@ def credits():
     def sess(x):return [(x[i],x[i+1],x[i+2]) for i in (4,7,10)]
     def scount(v):return sum(a.casefold()==v.casefold() for y in rows for a,b,c in sess(y) if a)
     def gate(x):
+        if not x[0] or not str(x[0]).strip():return 'Held missing allowance ID'
         if not x[2].strip():return 'Held missing owner allowance'
         if sum(y[0].casefold()==x[0].casefold() for y in rows)>1:return 'Held duplicate allowance ID'
         nonempty=[(a,b,c) for a,b,c in sess(x) if any(v not in ('',None) for v in (a,b,c))]
@@ -363,8 +380,8 @@ def credits():
     eligible = [x for x in rows if state(x)=='Allowance reconciled']
     return make('Service Session Credit Reconcile','service-session-credit-reconcile','One row per owner-supplied allowance, with up to three supplied unique session records; only recorded completed units count, pending and voided are excluded.',
       ['Allowance ID alias','Service','Owner allowance evidence alias','Allowance units','Session 1 ID','Session 1 state','Session 1 units','Session 2 ID','Session 2 state','Session 2 units','Session 3 ID','Session 3 state','Session 3 units','Input gate','Recorded completed units','Reconciled remaining units','Reconciliation outcome'],rows,
-      {13:(guard(expr),gate),14:(guard(useform),used),15:(guard(lambda r:f'IF(Q{r}="Allowance reconciled",D{r}-O{r},"")'),remain),
-       16:(guard(lambda r:f'IF(N{r}="","",IF(N{r}<>"Input ready","Held input facts",IF(O{r}>D{r},"Held overage","Allowance reconciled")))'),state)},
+      {13:(status_guard(expr,'M','Held missing allowance ID'),gate),14:(dependent(useform),used),15:(dependent(lambda r:f'IF(Q{r}="Allowance reconciled",D{r}-O{r},"")'),remain),
+       16:(dependent(lambda r:f'IF(N{r}="","",IF(N{r}<>"Input ready","Held input facts",IF(O{r}>D{r},"Held overage","Allowance reconciled")))'),state)},
       {1:options(SERVICES),3:integer(100000000),5:options(['Completed','Pending','Voided']),6:integer(100000000),8:options(['Completed','Pending','Voided']),9:integer(100000000),11:options(['Completed','Pending','Voided']),12:integer(100000000)},{3:'i',6:'i',9:'i',12:'i',14:'i',15:'i'},
       [metric('Allowances reconciled',f'=COUNTIF({rng("Q")},"Allowance reconciled")',len(eligible),'i'),metric('Reconciled completed units',f'=SUMIF({rng("Q")},"Allowance reconciled",{rng("O")})',sum(used(x) for x in eligible),'i'),metric('Reconciled remaining units',f'=SUM({rng("P")})',sum(remain(x) for x in eligible),'i'),metric('Held input or overage rows',f'=COUNTIF({rng("Q")},"Held*")',len(rows)-len(eligible),'i')],
       SERVICES,['Reconciled completed units','Reconciled remaining units'],lambda r,j:f'=SUMIFS({rng("O" if j==0 else "P")},{rng("B")},B{r},{rng("Q")},"Allowance reconciled")',lambda g,j:sum((used(x) if j==0 else remain(x)) for x in eligible if x[1]==g),
@@ -382,6 +399,7 @@ def confirmation():
        ('CONF-DEMO-8','Consultation','SL-8','v1',D(2027,2,8),850,'Confirmed','EV-8','SL-9','v1','Email','PERM-8','Email',D(2027,1,31),None),
     ]
     def state(x):
+        if not x[0] or not str(x[0]).strip():return 'Held missing review alias'
         if x[6]!='Confirmed':return 'Held status not confirmed'
         if not x[7].strip() or not x[8].strip() or not x[9].strip():return 'Held missing confirmation evidence'
         if x[2]!=x[8] or x[3]!=x[9]:return 'Held stale slot ID/version'
@@ -402,7 +420,7 @@ def confirmation():
           (anyx(neg(valid_date(N)),N+'>Dashboard!$C$3',E+'<=Dashboard!$C$3'),'Held confirmation/slot date')],success)
     return make('Appointment Confirmation Evidence Gate','appointment-confirmation-evidence-gate','Check a manually recorded confirmed status and evidence reference tied to the exact current slot ID/version and explicitly supplied permitted channel.',
       ['Review alias','Service','Current slot ID','Current slot version','Current UTC date','Current start minute UTC','Recorded confirmation status','Confirmation evidence alias','Evidence slot ID','Evidence slot version','Permitted channel','Channel permission evidence','Evidence channel','Confirmation UTC date','Confirmation gate'],rows,
-      {14:(guard(expr),state)},
+      {14:(status_guard(expr,'N','Held missing review alias'),state)},
       {1:options(SERVICES),4:dateval(),5:integer(1439),6:options(['Confirmed','Pending','Declined','Unknown']),10:options(channels),12:options(channels),13:dateval()},{4:'d',5:'i',13:'d'},
       review_metrics('O',rows,state,success,('Confirmation records reviewed','Evidence recorded','Held records')),SERVICES,['Evidence recorded','Held'],review_chart('B','O',success),lambda g,j:sum(x[1]==g and (state(x)==success)==(j==0) for x in rows),
       ['One current slot ID/version per record; duplicates held. UTC date and integer minutes since midnight required. Evidence must record explicit Confirmed status for exact current slot ID AND version, supplied permissible channel and matching evidence channel; manually verify the references. Evidence UTC date must be no later than as-of, and target slot must be on a strictly later UTC date.','Recorded confirmation is not legal consent, real-time availability, successful delivery or a booking assertion. Pending/declined/unknown or stale evidence never qualify. Recheck source and current channel permission with authorized human. No messages, booking or payment actions.'],asof,chart_title='Version-matched Confirmation Evidence vs Holds')
@@ -412,5 +430,6 @@ if __name__=='__main__':
     refs=['https://www.etsy.com/listing/4514550857/salon-appointment-booking-calendar-excel','https://www.etsy.com/listing/4583181195/tutoring-business-tracker-session-log','https://creatortree.gumroad.com/l/gmfdd','https://n8n.io/workflows/21340-fill-cancelled-appointment-slots-from-a-google-sheets-waitlist-via-gmail/']
     for m,f,ref in zip(records,families,[refs[0],refs[3],refs[0],refs[2],refs[1],refs[2]]):
         m['workflow_family']=f;m['demand_reference']=ref;m['dedup_note']='Treat matching workflows in other formats as format variants, not additional unique families.'
+    records[0]['zero_eligible_denominator']='blank/not assessable; verified static formula and logic fixture'
     (OUT/'manifest.json').write_text(json.dumps(records,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     print('Generated',len(records),'formula-bearing workbooks')
