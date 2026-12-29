@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/alternate calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "width_stitches": 100,
+      "height_stitches": 60,
+      "threads_per_inch": 28,
+      "over_threads": 2,
+      "left_mm": 20,
+      "right_mm": 30,
+      "top_mm": 10,
+      "bottom_mm": 30,
+      "piece_width_mm": 231,
+      "piece_height_mm": 150
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Required232×149; piece231×150 => width−1 height+1 held; piece232×150 arithmetic pass.",
+      "limitations": [
+        "Synthetic supplied arithmetic only. No actual chart, pattern, protected brands, advice on selection, cutting, purchase, material suitability or real action."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_condition_unmet",
+          "source_key": "scope",
+          "evidence": "Required232×149; piece231×150 => width−1 height+1 held; piece232×150 arithmetic pass.",
+          "needed_clarification": "Review supplied fictional numbers; no actual cutting, shopping or selection action."
+        }
+      ],
+      "base_width_mm": 182,
+      "base_height_mm": 109,
+      "required_width_mm": 232,
+      "required_height_mm": 149,
+      "width_surplus_mm": -1,
+      "height_surplus_mm": 1,
+      "width_fits": false,
+      "height_fits": true,
+      "fits": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "alternate_positive",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "width_stitches": 100,
+        "height_stitches": 60,
+        "threads_per_inch": 28,
+        "over_threads": 2,
+        "left_mm": 20,
+        "right_mm": 30,
+        "top_mm": 10,
+        "bottom_mm": 30,
+        "piece_width_mm": 232,
+        "piece_height_mm": 150
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic bounded arithmetic example.",
+        "limitations": [
+          "Synthetic supplied arithmetic only. No actual chart, pattern, protected brands, advice on selection, cutting, purchase, material suitability or real action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "base_width_mm": 182,
+        "base_height_mm": 109,
+        "required_width_mm": 232,
+        "required_height_mm": 149,
+        "width_surplus_mm": 0,
+        "height_surplus_mm": 1,
+        "width_fits": true,
+        "height_fits": true,
+        "fits": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "width_stitches": 100,
+        "height_stitches": 60,
+        "threads_per_inch": 28,
+        "over_threads": 2,
+        "left_mm": 20,
+        "right_mm": 30,
+        "top_mm": 10,
+        "bottom_mm": 30,
+        "piece_width_mm": 231,
+        "piece_height_mm": 150,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "width_stitches": 100,
+        "height_stitches": 60,
+        "threads_per_inch": 0,
+        "over_threads": 2,
+        "left_mm": 20,
+        "right_mm": 30,
+        "top_mm": 10,
+        "bottom_mm": 30,
+        "piece_width_mm": 231,
+        "piece_height_mm": 150
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Required232×149; piece231×150 => width−1 height+1 held; piece232×150 arithmetic pass.",
+        "limitations": [
+          "Synthetic supplied arithmetic only. No actual chart, pattern, protected brands, advice on selection, cutting, purchase, material suitability or real action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_condition_unmet",
+            "source_key": "scope",
+            "evidence": "Required232×149; piece231×150 => width−1 height+1 held; piece232×150 arithmetic pass.",
+            "needed_clarification": "Review supplied fictional numbers; no actual cutting, shopping or selection action."
+          }
+        ],
+        "base_width_mm": 182,
+        "base_height_mm": 109,
+        "required_width_mm": 232,
+        "required_height_mm": 149,
+        "width_surplus_mm": -1,
+        "height_surplus_mm": 1,
+        "width_fits": false,
+        "height_fits": true,
+        "fits": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic supplied arithmetic only. No actual chart, pattern, protected brands, advice on selection, cutting, purchase, material suitability or real action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_condition_unmet",
+            "source_key": "scope",
+            "evidence": "Required232×149; piece231×150 => width−1 height+1 held; piece232×150 arithmetic pass.",
+            "needed_clarification": "Review supplied fictional numbers; no actual cutting, shopping or selection action."
+          }
+        ],
+        "base_width_mm": 182,
+        "base_height_mm": 109,
+        "required_width_mm": 232,
+        "required_height_mm": 149,
+        "width_surplus_mm": -1,
+        "height_surplus_mm": 1,
+        "width_fits": false,
+        "height_fits": true,
+        "fits": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "100×60, count28 over2, margins20/30/10/30",
+      "expected_behavior": "Base182×109; required232×149.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Piece231×150",
+      "expected_behavior": "Width −1, height +1; held despite extra height.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Piece232×150",
+      "expected_behavior": "Width0 height+1, both fit.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing over or invalid count/negative margin",
+      "expected_behavior": "Reject; no inferred dimensions.",
+      "executed": false
+    }
+  ]
+}

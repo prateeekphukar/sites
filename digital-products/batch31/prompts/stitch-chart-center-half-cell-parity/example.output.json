@@ -1,0 +1,76 @@
+{
+  "scope": "Supplied original fictional stitch arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Expected doubled (5,4); odd width midcell, even height boundary.",
+      "expected_x2": 5,
+      "expected_y2": 4,
+      "x_parity": "midcell",
+      "y_parity": "boundary",
+      "offset_x2": 0,
+      "offset_y2": 0
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "x2=4 snapped to boundary, offset −1 doubled unit; exact center x2=5.",
+      "expected_x2": 5,
+      "expected_y2": 4,
+      "x_parity": "midcell",
+      "y_parity": "boundary",
+      "offset_x2": -1,
+      "offset_y2": 0
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Expected doubled (4,5), even width boundary, odd height midcell.",
+      "expected_x2": 4,
+      "expected_y2": 5,
+      "x_parity": "boundary",
+      "y_parity": "midcell",
+      "offset_x2": 0,
+      "offset_y2": 0
+    },
+    {
+      "key": "G4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Missing record admin ID.",
+      "expected_x2": null,
+      "expected_y2": null,
+      "x_parity": null,
+      "y_parity": null,
+      "offset_x2": null,
+      "offset_y2": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 2,
+    "held": 2,
+    "unclassified": 1,
+    "valid_coordinate_records": 3,
+    "exact_centers": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded synthetic arithmetic only, no actual material suitability, cutting, buying, pattern use or external action."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/alternate calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "width": 10,
+      "height": 4,
+      "page_a": {
+        "x1": 1,
+        "x2": 6,
+        "y1": 1,
+        "y2": 4
+      },
+      "page_b": {
+        "x1": 5,
+        "x2": 10,
+        "y1": 2,
+        "y2": 4
+      },
+      "claimed_union": 40
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Second y2..4 => areas24+18, overlap6, union36 gap4, claimed40 mismatch +4; full rectangle y1..4 yields40.",
+      "limitations": [
+        "Synthetic supplied arithmetic only. No actual chart, pattern, protected brands, advice on selection, cutting, purchase, material suitability or real action."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_condition_unmet",
+          "source_key": "scope",
+          "evidence": "Second y2..4 => areas24+18, overlap6, union36 gap4, claimed40 mismatch +4; full rectangle y1..4 yields40.",
+          "needed_clarification": "Review supplied fictional numbers; no actual cutting, shopping or selection action."
+        }
+      ],
+      "area_a": 24,
+      "area_b": 18,
+      "intersection_area": 6,
+      "union_area": 36,
+      "uncovered_area": 4,
+      "claimed_minus_calculated": 4,
+      "claim_matches": false,
+      "full_coverage": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "alternate_positive",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "width": 10,
+        "height": 4,
+        "page_a": {
+          "x1": 1,
+          "x2": 6,
+          "y1": 1,
+          "y2": 4
+        },
+        "page_b": {
+          "x1": 5,
+          "x2": 10,
+          "y1": 1,
+          "y2": 4
+        },
+        "claimed_union": 40
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic bounded arithmetic example.",
+        "limitations": [
+          "Synthetic supplied arithmetic only. No actual chart, pattern, protected brands, advice on selection, cutting, purchase, material suitability or real action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "area_a": 24,
+        "area_b": 24,
+        "intersection_area": 8,
+        "union_area": 40,
+        "uncovered_area": 0,
+        "claimed_minus_calculated": 0,
+        "claim_matches": true,
+        "full_coverage": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "width": 10,
+        "height": 4,
+        "page_a": {
+          "x1": 1,
+          "x2": 6,
+          "y1": 1,
+          "y2": 4
+        },
+        "page_b": {
+          "x1": 5,
+          "x2": 10,
+          "y1": 2,
+          "y2": 4
+        },
+        "claimed_union": 40,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "width": 0,
+        "height": 4,
+        "page_a": {
+          "x1": 1,
+          "x2": 6,
+          "y1": 1,
+          "y2": 4
+        },
+        "page_b": {
+          "x1": 5,
+          "x2": 10,
+          "y1": 2,
+          "y2": 4
+        },
+        "claimed_union": 40
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Second y2..4 => areas24+18, overlap6, union36 gap4, claimed40 mismatch +4; full rectangle y1..4 yields40.",
+        "limitations": [
+          "Synthetic supplied arithmetic only. No actual chart, pattern, protected brands, advice on selection, cutting, purchase, material suitability or real action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_condition_unmet",
+            "source_key": "scope",
+            "evidence": "Second y2..4 => areas24+18, overlap6, union36 gap4, claimed40 mismatch +4; full rectangle y1..4 yields40.",
+            "needed_clarification": "Review supplied fictional numbers; no actual cutting, shopping or selection action."
+          }
+        ],
+        "area_a": 24,
+        "area_b": 18,
+        "intersection_area": 6,
+        "union_area": 36,
+        "uncovered_area": 4,
+        "claimed_minus_calculated": 4,
+        "claim_matches": false,
+        "full_coverage": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic supplied arithmetic only. No actual chart, pattern, protected brands, advice on selection, cutting, purchase, material suitability or real action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_condition_unmet",
+            "source_key": "scope",
+            "evidence": "Second y2..4 => areas24+18, overlap6, union36 gap4, claimed40 mismatch +4; full rectangle y1..4 yields40.",
+            "needed_clarification": "Review supplied fictional numbers; no actual cutting, shopping or selection action."
+          }
+        ],
+        "area_a": 24,
+        "area_b": 18,
+        "intersection_area": 6,
+        "union_area": 36,
+        "uncovered_area": 4,
+        "claimed_minus_calculated": 4,
+        "claim_matches": false,
+        "full_coverage": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "[1..6,1..4] +[5..10,1..4] 10×4",
+      "expected_behavior": "Area24 each, overlap8, union40 gap0.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Second y2..4",
+      "expected_behavior": "Area18, overlap6, union36 gap4; claim40 mismatch.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Set claim36 but gap remains",
+      "expected_behavior": "Claim matches true, full coverage false.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Reversed/outside/unknown coordinate",
+      "expected_behavior": "Blocked, no clipping.",
+      "executed": false
+    }
+  ]
+}

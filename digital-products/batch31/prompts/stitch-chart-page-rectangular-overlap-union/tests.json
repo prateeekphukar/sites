@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old raw area sum counterexample",
+    "input_change": "Two rect areas24+24 overlap8",
+    "expected": "Union40 not48",
+    "model_executed": false
+  },
+  {
+    "scenario": "Partial with correct claim",
+    "input_change": "G2 union36 claimed36",
+    "expected": "Hold uncovered4",
+    "model_executed": false
+  },
+  {
+    "scenario": "Full with false claim",
+    "input_change": "G3 union40 claim48",
+    "expected": "Hold claim mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Touch at same inclusive column",
+    "input_change": "Overlap one column",
+    "expected": "Intersection positive",
+    "model_executed": false
+  },
+  {
+    "scenario": "Out of bounds",
+    "input_change": "Rect2 x2=11",
+    "expected": "Hold invalid",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or row count change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Unclassified held; known linked required key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID while retaining known group",
+    "expected": "Hold known group; no denominator drop",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old width-height area counterexample",
+    "input_change": "G2 231×150 vs required232×149",
+    "expected": "Hold width deficit despite extra height",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact asymmetric requirement",
+    "input_change": "G1 100×60 count28 over2 margins20,30,10,30",
+    "expected": "Required232×149",
+    "model_executed": false
+  },
+  {
+    "scenario": "Over 1 versus2",
+    "input_change": "Change over1",
+    "expected": "Recompute exact base numerator",
+    "model_executed": false
+  },
+  {
+    "scenario": "Blank margin",
+    "input_change": "Clear L",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "G3",
+    "expected": "Hold no result",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or row count change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Unclassified held; known linked required key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID while retaining known group",
+    "expected": "Hold known group; no denominator drop",
+    "model_executed": false
+  }
+]

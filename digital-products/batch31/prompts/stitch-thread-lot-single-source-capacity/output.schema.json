@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "hold"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "combined": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "largest": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "single_candidates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "single_pass": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "pooled_pass": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "policy_pass": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "status",
+          "refs",
+          "reason",
+          "combined",
+          "largest",
+          "single_candidates",
+          "single_pass",
+          "pooled_pass",
+          "policy_pass"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "logical_required_keys": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "held": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unclassified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "valid_lot_pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "single_source_shortfall_groups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policy_pass_groups": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "logical_required_keys",
+        "verified",
+        "held",
+        "unclassified",
+        "valid_lot_pairs",
+        "single_source_shortfall_groups",
+        "policy_pass_groups"
+      ],
+      "additionalProperties": false
+    },
+    "unmatched_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "results",
+    "metrics",
+    "unmatched_evidence_refs",
+    "limitations",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

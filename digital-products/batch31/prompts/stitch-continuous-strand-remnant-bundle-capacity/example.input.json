@@ -1,0 +1,101 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "mm",
+    "required_remnants": 3
+  },
+  "expected": [
+    {
+      "key": "G1"
+    },
+    {
+      "key": "G2"
+    },
+    {
+      "key": "G3"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "id": "O1",
+      "ref": "E1",
+      "color": "C-A",
+      "unit": "mm",
+      "remnants": [
+        {
+          "alias": "R1",
+          "length": 40
+        },
+        {
+          "alias": "R2",
+          "length": 40
+        },
+        {
+          "alias": "R3",
+          "length": 40
+        }
+      ],
+      "continuous_length": 60,
+      "bundle_size": 2,
+      "request": 1
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "id": "O2",
+      "ref": "E2",
+      "color": "C-A",
+      "unit": "mm",
+      "remnants": [
+        {
+          "alias": "R1",
+          "length": 120
+        },
+        {
+          "alias": "R2",
+          "length": 0
+        },
+        {
+          "alias": "R3",
+          "length": 0
+        }
+      ],
+      "continuous_length": 60,
+      "bundle_size": 2,
+      "request": 1
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "id": "",
+      "ref": "E3",
+      "color": "C-A",
+      "unit": "mm",
+      "remnants": [
+        {
+          "alias": "R1",
+          "length": 120
+        },
+        {
+          "alias": "R2",
+          "length": 0
+        },
+        {
+          "alias": "R3",
+          "length": 0
+        }
+      ],
+      "continuous_length": 60,
+      "bundle_size": 2,
+      "request": 1
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

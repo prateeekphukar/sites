@@ -1,0 +1,94 @@
+{
+  "scope": "Supplied original fictional stitch arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "hold",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Each 40 mm < continuous60, zero individual segments despite pooled120.",
+      "remnants": [
+        {
+          "alias": "R1",
+          "segments": 0,
+          "leftover": 40
+        },
+        {
+          "alias": "R2",
+          "segments": 0,
+          "leftover": 40
+        },
+        {
+          "alias": "R3",
+          "segments": 0,
+          "leftover": 40
+        }
+      ],
+      "segments_total": 0,
+      "bundle_capacity": 0,
+      "pooled_bundle_diagnostic": 1,
+      "leftover_segments": 0,
+      "request_met": false
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Single remnant120 provides two continuous60 segments, bundle size2 =>1.",
+      "remnants": [
+        {
+          "alias": "R1",
+          "segments": 2,
+          "leftover": 0
+        },
+        {
+          "alias": "R2",
+          "segments": 0,
+          "leftover": 0
+        },
+        {
+          "alias": "R3",
+          "segments": 0,
+          "leftover": 0
+        }
+      ],
+      "segments_total": 2,
+      "bundle_capacity": 1,
+      "pooled_bundle_diagnostic": 1,
+      "leftover_segments": 0,
+      "request_met": true
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Missing record admin ID; arithmetic unavailable.",
+      "remnants": [],
+      "segments_total": null,
+      "bundle_capacity": null,
+      "pooled_bundle_diagnostic": null,
+      "leftover_segments": null,
+      "request_met": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "valid_records": 2,
+    "request_met_records": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded synthetic arithmetic only, no actual material suitability, cutting, buying, pattern use or external action."
+  ],
+  "external_action_taken": false
+}

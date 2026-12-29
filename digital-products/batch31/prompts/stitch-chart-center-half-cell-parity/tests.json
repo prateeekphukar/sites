@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old integer snap counterexample",
+    "input_change": "5×4 supplied(4,4)",
+    "expected": "Expected(5,4), offset−1 hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact center",
+    "input_change": "5×4 (5,4)",
+    "expected": "Pass midcell/boundary",
+    "model_executed": false
+  },
+  {
+    "scenario": "Opposite parity",
+    "input_change": "4×5 (4,5)",
+    "expected": "Boundary/midcell pass",
+    "model_executed": false
+  },
+  {
+    "scenario": "Out of bounds",
+    "input_change": "5×4 x2=11",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "G4",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or row count change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Unclassified held; known linked required key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID while retaining known group",
+    "expected": "Hold known group; no denominator drop",
+    "model_executed": false
+  }
+]

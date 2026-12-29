@@ -1,0 +1,109 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "mm",
+    "required_lots": 2
+  },
+  "expected": [
+    {
+      "key": "G1"
+    },
+    {
+      "key": "G2"
+    },
+    {
+      "key": "G3"
+    },
+    {
+      "key": "G4"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "id": "O1",
+      "ref": "E1",
+      "color": "COLOR-A",
+      "unit": "mm",
+      "lots": [
+        {
+          "alias": "L1",
+          "length": 60
+        },
+        {
+          "alias": "L2",
+          "length": 40
+        }
+      ],
+      "need": 80,
+      "single_source": "YES"
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "id": "O2",
+      "ref": "E2",
+      "color": "COLOR-A",
+      "unit": "mm",
+      "lots": [
+        {
+          "alias": "L1",
+          "length": 60
+        },
+        {
+          "alias": "L2",
+          "length": 40
+        }
+      ],
+      "need": 80,
+      "single_source": "NO"
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "id": "O3",
+      "ref": "E3",
+      "color": "COLOR-A",
+      "unit": "mm",
+      "lots": [
+        {
+          "alias": "L1",
+          "length": 80
+        },
+        {
+          "alias": "L2",
+          "length": 40
+        }
+      ],
+      "need": 80,
+      "single_source": "YES"
+    },
+    {
+      "type": "record",
+      "key": "G4",
+      "id": "",
+      "ref": "E4",
+      "color": "COLOR-A",
+      "unit": "mm",
+      "lots": [
+        {
+          "alias": "L1",
+          "length": 80
+        },
+        {
+          "alias": "L2",
+          "length": 40
+        }
+      ],
+      "need": 80,
+      "single_source": "YES"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old pooled rounding counterexample",
+    "input_change": "A deficit20, B deficit20, both cap100",
+    "expected": "Separate2 vs pooled1",
+    "model_executed": false
+  },
+  {
+    "scenario": "No deficit color",
+    "input_change": "G2 A required120 stock120",
+    "expected": "A0 packs",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unequal capacities",
+    "input_change": "Change B cap90",
+    "expected": "Pooled diagnostic null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "G3 B missing ID",
+    "expected": "Hold aggregate",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate color",
+    "input_change": "Repeat A row",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or row count change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Unclassified held; known linked required key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID while retaining known group",
+    "expected": "Hold known group; no denominator drop",
+    "model_executed": false
+  }
+]

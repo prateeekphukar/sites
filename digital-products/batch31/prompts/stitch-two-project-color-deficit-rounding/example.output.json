@@ -1,0 +1,95 @@
+{
+  "scope": "Supplied original fictional stitch arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Separate 20 mm deficits require one pack-equivalent each; pooled lower bound1 is not a valid substitute.",
+      "colors": [
+        {
+          "color": "A",
+          "required": 120,
+          "deficit": 20,
+          "pack_equivalents": 1
+        },
+        {
+          "color": "B",
+          "required": 100,
+          "deficit": 20,
+          "pack_equivalents": 1
+        }
+      ],
+      "separate_pack_total": 2,
+      "pooled_lower_bound": 1
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "A stock exactly enough; B deficit20, separate1 and pooled1.",
+      "colors": [
+        {
+          "color": "A",
+          "required": 120,
+          "deficit": 0,
+          "pack_equivalents": 0
+        },
+        {
+          "color": "B",
+          "required": 100,
+          "deficit": 20,
+          "pack_equivalents": 1
+        }
+      ],
+      "separate_pack_total": 1,
+      "pooled_lower_bound": 1
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E5",
+        "E6"
+      ],
+      "reason": "B admin missing; no complete total. A valid diagnostic independent.",
+      "colors": [
+        {
+          "color": "A",
+          "required": 120,
+          "deficit": 20,
+          "pack_equivalents": 1
+        },
+        {
+          "color": "B",
+          "required": null,
+          "deficit": null,
+          "pack_equivalents": null
+        }
+      ],
+      "separate_pack_total": null,
+      "pooled_lower_bound": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held": 1,
+    "unclassified": 1,
+    "complete_color_groups": 2,
+    "pooled_understates_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded synthetic arithmetic only, no actual material suitability, cutting, buying, pattern use or external action."
+  ],
+  "external_action_taken": false
+}

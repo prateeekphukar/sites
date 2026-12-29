@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stitch Thread Lot Single Source Capacity Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "color_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "mm"
+    },
+    "lot_a": {
+      "type": "object",
+      "properties": {
+        "alias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unreserved": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "alias",
+        "unreserved"
+      ],
+      "additionalProperties": false
+    },
+    "lot_b": {
+      "type": "object",
+      "properties": {
+        "alias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unreserved": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "alias",
+        "unreserved"
+      ],
+      "additionalProperties": false
+    },
+    "need": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "single_source_required": {
+      "enum": [
+        "YES",
+        "NO"
+      ]
+    }
+  },
+  "required": [
+    "scope_alias",
+    "color_alias",
+    "unit",
+    "lot_a",
+    "lot_b",
+    "need",
+    "single_source_required"
+  ],
+  "additionalProperties": false
+}

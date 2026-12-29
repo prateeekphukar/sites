@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old pooled length counterexample",
+    "input_change": "40+40+40 req60, bundle2",
+    "expected": "Individual segments0 capacity0 vs pooled1, hold request1",
+    "model_executed": false
+  },
+  {
+    "scenario": "One continuous source",
+    "input_change": "120+0+0 req60 bundle2",
+    "expected": "Segments2 capacity1 pass",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero request",
+    "input_change": "G1 request0",
+    "expected": "Known pass capacity0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate remnant",
+    "input_change": "Repeat R1 alias",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Invalid bundle",
+    "input_change": "Bundle7",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or row count change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Unclassified held; known linked required key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID while retaining known group",
+    "expected": "Hold known group; no denominator drop",
+    "model_executed": false
+  }
+]

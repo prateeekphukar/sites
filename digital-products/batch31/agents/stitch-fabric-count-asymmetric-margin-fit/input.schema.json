@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stitch Fabric Count Asymmetric Margin Fit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "width_stitches": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "height_stitches": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "threads_per_inch": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "over_threads": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "left_mm": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "right_mm": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "top_mm": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "bottom_mm": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "piece_width_mm": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "piece_height_mm": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "width_stitches",
+    "height_stitches",
+    "threads_per_inch",
+    "over_threads",
+    "left_mm",
+    "right_mm",
+    "top_mm",
+    "bottom_mm",
+    "piece_width_mm",
+    "piece_height_mm"
+  ],
+  "additionalProperties": false
+}

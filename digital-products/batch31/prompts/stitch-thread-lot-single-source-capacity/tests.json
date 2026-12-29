@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old pooled total counterexample",
+    "input_change": "60+40 need80 YES",
+    "expected": "Combined100 true, largest60 false hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit pool policy",
+    "input_change": "Same lengths need80 NO",
+    "expected": "Pass supplied arithmetic",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact one-source capacity",
+    "input_change": "80+40 need80 YES",
+    "expected": "Candidate L1 pass",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate alias",
+    "input_change": "Set both L1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "G4",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or row count change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Unclassified held; known linked required key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID while retaining known group",
+    "expected": "Hold known group; no denominator drop",
+    "model_executed": false
+  }
+]

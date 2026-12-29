@@ -1,0 +1,79 @@
+{
+  "scope": "Supplied original fictional stitch arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "hold",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Combined100 meets need80 but neither individual lot≥80; YES holds.",
+      "combined": 100,
+      "largest": 60,
+      "single_candidates": [],
+      "single_pass": false,
+      "pooled_pass": true,
+      "policy_pass": false
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Explicit NO permits supplied pooled arithmetic, combined100≥80.",
+      "combined": 100,
+      "largest": 60,
+      "single_candidates": [],
+      "single_pass": false,
+      "pooled_pass": true,
+      "policy_pass": true
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "L1 length80 meets single-source need exactly; candidates listed not selected.",
+      "combined": 120,
+      "largest": 80,
+      "single_candidates": [
+        "L1"
+      ],
+      "single_pass": true,
+      "pooled_pass": true,
+      "policy_pass": true
+    },
+    {
+      "key": "G4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Missing admin ID.",
+      "combined": null,
+      "largest": null,
+      "single_candidates": [],
+      "single_pass": null,
+      "pooled_pass": null,
+      "policy_pass": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 2,
+    "held": 2,
+    "unclassified": 1,
+    "valid_lot_pairs": 3,
+    "single_source_shortfall_groups": 1,
+    "policy_pass_groups": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded synthetic arithmetic only, no actual material suitability, cutting, buying, pattern use or external action."
+  ],
+  "external_action_taken": false
+}

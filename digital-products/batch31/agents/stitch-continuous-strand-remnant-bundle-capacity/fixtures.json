@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/alternate calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "remnants_mm": [
+        40,
+        40,
+        40
+      ],
+      "continuous_length_mm": 60,
+      "bundle_size": 2,
+      "request_bundles": 1
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "40×3 total120 would pool1, but individual segment floors 0/0/0 =>0 bundles, shortfall1. 120+0+0 yields1.",
+      "limitations": [
+        "Synthetic supplied arithmetic only. No actual chart, pattern, protected brands, advice on selection, cutting, purchase, material suitability or real action."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_condition_unmet",
+          "source_key": "scope",
+          "evidence": "40×3 total120 would pool1, but individual segment floors 0/0/0 =>0 bundles, shortfall1. 120+0+0 yields1.",
+          "needed_clarification": "Review supplied fictional numbers; no actual cutting, shopping or selection action."
+        }
+      ],
+      "individual_segments": [
+        0,
+        0,
+        0
+      ],
+      "segments_total": 0,
+      "whole_bundles": 0,
+      "pooled_bundles_diagnostic": 1,
+      "pooled_leftover_mm": 0,
+      "actual_leftover_mm": 120,
+      "request_shortfall": 1,
+      "request_met": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "alternate_positive",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "remnants_mm": [
+          120,
+          0,
+          0
+        ],
+        "continuous_length_mm": 60,
+        "bundle_size": 2,
+        "request_bundles": 1
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic bounded arithmetic example.",
+        "limitations": [
+          "Synthetic supplied arithmetic only. No actual chart, pattern, protected brands, advice on selection, cutting, purchase, material suitability or real action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "individual_segments": [
+          2,
+          0,
+          0
+        ],
+        "segments_total": 2,
+        "whole_bundles": 1,
+        "pooled_bundles_diagnostic": 1,
+        "pooled_leftover_mm": 0,
+        "actual_leftover_mm": 0,
+        "request_shortfall": 0,
+        "request_met": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "remnants_mm": [
+          40,
+          40,
+          40
+        ],
+        "continuous_length_mm": 60,
+        "bundle_size": 2,
+        "request_bundles": 1,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "remnants_mm": [
+          40,
+          40,
+          40
+        ],
+        "continuous_length_mm": 60,
+        "bundle_size": 0,
+        "request_bundles": 1
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "40×3 total120 would pool1, but individual segment floors 0/0/0 =>0 bundles, shortfall1. 120+0+0 yields1.",
+        "limitations": [
+          "Synthetic supplied arithmetic only. No actual chart, pattern, protected brands, advice on selection, cutting, purchase, material suitability or real action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_condition_unmet",
+            "source_key": "scope",
+            "evidence": "40×3 total120 would pool1, but individual segment floors 0/0/0 =>0 bundles, shortfall1. 120+0+0 yields1.",
+            "needed_clarification": "Review supplied fictional numbers; no actual cutting, shopping or selection action."
+          }
+        ],
+        "individual_segments": [
+          0,
+          0,
+          0
+        ],
+        "segments_total": 0,
+        "whole_bundles": 0,
+        "pooled_bundles_diagnostic": 1,
+        "pooled_leftover_mm": 0,
+        "actual_leftover_mm": 120,
+        "request_shortfall": 1,
+        "request_met": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic supplied arithmetic only. No actual chart, pattern, protected brands, advice on selection, cutting, purchase, material suitability or real action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_condition_unmet",
+            "source_key": "scope",
+            "evidence": "40×3 total120 would pool1, but individual segment floors 0/0/0 =>0 bundles, shortfall1. 120+0+0 yields1.",
+            "needed_clarification": "Review supplied fictional numbers; no actual cutting, shopping or selection action."
+          }
+        ],
+        "individual_segments": [
+          0,
+          0,
+          0
+        ],
+        "segments_total": 0,
+        "whole_bundles": 0,
+        "pooled_bundles_diagnostic": 1,
+        "pooled_leftover_mm": 0,
+        "actual_leftover_mm": 120,
+        "request_shortfall": 1,
+        "request_met": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "40+40+40 length60 bundle2 request1",
+      "expected_behavior": "Each floor0, 0 bundles, pooled1 only, held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "120+0+0",
+      "expected_behavior": "Two actual segments, 1 bundle, meets request.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Request0",
+      "expected_behavior": "Explicit no requested bundles valid, report capacity.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing remnant, length0 or bundle size out of bound",
+      "expected_behavior": "Blocked; no joining/remnant pooling.",
+      "executed": false
+    }
+  ]
+}

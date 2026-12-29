@@ -1,0 +1,66 @@
+{
+  "scope": "Supplied original fictional stitch arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "24+24−8=40 full chart, claim40 matches.",
+      "area1": 24,
+      "area2": 24,
+      "intersection": 8,
+      "union": 40,
+      "uncovered": 0,
+      "claimed_match": true,
+      "full_coverage": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "24+18−6=36, claim36 correct but uncovered4.",
+      "area1": 24,
+      "area2": 18,
+      "intersection": 6,
+      "union": 36,
+      "uncovered": 4,
+      "claimed_match": true,
+      "full_coverage": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Full coverage40, claim48 double-counts overlap.",
+      "area1": 24,
+      "area2": 24,
+      "intersection": 8,
+      "union": 40,
+      "uncovered": 0,
+      "claimed_match": false,
+      "full_coverage": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "claim_match_groups": 2,
+    "full_coverage_groups": 2,
+    "verified_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded synthetic arithmetic only, no actual material suitability, cutting, buying, pattern use or external action."
+  ],
+  "external_action_taken": false
+}

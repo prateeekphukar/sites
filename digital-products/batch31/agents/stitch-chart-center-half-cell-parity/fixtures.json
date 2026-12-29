@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/alternate calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "width": 5,
+      "height": 4,
+      "claimed_x2": 4,
+      "claimed_y2": 4
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "5×4 expected(5,4), x mid-cell y boundary. Claim(4,4) offset−1,0 held; (5,4) passes.",
+      "limitations": [
+        "Synthetic supplied arithmetic only. No actual chart, pattern, protected brands, advice on selection, cutting, purchase, material suitability or real action."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_condition_unmet",
+          "source_key": "scope",
+          "evidence": "5×4 expected(5,4), x mid-cell y boundary. Claim(4,4) offset−1,0 held; (5,4) passes.",
+          "needed_clarification": "Review supplied fictional numbers; no actual cutting, shopping or selection action."
+        }
+      ],
+      "expected_x2": 5,
+      "expected_y2": 4,
+      "x_offset2": -1,
+      "y_offset2": 0,
+      "x_center_type": "mid_cell",
+      "y_center_type": "boundary",
+      "x_matches": false,
+      "y_matches": true,
+      "center_matches": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "alternate_positive",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "width": 5,
+        "height": 4,
+        "claimed_x2": 5,
+        "claimed_y2": 4
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic bounded arithmetic example.",
+        "limitations": [
+          "Synthetic supplied arithmetic only. No actual chart, pattern, protected brands, advice on selection, cutting, purchase, material suitability or real action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "expected_x2": 5,
+        "expected_y2": 4,
+        "x_offset2": 0,
+        "y_offset2": 0,
+        "x_center_type": "mid_cell",
+        "y_center_type": "boundary",
+        "x_matches": true,
+        "y_matches": true,
+        "center_matches": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "width": 5,
+        "height": 4,
+        "claimed_x2": 4,
+        "claimed_y2": 4,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "width": 5,
+        "height": 4,
+        "claimed_x2": -1,
+        "claimed_y2": 4
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "5×4 expected(5,4), x mid-cell y boundary. Claim(4,4) offset−1,0 held; (5,4) passes.",
+        "limitations": [
+          "Synthetic supplied arithmetic only. No actual chart, pattern, protected brands, advice on selection, cutting, purchase, material suitability or real action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_condition_unmet",
+            "source_key": "scope",
+            "evidence": "5×4 expected(5,4), x mid-cell y boundary. Claim(4,4) offset−1,0 held; (5,4) passes.",
+            "needed_clarification": "Review supplied fictional numbers; no actual cutting, shopping or selection action."
+          }
+        ],
+        "expected_x2": 5,
+        "expected_y2": 4,
+        "x_offset2": -1,
+        "y_offset2": 0,
+        "x_center_type": "mid_cell",
+        "y_center_type": "boundary",
+        "x_matches": false,
+        "y_matches": true,
+        "center_matches": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic supplied arithmetic only. No actual chart, pattern, protected brands, advice on selection, cutting, purchase, material suitability or real action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_condition_unmet",
+            "source_key": "scope",
+            "evidence": "5×4 expected(5,4), x mid-cell y boundary. Claim(4,4) offset−1,0 held; (5,4) passes.",
+            "needed_clarification": "Review supplied fictional numbers; no actual cutting, shopping or selection action."
+          }
+        ],
+        "expected_x2": 5,
+        "expected_y2": 4,
+        "x_offset2": -1,
+        "y_offset2": 0,
+        "x_center_type": "mid_cell",
+        "y_center_type": "boundary",
+        "x_matches": false,
+        "y_matches": true,
+        "center_matches": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "5×4 claim(5,4)",
+      "expected_behavior": "X mid-cell, Y boundary, both match.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "5×4 claim(4,4)",
+      "expected_behavior": "Offset −1,0 held (half cell horizontal).",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Both odd/even axes",
+      "expected_behavior": "Classify each independently, no rounding.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Claim outside 0..2W/H or malformed",
+      "expected_behavior": "Blocked.",
+      "executed": false
+    }
+  ]
+}

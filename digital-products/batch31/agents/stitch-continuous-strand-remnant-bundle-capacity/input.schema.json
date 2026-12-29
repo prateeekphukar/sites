@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Stitch Continuous Strand Remnant Bundle Capacity Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "remnants_mm": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000
+      }
+    },
+    "continuous_length_mm": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "bundle_size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "request_bundles": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "remnants_mm",
+    "continuous_length_mm",
+    "bundle_size",
+    "request_bundles"
+  ],
+  "additionalProperties": false
+}
