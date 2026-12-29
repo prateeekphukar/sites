@@ -1,0 +1,72 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "S1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "XTS signed sum 1000 incl explicit zero; total 1000; difference 0",
+      "currency": "XTS",
+      "declared_minor": 1000,
+      "sum_minor": 1000,
+      "difference_minor": 0
+    },
+    {
+      "key": "S2",
+      "status": "mismatch",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "XTS signed sum 1300; total 1200; difference +100",
+      "currency": "XTS",
+      "declared_minor": 1200,
+      "sum_minor": 1300,
+      "difference_minor": 100
+    },
+    {
+      "key": "S3",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Required Adjustment absent; sum/difference unknown",
+      "currency": "XTS",
+      "declared_minor": 1000,
+      "sum_minor": null,
+      "difference_minor": null
+    },
+    {
+      "key": "S4",
+      "status": "hold",
+      "refs": [
+        "E6",
+        "E7"
+      ],
+      "reason": "Known Adjustment has no admin ID; sum/difference unknown",
+      "currency": "XTS",
+      "declared_minor": 1000,
+      "sum_minor": null,
+      "difference_minor": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "reconciled_statements": 1,
+    "mismatched_statements": 1,
+    "held_statements": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic source-review only; no external verification; held records remain unresolved."
+  ],
+  "external_action_taken": false
+}

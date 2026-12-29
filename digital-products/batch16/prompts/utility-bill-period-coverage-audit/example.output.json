@@ -1,0 +1,84 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "C1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Coverage 10/10 days, gap 0 overlap 0",
+      "expected_days": 10,
+      "covered_days": 10,
+      "gap_days": 0,
+      "overlap_days": 0,
+      "missing_ranges": [],
+      "overlap_ranges": []
+    },
+    {
+      "key": "C2",
+      "status": "gap",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "Coverage 9/10 days, gap 1: [Dec 5,Dec 6)",
+      "expected_days": 10,
+      "covered_days": 9,
+      "gap_days": 1,
+      "overlap_days": 0,
+      "missing_ranges": [
+        "2026-12-05/2026-12-06"
+      ],
+      "overlap_ranges": []
+    },
+    {
+      "key": "C3",
+      "status": "overlap",
+      "refs": [
+        "E5",
+        "E6"
+      ],
+      "reason": "Coverage 10/10 days, overlap 2: [Dec 5,Dec 7)",
+      "expected_days": 10,
+      "covered_days": 10,
+      "gap_days": 0,
+      "overlap_days": 2,
+      "missing_ranges": [],
+      "overlap_ranges": [
+        "2026-12-05/2026-12-07"
+      ]
+    },
+    {
+      "key": "C4",
+      "status": "hold",
+      "refs": [
+        "E7"
+      ],
+      "reason": "Missing admin ID; coverage unknown",
+      "expected_days": 10,
+      "covered_days": null,
+      "gap_days": null,
+      "overlap_days": null,
+      "missing_ranges": [],
+      "overlap_ranges": []
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "gap_days_valid": 1,
+    "overlap_days_valid": 2,
+    "valid_period_keys": 3
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic source-review only; no external verification; held records remain unresolved."
+  ],
+  "external_action_taken": false
+}

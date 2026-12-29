@@ -1,0 +1,76 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "P1",
+      "status": "verified",
+      "refs": [
+        "MANUAL-A",
+        "E1"
+      ],
+      "reason": "Exact item/model/version/allowed alias; recorded match only",
+      "item": "DeskTray",
+      "model": "MOD-A",
+      "reference_version": "V2",
+      "allowed_alias": "INSERT-A",
+      "proposed_alias": "INSERT-A"
+    },
+    {
+      "key": "P2",
+      "status": "hold",
+      "refs": [
+        "MANUAL-A",
+        "E2"
+      ],
+      "reason": "Wrong model; review source",
+      "item": "DeskTray",
+      "model": "MOD-A",
+      "reference_version": "V2",
+      "allowed_alias": "INSERT-A",
+      "proposed_alias": "INSERT-A"
+    },
+    {
+      "key": "P3",
+      "status": "hold",
+      "refs": [
+        "MANUAL-A",
+        "E3"
+      ],
+      "reason": "Missing admin ID; obtain ID",
+      "item": "DeskTray",
+      "model": "MOD-A",
+      "reference_version": "V2",
+      "allowed_alias": "INSERT-A",
+      "proposed_alias": "INSERT-A"
+    },
+    {
+      "key": "P4",
+      "status": "mismatch",
+      "refs": [
+        "MANUAL-A",
+        "E4"
+      ],
+      "reason": "Alias not explicitly allowed; compare reference",
+      "item": "DeskTray",
+      "model": "MOD-A",
+      "reference_version": "V2",
+      "allowed_alias": "INSERT-A",
+      "proposed_alias": "INSERT-B"
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "exact_matches": 1,
+    "alias_mismatches": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic source-review only; no external verification; held records remain unresolved."
+  ],
+  "external_action_taken": false
+}

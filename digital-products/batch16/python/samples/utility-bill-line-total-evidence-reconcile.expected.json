@@ -1,0 +1,74 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "aligned": 1,
+    "hold_lines": 1,
+    "variance": 1
+  },
+  "statements": [
+    {
+      "coverage": "1.000000",
+      "currency": "USD",
+      "declared_minor": 100,
+      "difference_minor": 0,
+      "lines": [
+        {
+          "line_key": "L1",
+          "required": true,
+          "status": "recorded"
+        },
+        {
+          "line_key": "L2",
+          "required": true,
+          "status": "recorded"
+        },
+        {
+          "line_key": "L3",
+          "required": true,
+          "status": "recorded"
+        }
+      ],
+      "required": 3,
+      "statement": "S1",
+      "status": "aligned",
+      "sum_minor": 100,
+      "verified_required": 3
+    },
+    {
+      "coverage": "0.000000",
+      "currency": "EUR",
+      "declared_minor": 20,
+      "difference_minor": null,
+      "lines": [
+        {
+          "line_key": "L1",
+          "required": true,
+          "status": "hold_invalid"
+        }
+      ],
+      "required": 1,
+      "statement": "S2",
+      "status": "hold_lines",
+      "sum_minor": null,
+      "verified_required": 0
+    },
+    {
+      "coverage": "1.000000",
+      "currency": "USD",
+      "declared_minor": 0,
+      "difference_minor": 1,
+      "lines": [
+        {
+          "line_key": "L1",
+          "required": true,
+          "status": "recorded"
+        }
+      ],
+      "required": 1,
+      "statement": "S3",
+      "status": "variance",
+      "sum_minor": 1,
+      "verified_required": 1
+    }
+  ]
+}

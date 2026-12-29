@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "Wrong unit",
+    "input_change": "L1 R1 changes copy to box",
+    "expected": "Hold L1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate receipt",
+    "input_change": "Repeat R1 or E1",
+    "expected": "Hold L1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Pending",
+    "input_change": "L2 receipt state pending",
+    "expected": "No accepted credit",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {} to observations",
+    "expected": "No change to logical or raw populated counts",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown type",
+    "input_change": "Append populated unknown type with key/ref",
+    "expected": "Unclassified hold; no new eligible key or positive count",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing administrative ID",
+    "input_change": "Clear ID but keep known logical key and evidence",
+    "expected": "Hold known logical key; never remove denominator",
+    "model_executed": false
+  }
+]

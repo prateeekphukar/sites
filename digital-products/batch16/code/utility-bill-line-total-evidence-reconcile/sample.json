@@ -1,0 +1,66 @@
+{
+  "version": "V1",
+  "currencies": [
+    "USD"
+  ],
+  "statements": [
+    {
+      "type": "statement",
+      "id": "S-A",
+      "version": "V1",
+      "evidence": "S-A",
+      "statement": "S1",
+      "currency": "USD",
+      "total": 90,
+      "requiredLines": [
+        {
+          "type": "required",
+          "id": "K1",
+          "key": "BASE"
+        },
+        {
+          "type": "required",
+          "id": "K2",
+          "key": "CREDIT"
+        },
+        {
+          "type": "required",
+          "id": "K3",
+          "key": "ZERO"
+        }
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "type": "line",
+      "id": "L1",
+      "version": "V1",
+      "evidence": "L1",
+      "statement": "S1",
+      "currency": "USD",
+      "key": "BASE",
+      "amount": 100
+    },
+    {
+      "type": "line",
+      "id": "L2",
+      "version": "V1",
+      "evidence": "L2",
+      "statement": "S1",
+      "currency": "USD",
+      "key": "CREDIT",
+      "amount": -10
+    },
+    {
+      "type": "line",
+      "id": "L3",
+      "version": "V1",
+      "evidence": "L3",
+      "statement": "S1",
+      "currency": "USD",
+      "key": "ZERO",
+      "amount": 0
+    }
+  ]
+}

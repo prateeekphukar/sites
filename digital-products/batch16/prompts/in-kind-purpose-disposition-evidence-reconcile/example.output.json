@@ -1,0 +1,76 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "L1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "6 pieces confirmed at declared destination; zero residual",
+      "item": "Folder",
+      "unit": "piece",
+      "purpose": "Archive",
+      "approved": 6,
+      "confirmed": 6,
+      "outstanding": 0
+    },
+    {
+      "key": "L2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Sent only; no confirmed receipt; 4 outstanding",
+      "item": "Folder",
+      "unit": "piece",
+      "purpose": "Workshop",
+      "approved": 4,
+      "confirmed": 0,
+      "outstanding": 4
+    },
+    {
+      "key": "L3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Destination not eligible; 3 outstanding, review evidence",
+      "item": "Folder",
+      "unit": "piece",
+      "purpose": "Archive",
+      "approved": 3,
+      "confirmed": null,
+      "outstanding": 3
+    },
+    {
+      "key": "L4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Known line lacks event ID; 2 outstanding, accepted amount unknown",
+      "item": "Folder",
+      "unit": "piece",
+      "purpose": "Workshop",
+      "approved": 2,
+      "confirmed": null,
+      "outstanding": 2
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "closed_lines": 1,
+    "outstanding_lines": 3
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic source-review only; no external verification; held records remain unresolved."
+  ],
+  "external_action_taken": false
+}

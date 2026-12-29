@@ -1,0 +1,84 @@
+{
+  "scope": {
+    "visit": "VIS1",
+    "version": "V1",
+    "cutoff": "2026-12-29",
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "T1",
+      "visit": "VIS1",
+      "item": "Drawer-A",
+      "version": "V1",
+      "task": "Label sleeves",
+      "required": true
+    },
+    {
+      "key": "T2",
+      "visit": "VIS1",
+      "item": "Drawer-A",
+      "version": "V1",
+      "task": "Inventory labels",
+      "required": true
+    },
+    {
+      "key": "T3",
+      "visit": "VIS1",
+      "item": "Drawer-A",
+      "version": "V1",
+      "task": "File reference",
+      "required": true
+    },
+    {
+      "key": "T4",
+      "visit": "VIS1",
+      "item": "Drawer-A",
+      "version": "V1",
+      "task": "Review label list",
+      "required": true
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "T1",
+      "id": "I1",
+      "ref": "E1",
+      "visit": "VIS1",
+      "item": "Drawer-A",
+      "version": "V1",
+      "date": "2026-12-28",
+      "state": "completed"
+    },
+    {
+      "type": "observation",
+      "key": "T2",
+      "id": "I2",
+      "ref": "E2",
+      "visit": "VIS1",
+      "item": "Drawer-A",
+      "version": "V1",
+      "date": "2026-12-29",
+      "state": "pending"
+    },
+    {
+      "type": "observation",
+      "key": "T3",
+      "id": "",
+      "ref": "E3",
+      "visit": "VIS1",
+      "item": "Drawer-A",
+      "version": "V1",
+      "date": "2026-12-28",
+      "state": "completed"
+    },
+    {
+      "type": "unknown",
+      "key": "",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

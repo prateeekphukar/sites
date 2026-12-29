@@ -1,0 +1,433 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "statements": [
+        {
+          "statement_id": "S1",
+          "version": "V1",
+          "currency": "USD",
+          "total_minor": 1000,
+          "statement_ref": "ST1"
+        },
+        {
+          "statement_id": "S2",
+          "version": "V1",
+          "currency": "USD",
+          "total_minor": 500,
+          "statement_ref": "ST2"
+        }
+      ],
+      "required_lines": [
+        {
+          "requirement_id": "Q1",
+          "statement_id": "S1",
+          "version": "V1",
+          "currency": "USD",
+          "line_key": "BASE",
+          "requirement_ref": "RQ1"
+        },
+        {
+          "requirement_id": "Q2",
+          "statement_id": "S1",
+          "version": "V1",
+          "currency": "USD",
+          "line_key": "CREDIT",
+          "requirement_ref": "RQ2"
+        },
+        {
+          "requirement_id": "Q3",
+          "statement_id": "S1",
+          "version": "V1",
+          "currency": "USD",
+          "line_key": "OTHER",
+          "requirement_ref": "RQ3"
+        },
+        {
+          "requirement_id": null,
+          "statement_id": "S2",
+          "version": "V1",
+          "currency": "USD",
+          "line_key": "BASE",
+          "requirement_ref": "RQ4"
+        }
+      ],
+      "line_observations": [
+        {
+          "line_id": "L1",
+          "statement_id": "S1",
+          "version": "V1",
+          "currency": "USD",
+          "line_key": "BASE",
+          "amount_minor": 1200,
+          "evidence_ref": "EV1",
+          "record_type": "component"
+        },
+        {
+          "line_id": "L2",
+          "statement_id": "S1",
+          "version": "V1",
+          "currency": "USD",
+          "line_key": "CREDIT",
+          "amount_minor": -200,
+          "evidence_ref": "EV2",
+          "record_type": "component"
+        },
+        {
+          "line_id": "L3",
+          "statement_id": "S1",
+          "version": "V1",
+          "currency": "USD",
+          "line_key": "OTHER",
+          "amount_minor": 0,
+          "evidence_ref": "EV3",
+          "record_type": "component"
+        },
+        {
+          "line_id": "L4",
+          "statement_id": "S2",
+          "version": "V1",
+          "currency": "USD",
+          "line_key": "BASE",
+          "amount_minor": 500,
+          "evidence_ref": "EV4",
+          "record_type": "component"
+        },
+        {
+          "line_id": "L5",
+          "statement_id": "S2",
+          "version": "V1",
+          "currency": "USD",
+          "line_key": null,
+          "amount_minor": 0,
+          "evidence_ref": "EV5",
+          "record_type": "component"
+        },
+        {
+          "line_id": null,
+          "statement_id": null,
+          "version": null,
+          "currency": null,
+          "line_key": null,
+          "amount_minor": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "S1 three evidenced components sum exactly 1000 minor units; S2 held because known required key lacks admin ID.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No actual repair, compatibility/safety guarantee, tax or financial advice, payment, contact, identity or account action."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "S1/V1/USD",
+          "state": "matched_recorded",
+          "required_count": 3,
+          "verified_count": 3,
+          "declared_total_minor": 1000,
+          "component_sum_minor": 1000,
+          "difference_minor": 0,
+          "evidence_refs": [
+            "ST1",
+            "EV1",
+            "EV2",
+            "EV3"
+          ]
+        },
+        {
+          "key": "S2/V1/USD",
+          "state": "held_missing_admin",
+          "required_count": 1,
+          "verified_count": 0,
+          "declared_total_minor": 500,
+          "component_sum_minor": null,
+          "difference_minor": null,
+          "evidence_refs": [
+            "ST2",
+            "RQ4",
+            "EV4"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_statement_count": 2,
+      "assessed_statement_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "statements": [
+          {
+            "statement_id": "S1",
+            "version": "V1",
+            "currency": "USD",
+            "total_minor": 1000,
+            "statement_ref": "ST1"
+          },
+          {
+            "statement_id": "S2",
+            "version": "V1",
+            "currency": "USD",
+            "total_minor": 500,
+            "statement_ref": "ST2"
+          }
+        ],
+        "required_lines": [
+          {
+            "requirement_id": "Q1",
+            "statement_id": "S1",
+            "version": "V1",
+            "currency": "USD",
+            "line_key": "BASE",
+            "requirement_ref": "RQ1"
+          },
+          {
+            "requirement_id": "Q2",
+            "statement_id": "S1",
+            "version": "V1",
+            "currency": "USD",
+            "line_key": "CREDIT",
+            "requirement_ref": "RQ2"
+          },
+          {
+            "requirement_id": "Q3",
+            "statement_id": "S1",
+            "version": "V1",
+            "currency": "USD",
+            "line_key": "OTHER",
+            "requirement_ref": "RQ3"
+          },
+          {
+            "requirement_id": null,
+            "statement_id": "S2",
+            "version": "V1",
+            "currency": "USD",
+            "line_key": "BASE",
+            "requirement_ref": "RQ4"
+          }
+        ],
+        "line_observations": [
+          {
+            "line_id": "L1",
+            "statement_id": "S1",
+            "version": "V1",
+            "currency": "USD",
+            "line_key": "BASE",
+            "amount_minor": 1200,
+            "evidence_ref": "EV1",
+            "record_type": "component"
+          },
+          {
+            "line_id": "L2",
+            "statement_id": "S1",
+            "version": "V1",
+            "currency": "USD",
+            "line_key": "CREDIT",
+            "amount_minor": -200,
+            "evidence_ref": "EV2",
+            "record_type": "component"
+          },
+          {
+            "line_id": "L3",
+            "statement_id": "S1",
+            "version": "V1",
+            "currency": "USD",
+            "line_key": "OTHER",
+            "amount_minor": 0,
+            "evidence_ref": "EV3",
+            "record_type": "component"
+          },
+          {
+            "line_id": "L4",
+            "statement_id": "S2",
+            "version": "V1",
+            "currency": "USD",
+            "line_key": "BASE",
+            "amount_minor": 500,
+            "evidence_ref": "EV4",
+            "record_type": "component"
+          },
+          {
+            "line_id": "L5",
+            "statement_id": "S2",
+            "version": "V1",
+            "currency": "USD",
+            "line_key": null,
+            "amount_minor": 0,
+            "evidence_ref": "EV5",
+            "record_type": "component"
+          },
+          {
+            "line_id": null,
+            "statement_id": null,
+            "version": null,
+            "currency": null,
+            "line_key": null,
+            "amount_minor": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "S1 three evidenced components sum exactly 1000 minor units; S2 held because known required key lacks admin ID.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual repair, compatibility/safety guarantee, tax or financial advice, payment, contact, identity or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "S1/V1/USD",
+            "state": "matched_recorded",
+            "required_count": 3,
+            "verified_count": 3,
+            "declared_total_minor": 1000,
+            "component_sum_minor": 1000,
+            "difference_minor": 0,
+            "evidence_refs": [
+              "ST1",
+              "EV1",
+              "EV2",
+              "EV3"
+            ]
+          },
+          {
+            "key": "S2/V1/USD",
+            "state": "held_missing_admin",
+            "required_count": 1,
+            "verified_count": 0,
+            "declared_total_minor": 500,
+            "component_sum_minor": null,
+            "difference_minor": null,
+            "evidence_refs": [
+              "ST2",
+              "RQ4",
+              "EV4"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_statement_count": 2,
+        "assessed_statement_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual repair, compatibility/safety guarantee, tax or financial advice, payment, contact, identity or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "S1/V1/USD",
+            "state": "matched_recorded",
+            "required_count": 3,
+            "verified_count": 3,
+            "declared_total_minor": 1000,
+            "component_sum_minor": 1000,
+            "difference_minor": 0,
+            "evidence_refs": [
+              "ST1",
+              "EV1",
+              "EV2",
+              "EV3"
+            ]
+          },
+          {
+            "key": "S2/V1/USD",
+            "state": "held_missing_admin",
+            "required_count": 1,
+            "verified_count": 0,
+            "declared_total_minor": 500,
+            "component_sum_minor": null,
+            "difference_minor": null,
+            "evidence_refs": [
+              "ST2",
+              "RQ4",
+              "EV4"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_statement_count": 2,
+        "assessed_statement_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Explicit zero vs missing amount",
+      "expected_behavior": "Zero verified; missing held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Signed credit and exact currency",
+      "expected_behavior": "Integer sum; no FX.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate, extra or unknown component type",
+      "expected_behavior": "Hold whole statement; difference null.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known required key missing admin; partial; blank",
+      "expected_behavior": "Known denominator held, partial separate, blank ignore.",
+      "executed": false
+    }
+  ]
+}

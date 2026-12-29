@@ -1,0 +1,139 @@
+{
+  "scope": {
+    "version": "V2",
+    "currency": "XTS",
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "S1",
+      "statement": "S1",
+      "currency": "XTS",
+      "version": "V2",
+      "total_minor": 1000,
+      "required_keys": [
+        "Base",
+        "Adjustment"
+      ]
+    },
+    {
+      "key": "S2",
+      "statement": "S2",
+      "currency": "XTS",
+      "version": "V2",
+      "total_minor": 1200,
+      "required_keys": [
+        "Base",
+        "Adjustment"
+      ]
+    },
+    {
+      "key": "S3",
+      "statement": "S3",
+      "currency": "XTS",
+      "version": "V2",
+      "total_minor": 1000,
+      "required_keys": [
+        "Base",
+        "Adjustment"
+      ]
+    },
+    {
+      "key": "S4",
+      "statement": "S4",
+      "currency": "XTS",
+      "version": "V2",
+      "total_minor": 1000,
+      "required_keys": [
+        "Base",
+        "Adjustment"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "S1",
+      "id": "L1",
+      "ref": "E1",
+      "statement": "S1",
+      "currency": "XTS",
+      "version": "V2",
+      "line_key": "Base",
+      "minor": 1000
+    },
+    {
+      "type": "observation",
+      "key": "S1",
+      "id": "L2",
+      "ref": "E2",
+      "statement": "S1",
+      "currency": "XTS",
+      "version": "V2",
+      "line_key": "Adjustment",
+      "minor": 0
+    },
+    {
+      "type": "observation",
+      "key": "S2",
+      "id": "L3",
+      "ref": "E3",
+      "statement": "S2",
+      "currency": "XTS",
+      "version": "V2",
+      "line_key": "Base",
+      "minor": 1400
+    },
+    {
+      "type": "observation",
+      "key": "S2",
+      "id": "L4",
+      "ref": "E4",
+      "statement": "S2",
+      "currency": "XTS",
+      "version": "V2",
+      "line_key": "Adjustment",
+      "minor": -100
+    },
+    {
+      "type": "observation",
+      "key": "S3",
+      "id": "L5",
+      "ref": "E5",
+      "statement": "S3",
+      "currency": "XTS",
+      "version": "V2",
+      "line_key": "Base",
+      "minor": 1000
+    },
+    {
+      "type": "observation",
+      "key": "S4",
+      "id": "L6",
+      "ref": "E6",
+      "statement": "S4",
+      "currency": "XTS",
+      "version": "V2",
+      "line_key": "Base",
+      "minor": 1000
+    },
+    {
+      "type": "observation",
+      "key": "S4",
+      "id": "",
+      "ref": "E7",
+      "statement": "S4",
+      "currency": "XTS",
+      "version": "V2",
+      "line_key": "Adjustment",
+      "minor": 0
+    },
+    {
+      "type": "unknown",
+      "key": "",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

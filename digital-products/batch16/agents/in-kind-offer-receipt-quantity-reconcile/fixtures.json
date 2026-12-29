@@ -1,0 +1,426 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "cutoff": "2027-01-06",
+      "approved_offers": [
+        {
+          "offer_id": "O1",
+          "item": "BOOK",
+          "unit": "copy",
+          "version": "V1",
+          "offered_qty": 10,
+          "offer_ref": "OFF1"
+        },
+        {
+          "offer_id": "O2",
+          "item": "PEN",
+          "unit": "piece",
+          "version": "V1",
+          "offered_qty": 20,
+          "offer_ref": "OFF2"
+        },
+        {
+          "offer_id": null,
+          "item": "BOX",
+          "unit": "piece",
+          "version": "V1",
+          "offered_qty": 4,
+          "offer_ref": "OFF3"
+        }
+      ],
+      "receipt_observations": [
+        {
+          "receipt_id": "R1",
+          "offer_id": "O1",
+          "item": "BOOK",
+          "unit": "copy",
+          "version": "V1",
+          "accepted_qty": 4,
+          "received_date": "2027-01-05",
+          "status": "accepted",
+          "evidence_ref": "Q1",
+          "record_type": "receipt"
+        },
+        {
+          "receipt_id": "R2",
+          "offer_id": "O1",
+          "item": "BOOK",
+          "unit": "copy",
+          "version": "V1",
+          "accepted_qty": 3,
+          "received_date": "2027-01-06",
+          "status": "accepted",
+          "evidence_ref": "Q2",
+          "record_type": "receipt"
+        },
+        {
+          "receipt_id": "R3",
+          "offer_id": "O2",
+          "item": "PEN",
+          "unit": "piece",
+          "version": "V1",
+          "accepted_qty": 21,
+          "received_date": "2027-01-06",
+          "status": "accepted",
+          "evidence_ref": "Q3",
+          "record_type": "receipt"
+        },
+        {
+          "receipt_id": "R4",
+          "offer_id": "O2",
+          "item": "PEN",
+          "unit": "piece",
+          "version": "V1",
+          "accepted_qty": null,
+          "received_date": "2027-01-06",
+          "status": "pending",
+          "evidence_ref": "Q4",
+          "record_type": "receipt"
+        },
+        {
+          "receipt_id": "R5",
+          "offer_id": null,
+          "item": null,
+          "unit": "piece",
+          "version": "V1",
+          "accepted_qty": 2,
+          "received_date": "2027-01-06",
+          "status": "accepted",
+          "evidence_ref": "Q5",
+          "record_type": "receipt"
+        },
+        {
+          "receipt_id": null,
+          "offer_id": null,
+          "item": null,
+          "unit": null,
+          "version": null,
+          "accepted_qty": null,
+          "received_date": null,
+          "status": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "BOOK offer 7 of 10 accepted, residual 3 copies. PEN overage held; BOX missing admin held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No actual repair, compatibility/safety guarantee, tax or financial advice, payment, contact, identity or account action."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "BOOK/copy/V1",
+          "state": "partial_recorded",
+          "offered_qty": 10,
+          "confirmed_qty": 7,
+          "residual_qty": 3,
+          "evidence_refs": [
+            "OFF1",
+            "Q1",
+            "Q2"
+          ]
+        },
+        {
+          "key": "PEN/piece/V1",
+          "state": "held_overage",
+          "offered_qty": 20,
+          "confirmed_qty": null,
+          "residual_qty": null,
+          "evidence_refs": [
+            "OFF2",
+            "Q3",
+            "Q4"
+          ]
+        },
+        {
+          "key": "BOX/piece/V1",
+          "state": "held_missing_admin",
+          "offered_qty": 4,
+          "confirmed_qty": null,
+          "residual_qty": null,
+          "evidence_refs": [
+            "OFF3"
+          ]
+        }
+      ],
+      "held_count": 2,
+      "unidentified_partial_rows": 1,
+      "known_offer_count": 3,
+      "assessed_offer_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "cutoff": "2027-01-06",
+        "approved_offers": [
+          {
+            "offer_id": "O1",
+            "item": "BOOK",
+            "unit": "copy",
+            "version": "V1",
+            "offered_qty": 10,
+            "offer_ref": "OFF1"
+          },
+          {
+            "offer_id": "O2",
+            "item": "PEN",
+            "unit": "piece",
+            "version": "V1",
+            "offered_qty": 20,
+            "offer_ref": "OFF2"
+          },
+          {
+            "offer_id": null,
+            "item": "BOX",
+            "unit": "piece",
+            "version": "V1",
+            "offered_qty": 4,
+            "offer_ref": "OFF3"
+          }
+        ],
+        "receipt_observations": [
+          {
+            "receipt_id": "R1",
+            "offer_id": "O1",
+            "item": "BOOK",
+            "unit": "copy",
+            "version": "V1",
+            "accepted_qty": 4,
+            "received_date": "2027-01-05",
+            "status": "accepted",
+            "evidence_ref": "Q1",
+            "record_type": "receipt"
+          },
+          {
+            "receipt_id": "R2",
+            "offer_id": "O1",
+            "item": "BOOK",
+            "unit": "copy",
+            "version": "V1",
+            "accepted_qty": 3,
+            "received_date": "2027-01-06",
+            "status": "accepted",
+            "evidence_ref": "Q2",
+            "record_type": "receipt"
+          },
+          {
+            "receipt_id": "R3",
+            "offer_id": "O2",
+            "item": "PEN",
+            "unit": "piece",
+            "version": "V1",
+            "accepted_qty": 21,
+            "received_date": "2027-01-06",
+            "status": "accepted",
+            "evidence_ref": "Q3",
+            "record_type": "receipt"
+          },
+          {
+            "receipt_id": "R4",
+            "offer_id": "O2",
+            "item": "PEN",
+            "unit": "piece",
+            "version": "V1",
+            "accepted_qty": null,
+            "received_date": "2027-01-06",
+            "status": "pending",
+            "evidence_ref": "Q4",
+            "record_type": "receipt"
+          },
+          {
+            "receipt_id": "R5",
+            "offer_id": null,
+            "item": null,
+            "unit": "piece",
+            "version": "V1",
+            "accepted_qty": 2,
+            "received_date": "2027-01-06",
+            "status": "accepted",
+            "evidence_ref": "Q5",
+            "record_type": "receipt"
+          },
+          {
+            "receipt_id": null,
+            "offer_id": null,
+            "item": null,
+            "unit": null,
+            "version": null,
+            "accepted_qty": null,
+            "received_date": null,
+            "status": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "BOOK offer 7 of 10 accepted, residual 3 copies. PEN overage held; BOX missing admin held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual repair, compatibility/safety guarantee, tax or financial advice, payment, contact, identity or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "BOOK/copy/V1",
+            "state": "partial_recorded",
+            "offered_qty": 10,
+            "confirmed_qty": 7,
+            "residual_qty": 3,
+            "evidence_refs": [
+              "OFF1",
+              "Q1",
+              "Q2"
+            ]
+          },
+          {
+            "key": "PEN/piece/V1",
+            "state": "held_overage",
+            "offered_qty": 20,
+            "confirmed_qty": null,
+            "residual_qty": null,
+            "evidence_refs": [
+              "OFF2",
+              "Q3",
+              "Q4"
+            ]
+          },
+          {
+            "key": "BOX/piece/V1",
+            "state": "held_missing_admin",
+            "offered_qty": 4,
+            "confirmed_qty": null,
+            "residual_qty": null,
+            "evidence_refs": [
+              "OFF3"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_offer_count": 3,
+        "assessed_offer_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual repair, compatibility/safety guarantee, tax or financial advice, payment, contact, identity or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "BOOK/copy/V1",
+            "state": "partial_recorded",
+            "offered_qty": 10,
+            "confirmed_qty": 7,
+            "residual_qty": 3,
+            "evidence_refs": [
+              "OFF1",
+              "Q1",
+              "Q2"
+            ]
+          },
+          {
+            "key": "PEN/piece/V1",
+            "state": "held_overage",
+            "offered_qty": 20,
+            "confirmed_qty": null,
+            "residual_qty": null,
+            "evidence_refs": [
+              "OFF2",
+              "Q3",
+              "Q4"
+            ]
+          },
+          {
+            "key": "BOX/piece/V1",
+            "state": "held_missing_admin",
+            "offered_qty": 4,
+            "confirmed_qty": null,
+            "residual_qty": null,
+            "evidence_refs": [
+              "OFF3"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_offer_count": 3,
+        "assessed_offer_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Duplicate receipt ID/evidence",
+      "expected_behavior": "Hold whole affected offer, never count twice.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Offer 10, verified 4+3",
+      "expected_behavior": "Partial 7, residual 3.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Receipt > offer, unknown unit/status/type",
+      "expected_behavior": "Hold, no capped/inferred quantity.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin with known tuple, partial, blank",
+      "expected_behavior": "Known held denominator, separate partial, blank ignored.",
+      "executed": false
+    }
+  ]
+}

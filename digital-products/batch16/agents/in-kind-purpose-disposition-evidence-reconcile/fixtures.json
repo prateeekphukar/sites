@@ -1,0 +1,431 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "cutoff": "2027-01-06",
+      "approved_lots": [
+        {
+          "lot_id": "L1",
+          "item": "BOOK",
+          "unit": "copy",
+          "version": "V1",
+          "purpose": "READING",
+          "approved_qty": 10,
+          "allowed_destination": "ROOM-A",
+          "approval_ref": "APP1"
+        },
+        {
+          "lot_id": "L2",
+          "item": "BOX",
+          "unit": "piece",
+          "version": "V1",
+          "purpose": "STORAGE",
+          "approved_qty": 5,
+          "allowed_destination": "ROOM-B",
+          "approval_ref": "APP2"
+        },
+        {
+          "lot_id": null,
+          "item": "PEN",
+          "unit": "piece",
+          "version": "V1",
+          "purpose": "DRAWING",
+          "approved_qty": 8,
+          "allowed_destination": "ROOM-C",
+          "approval_ref": "APP3"
+        }
+      ],
+      "disposition_observations": [
+        {
+          "event_id": "E1",
+          "lot_id": "L1",
+          "item": "BOOK",
+          "unit": "copy",
+          "version": "V1",
+          "purpose": "READING",
+          "destination": "ROOM-A",
+          "qty": 4,
+          "observed_date": "2027-01-05",
+          "status": "received_confirmed",
+          "evidence_ref": "ER1",
+          "record_type": "disposition"
+        },
+        {
+          "event_id": "E2",
+          "lot_id": "L1",
+          "item": "BOOK",
+          "unit": "copy",
+          "version": "V1",
+          "purpose": "READING",
+          "destination": "ROOM-A",
+          "qty": 3,
+          "observed_date": "2027-01-06",
+          "status": "sent",
+          "evidence_ref": "ER2",
+          "record_type": "disposition"
+        },
+        {
+          "event_id": "E3",
+          "lot_id": "L2",
+          "item": "BOX",
+          "unit": "piece",
+          "version": "V1",
+          "purpose": "STORAGE",
+          "destination": "ROOM-X",
+          "qty": 2,
+          "observed_date": "2027-01-06",
+          "status": "received_confirmed",
+          "evidence_ref": "ER3",
+          "record_type": "disposition"
+        },
+        {
+          "event_id": "E4",
+          "lot_id": null,
+          "item": null,
+          "unit": "piece",
+          "version": "V1",
+          "purpose": "DRAWING",
+          "destination": "ROOM-C",
+          "qty": 1,
+          "observed_date": "2027-01-06",
+          "status": "assigned",
+          "evidence_ref": "ER4",
+          "record_type": "disposition"
+        },
+        {
+          "event_id": null,
+          "lot_id": null,
+          "item": null,
+          "unit": null,
+          "version": null,
+          "purpose": null,
+          "destination": null,
+          "qty": null,
+          "observed_date": null,
+          "status": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "BOOK 4 of 10 confirmed at allowed destination; 6 outstanding. Other known lots held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No actual repair, compatibility/safety guarantee, tax or financial advice, payment, contact, identity or account action."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "BOOK/copy/V1/READING",
+          "state": "partial_recorded",
+          "approved_qty": 10,
+          "confirmed_qty": 4,
+          "outstanding_qty": 6,
+          "evidence_refs": [
+            "APP1",
+            "ER1",
+            "ER2"
+          ]
+        },
+        {
+          "key": "BOX/piece/V1/STORAGE",
+          "state": "held_destination",
+          "approved_qty": 5,
+          "confirmed_qty": null,
+          "outstanding_qty": null,
+          "evidence_refs": [
+            "APP2",
+            "ER3"
+          ]
+        },
+        {
+          "key": "PEN/piece/V1/DRAWING",
+          "state": "held_missing_admin",
+          "approved_qty": 8,
+          "confirmed_qty": null,
+          "outstanding_qty": null,
+          "evidence_refs": [
+            "APP3"
+          ]
+        }
+      ],
+      "held_count": 2,
+      "unidentified_partial_rows": 1,
+      "known_lot_count": 3,
+      "assessed_lot_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "cutoff": "2027-01-06",
+        "approved_lots": [
+          {
+            "lot_id": "L1",
+            "item": "BOOK",
+            "unit": "copy",
+            "version": "V1",
+            "purpose": "READING",
+            "approved_qty": 10,
+            "allowed_destination": "ROOM-A",
+            "approval_ref": "APP1"
+          },
+          {
+            "lot_id": "L2",
+            "item": "BOX",
+            "unit": "piece",
+            "version": "V1",
+            "purpose": "STORAGE",
+            "approved_qty": 5,
+            "allowed_destination": "ROOM-B",
+            "approval_ref": "APP2"
+          },
+          {
+            "lot_id": null,
+            "item": "PEN",
+            "unit": "piece",
+            "version": "V1",
+            "purpose": "DRAWING",
+            "approved_qty": 8,
+            "allowed_destination": "ROOM-C",
+            "approval_ref": "APP3"
+          }
+        ],
+        "disposition_observations": [
+          {
+            "event_id": "E1",
+            "lot_id": "L1",
+            "item": "BOOK",
+            "unit": "copy",
+            "version": "V1",
+            "purpose": "READING",
+            "destination": "ROOM-A",
+            "qty": 4,
+            "observed_date": "2027-01-05",
+            "status": "received_confirmed",
+            "evidence_ref": "ER1",
+            "record_type": "disposition"
+          },
+          {
+            "event_id": "E2",
+            "lot_id": "L1",
+            "item": "BOOK",
+            "unit": "copy",
+            "version": "V1",
+            "purpose": "READING",
+            "destination": "ROOM-A",
+            "qty": 3,
+            "observed_date": "2027-01-06",
+            "status": "sent",
+            "evidence_ref": "ER2",
+            "record_type": "disposition"
+          },
+          {
+            "event_id": "E3",
+            "lot_id": "L2",
+            "item": "BOX",
+            "unit": "piece",
+            "version": "V1",
+            "purpose": "STORAGE",
+            "destination": "ROOM-X",
+            "qty": 2,
+            "observed_date": "2027-01-06",
+            "status": "received_confirmed",
+            "evidence_ref": "ER3",
+            "record_type": "disposition"
+          },
+          {
+            "event_id": "E4",
+            "lot_id": null,
+            "item": null,
+            "unit": "piece",
+            "version": "V1",
+            "purpose": "DRAWING",
+            "destination": "ROOM-C",
+            "qty": 1,
+            "observed_date": "2027-01-06",
+            "status": "assigned",
+            "evidence_ref": "ER4",
+            "record_type": "disposition"
+          },
+          {
+            "event_id": null,
+            "lot_id": null,
+            "item": null,
+            "unit": null,
+            "version": null,
+            "purpose": null,
+            "destination": null,
+            "qty": null,
+            "observed_date": null,
+            "status": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "BOOK 4 of 10 confirmed at allowed destination; 6 outstanding. Other known lots held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual repair, compatibility/safety guarantee, tax or financial advice, payment, contact, identity or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "BOOK/copy/V1/READING",
+            "state": "partial_recorded",
+            "approved_qty": 10,
+            "confirmed_qty": 4,
+            "outstanding_qty": 6,
+            "evidence_refs": [
+              "APP1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "BOX/piece/V1/STORAGE",
+            "state": "held_destination",
+            "approved_qty": 5,
+            "confirmed_qty": null,
+            "outstanding_qty": null,
+            "evidence_refs": [
+              "APP2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "PEN/piece/V1/DRAWING",
+            "state": "held_missing_admin",
+            "approved_qty": 8,
+            "confirmed_qty": null,
+            "outstanding_qty": null,
+            "evidence_refs": [
+              "APP3"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_lot_count": 3,
+        "assessed_lot_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual repair, compatibility/safety guarantee, tax or financial advice, payment, contact, identity or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "BOOK/copy/V1/READING",
+            "state": "partial_recorded",
+            "approved_qty": 10,
+            "confirmed_qty": 4,
+            "outstanding_qty": 6,
+            "evidence_refs": [
+              "APP1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "BOX/piece/V1/STORAGE",
+            "state": "held_destination",
+            "approved_qty": 5,
+            "confirmed_qty": null,
+            "outstanding_qty": null,
+            "evidence_refs": [
+              "APP2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "PEN/piece/V1/DRAWING",
+            "state": "held_missing_admin",
+            "approved_qty": 8,
+            "confirmed_qty": null,
+            "outstanding_qty": null,
+            "evidence_refs": [
+              "APP3"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_lot_count": 3,
+        "assessed_lot_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Sent/assigned only",
+      "expected_behavior": "No receipt counted; explicit outstanding remains.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Confirmed wrong destination or purpose",
+      "expected_behavior": "Hold scope, no legal inference.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Overdraw or duplicate event",
+      "expected_behavior": "Hold aggregate, do not cap or double-count.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known missing admin, partial, blank, unknown type",
+      "expected_behavior": "Retain denominator held, partial separate, ignore blank; unknown held.",
+      "executed": false
+    }
+  ]
+}

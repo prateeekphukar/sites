@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Utility bill period coverage audit",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0160000-0000-4000-8000-000000000051",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\"\n  },\n  \"windows\": [\n    {\n      \"cycleKey\": \"A\",\n      \"windowRowId\": \"W-A\",\n      \"accountAlias\": \"ACC-A\",\n      \"serviceAlias\": \"SERVICE-A\",\n      \"unit\": \"declared-units\",\n      \"version\": \"V1\",\n      \"scopeEvidence\": \"REF-A\",\n      \"start\": \"2027-01-01\",\n      \"end\": \"2027-01-11\"\n    },\n    {\n      \"cycleKey\": \"B\",\n      \"windowRowId\": \"W-B\",\n      \"accountAlias\": \"ACC-B\",\n      \"serviceAlias\": \"SERVICE-B\",\n      \"unit\": \"declared-units\",\n      \"version\": \"V1\",\n      \"scopeEvidence\": \"REF-B\",\n      \"start\": \"2027-01-01\",\n      \"end\": \"2027-01-06\"\n    },\n    {\n      \"cycleKey\": \"C\",\n      \"windowRowId\": \"W-C\",\n      \"accountAlias\": \"ACC-C\",\n      \"serviceAlias\": \"SERVICE-C\",\n      \"unit\": \"declared-units\",\n      \"version\": \"V1\",\n      \"scopeEvidence\": \"REF-C\",\n      \"start\": \"2027-01-01\",\n      \"end\": \"2027-01-06\"\n    }\n  ],\n  \"bills\": [\n    {\n      \"cycleKey\": \"A\",\n      \"billId\": \"R1\",\n      \"accountAlias\": \"ACC-A\",\n      \"serviceAlias\": \"SERVICE-A\",\n      \"unit\": \"declared-units\",\n      \"version\": \"V1\",\n      \"evidenceRef\": \"E-R1\",\n      \"start\": \"2027-01-01\",\n      \"end\": \"2027-01-05\",\n      \"recordedAt\": \"2027-01-31T12:00Z\"\n    },\n    {\n      \"cycleKey\": \"A\",\n      \"billId\": \"R2\",\n      \"accountAlias\": \"ACC-A\",\n      \"serviceAlias\": \"SERVICE-A\",\n      \"unit\": \"declared-units\",\n      \"version\": \"V1\",\n      \"evidenceRef\": \"E-R2\",\n      \"start\": \"2027-01-04\",\n      \"end\": \"2027-01-08\",\n      \"recordedAt\": \"2027-01-31T12:00Z\"\n    },\n    {\n      \"cycleKey\": \"A\",\n      \"billId\": \"R3\",\n      \"accountAlias\": \"ACC-A\",\n      \"serviceAlias\": \"SERVICE-A\",\n      \"unit\": \"declared-units\",\n      \"version\": \"V1\",\n      \"evidenceRef\": \"E-R3\",\n      \"start\": \"2027-01-09\",\n      \"end\": \"2027-01-11\",\n      \"recordedAt\": \"2027-01-31T12:00Z\"\n    },\n    {\n      \"cycleKey\": \"B\",\n      \"billId\": \"R4\",\n      \"accountAlias\": \"ACC-B\",\n      \"serviceAlias\": \"SERVICE-B\",\n      \"unit\": \"declared-units\",\n      \"version\": \"V1\",\n      \"evidenceRef\": \"E-R4\",\n      \"start\": \"2027-01-01\",\n      \"end\": \"2027-01-03\",\n      \"recordedAt\": \"2027-01-31T12:00Z\"\n    },\n    {\n      \"cycleKey\": \"B\",\n      \"billId\": \"R5\",\n      \"accountAlias\": \"ACC-B\",\n      \"serviceAlias\": \"SERVICE-B\",\n      \"unit\": \"declared-units\",\n      \"version\": \"V1\",\n      \"evidenceRef\": \"E-R5\",\n      \"start\": \"2027-01-03\",\n      \"end\": \"2027-01-06\",\n      \"recordedAt\": \"2027-01-31T12:00Z\"\n    },\n    {\n      \"cycleKey\": \"C\",\n      \"billId\": \"R6\",\n      \"accountAlias\": \"ACC-C\",\n      \"serviceAlias\": \"SERVICE-C\",\n      \"unit\": \"declared-units\",\n      \"version\": \"V1\",\n      \"evidenceRef\": \"E-R6\",\n      \"start\": \"2027-01-06\",\n      \"end\": \"2027-01-01\",\n      \"recordedAt\": \"2027-01-31T12:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0160000-0000-4000-8000-000000000052",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst scope=cfg.scope;if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef))throw new Error('Declared version and scope reference required');\nconst stampOK=v=>{const t=stamp(v);return t!==null&&t<=cutoff;};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst exact=(r,ref,fields)=>fields.every(f=>id(r[f])&&r[f]===ref[f]);\nconst uniqueness=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst routes=(results,unclassified,extra={})=>({cutoff:utc(cutoff),results,unclassified,unclassifiedHeld:unclassified.length,counts:tally(results),reviewRequired:unclassified.length>0||results.some(r=>!['matched','complete','exact'].includes(r.route)),...extra});\nconst windows=list('windows'),bills=list('bills'),logical=r=>id(r.cycleKey)?r.cycleKey:null;\nconst wm=group(windows,logical),bm=group(bills,logical),wi=ix(windows,'windowRowId'),bi=ix(bills,'billId'),be=ix(bills,'evidenceRef');\nconst unclassified=unlinked([['window',windows,logical],['bill',bills,logical]]);\nfor(const [k,rs] of bm)if(!wm.has(k))unclassified.push({source:'bill',cycleKey:k,rowCount:rs.length,reason:'unknown_cycle'});\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;let t=stamp(v+'T00:00Z');return t===null?null:t/1440;};\nconst toDate=d=>new Date(d*86400000).toISOString().slice(0,10);\nconst results=[];\nfor(const [k,ls] of wm){const w=ls[0].r,rs=bm.get(k)||[];const a=day(w.start),b=day(w.end);let reason=null,gaps=[],overlaps=[],covered=0,points=new Map();\nif(ls.length!==1||!uniqueness(wi,w,'windowRowId')||w.version!==scope.version||!id(w.accountAlias)||!id(w.serviceAlias)||!id(w.unit)||!id(w.scopeEvidence)||a===null||b===null||b<=a||b-a>3660||b*1440>cutoff)reason='invalid_window';\nelse {points.set(a,0);points.set(b,0);\nfor(const {r} of rs){const x=day(r.start),y=day(r.end);if(!uniqueness(bi,r,'billId')||!uniqueness(be,r,'evidenceRef')||!exact(r,w,['cycleKey','accountAlias','serviceAlias','unit','version'])||!stampOK(r.recordedAt)||x===null||y===null||x>=y||x<a||y>b){reason='invalid_bill_period';continue;}points.set(x,(points.get(x)||0)+1);points.set(y,(points.get(y)||0)-1);}\nlet prev=a,active=0;for(const [d,delta] of [...points.entries()].sort((x,y)=>x[0]-y[0])){if(d>prev){if(active===0)gaps.push({start:toDate(prev),end:toDate(d),days:d-prev});else{covered+=d-prev;if(active>1)overlaps.push({start:toDate(prev),end:toDate(d),days:d-prev,activeBills:active});}}active+=delta;prev=d;}}\nresults.push({cycleKey:k,serviceAlias:w.serviceAlias??null,unit:w.unit??null,expectedDays:reason==='invalid_window'?null:b-a,coveredDays:reason?null:covered,gapDays:reason?null:b-a-covered,overlapDays:reason?null:overlaps.reduce((n,x)=>n+x.days,0),gaps:reason?null:gaps,overlaps:reason?null:overlaps,route:reason?'held':gaps.length||overlaps.length?'exception':'complete',reason});}\nreturn out(routes(results,unclassified));\n"
+      },
+      "id": "b0160000-0000-4000-8000-000000000053",
+      "name": "Review Utility bill period coverage audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Utility bill period coverage audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0161000-0000-4000-8000-000000000005",
+  "tags": []
+}

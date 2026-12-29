@@ -1,0 +1,12 @@
+# Utility Bill Evidence Records
+
+Two independent original spreadsheet workbooks. Use a private working copy and replace the fictional example inputs with manually verified record aliases and amounts. No actual bills or customer records are included.
+
+1. Extract the ZIP; open each workbook in Excel or import it into Google Sheets with File → Import → Upload. Read its own Start Here tab first. Preserve the seafoam calculation cells and prepared formula rows (6–205).
+2. **Period coverage:** use one row per expected service/cycle with unit, version, expected start/end, and evidence alias. Dates use half-open [start, end): an end date is excluded, so adjacent boundaries do not overlap. Record up to two exact evidence-backed bill intervals within the expected window. More than two require a complete alternative ledger; do not omit entries. Select No recorded periods explicitly only when no record exists. Unknown, invalid, conflicting or duplicate evidence stays held. Review distinct covered, uncovered and duplicated days separately.
+3. **Statement evidence:** enter one Statement header (unique ID/revision, currency, required component count, declared total integer minor units, inventory evidence). For each explicitly required component, enter one Line record with its expected key/category, observed key/revision/currency, signed integer amount, evidence. Zero is a real entered value; a blank is not zero. Credits are negative. A difference is calculated only for a complete, unambiguous recorded line set. Do not pool currencies.
+4. Review held and unclassified rows, not just the chart. Unknown or missing evidence is not reconciled. Use the sample examples to practice restoring input values before replacing them with your own benign records.
+
+Both exact source workbooks were privately converted to native Google Sheets and tested against synthetic gaps/overlaps, cleared administrative IDs, missing vs zero signed amounts and statement mismatch/restoration. Native visual rendering not verified. Source dashboard previews are local visuals and may differ after conversion. 
+
+No billing disputes, tariff or tax calculation, legal/accounting advice, automatic payments, account/data connections or actual consumer records. This is a recordkeeping and arithmetic comparison aid. Public original source: https://github.com/prateeekphukar/sites/tree/shantaram/template-factory/digital-products/batch16. Convenience package not exclusive; no purchase or marketplace publication implied.

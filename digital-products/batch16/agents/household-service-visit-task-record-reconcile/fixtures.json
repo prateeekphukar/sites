@@ -1,0 +1,393 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "visit_alias": "VIS1",
+      "cutoff": "2027-01-06",
+      "expected_tasks": [
+        {
+          "task_id": "T1",
+          "task": "LABEL",
+          "item": "DRAWER",
+          "version": "V1",
+          "requirement_ref": "REQ1"
+        },
+        {
+          "task_id": null,
+          "task": "FILE",
+          "item": "MANUALS",
+          "version": "V1",
+          "requirement_ref": "REQ2"
+        },
+        {
+          "task_id": "T3",
+          "task": "COUNT",
+          "item": "RACK",
+          "version": "V1",
+          "requirement_ref": "REQ3"
+        },
+        {
+          "task_id": "T4",
+          "task": "CHECK",
+          "item": "TRAY",
+          "version": "V1",
+          "requirement_ref": "REQ4"
+        }
+      ],
+      "visit_observations": [
+        {
+          "evidence_id": "E1",
+          "visit": "VIS1",
+          "task": "LABEL",
+          "item": "DRAWER",
+          "version": "V1",
+          "observed_date": "2027-01-05",
+          "status": "completed",
+          "evidence_ref": "REF1",
+          "record_type": "observation"
+        },
+        {
+          "evidence_id": "E2",
+          "visit": "VIS1",
+          "task": "FILE",
+          "item": "MANUALS",
+          "version": "V1",
+          "observed_date": "2027-01-05",
+          "status": "completed",
+          "evidence_ref": "REF2",
+          "record_type": "observation"
+        },
+        {
+          "evidence_id": "E3",
+          "visit": "VIS1",
+          "task": "COUNT",
+          "item": "RACK",
+          "version": "V1",
+          "observed_date": "2027-01-07",
+          "status": "completed",
+          "evidence_ref": "REF3",
+          "record_type": "observation"
+        },
+        {
+          "evidence_id": "E4",
+          "visit": "VIS1",
+          "task": "LABEL",
+          "item": null,
+          "version": "V1",
+          "observed_date": "2027-01-05",
+          "status": "completed",
+          "evidence_ref": "REF4",
+          "record_type": "observation"
+        },
+        {
+          "evidence_id": null,
+          "visit": null,
+          "task": null,
+          "item": null,
+          "version": null,
+          "observed_date": null,
+          "status": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One of four distinct required tasks has qualifying documented completion; three unresolved.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No actual repair, compatibility/safety guarantee, tax or financial advice, payment, contact, identity or account action."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "LABEL/DRAWER/V1",
+          "state": "documented_completed",
+          "evidence_refs": [
+            "REQ1",
+            "REF1"
+          ]
+        },
+        {
+          "key": "FILE/MANUALS/V1",
+          "state": "held_missing_admin",
+          "evidence_refs": [
+            "REQ2",
+            "REF2"
+          ]
+        },
+        {
+          "key": "COUNT/RACK/V1",
+          "state": "held_after_cutoff",
+          "evidence_refs": [
+            "REQ3",
+            "REF3"
+          ]
+        },
+        {
+          "key": "CHECK/TRAY/V1",
+          "state": "missing_observation",
+          "evidence_refs": [
+            "REQ4"
+          ]
+        }
+      ],
+      "held_count": 3,
+      "unidentified_partial_rows": 1,
+      "required_task_count": 4,
+      "documented_completion_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "visit_alias": "VIS1",
+        "cutoff": "2027-01-06",
+        "expected_tasks": [
+          {
+            "task_id": "T1",
+            "task": "LABEL",
+            "item": "DRAWER",
+            "version": "V1",
+            "requirement_ref": "REQ1"
+          },
+          {
+            "task_id": null,
+            "task": "FILE",
+            "item": "MANUALS",
+            "version": "V1",
+            "requirement_ref": "REQ2"
+          },
+          {
+            "task_id": "T3",
+            "task": "COUNT",
+            "item": "RACK",
+            "version": "V1",
+            "requirement_ref": "REQ3"
+          },
+          {
+            "task_id": "T4",
+            "task": "CHECK",
+            "item": "TRAY",
+            "version": "V1",
+            "requirement_ref": "REQ4"
+          }
+        ],
+        "visit_observations": [
+          {
+            "evidence_id": "E1",
+            "visit": "VIS1",
+            "task": "LABEL",
+            "item": "DRAWER",
+            "version": "V1",
+            "observed_date": "2027-01-05",
+            "status": "completed",
+            "evidence_ref": "REF1",
+            "record_type": "observation"
+          },
+          {
+            "evidence_id": "E2",
+            "visit": "VIS1",
+            "task": "FILE",
+            "item": "MANUALS",
+            "version": "V1",
+            "observed_date": "2027-01-05",
+            "status": "completed",
+            "evidence_ref": "REF2",
+            "record_type": "observation"
+          },
+          {
+            "evidence_id": "E3",
+            "visit": "VIS1",
+            "task": "COUNT",
+            "item": "RACK",
+            "version": "V1",
+            "observed_date": "2027-01-07",
+            "status": "completed",
+            "evidence_ref": "REF3",
+            "record_type": "observation"
+          },
+          {
+            "evidence_id": "E4",
+            "visit": "VIS1",
+            "task": "LABEL",
+            "item": null,
+            "version": "V1",
+            "observed_date": "2027-01-05",
+            "status": "completed",
+            "evidence_ref": "REF4",
+            "record_type": "observation"
+          },
+          {
+            "evidence_id": null,
+            "visit": null,
+            "task": null,
+            "item": null,
+            "version": null,
+            "observed_date": null,
+            "status": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One of four distinct required tasks has qualifying documented completion; three unresolved.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual repair, compatibility/safety guarantee, tax or financial advice, payment, contact, identity or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "LABEL/DRAWER/V1",
+            "state": "documented_completed",
+            "evidence_refs": [
+              "REQ1",
+              "REF1"
+            ]
+          },
+          {
+            "key": "FILE/MANUALS/V1",
+            "state": "held_missing_admin",
+            "evidence_refs": [
+              "REQ2",
+              "REF2"
+            ]
+          },
+          {
+            "key": "COUNT/RACK/V1",
+            "state": "held_after_cutoff",
+            "evidence_refs": [
+              "REQ3",
+              "REF3"
+            ]
+          },
+          {
+            "key": "CHECK/TRAY/V1",
+            "state": "missing_observation",
+            "evidence_refs": [
+              "REQ4"
+            ]
+          }
+        ],
+        "held_count": 3,
+        "unidentified_partial_rows": 1,
+        "required_task_count": 4,
+        "documented_completion_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual repair, compatibility/safety guarantee, tax or financial advice, payment, contact, identity or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "LABEL/DRAWER/V1",
+            "state": "documented_completed",
+            "evidence_refs": [
+              "REQ1",
+              "REF1"
+            ]
+          },
+          {
+            "key": "FILE/MANUALS/V1",
+            "state": "held_missing_admin",
+            "evidence_refs": [
+              "REQ2",
+              "REF2"
+            ]
+          },
+          {
+            "key": "COUNT/RACK/V1",
+            "state": "held_after_cutoff",
+            "evidence_refs": [
+              "REQ3",
+              "REF3"
+            ]
+          },
+          {
+            "key": "CHECK/TRAY/V1",
+            "state": "missing_observation",
+            "evidence_refs": [
+              "REQ4"
+            ]
+          }
+        ],
+        "held_count": 3,
+        "unidentified_partial_rows": 1,
+        "required_task_count": 4,
+        "documented_completion_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Repeated observation completed and incomplete",
+      "expected_behavior": "Hold duplicate.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Known baseline missing admin",
+      "expected_behavior": "Retain held in denominator.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Future/date-less/wrong visit",
+      "expected_behavior": "Hold; no completion.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Unidentified or blank record and unknown type",
+      "expected_behavior": "Partial separate, blank ignored, unknown held.",
+      "executed": false
+    }
+  ]
+}

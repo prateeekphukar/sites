@@ -1,0 +1,62 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "T1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Completed observation in scope",
+      "visit": "VIS1",
+      "task": "Label sleeves",
+      "documented": true
+    },
+    {
+      "key": "T2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Explicit pending; obtain completion evidence",
+      "visit": "VIS1",
+      "task": "Inventory labels",
+      "documented": false
+    },
+    {
+      "key": "T3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Missing observation admin ID",
+      "visit": "VIS1",
+      "task": "File reference",
+      "documented": false
+    },
+    {
+      "key": "T4",
+      "status": "hold",
+      "refs": [],
+      "reason": "Required task has no observation",
+      "visit": "VIS1",
+      "task": "Review label list",
+      "documented": false
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "documented_required": 1,
+    "required_tasks": 4
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic source-review only; no external verification; held records remain unresolved."
+  ],
+  "external_action_taken": false
+}

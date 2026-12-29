@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Boundary adjacency",
+    "input_change": "C1 end equals B2 start",
+    "expected": "No overlap",
+    "model_executed": false
+  },
+  {
+    "scenario": "Reversed",
+    "input_change": "Reverse B1 interval",
+    "expected": "Hold C1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate",
+    "input_change": "Repeat B1 ID",
+    "expected": "Hold C1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong service",
+    "input_change": "B1 service SVC-Z",
+    "expected": "Hold C1",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {} to observations",
+    "expected": "No change to logical or raw populated counts",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown type",
+    "input_change": "Append populated unknown type with key/ref",
+    "expected": "Unclassified hold; no new eligible key or positive count",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing administrative ID",
+    "input_change": "Clear ID but keep known logical key and evidence",
+    "expected": "Hold known logical key; never remove denominator",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "L1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Book/copy 8 accepted of 8; residual 0",
+      "item": "Book",
+      "unit": "copy",
+      "offered": 8,
+      "accepted": 8,
+      "residual": 0
+    },
+    {
+      "key": "L2",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Pencil/piece 4 accepted of 12; residual 8",
+      "item": "Pencil",
+      "unit": "piece",
+      "offered": 12,
+      "accepted": 4,
+      "residual": 8
+    },
+    {
+      "key": "L3",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Folder/piece accepted amount unresolved: missing receipt ID; residual unknown",
+      "item": "Folder",
+      "unit": "piece",
+      "offered": 5,
+      "accepted": null,
+      "residual": null
+    },
+    {
+      "key": "L4",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Box/piece overage 4 versus 3; accepted and residual unresolved",
+      "item": "Box",
+      "unit": "piece",
+      "offered": 3,
+      "accepted": null,
+      "residual": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "closed_lines": 1,
+    "partial_lines": 1,
+    "unresolved_lines": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic source-review only; no external verification; held records remain unresolved."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | In-kind purpose disposition evidence reconcile",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0160000-0000-4000-8000-000000000041",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\"\n  },\n  \"lots\": [\n    {\n      \"lotKey\": \"A\",\n      \"lotRowId\": \"L-A\",\n      \"itemAlias\": \"BOOKS\",\n      \"unit\": \"pieces\",\n      \"purpose\": \"READING-CORNER\",\n      \"version\": \"V1\",\n      \"approvedQuantity\": 8,\n      \"approvalRef\": \"APR-A\",\n      \"receivedAt\": \"2027-01-20T09:00Z\",\n      \"allowedDestinations\": [\n        \"SHELF-A\",\n        \"SHELF-B\"\n      ]\n    },\n    {\n      \"lotKey\": \"B\",\n      \"lotRowId\": \"L-B\",\n      \"itemAlias\": \"PENCILS\",\n      \"unit\": \"pieces\",\n      \"purpose\": \"READING-CORNER\",\n      \"version\": \"V1\",\n      \"approvedQuantity\": 4,\n      \"approvalRef\": \"APR-B\",\n      \"receivedAt\": \"2027-01-20T09:00Z\",\n      \"allowedDestinations\": [\n        \"SHELF-A\",\n        \"SHELF-B\"\n      ]\n    },\n    {\n      \"lotKey\": \"C\",\n      \"lotRowId\": \"L-C\",\n      \"itemAlias\": \"BOXES\",\n      \"unit\": \"pieces\",\n      \"purpose\": \"READING-CORNER\",\n      \"version\": \"V1\",\n      \"approvedQuantity\": 2,\n      \"approvalRef\": \"APR-C\",\n      \"receivedAt\": \"2027-01-20T09:00Z\",\n      \"allowedDestinations\": [\n        \"SHELF-A\",\n        \"SHELF-B\"\n      ]\n    }\n  ],\n  \"dispositions\": [\n    {\n      \"eventId\": \"E1\",\n      \"lotKey\": \"A\",\n      \"itemAlias\": \"BOOKS\",\n      \"unit\": \"pieces\",\n      \"purpose\": \"READING-CORNER\",\n      \"version\": \"V1\",\n      \"quantity\": 3,\n      \"status\": \"assigned\",\n      \"transferKey\": \"T1\",\n      \"destinationAlias\": \"SHELF-A\",\n      \"evidenceRef\": \"E-E1\",\n      \"observedAt\": \"2027-01-20T09:00Z\"\n    },\n    {\n      \"eventId\": \"E2\",\n      \"lotKey\": \"A\",\n      \"itemAlias\": \"BOOKS\",\n      \"unit\": \"pieces\",\n      \"purpose\": \"READING-CORNER\",\n      \"version\": \"V1\",\n      \"quantity\": 3,\n      \"status\": \"received_confirmed\",\n      \"transferKey\": \"T1\",\n      \"destinationAlias\": \"SHELF-A\",\n      \"evidenceRef\": \"E-E2\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"eventId\": \"E3\",\n      \"lotKey\": \"A\",\n      \"itemAlias\": \"BOOKS\",\n      \"unit\": \"pieces\",\n      \"purpose\": \"READING-CORNER\",\n      \"version\": \"V1\",\n      \"quantity\": 2,\n      \"status\": \"sent\",\n      \"transferKey\": \"T2\",\n      \"destinationAlias\": \"SHELF-A\",\n      \"evidenceRef\": \"E-E3\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"eventId\": \"E4\",\n      \"lotKey\": \"B\",\n      \"itemAlias\": \"PENCILS\",\n      \"unit\": \"pieces\",\n      \"purpose\": \"READING-CORNER\",\n      \"version\": \"V1\",\n      \"quantity\": 4,\n      \"status\": \"received_confirmed\",\n      \"transferKey\": \"T3\",\n      \"destinationAlias\": \"SHELF-A\",\n      \"evidenceRef\": \"E-E4\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"eventId\": \"E5\",\n      \"lotKey\": \"C\",\n      \"itemAlias\": \"BOXES\",\n      \"unit\": \"pieces\",\n      \"purpose\": \"READING-CORNER\",\n      \"version\": \"V1\",\n      \"quantity\": 2,\n      \"status\": \"received_confirmed\",\n      \"transferKey\": \"T4\",\n      \"destinationAlias\": \"UNKNOWN\",\n      \"evidenceRef\": \"E-E5\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0160000-0000-4000-8000-000000000042",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst scope=cfg.scope;if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef))throw new Error('Declared version and scope reference required');\nconst stampOK=v=>{const t=stamp(v);return t!==null&&t<=cutoff;};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst exact=(r,ref,fields)=>fields.every(f=>id(r[f])&&r[f]===ref[f]);\nconst uniqueness=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst routes=(results,unclassified,extra={})=>({cutoff:utc(cutoff),results,unclassified,unclassifiedHeld:unclassified.length,counts:tally(results),reviewRequired:unclassified.length>0||results.some(r=>!['matched','complete','exact'].includes(r.route)),...extra});\nconst lots=list('lots'),events=list('dispositions'),logical=r=>id(r.lotKey)?r.lotKey:null;\nconst lm=group(lots,logical),em=group(events,logical),li=ix(lots,'lotRowId'),ei=ix(events,'eventId'),er=ix(events,'evidenceRef');\nconst unclassified=unlinked([['lot',lots,logical],['disposition',events,logical]]);\nfor(const [k,rs] of em)if(!lm.has(k))unclassified.push({source:'disposition',lotKey:k,rowCount:rs.length,reason:'unknown_lot'});\nconst results=[];\nfor(const [k,ls] of lm){const l=ls[0].r,rs=em.get(k)||[];let known=0,other=0,reason=null;\nif(ls.length!==1||!uniqueness(li,l,'lotRowId')||l.version!==scope.version||!id(l.itemAlias)||!id(l.unit)||!id(l.purpose)||!id(l.approvalRef)||!integer(l.approvedQuantity,1)||!stampOK(l.receivedAt)||!Array.isArray(l.allowedDestinations)||l.allowedDestinations.length<1||l.allowedDestinations.length>10000||!l.allowedDestinations.every(id)||new Set(l.allowedDestinations).size!==l.allowedDestinations.length)reason='invalid_lot';\nelse {const dest=new Set(l.allowedDestinations);\nconst transfer=group(rs.map(x=>x.r),r=>id(r.transferKey)?r.transferKey:null);\nfor(const {r} of rs){if(!uniqueness(ei,r,'eventId')||!uniqueness(er,r,'evidenceRef')||!exact(r,l,['lotKey','itemAlias','unit','purpose','version'])||!id(r.transferKey)||!dest.has(r.destinationAlias)||!stampOK(r.observedAt)||stamp(r.observedAt)<stamp(l.receivedAt)||!integer(r.quantity,1)||!['assigned','sent','received_confirmed'].includes(r.status)){reason='invalid_disposition';continue;}}\nfor(const [t,ts] of transfer){const a=ts[0].r;if(ts.some(({r})=>r.quantity!==a.quantity||r.destinationAlias!==a.destinationAlias)||new Set(ts.map(({r})=>r.status)).size!==ts.length){reason='conflicting_transfer';continue;}\nconst ordered=ts.map(({r})=>r).sort((x,y)=>['assigned','sent','received_confirmed'].indexOf(x.status)-['assigned','sent','received_confirmed'].indexOf(y.status));if(ordered.some((r,i)=>i>0&&stamp(r.observedAt)<stamp(ordered[i-1].observedAt))){reason='contrary_timeline';continue;}\nconst complete=ts.filter(({r})=>r.status==='received_confirmed');if(complete.length===1){const final=complete[0].r;if(ts.some(({r})=>stamp(r.observedAt)>stamp(final.observedAt))){reason='contrary_timeline';continue;}known+=final.quantity;}else other++;}\n}\nif(!reason&&known>l.approvedQuantity)reason='overdraw';\nresults.push({lotKey:k,itemAlias:l.itemAlias??null,unit:l.unit??null,purpose:l.purpose??null,approvedQuantity:reason==='invalid_lot'?null:l.approvedQuantity,confirmedAtEligibleDestination:reason?null:known,outstanding:reason?null:l.approvedQuantity-known,pendingTransferCount:other,route:reason?'held':known===l.approvedQuantity?'complete':'outstanding',reason});}\nreturn out(routes(results,unclassified));\n"
+      },
+      "id": "b0160000-0000-4000-8000-000000000043",
+      "name": "Review In-kind purpose disposition evidence reconcile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review In-kind purpose disposition evidence reconcile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0161000-0000-4000-8000-000000000004",
+  "tags": []
+}

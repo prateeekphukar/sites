@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Negative amount",
+    "input_change": "S2 Adjustment -100",
+    "expected": "Signed value valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit zero",
+    "input_change": "S1 Adjustment 0",
+    "expected": "Valid known amount",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing amount",
+    "input_change": "S1 Adjustment null",
+    "expected": "Hold S1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Repeat category",
+    "input_change": "Duplicate S1 Adjustment",
+    "expected": "Hold S1",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {} to observations",
+    "expected": "No change to logical or raw populated counts",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown type",
+    "input_change": "Append populated unknown type with key/ref",
+    "expected": "Unclassified hold; no new eligible key or positive count",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing administrative ID",
+    "input_change": "Clear ID but keep known logical key and evidence",
+    "expected": "Hold known logical key; never remove denominator",
+    "model_executed": false
+  }
+]

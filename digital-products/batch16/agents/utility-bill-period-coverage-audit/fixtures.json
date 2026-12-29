@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "cycles": [
+        {
+          "cycle_id": "C1",
+          "service": "SERV-A",
+          "unit": "unit-A",
+          "version": "V1",
+          "start": "2027-01-01",
+          "end": "2027-01-11",
+          "scope_ref": "SC1"
+        },
+        {
+          "cycle_id": null,
+          "service": "SERV-B",
+          "unit": "unit-B",
+          "version": "V1",
+          "start": "2027-01-01",
+          "end": "2027-01-11",
+          "scope_ref": "SC2"
+        }
+      ],
+      "bill_periods": [
+        {
+          "bill_id": "B1",
+          "service": "SERV-A",
+          "unit": "unit-A",
+          "version": "V1",
+          "start": "2027-01-01",
+          "end": "2027-01-05",
+          "evidence_ref": "BR1",
+          "record_type": "bill"
+        },
+        {
+          "bill_id": "B2",
+          "service": "SERV-A",
+          "unit": "unit-A",
+          "version": "V1",
+          "start": "2027-01-04",
+          "end": "2027-01-07",
+          "evidence_ref": "BR2",
+          "record_type": "bill"
+        },
+        {
+          "bill_id": "B3",
+          "service": "SERV-A",
+          "unit": "unit-A",
+          "version": "V1",
+          "start": "2027-01-08",
+          "end": "2027-01-11",
+          "evidence_ref": "BR3",
+          "record_type": "bill"
+        },
+        {
+          "bill_id": "B4",
+          "service": null,
+          "unit": "unit-A",
+          "version": "V1",
+          "start": "2027-01-08",
+          "end": "2027-01-11",
+          "evidence_ref": "BR4",
+          "record_type": "bill"
+        },
+        {
+          "bill_id": null,
+          "service": null,
+          "unit": null,
+          "version": null,
+          "start": null,
+          "end": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "SERV-A has 9 of 10 covered days, 1 uncovered and 1 overlapped; SERV-B held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No actual repair, compatibility/safety guarantee, tax or financial advice, payment, contact, identity or account action."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "SERV-A/unit-A/V1/2027-01-01/2027-01-11",
+          "state": "coverage_conflict",
+          "expected_days": 10,
+          "covered_days": 9,
+          "gap_days": 1,
+          "overlap_days": 1,
+          "gaps": [
+            "2027-01-07/2027-01-08"
+          ],
+          "overlaps": [
+            "2027-01-04/2027-01-05"
+          ],
+          "evidence_refs": [
+            "SC1",
+            "BR1",
+            "BR2",
+            "BR3"
+          ]
+        },
+        {
+          "key": "SERV-B/unit-B/V1/2027-01-01/2027-01-11",
+          "state": "held_missing_admin",
+          "expected_days": 10,
+          "covered_days": null,
+          "gap_days": null,
+          "overlap_days": null,
+          "gaps": [],
+          "overlaps": [],
+          "evidence_refs": [
+            "SC2"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_cycle_count": 2,
+      "assessed_cycle_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "cycles": [
+          {
+            "cycle_id": "C1",
+            "service": "SERV-A",
+            "unit": "unit-A",
+            "version": "V1",
+            "start": "2027-01-01",
+            "end": "2027-01-11",
+            "scope_ref": "SC1"
+          },
+          {
+            "cycle_id": null,
+            "service": "SERV-B",
+            "unit": "unit-B",
+            "version": "V1",
+            "start": "2027-01-01",
+            "end": "2027-01-11",
+            "scope_ref": "SC2"
+          }
+        ],
+        "bill_periods": [
+          {
+            "bill_id": "B1",
+            "service": "SERV-A",
+            "unit": "unit-A",
+            "version": "V1",
+            "start": "2027-01-01",
+            "end": "2027-01-05",
+            "evidence_ref": "BR1",
+            "record_type": "bill"
+          },
+          {
+            "bill_id": "B2",
+            "service": "SERV-A",
+            "unit": "unit-A",
+            "version": "V1",
+            "start": "2027-01-04",
+            "end": "2027-01-07",
+            "evidence_ref": "BR2",
+            "record_type": "bill"
+          },
+          {
+            "bill_id": "B3",
+            "service": "SERV-A",
+            "unit": "unit-A",
+            "version": "V1",
+            "start": "2027-01-08",
+            "end": "2027-01-11",
+            "evidence_ref": "BR3",
+            "record_type": "bill"
+          },
+          {
+            "bill_id": "B4",
+            "service": null,
+            "unit": "unit-A",
+            "version": "V1",
+            "start": "2027-01-08",
+            "end": "2027-01-11",
+            "evidence_ref": "BR4",
+            "record_type": "bill"
+          },
+          {
+            "bill_id": null,
+            "service": null,
+            "unit": null,
+            "version": null,
+            "start": null,
+            "end": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "SERV-A has 9 of 10 covered days, 1 uncovered and 1 overlapped; SERV-B held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual repair, compatibility/safety guarantee, tax or financial advice, payment, contact, identity or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "SERV-A/unit-A/V1/2027-01-01/2027-01-11",
+            "state": "coverage_conflict",
+            "expected_days": 10,
+            "covered_days": 9,
+            "gap_days": 1,
+            "overlap_days": 1,
+            "gaps": [
+              "2027-01-07/2027-01-08"
+            ],
+            "overlaps": [
+              "2027-01-04/2027-01-05"
+            ],
+            "evidence_refs": [
+              "SC1",
+              "BR1",
+              "BR2",
+              "BR3"
+            ]
+          },
+          {
+            "key": "SERV-B/unit-B/V1/2027-01-01/2027-01-11",
+            "state": "held_missing_admin",
+            "expected_days": 10,
+            "covered_days": null,
+            "gap_days": null,
+            "overlap_days": null,
+            "gaps": [],
+            "overlaps": [],
+            "evidence_refs": [
+              "SC2"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_cycle_count": 2,
+        "assessed_cycle_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No actual repair, compatibility/safety guarantee, tax or financial advice, payment, contact, identity or account action."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "SERV-A/unit-A/V1/2027-01-01/2027-01-11",
+            "state": "coverage_conflict",
+            "expected_days": 10,
+            "covered_days": 9,
+            "gap_days": 1,
+            "overlap_days": 1,
+            "gaps": [
+              "2027-01-07/2027-01-08"
+            ],
+            "overlaps": [
+              "2027-01-04/2027-01-05"
+            ],
+            "evidence_refs": [
+              "SC1",
+              "BR1",
+              "BR2",
+              "BR3"
+            ]
+          },
+          {
+            "key": "SERV-B/unit-B/V1/2027-01-01/2027-01-11",
+            "state": "held_missing_admin",
+            "expected_days": 10,
+            "covered_days": null,
+            "gap_days": null,
+            "overlap_days": null,
+            "gaps": [],
+            "overlaps": [],
+            "evidence_refs": [
+              "SC2"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_cycle_count": 2,
+        "assessed_cycle_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Adjacent [1,5),[5,11)",
+      "expected_behavior": "No overlap.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Nested and triple overlaps",
+      "expected_behavior": "Union coverage and overlap count days once.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Unknown bill type or duplicate/reversed/outside interval",
+      "expected_behavior": "Hold affected cycle; no clipping.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin, unknown partial, blank",
+      "expected_behavior": "Known cycle held, separate partial, ignore blank.",
+      "executed": false
+    }
+  ]
+}

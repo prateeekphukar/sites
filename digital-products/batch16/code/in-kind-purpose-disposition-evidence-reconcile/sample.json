@@ -1,0 +1,52 @@
+{
+  "version": "V1",
+  "cutoff": "2026-01-02T12:00Z",
+  "lots": [
+    {
+      "type": "lot",
+      "id": "L-A",
+      "version": "V1",
+      "evidence": "L-A",
+      "lot": "L1",
+      "item": "notebooks",
+      "unit": "pieces",
+      "purpose": "P1",
+      "state": "received",
+      "destinations": [
+        "D1"
+      ],
+      "quantity": 8,
+      "time": "2026-01-01T12:00Z"
+    }
+  ],
+  "events": [
+    {
+      "type": "disposition",
+      "id": "E1",
+      "version": "V1",
+      "evidence": "E1",
+      "lot": "L1",
+      "item": "notebooks",
+      "unit": "pieces",
+      "purpose": "P1",
+      "destination": "D1",
+      "quantity": 3,
+      "state": "received",
+      "time": "2026-01-02T12:00Z"
+    },
+    {
+      "type": "disposition",
+      "id": "E2",
+      "version": "V1",
+      "evidence": "E2",
+      "lot": "L1",
+      "item": "notebooks",
+      "unit": "pieces",
+      "purpose": "P1",
+      "destination": "D1",
+      "quantity": 5,
+      "state": "sent",
+      "time": "2026-01-02T12:00Z"
+    }
+  ]
+}
