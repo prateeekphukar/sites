@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old target total counterexample",
+    "input_change": "G2 target center40×18 vs actual38×20",
+    "expected": "Same sum58 but axes mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact source/target",
+    "input_change": "G1 20×14,38×20",
+    "expected": "Pass",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero target center",
+    "input_change": "G3 12×10 exactly edge sums",
+    "expected": "Valid zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "Negative target center",
+    "input_change": "G4 targetW11",
+    "expected": "−1 held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero source center",
+    "input_change": "sourceW12",
+    "expected": "Hold invalid",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Separate unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining required group",
+    "expected": "Hold known group, denominator retained",
+    "model_executed": false
+  }
+]

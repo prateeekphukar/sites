@@ -1,0 +1,77 @@
+{
+  "scope": "Supplied original fictional sprite geometry metadata only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "ABCB exactly, 4 occurrences, 80+120+150+120=470ms.",
+      "expected_order": [
+        "A",
+        "B",
+        "C",
+        "B"
+      ],
+      "expected_count": 4,
+      "expected_duration": 470,
+      "order_match": true,
+      "count_match": true,
+      "duration_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "ABBC has same count/duration but wrong order.",
+      "expected_order": [
+        "A",
+        "B",
+        "C",
+        "B"
+      ],
+      "expected_count": 4,
+      "expected_duration": 470,
+      "order_match": false,
+      "count_match": true,
+      "duration_match": true
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "AB C B A duplicates start endpoint; repeating cycle excludes repeated A.",
+      "expected_order": [
+        "A",
+        "B",
+        "C",
+        "B"
+      ],
+      "expected_count": 4,
+      "expected_duration": 470,
+      "order_match": false,
+      "count_match": false,
+      "duration_match": false
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "valid_cycles": 3,
+    "exact_claims": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded synthetic geometry/order arithmetic only, no actual assets, rendering, image manipulation or engine compatibility."
+  ],
+  "external_action_taken": false
+}

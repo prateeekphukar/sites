@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old duration-only counterexample",
+    "input_change": "ABBC vs ABCB both470ms/count4",
+    "expected": "Hold order",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact cycle",
+    "input_change": "ABCB 4/470",
+    "expected": "Pass",
+    "model_executed": false
+  },
+  {
+    "scenario": "Endpoint duplication",
+    "input_change": "ABCBA 5/550",
+    "expected": "Hold count/order/duration",
+    "model_executed": false
+  },
+  {
+    "scenario": "Repeated source alias",
+    "input_change": "A,B,A",
+    "expected": "Hold distinct frame requirement",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing duration",
+    "input_change": "B duration blank",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Separate unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining required group",
+    "expected": "Hold known group, denominator retained",
+    "model_executed": false
+  }
+]

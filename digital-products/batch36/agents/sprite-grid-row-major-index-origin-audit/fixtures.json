@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "px",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "width": 70,
+      "height": 54,
+      "cell_width": 16,
+      "cell_height": 12,
+      "left": 2,
+      "right": 3,
+      "top": 1,
+      "bottom": 2,
+      "gap_x": 1,
+      "gap_y": 2,
+      "index": 5,
+      "claimed_cols": 3,
+      "claimed_rows": 3,
+      "claimed_capacity": 9,
+      "claimed_row": 1,
+      "claimed_col": 2,
+      "claimed_x": 36,
+      "claimed_y": 14
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Cols3 rows3 cap9; i5 row1 col2 x36 y15; claimed y14 mismatch+1; corrected15 passes.",
+      "limitations": [
+        "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "geometry_or_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "Cols3 rows3 cap9; i5 row1 col2 x36 y15; claimed y14 mismatch+1; corrected15 passes.",
+          "needed_clarification": "Resolve supplied abstract records; no actual asset or engine action."
+        }
+      ],
+      "usable_width": 65,
+      "usable_height": 51,
+      "columns": 3,
+      "rows": 3,
+      "capacity": 9,
+      "row": 1,
+      "column": 2,
+      "x": 36,
+      "y": 15,
+      "claim_deltas": {
+        "columns": 0,
+        "rows": 0,
+        "capacity": 0,
+        "row": 0,
+        "column": 0,
+        "x": 0,
+        "y": 1
+      },
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_or_alternate",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "px",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "width": 70,
+        "height": 54,
+        "cell_width": 16,
+        "cell_height": 12,
+        "left": 2,
+        "right": 3,
+        "top": 1,
+        "bottom": 2,
+        "gap_x": 1,
+        "gap_y": 2,
+        "index": 5,
+        "claimed_cols": 3,
+        "claimed_rows": 3,
+        "claimed_capacity": 9,
+        "claimed_row": 1,
+        "claimed_col": 2,
+        "claimed_x": 36,
+        "claimed_y": 15
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic arithmetic and claims match.",
+        "limitations": [
+          "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "usable_width": 65,
+        "usable_height": 51,
+        "columns": 3,
+        "rows": 3,
+        "capacity": 9,
+        "row": 1,
+        "column": 2,
+        "x": 36,
+        "y": 15,
+        "claim_deltas": {
+          "columns": 0,
+          "rows": 0,
+          "capacity": 0,
+          "row": 0,
+          "column": 0,
+          "x": 0,
+          "y": 0
+        },
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "px",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "width": 70,
+        "height": 54,
+        "cell_width": 16,
+        "cell_height": 12,
+        "left": 2,
+        "right": 3,
+        "top": 1,
+        "bottom": 2,
+        "gap_x": 1,
+        "gap_y": 2,
+        "index": 5,
+        "claimed_cols": 3,
+        "claimed_rows": 3,
+        "claimed_capacity": 9,
+        "claimed_row": 1,
+        "claimed_col": 2,
+        "claimed_x": 36,
+        "claimed_y": 14,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "px",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "width": 70,
+        "height": 54,
+        "cell_width": 0,
+        "cell_height": 12,
+        "left": 2,
+        "right": 3,
+        "top": 1,
+        "bottom": 2,
+        "gap_x": 1,
+        "gap_y": 2,
+        "index": 5,
+        "claimed_cols": 3,
+        "claimed_rows": 3,
+        "claimed_capacity": 9,
+        "claimed_row": 1,
+        "claimed_col": 2,
+        "claimed_x": 36,
+        "claimed_y": 14
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Cols3 rows3 cap9; i5 row1 col2 x36 y15; claimed y14 mismatch+1; corrected15 passes.",
+        "limitations": [
+          "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "geometry_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Cols3 rows3 cap9; i5 row1 col2 x36 y15; claimed y14 mismatch+1; corrected15 passes.",
+            "needed_clarification": "Resolve supplied abstract records; no actual asset or engine action."
+          }
+        ],
+        "usable_width": 65,
+        "usable_height": 51,
+        "columns": 3,
+        "rows": 3,
+        "capacity": 9,
+        "row": 1,
+        "column": 2,
+        "x": 36,
+        "y": 15,
+        "claim_deltas": {
+          "columns": 0,
+          "rows": 0,
+          "capacity": 0,
+          "row": 0,
+          "column": 0,
+          "x": 0,
+          "y": 1
+        },
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "geometry_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Cols3 rows3 cap9; i5 row1 col2 x36 y15; claimed y14 mismatch+1; corrected15 passes.",
+            "needed_clarification": "Resolve supplied abstract records; no actual asset or engine action."
+          }
+        ],
+        "usable_width": 65,
+        "usable_height": 51,
+        "columns": 3,
+        "rows": 3,
+        "capacity": 9,
+        "row": 1,
+        "column": 2,
+        "x": 36,
+        "y": 15,
+        "claim_deltas": {
+          "columns": 0,
+          "rows": 0,
+          "capacity": 0,
+          "row": 0,
+          "column": 0,
+          "x": 0,
+          "y": 1
+        },
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "W70 H54 cell16×12 L2 R3 T1 B2 gaps1/2 index5",
+      "expected_behavior": "Usable65×51; cols3 rows3 cap9; row1 col2; x36 y15.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claim y14",
+      "expected_behavior": "Mismatch +1; no actual placement.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Correct claim15",
+      "expected_behavior": "Exact all.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Margins exceed dimension or index≥capacity",
+      "expected_behavior": "Hold, no clipping or modulo wrap.",
+      "executed": false
+    }
+  ]
+}

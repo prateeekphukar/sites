@@ -1,0 +1,63 @@
+{
+  "scope": "Supplied original fictional sprite geometry metadata only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Expected local(10,27) reconstructs source(16,35); outside crop valid source anchor.",
+      "expected_localX": 10,
+      "expected_localY": 27,
+      "reconstructed_sourceX": 16,
+      "reconstructed_sourceY": 35,
+      "outside_crop": true,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Clamped localY23 reconstructs sourceY31, not35.",
+      "expected_localX": 10,
+      "expected_localY": 27,
+      "reconstructed_sourceX": 16,
+      "reconstructed_sourceY": 31,
+      "outside_crop": true,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Source anchorY40 exceeds pixel bounds0..39.",
+      "expected_localX": null,
+      "expected_localY": null,
+      "reconstructed_sourceX": null,
+      "reconstructed_sourceY": null,
+      "outside_crop": null,
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "valid_source_records": 2,
+    "exact_reconstructions": 1,
+    "outside_crop_valid_records": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded synthetic geometry/order arithmetic only, no actual assets, rendering, image manipulation or engine compatibility."
+  ],
+  "external_action_taken": false
+}

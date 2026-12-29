@@ -1,0 +1,56 @@
+[
+  {
+    "scenario": "Old raw rectangle counterexample",
+    "input_change": "A x2 p2, B x21 p2",
+    "expected": "Raw gap but expanded overlap16 hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Touching edges",
+    "input_change": "B x22",
+    "expected": "Expanded envelopes touch, area0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Correct area wrong bounds",
+    "input_change": "G3 raw bounds claim",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Out of atlas padding",
+    "input_change": "G4 A x1 p2 xmin\u22121",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero padding",
+    "input_change": "p0",
+    "expected": "Explicit valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Separate unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining required group",
+    "expected": "Hold known group, denominator retained",
+    "model_executed": false
+  },
+  {
+    "scenario": "Stale independent fit flag",
+    "input_change": "G5 exact expanded coordinates and zero intersection but A_fits false",
+    "expected": "Hold because independent flag is wrong",
+    "model_executed": false
+  }
+]

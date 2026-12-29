@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old off-by-one counterexample",
+    "input_change": "w5 h3 u1 v2 origin10,20 claim abs11,21",
+    "expected": "Expected10,21, inverse from claimed1,1 hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact forward/inverse",
+    "input_change": "G1",
+    "expected": "dims3×5 abs10,21 inverse1,2",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong inverse only",
+    "input_change": "G3 v claim1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Out-of-bounds source",
+    "input_change": "u5 for w5",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Out-of-bounds packed claim",
+    "input_change": "absX13 with width3",
+    "expected": "Hold inverse null",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Separate unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining required group",
+    "expected": "Hold known group, denominator retained",
+    "model_executed": false
+  }
+]

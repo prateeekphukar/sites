@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "px",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "atlas_width": 64,
+      "atlas_height": 32,
+      "rectangles": [
+        {
+          "alias": "A",
+          "x": 2,
+          "y": 2,
+          "width": 16,
+          "height": 12,
+          "padding": 2,
+          "evidence": "RE-A",
+          "claimed_left": 0,
+          "claimed_top": 0,
+          "claimed_right": 20,
+          "claimed_bottom": 16,
+          "claimed_area": 320
+        },
+        {
+          "alias": "B",
+          "x": 21,
+          "y": 2,
+          "width": 16,
+          "height": 12,
+          "padding": 2,
+          "evidence": "RE-B",
+          "claimed_left": 19,
+          "claimed_top": 0,
+          "claimed_right": 39,
+          "claimed_bottom": 16,
+          "claimed_area": 320
+        }
+      ],
+      "claimed_overlap_area": 16
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "A envelope0..20 x0..16, B x21 envelope19..39, overlap1×16=16 held; B22 touch zero.",
+      "limitations": [
+        "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "geometry_or_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "A envelope0..20 x0..16, B x21 envelope19..39, overlap1×16=16 held; B22 touch zero.",
+          "needed_clarification": "Resolve supplied abstract records; no actual asset or engine action."
+        }
+      ],
+      "envelopes": [
+        {
+          "alias": "A",
+          "left": 0,
+          "top": 0,
+          "right": 20,
+          "bottom": 16,
+          "area": 320,
+          "claims_match": true
+        },
+        {
+          "alias": "B",
+          "left": 19,
+          "top": 0,
+          "right": 39,
+          "bottom": 16,
+          "area": 320,
+          "claims_match": true
+        }
+      ],
+      "intersection_width": 1,
+      "intersection_height": 16,
+      "overlap_area": 16,
+      "overlap_claim_delta": 0,
+      "bounds_claims_match": true,
+      "claims_match": true,
+      "disjoint": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_or_alternate",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "px",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "atlas_width": 64,
+        "atlas_height": 32,
+        "rectangles": [
+          {
+            "alias": "A",
+            "x": 2,
+            "y": 2,
+            "width": 16,
+            "height": 12,
+            "padding": 2,
+            "evidence": "RE-A",
+            "claimed_left": 0,
+            "claimed_top": 0,
+            "claimed_right": 20,
+            "claimed_bottom": 16,
+            "claimed_area": 320
+          },
+          {
+            "alias": "B",
+            "x": 22,
+            "y": 2,
+            "width": 16,
+            "height": 12,
+            "padding": 2,
+            "evidence": "RE-B",
+            "claimed_left": 20,
+            "claimed_top": 0,
+            "claimed_right": 40,
+            "claimed_bottom": 16,
+            "claimed_area": 320
+          }
+        ],
+        "claimed_overlap_area": 0
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic arithmetic and claims match.",
+        "limitations": [
+          "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "envelopes": [
+          {
+            "alias": "A",
+            "left": 0,
+            "top": 0,
+            "right": 20,
+            "bottom": 16,
+            "area": 320,
+            "claims_match": true
+          },
+          {
+            "alias": "B",
+            "left": 20,
+            "top": 0,
+            "right": 40,
+            "bottom": 16,
+            "area": 320,
+            "claims_match": true
+          }
+        ],
+        "intersection_width": 0,
+        "intersection_height": 16,
+        "overlap_area": 0,
+        "overlap_claim_delta": 0,
+        "bounds_claims_match": true,
+        "claims_match": true,
+        "disjoint": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "px",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "atlas_width": 64,
+        "atlas_height": 32,
+        "rectangles": [
+          {
+            "alias": "A",
+            "x": 2,
+            "y": 2,
+            "width": 16,
+            "height": 12,
+            "padding": 2,
+            "evidence": "RE-A",
+            "claimed_left": 0,
+            "claimed_top": 0,
+            "claimed_right": 20,
+            "claimed_bottom": 16,
+            "claimed_area": 320
+          },
+          {
+            "alias": "B",
+            "x": 21,
+            "y": 2,
+            "width": 16,
+            "height": 12,
+            "padding": 2,
+            "evidence": "RE-B",
+            "claimed_left": 19,
+            "claimed_top": 0,
+            "claimed_right": 39,
+            "claimed_bottom": 16,
+            "claimed_area": 320
+          }
+        ],
+        "claimed_overlap_area": 16,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "px",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "atlas_width": 64,
+        "atlas_height": 32,
+        "rectangles": [],
+        "claimed_overlap_area": 16
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "A envelope0..20 x0..16, B x21 envelope19..39, overlap1×16=16 held; B22 touch zero.",
+        "limitations": [
+          "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "geometry_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "A envelope0..20 x0..16, B x21 envelope19..39, overlap1×16=16 held; B22 touch zero.",
+            "needed_clarification": "Resolve supplied abstract records; no actual asset or engine action."
+          }
+        ],
+        "envelopes": [
+          {
+            "alias": "A",
+            "left": 0,
+            "top": 0,
+            "right": 20,
+            "bottom": 16,
+            "area": 320,
+            "claims_match": true
+          },
+          {
+            "alias": "B",
+            "left": 19,
+            "top": 0,
+            "right": 39,
+            "bottom": 16,
+            "area": 320,
+            "claims_match": true
+          }
+        ],
+        "intersection_width": 1,
+        "intersection_height": 16,
+        "overlap_area": 16,
+        "overlap_claim_delta": 0,
+        "bounds_claims_match": true,
+        "claims_match": true,
+        "disjoint": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "geometry_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "A envelope0..20 x0..16, B x21 envelope19..39, overlap1×16=16 held; B22 touch zero.",
+            "needed_clarification": "Resolve supplied abstract records; no actual asset or engine action."
+          }
+        ],
+        "envelopes": [
+          {
+            "alias": "A",
+            "left": 0,
+            "top": 0,
+            "right": 20,
+            "bottom": 16,
+            "area": 320,
+            "claims_match": true
+          },
+          {
+            "alias": "B",
+            "left": 19,
+            "top": 0,
+            "right": 39,
+            "bottom": 16,
+            "area": 320,
+            "claims_match": true
+          }
+        ],
+        "intersection_width": 1,
+        "intersection_height": 16,
+        "overlap_area": 16,
+        "overlap_claim_delta": 0,
+        "bounds_claims_match": true,
+        "claims_match": true,
+        "disjoint": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "A2,2 16×12 p2 B22,2 same size/padding",
+      "expected_behavior": "Envelopes touch at x20; overlap0.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "B x21",
+      "expected_behavior": "Intersection width1×height16 area16, held despite exact claim.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Incorrect expanded area or bound claim",
+      "expected_behavior": "Hold even disjoint.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Expanded negative/outside atlas, duplicate ID/ref",
+      "expected_behavior": "Blocked; no clipping.",
+      "executed": false
+    }
+  ]
+}

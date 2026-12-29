@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sprite Trim Pivot Source Reconstruction Audit Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "calculated_local_x": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "calculated_local_y": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "reconstructed_source_x": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "reconstructed_source_y": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "local_inside_crop": {
+      "type": "boolean"
+    },
+    "source_x_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "source_y_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "local_x_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "local_y_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "claims_match": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "calculated_local_x",
+    "calculated_local_y",
+    "reconstructed_source_x",
+    "reconstructed_source_y",
+    "local_inside_crop",
+    "source_x_delta",
+    "source_y_delta",
+    "local_x_delta",
+    "local_y_delta",
+    "claims_match"
+  ],
+  "additionalProperties": false
+}

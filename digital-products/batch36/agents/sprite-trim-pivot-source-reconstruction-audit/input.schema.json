@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sprite Trim Pivot Source Reconstruction Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "px"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "source_height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "crop_width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "crop_height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "offset_x": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "offset_y": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "source_anchor_x": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "source_anchor_y": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_source_x": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_source_y": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_local_x": {
+      "type": "integer",
+      "minimum": -1000000,
+      "maximum": 1000000
+    },
+    "claimed_local_y": {
+      "type": "integer",
+      "minimum": -1000000,
+      "maximum": 1000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_width",
+    "source_height",
+    "crop_width",
+    "crop_height",
+    "offset_x",
+    "offset_y",
+    "source_anchor_x",
+    "source_anchor_y",
+    "claimed_source_x",
+    "claimed_source_y",
+    "claimed_local_x",
+    "claimed_local_y"
+  ],
+  "additionalProperties": false
+}

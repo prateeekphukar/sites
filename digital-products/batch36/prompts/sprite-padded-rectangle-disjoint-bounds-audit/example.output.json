@@ -1,0 +1,136 @@
+{
+  "scope": "Supplied original fictional sprite geometry metadata only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Expanded envelopes touch at x20, half-open overlap area0; both inside.",
+      "A_bounds": [
+        0,
+        0,
+        20,
+        16
+      ],
+      "B_bounds": [
+        20,
+        0,
+        40,
+        16
+      ],
+      "overlap_area": 0,
+      "both_in_bounds": true,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Expanded x-overlap1 \u00d7 y-overlap16=16, positive disallowed despite exact claims.",
+      "A_bounds": [
+        0,
+        0,
+        20,
+        16
+      ],
+      "B_bounds": [
+        19,
+        0,
+        39,
+        16
+      ],
+      "overlap_area": 16,
+      "both_in_bounds": true,
+      "claims_match": true
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Area0 correct but claimed raw bounds omit padding.",
+      "A_bounds": [
+        0,
+        0,
+        20,
+        16
+      ],
+      "B_bounds": [
+        20,
+        0,
+        40,
+        16
+      ],
+      "overlap_area": 0,
+      "both_in_bounds": true,
+      "claims_match": false
+    },
+    {
+      "key": "G4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "A expanded x_min=-1 outside atlas, area0 not enough.",
+      "A_bounds": [
+        -1,
+        0,
+        19,
+        16
+      ],
+      "B_bounds": [
+        20,
+        0,
+        40,
+        16
+      ],
+      "overlap_area": 0,
+      "both_in_bounds": false,
+      "claims_match": true
+    },
+    {
+      "key": "G5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Bounds and area are exact but independent A_fits=false contradicts valid padded envelope.",
+      "A_bounds": [
+        0,
+        0,
+        20,
+        16
+      ],
+      "B_bounds": [
+        20,
+        0,
+        40,
+        16
+      ],
+      "overlap_area": 0,
+      "both_in_bounds": true,
+      "claims_match": false
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 5,
+    "verified": 1,
+    "held": 4,
+    "unclassified": 1,
+    "valid_geometry_groups": 5,
+    "disjoint_in_bounds_groups": 3,
+    "exact_verified_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded synthetic geometry/order arithmetic only, no actual assets, rendering, image manipulation or engine compatibility."
+  ],
+  "external_action_taken": false
+}

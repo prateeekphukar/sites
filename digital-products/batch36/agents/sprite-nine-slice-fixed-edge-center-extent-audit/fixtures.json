@@ -1,0 +1,243 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "px",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "source_width": 32,
+      "source_height": 24,
+      "target_width": 50,
+      "target_height": 30,
+      "left": 5,
+      "right": 7,
+      "top": 4,
+      "bottom": 6,
+      "claimed_source_center_width": 20,
+      "claimed_source_center_height": 14,
+      "claimed_target_center_width": 38,
+      "claimed_target_center_height": 19
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Source32×24 minus12/10 gives20×14. Target50×30 gives38×20; claimed19 height mismatch+1.",
+      "limitations": [
+        "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "geometry_or_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "Source32×24 minus12/10 gives20×14. Target50×30 gives38×20; claimed19 height mismatch+1.",
+          "needed_clarification": "Resolve supplied abstract records; no actual asset or engine action."
+        }
+      ],
+      "source_center_width": 20,
+      "source_center_height": 14,
+      "target_center_width": 38,
+      "target_center_height": 20,
+      "target_collapsed_x": false,
+      "target_collapsed_y": false,
+      "claim_deltas": {
+        "source_width": 0,
+        "source_height": 0,
+        "target_width": 0,
+        "target_height": 1
+      },
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_or_alternate",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "px",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "source_width": 32,
+        "source_height": 24,
+        "target_width": 50,
+        "target_height": 30,
+        "left": 5,
+        "right": 7,
+        "top": 4,
+        "bottom": 6,
+        "claimed_source_center_width": 20,
+        "claimed_source_center_height": 14,
+        "claimed_target_center_width": 38,
+        "claimed_target_center_height": 20
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic arithmetic and claims match.",
+        "limitations": [
+          "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "source_center_width": 20,
+        "source_center_height": 14,
+        "target_center_width": 38,
+        "target_center_height": 20,
+        "target_collapsed_x": false,
+        "target_collapsed_y": false,
+        "claim_deltas": {
+          "source_width": 0,
+          "source_height": 0,
+          "target_width": 0,
+          "target_height": 0
+        },
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "px",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "source_width": 32,
+        "source_height": 24,
+        "target_width": 50,
+        "target_height": 30,
+        "left": 5,
+        "right": 7,
+        "top": 4,
+        "bottom": 6,
+        "claimed_source_center_width": 20,
+        "claimed_source_center_height": 14,
+        "claimed_target_center_width": 38,
+        "claimed_target_center_height": 19,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "px",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "source_width": 0,
+        "source_height": 24,
+        "target_width": 50,
+        "target_height": 30,
+        "left": 5,
+        "right": 7,
+        "top": 4,
+        "bottom": 6,
+        "claimed_source_center_width": 20,
+        "claimed_source_center_height": 14,
+        "claimed_target_center_width": 38,
+        "claimed_target_center_height": 19
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Source32×24 minus12/10 gives20×14. Target50×30 gives38×20; claimed19 height mismatch+1.",
+        "limitations": [
+          "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "geometry_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Source32×24 minus12/10 gives20×14. Target50×30 gives38×20; claimed19 height mismatch+1.",
+            "needed_clarification": "Resolve supplied abstract records; no actual asset or engine action."
+          }
+        ],
+        "source_center_width": 20,
+        "source_center_height": 14,
+        "target_center_width": 38,
+        "target_center_height": 20,
+        "target_collapsed_x": false,
+        "target_collapsed_y": false,
+        "claim_deltas": {
+          "source_width": 0,
+          "source_height": 0,
+          "target_width": 0,
+          "target_height": 1
+        },
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "geometry_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Source32×24 minus12/10 gives20×14. Target50×30 gives38×20; claimed19 height mismatch+1.",
+            "needed_clarification": "Resolve supplied abstract records; no actual asset or engine action."
+          }
+        ],
+        "source_center_width": 20,
+        "source_center_height": 14,
+        "target_center_width": 38,
+        "target_center_height": 20,
+        "target_collapsed_x": false,
+        "target_collapsed_y": false,
+        "claim_deltas": {
+          "source_width": 0,
+          "source_height": 0,
+          "target_width": 0,
+          "target_height": 1
+        },
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "src32×24 tgt50×30 edges5/7/4/6",
+      "expected_behavior": "Source centers20×14, target38×20.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claim target height19",
+      "expected_behavior": "Mismatch+1, held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Target equal edge sums",
+      "expected_behavior": "Explicit center0 allowed under abstract contract, not engine guarantee.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Source center0 or target negative extent",
+      "expected_behavior": "Held, no clamp or engine interpretation.",
+      "executed": false
+    }
+  ]
+}

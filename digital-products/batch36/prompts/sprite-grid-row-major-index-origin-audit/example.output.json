@@ -1,0 +1,68 @@
+{
+  "scope": "Supplied original fictional sprite geometry metadata only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Usable65×51, cols floor66/17=3 rows floor53/14=3; index5 row1,col2 x36 y15.",
+      "cols": 3,
+      "rows": 3,
+      "capacity": 9,
+      "row": 1,
+      "col": 2,
+      "x": 36,
+      "y": 15,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Index coordinates without margins/gaps wrong despite correct capacity.",
+      "cols": 3,
+      "rows": 3,
+      "capacity": 9,
+      "row": 1,
+      "col": 2,
+      "x": 36,
+      "y": 15,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Index9 outside 0..8 capacity; origin undefined.",
+      "cols": 3,
+      "rows": 3,
+      "capacity": 9,
+      "row": null,
+      "col": null,
+      "x": null,
+      "y": null,
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "valid_grid_records": 3,
+    "exact_origin_claims": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded synthetic geometry/order arithmetic only, no actual assets, rendering, image manipulation or engine compatibility."
+  ],
+  "external_action_taken": false
+}

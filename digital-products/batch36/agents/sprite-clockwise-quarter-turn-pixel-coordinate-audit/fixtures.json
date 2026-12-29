@@ -1,0 +1,259 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "px",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "width": 5,
+      "height": 3,
+      "u": 1,
+      "v": 2,
+      "origin_x": 10,
+      "origin_y": 20,
+      "claimed_width": 3,
+      "claimed_height": 5,
+      "claimed_abs_x": 11,
+      "claimed_abs_y": 21,
+      "claimed_inverse_u": 1,
+      "claimed_inverse_v": 2
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "5×3, u1 v2, origin10,20 gives dims3×5 local0,1 abs10,21; inverse1,2. Claimed11,21 x delta−1.",
+      "limitations": [
+        "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "geometry_or_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "5×3, u1 v2, origin10,20 gives dims3×5 local0,1 abs10,21; inverse1,2. Claimed11,21 x delta−1.",
+          "needed_clarification": "Resolve supplied abstract records; no actual asset or engine action."
+        }
+      ],
+      "rotated_width": 3,
+      "rotated_height": 5,
+      "rotated_local_x": 0,
+      "rotated_local_y": 1,
+      "absolute_x": 10,
+      "absolute_y": 21,
+      "inverse_u": 1,
+      "inverse_v": 2,
+      "claim_deltas": {
+        "width": 0,
+        "height": 0,
+        "absolute_x": -1,
+        "absolute_y": 0,
+        "inverse_u": 0,
+        "inverse_v": 0
+      },
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_or_alternate",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "px",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "width": 5,
+        "height": 3,
+        "u": 1,
+        "v": 2,
+        "origin_x": 10,
+        "origin_y": 20,
+        "claimed_width": 3,
+        "claimed_height": 5,
+        "claimed_abs_x": 10,
+        "claimed_abs_y": 21,
+        "claimed_inverse_u": 1,
+        "claimed_inverse_v": 2
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic arithmetic and claims match.",
+        "limitations": [
+          "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "rotated_width": 3,
+        "rotated_height": 5,
+        "rotated_local_x": 0,
+        "rotated_local_y": 1,
+        "absolute_x": 10,
+        "absolute_y": 21,
+        "inverse_u": 1,
+        "inverse_v": 2,
+        "claim_deltas": {
+          "width": 0,
+          "height": 0,
+          "absolute_x": 0,
+          "absolute_y": 0,
+          "inverse_u": 0,
+          "inverse_v": 0
+        },
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "px",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "width": 5,
+        "height": 3,
+        "u": 1,
+        "v": 2,
+        "origin_x": 10,
+        "origin_y": 20,
+        "claimed_width": 3,
+        "claimed_height": 5,
+        "claimed_abs_x": 11,
+        "claimed_abs_y": 21,
+        "claimed_inverse_u": 1,
+        "claimed_inverse_v": 2,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "px",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "width": 0,
+        "height": 3,
+        "u": 1,
+        "v": 2,
+        "origin_x": 10,
+        "origin_y": 20,
+        "claimed_width": 3,
+        "claimed_height": 5,
+        "claimed_abs_x": 11,
+        "claimed_abs_y": 21,
+        "claimed_inverse_u": 1,
+        "claimed_inverse_v": 2
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "5×3, u1 v2, origin10,20 gives dims3×5 local0,1 abs10,21; inverse1,2. Claimed11,21 x delta−1.",
+        "limitations": [
+          "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "geometry_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "5×3, u1 v2, origin10,20 gives dims3×5 local0,1 abs10,21; inverse1,2. Claimed11,21 x delta−1.",
+            "needed_clarification": "Resolve supplied abstract records; no actual asset or engine action."
+          }
+        ],
+        "rotated_width": 3,
+        "rotated_height": 5,
+        "rotated_local_x": 0,
+        "rotated_local_y": 1,
+        "absolute_x": 10,
+        "absolute_y": 21,
+        "inverse_u": 1,
+        "inverse_v": 2,
+        "claim_deltas": {
+          "width": 0,
+          "height": 0,
+          "absolute_x": -1,
+          "absolute_y": 0,
+          "inverse_u": 0,
+          "inverse_v": 0
+        },
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "geometry_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "5×3, u1 v2, origin10,20 gives dims3×5 local0,1 abs10,21; inverse1,2. Claimed11,21 x delta−1.",
+            "needed_clarification": "Resolve supplied abstract records; no actual asset or engine action."
+          }
+        ],
+        "rotated_width": 3,
+        "rotated_height": 5,
+        "rotated_local_x": 0,
+        "rotated_local_y": 1,
+        "absolute_x": 10,
+        "absolute_y": 21,
+        "inverse_u": 1,
+        "inverse_v": 2,
+        "claim_deltas": {
+          "width": 0,
+          "height": 0,
+          "absolute_x": -1,
+          "absolute_y": 0,
+          "inverse_u": 0,
+          "inverse_v": 0
+        },
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "5×3 u1,v2 origin10,20",
+      "expected_behavior": "Dims3×5, local0,1 absolute10,21 inverse1,2.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claim abs11,21 (missing −1)",
+      "expected_behavior": "Held x mismatch−1.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Correct abs10,21",
+      "expected_behavior": "All claims exact.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Invalid source pixel/u or origin missing",
+      "expected_behavior": "Hold, no clipping or coordinate convention inference.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "px",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "source_width": 32,
+      "source_height": 40,
+      "crop_width": 20,
+      "crop_height": 24,
+      "offset_x": 6,
+      "offset_y": 8,
+      "source_anchor_x": 16,
+      "source_anchor_y": 35,
+      "claimed_source_x": 16,
+      "claimed_source_y": 35,
+      "claimed_local_x": 10,
+      "claimed_local_y": 23
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Anchor16,35 minus6,8 =>10,27; outside crop y extent24 allowed because source valid. Claimed23 mismatch4; corrected27 passes.",
+      "limitations": [
+        "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "geometry_or_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "Anchor16,35 minus6,8 =>10,27; outside crop y extent24 allowed because source valid. Claimed23 mismatch4; corrected27 passes.",
+          "needed_clarification": "Resolve supplied abstract records; no actual asset or engine action."
+        }
+      ],
+      "calculated_local_x": 10,
+      "calculated_local_y": 27,
+      "reconstructed_source_x": 16,
+      "reconstructed_source_y": 35,
+      "local_inside_crop": false,
+      "source_x_delta": 0,
+      "source_y_delta": 0,
+      "local_x_delta": 0,
+      "local_y_delta": 4,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_or_alternate",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "px",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "source_width": 32,
+        "source_height": 40,
+        "crop_width": 20,
+        "crop_height": 24,
+        "offset_x": 6,
+        "offset_y": 8,
+        "source_anchor_x": 16,
+        "source_anchor_y": 35,
+        "claimed_source_x": 16,
+        "claimed_source_y": 35,
+        "claimed_local_x": 10,
+        "claimed_local_y": 27
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic arithmetic and claims match.",
+        "limitations": [
+          "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "calculated_local_x": 10,
+        "calculated_local_y": 27,
+        "reconstructed_source_x": 16,
+        "reconstructed_source_y": 35,
+        "local_inside_crop": false,
+        "source_x_delta": 0,
+        "source_y_delta": 0,
+        "local_x_delta": 0,
+        "local_y_delta": 0,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "px",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "source_width": 32,
+        "source_height": 40,
+        "crop_width": 20,
+        "crop_height": 24,
+        "offset_x": 6,
+        "offset_y": 8,
+        "source_anchor_x": 16,
+        "source_anchor_y": 35,
+        "claimed_source_x": 16,
+        "claimed_source_y": 35,
+        "claimed_local_x": 10,
+        "claimed_local_y": 23,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "px",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "source_width": 32,
+        "source_height": 40,
+        "crop_width": 0,
+        "crop_height": 24,
+        "offset_x": 6,
+        "offset_y": 8,
+        "source_anchor_x": 16,
+        "source_anchor_y": 35,
+        "claimed_source_x": 16,
+        "claimed_source_y": 35,
+        "claimed_local_x": 10,
+        "claimed_local_y": 23
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Anchor16,35 minus6,8 =>10,27; outside crop y extent24 allowed because source valid. Claimed23 mismatch4; corrected27 passes.",
+        "limitations": [
+          "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "geometry_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Anchor16,35 minus6,8 =>10,27; outside crop y extent24 allowed because source valid. Claimed23 mismatch4; corrected27 passes.",
+            "needed_clarification": "Resolve supplied abstract records; no actual asset or engine action."
+          }
+        ],
+        "calculated_local_x": 10,
+        "calculated_local_y": 27,
+        "reconstructed_source_x": 16,
+        "reconstructed_source_y": 35,
+        "local_inside_crop": false,
+        "source_x_delta": 0,
+        "source_y_delta": 0,
+        "local_x_delta": 0,
+        "local_y_delta": 4,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic abstract geometry/timing only. No actual copyrighted images/media/sprites, file operations, engine activation/behavior/compatibility or actual game actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "geometry_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Anchor16,35 minus6,8 =>10,27; outside crop y extent24 allowed because source valid. Claimed23 mismatch4; corrected27 passes.",
+            "needed_clarification": "Resolve supplied abstract records; no actual asset or engine action."
+          }
+        ],
+        "calculated_local_x": 10,
+        "calculated_local_y": 27,
+        "reconstructed_source_x": 16,
+        "reconstructed_source_y": 35,
+        "local_inside_crop": false,
+        "source_x_delta": 0,
+        "source_y_delta": 0,
+        "local_x_delta": 0,
+        "local_y_delta": 4,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Source32×40 crop20×24 offset6,8 anchor16,35",
+      "expected_behavior": "Local10,27 outside crop valid, reconstruct16,35.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claim local y23 (clamp)",
+      "expected_behavior": "Mismatch+4; no clamp.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Correct local y27",
+      "expected_behavior": "Exact even outside crop.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Source anchor outside source or crop extends outside",
+      "expected_behavior": "Hold, no clipping.",
+      "executed": false
+    }
+  ]
+}

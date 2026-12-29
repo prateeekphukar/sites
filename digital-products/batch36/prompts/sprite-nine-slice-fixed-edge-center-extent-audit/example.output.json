@@ -1,0 +1,72 @@
+{
+  "scope": "Supplied original fictional sprite geometry metadata only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Source20×14, target38×20, exact independent claims.",
+      "source_centerW": 20,
+      "source_centerH": 14,
+      "target_centerW": 38,
+      "target_centerH": 20,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Claim target40×18 wrong separate axes.",
+      "source_centerW": 20,
+      "source_centerH": 14,
+      "target_centerW": 38,
+      "target_centerH": 20,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Target dimensions exactly edges12×10, abstract center0×0 allowed.",
+      "source_centerW": 20,
+      "source_centerH": 14,
+      "target_centerW": 0,
+      "target_centerH": 0,
+      "claims_match": true
+    },
+    {
+      "key": "G4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Target centerW=-1 violates nonnegative convention, no clamping.",
+      "source_centerW": 20,
+      "source_centerH": 14,
+      "target_centerW": -1,
+      "target_centerH": 0,
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 2,
+    "held": 2,
+    "unclassified": 1,
+    "valid_center_groups": 3,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded synthetic geometry/order arithmetic only, no actual assets, rendering, image manipulation or engine compatibility."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sprite Grid Row Major Index Origin Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "px"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "cell_width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "cell_height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "left": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "right": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "top": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "bottom": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "gap_x": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "gap_y": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "index": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "claimed_cols": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_rows": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_capacity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "claimed_row": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_col": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_x": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_y": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "width",
+    "height",
+    "cell_width",
+    "cell_height",
+    "left",
+    "right",
+    "top",
+    "bottom",
+    "gap_x",
+    "gap_y",
+    "index",
+    "claimed_cols",
+    "claimed_rows",
+    "claimed_capacity",
+    "claimed_row",
+    "claimed_col",
+    "claimed_x",
+    "claimed_y"
+  ],
+  "additionalProperties": false
+}

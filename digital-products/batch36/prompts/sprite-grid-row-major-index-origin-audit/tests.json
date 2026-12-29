@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old grid origin counterexample",
+    "input_change": "G2 ignores margins/gaps x32 y12",
+    "expected": "Expected36,15 hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Complete cell bounds",
+    "input_change": "W70 H54 margins etc",
+    "expected": "3×3 capacity9",
+    "model_executed": false
+  },
+  {
+    "scenario": "Index exactly capacity",
+    "input_change": "G3 i9",
+    "expected": "Out of bounds hold origin null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero gap",
+    "input_change": "gapX/Y0",
+    "expected": "Valid explicit zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing margin",
+    "input_change": "L blank",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Separate unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining required group",
+    "expected": "Hold known group, denominator retained",
+    "model_executed": false
+  }
+]

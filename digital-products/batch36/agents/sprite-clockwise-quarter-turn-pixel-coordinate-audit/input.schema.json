@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sprite Clockwise Quarter Turn Pixel Coordinate Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "px"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "u": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "v": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "origin_x": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "origin_y": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "claimed_height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "claimed_abs_x": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000000
+    },
+    "claimed_abs_y": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000000
+    },
+    "claimed_inverse_u": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_inverse_v": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "width",
+    "height",
+    "u",
+    "v",
+    "origin_x",
+    "origin_y",
+    "claimed_width",
+    "claimed_height",
+    "claimed_abs_x",
+    "claimed_abs_y",
+    "claimed_inverse_u",
+    "claimed_inverse_v"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old crop-clamp counterexample",
+    "input_change": "source(16,35), crop offset6,8 size20×24",
+    "expected": "local(10,27) outside crop valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Clamped wrong local",
+    "input_change": "G2 localY23",
+    "expected": "Reconstruct31 not35 hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Source outside",
+    "input_change": "G3 sourceY40",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Crop outside source",
+    "input_change": "offsetX20 crop20 source32",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Negative local valid",
+    "input_change": "sourceX0 offsetX6",
+    "expected": "localX−6 valid if reconstructs",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Separate unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining required group",
+    "expected": "Hold known group, denominator retained",
+    "model_executed": false
+  }
+]

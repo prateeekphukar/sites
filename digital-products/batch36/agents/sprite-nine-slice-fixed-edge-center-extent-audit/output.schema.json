@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sprite Nine Slice Fixed Edge Center Extent Audit Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "source_center_width": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "source_center_height": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "target_center_width": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "target_center_height": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "target_collapsed_x": {
+      "type": "boolean"
+    },
+    "target_collapsed_y": {
+      "type": "boolean"
+    },
+    "claim_deltas": {
+      "type": "object",
+      "properties": {
+        "source_width": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "source_height": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "target_width": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "target_height": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "source_width",
+        "source_height",
+        "target_width",
+        "target_height"
+      ],
+      "additionalProperties": false
+    },
+    "claims_match": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "source_center_width",
+    "source_center_height",
+    "target_center_width",
+    "target_center_height",
+    "target_collapsed_x",
+    "target_collapsed_y",
+    "claim_deltas",
+    "claims_match"
+  ],
+  "additionalProperties": false
+}

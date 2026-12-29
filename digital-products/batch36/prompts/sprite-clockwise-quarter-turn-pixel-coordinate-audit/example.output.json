@@ -1,0 +1,71 @@
+{
+  "scope": "Supplied original fictional sprite geometry metadata only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "CW y-down local=(3−1−2,1)=(0,1); abs10,21; inverse exact1,2.",
+      "packedW": 3,
+      "packedH": 5,
+      "localX": 0,
+      "localY": 1,
+      "absX": 10,
+      "absY": 21,
+      "inverseU": 1,
+      "inverseV": 2,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Claimed X11 inverse from claimed packed point gives source v1, not v2.",
+      "packedW": 3,
+      "packedH": 5,
+      "localX": 0,
+      "localY": 1,
+      "absX": 10,
+      "absY": 21,
+      "inverseU": 1,
+      "inverseV": 1,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Forward claims exact, independent inverse claim v1 incorrect.",
+      "packedW": 3,
+      "packedH": 5,
+      "localX": 0,
+      "localY": 1,
+      "absX": 10,
+      "absY": 21,
+      "inverseU": 1,
+      "inverseV": 2,
+      "claims_match": false
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "valid_coordinate_records": 3,
+    "exact_forward_inverse_claims": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded synthetic geometry/order arithmetic only, no actual assets, rendering, image manipulation or engine compatibility."
+  ],
+  "external_action_taken": false
+}
