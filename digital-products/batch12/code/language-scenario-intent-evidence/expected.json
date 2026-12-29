@@ -1,0 +1,99 @@
+{
+  "rows": [
+    {
+      "attemptId": "A",
+      "scenarioId": "S",
+      "revision": "V1",
+      "status": "hold",
+      "requiredIntentCount": 3,
+      "assessedCount": 2,
+      "demonstratedCount": 1,
+      "assessmentCoveragePercent": 66.67,
+      "recordedDemonstrationPercent": 33.33,
+      "intents": [
+        {
+          "intentId": "GREETING",
+          "status": "demonstrated",
+          "reasons": []
+        },
+        {
+          "intentId": "REQUEST",
+          "status": "not-demonstrated",
+          "reasons": []
+        },
+        {
+          "intentId": "CLARIFY",
+          "status": "hold",
+          "reasons": [
+            "outcome-not-assessed"
+          ]
+        }
+      ],
+      "unexpectedRecordIds": [],
+      "reasons": [
+        "intent-evidence-held"
+      ]
+    },
+    {
+      "attemptId": "B",
+      "scenarioId": "S",
+      "revision": "V1",
+      "status": "hold",
+      "requiredIntentCount": 3,
+      "assessedCount": 0,
+      "demonstratedCount": 0,
+      "assessmentCoveragePercent": 0,
+      "recordedDemonstrationPercent": 0,
+      "intents": [
+        {
+          "intentId": "GREETING",
+          "status": "hold",
+          "reasons": [
+            "ambiguous-intent-evidence"
+          ]
+        },
+        {
+          "intentId": "REQUEST",
+          "status": "hold",
+          "reasons": [
+            "scenario-version-mismatch"
+          ]
+        },
+        {
+          "intentId": "CLARIFY",
+          "status": "hold",
+          "reasons": [
+            "missing-intent-evidence"
+          ]
+        }
+      ],
+      "unexpectedRecordIds": [
+        "E7"
+      ],
+      "reasons": [
+        "unexpected-intent-evidence",
+        "intent-evidence-held"
+      ]
+    },
+    {
+      "attemptId": "C",
+      "scenarioId": "S",
+      "revision": "V2",
+      "status": "hold",
+      "requiredIntentCount": 0,
+      "assessedCount": 0,
+      "demonstratedCount": 0,
+      "assessmentCoveragePercent": null,
+      "recordedDemonstrationPercent": null,
+      "intents": [],
+      "unexpectedRecordIds": [],
+      "reasons": [
+        "missing-versioned-rubric"
+      ]
+    }
+  ],
+  "unmatchedEvidenceIds": [
+    "E8"
+  ],
+  "notice": "Recorded evidence against one supplied versioned scenario only; no language proficiency, grading or skill certification."
+}

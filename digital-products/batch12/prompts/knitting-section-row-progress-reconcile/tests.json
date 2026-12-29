@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "Adjacent inclusive ranges",
+    "input_change": "K2 1–2 plus3–5",
+    "expected": "Complete, no overlap",
+    "model_executed": false
+  },
+  {
+    "scenario": "Overlapping end/start",
+    "input_change": "K3 1–4 and4–5",
+    "expected": "Hold; no inferred union",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit zero",
+    "input_change": "K4 zero state and no events",
+    "expected": "0 of3, all rows uncovered",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing events",
+    "input_change": "K6 state range_records but no rows",
+    "expected": "Hold, not zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "Out-of-bounds",
+    "input_change": "E1 includes row0 or 9",
+    "expected": "Hold K1",
+    "model_executed": false
+  }
+]

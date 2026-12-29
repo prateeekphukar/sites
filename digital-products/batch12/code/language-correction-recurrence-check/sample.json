@@ -1,0 +1,133 @@
+{
+  "cutoff": "2027-02-03T12:00Z",
+  "corrections": [
+    {
+      "correctionId": "A",
+      "learnerId": "L",
+      "errorKey": "K",
+      "baselineContextId": "BASE-A",
+      "at": "2027-02-01T10:00Z",
+      "state": "verified",
+      "reference": "BASE-REF-A"
+    },
+    {
+      "correctionId": "B",
+      "learnerId": "L",
+      "errorKey": "K",
+      "baselineContextId": "BASE-B",
+      "at": "2027-02-01T10:00Z",
+      "state": "verified",
+      "reference": "BASE-REF-B"
+    },
+    {
+      "correctionId": "C",
+      "learnerId": "L",
+      "errorKey": "K",
+      "baselineContextId": "BASE-C",
+      "at": "2027-02-01T10:00Z",
+      "state": "unverified",
+      "reference": "BASE-REF-C"
+    },
+    {
+      "correctionId": "D",
+      "learnerId": "L",
+      "errorKey": "K",
+      "baselineContextId": "BASE-D",
+      "at": "2027-02-01T10:00Z",
+      "state": "verified",
+      "reference": "BASE-REF-D"
+    }
+  ],
+  "evaluations": [
+    {
+      "recordId": "E1",
+      "correctionId": "A",
+      "learnerId": "L",
+      "errorKey": "K",
+      "contextId": "NEW1",
+      "at": "2027-02-02T10:00Z",
+      "outcome": "recurrence",
+      "reference": "EVAL-E1"
+    },
+    {
+      "recordId": "E2",
+      "correctionId": "A",
+      "learnerId": "L",
+      "errorKey": "K",
+      "contextId": "NEW2",
+      "at": "2027-02-02T10:00Z",
+      "outcome": "corrected",
+      "reference": "EVAL-E2"
+    },
+    {
+      "recordId": "E3",
+      "correctionId": "A",
+      "learnerId": "L",
+      "errorKey": "K",
+      "contextId": "NEW3",
+      "at": "2027-02-04T10:00Z",
+      "outcome": "corrected",
+      "reference": "EVAL-E3"
+    },
+    {
+      "recordId": "E4",
+      "correctionId": "B",
+      "learnerId": "L",
+      "errorKey": "K",
+      "contextId": "BASE-B",
+      "at": "2027-02-02T10:00Z",
+      "outcome": "recurrence",
+      "reference": "EVAL-E4"
+    },
+    {
+      "recordId": "E5",
+      "correctionId": "B",
+      "learnerId": "L",
+      "errorKey": "K",
+      "contextId": "PRIOR",
+      "at": "2027-01-30T10:00Z",
+      "outcome": "recurrence",
+      "reference": "EVAL-E5"
+    },
+    {
+      "recordId": "E6",
+      "correctionId": "B",
+      "learnerId": "L",
+      "errorKey": "K",
+      "contextId": "CONFLICT",
+      "at": "2027-02-02T10:00Z",
+      "outcome": "recurrence",
+      "reference": "EVAL-E6"
+    },
+    {
+      "recordId": "E7",
+      "correctionId": "B",
+      "learnerId": "L",
+      "errorKey": "K",
+      "contextId": "CONFLICT",
+      "at": "2027-02-02T10:00Z",
+      "outcome": "corrected",
+      "reference": "EVAL-E7"
+    },
+    {
+      "recordId": "E8",
+      "correctionId": "C",
+      "learnerId": "L",
+      "errorKey": "K",
+      "contextId": "NEW",
+      "at": "2027-02-02T10:00Z",
+      "outcome": "recurrence",
+      "reference": "EVAL-E8"
+    },
+    {
+      "recordId": "E9",
+      "correctionId": "OTHER",
+      "learnerId": "L",
+      "errorKey": "K",
+      "contextId": "NEW",
+      "at": "2027-02-02T10:00Z",
+      "outcome": "recurrence",
+      "reference": "EVAL-E9"
+    }
+  ]
+}

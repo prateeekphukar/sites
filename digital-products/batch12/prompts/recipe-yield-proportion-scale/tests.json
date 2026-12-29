@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "Yield denominator",
+    "input_change": "Base yield zero",
+    "expected": "Factor null; all hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Portion basis mismatch",
+    "input_change": "Target basis SIZE-B",
+    "expected": "Hold scale, no conversion",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit zero",
+    "input_change": "L3 quantity 0",
+    "expected": "Scaled 0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate conflicting row",
+    "input_change": "L5 values 2/3",
+    "expected": "One held line, not sum",
+    "model_executed": false
+  },
+  {
+    "scenario": "Rounding after multiply",
+    "input_change": "0.335 ×1.5",
+    "expected": "0.5025 rounds 0.50",
+    "model_executed": false
+  }
+]

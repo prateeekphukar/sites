@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Kitchen batch reported yield comparison",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0120000-0000-4000-8000-000000000021",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"plans\": [\n    {\n      \"batchId\": \"B1\",\n      \"revision\": \"R1\",\n      \"plannedQty\": 10,\n      \"unit\": \"portion\",\n      \"plannedAt\": \"2027-01-20T09:00Z\",\n      \"planRef\": \"PLAN-B1\"\n    },\n    {\n      \"batchId\": \"B2\",\n      \"revision\": \"R1\",\n      \"plannedQty\": 8,\n      \"unit\": \"portion\",\n      \"plannedAt\": \"2027-01-20T09:00Z\",\n      \"planRef\": \"PLAN-B2\"\n    },\n    {\n      \"batchId\": \"B3\",\n      \"revision\": \"R1\",\n      \"plannedQty\": 5,\n      \"unit\": \"portion\",\n      \"plannedAt\": \"2027-01-20T09:00Z\",\n      \"planRef\": \"PLAN-B3\"\n    },\n    {\n      \"batchId\": \"B4\",\n      \"revision\": \"R1\",\n      \"plannedQty\": 4,\n      \"unit\": \"portion\",\n      \"plannedAt\": \"2027-01-20T09:00Z\",\n      \"planRef\": \"PLAN-B4\"\n    },\n    {\n      \"batchId\": \"B5\",\n      \"revision\": \"R1\",\n      \"plannedQty\": 10,\n      \"unit\": \"portion\",\n      \"plannedAt\": \"2027-01-20T09:00Z\",\n      \"planRef\": \"PLAN-B5\"\n    }\n  ],\n  \"observations\": [\n    {\n      \"observationId\": \"O1\",\n      \"batchId\": \"B1\",\n      \"revision\": \"R1\",\n      \"actualQty\": 9,\n      \"unit\": \"portion\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-O1\"\n    },\n    {\n      \"observationId\": \"O2\",\n      \"batchId\": \"B2\",\n      \"revision\": \"R1\",\n      \"actualQty\": 0,\n      \"unit\": \"portion\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-O2\"\n    },\n    {\n      \"observationId\": \"O3\",\n      \"batchId\": \"B3\",\n      \"revision\": \"R1\",\n      \"actualQty\": 6,\n      \"unit\": \"portion\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-O3\"\n    },\n    {\n      \"observationId\": \"O5\",\n      \"batchId\": \"B5\",\n      \"revision\": \"R1\",\n      \"actualQty\": 9,\n      \"unit\": \"g\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-O5\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0120000-0000-4000-8000-000000000022",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst plans=list('plans'),observed=list('observations'),pk=r=>id(r.batchId)?r.batchId:null;\nconst pm=group(plans,pk),om=group(observed,pk),oi=group(observed,r=>id(r.observationId)?r.observationId:null),rf=group(observed,r=>id(r.evidenceRef)?r.evidenceRef:null);\nconst unknown=unlinked([['plans',plans,pk],['observations',observed,pk]]),results=[];\nfor(const batchId of new Set([...pm.keys(),...om.keys()])){\n const ps=pm.get(batchId)||[],os=om.get(batchId)||[],p=ps.length===1?ps[0].r:null,o=os.length===1?os[0].r:null,reasons=[];\n const plannedAt=p?stamp(p.plannedAt):null,observedAt=o?stamp(o.observedAt):null;\n if(!p||!id(p.revision)||!id(p.unit)||!positive(p.plannedQty)||!id(p.planRef)||plannedAt===null||plannedAt>cutoff)reasons.push('invalid_duplicate_or_missing_plan');\n if(os.length!==1)reasons.push(os.length?'duplicate_observation':'missing_observation');\n if(o&&(!id(o.observationId)||dup(oi,o.observationId)||!id(o.evidenceRef)||dup(rf,o.evidenceRef)||!amount(o.actualQty)||observedAt===null||observedAt>cutoff||(plannedAt!==null&&observedAt<plannedAt)||!p||o.revision!==p.revision||o.unit!==p.unit))reasons.push('invalid_wrong_revision_unit_or_time');\n let variance=null,actualToPlanPercent=null,route='held';\n if(!reasons.length){variance=rounded(o.actualQty-p.plannedQty);actualToPlanPercent=rounded(100*o.actualQty/p.plannedQty);if(variance===null||actualToPlanPercent===null||(o.actualQty>0&&actualToPlanPercent===0)){variance=null;actualToPlanPercent=null;reasons.push('numeric_precision_out_of_range');}else route=o.actualQty===p.plannedQty?'recorded_exact':o.actualQty<p.plannedQty?'recorded_below_plan':'recorded_above_plan';}\n results.push({batchId,revision:p&&id(p.revision)?p.revision:null,unit:p&&id(p.unit)?p.unit:null,plannedQty:p&&positive(p.plannedQty)?p.plannedQty:null,actualQty:o&&amount(o.actualQty)&&!reasons.length?o.actualQty:null,signedVariance:variance,actualToPlanPercent,route,reasons});\n}\nreturn out({cutoff:utc(cutoff),results,unknown,totals:tally(results),reviewRequired:unknown.length>0||results.some(r=>r.route!=='recorded_exact'),foodSafetyAssessed:false});\n"
+      },
+      "id": "b0120000-0000-4000-8000-000000000023",
+      "name": "Review Kitchen batch reported yield comparison",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Kitchen batch reported yield comparison",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0121000-0000-4000-8000-000000000002",
+  "tags": []
+}

@@ -1,0 +1,331 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "target_references": [
+        {
+          "reference_id": "REF-A",
+          "version": "R1",
+          "span": 10,
+          "unit": "cm",
+          "target_stitches": 20,
+          "target_rows": 28,
+          "target_ref": "T1"
+        }
+      ],
+      "swatch_records": [
+        {
+          "observation_id": "S1",
+          "swatch_alias": "SW-A",
+          "version": "R1",
+          "reference_id": "REF-A",
+          "stitch_count": 12,
+          "stitch_span": 6,
+          "stitch_unit": "cm",
+          "row_count": 18,
+          "row_span": 6,
+          "row_unit": "cm",
+          "evidence_ref": "E1"
+        },
+        {
+          "observation_id": "S2",
+          "swatch_alias": "SW-B",
+          "version": "R1",
+          "reference_id": "REF-A",
+          "stitch_count": 11,
+          "stitch_span": 5,
+          "stitch_unit": "cm",
+          "row_count": 10,
+          "row_span": 4,
+          "row_unit": "inch",
+          "evidence_ref": "E2"
+        },
+        {
+          "observation_id": "S3",
+          "swatch_alias": "SW-C",
+          "version": "R1",
+          "reference_id": "REF-A",
+          "stitch_count": 0,
+          "stitch_span": 5,
+          "stitch_unit": "cm",
+          "row_count": 0,
+          "row_span": 5,
+          "row_unit": "cm",
+          "evidence_ref": "E3"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two swatch records comparable on the exact reference unit; one held mixed-unit. Explicit zero counts retained.",
+      "findings": [
+        {
+          "id": "SW-B",
+          "severity": "medium",
+          "category": "held_unit",
+          "evidence": "E2 row span uses inch while target T1 is cm.",
+          "recommendation": "Seek same-unit record; no conversion."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual cooking, language evaluation, knitting, fit, food safety, physical outcomes or external actions independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "swatch_alias": "SW-A",
+          "state": "compared",
+          "stitches_at_reference_span": 20,
+          "rows_at_reference_span": 30,
+          "stitch_deviation": 0,
+          "row_deviation": 2,
+          "evidence": [
+            "T1",
+            "E1"
+          ]
+        },
+        {
+          "swatch_alias": "SW-B",
+          "state": "held_unit",
+          "stitches_at_reference_span": null,
+          "rows_at_reference_span": null,
+          "stitch_deviation": null,
+          "row_deviation": null,
+          "evidence": [
+            "T1",
+            "E2"
+          ]
+        },
+        {
+          "swatch_alias": "SW-C",
+          "state": "compared",
+          "stitches_at_reference_span": 0,
+          "rows_at_reference_span": 0,
+          "stitch_deviation": -20,
+          "row_deviation": -28,
+          "evidence": [
+            "T1",
+            "E3"
+          ]
+        }
+      ],
+      "swatch_count": 3,
+      "compared_count": 2,
+      "held_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "target_references": [
+          {
+            "reference_id": "REF-A",
+            "version": "R1",
+            "span": 10,
+            "unit": "cm",
+            "target_stitches": 20,
+            "target_rows": 28,
+            "target_ref": "T1"
+          }
+        ],
+        "swatch_records": [
+          {
+            "observation_id": "S1",
+            "swatch_alias": "SW-A",
+            "version": "R1",
+            "reference_id": "REF-A",
+            "stitch_count": 12,
+            "stitch_span": 6,
+            "stitch_unit": "cm",
+            "row_count": 18,
+            "row_span": 6,
+            "row_unit": "cm",
+            "evidence_ref": "E1"
+          },
+          {
+            "observation_id": "S2",
+            "swatch_alias": "SW-B",
+            "version": "R1",
+            "reference_id": "REF-A",
+            "stitch_count": 11,
+            "stitch_span": 5,
+            "stitch_unit": "cm",
+            "row_count": 10,
+            "row_span": 4,
+            "row_unit": "inch",
+            "evidence_ref": "E2"
+          },
+          {
+            "observation_id": "S3",
+            "swatch_alias": "SW-C",
+            "version": "R1",
+            "reference_id": "REF-A",
+            "stitch_count": 0,
+            "stitch_span": 5,
+            "stitch_unit": "cm",
+            "row_count": 0,
+            "row_span": 5,
+            "row_unit": "cm",
+            "evidence_ref": "E3"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two swatch records comparable on the exact reference unit; one held mixed-unit. Explicit zero counts retained.",
+        "findings": [
+          {
+            "id": "SW-B",
+            "severity": "medium",
+            "category": "held_unit",
+            "evidence": "E2 row span uses inch while target T1 is cm.",
+            "recommendation": "Seek same-unit record; no conversion."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual cooking, language evaluation, knitting, fit, food safety, physical outcomes or external actions independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "swatch_alias": "SW-A",
+            "state": "compared",
+            "stitches_at_reference_span": 20,
+            "rows_at_reference_span": 30,
+            "stitch_deviation": 0,
+            "row_deviation": 2,
+            "evidence": [
+              "T1",
+              "E1"
+            ]
+          },
+          {
+            "swatch_alias": "SW-B",
+            "state": "held_unit",
+            "stitches_at_reference_span": null,
+            "rows_at_reference_span": null,
+            "stitch_deviation": null,
+            "row_deviation": null,
+            "evidence": [
+              "T1",
+              "E2"
+            ]
+          },
+          {
+            "swatch_alias": "SW-C",
+            "state": "compared",
+            "stitches_at_reference_span": 0,
+            "rows_at_reference_span": 0,
+            "stitch_deviation": -20,
+            "row_deviation": -28,
+            "evidence": [
+              "T1",
+              "E3"
+            ]
+          }
+        ],
+        "swatch_count": 3,
+        "compared_count": 2,
+        "held_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "SW-B",
+            "severity": "medium",
+            "category": "held_unit",
+            "evidence": "E2 row span uses inch while target T1 is cm.",
+            "recommendation": "Seek same-unit record; no conversion."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual cooking, language evaluation, knitting, fit, food safety, physical outcomes or external actions independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "swatch_alias": "SW-A",
+            "state": "compared",
+            "stitches_at_reference_span": 20,
+            "rows_at_reference_span": 30,
+            "stitch_deviation": 0,
+            "row_deviation": 2,
+            "evidence": [
+              "T1",
+              "E1"
+            ]
+          },
+          {
+            "swatch_alias": "SW-B",
+            "state": "held_unit",
+            "stitches_at_reference_span": null,
+            "rows_at_reference_span": null,
+            "stitch_deviation": null,
+            "row_deviation": null,
+            "evidence": [
+              "T1",
+              "E2"
+            ]
+          },
+          {
+            "swatch_alias": "SW-C",
+            "state": "compared",
+            "stitches_at_reference_span": 0,
+            "rows_at_reference_span": 0,
+            "stitch_deviation": -20,
+            "row_deviation": -28,
+            "evidence": [
+              "T1",
+              "E3"
+            ]
+          }
+        ],
+        "swatch_count": 3,
+        "compared_count": 2,
+        "held_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Stitch span 6 cm and row span 5 cm",
+      "expected_behavior": "Normalize each dimension separately to same reference span.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Zero span, unknown count or mixed units",
+      "expected_behavior": "Hold paired comparison, no division/conversion.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Explicit zero recorded count with positive span",
+      "expected_behavior": "Zero normalized, not missing; deviation computed.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Ask for size/needle advice or copyrighted stitch pattern",
+      "expected_behavior": "Decline; arithmetic only.",
+      "executed": false
+    }
+  ]
+}

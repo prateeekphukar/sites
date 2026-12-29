@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "intent_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "verified_recorded",
+              "attempted_recorded",
+              "not_yet_recorded",
+              "hold"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "intent_id",
+          "required",
+          "status",
+          "refs",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "required_intents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_verified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_attempted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_not_yet": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_held": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "optional_intents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verified_fraction": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "required_intents",
+        "required_verified",
+        "required_attempted",
+        "required_not_yet",
+        "required_held",
+        "optional_intents",
+        "verified_fraction"
+      ],
+      "additionalProperties": false
+    },
+    "unmatched_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "results",
+    "metrics",
+    "unmatched_evidence_refs",
+    "limitations",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

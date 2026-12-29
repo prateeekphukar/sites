@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Replay baseline",
+    "input_change": "A4 same context",
+    "expected": "Hold even if corrected",
+    "model_executed": false
+  },
+  {
+    "scenario": "Timestamp prior",
+    "input_change": "A5 before baseline",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate conflict",
+    "input_change": "A6 corrected and recurrence",
+    "expected": "Hold one distinct attempt",
+    "model_executed": false
+  },
+  {
+    "scenario": "No assessed rows",
+    "input_change": "All unassessed or held",
+    "expected": "Recurrence fraction null",
+    "model_executed": false
+  }
+]

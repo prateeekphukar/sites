@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Knitting Section Row Progress Reconcile Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "evidence",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "section_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "complete_recorded",
+              "partial_recorded",
+              "zero_recorded",
+              "unknown_progress",
+              "held_duplicate",
+              "held_version",
+              "held_overlap",
+              "held_bounds",
+              "held_missing_evidence",
+              "unexpected_section"
+            ]
+          },
+          "required_rows": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "completed_rows": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "gap_ranges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "range_start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "range_end": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "range_start",
+                "range_end"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "completion_percent": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "section_id",
+          "state",
+          "required_rows",
+          "completed_rows",
+          "gap_ranges",
+          "completion_percent",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "known_section_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "assessable_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "complete_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "held_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "findings",
+    "limitations",
+    "needs_user_approval",
+    "results",
+    "known_section_count",
+    "assessable_count",
+    "complete_count",
+    "held_count"
+  ],
+  "additionalProperties": false
+}

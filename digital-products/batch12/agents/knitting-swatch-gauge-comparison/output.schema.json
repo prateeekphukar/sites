@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Knitting Swatch Gauge Comparison Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "evidence",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "swatch_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "compared",
+              "held_duplicate",
+              "held_missing_reference",
+              "held_version",
+              "held_unit",
+              "held_span",
+              "held_missing_evidence"
+            ]
+          },
+          "stitches_at_reference_span": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "rows_at_reference_span": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "stitch_deviation": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "row_deviation": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "swatch_alias",
+          "state",
+          "stitches_at_reference_span",
+          "rows_at_reference_span",
+          "stitch_deviation",
+          "row_deviation",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "swatch_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "compared_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "held_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "findings",
+    "limitations",
+    "needs_user_approval",
+    "results",
+    "swatch_count",
+    "compared_count",
+    "held_count"
+  ],
+  "additionalProperties": false
+}

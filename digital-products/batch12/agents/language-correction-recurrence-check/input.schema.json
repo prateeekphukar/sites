@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Language Correction Recurrence Check Input",
+  "type": "object",
+  "properties": {
+    "cutoff": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "baseline_corrections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "error_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "baseline_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "baseline_context_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "baseline_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "verified_correction": {
+            "type": "boolean"
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "error_key",
+          "baseline_id",
+          "baseline_context_id",
+          "baseline_at",
+          "verified_correction",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "later_observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "error_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "context_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recorded_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "outcome": {
+            "enum": [
+              "recurrence",
+              "corrected",
+              "unassessed"
+            ]
+          },
+          "independent_context": {
+            "type": "boolean"
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "event_id",
+          "error_key",
+          "context_id",
+          "recorded_at",
+          "outcome",
+          "independent_context",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "cutoff",
+    "baseline_corrections",
+    "later_observations"
+  ],
+  "additionalProperties": false
+}

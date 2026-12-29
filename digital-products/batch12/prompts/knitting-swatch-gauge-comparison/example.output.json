@@ -1,0 +1,101 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "swatch_id": "S1",
+      "normalized_stitches": 20,
+      "stitch_deviation": 0,
+      "normalized_rows": 30,
+      "row_deviation": 0,
+      "status": "both_match_recorded",
+      "refs": [
+        "TR1",
+        "ST-1",
+        "RW-1"
+      ],
+      "reason": "18/9×10=20,27/9×10=30"
+    },
+    {
+      "swatch_id": "S2",
+      "normalized_stitches": 21,
+      "stitch_deviation": 1,
+      "normalized_rows": 28,
+      "row_deviation": -2,
+      "status": "difference_recorded",
+      "refs": [
+        "TR1",
+        "ST-2",
+        "RW-2"
+      ],
+      "reason": "Stitches +1, rows -2 per 10cm"
+    },
+    {
+      "swatch_id": "S3",
+      "normalized_stitches": null,
+      "stitch_deviation": null,
+      "normalized_rows": 30,
+      "row_deviation": 0,
+      "status": "hold",
+      "refs": [
+        "TR1",
+        "ST-3",
+        "RW-3"
+      ],
+      "reason": "Zero stitch span; valid row axis separately"
+    },
+    {
+      "swatch_id": "S4",
+      "normalized_stitches": null,
+      "stitch_deviation": null,
+      "normalized_rows": 30,
+      "row_deviation": 0,
+      "status": "hold",
+      "refs": [
+        "TR1",
+        "ST-4",
+        "RW-4"
+      ],
+      "reason": "Stitch unit mismatch inch vs cm; no conversion"
+    },
+    {
+      "swatch_id": "S5",
+      "normalized_stitches": null,
+      "stitch_deviation": null,
+      "normalized_rows": null,
+      "row_deviation": null,
+      "status": "hold",
+      "refs": [
+        "TR1",
+        "ST-5",
+        "RW-5"
+      ],
+      "reason": "Wrong revision"
+    },
+    {
+      "swatch_id": "S6",
+      "normalized_stitches": null,
+      "stitch_deviation": null,
+      "normalized_rows": 30,
+      "row_deviation": 0,
+      "status": "hold",
+      "refs": [
+        "TR1",
+        "ST-6",
+        "RW-6"
+      ],
+      "reason": "Missing stitch count; explicit row axis valid"
+    }
+  ],
+  "metrics": {
+    "distinct_swatches": 6,
+    "assessed": 2,
+    "both_match_recorded": 1,
+    "difference_recorded": 1,
+    "held": 4
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Gauge comparison does not prove fit, yarn behavior, needle choice, quality or actual pattern performance."
+  ],
+  "external_action_taken": false
+}

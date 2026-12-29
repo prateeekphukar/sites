@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Language Scenario Intent Evidence Input",
+  "type": "object",
+  "properties": {
+    "scenario_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attempt_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "required_intents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "intent_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scenario_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requirement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "intent_id",
+          "scenario_revision",
+          "requirement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "attempt_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scenario_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attempt_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "intent_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outcome": {
+            "enum": [
+              "fulfilled",
+              "not_fulfilled",
+              "unassessed"
+            ]
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "evidence_id",
+          "scenario_revision",
+          "attempt_id",
+          "intent_id",
+          "outcome",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "scenario_alias",
+    "scenario_revision",
+    "attempt_id",
+    "required_intents",
+    "attempt_evidence"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Language Correction Recurrence Check Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "evidence",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "error_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "recurrence_recorded",
+              "corrected_recorded",
+              "unassessed",
+              "missing_later",
+              "held_duplicate",
+              "held_replay_or_prior",
+              "held_baseline",
+              "held_missing_evidence",
+              "unexpected_error_key"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "error_key",
+          "state",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "baseline_distinct_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "verified_assessed_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "recurrence_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "corrected_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "recurrence_of_assessed_percent": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "findings",
+    "limitations",
+    "needs_user_approval",
+    "results",
+    "baseline_distinct_count",
+    "verified_assessed_count",
+    "recurrence_count",
+    "corrected_count",
+    "recurrence_of_assessed_percent"
+  ],
+  "additionalProperties": false
+}

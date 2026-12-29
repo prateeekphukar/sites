@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Language scenario intent evidence coverage",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0120000-0000-4000-8000-000000000031",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"attempt\": {\n    \"scenarioId\": \"SC-A\",\n    \"version\": \"V1\",\n    \"attemptId\": \"ATT-A\",\n    \"attemptRef\": \"ATT-REF\",\n    \"startedAt\": \"2027-01-20T09:00Z\"\n  },\n  \"requiredIntents\": [\n    {\n      \"intentId\": \"I1\",\n      \"scenarioId\": \"SC-A\",\n      \"version\": \"V1\",\n      \"requirementRef\": \"REQ-I1\"\n    },\n    {\n      \"intentId\": \"I2\",\n      \"scenarioId\": \"SC-A\",\n      \"version\": \"V1\",\n      \"requirementRef\": \"REQ-I2\"\n    },\n    {\n      \"intentId\": \"I3\",\n      \"scenarioId\": \"SC-A\",\n      \"version\": \"V1\",\n      \"requirementRef\": \"REQ-I3\"\n    },\n    {\n      \"intentId\": \"I4\",\n      \"scenarioId\": \"SC-A\",\n      \"version\": \"V1\",\n      \"requirementRef\": \"REQ-I4\"\n    },\n    {\n      \"intentId\": \"I5\",\n      \"scenarioId\": \"SC-A\",\n      \"version\": \"V1\",\n      \"requirementRef\": \"REQ-I5\"\n    }\n  ],\n  \"evidence\": [\n    {\n      \"evidenceId\": \"E1\",\n      \"intentId\": \"I1\",\n      \"scenarioId\": \"SC-A\",\n      \"version\": \"V1\",\n      \"attemptId\": \"ATT-A\",\n      \"outcome\": \"demonstrated\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-E1\"\n    },\n    {\n      \"evidenceId\": \"E2\",\n      \"intentId\": \"I2\",\n      \"scenarioId\": \"SC-A\",\n      \"version\": \"V1\",\n      \"attemptId\": \"ATT-A\",\n      \"outcome\": \"not_demonstrated\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-E2\"\n    },\n    {\n      \"evidenceId\": \"E3\",\n      \"intentId\": \"I3\",\n      \"scenarioId\": \"SC-A\",\n      \"version\": \"V1\",\n      \"attemptId\": \"ATT-A\",\n      \"outcome\": \"unassessed\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-E3\"\n    },\n    {\n      \"evidenceId\": \"E4\",\n      \"intentId\": \"I5\",\n      \"scenarioId\": \"SC-A\",\n      \"version\": \"V0\",\n      \"attemptId\": \"ATT-A\",\n      \"outcome\": \"demonstrated\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-E4\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0120000-0000-4000-8000-000000000032",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst needs=list('requiredIntents'),evidence=list('evidence'),a=cfg.attempt;\nconst policy=obj(a)&&id(a.scenarioId)&&id(a.version)&&id(a.attemptId)&&id(a.attemptRef)&&stamp(a.startedAt)!==null&&stamp(a.startedAt)<=cutoff;\nconst ik=r=>id(r.intentId)?r.intentId:null;\nconst nm=group(needs,ik),em=group(evidence,ik),ei=group(evidence,r=>id(r.evidenceId)?r.evidenceId:null),rf=group(evidence,r=>id(r.evidenceRef)?r.evidenceRef:null),unknown=unlinked([['requiredIntents',needs,ik],['evidence',evidence,ik]]);\nconst results=[];\nfor(const intentId of new Set([...nm.keys(),...em.keys()])){\n const ns=nm.get(intentId)||[],es=em.get(intentId)||[],n=ns.length===1?ns[0].r:null,e=es.length===1?es[0].r:null,reasons=[];\n if(!policy)reasons.push('invalid_attempt');\n if(!n||!policy||n.scenarioId!==a.scenarioId||n.version!==a.version||!id(n.requirementRef))reasons.push('invalid_duplicate_or_unexpected_intent');\n if(es.length>1)reasons.push('duplicate_outcome_evidence');\n if(e&&(!policy||e.scenarioId!==a.scenarioId||e.version!==a.version||e.attemptId!==a.attemptId||!id(e.evidenceId)||dup(ei,e.evidenceId)||!id(e.evidenceRef)||dup(rf,e.evidenceRef)||!['demonstrated','not_demonstrated','unassessed'].includes(e.outcome)||stamp(e.observedAt)===null||stamp(e.observedAt)<stamp(a.startedAt)||stamp(e.observedAt)>cutoff))reasons.push('invalid_wrong_version_attempt_or_time');\n let route='held';\n if(!reasons.length)route=!e?'missing_evidence':e.outcome==='demonstrated'?'recorded_demonstrated':e.outcome==='not_demonstrated'?'recorded_not_demonstrated':'recorded_unassessed';\n results.push({intentId,required:ns.length>0,route,reasons});\n}\nconst n=results.filter(r=>r.required).length,d=results.filter(r=>r.route==='recorded_demonstrated').length;\nreturn out({cutoff:utc(cutoff),results,unknown,requiredDistinct:n,demonstratedDistinct:d,demonstratedCoveragePercent:!policy||unknown.some(r=>r.source==='requiredIntents')?null:pct(d,n),reviewRequired:!policy||unknown.length>0||results.some(r=>r.route!=='recorded_demonstrated'),proficiencyCertified:false});\n"
+      },
+      "id": "b0120000-0000-4000-8000-000000000033",
+      "name": "Review Language scenario intent evidence coverage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Language scenario intent evidence coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0121000-0000-4000-8000-000000000003",
+  "tags": []
+}

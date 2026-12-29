@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Recipe yield proportion arithmetic",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0120000-0000-4000-8000-000000000011",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"recipe\": {\n    \"recipeId\": \"RECIPE-A\",\n    \"revision\": \"R1\",\n    \"recipeRef\": \"RCP-A\"\n  },\n  \"baseYield\": {\n    \"quantity\": 4,\n    \"unit\": \"portion\",\n    \"portionBasis\": \"PORTION-A\"\n  },\n  \"targetYield\": {\n    \"quantity\": 6,\n    \"unit\": \"portion\",\n    \"portionBasis\": \"PORTION-A\"\n  },\n  \"ingredients\": [\n    {\n      \"ingredientId\": \"A\",\n      \"recipeId\": \"RECIPE-A\",\n      \"revision\": \"R1\",\n      \"quantity\": 100,\n      \"unit\": \"g\",\n      \"evidenceRef\": \"REF-A\"\n    },\n    {\n      \"ingredientId\": \"B\",\n      \"recipeId\": \"RECIPE-A\",\n      \"revision\": \"R1\",\n      \"quantity\": 0,\n      \"unit\": \"g\",\n      \"evidenceRef\": \"REF-B\"\n    },\n    {\n      \"ingredientId\": \"C\",\n      \"recipeId\": \"RECIPE-A\",\n      \"revision\": \"R1\",\n      \"quantity\": 20,\n      \"unit\": \"ml\",\n      \"evidenceRef\": \"REF-C\"\n    },\n    {\n      \"ingredientId\": \"D\",\n      \"recipeId\": \"RECIPE-A\",\n      \"revision\": \"R0\",\n      \"quantity\": 10,\n      \"unit\": \"g\",\n      \"evidenceRef\": \"REF-D\"\n    },\n    {\n      \"ingredientId\": \"E\",\n      \"recipeId\": \"RECIPE-A\",\n      \"revision\": \"R1\",\n      \"quantity\": 7,\n      \"unit\": \"g\",\n      \"evidenceRef\": \"REF-E\"\n    },\n    {\n      \"ingredientId\": \"E\",\n      \"recipeId\": \"RECIPE-A\",\n      \"revision\": \"R1\",\n      \"quantity\": 8,\n      \"unit\": \"g\",\n      \"evidenceRef\": \"REF-E2\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0120000-0000-4000-8000-000000000012",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst rows=list('ingredients'),r=cfg.recipe,base=cfg.baseYield,target=cfg.targetYield;\nconst policy=obj(r)&&id(r.recipeId)&&id(r.revision)&&id(r.recipeRef)&&obj(base)&&obj(target)&&positive(base.quantity)&&positive(target.quantity)&&id(base.unit)&&id(base.portionBasis)&&base.unit===target.unit&&base.portionBasis===target.portionBasis;\nconst rawRatio=policy?target.quantity/base.quantity:null,ratio=rawRatio!==null&&Number.isFinite(rawRatio)&&rawRatio>0&&rawRatio<=1e6?rawRatio:null;\nconst im=group(rows,x=>id(x.ingredientId)?x.ingredientId:null),rf=group(rows,x=>id(x.evidenceRef)?x.evidenceRef:null);\nconst unknown=unlinked([['ingredients',rows,x=>id(x.ingredientId)?x.ingredientId:null]]);\nconst results=[];\nfor(const [ingredientId,rs] of im){const x=rs.length===1?rs[0].r:null,reasons=[];\n if(ratio===null)reasons.push('invalid_or_incomparable_yield_basis');\n if(!x||!id(x.unit)||!amount(x.quantity)||!id(x.evidenceRef)||dup(rf,x.evidenceRef)||!r||x.recipeId!==r.recipeId||x.revision!==r.revision)reasons.push('invalid_duplicate_or_wrong_revision_ingredient');\n let scaledQuantity=null;\n if(!reasons.length){scaledQuantity=rounded(x.quantity*ratio);if(scaledQuantity===null||(x.quantity>0&&scaledQuantity===0)) {scaledQuantity=null;reasons.push('scaled_value_outside_supported_precision');}}\n results.push({ingredientId,unit:x&&id(x.unit)?x.unit:null,recordedQuantity:x&&amount(x.quantity)?x.quantity:null,scaledQuantity,route:reasons.length?'held':'recorded_proportion_scaled',reasons});\n}\nreturn out({cutoff:utc(cutoff),scaleRatio:ratio,results,unknown,totals:tally(results),reviewRequired:ratio===null||unknown.length>0||results.length===0||results.some(r=>r.route==='held'),cookingOrSafetyAdvice:false});\n"
+      },
+      "id": "b0120000-0000-4000-8000-000000000013",
+      "name": "Review Recipe yield proportion arithmetic",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Recipe yield proportion arithmetic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0121000-0000-4000-8000-000000000001",
+  "tags": []
+}

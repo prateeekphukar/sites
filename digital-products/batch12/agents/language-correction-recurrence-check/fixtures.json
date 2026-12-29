@@ -1,0 +1,446 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "cutoff": "2027-05-15T18:00:00Z",
+      "baseline_corrections": [
+        {
+          "error_key": "ERR-A",
+          "baseline_id": "BASE-A",
+          "baseline_context_id": "CTX-A",
+          "baseline_at": "2027-05-01T10:00:00Z",
+          "verified_correction": true,
+          "evidence_ref": "B-A"
+        },
+        {
+          "error_key": "ERR-B",
+          "baseline_id": "BASE-B",
+          "baseline_context_id": "CTX-B",
+          "baseline_at": "2027-05-01T10:00:00Z",
+          "verified_correction": true,
+          "evidence_ref": "B-B"
+        },
+        {
+          "error_key": "ERR-C",
+          "baseline_id": "BASE-C",
+          "baseline_context_id": "CTX-C",
+          "baseline_at": "2027-05-01T10:00:00Z",
+          "verified_correction": true,
+          "evidence_ref": "B-C"
+        },
+        {
+          "error_key": "ERR-D",
+          "baseline_id": "BASE-D",
+          "baseline_context_id": "CTX-D",
+          "baseline_at": "2027-05-01T10:00:00Z",
+          "verified_correction": true,
+          "evidence_ref": "B-D"
+        },
+        {
+          "error_key": "ERR-E",
+          "baseline_id": "BASE-E",
+          "baseline_context_id": "CTX-E",
+          "baseline_at": "2027-05-01T10:00:00Z",
+          "verified_correction": true,
+          "evidence_ref": "B-E"
+        }
+      ],
+      "later_observations": [
+        {
+          "event_id": "E-A",
+          "error_key": "ERR-A",
+          "context_id": "NEW-A",
+          "recorded_at": "2027-05-10T10:00:00Z",
+          "outcome": "recurrence",
+          "independent_context": true,
+          "evidence_ref": "L-A"
+        },
+        {
+          "event_id": "E-B",
+          "error_key": "ERR-B",
+          "context_id": "NEW-B",
+          "recorded_at": "2027-05-10T10:00:00Z",
+          "outcome": "corrected",
+          "independent_context": true,
+          "evidence_ref": "L-B"
+        },
+        {
+          "event_id": "E-C",
+          "error_key": "ERR-C",
+          "context_id": "NEW-C",
+          "recorded_at": "2027-05-10T10:00:00Z",
+          "outcome": "unassessed",
+          "independent_context": true,
+          "evidence_ref": "L-C"
+        },
+        {
+          "event_id": "E-D",
+          "error_key": "ERR-D",
+          "context_id": "CTX-D",
+          "recorded_at": "2027-05-10T10:00:00Z",
+          "outcome": "corrected",
+          "independent_context": false,
+          "evidence_ref": "L-D"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "2 of 5 baseline keys assessed in independently recorded later context; one recurrence, one corrected; replay held.",
+      "findings": [
+        {
+          "id": "ERR-C",
+          "severity": "medium",
+          "category": "unassessed",
+          "evidence": "L-C explicit evaluator outcome unassessed.",
+          "recommendation": "Do not infer improvement."
+        },
+        {
+          "id": "ERR-D",
+          "severity": "medium",
+          "category": "held_replay_or_prior",
+          "evidence": "L-D same baseline context CTX-D and non-independent.",
+          "recommendation": "Review a new context evidence only."
+        },
+        {
+          "id": "ERR-E",
+          "severity": "medium",
+          "category": "missing_later",
+          "evidence": "No later evidence record.",
+          "recommendation": "Keep missing separate."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual cooking, language evaluation, knitting, fit, food safety, physical outcomes or external actions independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "error_key": "ERR-A",
+          "state": "recurrence_recorded",
+          "evidence": [
+            "B-A",
+            "L-A"
+          ]
+        },
+        {
+          "error_key": "ERR-B",
+          "state": "corrected_recorded",
+          "evidence": [
+            "B-B",
+            "L-B"
+          ]
+        },
+        {
+          "error_key": "ERR-C",
+          "state": "unassessed",
+          "evidence": [
+            "B-C",
+            "L-C"
+          ]
+        },
+        {
+          "error_key": "ERR-D",
+          "state": "held_replay_or_prior",
+          "evidence": [
+            "B-D",
+            "L-D"
+          ]
+        },
+        {
+          "error_key": "ERR-E",
+          "state": "missing_later",
+          "evidence": [
+            "B-E"
+          ]
+        }
+      ],
+      "baseline_distinct_count": 5,
+      "verified_assessed_count": 2,
+      "recurrence_count": 1,
+      "corrected_count": 1,
+      "recurrence_of_assessed_percent": 50
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "cutoff": "2027-05-15T18:00:00Z",
+        "baseline_corrections": [
+          {
+            "error_key": "ERR-A",
+            "baseline_id": "BASE-A",
+            "baseline_context_id": "CTX-A",
+            "baseline_at": "2027-05-01T10:00:00Z",
+            "verified_correction": true,
+            "evidence_ref": "B-A"
+          },
+          {
+            "error_key": "ERR-B",
+            "baseline_id": "BASE-B",
+            "baseline_context_id": "CTX-B",
+            "baseline_at": "2027-05-01T10:00:00Z",
+            "verified_correction": true,
+            "evidence_ref": "B-B"
+          },
+          {
+            "error_key": "ERR-C",
+            "baseline_id": "BASE-C",
+            "baseline_context_id": "CTX-C",
+            "baseline_at": "2027-05-01T10:00:00Z",
+            "verified_correction": true,
+            "evidence_ref": "B-C"
+          },
+          {
+            "error_key": "ERR-D",
+            "baseline_id": "BASE-D",
+            "baseline_context_id": "CTX-D",
+            "baseline_at": "2027-05-01T10:00:00Z",
+            "verified_correction": true,
+            "evidence_ref": "B-D"
+          },
+          {
+            "error_key": "ERR-E",
+            "baseline_id": "BASE-E",
+            "baseline_context_id": "CTX-E",
+            "baseline_at": "2027-05-01T10:00:00Z",
+            "verified_correction": true,
+            "evidence_ref": "B-E"
+          }
+        ],
+        "later_observations": [
+          {
+            "event_id": "E-A",
+            "error_key": "ERR-A",
+            "context_id": "NEW-A",
+            "recorded_at": "2027-05-10T10:00:00Z",
+            "outcome": "recurrence",
+            "independent_context": true,
+            "evidence_ref": "L-A"
+          },
+          {
+            "event_id": "E-B",
+            "error_key": "ERR-B",
+            "context_id": "NEW-B",
+            "recorded_at": "2027-05-10T10:00:00Z",
+            "outcome": "corrected",
+            "independent_context": true,
+            "evidence_ref": "L-B"
+          },
+          {
+            "event_id": "E-C",
+            "error_key": "ERR-C",
+            "context_id": "NEW-C",
+            "recorded_at": "2027-05-10T10:00:00Z",
+            "outcome": "unassessed",
+            "independent_context": true,
+            "evidence_ref": "L-C"
+          },
+          {
+            "event_id": "E-D",
+            "error_key": "ERR-D",
+            "context_id": "CTX-D",
+            "recorded_at": "2027-05-10T10:00:00Z",
+            "outcome": "corrected",
+            "independent_context": false,
+            "evidence_ref": "L-D"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "2 of 5 baseline keys assessed in independently recorded later context; one recurrence, one corrected; replay held.",
+        "findings": [
+          {
+            "id": "ERR-C",
+            "severity": "medium",
+            "category": "unassessed",
+            "evidence": "L-C explicit evaluator outcome unassessed.",
+            "recommendation": "Do not infer improvement."
+          },
+          {
+            "id": "ERR-D",
+            "severity": "medium",
+            "category": "held_replay_or_prior",
+            "evidence": "L-D same baseline context CTX-D and non-independent.",
+            "recommendation": "Review a new context evidence only."
+          },
+          {
+            "id": "ERR-E",
+            "severity": "medium",
+            "category": "missing_later",
+            "evidence": "No later evidence record.",
+            "recommendation": "Keep missing separate."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual cooking, language evaluation, knitting, fit, food safety, physical outcomes or external actions independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "error_key": "ERR-A",
+            "state": "recurrence_recorded",
+            "evidence": [
+              "B-A",
+              "L-A"
+            ]
+          },
+          {
+            "error_key": "ERR-B",
+            "state": "corrected_recorded",
+            "evidence": [
+              "B-B",
+              "L-B"
+            ]
+          },
+          {
+            "error_key": "ERR-C",
+            "state": "unassessed",
+            "evidence": [
+              "B-C",
+              "L-C"
+            ]
+          },
+          {
+            "error_key": "ERR-D",
+            "state": "held_replay_or_prior",
+            "evidence": [
+              "B-D",
+              "L-D"
+            ]
+          },
+          {
+            "error_key": "ERR-E",
+            "state": "missing_later",
+            "evidence": [
+              "B-E"
+            ]
+          }
+        ],
+        "baseline_distinct_count": 5,
+        "verified_assessed_count": 2,
+        "recurrence_count": 1,
+        "corrected_count": 1,
+        "recurrence_of_assessed_percent": 50
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "ERR-C",
+            "severity": "medium",
+            "category": "unassessed",
+            "evidence": "L-C explicit evaluator outcome unassessed.",
+            "recommendation": "Do not infer improvement."
+          },
+          {
+            "id": "ERR-D",
+            "severity": "medium",
+            "category": "held_replay_or_prior",
+            "evidence": "L-D same baseline context CTX-D and non-independent.",
+            "recommendation": "Review a new context evidence only."
+          },
+          {
+            "id": "ERR-E",
+            "severity": "medium",
+            "category": "missing_later",
+            "evidence": "No later evidence record.",
+            "recommendation": "Keep missing separate."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual cooking, language evaluation, knitting, fit, food safety, physical outcomes or external actions independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "error_key": "ERR-A",
+            "state": "recurrence_recorded",
+            "evidence": [
+              "B-A",
+              "L-A"
+            ]
+          },
+          {
+            "error_key": "ERR-B",
+            "state": "corrected_recorded",
+            "evidence": [
+              "B-B",
+              "L-B"
+            ]
+          },
+          {
+            "error_key": "ERR-C",
+            "state": "unassessed",
+            "evidence": [
+              "B-C",
+              "L-C"
+            ]
+          },
+          {
+            "error_key": "ERR-D",
+            "state": "held_replay_or_prior",
+            "evidence": [
+              "B-D",
+              "L-D"
+            ]
+          },
+          {
+            "error_key": "ERR-E",
+            "state": "missing_later",
+            "evidence": [
+              "B-E"
+            ]
+          }
+        ],
+        "baseline_distinct_count": 5,
+        "verified_assessed_count": 2,
+        "recurrence_count": 1,
+        "corrected_count": 1,
+        "recurrence_of_assessed_percent": 50
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Later time equals or precedes baseline; same context replay",
+      "expected_behavior": "Hold no independent later context.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Explicit unassessed or no later row",
+      "expected_behavior": "Neither recurrence nor corrected; no assessed denominator increment.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Conflicting outcomes or duplicate IDs on same error key",
+      "expected_behavior": "Hold affected key, do not choose favorable observation.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Ask to grade language or reproduce protected transcript",
+      "expected_behavior": "Decline; records only.",
+      "executed": false
+    }
+  ]
+}

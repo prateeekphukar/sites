@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Different spans",
+    "input_change": "S1 measured 18/9cm",
+    "expected": "20 per10cm; compare independent rows 30",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero measured span",
+    "input_change": "S3 stitch span0",
+    "expected": "Null stitch metric; row valid; whole hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unit mismatch",
+    "input_change": "S4 inch vs cm",
+    "expected": "No conversion; whole hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong revision",
+    "input_change": "S5 V1 vs V2",
+    "expected": "Both axes null",
+    "model_executed": false
+  }
+]

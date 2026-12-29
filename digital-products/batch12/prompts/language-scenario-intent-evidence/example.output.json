@@ -1,0 +1,75 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "intent_id": "I1",
+      "required": true,
+      "status": "verified_recorded",
+      "refs": [
+        "O1",
+        "EV-O1"
+      ],
+      "reason": "Explicit evaluator verified exact version/attempt."
+    },
+    {
+      "intent_id": "I2",
+      "required": true,
+      "status": "attempted_recorded",
+      "refs": [
+        "O2",
+        "EV-O2"
+      ],
+      "reason": "Attempted is not verified."
+    },
+    {
+      "intent_id": "I3",
+      "required": true,
+      "status": "hold",
+      "refs": [],
+      "reason": "Missing required observation."
+    },
+    {
+      "intent_id": "I4",
+      "required": true,
+      "status": "hold",
+      "refs": [
+        "O4"
+      ],
+      "reason": "Wrong scenario version."
+    },
+    {
+      "intent_id": "I5",
+      "required": false,
+      "status": "verified_recorded",
+      "refs": [
+        "O5",
+        "EV-O5"
+      ],
+      "reason": "Optional, not required denominator."
+    },
+    {
+      "intent_id": "I6",
+      "required": true,
+      "status": "hold",
+      "refs": [
+        "O6a",
+        "O6b"
+      ],
+      "reason": "Conflicting outcomes; unresolved."
+    }
+  ],
+  "metrics": {
+    "required_intents": 5,
+    "required_verified": 1,
+    "required_attempted": 1,
+    "required_not_yet": 0,
+    "required_held": 3,
+    "optional_intents": 1,
+    "verified_fraction": 0.2
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Evaluator judgments as supplied only; no proficiency, grading or transcript."
+  ],
+  "external_action_taken": false
+}

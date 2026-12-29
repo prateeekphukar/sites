@@ -1,0 +1,110 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "batch_id": "B1",
+      "recipe_revision": "V2",
+      "unit": "piece",
+      "planned_yield": 10,
+      "actual_yield": 9,
+      "signed_variance": -1,
+      "actual_planned_ratio": 0.9,
+      "status": "lower_recorded",
+      "refs": [
+        "PLAN-1",
+        "O1"
+      ],
+      "reason": "9−10=-1"
+    },
+    {
+      "batch_id": "B2",
+      "recipe_revision": "V2",
+      "unit": "piece",
+      "planned_yield": 8,
+      "actual_yield": 0,
+      "signed_variance": -8,
+      "actual_planned_ratio": 0,
+      "status": "lower_recorded",
+      "refs": [
+        "PLAN-2",
+        "O2"
+      ],
+      "reason": "Explicit measured zero"
+    },
+    {
+      "batch_id": "B3",
+      "recipe_revision": "V2",
+      "unit": "piece",
+      "planned_yield": 7,
+      "actual_yield": null,
+      "signed_variance": null,
+      "actual_planned_ratio": null,
+      "status": "hold",
+      "refs": [
+        "PLAN-3"
+      ],
+      "reason": "Missing observation"
+    },
+    {
+      "batch_id": "B4",
+      "recipe_revision": "V2",
+      "unit": "piece",
+      "planned_yield": 12,
+      "actual_yield": null,
+      "signed_variance": null,
+      "actual_planned_ratio": null,
+      "status": "hold",
+      "refs": [
+        "PLAN-4",
+        "O4"
+      ],
+      "reason": "Wrong recipe revision"
+    },
+    {
+      "batch_id": "B5",
+      "recipe_revision": "V2",
+      "unit": "piece",
+      "planned_yield": 5,
+      "actual_yield": 6,
+      "signed_variance": 1,
+      "actual_planned_ratio": 1.2,
+      "status": "higher_recorded",
+      "refs": [
+        "PLAN-5",
+        "O5"
+      ],
+      "reason": "6−5=+1"
+    },
+    {
+      "batch_id": "B6",
+      "recipe_revision": "V2",
+      "unit": "piece",
+      "planned_yield": 6,
+      "actual_yield": null,
+      "signed_variance": null,
+      "actual_planned_ratio": null,
+      "status": "hold",
+      "refs": [
+        "PLAN-6",
+        "O6"
+      ],
+      "reason": "Only observation after cutoff"
+    }
+  ],
+  "metrics": {
+    "distinct_batches": 6,
+    "assessed": 3,
+    "lower_recorded": 2,
+    "equal_recorded": 0,
+    "higher_recorded": 1,
+    "held": 3,
+    "future_refs": [
+      "O6"
+    ]
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Measured output records only; no edible output or actual quality, safety, nutrition or preparation conclusion."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recipe Yield Proportion Scale Input",
+  "type": "object",
+  "properties": {
+    "recipe_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base_yield": {
+      "type": "number",
+      "minimum": 0
+    },
+    "target_yield": {
+      "type": "number",
+      "minimum": 0
+    },
+    "base_yield_unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_yield_unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base_portion_basis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_portion_basis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "target_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "ingredients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ingredient_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "ingredient_id",
+          "quantity",
+          "unit",
+          "quantity_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "recipe_alias",
+    "revision",
+    "base_yield",
+    "target_yield",
+    "base_yield_unit",
+    "target_yield_unit",
+    "base_portion_basis",
+    "target_portion_basis",
+    "base_ref",
+    "target_ref",
+    "ingredients"
+  ],
+  "additionalProperties": false
+}

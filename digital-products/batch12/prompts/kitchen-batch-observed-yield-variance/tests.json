@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Zero actual",
+    "input_change": "O2 actual0 planned8",
+    "expected": "Variance -8, ratio0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing observation",
+    "input_change": "No B3 measurement",
+    "expected": "Hold, no default zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong revision",
+    "input_change": "O4 V1 vs planned V2",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Future observation",
+    "input_change": "O6 after cutoff",
+    "expected": "Hold B6, future separate",
+    "model_executed": false
+  }
+]

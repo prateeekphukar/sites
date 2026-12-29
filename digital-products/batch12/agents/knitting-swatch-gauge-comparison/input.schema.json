@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Knitting Swatch Gauge Comparison Input",
+  "type": "object",
+  "properties": {
+    "target_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "reference_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "span": {
+            "type": "number",
+            "minimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_stitches": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "target_rows": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "target_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "reference_id",
+          "version",
+          "span",
+          "unit",
+          "target_stitches",
+          "target_rows",
+          "target_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "swatch_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "observation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "swatch_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stitch_count": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "stitch_span": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "stitch_unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "row_count": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "row_span": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "row_unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "observation_id",
+          "swatch_alias",
+          "version",
+          "reference_id",
+          "stitch_count",
+          "stitch_span",
+          "stitch_unit",
+          "row_count",
+          "row_span",
+          "row_unit",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "target_references",
+    "swatch_records"
+  ],
+  "additionalProperties": false
+}

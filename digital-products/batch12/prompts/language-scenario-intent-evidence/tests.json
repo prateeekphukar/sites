@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Optional verified",
+    "input_change": "O5 verified I5 optional",
+    "expected": "Exclude from required coverage",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong version",
+    "input_change": "O4 V1 vs V2",
+    "expected": "Hold I4",
+    "model_executed": false
+  },
+  {
+    "scenario": "Conflicting outcomes",
+    "input_change": "I6 verified and not_yet",
+    "expected": "Hold I6",
+    "model_executed": false
+  },
+  {
+    "scenario": "Empty required set",
+    "input_change": "All intents optional",
+    "expected": "Coverage null, not complete",
+    "model_executed": false
+  }
+]

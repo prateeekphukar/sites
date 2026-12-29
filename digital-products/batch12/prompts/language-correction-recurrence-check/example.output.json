@@ -1,0 +1,86 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "attempt_id": "A1",
+      "correction_id": "C1",
+      "context_alias": "CTX1",
+      "status": "recurrence_recorded",
+      "refs": [
+        "FB1",
+        "REF1"
+      ],
+      "reason": "Later new context and evaluator recurrence."
+    },
+    {
+      "attempt_id": "A2",
+      "correction_id": "C1",
+      "context_alias": "CTX2",
+      "status": "corrected_recorded",
+      "refs": [
+        "FB1",
+        "REF2"
+      ],
+      "reason": "Later new context, evaluator corrected."
+    },
+    {
+      "attempt_id": "A3",
+      "correction_id": "C1",
+      "context_alias": "CTX3",
+      "status": "unassessed_recorded",
+      "refs": [
+        "FB1",
+        "REF3"
+      ],
+      "reason": "Explicit unassessed outcome, not mastered."
+    },
+    {
+      "attempt_id": "A4",
+      "correction_id": "C1",
+      "context_alias": "CTX0",
+      "status": "hold",
+      "refs": [
+        "FB1",
+        "REF4"
+      ],
+      "reason": "Baseline sample replay."
+    },
+    {
+      "attempt_id": "A5",
+      "correction_id": "C1",
+      "context_alias": "CTX5",
+      "status": "hold",
+      "refs": [
+        "FB1",
+        "REF5"
+      ],
+      "reason": "Attempt before baseline."
+    },
+    {
+      "attempt_id": "A6",
+      "correction_id": "C1",
+      "context_alias": "CTX6",
+      "status": "hold",
+      "refs": [
+        "FB1",
+        "REF6a",
+        "REF6b"
+      ],
+      "reason": "Duplicate conflicting attempt."
+    }
+  ],
+  "metrics": {
+    "distinct_attempts": 6,
+    "recurrence_recorded": 1,
+    "corrected_recorded": 1,
+    "unassessed_recorded": 1,
+    "held": 3,
+    "assessed": 2,
+    "recurrence_fraction": 0.5
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Supplied evaluator labels only, not demonstrated mastery/proficiency."
+  ],
+  "external_action_taken": false
+}

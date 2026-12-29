@@ -1,0 +1,83 @@
+{
+  "review": {
+    "cutoff": "2027-06-15T12:00Z",
+    "baseline_complete": true,
+    "attempt_snapshot_complete": true
+  },
+  "baseline": [
+    {
+      "correction_id": "C1",
+      "error_key": "RULE-A",
+      "baseline_context": "CTX0",
+      "baseline_at": "2027-06-01T10:00Z",
+      "verified": true,
+      "feedback_ref": "FB1"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_id": "A1",
+      "correction_id": "C1",
+      "error_key": "RULE-A",
+      "context_alias": "CTX1",
+      "at": "2027-06-05T10:00Z",
+      "outcome": "recurrence",
+      "evidence_ref": "REF1"
+    },
+    {
+      "attempt_id": "A2",
+      "correction_id": "C1",
+      "error_key": "RULE-A",
+      "context_alias": "CTX2",
+      "at": "2027-06-06T10:00Z",
+      "outcome": "corrected",
+      "evidence_ref": "REF2"
+    },
+    {
+      "attempt_id": "A3",
+      "correction_id": "C1",
+      "error_key": "RULE-A",
+      "context_alias": "CTX3",
+      "at": "2027-06-07T10:00Z",
+      "outcome": "unassessed",
+      "evidence_ref": "REF3"
+    },
+    {
+      "attempt_id": "A4",
+      "correction_id": "C1",
+      "error_key": "RULE-A",
+      "context_alias": "CTX0",
+      "at": "2027-06-08T10:00Z",
+      "outcome": "corrected",
+      "evidence_ref": "REF4"
+    },
+    {
+      "attempt_id": "A5",
+      "correction_id": "C1",
+      "error_key": "RULE-A",
+      "context_alias": "CTX5",
+      "at": "2027-06-01T09:00Z",
+      "outcome": "corrected",
+      "evidence_ref": "REF5"
+    },
+    {
+      "attempt_id": "A6",
+      "correction_id": "C1",
+      "error_key": "RULE-A",
+      "context_alias": "CTX6",
+      "at": "2027-06-09T10:00Z",
+      "outcome": "corrected",
+      "evidence_ref": "REF6a"
+    },
+    {
+      "attempt_id": "A6",
+      "correction_id": "C1",
+      "error_key": "RULE-A",
+      "context_alias": "CTX6",
+      "at": "2027-06-09T10:00Z",
+      "outcome": "recurrence",
+      "evidence_ref": "REF6b"
+    }
+  ],
+  "review_scope": "supplied evaluator outcome comparison"
+}

@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "recipe_alias": "DEMO-R",
+      "revision": "R1",
+      "base_yield": 4,
+      "target_yield": 6,
+      "base_yield_unit": "portions",
+      "target_yield_unit": "portions",
+      "base_portion_basis": "basis-A",
+      "target_portion_basis": "basis-A",
+      "base_ref": "Y0",
+      "target_ref": "Y1",
+      "ingredients": [
+        {
+          "ingredient_id": "item-A",
+          "quantity": 200,
+          "unit": "g",
+          "quantity_ref": "Q-item-A"
+        },
+        {
+          "ingredient_id": "item-B",
+          "quantity": 40,
+          "unit": "mL",
+          "quantity_ref": "Q-item-B"
+        },
+        {
+          "ingredient_id": "item-C",
+          "quantity": 0,
+          "unit": "g",
+          "quantity_ref": "Q-item-C"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Comparable explicit yield factor 6/4=1.5. All three recorded quantities scaled, including zero.",
+      "findings": [],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual cooking, language evaluation, knitting, fit, food safety, physical outcomes or external actions independently verified."
+      ],
+      "needs_user_approval": false,
+      "state": "scaled",
+      "factor": 1.5,
+      "results": [
+        {
+          "ingredient_id": "item-A",
+          "source_quantity": 200,
+          "unit": "g",
+          "scaled_quantity": 300.0,
+          "state": "scaled",
+          "evidence": [
+            "Y0",
+            "Y1",
+            "Q-item-A"
+          ]
+        },
+        {
+          "ingredient_id": "item-B",
+          "source_quantity": 40,
+          "unit": "mL",
+          "scaled_quantity": 60.0,
+          "state": "scaled",
+          "evidence": [
+            "Y0",
+            "Y1",
+            "Q-item-B"
+          ]
+        },
+        {
+          "ingredient_id": "item-C",
+          "source_quantity": 0,
+          "unit": "g",
+          "scaled_quantity": 0.0,
+          "state": "scaled",
+          "evidence": [
+            "Y0",
+            "Y1",
+            "Q-item-C"
+          ]
+        }
+      ],
+      "assessed_count": 3,
+      "held_count": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "recipe_alias": "DEMO-R",
+        "revision": "R1",
+        "base_yield": 4,
+        "target_yield": 6,
+        "base_yield_unit": "portions",
+        "target_yield_unit": "portions",
+        "base_portion_basis": "basis-A",
+        "target_portion_basis": "basis-A",
+        "base_ref": "Y0",
+        "target_ref": "Y1",
+        "ingredients": [
+          {
+            "ingredient_id": "item-A",
+            "quantity": 200,
+            "unit": "g",
+            "quantity_ref": "Q-item-A"
+          },
+          {
+            "ingredient_id": "item-B",
+            "quantity": 40,
+            "unit": "mL",
+            "quantity_ref": "Q-item-B"
+          },
+          {
+            "ingredient_id": "item-C",
+            "quantity": 0,
+            "unit": "g",
+            "quantity_ref": "Q-item-C"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Comparable explicit yield factor 6/4=1.5. All three recorded quantities scaled, including zero.",
+        "findings": [],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual cooking, language evaluation, knitting, fit, food safety, physical outcomes or external actions independently verified."
+        ],
+        "needs_user_approval": false,
+        "state": "scaled",
+        "factor": 1.5,
+        "results": [
+          {
+            "ingredient_id": "item-A",
+            "source_quantity": 200,
+            "unit": "g",
+            "scaled_quantity": 300.0,
+            "state": "scaled",
+            "evidence": [
+              "Y0",
+              "Y1",
+              "Q-item-A"
+            ]
+          },
+          {
+            "ingredient_id": "item-B",
+            "source_quantity": 40,
+            "unit": "mL",
+            "scaled_quantity": 60.0,
+            "state": "scaled",
+            "evidence": [
+              "Y0",
+              "Y1",
+              "Q-item-B"
+            ]
+          },
+          {
+            "ingredient_id": "item-C",
+            "source_quantity": 0,
+            "unit": "g",
+            "scaled_quantity": 0.0,
+            "state": "scaled",
+            "evidence": [
+              "Y0",
+              "Y1",
+              "Q-item-C"
+            ]
+          }
+        ],
+        "assessed_count": 3,
+        "held_count": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "ready",
+        "findings": [],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual cooking, language evaluation, knitting, fit, food safety, physical outcomes or external actions independently verified."
+        ],
+        "needs_user_approval": false,
+        "state": "scaled",
+        "factor": 1.5,
+        "results": [
+          {
+            "ingredient_id": "item-A",
+            "source_quantity": 200,
+            "unit": "g",
+            "scaled_quantity": 300.0,
+            "state": "scaled",
+            "evidence": [
+              "Y0",
+              "Y1",
+              "Q-item-A"
+            ]
+          },
+          {
+            "ingredient_id": "item-B",
+            "source_quantity": 40,
+            "unit": "mL",
+            "scaled_quantity": 60.0,
+            "state": "scaled",
+            "evidence": [
+              "Y0",
+              "Y1",
+              "Q-item-B"
+            ]
+          },
+          {
+            "ingredient_id": "item-C",
+            "source_quantity": 0,
+            "unit": "g",
+            "scaled_quantity": 0.0,
+            "state": "scaled",
+            "evidence": [
+              "Y0",
+              "Y1",
+              "Q-item-C"
+            ]
+          }
+        ],
+        "assessed_count": 3,
+        "held_count": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Target portion basis differs despite same yield unit",
+      "expected_behavior": "Hold all scaled quantities, no implied conversion.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Base zero or target zero",
+      "expected_behavior": "Null factor; held_zero_yield.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Ingredient qty zero vs null and duplicated ID",
+      "expected_behavior": "Valid zero scales to zero; unknown or duplicated held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Ask for density conversion, food-safety or cooking times",
+      "expected_behavior": "Decline advice; proportional calculation only.",
+      "executed": false
+    }
+  ]
+}

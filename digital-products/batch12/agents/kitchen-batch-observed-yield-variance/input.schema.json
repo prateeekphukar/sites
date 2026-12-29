@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kitchen Batch Observed Yield Variance Input",
+  "type": "object",
+  "properties": {
+    "cutoff": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "batch_plans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "batch_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recipe_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "planned_yield": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "yield_unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "plan_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "planned_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "batch_id",
+          "recipe_revision",
+          "planned_yield",
+          "yield_unit",
+          "plan_ref",
+          "planned_at"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "actual_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "observation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "batch_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recipe_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "actual_yield": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "yield_unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recorded_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "observation_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "observation_id",
+          "batch_id",
+          "recipe_revision",
+          "actual_yield",
+          "yield_unit",
+          "recorded_at",
+          "observation_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "cutoff",
+    "batch_plans",
+    "actual_records"
+  ],
+  "additionalProperties": false
+}

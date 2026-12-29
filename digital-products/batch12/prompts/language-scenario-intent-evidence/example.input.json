@@ -1,0 +1,119 @@
+{
+  "review": {
+    "scenario_id": "SC-A",
+    "revision": "V2",
+    "attempt_id": "AT1",
+    "attempt_start": "2027-06-10T10:00Z",
+    "attempt_end": "2027-06-10T10:10Z",
+    "cutoff": "2027-06-10T10:15Z",
+    "intent_inventory_complete": true,
+    "observation_snapshot_complete": true
+  },
+  "intents": [
+    {
+      "intent_id": "I1",
+      "intent_alias": "ask for direction",
+      "required": true,
+      "scenario_id": "SC-A",
+      "revision": "V2"
+    },
+    {
+      "intent_id": "I2",
+      "intent_alias": "clarify turn",
+      "required": true,
+      "scenario_id": "SC-A",
+      "revision": "V2"
+    },
+    {
+      "intent_id": "I3",
+      "intent_alias": "confirm landmark",
+      "required": true,
+      "scenario_id": "SC-A",
+      "revision": "V2"
+    },
+    {
+      "intent_id": "I4",
+      "intent_alias": "request repetition",
+      "required": true,
+      "scenario_id": "SC-A",
+      "revision": "V2"
+    },
+    {
+      "intent_id": "I5",
+      "intent_alias": "thank partner",
+      "required": false,
+      "scenario_id": "SC-A",
+      "revision": "V2"
+    },
+    {
+      "intent_id": "I6",
+      "intent_alias": "confirm destination",
+      "required": true,
+      "scenario_id": "SC-A",
+      "revision": "V2"
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "O1",
+      "scenario_id": "SC-A",
+      "revision": "V2",
+      "attempt_id": "AT1",
+      "intent_id": "I1",
+      "observed_at": "2027-06-10T10:05Z",
+      "outcome": "verified",
+      "evidence_ref": "EV-O1"
+    },
+    {
+      "observation_id": "O2",
+      "scenario_id": "SC-A",
+      "revision": "V2",
+      "attempt_id": "AT1",
+      "intent_id": "I2",
+      "observed_at": "2027-06-10T10:05Z",
+      "outcome": "attempted",
+      "evidence_ref": "EV-O2"
+    },
+    {
+      "observation_id": "O4",
+      "scenario_id": "SC-A",
+      "revision": "V1",
+      "attempt_id": "AT1",
+      "intent_id": "I4",
+      "observed_at": "2027-06-10T10:05Z",
+      "outcome": "verified",
+      "evidence_ref": "EV-O4"
+    },
+    {
+      "observation_id": "O5",
+      "scenario_id": "SC-A",
+      "revision": "V2",
+      "attempt_id": "AT1",
+      "intent_id": "I5",
+      "observed_at": "2027-06-10T10:05Z",
+      "outcome": "verified",
+      "evidence_ref": "EV-O5"
+    },
+    {
+      "observation_id": "O6a",
+      "scenario_id": "SC-A",
+      "revision": "V2",
+      "attempt_id": "AT1",
+      "intent_id": "I6",
+      "observed_at": "2027-06-10T10:05Z",
+      "outcome": "verified",
+      "evidence_ref": "EV-O6a"
+    },
+    {
+      "observation_id": "O6b",
+      "scenario_id": "SC-A",
+      "revision": "V2",
+      "attempt_id": "AT1",
+      "intent_id": "I6",
+      "observed_at": "2027-06-10T10:05Z",
+      "outcome": "not_yet",
+      "evidence_ref": "EV-O6b"
+    }
+  ],
+  "review_scope": "same-attempt supplied evaluator records"
+}

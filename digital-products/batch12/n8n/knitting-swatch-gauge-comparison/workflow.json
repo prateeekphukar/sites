@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Recorded swatch gauge comparison",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0120000-0000-4000-8000-000000000051",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"targets\": [\n    {\n      \"swatchId\": \"S1\",\n      \"version\": \"V1\",\n      \"unit\": \"cm\",\n      \"stitchRefSpan\": 10,\n      \"rowRefSpan\": 10,\n      \"targetStitches\": 20,\n      \"targetRows\": 28,\n      \"stitchTolerance\": 1,\n      \"rowTolerance\": 1,\n      \"targetRef\": \"REF-S1\"\n    },\n    {\n      \"swatchId\": \"S2\",\n      \"version\": \"V1\",\n      \"unit\": \"cm\",\n      \"stitchRefSpan\": 10,\n      \"rowRefSpan\": 10,\n      \"targetStitches\": 20,\n      \"targetRows\": 28,\n      \"stitchTolerance\": 1,\n      \"rowTolerance\": 1,\n      \"targetRef\": \"REF-S2\"\n    },\n    {\n      \"swatchId\": \"S3\",\n      \"version\": \"V1\",\n      \"unit\": \"cm\",\n      \"stitchRefSpan\": 10,\n      \"rowRefSpan\": 10,\n      \"targetStitches\": 20,\n      \"targetRows\": 28,\n      \"stitchTolerance\": 1,\n      \"rowTolerance\": 1,\n      \"targetRef\": \"REF-S3\"\n    },\n    {\n      \"swatchId\": \"S4\",\n      \"version\": \"V1\",\n      \"unit\": \"cm\",\n      \"stitchRefSpan\": 10,\n      \"rowRefSpan\": 10,\n      \"targetStitches\": 20,\n      \"targetRows\": 28,\n      \"stitchTolerance\": 1,\n      \"rowTolerance\": 1,\n      \"targetRef\": \"REF-S4\"\n    }\n  ],\n  \"swatches\": [\n    {\n      \"swatchId\": \"S1\",\n      \"recordId\": \"OBS-S1\",\n      \"version\": \"V1\",\n      \"unit\": \"cm\",\n      \"stitches\": 10,\n      \"rows\": 14,\n      \"stitchMeasuredSpan\": 5,\n      \"rowMeasuredSpan\": 5,\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"OBSREF-S1\"\n    },\n    {\n      \"swatchId\": \"S2\",\n      \"recordId\": \"OBS-S2\",\n      \"version\": \"V1\",\n      \"unit\": \"cm\",\n      \"stitches\": 11,\n      \"rows\": 13,\n      \"stitchMeasuredSpan\": 5,\n      \"rowMeasuredSpan\": 5,\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"OBSREF-S2\"\n    },\n    {\n      \"swatchId\": \"S3\",\n      \"recordId\": \"OBS-S3\",\n      \"version\": \"V1\",\n      \"unit\": \"in\",\n      \"stitches\": 10,\n      \"rows\": 14,\n      \"stitchMeasuredSpan\": 5,\n      \"rowMeasuredSpan\": 5,\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"OBSREF-S3\"\n    },\n    {\n      \"swatchId\": \"S4\",\n      \"recordId\": \"OBS-S4\",\n      \"version\": \"V1\",\n      \"unit\": \"cm\",\n      \"stitches\": 10,\n      \"rows\": 14,\n      \"stitchMeasuredSpan\": 0,\n      \"rowMeasuredSpan\": 5,\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"OBSREF-S4\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0120000-0000-4000-8000-000000000052",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst targets=list('targets'),swatches=list('swatches'),sk=r=>id(r.swatchId)?r.swatchId:null;\nconst tm=group(targets,sk),sm=group(swatches,sk),ri=group(swatches,r=>id(r.recordId)?r.recordId:null),refs=group(swatches,r=>id(r.evidenceRef)?r.evidenceRef:null),unknown=unlinked([['targets',targets,sk],['swatches',swatches,sk]]);\nconst results=[];\nfor(const swatchId of new Set([...tm.keys(),...sm.keys()])){\n const ts=tm.get(swatchId)||[],ss=sm.get(swatchId)||[],t=ts.length===1?ts[0].r:null,s=ss.length===1?ss[0].r:null,reasons=[];\n if(!t||!id(t.version)||!id(t.unit)||!positive(t.stitchRefSpan)||!positive(t.rowRefSpan)||!positive(t.targetStitches)||!positive(t.targetRows)||!id(t.targetRef)||!amount(t.stitchTolerance)||!amount(t.rowTolerance))reasons.push('invalid_duplicate_or_missing_target');\n if(!s||!id(s.recordId)||dup(ri,s.recordId)||!id(s.evidenceRef)||dup(refs,s.evidenceRef)||!integer(s.stitches)||!integer(s.rows)||!positive(s.stitchMeasuredSpan)||!positive(s.rowMeasuredSpan)||!t||s.version!==t.version||s.unit!==t.unit||stamp(s.observedAt)===null||stamp(s.observedAt)>cutoff)reasons.push('invalid_duplicate_or_incompatible_observation');\n let normalizedStitches=null,normalizedRows=null,stitchDeviation=null,rowDeviation=null,route='held';\n if(!reasons.length){\n  normalizedStitches=rounded(s.stitches*t.stitchRefSpan/s.stitchMeasuredSpan);normalizedRows=rounded(s.rows*t.rowRefSpan/s.rowMeasuredSpan);\n  if(normalizedStitches===null||normalizedRows===null||(s.stitches>0&&normalizedStitches===0)||(s.rows>0&&normalizedRows===0))reasons.push('normalized_precision_out_of_range');\n  else {stitchDeviation=rounded(normalizedStitches-t.targetStitches);rowDeviation=rounded(normalizedRows-t.targetRows);if(stitchDeviation===null||rowDeviation===null)reasons.push('deviation_precision_out_of_range');else route=Math.abs(stitchDeviation)<=t.stitchTolerance&&Math.abs(rowDeviation)<=t.rowTolerance?'recorded_within_tolerances':'recorded_deviation';}\n }\n if(reasons.length){normalizedStitches=normalizedRows=stitchDeviation=rowDeviation=null;}\n results.push({swatchId,unit:t&&id(t.unit)?t.unit:null,normalizedStitches,normalizedRows,signedStitchDeviation:stitchDeviation,signedRowDeviation:rowDeviation,route,reasons});\n}\nreturn out({cutoff:utc(cutoff),results,unknown,totals:tally(results),reviewRequired:unknown.length>0||results.some(r=>r.route!=='recorded_within_tolerances'),fitOrNeedleAdvice:false});\n"
+      },
+      "id": "b0120000-0000-4000-8000-000000000053",
+      "name": "Review Recorded swatch gauge comparison",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Recorded swatch gauge comparison",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0121000-0000-4000-8000-000000000005",
+  "tags": []
+}

@@ -1,0 +1,66 @@
+{
+  "attempts": {
+    "A1": {
+      "assessment_coverage": "1.000000",
+      "demonstrated_count": 2,
+      "demonstrated_fraction_of_required": "0.666667",
+      "intents": [
+        {
+          "intent_id": "I1",
+          "status": "demonstrated_recorded"
+        },
+        {
+          "intent_id": "I2",
+          "status": "not_demonstrated_recorded"
+        },
+        {
+          "intent_id": "I3",
+          "status": "demonstrated_recorded"
+        }
+      ],
+      "required_count": 3,
+      "status": "all_required_assessed",
+      "verified_assessed_count": 3
+    },
+    "A2": {
+      "assessment_coverage": "0.333333",
+      "demonstrated_count": 1,
+      "demonstrated_fraction_of_required": "0.333333",
+      "intents": [
+        {
+          "intent_id": "I1",
+          "status": "demonstrated_recorded"
+        },
+        {
+          "intent_id": "I2",
+          "status": "hold_wrong_version"
+        },
+        {
+          "intent_id": "I3",
+          "status": "missing_evaluation"
+        },
+        {
+          "intent_id": "I4",
+          "status": "unexpected_intent"
+        }
+      ],
+      "required_count": 3,
+      "status": "review_incomplete",
+      "verified_assessed_count": 1
+    },
+    "A3": {
+      "assessment_coverage": null,
+      "demonstrated_count": null,
+      "demonstrated_fraction_of_required": null,
+      "intents": [],
+      "required_count": null,
+      "status": "hold_no_requirements",
+      "verified_assessed_count": null
+    }
+  },
+  "counts": {
+    "all_required_assessed": 1,
+    "hold_no_requirements": 1,
+    "review_incomplete": 1
+  }
+}

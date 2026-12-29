@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Language Scenario Intent Evidence Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "evidence",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "intent_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "fulfilled_recorded",
+              "not_fulfilled_recorded",
+              "unassessed",
+              "missing_evidence",
+              "held_duplicate",
+              "held_wrong_scope",
+              "held_missing_reference",
+              "unexpected_intent"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "intent_id",
+          "state",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required_distinct_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "verified_assessed_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fulfilled_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "assessment_coverage_percent": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "fulfillment_of_assessed_percent": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "findings",
+    "limitations",
+    "needs_user_approval",
+    "results",
+    "required_distinct_count",
+    "verified_assessed_count",
+    "fulfilled_count",
+    "assessment_coverage_percent",
+    "fulfillment_of_assessed_percent"
+  ],
+  "additionalProperties": false
+}

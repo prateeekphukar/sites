@@ -1,0 +1,78 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "line_id": "L1",
+      "ingredient_alias": "ING-A",
+      "original_qty": 120,
+      "scaled_qty": 180,
+      "unit": "g",
+      "status": "scaled_recorded",
+      "refs": [
+        "REF-L1-0"
+      ],
+      "reason": "120 × 1.5=180"
+    },
+    {
+      "line_id": "L2",
+      "ingredient_alias": "ING-B",
+      "original_qty": 0.335,
+      "scaled_qty": 0.5,
+      "unit": "mL",
+      "status": "scaled_recorded",
+      "refs": [
+        "REF-L2-1"
+      ],
+      "reason": "0.5025 rounded half-up to 0.50"
+    },
+    {
+      "line_id": "L3",
+      "ingredient_alias": "ING-C",
+      "original_qty": 0,
+      "scaled_qty": 0,
+      "unit": "g",
+      "status": "scaled_recorded",
+      "refs": [
+        "REF-L3-2"
+      ],
+      "reason": "Explicit zero preserved"
+    },
+    {
+      "line_id": "L4",
+      "ingredient_alias": "ING-D",
+      "original_qty": null,
+      "scaled_qty": null,
+      "unit": "g",
+      "status": "hold",
+      "refs": [
+        "REF-L4-3"
+      ],
+      "reason": "Missing quantity"
+    },
+    {
+      "line_id": "L5",
+      "ingredient_alias": "ING-E",
+      "original_qty": null,
+      "scaled_qty": null,
+      "unit": "piece",
+      "status": "hold",
+      "refs": [
+        "REF-L5-4",
+        "REF-L5-5"
+      ],
+      "reason": "Same line ID with conflicting quantity"
+    }
+  ],
+  "metrics": {
+    "distinct_lines": 5,
+    "scaled_lines": 3,
+    "held_lines": 2,
+    "scale_factor": 1.5,
+    "review_status": "hold"
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Proportional arithmetic only; no actual cooking or food quality/safety conclusions."
+  ],
+  "external_action_taken": false
+}

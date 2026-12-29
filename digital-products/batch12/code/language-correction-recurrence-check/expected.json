@@ -1,0 +1,108 @@
+{
+  "cutoff": "2027-02-03T12:00:00.000Z",
+  "rows": [
+    {
+      "correctionId": "A",
+      "learnerId": "L",
+      "errorKey": "K",
+      "status": "evaluations-recorded",
+      "contexts": [
+        {
+          "contextId": "NEW1",
+          "status": "recurrence",
+          "reasons": []
+        },
+        {
+          "contextId": "NEW2",
+          "status": "corrected",
+          "reasons": []
+        }
+      ],
+      "contextCount": 2,
+      "assessedCount": 2,
+      "recurrenceCount": 1,
+      "recurrenceAmongAssessedPercent": 50,
+      "reasons": []
+    },
+    {
+      "correctionId": "B",
+      "learnerId": "L",
+      "errorKey": "K",
+      "status": "hold",
+      "contexts": [
+        {
+          "contextId": "BASE-B",
+          "status": "hold",
+          "reasons": [
+            "replayed-baseline-context"
+          ]
+        },
+        {
+          "contextId": "PRIOR",
+          "status": "hold",
+          "reasons": [
+            "not-later-than-baseline"
+          ]
+        },
+        {
+          "contextId": "CONFLICT",
+          "status": "hold",
+          "reasons": [
+            "ambiguous-context-evaluation"
+          ]
+        }
+      ],
+      "contextCount": 3,
+      "assessedCount": 0,
+      "recurrenceCount": 0,
+      "recurrenceAmongAssessedPercent": null,
+      "reasons": [
+        "context-evaluation-held"
+      ]
+    },
+    {
+      "correctionId": "C",
+      "learnerId": "L",
+      "errorKey": "K",
+      "status": "hold",
+      "contexts": [
+        {
+          "contextId": "NEW",
+          "status": "hold",
+          "reasons": [
+            "baseline-held"
+          ]
+        }
+      ],
+      "contextCount": 1,
+      "assessedCount": 0,
+      "recurrenceCount": 0,
+      "recurrenceAmongAssessedPercent": null,
+      "reasons": [
+        "baseline-not-uniquely-verified",
+        "context-evaluation-held"
+      ]
+    },
+    {
+      "correctionId": "D",
+      "learnerId": "L",
+      "errorKey": "K",
+      "status": "hold",
+      "contexts": [],
+      "contextCount": 0,
+      "assessedCount": 0,
+      "recurrenceCount": 0,
+      "recurrenceAmongAssessedPercent": null,
+      "reasons": [
+        "no-cutoff-evaluation"
+      ]
+    }
+  ],
+  "futureEvaluationIds": [
+    "E3"
+  ],
+  "unmatchedEvaluationIds": [
+    "E9"
+  ],
+  "notice": "Supplied evaluator labels for distinct later contexts only; no automatic correction, proficiency or learning assessment claim."
+}

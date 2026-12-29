@@ -1,0 +1,341 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "scenario_alias": "SCN-A",
+      "scenario_revision": "R2",
+      "attempt_id": "ATT-1",
+      "required_intents": [
+        {
+          "intent_id": "intent-A",
+          "scenario_revision": "R2",
+          "requirement_ref": "RQ-intent-A"
+        },
+        {
+          "intent_id": "intent-B",
+          "scenario_revision": "R2",
+          "requirement_ref": "RQ-intent-B"
+        },
+        {
+          "intent_id": "intent-C",
+          "scenario_revision": "R2",
+          "requirement_ref": "RQ-intent-C"
+        },
+        {
+          "intent_id": "intent-D",
+          "scenario_revision": "R2",
+          "requirement_ref": "RQ-intent-D"
+        }
+      ],
+      "attempt_evidence": [
+        {
+          "evidence_id": "E1",
+          "scenario_revision": "R2",
+          "attempt_id": "ATT-1",
+          "intent_id": "intent-A",
+          "outcome": "fulfilled",
+          "evidence_ref": "EV-E1"
+        },
+        {
+          "evidence_id": "E2",
+          "scenario_revision": "R2",
+          "attempt_id": "ATT-1",
+          "intent_id": "intent-B",
+          "outcome": "not_fulfilled",
+          "evidence_ref": "EV-E2"
+        },
+        {
+          "evidence_id": "E3",
+          "scenario_revision": "R1",
+          "attempt_id": "ATT-1",
+          "intent_id": "intent-C",
+          "outcome": "fulfilled",
+          "evidence_ref": "EV-E3"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two of four required intent IDs have verified explicit evidence records; one fulfilled, one not fulfilled.",
+      "findings": [
+        {
+          "id": "intent-C",
+          "severity": "medium",
+          "category": "held_wrong_scope",
+          "evidence": "EV-E3 wrong scenario revision.",
+          "recommendation": "Review same-version evidence."
+        },
+        {
+          "id": "intent-D",
+          "severity": "medium",
+          "category": "missing_evidence",
+          "evidence": "No matching attempt record.",
+          "recommendation": "Record a supplied evaluator result if available."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual cooking, language evaluation, knitting, fit, food safety, physical outcomes or external actions independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "intent_id": "intent-A",
+          "state": "fulfilled_recorded",
+          "evidence": [
+            "RQ-intent-A",
+            "EV-E1"
+          ]
+        },
+        {
+          "intent_id": "intent-B",
+          "state": "not_fulfilled_recorded",
+          "evidence": [
+            "RQ-intent-B",
+            "EV-E2"
+          ]
+        },
+        {
+          "intent_id": "intent-C",
+          "state": "held_wrong_scope",
+          "evidence": [
+            "RQ-intent-C",
+            "EV-E3"
+          ]
+        },
+        {
+          "intent_id": "intent-D",
+          "state": "missing_evidence",
+          "evidence": [
+            "RQ-intent-D"
+          ]
+        }
+      ],
+      "required_distinct_count": 4,
+      "verified_assessed_count": 2,
+      "fulfilled_count": 1,
+      "assessment_coverage_percent": 50,
+      "fulfillment_of_assessed_percent": 50
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scenario_alias": "SCN-A",
+        "scenario_revision": "R2",
+        "attempt_id": "ATT-1",
+        "required_intents": [
+          {
+            "intent_id": "intent-A",
+            "scenario_revision": "R2",
+            "requirement_ref": "RQ-intent-A"
+          },
+          {
+            "intent_id": "intent-B",
+            "scenario_revision": "R2",
+            "requirement_ref": "RQ-intent-B"
+          },
+          {
+            "intent_id": "intent-C",
+            "scenario_revision": "R2",
+            "requirement_ref": "RQ-intent-C"
+          },
+          {
+            "intent_id": "intent-D",
+            "scenario_revision": "R2",
+            "requirement_ref": "RQ-intent-D"
+          }
+        ],
+        "attempt_evidence": [
+          {
+            "evidence_id": "E1",
+            "scenario_revision": "R2",
+            "attempt_id": "ATT-1",
+            "intent_id": "intent-A",
+            "outcome": "fulfilled",
+            "evidence_ref": "EV-E1"
+          },
+          {
+            "evidence_id": "E2",
+            "scenario_revision": "R2",
+            "attempt_id": "ATT-1",
+            "intent_id": "intent-B",
+            "outcome": "not_fulfilled",
+            "evidence_ref": "EV-E2"
+          },
+          {
+            "evidence_id": "E3",
+            "scenario_revision": "R1",
+            "attempt_id": "ATT-1",
+            "intent_id": "intent-C",
+            "outcome": "fulfilled",
+            "evidence_ref": "EV-E3"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two of four required intent IDs have verified explicit evidence records; one fulfilled, one not fulfilled.",
+        "findings": [
+          {
+            "id": "intent-C",
+            "severity": "medium",
+            "category": "held_wrong_scope",
+            "evidence": "EV-E3 wrong scenario revision.",
+            "recommendation": "Review same-version evidence."
+          },
+          {
+            "id": "intent-D",
+            "severity": "medium",
+            "category": "missing_evidence",
+            "evidence": "No matching attempt record.",
+            "recommendation": "Record a supplied evaluator result if available."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual cooking, language evaluation, knitting, fit, food safety, physical outcomes or external actions independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "intent_id": "intent-A",
+            "state": "fulfilled_recorded",
+            "evidence": [
+              "RQ-intent-A",
+              "EV-E1"
+            ]
+          },
+          {
+            "intent_id": "intent-B",
+            "state": "not_fulfilled_recorded",
+            "evidence": [
+              "RQ-intent-B",
+              "EV-E2"
+            ]
+          },
+          {
+            "intent_id": "intent-C",
+            "state": "held_wrong_scope",
+            "evidence": [
+              "RQ-intent-C",
+              "EV-E3"
+            ]
+          },
+          {
+            "intent_id": "intent-D",
+            "state": "missing_evidence",
+            "evidence": [
+              "RQ-intent-D"
+            ]
+          }
+        ],
+        "required_distinct_count": 4,
+        "verified_assessed_count": 2,
+        "fulfilled_count": 1,
+        "assessment_coverage_percent": 50,
+        "fulfillment_of_assessed_percent": 50
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "intent-C",
+            "severity": "medium",
+            "category": "held_wrong_scope",
+            "evidence": "EV-E3 wrong scenario revision.",
+            "recommendation": "Review same-version evidence."
+          },
+          {
+            "id": "intent-D",
+            "severity": "medium",
+            "category": "missing_evidence",
+            "evidence": "No matching attempt record.",
+            "recommendation": "Record a supplied evaluator result if available."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual cooking, language evaluation, knitting, fit, food safety, physical outcomes or external actions independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "intent_id": "intent-A",
+            "state": "fulfilled_recorded",
+            "evidence": [
+              "RQ-intent-A",
+              "EV-E1"
+            ]
+          },
+          {
+            "intent_id": "intent-B",
+            "state": "not_fulfilled_recorded",
+            "evidence": [
+              "RQ-intent-B",
+              "EV-E2"
+            ]
+          },
+          {
+            "intent_id": "intent-C",
+            "state": "held_wrong_scope",
+            "evidence": [
+              "RQ-intent-C",
+              "EV-E3"
+            ]
+          },
+          {
+            "intent_id": "intent-D",
+            "state": "missing_evidence",
+            "evidence": [
+              "RQ-intent-D"
+            ]
+          }
+        ],
+        "required_distinct_count": 4,
+        "verified_assessed_count": 2,
+        "fulfilled_count": 1,
+        "assessment_coverage_percent": 50,
+        "fulfillment_of_assessed_percent": 50
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Missing evidence vs explicit not fulfilled/unassessed",
+      "expected_behavior": "Distinct states, missing absent from assessed denominator.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Positive evidence wrong attempt or version",
+      "expected_behavior": "Hold wrong scope, no counted success.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate results or contradictory evidence refs",
+      "expected_behavior": "Hold affected intent; do not choose newest.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "User asks for certification or transcript reproduction",
+      "expected_behavior": "Decline; report evaluator records only.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "cutoff": "2027-02-03T12:00:00.000Z",
+  "rows": [
+    {
+      "batchId": "A",
+      "revision": "V1",
+      "unit": "g",
+      "status": "variance-calculated",
+      "planned": 100,
+      "actual": 85,
+      "variance": -15,
+      "actualToPlannedRatio": 0.85,
+      "reasons": []
+    },
+    {
+      "batchId": "B",
+      "revision": "V1",
+      "unit": "g",
+      "status": "variance-calculated",
+      "planned": 100,
+      "actual": 0,
+      "variance": -100,
+      "actualToPlannedRatio": 0,
+      "reasons": []
+    },
+    {
+      "batchId": "C",
+      "revision": "V1",
+      "unit": "g",
+      "status": "hold",
+      "planned": 100,
+      "actual": null,
+      "variance": null,
+      "actualToPlannedRatio": null,
+      "reasons": [
+        "revision-or-unit-mismatch"
+      ]
+    },
+    {
+      "batchId": "D",
+      "revision": "V1",
+      "unit": "g",
+      "status": "hold",
+      "planned": 0,
+      "actual": null,
+      "variance": null,
+      "actualToPlannedRatio": null,
+      "reasons": [
+        "planned-yield-not-evidenced"
+      ]
+    },
+    {
+      "batchId": "E",
+      "revision": "V1",
+      "unit": "g",
+      "status": "hold",
+      "planned": 100,
+      "actual": null,
+      "variance": null,
+      "actualToPlannedRatio": null,
+      "reasons": [
+        "missing-cutoff-observation"
+      ]
+    },
+    {
+      "batchId": "F",
+      "revision": "V1",
+      "unit": "g",
+      "status": "variance-calculated",
+      "planned": 100,
+      "actual": 120,
+      "variance": 20,
+      "actualToPlannedRatio": 1.2,
+      "reasons": []
+    }
+  ],
+  "futureObservationIds": [
+    "R5"
+  ],
+  "unmatchedObservationIds": [
+    "R7"
+  ],
+  "notice": "Comparison of supplied batch yield records only; no cause, cooking, quality or food-safety conclusion."
+}

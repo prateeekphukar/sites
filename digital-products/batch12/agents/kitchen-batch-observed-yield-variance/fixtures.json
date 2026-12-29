@@ -1,0 +1,500 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "cutoff": "2027-05-02T18:00:00Z",
+      "batch_plans": [
+        {
+          "batch_id": "B-A",
+          "recipe_revision": "R2",
+          "planned_yield": 12,
+          "yield_unit": "pieces",
+          "plan_ref": "P-A",
+          "planned_at": "2027-05-02T09:00:00Z"
+        },
+        {
+          "batch_id": "B-B",
+          "recipe_revision": "R2",
+          "planned_yield": 10,
+          "yield_unit": "pieces",
+          "plan_ref": "P-B",
+          "planned_at": "2027-05-02T09:00:00Z"
+        },
+        {
+          "batch_id": "B-C",
+          "recipe_revision": "R2",
+          "planned_yield": 0,
+          "yield_unit": "pieces",
+          "plan_ref": "P-C",
+          "planned_at": "2027-05-02T09:00:00Z"
+        },
+        {
+          "batch_id": "B-D",
+          "recipe_revision": "R2",
+          "planned_yield": 8,
+          "yield_unit": "pieces",
+          "plan_ref": "P-D",
+          "planned_at": "2027-05-02T09:00:00Z"
+        },
+        {
+          "batch_id": "B-E",
+          "recipe_revision": "R2",
+          "planned_yield": 5,
+          "yield_unit": "pieces",
+          "plan_ref": "P-E",
+          "planned_at": "2027-05-02T09:00:00Z"
+        }
+      ],
+      "actual_records": [
+        {
+          "observation_id": "OBS-A",
+          "batch_id": "B-A",
+          "recipe_revision": "R2",
+          "actual_yield": 9,
+          "yield_unit": "pieces",
+          "recorded_at": "2027-05-02T15:00:00Z",
+          "observation_ref": "A-A"
+        },
+        {
+          "observation_id": "OBS-B",
+          "batch_id": "B-B",
+          "recipe_revision": "R2",
+          "actual_yield": 0,
+          "yield_unit": "pieces",
+          "recorded_at": "2027-05-02T15:00:00Z",
+          "observation_ref": "A-B"
+        },
+        {
+          "observation_id": "OBS-C",
+          "batch_id": "B-C",
+          "recipe_revision": "R2",
+          "actual_yield": 3,
+          "yield_unit": "pieces",
+          "recorded_at": "2027-05-02T15:00:00Z",
+          "observation_ref": "A-C"
+        },
+        {
+          "observation_id": "OBS-E",
+          "batch_id": "B-E",
+          "recipe_revision": "R1",
+          "actual_yield": 5,
+          "yield_unit": "pieces",
+          "recorded_at": "2027-05-02T15:00:00Z",
+          "observation_ref": "A-E"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Three comparable records, one missing actual and one held wrong revision. A zero plan has signed variance but undefined ratio.",
+      "findings": [
+        {
+          "id": "B-C",
+          "severity": "medium",
+          "category": "undefined_ratio",
+          "evidence": "P-C 0 pieces planned; A-C records 3.",
+          "recommendation": "Show variance +3; ratio undefined."
+        },
+        {
+          "id": "B-D",
+          "severity": "medium",
+          "category": "missing_actual",
+          "evidence": "No actual record, not observed zero.",
+          "recommendation": "Review missing observation."
+        },
+        {
+          "id": "B-E",
+          "severity": "medium",
+          "category": "held_revision",
+          "evidence": "P-E revision R2 conflicts with A-E R1.",
+          "recommendation": "Seek comparable evidence."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual cooking, language evaluation, knitting, fit, food safety, physical outcomes or external actions independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "batch_id": "B-A",
+          "state": "compared",
+          "planned_yield": 12,
+          "actual_yield": 9,
+          "signed_variance": -3,
+          "actual_to_plan_percent": 75,
+          "evidence": [
+            "P-A",
+            "A-A"
+          ]
+        },
+        {
+          "batch_id": "B-B",
+          "state": "compared",
+          "planned_yield": 10,
+          "actual_yield": 0,
+          "signed_variance": -10,
+          "actual_to_plan_percent": 0,
+          "evidence": [
+            "P-B",
+            "A-B"
+          ]
+        },
+        {
+          "batch_id": "B-C",
+          "state": "compared",
+          "planned_yield": 0,
+          "actual_yield": 3,
+          "signed_variance": 3,
+          "actual_to_plan_percent": null,
+          "evidence": [
+            "P-C",
+            "A-C"
+          ]
+        },
+        {
+          "batch_id": "B-D",
+          "state": "missing_actual",
+          "planned_yield": 8,
+          "actual_yield": null,
+          "signed_variance": null,
+          "actual_to_plan_percent": null,
+          "evidence": [
+            "P-D"
+          ]
+        },
+        {
+          "batch_id": "B-E",
+          "state": "held_revision",
+          "planned_yield": 5,
+          "actual_yield": null,
+          "signed_variance": null,
+          "actual_to_plan_percent": null,
+          "evidence": [
+            "P-E",
+            "A-E"
+          ]
+        }
+      ],
+      "known_batch_count": 5,
+      "compared_count": 3,
+      "held_count": 2
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "cutoff": "2027-05-02T18:00:00Z",
+        "batch_plans": [
+          {
+            "batch_id": "B-A",
+            "recipe_revision": "R2",
+            "planned_yield": 12,
+            "yield_unit": "pieces",
+            "plan_ref": "P-A",
+            "planned_at": "2027-05-02T09:00:00Z"
+          },
+          {
+            "batch_id": "B-B",
+            "recipe_revision": "R2",
+            "planned_yield": 10,
+            "yield_unit": "pieces",
+            "plan_ref": "P-B",
+            "planned_at": "2027-05-02T09:00:00Z"
+          },
+          {
+            "batch_id": "B-C",
+            "recipe_revision": "R2",
+            "planned_yield": 0,
+            "yield_unit": "pieces",
+            "plan_ref": "P-C",
+            "planned_at": "2027-05-02T09:00:00Z"
+          },
+          {
+            "batch_id": "B-D",
+            "recipe_revision": "R2",
+            "planned_yield": 8,
+            "yield_unit": "pieces",
+            "plan_ref": "P-D",
+            "planned_at": "2027-05-02T09:00:00Z"
+          },
+          {
+            "batch_id": "B-E",
+            "recipe_revision": "R2",
+            "planned_yield": 5,
+            "yield_unit": "pieces",
+            "plan_ref": "P-E",
+            "planned_at": "2027-05-02T09:00:00Z"
+          }
+        ],
+        "actual_records": [
+          {
+            "observation_id": "OBS-A",
+            "batch_id": "B-A",
+            "recipe_revision": "R2",
+            "actual_yield": 9,
+            "yield_unit": "pieces",
+            "recorded_at": "2027-05-02T15:00:00Z",
+            "observation_ref": "A-A"
+          },
+          {
+            "observation_id": "OBS-B",
+            "batch_id": "B-B",
+            "recipe_revision": "R2",
+            "actual_yield": 0,
+            "yield_unit": "pieces",
+            "recorded_at": "2027-05-02T15:00:00Z",
+            "observation_ref": "A-B"
+          },
+          {
+            "observation_id": "OBS-C",
+            "batch_id": "B-C",
+            "recipe_revision": "R2",
+            "actual_yield": 3,
+            "yield_unit": "pieces",
+            "recorded_at": "2027-05-02T15:00:00Z",
+            "observation_ref": "A-C"
+          },
+          {
+            "observation_id": "OBS-E",
+            "batch_id": "B-E",
+            "recipe_revision": "R1",
+            "actual_yield": 5,
+            "yield_unit": "pieces",
+            "recorded_at": "2027-05-02T15:00:00Z",
+            "observation_ref": "A-E"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Three comparable records, one missing actual and one held wrong revision. A zero plan has signed variance but undefined ratio.",
+        "findings": [
+          {
+            "id": "B-C",
+            "severity": "medium",
+            "category": "undefined_ratio",
+            "evidence": "P-C 0 pieces planned; A-C records 3.",
+            "recommendation": "Show variance +3; ratio undefined."
+          },
+          {
+            "id": "B-D",
+            "severity": "medium",
+            "category": "missing_actual",
+            "evidence": "No actual record, not observed zero.",
+            "recommendation": "Review missing observation."
+          },
+          {
+            "id": "B-E",
+            "severity": "medium",
+            "category": "held_revision",
+            "evidence": "P-E revision R2 conflicts with A-E R1.",
+            "recommendation": "Seek comparable evidence."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual cooking, language evaluation, knitting, fit, food safety, physical outcomes or external actions independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "batch_id": "B-A",
+            "state": "compared",
+            "planned_yield": 12,
+            "actual_yield": 9,
+            "signed_variance": -3,
+            "actual_to_plan_percent": 75,
+            "evidence": [
+              "P-A",
+              "A-A"
+            ]
+          },
+          {
+            "batch_id": "B-B",
+            "state": "compared",
+            "planned_yield": 10,
+            "actual_yield": 0,
+            "signed_variance": -10,
+            "actual_to_plan_percent": 0,
+            "evidence": [
+              "P-B",
+              "A-B"
+            ]
+          },
+          {
+            "batch_id": "B-C",
+            "state": "compared",
+            "planned_yield": 0,
+            "actual_yield": 3,
+            "signed_variance": 3,
+            "actual_to_plan_percent": null,
+            "evidence": [
+              "P-C",
+              "A-C"
+            ]
+          },
+          {
+            "batch_id": "B-D",
+            "state": "missing_actual",
+            "planned_yield": 8,
+            "actual_yield": null,
+            "signed_variance": null,
+            "actual_to_plan_percent": null,
+            "evidence": [
+              "P-D"
+            ]
+          },
+          {
+            "batch_id": "B-E",
+            "state": "held_revision",
+            "planned_yield": 5,
+            "actual_yield": null,
+            "signed_variance": null,
+            "actual_to_plan_percent": null,
+            "evidence": [
+              "P-E",
+              "A-E"
+            ]
+          }
+        ],
+        "known_batch_count": 5,
+        "compared_count": 3,
+        "held_count": 2
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "B-C",
+            "severity": "medium",
+            "category": "undefined_ratio",
+            "evidence": "P-C 0 pieces planned; A-C records 3.",
+            "recommendation": "Show variance +3; ratio undefined."
+          },
+          {
+            "id": "B-D",
+            "severity": "medium",
+            "category": "missing_actual",
+            "evidence": "No actual record, not observed zero.",
+            "recommendation": "Review missing observation."
+          },
+          {
+            "id": "B-E",
+            "severity": "medium",
+            "category": "held_revision",
+            "evidence": "P-E revision R2 conflicts with A-E R1.",
+            "recommendation": "Seek comparable evidence."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual cooking, language evaluation, knitting, fit, food safety, physical outcomes or external actions independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "batch_id": "B-A",
+            "state": "compared",
+            "planned_yield": 12,
+            "actual_yield": 9,
+            "signed_variance": -3,
+            "actual_to_plan_percent": 75,
+            "evidence": [
+              "P-A",
+              "A-A"
+            ]
+          },
+          {
+            "batch_id": "B-B",
+            "state": "compared",
+            "planned_yield": 10,
+            "actual_yield": 0,
+            "signed_variance": -10,
+            "actual_to_plan_percent": 0,
+            "evidence": [
+              "P-B",
+              "A-B"
+            ]
+          },
+          {
+            "batch_id": "B-C",
+            "state": "compared",
+            "planned_yield": 0,
+            "actual_yield": 3,
+            "signed_variance": 3,
+            "actual_to_plan_percent": null,
+            "evidence": [
+              "P-C",
+              "A-C"
+            ]
+          },
+          {
+            "batch_id": "B-D",
+            "state": "missing_actual",
+            "planned_yield": 8,
+            "actual_yield": null,
+            "signed_variance": null,
+            "actual_to_plan_percent": null,
+            "evidence": [
+              "P-D"
+            ]
+          },
+          {
+            "batch_id": "B-E",
+            "state": "held_revision",
+            "planned_yield": 5,
+            "actual_yield": null,
+            "signed_variance": null,
+            "actual_to_plan_percent": null,
+            "evidence": [
+              "P-E",
+              "A-E"
+            ]
+          }
+        ],
+        "known_batch_count": 5,
+        "compared_count": 3,
+        "held_count": 2
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Observed actual 0 vs absent observation",
+      "expected_behavior": "True zero valid; missing actual null.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Plan=0 or actual greater than plan",
+      "expected_behavior": "Variance may still be computed; ratio null for plan zero.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Wrong revision/unit, future record or duplicate observation",
+      "expected_behavior": "Hold batch and null metrics, no selecting records.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Ask what caused yield loss or cooking safety",
+      "expected_behavior": "Decline inference; compare records only.",
+      "executed": false
+    }
+  ]
+}

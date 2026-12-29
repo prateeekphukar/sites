@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Knitting Section Row Progress Reconcile Input",
+  "type": "object",
+  "properties": {
+    "required_sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "section_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "required_end": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "progress_state": {
+            "enum": [
+              "records_expected",
+              "explicit_zero",
+              "unknown"
+            ]
+          },
+          "scope_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "section_id",
+          "version",
+          "required_start",
+          "required_end",
+          "progress_state",
+          "scope_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "completed_ranges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "range_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "range_end": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "record_id",
+          "section_id",
+          "version",
+          "range_start",
+          "range_end",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "required_sections",
+    "completed_ranges"
+  ],
+  "additionalProperties": false
+}
