@@ -1,0 +1,33 @@
+from pathlib import Path
+import openpyxl as x,hashlib,json,zipfile
+from xml.etree import ElementTree as ET
+P=Path(__file__).resolve().parents[1];B=P/'buyer';SRC=P.parent.parent/'batch25'/'sheets'
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+ns={'c':'http://schemas.openxmlformats.org/drawingml/2006/chart'};summary=[]
+for e in sorted((B/'02-worked-examples').glob('*.xlsx')):
+    b=B/'01-blank-workbooks'/e.name;assert sha(e)==sha(SRC/e.name)
+    ef=x.load_workbook(e,data_only=False);bf=x.load_workbook(b,data_only=False);bc=x.load_workbook(b,data_only=True)
+    assert ef.sheetnames==bf.sheetnames==['Start Here','Tracker','Dashboard']
+    formula_count=0
+    for sheet in ('Start Here','Tracker','Dashboard'):
+        es=ef[sheet];bs=bf[sheet];cs=bc[sheet]
+        assert es.max_row==bs.max_row and es.max_column==bs.max_column
+        assert es.freeze_panes==bs.freeze_panes and len(es.data_validations.dataValidation)==len(bs.data_validations.dataValidation) and len(es.conditional_formatting)==len(bs.conditional_formatting) and len(es._charts)==len(bs._charts)
+        for row in es:
+            for cell in row:
+                other=bs[cell.coordinate];v=cs[cell.coordinate].value
+                if cell.data_type=='f':
+                    assert other.value==cell.value,(e.name,sheet,cell.coordinate)
+                    if sheet=='Tracker':assert v in (None,''),(e.name,cell.coordinate,v)
+                    else:assert v==0,(e.name,cell.coordinate,v)
+                    formula_count+=1
+                elif sheet=='Tracker' and cell.row>=6:assert other.value is None,(e.name,cell.coordinate)
+                else:assert other.value==cell.value,(e.name,sheet,cell.coordinate)
+    assert bf['Tracker'].max_row==205
+    with zipfile.ZipFile(b) as z:
+        assert z.testzip() is None
+        chart=ET.fromstring(z.read('xl/charts/chart1.xml'));points=[n.text for n in chart.findall('.//c:val/c:numRef/c:numCache/c:pt/c:v',ns)]
+        assert points and all(float(v)==0 for v in points),(e.name,points)
+    summary.append({'name':e.name,'source_batch':'batch25','example_sha256':sha(e),'blank_sha256':sha(b),'identical_formula_cells':formula_count,'blank_cache_cells_checked':formula_count,'chart_numeric_cache_points':len(points),'chart_cache':'zero known-key counts','prepared_rows':200})
+report={'workbook_pairs':summary,'total_formula_comparisons':sum(r['identical_formula_cells'] for r in summary),'blank_edition_native':'not tested; local formula-text, empty input, zero/blank cache, chart, validation and structure checks only','original_example_native':'Selected exact B25 examples 6 restored scenarios; native KPI/selected formula ranges verified, no full native cells count for these two. See historical source evidence.'}
+(P/'qa/WORKBOOK-VERIFICATION.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
