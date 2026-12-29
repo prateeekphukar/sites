@@ -1,0 +1,282 @@
+{
+  "test": "Independent Python record arithmetic and status checks against exact original synthetic cached rows; no new engine claim",
+  "sample_rows": 28,
+  "comparable_rows": 13,
+  "held_blank_rows": 15,
+  "numeric_or_blank_cells": 168,
+  "rows": [
+    {
+      "file": "repair-accessory-custody-partition-audit.xlsx",
+      "row": 6,
+      "status": "Custody partition recorded",
+      "independent_expected": [
+        1,
+        0,
+        3,
+        0,
+        0,
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "file": "repair-accessory-custody-partition-audit.xlsx",
+      "row": 7,
+      "status": "Held per-accessory excess",
+      "independent_expected": [
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "file": "repair-accessory-custody-partition-audit.xlsx",
+      "row": 8,
+      "status": "Custody partition recorded",
+      "independent_expected": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "repair-accessory-custody-partition-audit.xlsx",
+      "row": 9,
+      "status": "Held missing record ID",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "repair-accessory-custody-partition-audit.xlsx",
+      "row": 10,
+      "status": "Held invalid retained state/count",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "repair-accessory-custody-partition-audit.xlsx",
+      "row": 11,
+      "status": "Held duplicate accessory alias",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "repair-accessory-custody-partition-audit.xlsx",
+      "row": 12,
+      "status": "Held wildcard identifier",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "repair-two-receipt-hold-release-closure.xlsx",
+      "row": 6,
+      "status": "Receipt closure recorded",
+      "independent_expected": [
+        14,
+        4,
+        9,
+        3,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "file": "repair-two-receipt-hold-release-closure.xlsx",
+      "row": 7,
+      "status": "Held release exceeds own hold",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "repair-two-receipt-hold-release-closure.xlsx",
+      "row": 8,
+      "status": "Receipt closure recorded",
+      "independent_expected": [
+        14,
+        6,
+        6,
+        6,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "file": "repair-two-receipt-hold-release-closure.xlsx",
+      "row": 9,
+      "status": "Receipt closure recorded",
+      "independent_expected": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "repair-two-receipt-hold-release-closure.xlsx",
+      "row": 10,
+      "status": "Held missing record ID",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "repair-two-receipt-hold-release-closure.xlsx",
+      "row": 11,
+      "status": "Held receipt partition mismatch",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "repair-two-receipt-hold-release-closure.xlsx",
+      "row": 12,
+      "status": "Held order over-recorded",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "repair-two-ticket-reservation-release-closure.xlsx",
+      "row": 6,
+      "status": "Reservation closure recorded",
+      "independent_expected": [
+        13,
+        3,
+        1,
+        4,
+        9
+      ]
+    },
+    {
+      "file": "repair-two-ticket-reservation-release-closure.xlsx",
+      "row": 7,
+      "status": "Held issue/release exceeds own reserve",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "repair-two-ticket-reservation-release-closure.xlsx",
+      "row": 8,
+      "status": "Reservation closure recorded",
+      "independent_expected": [
+        20,
+        0,
+        6,
+        6,
+        14
+      ]
+    },
+    {
+      "file": "repair-two-ticket-reservation-release-closure.xlsx",
+      "row": 9,
+      "status": "Reservation closure recorded",
+      "independent_expected": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "repair-two-ticket-reservation-release-closure.xlsx",
+      "row": 10,
+      "status": "Held missing record ID",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "repair-two-ticket-reservation-release-closure.xlsx",
+      "row": 11,
+      "status": "Held reserve sum exceeds opening",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "repair-two-ticket-reservation-release-closure.xlsx",
+      "row": 12,
+      "status": "Held invalid reservation counts",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "repair-replacement-serial-alias-lineage-audit.xlsx",
+      "row": 6,
+      "status": "Lineage matched",
+      "independent_expected": [
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "file": "repair-replacement-serial-alias-lineage-audit.xlsx",
+      "row": 7,
+      "status": "Held lineage link mismatch",
+      "independent_expected": [
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "repair-replacement-serial-alias-lineage-audit.xlsx",
+      "row": 8,
+      "status": "Held terminal mismatch",
+      "independent_expected": [
+        1,
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "file": "repair-replacement-serial-alias-lineage-audit.xlsx",
+      "row": 9,
+      "status": "Lineage matched",
+      "independent_expected": [
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "file": "repair-replacement-serial-alias-lineage-audit.xlsx",
+      "row": 10,
+      "status": "Held missing record ID",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "repair-replacement-serial-alias-lineage-audit.xlsx",
+      "row": 11,
+      "status": "Held reused declared alias",
+      "independent_expected": "all blank"
+    },
+    {
+      "file": "repair-replacement-serial-alias-lineage-audit.xlsx",
+      "row": 12,
+      "status": "Held observed scope/version/unit mismatch",
+      "independent_expected": "all blank"
+    }
+  ],
+  "counterfactual": {
+    "source": "accessory example row7 W7 0\u21921 in independent Python only",
+    "pooled_net": 0,
+    "outstanding": [
+      0,
+      1,
+      0
+    ],
+    "excess": [
+      1,
+      0,
+      0
+    ],
+    "expected_state": "Held per-accessory excess",
+    "not_a_native_test": true
+  }
+}
