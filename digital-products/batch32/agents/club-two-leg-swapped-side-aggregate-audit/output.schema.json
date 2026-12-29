@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Club Two Leg Swapped Side Aggregate Audit Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "a_total": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "b_total": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "a_claim_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "b_claim_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "claims_match": {
+      "type": "boolean"
+    },
+    "aggregate_tied": {
+      "type": "boolean"
+    },
+    "unresolved_tie": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "a_total",
+    "b_total",
+    "a_claim_delta",
+    "b_claim_delta",
+    "claims_match",
+    "aggregate_tied",
+    "unresolved_tie"
+  ],
+  "additionalProperties": false
+}

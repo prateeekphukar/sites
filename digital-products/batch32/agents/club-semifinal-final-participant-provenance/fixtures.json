@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/positive calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "aliases": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "semifinal_1": {
+        "home": "A",
+        "away": "B",
+        "home_score": 2,
+        "away_score": 1,
+        "completed": true
+      },
+      "semifinal_2": {
+        "home": "C",
+        "away": "D",
+        "home_score": 0,
+        "away_score": 3,
+        "completed": true
+      },
+      "final_slot_1": "A",
+      "final_slot_2": "C"
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "A wins semi1, D wins semi2; claimed A,C wrong slot2; corrected A,D passes synthetic provenance.",
+      "limitations": [
+        "Fictional recreational synthetic aliases/records only; no actual scores, real rankings, wagering, official decisions, recommendations, schedules or actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_or_partition_mismatch",
+          "source_key": "scope",
+          "evidence": "A wins semi1, D wins semi2; claimed A,C wrong slot2; corrected A,D passes synthetic provenance.",
+          "needed_clarification": "Resolve supplied fictional input only, no actual actions or decisions."
+        }
+      ],
+      "semifinal_1_winner": "A",
+      "semifinal_2_winner": "D",
+      "slot_1_match": true,
+      "slot_2_match": false,
+      "unresolved_count": 0,
+      "provenance_matches": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_positive",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "aliases": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "semifinal_1": {
+          "home": "A",
+          "away": "B",
+          "home_score": 2,
+          "away_score": 1,
+          "completed": true
+        },
+        "semifinal_2": {
+          "home": "C",
+          "away": "D",
+          "home_score": 0,
+          "away_score": 3,
+          "completed": true
+        },
+        "final_slot_1": "A",
+        "final_slot_2": "D"
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Corrected fictional record matches the bounded arithmetic or partition check.",
+        "limitations": [
+          "Fictional recreational synthetic aliases/records only; no actual scores, real rankings, wagering, official decisions, recommendations, schedules or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "semifinal_1_winner": "A",
+        "semifinal_2_winner": "D",
+        "slot_1_match": true,
+        "slot_2_match": true,
+        "unresolved_count": 0,
+        "provenance_matches": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "aliases": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "semifinal_1": {
+          "home": "A",
+          "away": "B",
+          "home_score": 2,
+          "away_score": 1,
+          "completed": true
+        },
+        "semifinal_2": {
+          "home": "C",
+          "away": "D",
+          "home_score": 0,
+          "away_score": 3,
+          "completed": true
+        },
+        "final_slot_1": "A",
+        "final_slot_2": "C",
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "aliases": [
+          "A",
+          "A",
+          "C",
+          "D"
+        ],
+        "semifinal_1": {
+          "home": "A",
+          "away": "B",
+          "home_score": 2,
+          "away_score": 1,
+          "completed": true
+        },
+        "semifinal_2": {
+          "home": "C",
+          "away": "D",
+          "home_score": 0,
+          "away_score": 3,
+          "completed": true
+        },
+        "final_slot_1": "A",
+        "final_slot_2": "C"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "A wins semi1, D wins semi2; claimed A,C wrong slot2; corrected A,D passes synthetic provenance.",
+        "limitations": [
+          "Fictional recreational synthetic aliases/records only; no actual scores, real rankings, wagering, official decisions, recommendations, schedules or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_partition_mismatch",
+            "source_key": "scope",
+            "evidence": "A wins semi1, D wins semi2; claimed A,C wrong slot2; corrected A,D passes synthetic provenance.",
+            "needed_clarification": "Resolve supplied fictional input only, no actual actions or decisions."
+          }
+        ],
+        "semifinal_1_winner": "A",
+        "semifinal_2_winner": "D",
+        "slot_1_match": true,
+        "slot_2_match": false,
+        "unresolved_count": 0,
+        "provenance_matches": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictional recreational synthetic aliases/records only; no actual scores, real rankings, wagering, official decisions, recommendations, schedules or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_partition_mismatch",
+            "source_key": "scope",
+            "evidence": "A wins semi1, D wins semi2; claimed A,C wrong slot2; corrected A,D passes synthetic provenance.",
+            "needed_clarification": "Resolve supplied fictional input only, no actual actions or decisions."
+          }
+        ],
+        "semifinal_1_winner": "A",
+        "semifinal_2_winner": "D",
+        "slot_1_match": true,
+        "slot_2_match": false,
+        "unresolved_count": 0,
+        "provenance_matches": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "A>B2–1, D>C3–0, final A,C",
+      "expected_behavior": "Semifinal winners A,D, slot2 wrong.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Same scores final A,D",
+      "expected_behavior": "Both exact provenances.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Tie or missing result",
+      "expected_behavior": "Unresolved, no inferred winner or tiebreak.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Wrong pair or duplicate alias",
+      "expected_behavior": "Invalid inventory, held.",
+      "executed": false
+    }
+  ]
+}

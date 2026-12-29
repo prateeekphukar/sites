@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old pair-only counterexample",
+    "input_change": "G2 AB with bye B",
+    "expected": "Round1 invalid despite all pairs once",
+    "model_executed": false
+  },
+  {
+    "scenario": "Balanced partition",
+    "input_change": "AB byeC AC byeB BC byeA",
+    "expected": "Pass",
+    "model_executed": false
+  },
+  {
+    "scenario": "Repeated pair",
+    "input_change": "G3 AB byeC twice",
+    "expected": "AB2 AC0, byeC2 B0 hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate round ID",
+    "input_change": "Repeat round1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Bye score supplied",
+    "input_change": "Any score/result on bye",
+    "expected": "Invalid scope hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Unclassified held; known group linked blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID retaining required group",
+    "expected": "Hold known group, no denominator drop",
+    "model_executed": false
+  }
+]

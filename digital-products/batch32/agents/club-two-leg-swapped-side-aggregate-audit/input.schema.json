@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Club Two Leg Swapped Side Aggregate Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "participant_a": {
+      "type": "string",
+      "minLength": 1
+    },
+    "participant_b": {
+      "type": "string",
+      "minLength": 1
+    },
+    "legs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "home": {
+            "type": "string",
+            "minLength": 1
+          },
+          "away": {
+            "type": "string",
+            "minLength": 1
+          },
+          "home_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "away_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "completed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "home",
+          "away",
+          "home_score",
+          "away_score",
+          "completed"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "claimed_a_total": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20000
+    },
+    "claimed_b_total": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "participant_a",
+    "participant_b",
+    "legs",
+    "claimed_a_total",
+    "claimed_b_total"
+  ],
+  "additionalProperties": false
+}

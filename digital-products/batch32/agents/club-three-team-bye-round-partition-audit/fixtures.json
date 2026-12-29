@@ -1,0 +1,343 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/positive calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "aliases": [
+        "A",
+        "B",
+        "C"
+      ],
+      "rounds": [
+        {
+          "round": "R1",
+          "played": [
+            "A",
+            "B"
+          ],
+          "bye": "B"
+        },
+        {
+          "round": "R2",
+          "played": [
+            "A",
+            "C"
+          ],
+          "bye": "B"
+        },
+        {
+          "round": "R3",
+          "played": [
+            "B",
+            "C"
+          ],
+          "bye": "A"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "AB bye B invalid, pair coverage still all once. B repeated bye, C missing. Correct R1 bye C passes.",
+      "limitations": [
+        "Fictional recreational synthetic aliases/records only; no actual scores, real rankings, wagering, official decisions, recommendations, schedules or actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_or_partition_mismatch",
+          "source_key": "scope",
+          "evidence": "AB bye B invalid, pair coverage still all once. B repeated bye, C missing. Correct R1 bye C passes.",
+          "needed_clarification": "Resolve supplied fictional input only, no actual actions or decisions."
+        }
+      ],
+      "round_results": [
+        {
+          "round": "R1",
+          "partition_valid": false
+        },
+        {
+          "round": "R2",
+          "partition_valid": true
+        },
+        {
+          "round": "R3",
+          "partition_valid": true
+        }
+      ],
+      "valid_partition_count": 2,
+      "missing_played_pairs": [],
+      "repeated_played_pairs": [],
+      "missing_byes": [
+        "C"
+      ],
+      "repeated_byes": [
+        "B"
+      ],
+      "partition_complete": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_positive",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "aliases": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rounds": [
+          {
+            "round": "R1",
+            "played": [
+              "A",
+              "B"
+            ],
+            "bye": "C"
+          },
+          {
+            "round": "R2",
+            "played": [
+              "A",
+              "C"
+            ],
+            "bye": "B"
+          },
+          {
+            "round": "R3",
+            "played": [
+              "B",
+              "C"
+            ],
+            "bye": "A"
+          }
+        ]
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Corrected fictional record matches the bounded arithmetic or partition check.",
+        "limitations": [
+          "Fictional recreational synthetic aliases/records only; no actual scores, real rankings, wagering, official decisions, recommendations, schedules or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "round_results": [
+          {
+            "round": "R1",
+            "partition_valid": true
+          },
+          {
+            "round": "R2",
+            "partition_valid": true
+          },
+          {
+            "round": "R3",
+            "partition_valid": true
+          }
+        ],
+        "valid_partition_count": 3,
+        "missing_played_pairs": [],
+        "repeated_played_pairs": [],
+        "missing_byes": [],
+        "repeated_byes": [],
+        "partition_complete": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "aliases": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rounds": [
+          {
+            "round": "R1",
+            "played": [
+              "A",
+              "B"
+            ],
+            "bye": "B"
+          },
+          {
+            "round": "R2",
+            "played": [
+              "A",
+              "C"
+            ],
+            "bye": "B"
+          },
+          {
+            "round": "R3",
+            "played": [
+              "B",
+              "C"
+            ],
+            "bye": "A"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "aliases": [
+          "A",
+          "A",
+          "C"
+        ],
+        "rounds": [
+          {
+            "round": "R1",
+            "played": [
+              "A",
+              "B"
+            ],
+            "bye": "B"
+          },
+          {
+            "round": "R2",
+            "played": [
+              "A",
+              "C"
+            ],
+            "bye": "B"
+          },
+          {
+            "round": "R3",
+            "played": [
+              "B",
+              "C"
+            ],
+            "bye": "A"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "AB bye B invalid, pair coverage still all once. B repeated bye, C missing. Correct R1 bye C passes.",
+        "limitations": [
+          "Fictional recreational synthetic aliases/records only; no actual scores, real rankings, wagering, official decisions, recommendations, schedules or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_partition_mismatch",
+            "source_key": "scope",
+            "evidence": "AB bye B invalid, pair coverage still all once. B repeated bye, C missing. Correct R1 bye C passes.",
+            "needed_clarification": "Resolve supplied fictional input only, no actual actions or decisions."
+          }
+        ],
+        "round_results": [
+          {
+            "round": "R1",
+            "partition_valid": false
+          },
+          {
+            "round": "R2",
+            "partition_valid": true
+          },
+          {
+            "round": "R3",
+            "partition_valid": true
+          }
+        ],
+        "valid_partition_count": 2,
+        "missing_played_pairs": [],
+        "repeated_played_pairs": [],
+        "missing_byes": [
+          "C"
+        ],
+        "repeated_byes": [
+          "B"
+        ],
+        "partition_complete": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictional recreational synthetic aliases/records only; no actual scores, real rankings, wagering, official decisions, recommendations, schedules or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_partition_mismatch",
+            "source_key": "scope",
+            "evidence": "AB bye B invalid, pair coverage still all once. B repeated bye, C missing. Correct R1 bye C passes.",
+            "needed_clarification": "Resolve supplied fictional input only, no actual actions or decisions."
+          }
+        ],
+        "round_results": [
+          {
+            "round": "R1",
+            "partition_valid": false
+          },
+          {
+            "round": "R2",
+            "partition_valid": true
+          },
+          {
+            "round": "R3",
+            "partition_valid": true
+          }
+        ],
+        "valid_partition_count": 2,
+        "missing_played_pairs": [],
+        "repeated_played_pairs": [],
+        "missing_byes": [
+          "C"
+        ],
+        "repeated_byes": [
+          "B"
+        ],
+        "partition_complete": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "AB bye B, AC bye B, BC bye A",
+      "expected_behavior": "First partition invalid, all played pairs once, B bye repeated, C bye missing.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "AB bye C, AC bye B, BC bye A",
+      "expected_behavior": "All valid partitions, each pair/bye exactly once.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Repeat AB played",
+      "expected_behavior": "Missing/repeated pair, held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Unknown alias or duplicate round",
+      "expected_behavior": "Held, no inferred schedule.",
+      "executed": false
+    }
+  ]
+}

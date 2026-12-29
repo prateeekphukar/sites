@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Club Semifinal Final Participant Provenance Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true
+    },
+    "semifinal_1": {
+      "type": "object",
+      "properties": {
+        "home": {
+          "type": "string",
+          "minLength": 1
+        },
+        "away": {
+          "type": "string",
+          "minLength": 1
+        },
+        "home_score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "away_score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "completed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "home",
+        "away",
+        "home_score",
+        "away_score",
+        "completed"
+      ],
+      "additionalProperties": false
+    },
+    "semifinal_2": {
+      "type": "object",
+      "properties": {
+        "home": {
+          "type": "string",
+          "minLength": 1
+        },
+        "away": {
+          "type": "string",
+          "minLength": 1
+        },
+        "home_score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "away_score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "completed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "home",
+        "away",
+        "home_score",
+        "away_score",
+        "completed"
+      ],
+      "additionalProperties": false
+    },
+    "final_slot_1": {
+      "type": "string",
+      "minLength": 1
+    },
+    "final_slot_2": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "scope_alias",
+    "aliases",
+    "semifinal_1",
+    "semifinal_2",
+    "final_slot_1",
+    "final_slot_2"
+  ],
+  "additionalProperties": false
+}

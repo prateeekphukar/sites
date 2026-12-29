@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Club Tied Trio Mini Table Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "teams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "overall_points": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "claimed_mini_points": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          },
+          "claimed_diff": {
+            "type": "integer",
+            "minimum": -20000,
+            "maximum": 20000
+          }
+        },
+        "required": [
+          "alias",
+          "overall_points",
+          "claimed_mini_points",
+          "claimed_diff"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "games": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "home": {
+            "type": "string",
+            "minLength": 1
+          },
+          "away": {
+            "type": "string",
+            "minLength": 1
+          },
+          "home_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "away_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "completed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "home",
+          "away",
+          "home_score",
+          "away_score",
+          "completed"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "synthetic_rule": {
+      "const": "3/1/0"
+    }
+  },
+  "required": [
+    "scope_alias",
+    "teams",
+    "games",
+    "synthetic_rule"
+  ],
+  "additionalProperties": false
+}

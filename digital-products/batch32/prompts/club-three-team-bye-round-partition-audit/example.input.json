@@ -1,0 +1,151 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "round_count": 3
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "aliases": [
+        "A",
+        "B",
+        "C"
+      ],
+      "rounds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "key": "G2",
+      "aliases": [
+        "A",
+        "B",
+        "C"
+      ],
+      "rounds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "key": "G3",
+      "aliases": [
+        "A",
+        "B",
+        "C"
+      ],
+      "rounds": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "id": "O1",
+      "ref": "E1",
+      "rounds": [
+        {
+          "round": 1,
+          "played": [
+            "A",
+            "B"
+          ],
+          "bye": "C"
+        },
+        {
+          "round": 2,
+          "played": [
+            "A",
+            "C"
+          ],
+          "bye": "B"
+        },
+        {
+          "round": 3,
+          "played": [
+            "B",
+            "C"
+          ],
+          "bye": "A"
+        }
+      ]
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "id": "O2",
+      "ref": "E2",
+      "rounds": [
+        {
+          "round": 1,
+          "played": [
+            "A",
+            "B"
+          ],
+          "bye": "B"
+        },
+        {
+          "round": 2,
+          "played": [
+            "A",
+            "C"
+          ],
+          "bye": "B"
+        },
+        {
+          "round": 3,
+          "played": [
+            "B",
+            "C"
+          ],
+          "bye": "A"
+        }
+      ]
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "id": "O3",
+      "ref": "E3",
+      "rounds": [
+        {
+          "round": 1,
+          "played": [
+            "A",
+            "B"
+          ],
+          "bye": "C"
+        },
+        {
+          "round": 2,
+          "played": [
+            "A",
+            "B"
+          ],
+          "bye": "C"
+        },
+        {
+          "round": 3,
+          "played": [
+            "B",
+            "C"
+          ],
+          "bye": "A"
+        }
+      ]
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old round-count counterexample",
+    "input_change": "AB/CD AC/BD AB/CD repeated last",
+    "expected": "Partners AB/CD twice, AD/BC missing; opponent AD/BC3 and AB/CD1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Balanced rotation",
+    "input_change": "AB/CD AC/BD AD/BC",
+    "expected": "Partner counts1, opponents2 all",
+    "model_executed": false
+  },
+  {
+    "scenario": "Invalid partition",
+    "input_change": "G3 A appears both pairs round2",
+    "expected": "Hold, exclude invalid round from counts",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate round ID",
+    "input_change": "Repeat round1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown alias",
+    "input_change": "Replace D with X",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Unclassified held; known group linked blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID retaining required group",
+    "expected": "Hold known group, no denominator drop",
+    "model_executed": false
+  }
+]

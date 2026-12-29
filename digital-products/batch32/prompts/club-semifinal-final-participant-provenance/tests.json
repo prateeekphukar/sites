@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old participant membership counterexample",
+    "input_change": "G2 final A,C both declared",
+    "expected": "C lost semi2; expected D, hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Reverse orientation",
+    "input_change": "Semi2 D home3 C away0",
+    "expected": "Winner D",
+    "model_executed": false
+  },
+  {
+    "scenario": "Tie",
+    "input_change": "G3 semi1 1/1",
+    "expected": "Unresolved hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Swapped slots",
+    "input_change": "G1 final D,A",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing semi",
+    "input_change": "Remove semi2",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Unclassified held; known group linked blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID retaining required group",
+    "expected": "Hold known group, no denominator drop",
+    "model_executed": false
+  }
+]

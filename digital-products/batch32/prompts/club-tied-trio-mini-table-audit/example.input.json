@@ -1,0 +1,197 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "score_bounds": [
+      0,
+      10000
+    ],
+    "fictional_points_rule": "win3_draw1_loss0"
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "teams": [
+        "A",
+        "B",
+        "C"
+      ],
+      "overall_points": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "key": "G2",
+      "teams": [
+        "A",
+        "B",
+        "C"
+      ],
+      "overall_points": [
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "key": "G3",
+      "teams": [
+        "A",
+        "B",
+        "C"
+      ],
+      "overall_points": [
+        8,
+        8,
+        8
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "id": "O1",
+      "ref": "E1",
+      "games": [
+        {
+          "home": "A",
+          "away": "B",
+          "hs": 3,
+          "as": 0,
+          "state": "completed"
+        },
+        {
+          "home": "B",
+          "away": "C",
+          "hs": 2,
+          "as": 0,
+          "state": "completed"
+        },
+        {
+          "home": "C",
+          "away": "A",
+          "hs": 1,
+          "as": 0,
+          "state": "completed"
+        }
+      ],
+      "claimed": [
+        {
+          "team": "A",
+          "points": 3,
+          "diff": 2
+        },
+        {
+          "team": "B",
+          "points": 3,
+          "diff": -1
+        },
+        {
+          "team": "C",
+          "points": 3,
+          "diff": -1
+        }
+      ]
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "id": "O2",
+      "ref": "E2",
+      "games": [
+        {
+          "home": "A",
+          "away": "B",
+          "hs": 3,
+          "as": 0,
+          "state": "completed"
+        },
+        {
+          "home": "B",
+          "away": "C",
+          "hs": 2,
+          "as": 0,
+          "state": "completed"
+        },
+        {
+          "home": "C",
+          "away": "A",
+          "hs": 1,
+          "as": 0,
+          "state": "completed"
+        }
+      ],
+      "claimed": [
+        {
+          "team": "A",
+          "points": 3,
+          "diff": 3
+        },
+        {
+          "team": "B",
+          "points": 3,
+          "diff": 2
+        },
+        {
+          "team": "C",
+          "points": 3,
+          "diff": 1
+        }
+      ]
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "id": "O3",
+      "ref": "E3",
+      "games": [
+        {
+          "home": "A",
+          "away": "B",
+          "hs": 3,
+          "as": 0,
+          "state": "completed"
+        },
+        {
+          "home": "B",
+          "away": "C",
+          "hs": 2,
+          "as": 0,
+          "state": "completed"
+        },
+        {
+          "home": "A",
+          "away": "B",
+          "hs": 1,
+          "as": 0,
+          "state": "completed"
+        }
+      ],
+      "claimed": [
+        {
+          "team": "A",
+          "points": 3,
+          "diff": 2
+        },
+        {
+          "team": "B",
+          "points": 3,
+          "diff": -1
+        },
+        {
+          "team": "C",
+          "points": 3,
+          "diff": -1
+        }
+      ]
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

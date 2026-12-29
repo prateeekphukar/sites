@@ -1,0 +1,101 @@
+{
+  "scope": "Supplied fictional recreational record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E-G1-1",
+        "E-G1-2",
+        "E-G1-3",
+        "E-G1-4"
+      ],
+      "reason": "A/B identical tuple share rank1, C rank3, D rank4.",
+      "ranks": [
+        {
+          "alias": "A",
+          "diff": 5,
+          "rank": 1
+        },
+        {
+          "alias": "B",
+          "diff": 5,
+          "rank": 1
+        },
+        {
+          "alias": "C",
+          "diff": 5,
+          "rank": 3
+        },
+        {
+          "alias": "D",
+          "diff": 14,
+          "rank": 4
+        }
+      ],
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E-G2-1",
+        "E-G2-2",
+        "E-G2-3",
+        "E-G2-4"
+      ],
+      "reason": "Ordinal claims1/2/3/4 incorrectly distinguish identical A/B tuples.",
+      "ranks": [
+        {
+          "alias": "A",
+          "diff": 5,
+          "rank": 1
+        },
+        {
+          "alias": "B",
+          "diff": 5,
+          "rank": 1
+        },
+        {
+          "alias": "C",
+          "diff": 5,
+          "rank": 3
+        },
+        {
+          "alias": "D",
+          "diff": 14,
+          "rank": 4
+        }
+      ],
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E-G3-1",
+        "E-G3-2",
+        "E-G3-3",
+        "E-G3-4"
+      ],
+      "reason": "Known fourth alias missing record admin ID; full rank withheld.",
+      "ranks": [],
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "complete_rank_groups": 2,
+    "exact_claims": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic supplied recreational metadata audit only; no actual ranking, wagering, prediction, competition decision or action."
+  ],
+  "external_action_taken": false
+}

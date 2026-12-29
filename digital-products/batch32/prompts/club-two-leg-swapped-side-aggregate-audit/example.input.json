@@ -1,0 +1,118 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "score_bounds": [
+      0,
+      10000
+    ]
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "A": "A",
+      "B": "B"
+    },
+    {
+      "key": "G2",
+      "A": "A",
+      "B": "B"
+    },
+    {
+      "key": "G3",
+      "A": "A",
+      "B": "B"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "id": "O1",
+      "ref": "E1",
+      "legs": [
+        {
+          "leg": 1,
+          "home": "A",
+          "away": "B",
+          "home_score": 1,
+          "away_score": 2,
+          "state": "completed"
+        },
+        {
+          "leg": 2,
+          "home": "B",
+          "away": "A",
+          "home_score": 0,
+          "away_score": 3,
+          "state": "completed"
+        }
+      ],
+      "claimed": {
+        "A": 4,
+        "B": 2
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "id": "O2",
+      "ref": "E2",
+      "legs": [
+        {
+          "leg": 1,
+          "home": "A",
+          "away": "B",
+          "home_score": 1,
+          "away_score": 2,
+          "state": "completed"
+        },
+        {
+          "leg": 2,
+          "home": "B",
+          "away": "A",
+          "home_score": 0,
+          "away_score": 3,
+          "state": "completed"
+        }
+      ],
+      "claimed": {
+        "A": 1,
+        "B": 5
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "id": "O3",
+      "ref": "E3",
+      "legs": [
+        {
+          "leg": 1,
+          "home": "A",
+          "away": "B",
+          "home_score": 1,
+          "away_score": 0,
+          "state": "completed"
+        },
+        {
+          "leg": 2,
+          "home": "B",
+          "away": "A",
+          "home_score": 1,
+          "away_score": 0,
+          "state": "completed"
+        }
+      ],
+      "claimed": {
+        "A": 1,
+        "B": 1
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

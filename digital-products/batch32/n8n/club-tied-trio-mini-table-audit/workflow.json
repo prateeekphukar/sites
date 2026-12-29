@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Club tied trio mini table audit",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0320000-0000-4000-8000-000000000021",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"clubRecordAlias\": \"CLUB-REC-A\",\n    \"recordRevision\": \"R1\",\n    \"teamAliases\": [\n      \"A\",\n      \"B\",\n      \"C\"\n    ],\n    \"miniRule\": \"FICTIONAL_3_1_0\"\n  },\n  \"overallRecords\": [\n    {\n      \"clubRecordAlias\": \"CLUB-REC-A\",\n      \"recordRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"teamAlias\": \"A\",\n      \"overallPoints\": 8,\n      \"recordId\": \"O-A\",\n      \"evidenceRef\": \"E-O-A\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"clubRecordAlias\": \"CLUB-REC-A\",\n      \"recordRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"teamAlias\": \"B\",\n      \"overallPoints\": 8,\n      \"recordId\": \"O-B\",\n      \"evidenceRef\": \"E-O-B\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"clubRecordAlias\": \"CLUB-REC-A\",\n      \"recordRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"teamAlias\": \"C\",\n      \"overallPoints\": 8,\n      \"recordId\": \"O-C\",\n      \"evidenceRef\": \"E-O-C\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ],\n  \"games\": [\n    {\n      \"clubRecordAlias\": \"CLUB-REC-A\",\n      \"recordRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"gameId\": \"AB\",\n      \"homeAlias\": \"A\",\n      \"awayAlias\": \"B\",\n      \"homeScore\": 3,\n      \"awayScore\": 0,\n      \"state\": \"complete\",\n      \"evidenceRef\": \"E-AB\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"clubRecordAlias\": \"CLUB-REC-A\",\n      \"recordRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"gameId\": \"BC\",\n      \"homeAlias\": \"B\",\n      \"awayAlias\": \"C\",\n      \"homeScore\": 2,\n      \"awayScore\": 0,\n      \"state\": \"complete\",\n      \"evidenceRef\": \"E-BC\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"clubRecordAlias\": \"CLUB-REC-A\",\n      \"recordRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"gameId\": \"CA\",\n      \"homeAlias\": \"C\",\n      \"awayAlias\": \"A\",\n      \"homeScore\": 1,\n      \"awayScore\": 0,\n      \"state\": \"complete\",\n      \"evidenceRef\": \"E-CA\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ],\n  \"miniClaims\": [\n    {\n      \"clubRecordAlias\": \"CLUB-REC-A\",\n      \"recordRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"teamAlias\": \"A\",\n      \"claimedPoints\": 3,\n      \"claimedDiff\": 2,\n      \"claimId\": \"MC-A\",\n      \"evidenceRef\": \"E-MC-A\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"clubRecordAlias\": \"CLUB-REC-A\",\n      \"recordRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"teamAlias\": \"B\",\n      \"claimedPoints\": 3,\n      \"claimedDiff\": -1,\n      \"claimId\": \"MC-B\",\n      \"evidenceRef\": \"E-MC-B\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"clubRecordAlias\": \"CLUB-REC-A\",\n      \"recordRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"teamAlias\": \"C\",\n      \"claimedPoints\": 3,\n      \"claimedDiff\": -1,\n      \"claimId\": \"MC-C\",\n      \"evidenceRef\": \"E-MC-C\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0320000-0000-4000-8000-000000000022",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const inputs=$input.all();if(inputs.length!==1||!inputs[0]?.json||typeof inputs[0].json!=='object'||Array.isArray(inputs[0].json))throw Error('one JSON envelope required');\nconst cfg=inputs[0].json,scope=cfg.scope;\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst obj=v=>v&&typeof v==='object'&&!Array.isArray(v);\nconst key=(...a)=>JSON.stringify(a);\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw Error(k+' must be bounded array');return cfg[k]};\nconst group=(rows,get)=>{let m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1})}}return m};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst unique=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n)};\nconst cutoff=stamp(cfg.cutoff),effective=stamp(scope?.effectiveAt);if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef)||cutoff===null||effective===null||effective>cutoff)throw Error('invalid scope or cutoff');\nconst fresh=v=>{const n=stamp(v);return n!==null&&n>=effective&&n<=cutoff};\nconst exact=(r,s,fields)=>fields.every(k=>id(r[k])&&r[k]===s[k]);\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst classify=(e,o,logical)=>{const em=group(e,logical),om=group(o,logical),unclassified=unlinked([['expected',e,logical],['observed',o,logical]]);for(const [k,rs] of om)if(!em.has(k))unclassified.push({source:'observed',logicalKey:k,rowCount:rs.length,reason:'unknown_key'});return {em,om,unclassified}};\nconst pct=(n,d)=>d===0?null:100*n/d;\nconst finish=(results,unclassified,extra={})=>[{json:{cutoff:new Date(cutoff*60000).toISOString().slice(0,16)+'Z',results,unclassified,unclassifiedHeld:unclassified.length,reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','exact','complete','optional_absent'].includes(r.route)),...extra}}];\nconst reqState=ls=>{const st=new Set(ls.map(({r})=>r.requirement));const v=ls[0].r.requirement;return st.size===1&&['required','optional'].includes(v)?v:'unknown'};\nconst coverage=(rows,unclassified,pred)=>{const req=rows.filter(r=>r.requirement==='required');return rows.some(r=>r.requirement==='unknown')||unclassified.some(r=>r.source==='expected')?null:pct(req.filter(pred).length,req.length)};\nif(!id(scope.clubRecordAlias)||!id(scope.recordRevision)||!Array.isArray(scope.teamAliases)||scope.teamAliases.length!==3||!scope.teamAliases.every(id)||new Set(scope.teamAliases).size!==3||scope.miniRule!=='FICTIONAL_3_1_0')throw Error('declared fictional trio and point rule required');\nconst overall=list('overallRecords'),games=list('games'),claims=list('miniClaims'),scoped=r=>exact(r,scope,['clubRecordAlias','recordRevision','version']),oi=ix(overall,'recordId'),oe=ix(overall,'evidenceRef'),gi=ix(games,'gameId'),ge=ix(games,'evidenceRef'),ci=ix(claims,'claimId'),ce=ix(claims,'evidenceRef');\nconst allowed=new Set(scope.teamAliases),pair=(a,b)=>key(...[a,b].sort()),gp=group(games,r=>id(r.homeAlias)&&id(r.awayAlias)&&r.homeAlias!==r.awayAlias?pair(r.homeAlias,r.awayAlias):null);\nconst expectedPairs=new Set();for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)expectedPairs.add(pair(scope.teamAliases[i],scope.teamAliases[j]));\nlet reason=null,miniTable=null,claimsMatch=null;\nif(overall.length!==3||games.length!==3||claims.length!==3)reason='invalid_required_record_count';\nelse{const om=group(overall,r=>id(r.teamAlias)?r.teamAlias:null);\nconst ors=scope.teamAliases.map(k=>om.get(k)||[]);\nif(!ors.every(ls=>ls.length===1&&scoped(ls[0].r)&&unique(oi,ls[0].r,'recordId')&&unique(oe,ls[0].r,'evidenceRef')&&fresh(ls[0].r.observedAt)&&integer(ls[0].r.overallPoints,0,10000))||new Set(ors.flatMap(ls=>ls.map(({r})=>r.overallPoints))).size!==1)reason='invalid_or_unequal_overall_records';\nfor(const g of games)if(!obj(g)||!scoped(g)||!unique(gi,g,'gameId')||!unique(ge,g,'evidenceRef')||!fresh(g.observedAt)||!allowed.has(g.homeAlias)||!allowed.has(g.awayAlias)||g.homeAlias===g.awayAlias||!integer(g.homeScore,0,10000)||!integer(g.awayScore,0,10000)||g.state!=='complete')reason='invalid_game';\nif([...expectedPairs].some(k=>(gp.get(k)||[]).length!==1))reason='missing_or_duplicate_unordered_pair';\nif(!reason){const t=new Map(scope.teamAliases.map(a=>[a,{teamAlias:a,points:0,for:0,against:0}]));for(const g of games){const a=t.get(g.homeAlias),b=t.get(g.awayAlias);a.for+=g.homeScore;a.against+=g.awayScore;b.for+=g.awayScore;b.against+=g.homeScore;if(g.homeScore===g.awayScore){a.points++;b.points++;}else if(g.homeScore>g.awayScore)a.points+=3;else b.points+=3;}\nminiTable=[...t.values()].map(r=>({...r,diff:r.for-r.against}));const cm=group(claims,r=>id(r.teamAlias)?r.teamAlias:null);claimsMatch=miniTable.every(e=>{const ls=cm.get(e.teamAlias)||[];return ls.length===1&&scoped(ls[0].r)&&unique(ci,ls[0].r,'claimId')&&unique(ce,ls[0].r,'evidenceRef')&&fresh(ls[0].r.observedAt)&&integer(ls[0].r.claimedPoints,0,6)&&integer(ls[0].r.claimedDiff,-20000,20000)&&ls[0].r.claimedPoints===e.points&&ls[0].r.claimedDiff===e.diff;});if(!claimsMatch)reason='invalid_or_mismatched_mini_claims';}}\nreturn finish([{miniTable,claimsMatch,route:reason?'held':'matched',reason}],[],{requiredTeams:3,requiredMatches:3});"
+      },
+      "id": "b0320000-0000-4000-8000-000000000023",
+      "name": "Review Club tied trio mini table audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Club tied trio mini table audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0321000-0000-4000-8000-000000000002",
+  "tags": []
+}

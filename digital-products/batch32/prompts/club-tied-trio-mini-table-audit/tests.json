@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old wins-only counterexample",
+    "input_change": "A>B3-0 B>C2-0 C>A1-0",
+    "expected": "All3 pts but diff +2,-1,-1 not +3,+2,+1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact table",
+    "input_change": "G1 claims actual",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Repeated unordered pair",
+    "input_change": "G3 AB twice",
+    "expected": "Hold missing CA",
+    "model_executed": false
+  },
+  {
+    "scenario": "Reverse orientation",
+    "input_change": "Swap home away and scores explicitly",
+    "expected": "Identity arithmetic unchanged",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unequal overall points",
+    "input_change": "Set A8 B7 C8",
+    "expected": "Hold scope",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Unclassified held; known group linked blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID retaining required group",
+    "expected": "Hold known group, no denominator drop",
+    "model_executed": false
+  }
+]

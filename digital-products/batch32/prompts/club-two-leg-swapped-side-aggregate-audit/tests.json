@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old home-away tally counterexample",
+    "input_change": "A home1 B away2 then B home0 A away3",
+    "expected": "A4/B2, not raw home1/away5",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong claim",
+    "input_change": "G2 claimed1/5",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Tie",
+    "input_change": "G3 1-0 then swapped 1-0",
+    "expected": "A1/B1 unresolved",
+    "model_executed": false
+  },
+  {
+    "scenario": "No side swap",
+    "input_change": "Leg2 A home B away",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing leg",
+    "input_change": "Remove leg2",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Unclassified held; known group linked blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID retaining required group",
+    "expected": "Hold known group, no denominator drop",
+    "model_executed": false
+  }
+]

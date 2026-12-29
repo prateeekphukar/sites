@@ -1,0 +1,56 @@
+{
+  "scope": "Supplied fictional recreational record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Final slots exact semi1 A and semi2 D, orientation handled.",
+      "semi1_winner": "A",
+      "semi2_winner": "D",
+      "slot1_match": true,
+      "slot2_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Second final slot C doesn't match semi2 winner D.",
+      "semi1_winner": "A",
+      "semi2_winner": "D",
+      "slot1_match": true,
+      "slot2_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Semi1 tied, cannot resolve slot1; semi2 valid D.",
+      "semi1_winner": null,
+      "semi2_winner": "D",
+      "slot1_match": null,
+      "slot2_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "fully_resolved_groups": 2,
+    "exact_slot_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic supplied recreational metadata audit only; no actual ranking, wagering, prediction, competition decision or action."
+  ],
+  "external_action_taken": false
+}

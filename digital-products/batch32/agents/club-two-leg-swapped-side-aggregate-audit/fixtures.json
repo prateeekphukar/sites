@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/positive calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "participant_a": "A",
+      "participant_b": "B",
+      "legs": [
+        {
+          "home": "A",
+          "away": "B",
+          "home_score": 1,
+          "away_score": 2,
+          "completed": true
+        },
+        {
+          "home": "B",
+          "away": "A",
+          "home_score": 0,
+          "away_score": 3,
+          "completed": true
+        }
+      ],
+      "claimed_a_total": 1,
+      "claimed_b_total": 5
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "A=1+3=4 B=2+0=2. Claimed raw home/away 1/5 wrong, +3/−3. Corrected4/2 pass.",
+      "limitations": [
+        "Fictional recreational synthetic aliases/records only; no actual scores, real rankings, wagering, official decisions, recommendations, schedules or actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_or_partition_mismatch",
+          "source_key": "scope",
+          "evidence": "A=1+3=4 B=2+0=2. Claimed raw home/away 1/5 wrong, +3/−3. Corrected4/2 pass.",
+          "needed_clarification": "Resolve supplied fictional input only, no actual actions or decisions."
+        }
+      ],
+      "a_total": 4,
+      "b_total": 2,
+      "a_claim_delta": 3,
+      "b_claim_delta": -3,
+      "claims_match": false,
+      "aggregate_tied": false,
+      "unresolved_tie": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_positive",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "participant_a": "A",
+        "participant_b": "B",
+        "legs": [
+          {
+            "home": "A",
+            "away": "B",
+            "home_score": 1,
+            "away_score": 2,
+            "completed": true
+          },
+          {
+            "home": "B",
+            "away": "A",
+            "home_score": 0,
+            "away_score": 3,
+            "completed": true
+          }
+        ],
+        "claimed_a_total": 4,
+        "claimed_b_total": 2
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Corrected fictional record matches the bounded arithmetic or partition check.",
+        "limitations": [
+          "Fictional recreational synthetic aliases/records only; no actual scores, real rankings, wagering, official decisions, recommendations, schedules or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "a_total": 4,
+        "b_total": 2,
+        "a_claim_delta": 0,
+        "b_claim_delta": 0,
+        "claims_match": true,
+        "aggregate_tied": false,
+        "unresolved_tie": false
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "participant_a": "A",
+        "participant_b": "B",
+        "legs": [
+          {
+            "home": "A",
+            "away": "B",
+            "home_score": 1,
+            "away_score": 2,
+            "completed": true
+          },
+          {
+            "home": "B",
+            "away": "A",
+            "home_score": 0,
+            "away_score": 3,
+            "completed": true
+          }
+        ],
+        "claimed_a_total": 1,
+        "claimed_b_total": 5,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "participant_a": "A",
+        "participant_b": "B",
+        "legs": [
+          {
+            "home": "A",
+            "away": "B",
+            "home_score": 1,
+            "away_score": 2,
+            "completed": true
+          },
+          {
+            "home": "B",
+            "away": "A",
+            "home_score": 0,
+            "away_score": 3,
+            "completed": true
+          }
+        ],
+        "claimed_a_total": -1,
+        "claimed_b_total": 5
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "A=1+3=4 B=2+0=2. Claimed raw home/away 1/5 wrong, +3/−3. Corrected4/2 pass.",
+        "limitations": [
+          "Fictional recreational synthetic aliases/records only; no actual scores, real rankings, wagering, official decisions, recommendations, schedules or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_partition_mismatch",
+            "source_key": "scope",
+            "evidence": "A=1+3=4 B=2+0=2. Claimed raw home/away 1/5 wrong, +3/−3. Corrected4/2 pass.",
+            "needed_clarification": "Resolve supplied fictional input only, no actual actions or decisions."
+          }
+        ],
+        "a_total": 4,
+        "b_total": 2,
+        "a_claim_delta": 3,
+        "b_claim_delta": -3,
+        "claims_match": false,
+        "aggregate_tied": false,
+        "unresolved_tie": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictional recreational synthetic aliases/records only; no actual scores, real rankings, wagering, official decisions, recommendations, schedules or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_partition_mismatch",
+            "source_key": "scope",
+            "evidence": "A=1+3=4 B=2+0=2. Claimed raw home/away 1/5 wrong, +3/−3. Corrected4/2 pass.",
+            "needed_clarification": "Resolve supplied fictional input only, no actual actions or decisions."
+          }
+        ],
+        "a_total": 4,
+        "b_total": 2,
+        "a_claim_delta": 3,
+        "b_claim_delta": -3,
+        "claims_match": false,
+        "aggregate_tied": false,
+        "unresolved_tie": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "A1 B2 then B0 A3",
+      "expected_behavior": "A4 B2; home totals1/5 wrong, held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Same legs claimed4/2",
+      "expected_behavior": "Exact claims, passes arithmetic.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "A1 B0 then B1 A0",
+      "expected_behavior": "1/1 tie unresolved, never decide.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing/incomplete leg or same orientation twice",
+      "expected_behavior": "Held or invalid; no inferred swapped identity.",
+      "executed": false
+    }
+  ]
+}

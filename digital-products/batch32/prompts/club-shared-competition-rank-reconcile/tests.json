@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old ordinal counterexample",
+    "input_change": "A/B (8,5,10) equal",
+    "expected": "1,1,3,4 not1,2,3,4",
+    "model_executed": false
+  },
+  {
+    "scenario": "Points precede diff",
+    "input_change": "D points7 diff14",
+    "expected": "Rank4 despite higher diff",
+    "model_executed": false
+  },
+  {
+    "scenario": "For as third key",
+    "input_change": "C points8 diff5 for9",
+    "expected": "Rank3",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "G3 D blank ID",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate alias",
+    "input_change": "Repeat A",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Unclassified held; known group linked blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID retaining required group",
+    "expected": "Hold known group, no denominator drop",
+    "model_executed": false
+  }
+]

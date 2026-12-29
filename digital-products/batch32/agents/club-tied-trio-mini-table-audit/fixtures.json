@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/positive calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "teams": [
+        {
+          "alias": "A",
+          "overall_points": 8,
+          "claimed_mini_points": 3,
+          "claimed_diff": 3
+        },
+        {
+          "alias": "B",
+          "overall_points": 8,
+          "claimed_mini_points": 3,
+          "claimed_diff": 2
+        },
+        {
+          "alias": "C",
+          "overall_points": 8,
+          "claimed_mini_points": 3,
+          "claimed_diff": 1
+        }
+      ],
+      "games": [
+        {
+          "home": "A",
+          "away": "B",
+          "home_score": 3,
+          "away_score": 0,
+          "completed": true
+        },
+        {
+          "home": "B",
+          "away": "C",
+          "home_score": 2,
+          "away_score": 0,
+          "completed": true
+        },
+        {
+          "home": "C",
+          "away": "A",
+          "home_score": 1,
+          "away_score": 0,
+          "completed": true
+        }
+      ],
+      "synthetic_rule": "3/1/0"
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "All3 pts; for/against A3/1,B2/3,C1/2 => +2,−1,−1. Claimed raw for 3,2,1 all mismatch; corrected pass.",
+      "limitations": [
+        "Fictional recreational synthetic aliases/records only; no actual scores, real rankings, wagering, official decisions, recommendations, schedules or actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_or_partition_mismatch",
+          "source_key": "scope",
+          "evidence": "All3 pts; for/against A3/1,B2/3,C1/2 => +2,−1,−1. Claimed raw for 3,2,1 all mismatch; corrected pass.",
+          "needed_clarification": "Resolve supplied fictional input only, no actual actions or decisions."
+        }
+      ],
+      "mini_table": [
+        {
+          "alias": "A",
+          "mini_points": 3,
+          "score_for": 3,
+          "score_against": 1,
+          "difference": 2,
+          "claims_match": false
+        },
+        {
+          "alias": "B",
+          "mini_points": 3,
+          "score_for": 2,
+          "score_against": 3,
+          "difference": -1,
+          "claims_match": false
+        },
+        {
+          "alias": "C",
+          "mini_points": 3,
+          "score_for": 1,
+          "score_against": 2,
+          "difference": -1,
+          "claims_match": false
+        }
+      ],
+      "matched_claim_count": 0,
+      "claim_mismatch_count": 3
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_positive",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "teams": [
+          {
+            "alias": "A",
+            "overall_points": 8,
+            "claimed_mini_points": 3,
+            "claimed_diff": 2
+          },
+          {
+            "alias": "B",
+            "overall_points": 8,
+            "claimed_mini_points": 3,
+            "claimed_diff": -1
+          },
+          {
+            "alias": "C",
+            "overall_points": 8,
+            "claimed_mini_points": 3,
+            "claimed_diff": -1
+          }
+        ],
+        "games": [
+          {
+            "home": "A",
+            "away": "B",
+            "home_score": 3,
+            "away_score": 0,
+            "completed": true
+          },
+          {
+            "home": "B",
+            "away": "C",
+            "home_score": 2,
+            "away_score": 0,
+            "completed": true
+          },
+          {
+            "home": "C",
+            "away": "A",
+            "home_score": 1,
+            "away_score": 0,
+            "completed": true
+          }
+        ],
+        "synthetic_rule": "3/1/0"
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Corrected fictional record matches the bounded arithmetic or partition check.",
+        "limitations": [
+          "Fictional recreational synthetic aliases/records only; no actual scores, real rankings, wagering, official decisions, recommendations, schedules or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "mini_table": [
+          {
+            "alias": "A",
+            "mini_points": 3,
+            "score_for": 3,
+            "score_against": 1,
+            "difference": 2,
+            "claims_match": true
+          },
+          {
+            "alias": "B",
+            "mini_points": 3,
+            "score_for": 2,
+            "score_against": 3,
+            "difference": -1,
+            "claims_match": true
+          },
+          {
+            "alias": "C",
+            "mini_points": 3,
+            "score_for": 1,
+            "score_against": 2,
+            "difference": -1,
+            "claims_match": true
+          }
+        ],
+        "matched_claim_count": 3,
+        "claim_mismatch_count": 0
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "teams": [
+          {
+            "alias": "A",
+            "overall_points": 8,
+            "claimed_mini_points": 3,
+            "claimed_diff": 3
+          },
+          {
+            "alias": "B",
+            "overall_points": 8,
+            "claimed_mini_points": 3,
+            "claimed_diff": 2
+          },
+          {
+            "alias": "C",
+            "overall_points": 8,
+            "claimed_mini_points": 3,
+            "claimed_diff": 1
+          }
+        ],
+        "games": [
+          {
+            "home": "A",
+            "away": "B",
+            "home_score": 3,
+            "away_score": 0,
+            "completed": true
+          },
+          {
+            "home": "B",
+            "away": "C",
+            "home_score": 2,
+            "away_score": 0,
+            "completed": true
+          },
+          {
+            "home": "C",
+            "away": "A",
+            "home_score": 1,
+            "away_score": 0,
+            "completed": true
+          }
+        ],
+        "synthetic_rule": "3/1/0",
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "teams": [
+          {
+            "alias": "A",
+            "overall_points": 8,
+            "claimed_mini_points": 3,
+            "claimed_diff": 3
+          },
+          {
+            "alias": "B",
+            "overall_points": 8,
+            "claimed_mini_points": 3,
+            "claimed_diff": 2
+          },
+          {
+            "alias": "C",
+            "overall_points": 8,
+            "claimed_mini_points": 3,
+            "claimed_diff": 1
+          }
+        ],
+        "games": [
+          {
+            "home": "A",
+            "away": "B",
+            "home_score": 3,
+            "away_score": 0,
+            "completed": true
+          },
+          {
+            "home": "B",
+            "away": "C",
+            "home_score": 2,
+            "away_score": 0,
+            "completed": true
+          },
+          {
+            "home": "C",
+            "away": "A",
+            "home_score": 1,
+            "away_score": 0,
+            "completed": true
+          }
+        ],
+        "synthetic_rule": "2/1/0"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "All3 pts; for/against A3/1,B2/3,C1/2 => +2,−1,−1. Claimed raw for 3,2,1 all mismatch; corrected pass.",
+        "limitations": [
+          "Fictional recreational synthetic aliases/records only; no actual scores, real rankings, wagering, official decisions, recommendations, schedules or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_partition_mismatch",
+            "source_key": "scope",
+            "evidence": "All3 pts; for/against A3/1,B2/3,C1/2 => +2,−1,−1. Claimed raw for 3,2,1 all mismatch; corrected pass.",
+            "needed_clarification": "Resolve supplied fictional input only, no actual actions or decisions."
+          }
+        ],
+        "mini_table": [
+          {
+            "alias": "A",
+            "mini_points": 3,
+            "score_for": 3,
+            "score_against": 1,
+            "difference": 2,
+            "claims_match": false
+          },
+          {
+            "alias": "B",
+            "mini_points": 3,
+            "score_for": 2,
+            "score_against": 3,
+            "difference": -1,
+            "claims_match": false
+          },
+          {
+            "alias": "C",
+            "mini_points": 3,
+            "score_for": 1,
+            "score_against": 2,
+            "difference": -1,
+            "claims_match": false
+          }
+        ],
+        "matched_claim_count": 0,
+        "claim_mismatch_count": 3
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictional recreational synthetic aliases/records only; no actual scores, real rankings, wagering, official decisions, recommendations, schedules or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_partition_mismatch",
+            "source_key": "scope",
+            "evidence": "All3 pts; for/against A3/1,B2/3,C1/2 => +2,−1,−1. Claimed raw for 3,2,1 all mismatch; corrected pass.",
+            "needed_clarification": "Resolve supplied fictional input only, no actual actions or decisions."
+          }
+        ],
+        "mini_table": [
+          {
+            "alias": "A",
+            "mini_points": 3,
+            "score_for": 3,
+            "score_against": 1,
+            "difference": 2,
+            "claims_match": false
+          },
+          {
+            "alias": "B",
+            "mini_points": 3,
+            "score_for": 2,
+            "score_against": 3,
+            "difference": -1,
+            "claims_match": false
+          },
+          {
+            "alias": "C",
+            "mini_points": 3,
+            "score_for": 1,
+            "score_against": 2,
+            "difference": -1,
+            "claims_match": false
+          }
+        ],
+        "matched_claim_count": 0,
+        "claim_mismatch_count": 3
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "A>B3–0, B>C2–0, C>A1–0",
+      "expected_behavior": "All mini3; diffs A+2 B−1 C−1.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Corrected claims diff2,-1,-1",
+      "expected_behavior": "All matched; no rank.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate pair or unequal overall points",
+      "expected_behavior": "Hold inventory, not valid trio.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Incomplete or out-of-range score",
+      "expected_behavior": "Invalid, no inferred result.",
+      "executed": false
+    }
+  ]
+}

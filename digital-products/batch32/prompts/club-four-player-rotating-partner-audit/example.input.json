@@ -1,0 +1,181 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "round_count": 3
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "aliases": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "rounds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "key": "G2",
+      "aliases": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "rounds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "key": "G3",
+      "aliases": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "rounds": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "id": "O1",
+      "ref": "E1",
+      "rounds": [
+        {
+          "round": 1,
+          "pair1": [
+            "A",
+            "B"
+          ],
+          "pair2": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "round": 2,
+          "pair1": [
+            "A",
+            "C"
+          ],
+          "pair2": [
+            "B",
+            "D"
+          ]
+        },
+        {
+          "round": 3,
+          "pair1": [
+            "A",
+            "D"
+          ],
+          "pair2": [
+            "B",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "id": "O2",
+      "ref": "E2",
+      "rounds": [
+        {
+          "round": 1,
+          "pair1": [
+            "A",
+            "B"
+          ],
+          "pair2": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "round": 2,
+          "pair1": [
+            "A",
+            "C"
+          ],
+          "pair2": [
+            "B",
+            "D"
+          ]
+        },
+        {
+          "round": 3,
+          "pair1": [
+            "A",
+            "B"
+          ],
+          "pair2": [
+            "C",
+            "D"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "id": "O3",
+      "ref": "E3",
+      "rounds": [
+        {
+          "round": 1,
+          "pair1": [
+            "A",
+            "B"
+          ],
+          "pair2": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "round": 2,
+          "pair1": [
+            "A",
+            "C"
+          ],
+          "pair2": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "round": 3,
+          "pair1": [
+            "A",
+            "D"
+          ],
+          "pair2": [
+            "B",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

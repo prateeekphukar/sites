@@ -1,0 +1,237 @@
+{
+  "scope": "Supplied fictional recreational record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "All valid partitions, every partnership1 and opponent2.",
+      "invalid_partition_rounds": [],
+      "partnership_counts": [
+        {
+          "pair": "A/B",
+          "count": 1
+        },
+        {
+          "pair": "A/C",
+          "count": 1
+        },
+        {
+          "pair": "A/D",
+          "count": 1
+        },
+        {
+          "pair": "B/C",
+          "count": 1
+        },
+        {
+          "pair": "B/D",
+          "count": 1
+        },
+        {
+          "pair": "C/D",
+          "count": 1
+        }
+      ],
+      "opponent_counts": [
+        {
+          "pair": "A/B",
+          "count": 2
+        },
+        {
+          "pair": "A/C",
+          "count": 2
+        },
+        {
+          "pair": "A/D",
+          "count": 2
+        },
+        {
+          "pair": "B/C",
+          "count": 2
+        },
+        {
+          "pair": "B/D",
+          "count": 2
+        },
+        {
+          "pair": "C/D",
+          "count": 2
+        }
+      ],
+      "missing_partnerships": [],
+      "repeated_partnerships": [],
+      "underrepresented_opponents": [],
+      "overrepresented_opponents": []
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Repeated/missing partnerships and opponent imbalance.",
+      "invalid_partition_rounds": [],
+      "partnership_counts": [
+        {
+          "pair": "A/B",
+          "count": 2
+        },
+        {
+          "pair": "A/C",
+          "count": 1
+        },
+        {
+          "pair": "A/D",
+          "count": 0
+        },
+        {
+          "pair": "B/C",
+          "count": 0
+        },
+        {
+          "pair": "B/D",
+          "count": 1
+        },
+        {
+          "pair": "C/D",
+          "count": 2
+        }
+      ],
+      "opponent_counts": [
+        {
+          "pair": "A/B",
+          "count": 1
+        },
+        {
+          "pair": "A/C",
+          "count": 2
+        },
+        {
+          "pair": "A/D",
+          "count": 3
+        },
+        {
+          "pair": "B/C",
+          "count": 3
+        },
+        {
+          "pair": "B/D",
+          "count": 2
+        },
+        {
+          "pair": "C/D",
+          "count": 1
+        }
+      ],
+      "missing_partnerships": [
+        "A/D",
+        "B/C"
+      ],
+      "repeated_partnerships": [
+        "A/B",
+        "C/D"
+      ],
+      "underrepresented_opponents": [
+        "A/B",
+        "C/D"
+      ],
+      "overrepresented_opponents": [
+        "A/D",
+        "B/C"
+      ]
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Invalid partition; count only valid rounds.",
+      "invalid_partition_rounds": [
+        2
+      ],
+      "partnership_counts": [
+        {
+          "pair": "A/B",
+          "count": 1
+        },
+        {
+          "pair": "A/C",
+          "count": 0
+        },
+        {
+          "pair": "A/D",
+          "count": 1
+        },
+        {
+          "pair": "B/C",
+          "count": 1
+        },
+        {
+          "pair": "B/D",
+          "count": 0
+        },
+        {
+          "pair": "C/D",
+          "count": 1
+        }
+      ],
+      "opponent_counts": [
+        {
+          "pair": "A/B",
+          "count": 1
+        },
+        {
+          "pair": "A/C",
+          "count": 2
+        },
+        {
+          "pair": "A/D",
+          "count": 1
+        },
+        {
+          "pair": "B/C",
+          "count": 1
+        },
+        {
+          "pair": "B/D",
+          "count": 2
+        },
+        {
+          "pair": "C/D",
+          "count": 1
+        }
+      ],
+      "missing_partnerships": [
+        "A/C",
+        "B/D"
+      ],
+      "repeated_partnerships": [],
+      "underrepresented_opponents": [
+        "A/B",
+        "A/D",
+        "B/C",
+        "C/D"
+      ],
+      "overrepresented_opponents": []
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "valid_partition_groups": 2,
+    "balanced_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic supplied recreational metadata audit only; no actual ranking, wagering, prediction, competition decision or action."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,94 @@
+{
+  "scope": "Supplied fictional recreational record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "All three mini points3, identity score differences +2,−1,−1.",
+      "table": [
+        {
+          "team": "A",
+          "points": 3,
+          "for": 3,
+          "against": 1,
+          "diff": 2
+        },
+        {
+          "team": "B",
+          "points": 3,
+          "for": 2,
+          "against": 3,
+          "diff": -1
+        },
+        {
+          "team": "C",
+          "points": 3,
+          "for": 1,
+          "against": 2,
+          "diff": -1
+        }
+      ],
+      "claim_matches": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Claims ignore against scores; actual differences +2,-1,-1.",
+      "table": [
+        {
+          "team": "A",
+          "points": 3,
+          "for": 3,
+          "against": 1,
+          "diff": 2
+        },
+        {
+          "team": "B",
+          "points": 3,
+          "for": 2,
+          "against": 3,
+          "diff": -1
+        },
+        {
+          "team": "C",
+          "points": 3,
+          "for": 1,
+          "against": 2,
+          "diff": -1
+        }
+      ],
+      "claim_matches": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "AB repeated, CA missing; no complete mini-table.",
+      "table": [],
+      "claim_matches": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "valid_tables": 2,
+    "exact_claims": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic supplied recreational metadata audit only; no actual ranking, wagering, prediction, competition decision or action."
+  ],
+  "external_action_taken": false
+}

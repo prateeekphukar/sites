@@ -1,0 +1,57 @@
+{
+  "scope": "Supplied fictional recreational record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "A=first home1+second away3=4; B=first away2+second home0=2.",
+      "aggregate_A": 4,
+      "aggregate_B": 2,
+      "claim_matches": true,
+      "tied": false
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Position total 1/5 is not stable identity 4/2.",
+      "aggregate_A": 4,
+      "aggregate_B": 2,
+      "claim_matches": false,
+      "tied": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Two identity totals1/1 exact, but tied unresolved without supplied tie rule.",
+      "aggregate_A": 1,
+      "aggregate_B": 1,
+      "claim_matches": true,
+      "tied": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "valid_aggregate_records": 3,
+    "claim_matches": 2,
+    "unresolved_ties": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic supplied recreational metadata audit only; no actual ranking, wagering, prediction, competition decision or action."
+  ],
+  "external_action_taken": false
+}

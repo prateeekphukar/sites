@@ -1,0 +1,142 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "score_bounds": [
+      0,
+      10000
+    ]
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "aliases": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "semi1": [
+        "A",
+        "B"
+      ],
+      "semi2": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "key": "G2",
+      "aliases": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "semi1": [
+        "A",
+        "B"
+      ],
+      "semi2": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "key": "G3",
+      "aliases": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "semi1": [
+        "A",
+        "B"
+      ],
+      "semi2": [
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "id": "O1",
+      "ref": "E1",
+      "semi1": {
+        "home": "A",
+        "away": "B",
+        "hs": 2,
+        "as": 1,
+        "state": "completed"
+      },
+      "semi2": {
+        "home": "D",
+        "away": "C",
+        "hs": 3,
+        "as": 0,
+        "state": "completed"
+      },
+      "final_slots": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "id": "O2",
+      "ref": "E2",
+      "semi1": {
+        "home": "A",
+        "away": "B",
+        "hs": 2,
+        "as": 1,
+        "state": "completed"
+      },
+      "semi2": {
+        "home": "D",
+        "away": "C",
+        "hs": 3,
+        "as": 0,
+        "state": "completed"
+      },
+      "final_slots": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "id": "O3",
+      "ref": "E3",
+      "semi1": {
+        "home": "A",
+        "away": "B",
+        "hs": 1,
+        "as": 1,
+        "state": "completed"
+      },
+      "semi2": {
+        "home": "D",
+        "away": "C",
+        "hs": 3,
+        "as": 0,
+        "state": "completed"
+      },
+      "final_slots": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}
