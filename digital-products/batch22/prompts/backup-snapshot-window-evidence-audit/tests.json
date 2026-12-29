@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Exclusive end",
+    "input_change": "W5 at end",
+    "expected": "Outside hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Failure",
+    "input_change": "W2 failed",
+    "expected": "Known failed, not missing",
+    "model_executed": false
+  },
+  {
+    "scenario": "Overlap declaration",
+    "input_change": "Make W4 interval overlap W3",
+    "expected": "Hold both conflicting windows",
+    "model_executed": false
+  },
+  {
+    "scenario": "Optional",
+    "input_change": "W6 success optional",
+    "expected": "Excluded denominator",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Decorative Print Spool Usage Balance Reconcile Input",
+  "type": "object",
+  "properties": {
+    "decorative_only": {
+      "type": "boolean"
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scope_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "spool": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "start": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "end": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "opening_g": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "closing_g": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "complete_log": {
+            "enum": [
+              true,
+              false,
+              null
+            ]
+          },
+          "no_usage_affirmed": {
+            "enum": [
+              true,
+              false,
+              null
+            ]
+          },
+          "scope_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "scope_id",
+          "spool",
+          "revision",
+          "start",
+          "end",
+          "opening_g",
+          "closing_g",
+          "complete_log",
+          "no_usage_affirmed",
+          "scope_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "usage_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "spool": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "job_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "job_state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "used_g": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "event_id",
+          "spool",
+          "revision",
+          "date",
+          "job_alias",
+          "job_state",
+          "used_g",
+          "evidence_ref",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "decorative_only",
+    "scopes",
+    "usage_events"
+  ],
+  "additionalProperties": false
+}

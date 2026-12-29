@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pottery Test Tile Record Identity Reconcile Input",
+  "type": "object",
+  "properties": {
+    "decorative_only": {
+      "type": "boolean"
+    },
+    "expected_tiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "tile": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "source_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "tag": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "appearance_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "expected_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "requirement_id",
+          "tile",
+          "revision",
+          "source_alias",
+          "tag",
+          "appearance_alias",
+          "expected_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tile_observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "observation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "tile": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "source_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "tag": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "appearance_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "outcome": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "observed_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "observation_id",
+          "tile",
+          "revision",
+          "source_alias",
+          "tag",
+          "appearance_alias",
+          "outcome",
+          "observed_ref",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "decorative_only",
+    "expected_tiles",
+    "tile_observations"
+  ],
+  "additionalProperties": false
+}

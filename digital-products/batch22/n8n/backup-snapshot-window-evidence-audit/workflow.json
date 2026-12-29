@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Snapshot window evidence audit",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0220000-0000-4000-8000-000000000051",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"datasetAlias\": \"DATASET-A\",\n    \"policyRevision\": \"P1\"\n  },\n  \"expectedWindows\": [\n    {\n      \"windowKey\": \"A\",\n      \"windowRowId\": \"W-A\",\n      \"windowStart\": \"2027-01-21T08:00Z\",\n      \"windowEnd\": \"2027-01-21T10:00Z\",\n      \"requirement\": \"required\",\n      \"requirementRef\": \"R-A\",\n      \"datasetAlias\": \"DATASET-A\",\n      \"policyRevision\": \"P1\",\n      \"version\": \"V1\"\n    },\n    {\n      \"windowKey\": \"B\",\n      \"windowRowId\": \"W-B\",\n      \"windowStart\": \"2027-01-22T08:00Z\",\n      \"windowEnd\": \"2027-01-22T10:00Z\",\n      \"requirement\": \"required\",\n      \"requirementRef\": \"R-B\",\n      \"datasetAlias\": \"DATASET-A\",\n      \"policyRevision\": \"P1\",\n      \"version\": \"V1\"\n    },\n    {\n      \"windowKey\": \"C\",\n      \"windowRowId\": \"W-C\",\n      \"windowStart\": \"2027-01-23T08:00Z\",\n      \"windowEnd\": \"2027-01-23T10:00Z\",\n      \"requirement\": \"required\",\n      \"requirementRef\": \"R-C\",\n      \"datasetAlias\": \"DATASET-A\",\n      \"policyRevision\": \"P1\",\n      \"version\": \"V1\"\n    },\n    {\n      \"windowKey\": \"D\",\n      \"windowRowId\": null,\n      \"windowStart\": \"2027-01-24T08:00Z\",\n      \"windowEnd\": \"2027-01-24T10:00Z\",\n      \"requirement\": \"required\",\n      \"requirementRef\": \"R-D\",\n      \"datasetAlias\": \"DATASET-A\",\n      \"policyRevision\": \"P1\",\n      \"version\": \"V1\"\n    },\n    {\n      \"windowKey\": \"E\",\n      \"windowRowId\": \"W-E\",\n      \"windowStart\": \"2027-01-25T08:00Z\",\n      \"windowEnd\": \"2027-01-25T10:00Z\",\n      \"requirement\": \"required\",\n      \"requirementRef\": \"R-E\",\n      \"datasetAlias\": \"DATASET-A\",\n      \"policyRevision\": \"P1\",\n      \"version\": \"V1\"\n    },\n    {\n      \"windowKey\": \"F\",\n      \"windowRowId\": \"W-F\",\n      \"windowStart\": \"2027-01-26T08:00Z\",\n      \"windowEnd\": \"2027-01-26T10:00Z\",\n      \"requirement\": \"optional\",\n      \"requirementRef\": \"R-F\",\n      \"datasetAlias\": \"DATASET-A\",\n      \"policyRevision\": \"P1\",\n      \"version\": \"V1\"\n    }\n  ],\n  \"snapshotRecords\": [\n    {\n      \"windowKey\": \"A\",\n      \"recordId\": \"1\",\n      \"status\": \"succeeded\",\n      \"snapshotAlias\": \"SNAP-1\",\n      \"evidenceRef\": \"E-1\",\n      \"observedAt\": \"2027-01-21T09:00Z\",\n      \"datasetAlias\": \"DATASET-A\",\n      \"policyRevision\": \"P1\",\n      \"version\": \"V1\"\n    },\n    {\n      \"windowKey\": \"B\",\n      \"recordId\": \"2\",\n      \"status\": \"failed\",\n      \"snapshotAlias\": null,\n      \"evidenceRef\": \"E-2\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"datasetAlias\": \"DATASET-A\",\n      \"policyRevision\": \"P1\",\n      \"version\": \"V1\"\n    },\n    {\n      \"windowKey\": \"C\",\n      \"recordId\": \"3\",\n      \"status\": \"not_run\",\n      \"snapshotAlias\": null,\n      \"evidenceRef\": \"E-3\",\n      \"observedAt\": \"2027-01-23T09:00Z\",\n      \"datasetAlias\": \"DATASET-A\",\n      \"policyRevision\": \"P1\",\n      \"version\": \"V1\"\n    },\n    {\n      \"windowKey\": \"D\",\n      \"recordId\": \"4\",\n      \"status\": \"succeeded\",\n      \"snapshotAlias\": \"SNAP-4\",\n      \"evidenceRef\": \"E-4\",\n      \"observedAt\": \"2027-01-24T09:00Z\",\n      \"datasetAlias\": \"DATASET-A\",\n      \"policyRevision\": \"P1\",\n      \"version\": \"V1\"\n    },\n    {\n      \"windowKey\": \"EXTRA\",\n      \"recordId\": \"5\",\n      \"status\": \"succeeded\",\n      \"snapshotAlias\": \"SNAP-5\",\n      \"evidenceRef\": \"E-5\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"datasetAlias\": \"DATASET-A\",\n      \"policyRevision\": \"P1\",\n      \"version\": \"V1\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0220000-0000-4000-8000-000000000052",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst scope=cfg.scope;if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef))throw new Error('Declared version and scope reference required');\nconst stampOK=v=>{const t=stamp(v);return t!==null&&t<=cutoff;};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst exact=(r,ref,fields)=>fields.every(f=>id(r[f])&&r[f]===ref[f]);\nconst uniqueness=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst routes=(results,unclassified,extra={})=>({cutoff:utc(cutoff),results,unclassified,unclassifiedHeld:unclassified.length,counts:tally(results),reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','complete','exact'].includes(r.route)),...extra});\nconst start=stamp(scope.effectiveAt);if(start===null||start>cutoff)throw new Error('scope.effectiveAt must be explicit and no later than cutoff');\nconst fresh=v=>stampOK(v)&&stamp(v)>=start;\nconst micro=v=>{if(!amount(v))return null;const n=Math.round(v*1000000);return Math.abs(v-n/1000000)<=Math.max(1e-12,Number.EPSILON*v)?BigInt(n):null;};\nconst toNum=n=>n>=-1000000000000000n&&n<=1000000000000000n?Number(n)/1000000:null;\nif(!id(scope.datasetAlias)||!id(scope.policyRevision))throw new Error('Declared dataset/policy revision required');\nconst expected=list('expectedWindows'),observed=list('snapshotRecords'),logical=r=>id(r.windowKey)?r.windowKey:null;\nconst em=group(expected,logical),om=group(observed,logical),ei=ix(expected,'windowRowId'),oi=ix(observed,'recordId'),oe=ix(observed,'evidenceRef'),os=ix(observed,'snapshotAlias');\nconst unclassified=unlinked([['expected',expected,logical],['observed',observed,logical]]);\nfor(const [k,rs] of om)if(!em.has(k))unclassified.push({source:'observed',windowKey:k,rowCount:rs.length,reason:'unknown_window'});\nconst scoped=r=>exact(r,scope,['datasetAlias','policyRevision','version']);\nconst windowRows=expected.filter(r=>obj(r)&&logical(r)!==null&&scoped(r)&&stamp(r.windowStart)!==null&&stamp(r.windowEnd)!==null&&stamp(r.windowStart)>=start&&stamp(r.windowEnd)>stamp(r.windowStart)&&stamp(r.windowEnd)<=cutoff).map(r=>({key:r.windowKey,a:stamp(r.windowStart),b:stamp(r.windowEnd)})).sort((x,y)=>x.a-y.a||x.b-y.b);\nconst overlapping=new Set();let maxEnd=-Infinity,maxKey=null;\nfor(const w of windowRows){if(w.a<maxEnd){overlapping.add(w.key);overlapping.add(maxKey);}if(w.b>maxEnd){maxEnd=w.b;maxKey=w.key;}}\nconst results=[];\nfor(const [k,ls] of em){const e=ls[0].r,rs=om.get(k)||[];let route='held',reason='invalid_expected',state=null;const statuses=new Set(ls.map(({r})=>r.requirement)),requirement=statuses.size===1&&['required','optional'].includes(e.requirement)?e.requirement:'unknown';\nconst a=stamp(e.windowStart),b=stamp(e.windowEnd);\nif(ls.length===1&&scoped(e)&&uniqueness(ei,e,'windowRowId')&&id(e.requirementRef)&&requirement!=='unknown'&&a!==null&&b!==null&&a>=start&&b>a&&b<=cutoff&&!overlapping.has(k)){\nif(rs.length===0){if(requirement==='optional'){route='optional_absent';reason=null;}else {route='missing';reason='missing_snapshot_record';}}\nelse if(rs.length!==1)reason='duplicate_record';\nelse{const r=rs[0].r,t=stamp(r.observedAt);if(!scoped(r)||!uniqueness(oi,r,'recordId')||!uniqueness(oe,r,'evidenceRef')||!fresh(r.observedAt)||t<a||t>=b||!['succeeded','failed','not_run'].includes(r.status)||(r.status==='succeeded'?!uniqueness(os,r,'snapshotAlias'):r.snapshotAlias!==null))reason='invalid_or_late_observation';\nelse{state=r.status;route=state==='succeeded'?'complete':state;reason=null;}}}\nelse if(overlapping.has(k))reason='overlapping_declared_window';\nresults.push({windowKey:k,requirement,state,route,reason});}\nconst req=results.filter(r=>r.requirement==='required'),unknown=results.some(r=>r.requirement==='unknown')||unclassified.some(r=>r.source==='expected');\nreturn out(routes(results,unclassified,{requiredWindows:req.length,succeededCoverage:unknown?null:pct(req.filter(r=>r.route==='complete').length,req.length),optionalWindows:results.filter(r=>r.requirement==='optional').length,reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['complete','optional_absent'].includes(r.route))}));\n"
+      },
+      "id": "b0220000-0000-4000-8000-000000000053",
+      "name": "Review Snapshot window evidence audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Snapshot window evidence audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0221000-0000-4000-8000-000000000005",
+  "tags": []
+}

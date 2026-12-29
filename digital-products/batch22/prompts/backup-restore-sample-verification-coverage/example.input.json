@@ -1,0 +1,127 @@
+{
+  "scope": {
+    "revision": "V2",
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "OBJ1",
+      "run": "RUN-SYN",
+      "revision": "V2",
+      "snapshot_alias": "SNAP-SYN",
+      "object_alias": "OBJ1",
+      "expected_bytes": 10,
+      "fingerprint_label": "LABEL-A"
+    },
+    {
+      "key": "OBJ2",
+      "run": "RUN-SYN",
+      "revision": "V2",
+      "snapshot_alias": "SNAP-SYN",
+      "object_alias": "OBJ2",
+      "expected_bytes": 0,
+      "fingerprint_label": "LABEL-B"
+    },
+    {
+      "key": "OBJ3",
+      "run": "RUN-SYN",
+      "revision": "V2",
+      "snapshot_alias": "SNAP-SYN",
+      "object_alias": "OBJ3",
+      "expected_bytes": 30,
+      "fingerprint_label": "LABEL-C"
+    },
+    {
+      "key": "OBJ4",
+      "run": "RUN-SYN",
+      "revision": "V2",
+      "snapshot_alias": "SNAP-SYN",
+      "object_alias": "OBJ4",
+      "expected_bytes": 20,
+      "fingerprint_label": "LABEL-D"
+    },
+    {
+      "key": "OBJ5",
+      "run": "RUN-SYN",
+      "revision": "V2",
+      "snapshot_alias": "SNAP-SYN",
+      "object_alias": "OBJ5",
+      "expected_bytes": 8,
+      "fingerprint_label": "LABEL-E"
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "OBJ1",
+      "id": "O1",
+      "ref": "E1",
+      "run": "RUN-SYN",
+      "revision": "V2",
+      "snapshot_alias": "SNAP-SYN",
+      "object_alias": "OBJ1",
+      "state": "retrieved",
+      "observed_bytes": 10,
+      "fingerprint_label": "LABEL-A"
+    },
+    {
+      "type": "observation",
+      "key": "OBJ2",
+      "id": "O2",
+      "ref": "E2",
+      "run": "RUN-SYN",
+      "revision": "V2",
+      "snapshot_alias": "SNAP-SYN",
+      "object_alias": "OBJ2",
+      "state": "retrieved",
+      "observed_bytes": 0,
+      "fingerprint_label": "LABEL-B"
+    },
+    {
+      "type": "observation",
+      "key": "OBJ3",
+      "id": "O3",
+      "ref": "E3",
+      "run": "RUN-SYN",
+      "revision": "V2",
+      "snapshot_alias": "SNAP-SYN",
+      "object_alias": "OBJ3",
+      "state": "retrieved",
+      "observed_bytes": 29,
+      "fingerprint_label": "LABEL-X"
+    },
+    {
+      "type": "observation",
+      "key": "OBJ4",
+      "id": "O4",
+      "ref": "E4",
+      "run": "RUN-SYN",
+      "revision": "V2",
+      "snapshot_alias": "SNAP-SYN",
+      "object_alias": "OBJ4",
+      "state": "not_retrieved",
+      "observed_bytes": null,
+      "fingerprint_label": null
+    },
+    {
+      "type": "observation",
+      "key": "OBJ5",
+      "id": "",
+      "ref": "E5",
+      "run": "RUN-SYN",
+      "revision": "V2",
+      "snapshot_alias": "SNAP-SYN",
+      "object_alias": "OBJ5",
+      "state": "retrieved",
+      "observed_bytes": 8,
+      "fingerprint_label": "LABEL-E"
+    },
+    {
+      "type": "unknown",
+      "key": "",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

@@ -1,0 +1,386 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "decorative_only": true,
+      "expected_tiles": [
+        {
+          "requirement_id": "R1",
+          "tile": "TILE-A",
+          "revision": "V1",
+          "source_alias": "SRC-A",
+          "tag": "TAG-A",
+          "appearance_alias": "COLOR-A",
+          "expected_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "tile": "TILE-B",
+          "revision": "V1",
+          "source_alias": "SRC-A",
+          "tag": "TAG-B",
+          "appearance_alias": "COLOR-B",
+          "expected_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "tile": "TILE-C",
+          "revision": "V1",
+          "source_alias": "SRC-B",
+          "tag": "TAG-C",
+          "appearance_alias": "COLOR-C",
+          "expected_ref": "QR3"
+        }
+      ],
+      "tile_observations": [
+        {
+          "observation_id": "O1",
+          "tile": "TILE-A",
+          "revision": "V1",
+          "source_alias": "SRC-A",
+          "tag": "TAG-A",
+          "appearance_alias": "COLOR-A",
+          "outcome": "present",
+          "observed_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "tile": "TILE-B",
+          "revision": "V1",
+          "source_alias": "SRC-A",
+          "tag": "TAG-X",
+          "appearance_alias": "COLOR-B",
+          "outcome": "present",
+          "observed_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "tile": "TILE-C",
+          "revision": "V1",
+          "source_alias": "SRC-B",
+          "tag": "TAG-C",
+          "appearance_alias": null,
+          "outcome": "not_recorded",
+          "observed_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "tile": null,
+          "revision": "V1",
+          "source_alias": "SRC-B",
+          "tag": "TAG-C",
+          "appearance_alias": null,
+          "outcome": "not_recorded",
+          "observed_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "tile": null,
+          "revision": null,
+          "source_alias": null,
+          "tag": null,
+          "appearance_alias": null,
+          "outcome": null,
+          "observed_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One of three known tile records matches; one tag mismatch held; one missing admin held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real data, functional/weapon design or technical fabrication, printer/kiln settings, glaze chemistry, actual file/system access, backup/restore, credentials or recoverability assurances."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "TILE-A/V1/SRC-A",
+          "state": "matched_recorded",
+          "mismatched_fields": [],
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "TILE-B/V1/SRC-A",
+          "state": "held_identity_mismatch",
+          "mismatched_fields": [
+            "tag"
+          ],
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "TILE-C/V1/SRC-B",
+          "state": "held_missing_admin",
+          "mismatched_fields": [],
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "held_count": 2,
+      "unidentified_partial_rows": 1,
+      "known_required_count": 3,
+      "matched_count": 1,
+      "not_recorded_count": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "decorative_only": true,
+        "expected_tiles": [
+          {
+            "requirement_id": "R1",
+            "tile": "TILE-A",
+            "revision": "V1",
+            "source_alias": "SRC-A",
+            "tag": "TAG-A",
+            "appearance_alias": "COLOR-A",
+            "expected_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "tile": "TILE-B",
+            "revision": "V1",
+            "source_alias": "SRC-A",
+            "tag": "TAG-B",
+            "appearance_alias": "COLOR-B",
+            "expected_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "tile": "TILE-C",
+            "revision": "V1",
+            "source_alias": "SRC-B",
+            "tag": "TAG-C",
+            "appearance_alias": "COLOR-C",
+            "expected_ref": "QR3"
+          }
+        ],
+        "tile_observations": [
+          {
+            "observation_id": "O1",
+            "tile": "TILE-A",
+            "revision": "V1",
+            "source_alias": "SRC-A",
+            "tag": "TAG-A",
+            "appearance_alias": "COLOR-A",
+            "outcome": "present",
+            "observed_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "tile": "TILE-B",
+            "revision": "V1",
+            "source_alias": "SRC-A",
+            "tag": "TAG-X",
+            "appearance_alias": "COLOR-B",
+            "outcome": "present",
+            "observed_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "tile": "TILE-C",
+            "revision": "V1",
+            "source_alias": "SRC-B",
+            "tag": "TAG-C",
+            "appearance_alias": null,
+            "outcome": "not_recorded",
+            "observed_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "tile": null,
+            "revision": "V1",
+            "source_alias": "SRC-B",
+            "tag": "TAG-C",
+            "appearance_alias": null,
+            "outcome": "not_recorded",
+            "observed_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "tile": null,
+            "revision": null,
+            "source_alias": null,
+            "tag": null,
+            "appearance_alias": null,
+            "outcome": null,
+            "observed_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One of three known tile records matches; one tag mismatch held; one missing admin held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, functional/weapon design or technical fabrication, printer/kiln settings, glaze chemistry, actual file/system access, backup/restore, credentials or recoverability assurances."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "TILE-A/V1/SRC-A",
+            "state": "matched_recorded",
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "TILE-B/V1/SRC-A",
+            "state": "held_identity_mismatch",
+            "mismatched_fields": [
+              "tag"
+            ],
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "TILE-C/V1/SRC-B",
+            "state": "held_missing_admin",
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 3,
+        "matched_count": 1,
+        "not_recorded_count": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, functional/weapon design or technical fabrication, printer/kiln settings, glaze chemistry, actual file/system access, backup/restore, credentials or recoverability assurances."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "TILE-A/V1/SRC-A",
+            "state": "matched_recorded",
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "TILE-B/V1/SRC-A",
+            "state": "held_identity_mismatch",
+            "mismatched_fields": [
+              "tag"
+            ],
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "TILE-C/V1/SRC-B",
+            "state": "held_missing_admin",
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 3,
+        "matched_count": 1,
+        "not_recorded_count": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Explicit not_recorded with exact tag",
+      "expected_behavior": "Separate no-result state, never inferred.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Tag or appearance mismatch",
+      "expected_behavior": "Hold exact identity mismatch.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Stale/wrong revision, unknown type, duplicate",
+      "expected_behavior": "Hold, no latest selector.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known missing admin vs partial/blank or nondecorative",
+      "expected_behavior": "Known held, partial separate, blank ignored; prohibited blocked.",
+      "executed": false
+    }
+  ]
+}

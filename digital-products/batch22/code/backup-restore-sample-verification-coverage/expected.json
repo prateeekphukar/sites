@@ -1,0 +1,36 @@
+{
+  "run": "RUN1",
+  "snapshot": "SN1",
+  "revision": "V1",
+  "required": 2,
+  "matched": 1,
+  "coveragePct": 50,
+  "rows": [
+    {
+      "sample": "S1",
+      "state": "retrieved",
+      "expectedBytes": 0,
+      "observedBytes": 0,
+      "expectedLabel": "LABEL-A",
+      "observedLabel": "LABEL-A",
+      "mismatches": [],
+      "status": "matched",
+      "reason": null
+    },
+    {
+      "sample": "S2",
+      "state": "not-retrieved",
+      "expectedBytes": 10,
+      "observedBytes": null,
+      "expectedLabel": "LABEL-B",
+      "observedLabel": null,
+      "mismatches": [],
+      "status": "not-retrieved",
+      "reason": null
+    }
+  ],
+  "unidentified": [],
+  "extras": [],
+  "unclassifiedHeld": 0,
+  "status": "held"
+}

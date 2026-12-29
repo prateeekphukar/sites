@@ -1,0 +1,73 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "W1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Explicit succeeded record inside declared window; no assurance",
+      "recorded_status": "succeeded",
+      "in_window": true
+    },
+    {
+      "key": "W2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Explicit failed within window",
+      "recorded_status": "failed",
+      "in_window": true
+    },
+    {
+      "key": "W3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Explicit not run recorded within window",
+      "recorded_status": "not_run",
+      "in_window": true
+    },
+    {
+      "key": "W4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Missing observation admin ID",
+      "recorded_status": null,
+      "in_window": null
+    },
+    {
+      "key": "W5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Exactly at exclusive end, outside declared window",
+      "recorded_status": null,
+      "in_window": false
+    }
+  ],
+  "metrics": {
+    "logical_keys": 5,
+    "verified": 1,
+    "held_or_exception": 4,
+    "unclassified": 1,
+    "valid_required_records": 3,
+    "recorded_succeeded": 1,
+    "recorded_failed": 1,
+    "recorded_not_run": 1,
+    "excluded_optional_valid": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,84 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "S1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Opening 100−(20+10)=70 grams recorded; closing 70",
+      "opening_g": 100,
+      "observed_closing_g": 70,
+      "used_g": 30,
+      "calculated_closing_g": 70,
+      "difference_g": 0
+    },
+    {
+      "key": "S2",
+      "status": "mismatch",
+      "refs": [
+        "E3"
+      ],
+      "reason": "80−20=60 vs closing 50; difference +10",
+      "opening_g": 80,
+      "observed_closing_g": 50,
+      "used_g": 20,
+      "calculated_closing_g": 60,
+      "difference_g": 10
+    },
+    {
+      "key": "S3",
+      "status": "verified",
+      "refs": [],
+      "reason": "Explicit complete no-event record and zero balance",
+      "opening_g": 0,
+      "observed_closing_g": 0,
+      "used_g": 0,
+      "calculated_closing_g": 0,
+      "difference_g": 0
+    },
+    {
+      "key": "S4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Recorded usage 25 exceeds opening 20 grams",
+      "opening_g": 20,
+      "observed_closing_g": 0,
+      "used_g": null,
+      "calculated_closing_g": null,
+      "difference_g": null
+    },
+    {
+      "key": "S5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Known spool observation lacks admin ID",
+      "opening_g": 50,
+      "observed_closing_g": 40,
+      "used_g": null,
+      "calculated_closing_g": null,
+      "difference_g": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 5,
+    "verified": 2,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "complete_balances": 3,
+    "exact_matches": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

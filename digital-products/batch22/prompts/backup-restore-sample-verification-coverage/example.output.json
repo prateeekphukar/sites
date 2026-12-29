@@ -1,0 +1,81 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "OBJ1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Supplied byte count and opaque label match",
+      "recorded_state": "retrieved",
+      "expected_bytes": 10,
+      "observed_bytes": 10,
+      "labels_equal": true
+    },
+    {
+      "key": "OBJ2",
+      "status": "verified",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Explicit retrieved zero bytes and label match",
+      "recorded_state": "retrieved",
+      "expected_bytes": 0,
+      "observed_bytes": 0,
+      "labels_equal": true
+    },
+    {
+      "key": "OBJ3",
+      "status": "mismatch",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Both bytes and opaque label differ",
+      "recorded_state": "retrieved",
+      "expected_bytes": 30,
+      "observed_bytes": 29,
+      "labels_equal": false
+    },
+    {
+      "key": "OBJ4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Explicit not_retrieved, no observed values",
+      "recorded_state": "not_retrieved",
+      "expected_bytes": 20,
+      "observed_bytes": null,
+      "labels_equal": null
+    },
+    {
+      "key": "OBJ5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Missing observation admin ID",
+      "recorded_state": null,
+      "expected_bytes": 8,
+      "observed_bytes": null,
+      "labels_equal": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 5,
+    "verified": 2,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "valid_retrieved_records": 3,
+    "exact_metadata_matches": 2,
+    "explicit_not_retrieved": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

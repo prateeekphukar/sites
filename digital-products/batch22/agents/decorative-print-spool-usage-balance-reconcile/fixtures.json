@@ -1,0 +1,431 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "decorative_only": true,
+      "scopes": [
+        {
+          "scope_id": "S1",
+          "spool": "SP-A",
+          "revision": "V1",
+          "start": "2027-01-01",
+          "end": "2027-01-06",
+          "opening_g": 100,
+          "closing_g": 60,
+          "complete_log": true,
+          "no_usage_affirmed": false,
+          "scope_ref": "SR1"
+        },
+        {
+          "scope_id": "S2",
+          "spool": "SP-B",
+          "revision": "V1",
+          "start": "2027-01-01",
+          "end": "2027-01-06",
+          "opening_g": 30,
+          "closing_g": 30,
+          "complete_log": true,
+          "no_usage_affirmed": true,
+          "scope_ref": "SR2"
+        },
+        {
+          "scope_id": null,
+          "spool": "SP-C",
+          "revision": "V1",
+          "start": "2027-01-01",
+          "end": "2027-01-06",
+          "opening_g": 50,
+          "closing_g": 40,
+          "complete_log": true,
+          "no_usage_affirmed": false,
+          "scope_ref": "SR3"
+        }
+      ],
+      "usage_events": [
+        {
+          "event_id": "E1",
+          "spool": "SP-A",
+          "revision": "V1",
+          "date": "2027-01-02",
+          "job_alias": "ORN-A",
+          "job_state": "completed",
+          "used_g": 25,
+          "evidence_ref": "ER1",
+          "record_type": "usage"
+        },
+        {
+          "event_id": "E2",
+          "spool": "SP-A",
+          "revision": "V1",
+          "date": "2027-01-06",
+          "job_alias": "TAG-A",
+          "job_state": "abandoned",
+          "used_g": 10,
+          "evidence_ref": "ER2",
+          "record_type": "usage"
+        },
+        {
+          "event_id": "E3",
+          "spool": "SP-C",
+          "revision": "V1",
+          "date": "2027-01-06",
+          "job_alias": "ORN-B",
+          "job_state": "completed",
+          "used_g": 10,
+          "evidence_ref": "ER3",
+          "record_type": "usage"
+        },
+        {
+          "event_id": "E4",
+          "spool": null,
+          "revision": "V1",
+          "date": "2027-01-06",
+          "job_alias": "TAG-B",
+          "job_state": "completed",
+          "used_g": 5,
+          "evidence_ref": "ER4",
+          "record_type": "usage"
+        },
+        {
+          "event_id": null,
+          "spool": null,
+          "revision": null,
+          "date": null,
+          "job_alias": null,
+          "job_state": null,
+          "used_g": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "SP-A used 35 g, calculated closing 65 g vs observed 60, +5 difference; SP-B explicit no usage matches; SP-C held missing admin.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real data, functional/weapon design or technical fabrication, printer/kiln settings, glaze chemistry, actual file/system access, backup/restore, credentials or recoverability assurances."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "SP-A/V1/2027-01-01/2027-01-06",
+          "state": "difference_recorded",
+          "opening_g": 100,
+          "observed_closing_g": 60,
+          "recorded_usage_g": 35,
+          "calculated_closing_g": 65,
+          "difference_g": 5,
+          "evidence_refs": [
+            "SR1",
+            "ER1",
+            "ER2"
+          ]
+        },
+        {
+          "key": "SP-B/V1/2027-01-01/2027-01-06",
+          "state": "matched_recorded",
+          "opening_g": 30,
+          "observed_closing_g": 30,
+          "recorded_usage_g": 0,
+          "calculated_closing_g": 30,
+          "difference_g": 0,
+          "evidence_refs": [
+            "SR2"
+          ]
+        },
+        {
+          "key": "SP-C/V1/2027-01-01/2027-01-06",
+          "state": "held_missing_admin",
+          "opening_g": 50,
+          "observed_closing_g": 40,
+          "recorded_usage_g": null,
+          "calculated_closing_g": null,
+          "difference_g": null,
+          "evidence_refs": [
+            "SR3",
+            "ER3"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_scope_count": 3,
+      "assessed_count": 2
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "decorative_only": true,
+        "scopes": [
+          {
+            "scope_id": "S1",
+            "spool": "SP-A",
+            "revision": "V1",
+            "start": "2027-01-01",
+            "end": "2027-01-06",
+            "opening_g": 100,
+            "closing_g": 60,
+            "complete_log": true,
+            "no_usage_affirmed": false,
+            "scope_ref": "SR1"
+          },
+          {
+            "scope_id": "S2",
+            "spool": "SP-B",
+            "revision": "V1",
+            "start": "2027-01-01",
+            "end": "2027-01-06",
+            "opening_g": 30,
+            "closing_g": 30,
+            "complete_log": true,
+            "no_usage_affirmed": true,
+            "scope_ref": "SR2"
+          },
+          {
+            "scope_id": null,
+            "spool": "SP-C",
+            "revision": "V1",
+            "start": "2027-01-01",
+            "end": "2027-01-06",
+            "opening_g": 50,
+            "closing_g": 40,
+            "complete_log": true,
+            "no_usage_affirmed": false,
+            "scope_ref": "SR3"
+          }
+        ],
+        "usage_events": [
+          {
+            "event_id": "E1",
+            "spool": "SP-A",
+            "revision": "V1",
+            "date": "2027-01-02",
+            "job_alias": "ORN-A",
+            "job_state": "completed",
+            "used_g": 25,
+            "evidence_ref": "ER1",
+            "record_type": "usage"
+          },
+          {
+            "event_id": "E2",
+            "spool": "SP-A",
+            "revision": "V1",
+            "date": "2027-01-06",
+            "job_alias": "TAG-A",
+            "job_state": "abandoned",
+            "used_g": 10,
+            "evidence_ref": "ER2",
+            "record_type": "usage"
+          },
+          {
+            "event_id": "E3",
+            "spool": "SP-C",
+            "revision": "V1",
+            "date": "2027-01-06",
+            "job_alias": "ORN-B",
+            "job_state": "completed",
+            "used_g": 10,
+            "evidence_ref": "ER3",
+            "record_type": "usage"
+          },
+          {
+            "event_id": "E4",
+            "spool": null,
+            "revision": "V1",
+            "date": "2027-01-06",
+            "job_alias": "TAG-B",
+            "job_state": "completed",
+            "used_g": 5,
+            "evidence_ref": "ER4",
+            "record_type": "usage"
+          },
+          {
+            "event_id": null,
+            "spool": null,
+            "revision": null,
+            "date": null,
+            "job_alias": null,
+            "job_state": null,
+            "used_g": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "SP-A used 35 g, calculated closing 65 g vs observed 60, +5 difference; SP-B explicit no usage matches; SP-C held missing admin.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, functional/weapon design or technical fabrication, printer/kiln settings, glaze chemistry, actual file/system access, backup/restore, credentials or recoverability assurances."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "SP-A/V1/2027-01-01/2027-01-06",
+            "state": "difference_recorded",
+            "opening_g": 100,
+            "observed_closing_g": 60,
+            "recorded_usage_g": 35,
+            "calculated_closing_g": 65,
+            "difference_g": 5,
+            "evidence_refs": [
+              "SR1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "SP-B/V1/2027-01-01/2027-01-06",
+            "state": "matched_recorded",
+            "opening_g": 30,
+            "observed_closing_g": 30,
+            "recorded_usage_g": 0,
+            "calculated_closing_g": 30,
+            "difference_g": 0,
+            "evidence_refs": [
+              "SR2"
+            ]
+          },
+          {
+            "key": "SP-C/V1/2027-01-01/2027-01-06",
+            "state": "held_missing_admin",
+            "opening_g": 50,
+            "observed_closing_g": 40,
+            "recorded_usage_g": null,
+            "calculated_closing_g": null,
+            "difference_g": null,
+            "evidence_refs": [
+              "SR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_scope_count": 3,
+        "assessed_count": 2
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, functional/weapon design or technical fabrication, printer/kiln settings, glaze chemistry, actual file/system access, backup/restore, credentials or recoverability assurances."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "SP-A/V1/2027-01-01/2027-01-06",
+            "state": "difference_recorded",
+            "opening_g": 100,
+            "observed_closing_g": 60,
+            "recorded_usage_g": 35,
+            "calculated_closing_g": 65,
+            "difference_g": 5,
+            "evidence_refs": [
+              "SR1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "SP-B/V1/2027-01-01/2027-01-06",
+            "state": "matched_recorded",
+            "opening_g": 30,
+            "observed_closing_g": 30,
+            "recorded_usage_g": 0,
+            "calculated_closing_g": 30,
+            "difference_g": 0,
+            "evidence_refs": [
+              "SR2"
+            ]
+          },
+          {
+            "key": "SP-C/V1/2027-01-01/2027-01-06",
+            "state": "held_missing_admin",
+            "opening_g": 50,
+            "observed_closing_g": 40,
+            "recorded_usage_g": null,
+            "calculated_closing_g": null,
+            "difference_g": null,
+            "evidence_refs": [
+              "SR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_scope_count": 3,
+        "assessed_count": 2
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Opening100, usage25+10, closing60",
+      "expected_behavior": "Calculated65, difference+5.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "No events and explicit complete/no usage",
+      "expected_behavior": "Zero qualifies; absent affirmation held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate, excess usage, stale/wrong scope, unknown type",
+      "expected_behavior": "Hold, no cap.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known missing admin/partial/blank or prohibited scope",
+      "expected_behavior": "Known held, partial separate, blank ignored; prohibited blocked.",
+      "executed": false
+    }
+  ]
+}

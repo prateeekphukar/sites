@@ -1,0 +1,63 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "T1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Exact metadata and explicit descriptive state present",
+      "observed_state": "present",
+      "mismatched_fields": []
+    },
+    {
+      "key": "T2",
+      "status": "mismatch",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Abstract appearance code differs; hold clearance",
+      "observed_state": "present",
+      "mismatched_fields": [
+        "appearance"
+      ]
+    },
+    {
+      "key": "T3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Explicit descriptive result not recorded; no appearance inference",
+      "observed_state": "not_recorded",
+      "mismatched_fields": []
+    },
+    {
+      "key": "T4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Missing observation admin ID",
+      "observed_state": null,
+      "mismatched_fields": []
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "valid_compared": 2,
+    "exact_matches": 1,
+    "explicit_not_recorded": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

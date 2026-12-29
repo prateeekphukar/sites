@@ -1,0 +1,50 @@
+{
+  "batch": "B1",
+  "revision": "V1",
+  "effective": "2026-01-01T10:00Z",
+  "cutoff": "2026-01-02T12:00Z",
+  "expected": [
+    {
+      "type": "expected",
+      "id": "E1",
+      "evidence": "E1",
+      "revision": "V1",
+      "batch": "B1",
+      "piece": "P1",
+      "owner": "OWNER-A"
+    },
+    {
+      "type": "expected",
+      "id": "E2",
+      "evidence": "E2",
+      "revision": "V1",
+      "batch": "B1",
+      "piece": "P2",
+      "owner": "OWNER-B"
+    }
+  ],
+  "observed": [
+    {
+      "type": "observed",
+      "id": "O1",
+      "evidence": "O1",
+      "revision": "V1",
+      "batch": "B1",
+      "piece": "P1",
+      "owner": "OWNER-A",
+      "state": "collected",
+      "time": "2026-01-01T11:00Z"
+    },
+    {
+      "type": "observed",
+      "id": "O2",
+      "evidence": "O2",
+      "revision": "V1",
+      "batch": "B1",
+      "piece": "P2",
+      "owner": "OWNER-B",
+      "state": "waiting",
+      "time": "2026-01-01T11:00Z"
+    }
+  ]
+}

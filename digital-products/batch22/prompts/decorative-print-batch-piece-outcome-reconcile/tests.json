@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Recorded not produced",
+    "input_change": "B1 P3 explicit",
+    "expected": "Known outcome, not missing",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing record",
+    "input_change": "B3 P3 absent",
+    "expected": "Hold aggregate",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate piece",
+    "input_change": "Repeat B1 P1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong revision",
+    "input_change": "B2 P2 V1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

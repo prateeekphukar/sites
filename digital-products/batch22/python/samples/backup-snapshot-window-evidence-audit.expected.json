@@ -1,0 +1,47 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "hold_invalid": 1,
+    "optional_not_recorded": 1,
+    "recorded_failed": 1,
+    "recorded_not_run": 1,
+    "recorded_succeeded": 1
+  },
+  "overlap_pairs": [],
+  "recorded": 3,
+  "required": 4,
+  "succeeded": 1,
+  "success_coverage": "0.250000",
+  "windows": [
+    {
+      "dataset": "DATA1",
+      "required": true,
+      "status": "recorded_succeeded",
+      "window_id": "W1"
+    },
+    {
+      "dataset": "DATA1",
+      "required": true,
+      "status": "recorded_failed",
+      "window_id": "W2"
+    },
+    {
+      "dataset": "DATA1",
+      "required": true,
+      "status": "recorded_not_run",
+      "window_id": "W3"
+    },
+    {
+      "dataset": "DATA2",
+      "required": true,
+      "status": "hold_invalid",
+      "window_id": "W1"
+    },
+    {
+      "dataset": "DATA2",
+      "required": false,
+      "status": "optional_not_recorded",
+      "window_id": "W2"
+    }
+  ]
+}

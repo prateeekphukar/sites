@@ -1,0 +1,472 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "run_alias": "RUN-A",
+      "run_revision": "V1",
+      "snapshot_alias": "SNAP-A",
+      "required_samples": [
+        {
+          "requirement_id": "R1",
+          "object_alias": "OBJ-A",
+          "run_revision": "V1",
+          "snapshot_alias": "SNAP-A",
+          "expected_bytes": 0,
+          "expected_label": "LABEL-A",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "object_alias": "OBJ-B",
+          "run_revision": "V1",
+          "snapshot_alias": "SNAP-A",
+          "expected_bytes": 5,
+          "expected_label": "LABEL-B",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": "R3",
+          "object_alias": "OBJ-C",
+          "run_revision": "V1",
+          "snapshot_alias": "SNAP-A",
+          "expected_bytes": 10,
+          "expected_label": "LABEL-C",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": null,
+          "object_alias": "OBJ-D",
+          "run_revision": "V1",
+          "snapshot_alias": "SNAP-A",
+          "expected_bytes": 2,
+          "expected_label": "LABEL-D",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "sample_observations": [
+        {
+          "observation_id": "O1",
+          "object_alias": "OBJ-A",
+          "run_revision": "V1",
+          "snapshot_alias": "SNAP-A",
+          "state": "retrieved",
+          "observed_bytes": 0,
+          "observed_label": "LABEL-A",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "object_alias": "OBJ-B",
+          "run_revision": "V1",
+          "snapshot_alias": "SNAP-A",
+          "state": "retrieved",
+          "observed_bytes": 5,
+          "observed_label": "LABEL-X",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "object_alias": "OBJ-C",
+          "run_revision": "V1",
+          "snapshot_alias": "SNAP-A",
+          "state": "not_retrieved",
+          "observed_bytes": null,
+          "observed_label": null,
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "object_alias": "OBJ-D",
+          "run_revision": "V1",
+          "snapshot_alias": "SNAP-A",
+          "state": "retrieved",
+          "observed_bytes": 2,
+          "observed_label": "LABEL-D",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O5",
+          "object_alias": null,
+          "run_revision": "V1",
+          "snapshot_alias": "SNAP-A",
+          "state": "retrieved",
+          "observed_bytes": 0,
+          "observed_label": "LABEL-A",
+          "evidence_ref": "ER5",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "object_alias": null,
+          "run_revision": null,
+          "snapshot_alias": null,
+          "state": null,
+          "observed_bytes": null,
+          "observed_label": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Three of four known required objects assessed; zero-byte exact match, one label difference, one explicit not retrieved, one missing admin held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real data, functional/weapon design or technical fabrication, printer/kiln settings, glaze chemistry, actual file/system access, backup/restore, credentials or recoverability assurances."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "OBJ-A/V1/SNAP-A",
+          "state": "matched_recorded",
+          "observed_bytes": 0,
+          "mismatched_fields": [],
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "OBJ-B/V1/SNAP-A",
+          "state": "field_difference",
+          "observed_bytes": 5,
+          "mismatched_fields": [
+            "label"
+          ],
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "OBJ-C/V1/SNAP-A",
+          "state": "not_retrieved_recorded",
+          "observed_bytes": null,
+          "mismatched_fields": [],
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        },
+        {
+          "key": "OBJ-D/V1/SNAP-A",
+          "state": "held_missing_admin",
+          "observed_bytes": null,
+          "mismatched_fields": [],
+          "evidence_refs": [
+            "QR4",
+            "ER4"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_required_count": 4,
+      "assessed_count": 3,
+      "matched_count": 1,
+      "not_retrieved_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "run_alias": "RUN-A",
+        "run_revision": "V1",
+        "snapshot_alias": "SNAP-A",
+        "required_samples": [
+          {
+            "requirement_id": "R1",
+            "object_alias": "OBJ-A",
+            "run_revision": "V1",
+            "snapshot_alias": "SNAP-A",
+            "expected_bytes": 0,
+            "expected_label": "LABEL-A",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "object_alias": "OBJ-B",
+            "run_revision": "V1",
+            "snapshot_alias": "SNAP-A",
+            "expected_bytes": 5,
+            "expected_label": "LABEL-B",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "object_alias": "OBJ-C",
+            "run_revision": "V1",
+            "snapshot_alias": "SNAP-A",
+            "expected_bytes": 10,
+            "expected_label": "LABEL-C",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": null,
+            "object_alias": "OBJ-D",
+            "run_revision": "V1",
+            "snapshot_alias": "SNAP-A",
+            "expected_bytes": 2,
+            "expected_label": "LABEL-D",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "sample_observations": [
+          {
+            "observation_id": "O1",
+            "object_alias": "OBJ-A",
+            "run_revision": "V1",
+            "snapshot_alias": "SNAP-A",
+            "state": "retrieved",
+            "observed_bytes": 0,
+            "observed_label": "LABEL-A",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "object_alias": "OBJ-B",
+            "run_revision": "V1",
+            "snapshot_alias": "SNAP-A",
+            "state": "retrieved",
+            "observed_bytes": 5,
+            "observed_label": "LABEL-X",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "object_alias": "OBJ-C",
+            "run_revision": "V1",
+            "snapshot_alias": "SNAP-A",
+            "state": "not_retrieved",
+            "observed_bytes": null,
+            "observed_label": null,
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "object_alias": "OBJ-D",
+            "run_revision": "V1",
+            "snapshot_alias": "SNAP-A",
+            "state": "retrieved",
+            "observed_bytes": 2,
+            "observed_label": "LABEL-D",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O5",
+            "object_alias": null,
+            "run_revision": "V1",
+            "snapshot_alias": "SNAP-A",
+            "state": "retrieved",
+            "observed_bytes": 0,
+            "observed_label": "LABEL-A",
+            "evidence_ref": "ER5",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "object_alias": null,
+            "run_revision": null,
+            "snapshot_alias": null,
+            "state": null,
+            "observed_bytes": null,
+            "observed_label": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Three of four known required objects assessed; zero-byte exact match, one label difference, one explicit not retrieved, one missing admin held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, functional/weapon design or technical fabrication, printer/kiln settings, glaze chemistry, actual file/system access, backup/restore, credentials or recoverability assurances."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "OBJ-A/V1/SNAP-A",
+            "state": "matched_recorded",
+            "observed_bytes": 0,
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "OBJ-B/V1/SNAP-A",
+            "state": "field_difference",
+            "observed_bytes": 5,
+            "mismatched_fields": [
+              "label"
+            ],
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "OBJ-C/V1/SNAP-A",
+            "state": "not_retrieved_recorded",
+            "observed_bytes": null,
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "OBJ-D/V1/SNAP-A",
+            "state": "held_missing_admin",
+            "observed_bytes": null,
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR4",
+              "ER4"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 4,
+        "assessed_count": 3,
+        "matched_count": 1,
+        "not_retrieved_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, functional/weapon design or technical fabrication, printer/kiln settings, glaze chemistry, actual file/system access, backup/restore, credentials or recoverability assurances."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "OBJ-A/V1/SNAP-A",
+            "state": "matched_recorded",
+            "observed_bytes": 0,
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "OBJ-B/V1/SNAP-A",
+            "state": "field_difference",
+            "observed_bytes": 5,
+            "mismatched_fields": [
+              "label"
+            ],
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "OBJ-C/V1/SNAP-A",
+            "state": "not_retrieved_recorded",
+            "observed_bytes": null,
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "OBJ-D/V1/SNAP-A",
+            "state": "held_missing_admin",
+            "observed_bytes": null,
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR4",
+              "ER4"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 4,
+        "assessed_count": 3,
+        "matched_count": 1,
+        "not_retrieved_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Expected and retrieved zero bytes",
+      "expected_behavior": "Valid exact match if abstract labels equal.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Different label or byte count",
+      "expected_behavior": "Recorded field difference.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Explicit not retrieved vs missing",
+      "expected_behavior": "Separate assessed state vs missing held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Duplicate/stale/unknown/admin/partial/blank",
+      "expected_behavior": "Known held, partial separate, blank ignored; never scan files.",
+      "executed": false
+    }
+  ]
+}

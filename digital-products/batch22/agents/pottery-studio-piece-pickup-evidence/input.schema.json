@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pottery Studio Piece Pickup Evidence Input",
+  "type": "object",
+  "properties": {
+    "decorative_only": {
+      "type": "boolean"
+    },
+    "studio_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "batch_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "earliest_observed": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cutoff": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expected_pieces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "piece": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "owner_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "requirement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "requirement_id",
+          "piece",
+          "owner_alias",
+          "revision",
+          "requirement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pickup_observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "observation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "piece": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "owner_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "observed_utc": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "observation_id",
+          "piece",
+          "owner_alias",
+          "revision",
+          "state",
+          "observed_utc",
+          "evidence_ref",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "decorative_only",
+    "studio_alias",
+    "batch_alias",
+    "revision",
+    "earliest_observed",
+    "cutoff",
+    "expected_pieces",
+    "pickup_observations"
+  ],
+  "additionalProperties": false
+}

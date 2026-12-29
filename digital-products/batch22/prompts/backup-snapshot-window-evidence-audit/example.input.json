@@ -1,0 +1,131 @@
+{
+  "scope": {
+    "revision": "POL-V2",
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "W1",
+      "dataset": "DATA-SYN",
+      "revision": "POL-V2",
+      "start": "2026-12-27T01:00:00Z",
+      "end": "2026-12-27T02:00:00Z",
+      "required": true
+    },
+    {
+      "key": "W2",
+      "dataset": "DATA-SYN",
+      "revision": "POL-V2",
+      "start": "2026-12-28T01:00:00Z",
+      "end": "2026-12-28T02:00:00Z",
+      "required": true
+    },
+    {
+      "key": "W3",
+      "dataset": "DATA-SYN",
+      "revision": "POL-V2",
+      "start": "2026-12-29T01:00:00Z",
+      "end": "2026-12-29T02:00:00Z",
+      "required": true
+    },
+    {
+      "key": "W4",
+      "dataset": "DATA-SYN",
+      "revision": "POL-V2",
+      "start": "2026-12-29T03:00:00Z",
+      "end": "2026-12-29T04:00:00Z",
+      "required": true
+    },
+    {
+      "key": "W5",
+      "dataset": "DATA-SYN",
+      "revision": "POL-V2",
+      "start": "2026-12-29T05:00:00Z",
+      "end": "2026-12-29T06:00:00Z",
+      "required": true
+    },
+    {
+      "key": "W6",
+      "dataset": "DATA-SYN",
+      "revision": "POL-V2",
+      "start": "2026-12-29T07:00:00Z",
+      "end": "2026-12-29T08:00:00Z",
+      "required": false
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "W1",
+      "id": "O1",
+      "ref": "E1",
+      "dataset": "DATA-SYN",
+      "revision": "POL-V2",
+      "status": "succeeded",
+      "snapshot_alias": "SNAP-A",
+      "at": "2026-12-27T01:30:00Z"
+    },
+    {
+      "type": "observation",
+      "key": "W2",
+      "id": "O2",
+      "ref": "E2",
+      "dataset": "DATA-SYN",
+      "revision": "POL-V2",
+      "status": "failed",
+      "snapshot_alias": "ATTEMPT-B",
+      "at": "2026-12-28T01:40:00Z"
+    },
+    {
+      "type": "observation",
+      "key": "W3",
+      "id": "O3",
+      "ref": "E3",
+      "dataset": "DATA-SYN",
+      "revision": "POL-V2",
+      "status": "not_run",
+      "snapshot_alias": "RECORD-C",
+      "at": "2026-12-29T01:30:00Z"
+    },
+    {
+      "type": "observation",
+      "key": "W4",
+      "id": "",
+      "ref": "E4",
+      "dataset": "DATA-SYN",
+      "revision": "POL-V2",
+      "status": "succeeded",
+      "snapshot_alias": "SNAP-D",
+      "at": "2026-12-29T03:30:00Z"
+    },
+    {
+      "type": "observation",
+      "key": "W5",
+      "id": "O5",
+      "ref": "E5",
+      "dataset": "DATA-SYN",
+      "revision": "POL-V2",
+      "status": "succeeded",
+      "snapshot_alias": "SNAP-E",
+      "at": "2026-12-29T06:00:00Z"
+    },
+    {
+      "type": "observation",
+      "key": "W6",
+      "id": "O6",
+      "ref": "E6",
+      "dataset": "DATA-SYN",
+      "revision": "POL-V2",
+      "status": "succeeded",
+      "snapshot_alias": "SNAP-F",
+      "at": "2026-12-29T07:30:00Z"
+    },
+    {
+      "type": "unknown",
+      "key": "",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

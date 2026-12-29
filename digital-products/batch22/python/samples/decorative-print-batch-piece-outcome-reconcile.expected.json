@@ -1,0 +1,102 @@
+{
+  "all_aligned": false,
+  "batches": [
+    {
+      "batch": "B1",
+      "calculated_totals": {
+        "accepted": 1,
+        "attempted": 2,
+        "rejected": 1
+      },
+      "coverage": "1.000000",
+      "declared_totals": {
+        "accepted": 1,
+        "attempted": 2,
+        "rejected": 1
+      },
+      "differences": {
+        "accepted": 0,
+        "attempted": 0,
+        "rejected": 0
+      },
+      "pieces": [
+        {
+          "outcome": "accepted",
+          "piece_token": "P1",
+          "status": "recorded"
+        },
+        {
+          "outcome": "rejected",
+          "piece_token": "P2",
+          "status": "recorded"
+        },
+        {
+          "outcome": "not_produced",
+          "piece_token": "P3",
+          "status": "recorded"
+        }
+      ],
+      "recorded": 3,
+      "recorded_outcomes": {
+        "accepted": 1,
+        "not_produced": 1,
+        "rejected": 1
+      },
+      "required": 3,
+      "status": "aligned"
+    },
+    {
+      "batch": "B2",
+      "calculated_totals": null,
+      "coverage": "0.000000",
+      "declared_totals": {
+        "accepted": 0,
+        "attempted": 0,
+        "rejected": 0
+      },
+      "differences": null,
+      "pieces": [
+        {
+          "outcome": null,
+          "piece_token": "P1",
+          "status": "hold_invalid"
+        }
+      ],
+      "recorded": 0,
+      "recorded_outcomes": {
+        "accepted": 0,
+        "not_produced": 0,
+        "rejected": 0
+      },
+      "required": 1,
+      "status": "hold_incomplete"
+    },
+    {
+      "batch": "B3",
+      "calculated_totals": null,
+      "coverage": "1.000000",
+      "declared_totals": null,
+      "differences": null,
+      "pieces": [
+        {
+          "outcome": "accepted",
+          "piece_token": "P1",
+          "status": "recorded"
+        }
+      ],
+      "recorded": 1,
+      "recorded_outcomes": {
+        "accepted": 1,
+        "not_produced": 0,
+        "rejected": 0
+      },
+      "required": 1,
+      "status": "documented_no_numeric_comparison"
+    }
+  ],
+  "counts": {
+    "aligned": 1,
+    "documented_no_numeric_comparison": 1,
+    "hold_incomplete": 1
+  }
+}

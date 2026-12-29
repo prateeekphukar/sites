@@ -1,0 +1,56 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "hold_invalid": 1,
+    "matched": 1,
+    "optional_not_recorded": 1,
+    "recorded_mismatch": 1,
+    "recorded_not_retrieved": 1
+  },
+  "coverage": "0.250000",
+  "matched": 1,
+  "recorded": 3,
+  "required": 4,
+  "samples": [
+    {
+      "expected_bytes": 0,
+      "observed_bytes": 0,
+      "required": true,
+      "restore_run": "RUN1",
+      "sample_key": "OBJ1",
+      "status": "matched"
+    },
+    {
+      "expected_bytes": 5,
+      "observed_bytes": 5,
+      "required": true,
+      "restore_run": "RUN1",
+      "sample_key": "OBJ2",
+      "status": "recorded_mismatch"
+    },
+    {
+      "expected_bytes": 10,
+      "observed_bytes": null,
+      "required": true,
+      "restore_run": "RUN1",
+      "sample_key": "OBJ3",
+      "status": "recorded_not_retrieved"
+    },
+    {
+      "expected_bytes": null,
+      "observed_bytes": null,
+      "required": true,
+      "restore_run": "RUN1",
+      "sample_key": "OBJ4",
+      "status": "hold_invalid"
+    },
+    {
+      "expected_bytes": 2,
+      "observed_bytes": null,
+      "required": false,
+      "restore_run": "RUN1",
+      "sample_key": "OBJ5",
+      "status": "optional_not_recorded"
+    }
+  ]
+}

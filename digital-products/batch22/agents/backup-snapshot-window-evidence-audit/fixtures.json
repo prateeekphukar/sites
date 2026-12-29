@@ -1,0 +1,384 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "dataset_alias": "DATA-A",
+      "policy_revision": "V1",
+      "expected_windows": [
+        {
+          "requirement_id": "R1",
+          "window": "WIN-A",
+          "revision": "V1",
+          "start": "2027-01-06T09:00:00Z",
+          "end": "2027-01-06T10:00:00Z",
+          "expected_status": "required",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "window": "WIN-B",
+          "revision": "V1",
+          "start": "2027-01-06T10:00:00Z",
+          "end": "2027-01-06T11:00:00Z",
+          "expected_status": "required",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "window": "WIN-C",
+          "revision": "V1",
+          "start": "2027-01-06T11:00:00Z",
+          "end": "2027-01-06T12:00:00Z",
+          "expected_status": "required",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": "R4",
+          "window": "WIN-D",
+          "revision": "V1",
+          "start": "2027-01-06T12:00:00Z",
+          "end": "2027-01-06T13:00:00Z",
+          "expected_status": "optional",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "completion_observations": [
+        {
+          "observation_id": "O1",
+          "window": "WIN-A",
+          "revision": "V1",
+          "completion": "succeeded",
+          "observed_utc": "2027-01-06T09:30:00Z",
+          "snapshot_alias": "SNAP-A",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "window": "WIN-B",
+          "revision": "V1",
+          "completion": "failed",
+          "observed_utc": "2027-01-06T10:30:00Z",
+          "snapshot_alias": "REF-B",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "window": "WIN-C",
+          "revision": "V1",
+          "completion": "not_run",
+          "observed_utc": "2027-01-06T11:30:00Z",
+          "snapshot_alias": "REF-C",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "window": null,
+          "revision": "V1",
+          "completion": "succeeded",
+          "observed_utc": "2027-01-06T12:00:00Z",
+          "snapshot_alias": "SNAP-D",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "window": null,
+          "revision": null,
+          "completion": null,
+          "observed_utc": null,
+          "snapshot_alias": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two of three known required windows assessed, one explicit succeeded and one failed; known missing admin held, optional separate.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real data, functional/weapon design or technical fabrication, printer/kiln settings, glaze chemistry, actual file/system access, backup/restore, credentials or recoverability assurances."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "WIN-A/V1",
+          "state": "succeeded_recorded",
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "WIN-B/V1",
+          "state": "failed_recorded",
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "WIN-C/V1",
+          "state": "held_missing_admin",
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_required_count": 3,
+      "assessed_count": 2,
+      "succeeded_count": 1,
+      "optional_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "dataset_alias": "DATA-A",
+        "policy_revision": "V1",
+        "expected_windows": [
+          {
+            "requirement_id": "R1",
+            "window": "WIN-A",
+            "revision": "V1",
+            "start": "2027-01-06T09:00:00Z",
+            "end": "2027-01-06T10:00:00Z",
+            "expected_status": "required",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "window": "WIN-B",
+            "revision": "V1",
+            "start": "2027-01-06T10:00:00Z",
+            "end": "2027-01-06T11:00:00Z",
+            "expected_status": "required",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "window": "WIN-C",
+            "revision": "V1",
+            "start": "2027-01-06T11:00:00Z",
+            "end": "2027-01-06T12:00:00Z",
+            "expected_status": "required",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "window": "WIN-D",
+            "revision": "V1",
+            "start": "2027-01-06T12:00:00Z",
+            "end": "2027-01-06T13:00:00Z",
+            "expected_status": "optional",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "completion_observations": [
+          {
+            "observation_id": "O1",
+            "window": "WIN-A",
+            "revision": "V1",
+            "completion": "succeeded",
+            "observed_utc": "2027-01-06T09:30:00Z",
+            "snapshot_alias": "SNAP-A",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "window": "WIN-B",
+            "revision": "V1",
+            "completion": "failed",
+            "observed_utc": "2027-01-06T10:30:00Z",
+            "snapshot_alias": "REF-B",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "window": "WIN-C",
+            "revision": "V1",
+            "completion": "not_run",
+            "observed_utc": "2027-01-06T11:30:00Z",
+            "snapshot_alias": "REF-C",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "window": null,
+            "revision": "V1",
+            "completion": "succeeded",
+            "observed_utc": "2027-01-06T12:00:00Z",
+            "snapshot_alias": "SNAP-D",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "window": null,
+            "revision": null,
+            "completion": null,
+            "observed_utc": null,
+            "snapshot_alias": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two of three known required windows assessed, one explicit succeeded and one failed; known missing admin held, optional separate.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, functional/weapon design or technical fabrication, printer/kiln settings, glaze chemistry, actual file/system access, backup/restore, credentials or recoverability assurances."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "WIN-A/V1",
+            "state": "succeeded_recorded",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "WIN-B/V1",
+            "state": "failed_recorded",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "WIN-C/V1",
+            "state": "held_missing_admin",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "succeeded_count": 1,
+        "optional_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, functional/weapon design or technical fabrication, printer/kiln settings, glaze chemistry, actual file/system access, backup/restore, credentials or recoverability assurances."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "WIN-A/V1",
+            "state": "succeeded_recorded",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "WIN-B/V1",
+            "state": "failed_recorded",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "WIN-C/V1",
+            "state": "held_missing_admin",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "succeeded_count": 1,
+        "optional_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "End timestamp equals window end",
+      "expected_behavior": "Outside half-open bounds; held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Explicit failed/not run vs missing",
+      "expected_behavior": "Assessed status vs absent held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Overlap/duplicate snapshot ref/stale/unknown type",
+      "expected_behavior": "Hold affected keys.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin/partial/blank/optional",
+      "expected_behavior": "Known held denominator, partial separate, blank ignored; optional separate.",
+      "executed": false
+    }
+  ]
+}

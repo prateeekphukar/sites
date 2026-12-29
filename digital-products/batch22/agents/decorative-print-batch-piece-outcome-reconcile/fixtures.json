@@ -1,0 +1,408 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "decorative_only": true,
+      "batch_alias": "BATCH-A",
+      "revision": "V1",
+      "numeric_complete_affirmed": true,
+      "declared_attempted": 3,
+      "declared_accepted": 2,
+      "declared_rejected": 1,
+      "expected_pieces": [
+        {
+          "requirement_id": "R1",
+          "piece": "ORN-A",
+          "revision": "V1",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "piece": "ORN-B",
+          "revision": "V1",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": "R3",
+          "piece": "TAG-A",
+          "revision": "V1",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": null,
+          "piece": "TAG-B",
+          "revision": "V1",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "piece_observations": [
+        {
+          "observation_id": "O1",
+          "piece": "ORN-A",
+          "revision": "V1",
+          "outcome": "accepted",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "piece": "ORN-B",
+          "revision": "V1",
+          "outcome": "rejected",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "piece": "TAG-A",
+          "revision": "V1",
+          "outcome": "not_produced",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "piece": "TAG-B",
+          "revision": "V1",
+          "outcome": "accepted",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O5",
+          "piece": null,
+          "revision": "V1",
+          "outcome": "accepted",
+          "evidence_ref": "ER5",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "piece": null,
+          "revision": null,
+          "outcome": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Three individually evidenced outcomes; one known missing admin held and unidentified row; aggregate comparison null.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real data, functional/weapon design or technical fabrication, printer/kiln settings, glaze chemistry, actual file/system access, backup/restore, credentials or recoverability assurances."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "ORN-A/V1",
+          "state": "accepted_recorded",
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "ORN-B/V1",
+          "state": "rejected_recorded",
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "TAG-A/V1",
+          "state": "not_produced_recorded",
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        },
+        {
+          "key": "TAG-B/V1",
+          "state": "held_missing_admin",
+          "evidence_refs": [
+            "QR4",
+            "ER4"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_required_count": 4,
+      "accepted_count": 1,
+      "rejected_count": 1,
+      "not_produced_count": 1,
+      "aggregate_attempted": null,
+      "aggregate_accepted": null,
+      "aggregate_rejected": null,
+      "attempted_difference": null,
+      "accepted_difference": null,
+      "rejected_difference": null
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "decorative_only": true,
+        "batch_alias": "BATCH-A",
+        "revision": "V1",
+        "numeric_complete_affirmed": true,
+        "declared_attempted": 3,
+        "declared_accepted": 2,
+        "declared_rejected": 1,
+        "expected_pieces": [
+          {
+            "requirement_id": "R1",
+            "piece": "ORN-A",
+            "revision": "V1",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "piece": "ORN-B",
+            "revision": "V1",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "piece": "TAG-A",
+            "revision": "V1",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": null,
+            "piece": "TAG-B",
+            "revision": "V1",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "piece_observations": [
+          {
+            "observation_id": "O1",
+            "piece": "ORN-A",
+            "revision": "V1",
+            "outcome": "accepted",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "piece": "ORN-B",
+            "revision": "V1",
+            "outcome": "rejected",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "piece": "TAG-A",
+            "revision": "V1",
+            "outcome": "not_produced",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "piece": "TAG-B",
+            "revision": "V1",
+            "outcome": "accepted",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O5",
+            "piece": null,
+            "revision": "V1",
+            "outcome": "accepted",
+            "evidence_ref": "ER5",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "piece": null,
+            "revision": null,
+            "outcome": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Three individually evidenced outcomes; one known missing admin held and unidentified row; aggregate comparison null.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, functional/weapon design or technical fabrication, printer/kiln settings, glaze chemistry, actual file/system access, backup/restore, credentials or recoverability assurances."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "ORN-A/V1",
+            "state": "accepted_recorded",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "ORN-B/V1",
+            "state": "rejected_recorded",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "TAG-A/V1",
+            "state": "not_produced_recorded",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "TAG-B/V1",
+            "state": "held_missing_admin",
+            "evidence_refs": [
+              "QR4",
+              "ER4"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 4,
+        "accepted_count": 1,
+        "rejected_count": 1,
+        "not_produced_count": 1,
+        "aggregate_attempted": null,
+        "aggregate_accepted": null,
+        "aggregate_rejected": null,
+        "attempted_difference": null,
+        "accepted_difference": null,
+        "rejected_difference": null
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, functional/weapon design or technical fabrication, printer/kiln settings, glaze chemistry, actual file/system access, backup/restore, credentials or recoverability assurances."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "ORN-A/V1",
+            "state": "accepted_recorded",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "ORN-B/V1",
+            "state": "rejected_recorded",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "TAG-A/V1",
+            "state": "not_produced_recorded",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "TAG-B/V1",
+            "state": "held_missing_admin",
+            "evidence_refs": [
+              "QR4",
+              "ER4"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 4,
+        "accepted_count": 1,
+        "rejected_count": 1,
+        "not_produced_count": 1,
+        "aggregate_attempted": null,
+        "aggregate_accepted": null,
+        "aggregate_rejected": null,
+        "attempted_difference": null,
+        "accepted_difference": null,
+        "rejected_difference": null
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Explicit not produced vs missing",
+      "expected_behavior": "Not produced separately; missing held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Full complete set accepted/rejected",
+      "expected_behavior": "Attempted=sum two states, report difference.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate, unknown type or stale/extra",
+      "expected_behavior": "Hold incomplete aggregate.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin/partial/blank or functional scope",
+      "expected_behavior": "Known held, partial separate, blank ignored; functional blocked.",
+      "executed": false
+    }
+  ]
+}

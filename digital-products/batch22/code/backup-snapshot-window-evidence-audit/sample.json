@@ -1,0 +1,62 @@
+{
+  "dataset": "DATA-A",
+  "revision": "V1",
+  "expected": [
+    {
+      "type": "expected",
+      "id": "E1",
+      "evidence": "E1",
+      "revision": "V1",
+      "dataset": "DATA-A",
+      "window": "W1",
+      "policy": "required",
+      "start": "2026-01-01T10:00Z",
+      "end": "2026-01-01T11:00Z"
+    },
+    {
+      "type": "expected",
+      "id": "E2",
+      "evidence": "E2",
+      "revision": "V1",
+      "dataset": "DATA-A",
+      "window": "W2",
+      "policy": "required",
+      "start": "2026-01-01T11:00Z",
+      "end": "2026-01-01T12:00Z"
+    },
+    {
+      "type": "expected",
+      "id": "E3",
+      "evidence": "E3",
+      "revision": "V1",
+      "dataset": "DATA-A",
+      "window": "W3",
+      "policy": "optional",
+      "start": "2026-01-01T12:00Z",
+      "end": "2026-01-02T12:00Z"
+    }
+  ],
+  "observed": [
+    {
+      "type": "observed",
+      "id": "O1",
+      "evidence": "O1",
+      "revision": "V1",
+      "dataset": "DATA-A",
+      "window": "W1",
+      "state": "succeeded",
+      "snapshot": "SN1",
+      "time": "2026-01-01T10:00Z"
+    },
+    {
+      "type": "observed",
+      "id": "O2",
+      "evidence": "O2",
+      "revision": "V1",
+      "dataset": "DATA-A",
+      "window": "W2",
+      "state": "failed",
+      "time": "2026-01-01T11:00Z"
+    }
+  ]
+}

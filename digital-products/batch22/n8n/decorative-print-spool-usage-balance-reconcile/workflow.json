@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Decorative craft spool usage balance reconcile",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0220000-0000-4000-8000-000000000011",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\"\n  },\n  \"spools\": [\n    {\n      \"spoolAlias\": \"A\",\n      \"spoolRowId\": \"S-A\",\n      \"spoolRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"unit\": \"g\",\n      \"openingGrams\": 100,\n      \"closingGrams\": 70,\n      \"windowStart\": \"2027-01-20T09:00Z\",\n      \"windowEnd\": \"2027-01-31T12:00Z\",\n      \"openingRef\": \"OPEN-A\",\n      \"closingRef\": \"CLOSE-A\",\n      \"logComplete\": true,\n      \"zeroUsageAffirmed\": false\n    },\n    {\n      \"spoolAlias\": \"B\",\n      \"spoolRowId\": \"S-B\",\n      \"spoolRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"unit\": \"g\",\n      \"openingGrams\": 50,\n      \"closingGrams\": 40,\n      \"windowStart\": \"2027-01-20T09:00Z\",\n      \"windowEnd\": \"2027-01-31T12:00Z\",\n      \"openingRef\": \"OPEN-B\",\n      \"closingRef\": \"CLOSE-B\",\n      \"logComplete\": true,\n      \"zeroUsageAffirmed\": false\n    },\n    {\n      \"spoolAlias\": \"C\",\n      \"spoolRowId\": \"S-C\",\n      \"spoolRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"unit\": \"g\",\n      \"openingGrams\": 0,\n      \"closingGrams\": 0,\n      \"windowStart\": \"2027-01-20T09:00Z\",\n      \"windowEnd\": \"2027-01-31T12:00Z\",\n      \"openingRef\": \"OPEN-C\",\n      \"closingRef\": \"CLOSE-C\",\n      \"logComplete\": true,\n      \"zeroUsageAffirmed\": true\n    },\n    {\n      \"spoolAlias\": \"D\",\n      \"spoolRowId\": \"S-D\",\n      \"spoolRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"unit\": \"g\",\n      \"openingGrams\": 10,\n      \"closingGrams\": 0,\n      \"windowStart\": \"2027-01-20T09:00Z\",\n      \"windowEnd\": \"2027-01-31T12:00Z\",\n      \"openingRef\": \"OPEN-D\",\n      \"closingRef\": \"CLOSE-D\",\n      \"logComplete\": true,\n      \"zeroUsageAffirmed\": false\n    },\n    {\n      \"spoolAlias\": \"E\",\n      \"spoolRowId\": \"S-E\",\n      \"spoolRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"unit\": \"g\",\n      \"openingGrams\": 30,\n      \"closingGrams\": 30,\n      \"windowStart\": \"2027-01-20T09:00Z\",\n      \"windowEnd\": \"2027-01-31T12:00Z\",\n      \"openingRef\": \"OPEN-E\",\n      \"closingRef\": \"CLOSE-E\",\n      \"logComplete\": true,\n      \"zeroUsageAffirmed\": false\n    }\n  ],\n  \"usageRecords\": [\n    {\n      \"spoolAlias\": \"A\",\n      \"usageId\": \"1\",\n      \"spoolRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"unit\": \"g\",\n      \"usedGrams\": 20,\n      \"jobOutcome\": \"completed\",\n      \"decorativeKind\": \"ornament\",\n      \"evidenceRef\": \"E-1\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"spoolAlias\": \"A\",\n      \"usageId\": \"2\",\n      \"spoolRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"unit\": \"g\",\n      \"usedGrams\": 10,\n      \"jobOutcome\": \"abandoned\",\n      \"decorativeKind\": \"ornament\",\n      \"evidenceRef\": \"E-2\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"spoolAlias\": \"B\",\n      \"usageId\": \"3\",\n      \"spoolRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"unit\": \"g\",\n      \"usedGrams\": 5,\n      \"jobOutcome\": \"completed\",\n      \"decorativeKind\": \"ornament\",\n      \"evidenceRef\": \"E-3\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"spoolAlias\": \"D\",\n      \"usageId\": \"4\",\n      \"spoolRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"unit\": \"g\",\n      \"usedGrams\": 11,\n      \"jobOutcome\": \"abandoned\",\n      \"decorativeKind\": \"ornament\",\n      \"evidenceRef\": \"E-4\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0220000-0000-4000-8000-000000000012",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst scope=cfg.scope;if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef))throw new Error('Declared version and scope reference required');\nconst stampOK=v=>{const t=stamp(v);return t!==null&&t<=cutoff;};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst exact=(r,ref,fields)=>fields.every(f=>id(r[f])&&r[f]===ref[f]);\nconst uniqueness=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst routes=(results,unclassified,extra={})=>({cutoff:utc(cutoff),results,unclassified,unclassifiedHeld:unclassified.length,counts:tally(results),reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','complete','exact'].includes(r.route)),...extra});\nconst start=stamp(scope.effectiveAt);if(start===null||start>cutoff)throw new Error('scope.effectiveAt must be explicit and no later than cutoff');\nconst fresh=v=>stampOK(v)&&stamp(v)>=start;\nconst micro=v=>{if(!amount(v))return null;const n=Math.round(v*1000000);return Math.abs(v-n/1000000)<=Math.max(1e-12,Number.EPSILON*v)?BigInt(n):null;};\nconst toNum=n=>n>=-1000000000000000n&&n<=1000000000000000n?Number(n)/1000000:null;\nconst spools=list('spools'),events=list('usageRecords'),logical=r=>id(r.spoolAlias)?r.spoolAlias:null;\nconst sm=group(spools,logical),em=group(events,logical),si=ix(spools,'spoolRowId'),ei=ix(events,'usageId'),ee=ix(events,'evidenceRef');\nconst unclassified=unlinked([['spool',spools,logical],['usage',events,logical]]);\nfor(const [k,rs] of em)if(!sm.has(k))unclassified.push({source:'usage',spoolAlias:k,rowCount:rs.length,reason:'unknown_spool'});\nconst results=[];\nfor(const [k,ls] of sm){const s=ls[0].r,rs=em.get(k)||[];const a=stamp(s.windowStart),b=stamp(s.windowEnd),opening=micro(s.openingGrams),closing=micro(s.closingGrams);let reason=null,sum=0n,verified=0;\nif(ls.length!==1||!uniqueness(si,s,'spoolRowId')||s.version!==scope.version||!id(s.spoolRevision)||s.unit!=='g'||opening===null||closing===null||a===null||b===null||b<=a||a<start||b>cutoff||!id(s.openingRef)||!id(s.closingRef)||s.openingRef===s.closingRef||s.logComplete!==true||typeof s.zeroUsageAffirmed!=='boolean')reason='invalid_spool_or_completeness';\nelse{if((rs.length===0&&!s.zeroUsageAffirmed)||(rs.length>0&&s.zeroUsageAffirmed))reason='contradictory_zero_affirmation';\nfor(const {r} of rs){const g=micro(r.usedGrams),t=stamp(r.observedAt);if(!exact(r,s,['spoolAlias','spoolRevision','unit','version'])||!uniqueness(ei,r,'usageId')||!uniqueness(ee,r,'evidenceRef')||!fresh(r.observedAt)||t<a||t>=b||!['completed','abandoned'].includes(r.jobOutcome)||!['ornament','display_tag'].includes(r.decorativeKind)||g===null){reason='invalid_usage';continue;}sum+=g;verified++;}}\nif(!reason&&unclassified.some(r=>r.source==='usage'&&r.reason==='unlinked_record'))reason='unlinked_usage_scope';\nif(!reason&&sum>opening)reason='excess_usage';\nconst used=toNum(sum),calculated=opening===null?null:toNum(opening-sum),diff=opening===null||closing===null?null:toNum(opening-sum-closing);\nif(!reason&&(used===null||calculated===null||diff===null))reason='numeric_limit';\nresults.push({spoolAlias:k,unit:'g',recordedOpening:opening===null?null:s.openingGrams,recordedClosing:closing===null?null:s.closingGrams,verifiedUsageRecords:verified,usedGrams:reason?null:used,calculatedClosing:reason?null:calculated,difference:reason?null:diff,route:reason?'held':diff===0?'exact':'mismatch',reason});}\nreturn out(routes(results,unclassified));\n"
+      },
+      "id": "b0220000-0000-4000-8000-000000000013",
+      "name": "Review Decorative craft spool usage balance reconcile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Decorative craft spool usage balance reconcile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0221000-0000-4000-8000-000000000001",
+  "tags": []
+}

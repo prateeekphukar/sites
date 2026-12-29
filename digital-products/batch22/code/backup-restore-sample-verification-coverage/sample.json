@@ -1,0 +1,53 @@
+{
+  "run": "RUN1",
+  "snapshot": "SN1",
+  "revision": "V1",
+  "expected": [
+    {
+      "type": "expected",
+      "id": "E1",
+      "evidence": "E1",
+      "revision": "V1",
+      "run": "RUN1",
+      "snapshot": "SN1",
+      "sample": "S1",
+      "bytes": 0,
+      "fingerprintLabel": "LABEL-A"
+    },
+    {
+      "type": "expected",
+      "id": "E2",
+      "evidence": "E2",
+      "revision": "V1",
+      "run": "RUN1",
+      "snapshot": "SN1",
+      "sample": "S2",
+      "bytes": 10,
+      "fingerprintLabel": "LABEL-B"
+    }
+  ],
+  "observed": [
+    {
+      "type": "observed",
+      "id": "O1",
+      "evidence": "O1",
+      "revision": "V1",
+      "run": "RUN1",
+      "snapshot": "SN1",
+      "sample": "S1",
+      "bytes": 0,
+      "fingerprintLabel": "LABEL-A",
+      "state": "retrieved"
+    },
+    {
+      "type": "observed",
+      "id": "O2",
+      "evidence": "O2",
+      "revision": "V1",
+      "run": "RUN1",
+      "snapshot": "SN1",
+      "sample": "S2",
+      "state": "not-retrieved"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "B1",
+      "status": "verified",
+      "refs": [
+        "E-B1-1",
+        "E-B1-2",
+        "E-B1-3"
+      ],
+      "reason": "Recorded accepted 1 rejected 1 not produced 1, attempted 2",
+      "required_pieces": 3,
+      "recorded_pieces": 3,
+      "attempted": 2,
+      "accepted": 1,
+      "rejected": 1,
+      "not_produced": 1
+    },
+    {
+      "key": "B2",
+      "status": "mismatch",
+      "refs": [
+        "E-B2-1",
+        "E-B2-2",
+        "E-B2-3"
+      ],
+      "reason": "Explicit records attempted 2 accepted 1 rejected 1; declaration 3/2/1",
+      "required_pieces": 3,
+      "recorded_pieces": 3,
+      "attempted": 2,
+      "accepted": 1,
+      "rejected": 1,
+      "not_produced": 1
+    },
+    {
+      "key": "B3",
+      "status": "hold",
+      "refs": [
+        "E-B3-1",
+        "E-B3-2"
+      ],
+      "reason": "Third required piece absent; not inferred not produced",
+      "required_pieces": 3,
+      "recorded_pieces": 2,
+      "attempted": null,
+      "accepted": null,
+      "rejected": null,
+      "not_produced": null
+    },
+    {
+      "key": "B4",
+      "status": "hold",
+      "refs": [
+        "E-B4-1",
+        "E-B4-2",
+        "E-B4-3"
+      ],
+      "reason": "Third known piece admin ID missing",
+      "required_pieces": 3,
+      "recorded_pieces": 2,
+      "attempted": null,
+      "accepted": null,
+      "rejected": null,
+      "not_produced": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "complete_batches": 2,
+    "exact_matches": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

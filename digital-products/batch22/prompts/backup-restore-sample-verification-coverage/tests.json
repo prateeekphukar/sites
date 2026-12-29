@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Zero byte sample",
+    "input_change": "OBJ2 observed 0",
+    "expected": "Valid known zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing bytes",
+    "input_change": "OBJ1 observed null",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Opaque label mismatch",
+    "input_change": "OBJ3 LABEL-X",
+    "expected": "Mismatch, no hash computation",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit not retrieved",
+    "input_change": "OBJ4",
+    "expected": "Known held state",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]
