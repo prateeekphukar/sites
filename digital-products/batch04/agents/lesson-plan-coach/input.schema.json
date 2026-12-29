@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lesson Plan Coach Input",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "level": {
+      "type": "string",
+      "minLength": 1
+    },
+    "duration_minutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "target_goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "available_materials": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "known_supports": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "subject",
+    "level",
+    "duration_minutes",
+    "target_goal",
+    "available_materials",
+    "known_supports"
+  ],
+  "additionalProperties": false
+}

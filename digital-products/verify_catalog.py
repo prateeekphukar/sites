@@ -32,6 +32,24 @@ for package in catalog.get('sales_packages', []):
         assert hashlib.sha256(p.read_bytes()).hexdigest() == f['sha256']
         if p.suffix == '.zip':
             with zipfile.ZipFile(p) as z: assert z.testzip() is None
+for kit in catalog.get('product_kits', []):
+    for f in kit['files']:
+        p=ROOT/f['path']
+        assert ROOT in p.resolve().parents and p.is_file()
+        assert hashlib.sha256(p.read_bytes()).hexdigest()==f['sha256']
+        if p.suffix=='.json': json.loads(p.read_text())
+        elif p.suffix=='.svg': ET.parse(p)
+for f in catalog.get('shared_product_files', []):
+    p=ROOT/f['path']
+    assert ROOT in p.resolve().parents and hashlib.sha256(p.read_bytes()).hexdigest()==f['sha256']
+if 'category_progress' in catalog:
+    progress={k:0 for k in catalog['category_targets']}
+    assert len({x['id'] for x in catalog['product_kits']})==len(catalog['product_kits'])
+    for i in items: progress[i['platform']]+=1
+    for i in catalog['product_kits']: progress[i['category']]+=1
+    progress['python']+=len(catalog['automation_commands'])
+    assert progress==catalog['category_progress']
+    print(f"{sum(progress.values())} category-specific task products/types checked; {progress}")
 assert len({c['name'] for c in catalog.get('automation_commands', [])}) == len(catalog.get('automation_commands', []))
 print(f"{len(catalog.get('automation_commands', []))} automation commands in manifest; run unit tests separately.")
 print(f"{len(items)} template filesets, {catalog['unique_workflow_families']} distinct workflow families verified.")

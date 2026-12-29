@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Invoice Reconciliation Reviewer Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "evidence",
+          "recommendation",
+          "category"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "type": "boolean"
+    },
+    "balances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "net_amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "matched_receipts": {
+            "type": "number",
+            "minimum": 0
+          },
+          "balance": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "invoice_id",
+          "net_amount",
+          "matched_receipts",
+          "balance"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "unmatched_receipts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "findings",
+    "limitations",
+    "needs_user_approval",
+    "balances",
+    "unmatched_receipts"
+  ],
+  "additionalProperties": false
+}

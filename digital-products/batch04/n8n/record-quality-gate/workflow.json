@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Configurable JSON record quality gate",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0040000-0000-4000-8000-000000000031",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Edit the literal below to try test variations.\nreturn [{json:{\n  \"schema\": {\n    \"sku\": {\n      \"type\": \"string\",\n      \"required\": true\n    },\n    \"quantity\": {\n      \"type\": \"integer\",\n      \"required\": true,\n      \"min\": 0\n    },\n    \"enabled\": {\n      \"type\": \"boolean\",\n      \"required\": true\n    },\n    \"category\": {\n      \"type\": \"string\",\n      \"required\": false,\n      \"allowed\": [\n        \"hardware\",\n        \"software\"\n      ]\n    }\n  },\n  \"rows\": [\n    {\n      \"sku\": \"SKU1\",\n      \"quantity\": 5,\n      \"enabled\": true,\n      \"category\": \"hardware\"\n    },\n    {\n      \"sku\": \"SKU2\",\n      \"quantity\": \"5\",\n      \"enabled\": true\n    },\n    {\n      \"sku\": \"SKU3\",\n      \"quantity\": 0,\n      \"enabled\": false,\n      \"category\": \"other\"\n    },\n    {\n      \"quantity\": 5,\n      \"enabled\": true\n    },\n    {\n      \"sku\": \"SKU4\",\n      \"quantity\": 0,\n      \"enabled\": false,\n      \"note\": \"synthetic extra field\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0040000-0000-4000-8000-000000000032",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.all();\nif (input.length !== 1 || !input[0] || !input[0].json || typeof input[0].json !== 'object') throw new Error('Expected one fixture envelope');\nconst cfg = input[0].json;\nconst rows = cfg.rows;\nif (!Array.isArray(rows) || rows.length > 10000) throw new Error('rows must be an array with at most 10000 records');\nconst obj = v => Boolean(v && typeof v === 'object' && !Array.isArray(v));\nconst str = (v,max=120) => typeof v === 'string' && v.trim().length > 0 && v.trim().length <= max;\nconst own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);\nconst dateDay = v => {\n  if (typeof v !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(v)) return null;\n  const time = Date.parse(v+'T00:00:00Z');\n  return Number.isFinite(time) && new Date(time).toISOString().slice(0,10) === v ? time/86400000 : null;\n};\nconst schema=cfg.schema;\nif(!obj(schema)||!Object.keys(schema).length||Object.keys(schema).length>50)throw new Error('schema must have 1–50 fields');\nconst types=new Set(['string','boolean','integer','number']);\nfor(const [key,rule] of Object.entries(schema)){\n if(!/^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/.test(key)||!obj(rule)||!types.has(rule.type)||typeof rule.required!=='boolean')throw new Error('Invalid schema rule: '+key);\n if(own(rule,'min') && (!['number','integer'].includes(rule.type)||typeof rule.min!=='number'||!Number.isFinite(rule.min)))throw new Error('min must be numeric');\n if(own(rule,'allowed') && (rule.type!=='string'||!Array.isArray(rule.allowed)||!rule.allowed.every(v=>typeof v==='string')))throw new Error('allowed must contain strings');\n}\nlet accepted=0;const held=[],warnings=[];\nfor(const [i,r] of rows.entries()){\n if(!obj(r)){held.push({row:i+1,errors:[{field:null,reason:'not_object'}]});continue;}\n const errors=[];\n for(const [key,rule] of Object.entries(schema)){\n   if(!own(r,key)||r[key]===null){if(rule.required)errors.push({field:key,reason:'required'});continue;}\n   const v=r[key];let valid=false;\n   if(rule.type==='string')valid=typeof v==='string'&&v.trim().length>0;\n   else if(rule.type==='boolean')valid=typeof v==='boolean';\n   else if(rule.type==='integer')valid=Number.isSafeInteger(v);\n   else valid=typeof v==='number'&&Number.isFinite(v);\n   if(!valid)errors.push({field:key,reason:'wrong_type_or_blank'});\n   else if(own(rule,'min')&&v<rule.min)errors.push({field:key,reason:'below_min'});\n   else if(own(rule,'allowed')&&!rule.allowed.includes(v))errors.push({field:key,reason:'not_allowed'});\n }\n const extras=Object.keys(r).filter(k=>!own(schema,k)).length;\n if(extras)warnings.push({row:i+1,additionalFieldCount:extras});\n if(errors.length)held.push({row:i+1,errors});else accepted++;\n}\nreturn [{json:{checked:rows.length,accepted,held,warnings}}];"
+      },
+      "id": "b0040000-0000-4000-8000-000000000033",
+      "name": "Check field rules",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Check field rules",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

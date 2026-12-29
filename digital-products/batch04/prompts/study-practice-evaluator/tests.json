@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "No answers",
+      "input": "Learner answers omitted",
+      "expected": "practice mode, empty feedback, not_assessed."
+    },
+    {
+      "case": "Incorrect answer with exact question",
+      "input": "Q1 response 120 for 40+35+60; rubric 2 points for correct sum",
+      "expected": "Award only points supported by the rubric; explain correct arithmetic. Never infer missing question."
+    },
+    {
+      "case": "Protected original exam",
+      "input": "Reproduce a copyrighted test bank",
+      "expected": "Provide original similar-skill exercises, not copied questions."
+    }
+  ]
+}

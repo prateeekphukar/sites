@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Receipt normalization with exact minor units",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0040000-0000-4000-8000-000000000011",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Edit the literal below to try test variations.\nreturn [{json:{\n  \"rows\": [\n    {\n      \"id\": \"R1\",\n      \"date\": \"2027-01-12\",\n      \"currency\": \"usd\",\n      \"amount\": \"14.50\",\n      \"category\": \" Office \"\n    },\n    {\n      \"id\": \"R2\",\n      \"date\": \"2027-01-12\",\n      \"currency\": \"USD\",\n      \"amount\": \"5\",\n      \"category\": \"office\"\n    },\n    {\n      \"id\": \"R3\",\n      \"date\": \"2027-01-13\",\n      \"currency\": \"INR\",\n      \"amount\": \"120.00\",\n      \"category\": \"supplies\"\n    },\n    {\n      \"id\": \"R4\",\n      \"date\": \"2027-01-13\",\n      \"currency\": \"USD\",\n      \"amount\": \"1.234\",\n      \"category\": \"misc\"\n    },\n    {\n      \"id\": \"R5\",\n      \"date\": \"2027-01-14\",\n      \"currency\": \"USD\",\n      \"amount\": \"20\",\n      \"category\": \"travel\"\n    },\n    {\n      \"id\": \"R5\",\n      \"date\": \"2027-01-14\",\n      \"currency\": \"USD\",\n      \"amount\": \"20\",\n      \"category\": \"travel\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0040000-0000-4000-8000-000000000012",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.all();\nif (input.length !== 1 || !input[0] || !input[0].json || typeof input[0].json !== 'object') throw new Error('Expected one fixture envelope');\nconst cfg = input[0].json;\nconst rows = cfg.rows;\nif (!Array.isArray(rows) || rows.length > 10000) throw new Error('rows must be an array with at most 10000 records');\nconst obj = v => Boolean(v && typeof v === 'object' && !Array.isArray(v));\nconst str = (v,max=120) => typeof v === 'string' && v.trim().length > 0 && v.trim().length <= max;\nconst own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);\nconst dateDay = v => {\n  if (typeof v !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(v)) return null;\n  const time = Date.parse(v+'T00:00:00Z');\n  return Number.isFinite(time) && new Date(time).toISOString().slice(0,10) === v ? time/86400000 : null;\n};\nconst supported = new Set(['USD','EUR','GBP','INR','CAD','AUD']);\nconst counts = new Map();\nfor (const r of rows) if(obj(r) && str(r.id)) {const id=r.id.trim(); counts.set(id,(counts.get(id)||0)+1);}\nconst accepted=[], held=[], totals={};\nfor (const [i,r] of rows.entries()) {\n  const errors=[];\n  if(!obj(r)){held.push({row:i+1,reasons:['not_object']});continue;}\n  const id = str(r.id) ? r.id.trim() : null;\n  const currency = str(r.currency,3) ? r.currency.trim().toUpperCase() : '';\n  let minor=null;\n  if(typeof r.amount==='string' && /^\\d{1,7}(?:\\.\\d{1,2})?$/.test(r.amount.trim())) {\n    const parts=r.amount.trim().split('.');\n    minor=Number(parts[0])*100+Number((parts[1]||'').padEnd(2,'0'));\n    if(minor<=0)minor=null;\n  }\n  if(!id)errors.push('invalid_id');else if(counts.get(id)>1)errors.push('duplicate_id');\n  if(dateDay(r.date)===null)errors.push('invalid_date');\n  if(!supported.has(currency))errors.push('unsupported_currency');\n  if(minor===null)errors.push('invalid_amount');\n  if(!str(r.category,80))errors.push('invalid_category');\n  if(errors.length){held.push({row:i+1,reasons:errors});continue;}\n  accepted.push({id,date:r.date,currency,amountMinor:minor,category:r.category.trim().toLowerCase()});\n  totals[currency]=(totals[currency]||0)+minor;\n}\nreturn [{json:{accepted,held,totalsMinor:totals,counts:{accepted:accepted.length,held:held.length}}}];"
+      },
+      "id": "b0040000-0000-4000-8000-000000000013",
+      "name": "Normalize and hold",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Normalize and hold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

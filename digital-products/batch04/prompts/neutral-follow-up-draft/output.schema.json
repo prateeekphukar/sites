@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "contact_basis": {
+      "type": "string",
+      "enum": [
+        "appropriate",
+        "uncertain",
+        "do_not_contact"
+      ]
+    },
+    "verified_facts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "draft_subject": {
+      "type": "string"
+    },
+    "draft_text": {
+      "type": "string"
+    },
+    "manual_checklist": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "alternative_if_no_contact": {
+      "type": "string"
+    },
+    "sent": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "contact_basis",
+    "verified_facts",
+    "uncertainties",
+    "draft_subject",
+    "draft_text",
+    "manual_checklist",
+    "alternative_if_no_contact",
+    "sent"
+  ],
+  "additionalProperties": false
+}

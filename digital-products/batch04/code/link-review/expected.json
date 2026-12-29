@@ -1,0 +1,48 @@
+{
+  "total": 5,
+  "parsed": 3,
+  "rejected": 2,
+  "rows": [
+    {
+      "index": 1,
+      "valid": true,
+      "displayOrigin": "https://example.com",
+      "flags": [
+        "path-redacted",
+        "query-redacted",
+        "fragment-redacted"
+      ]
+    },
+    {
+      "index": 2,
+      "valid": true,
+      "displayOrigin": "http://127.0.0.1:8080",
+      "flags": [
+        "unencrypted-http",
+        "local-or-numeric-host-review",
+        "explicit-nondefault-port",
+        "path-redacted"
+      ]
+    },
+    {
+      "index": 3,
+      "valid": false,
+      "reason": "embedded-credentials-rejected"
+    },
+    {
+      "index": 4,
+      "valid": false,
+      "reason": "http-or-https-required"
+    },
+    {
+      "index": 5,
+      "valid": true,
+      "displayOrigin": "https://xn--bcher-kva.example",
+      "flags": [
+        "internationalized-host-punycode",
+        "path-redacted"
+      ]
+    }
+  ],
+  "caution": "No URL was opened or verified. Origin alone is not proof of safety. Path, query and fragment are not output."
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Documentation Change Reviewer Input",
+  "type": "object",
+  "properties": {
+    "document": {
+      "type": "string",
+      "minLength": 1
+    },
+    "before_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "after_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "implementation_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "change_scope": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "document",
+    "before_text",
+    "after_text",
+    "implementation_evidence",
+    "change_scope"
+  ],
+  "additionalProperties": false
+}

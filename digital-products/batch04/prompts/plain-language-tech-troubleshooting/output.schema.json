@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "observed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cause": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "reversible_check": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "cause",
+          "confidence",
+          "evidence",
+          "reversible_check"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "first_step": {
+      "type": "object",
+      "properties": {
+        "instruction": {
+          "type": "string"
+        },
+        "expected_if_pass": {
+          "type": "string"
+        },
+        "expected_if_fail": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "instruction",
+        "expected_if_pass",
+        "expected_if_fail"
+      ],
+      "additionalProperties": false
+    },
+    "next_if_pass": {
+      "type": "string"
+    },
+    "next_if_fail": {
+      "type": "string"
+    },
+    "stop_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "changes_made": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "observed",
+    "unknowns",
+    "hypotheses",
+    "first_step",
+    "next_if_pass",
+    "next_if_fail",
+    "stop_conditions",
+    "changes_made"
+  ],
+  "additionalProperties": false
+}

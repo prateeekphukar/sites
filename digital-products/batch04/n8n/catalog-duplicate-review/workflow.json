@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Catalog key duplicate review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0040000-0000-4000-8000-000000000051",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Edit the literal below to try test variations.\nreturn [{json:{\n  \"rows\": [\n    {\n      \"supplier\": \"Northwind Demo\",\n      \"sku\": \"A-001\"\n    },\n    {\n      \"supplier\": \" northwind demo \",\n      \"sku\": \"a-001\"\n    },\n    {\n      \"supplier\": \"Other Demo\",\n      \"sku\": \"a-001\"\n    },\n    {\n      \"supplier\": \"Northwind Demo\",\n      \"sku\": \"A-002\"\n    },\n    {\n      \"supplier\": \"Northwind Demo\",\n      \"sku\": \"Ａ-００２\"\n    },\n    {\n      \"supplier\": \"Northwind Demo\",\n      \"sku\": \"\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0040000-0000-4000-8000-000000000052",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.all();\nif (input.length !== 1 || !input[0] || !input[0].json || typeof input[0].json !== 'object') throw new Error('Expected one fixture envelope');\nconst cfg = input[0].json;\nconst rows = cfg.rows;\nif (!Array.isArray(rows) || rows.length > 10000) throw new Error('rows must be an array with at most 10000 records');\nconst obj = v => Boolean(v && typeof v === 'object' && !Array.isArray(v));\nconst str = (v,max=120) => typeof v === 'string' && v.trim().length > 0 && v.trim().length <= max;\nconst own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);\nconst dateDay = v => {\n  if (typeof v !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(v)) return null;\n  const time = Date.parse(v+'T00:00:00Z');\n  return Number.isFinite(time) && new Date(time).toISOString().slice(0,10) === v ? time/86400000 : null;\n};\nconst normalize=v=>v.normalize('NFKC').trim().replace(/\\s+/g,' ').toLowerCase();\nconst grouped=new Map(), held=[];\nfor(const [i,r] of rows.entries()){\n if(!obj(r)||!str(r.supplier,120)||!str(r.sku,100)){held.push({row:i+1,reason:'missing_or_invalid_key'});continue;}\n const key=[normalize(r.supplier),normalize(r.sku)];\n if(!key[0]||!key[1]){held.push({row:i+1,reason:'empty_normalized_key'});continue;}\n const serialized=JSON.stringify(key);\n if(!grouped.has(serialized))grouped.set(serialized,{supplier:key[0],sku:key[1],rows:[]});\n grouped.get(serialized).rows.push(i+1);\n}\nconst duplicates=[],singles=[];\nfor(const g of grouped.values())if(g.rows.length>1)duplicates.push(g);else singles.push(g.rows[0]);\nreturn [{json:{checked:rows.length,duplicateGroups:duplicates,singleRecordRows:singles,held,deleted:0}}];"
+      },
+      "id": "b0040000-0000-4000-8000-000000000053",
+      "name": "Group candidate duplicates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Group candidate duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

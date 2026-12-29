@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Stale task review queue",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0040000-0000-4000-8000-000000000021",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Edit the literal below to try test variations.\nreturn [{json:{\n  \"asOf\": \"2027-01-15\",\n  \"thresholdDays\": 7,\n  \"rows\": [\n    {\n      \"id\": \"T1\",\n      \"status\": \"open\",\n      \"updated\": \"2027-01-01\",\n      \"priority\": \"medium\"\n    },\n    {\n      \"id\": \"T2\",\n      \"status\": \"blocked\",\n      \"updated\": \"2027-01-08\",\n      \"priority\": \"high\"\n    },\n    {\n      \"id\": \"T3\",\n      \"status\": \"done\",\n      \"updated\": \"2027-01-01\",\n      \"priority\": \"low\"\n    },\n    {\n      \"id\": \"T4\",\n      \"status\": \"open\",\n      \"updated\": \"2027-01-14\",\n      \"priority\": \"high\"\n    },\n    {\n      \"id\": \"T5\",\n      \"status\": \"open\",\n      \"updated\": \"2027-01-16\",\n      \"priority\": \"low\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0040000-0000-4000-8000-000000000022",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.all();\nif (input.length !== 1 || !input[0] || !input[0].json || typeof input[0].json !== 'object') throw new Error('Expected one fixture envelope');\nconst cfg = input[0].json;\nconst rows = cfg.rows;\nif (!Array.isArray(rows) || rows.length > 10000) throw new Error('rows must be an array with at most 10000 records');\nconst obj = v => Boolean(v && typeof v === 'object' && !Array.isArray(v));\nconst str = (v,max=120) => typeof v === 'string' && v.trim().length > 0 && v.trim().length <= max;\nconst own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);\nconst dateDay = v => {\n  if (typeof v !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(v)) return null;\n  const time = Date.parse(v+'T00:00:00Z');\n  return Number.isFinite(time) && new Date(time).toISOString().slice(0,10) === v ? time/86400000 : null;\n};\nconst asOf=dateDay(cfg.asOf), threshold=cfg.thresholdDays;\nif(asOf===null || !Number.isInteger(threshold) || threshold<1 || threshold>365)throw new Error('Provide a valid asOf and thresholdDays 1–365');\nconst allowedStatus=new Set(['open','blocked','done']), rank={high:0,medium:1,low:2};\nconst counts=new Map();\nfor(const r of rows)if(obj(r)&&str(r.id)){const id=r.id.trim();counts.set(id,(counts.get(id)||0)+1);}\nconst queue=[],held=[]; let excludedDone=0,fresh=0;\nfor(const [i,r] of rows.entries()){\n if(!obj(r)){held.push({row:i+1,reasons:['not_object']});continue;}\n const reasons=[], id=str(r.id)?r.id.trim():null, updated=dateDay(r.updated);\n if(!id)reasons.push('invalid_id');else if(counts.get(id)>1)reasons.push('duplicate_id');\n if(!allowedStatus.has(r.status))reasons.push('invalid_status');\n if(!own(rank,r.priority))reasons.push('invalid_priority');\n if(updated===null || updated>asOf)reasons.push('invalid_or_future_update');\n if(reasons.length){held.push({row:i+1,reasons});continue;}\n if(r.status==='done'){excludedDone++;continue;}\n const idleDays=asOf-updated;\n if(idleDays<threshold){fresh++;continue;}\n queue.push({id,status:r.status,priority:r.priority,idleDays,updated:r.updated});\n}\nqueue.sort((a,b)=>rank[a.priority]-rank[b.priority] || b.idleDays-a.idleDays || a.id.localeCompare(b.id));\nreturn [{json:{asOf:cfg.asOf,thresholdDays:threshold,queue,held,fresh,excludedDone}}];"
+      },
+      "id": "b0040000-0000-4000-8000-000000000023",
+      "name": "Prioritize stale work",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Prioritize stale work",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

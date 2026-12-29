@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "as_of": {
+      "type": "string"
+    },
+    "ranked": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "urgent",
+              "today",
+              "this_week",
+              "waiting",
+              "fyi"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "deadline": {
+            "type": "string"
+          },
+          "next_manual_action": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "priority",
+          "reason",
+          "deadline",
+          "next_manual_action",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "time_plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          },
+          "estimated_minutes": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "task",
+          "estimated_minutes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "action_taken": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "as_of",
+    "ranked",
+    "time_plan",
+    "unknowns",
+    "action_taken"
+  ],
+  "additionalProperties": false
+}

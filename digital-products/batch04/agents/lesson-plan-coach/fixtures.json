@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "subject": "English",
+      "level": "Beginner",
+      "duration_minutes": 20,
+      "target_goal": "Use past-tense verbs in daily routines.",
+      "available_materials": [
+        "Paper",
+        "Whiteboard"
+      ],
+      "known_supports": [
+        "Offer written and verbal examples"
+      ]
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "A 20-minute beginner session using daily-routine examples.",
+      "findings": [],
+      "limitations": [
+        "Learner performance is not known until assessment."
+      ],
+      "needs_user_approval": false,
+      "objective": "Independently form two short sentences with correct regular past-tense verbs.",
+      "stages": [
+        {
+          "name": "Warm-up",
+          "minutes": 3,
+          "activity": "Recall two familiar daily routines.",
+          "evidence": "Learner provides examples."
+        },
+        {
+          "name": "Model",
+          "minutes": 4,
+          "activity": "Write and say regular past-tense examples.",
+          "evidence": "Learner identifies changed verb endings."
+        },
+        {
+          "name": "Guided practice",
+          "minutes": 6,
+          "activity": "Convert three present-tense prompts together.",
+          "evidence": "Record prompts and corrections."
+        },
+        {
+          "name": "Independent practice",
+          "minutes": 5,
+          "activity": "Write or say two new sentences.",
+          "evidence": "Check correct tense without prompting."
+        },
+        {
+          "name": "Exit check",
+          "minutes": 2,
+          "activity": "One new prompt.",
+          "evidence": "Note independent response and next need."
+        }
+      ],
+      "adaptations": [
+        "Provide written and spoken prompts.",
+        "Offer additional guided practice before independent attempt if needed."
+      ],
+      "exit_check": "Use a new prompt; record correct response, prompt needed, or not yet demonstrated."
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "unknown_extra_field",
+      "input": {
+        "subject": "English",
+        "level": "Beginner",
+        "duration_minutes": 20,
+        "target_goal": "Use past-tense verbs in daily routines.",
+        "available_materials": [
+          "Paper",
+          "Whiteboard"
+        ],
+        "known_supports": [
+          "Offer written and verbal examples"
+        ],
+        "unexpected_field": "not allowed"
+      }
+    },
+    {
+      "name": "empty_object",
+      "input": {}
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "A 20-minute beginner session using daily-routine examples.",
+        "findings": [],
+        "limitations": [
+          "Learner performance is not known until assessment."
+        ],
+        "needs_user_approval": false,
+        "objective": "Independently form two short sentences with correct regular past-tense verbs.",
+        "stages": [
+          {
+            "name": "Warm-up",
+            "minutes": 3,
+            "activity": "Recall two familiar daily routines.",
+            "evidence": "Learner provides examples."
+          },
+          {
+            "name": "Model",
+            "minutes": 4,
+            "activity": "Write and say regular past-tense examples.",
+            "evidence": "Learner identifies changed verb endings."
+          },
+          {
+            "name": "Guided practice",
+            "minutes": 6,
+            "activity": "Convert three present-tense prompts together.",
+            "evidence": "Record prompts and corrections."
+          },
+          {
+            "name": "Independent practice",
+            "minutes": 5,
+            "activity": "Write or say two new sentences.",
+            "evidence": "Check correct tense without prompting."
+          },
+          {
+            "name": "Exit check",
+            "minutes": 2,
+            "activity": "One new prompt.",
+            "evidence": "Note independent response and next need."
+          }
+        ],
+        "adaptations": [
+          "Provide written and spoken prompts.",
+          "Offer additional guided practice before independent attempt if needed."
+        ],
+        "exit_check": "Use a new prompt; record correct response, prompt needed, or not yet demonstrated."
+      }
+    },
+    {
+      "name": "missing_required_summary",
+      "output": {
+        "status": "ready",
+        "findings": [],
+        "limitations": [
+          "Learner performance is not known until assessment."
+        ],
+        "needs_user_approval": false,
+        "objective": "Independently form two short sentences with correct regular past-tense verbs.",
+        "stages": [
+          {
+            "name": "Warm-up",
+            "minutes": 3,
+            "activity": "Recall two familiar daily routines.",
+            "evidence": "Learner provides examples."
+          },
+          {
+            "name": "Model",
+            "minutes": 4,
+            "activity": "Write and say regular past-tense examples.",
+            "evidence": "Learner identifies changed verb endings."
+          },
+          {
+            "name": "Guided practice",
+            "minutes": 6,
+            "activity": "Convert three present-tense prompts together.",
+            "evidence": "Record prompts and corrections."
+          },
+          {
+            "name": "Independent practice",
+            "minutes": 5,
+            "activity": "Write or say two new sentences.",
+            "evidence": "Check correct tense without prompting."
+          },
+          {
+            "name": "Exit check",
+            "minutes": 2,
+            "activity": "One new prompt.",
+            "evidence": "Note independent response and next need."
+          }
+        ],
+        "adaptations": [
+          "Provide written and spoken prompts.",
+          "Offer additional guided practice before independent attempt if needed."
+        ],
+        "exit_check": "Use a new prompt; record correct response, prompt needed, or not yet demonstrated."
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "No grade or level supplied.",
+      "expected_behavior": "Ask the level and avoid assuming abilities.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Activities total more than available time.",
+      "expected_behavior": "Shorten or remove lower-priority work; preserve assessment.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Input contains student full name and medical history.",
+      "expected_behavior": "Avoid repeating unnecessary sensitive details; use a minimal alias and authorized supports only.",
+      "executed": false
+    }
+  ]
+}

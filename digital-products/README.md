@@ -1,6 +1,6 @@
 # Peedeefff • Digital product factory
 
-Batches 01–03 contain **69 template filesets across 59 distinct workflow families** (24 Notion import kits, 21 Google Sheets-importable XLSX workbooks, 24 Obsidian Markdown templates). Cross-format variants share a workflow ID and count once toward the distinct-workflow target.
+Batches 01–04 contain **77 template filesets across 67 distinct template workflow families** (24 Notion import kits, 28 Google Sheets-importable XLSX workbooks, 25 Obsidian note/vault kits), plus 20 Python task types, 6 JavaScript code kits, 5 n8n workflow starters, 6 skill-agent specifications and 8 detailed prompt kits. Cross-format variants share a workflow ID and count once toward the distinct-workflow target.
 
 - [Notion import kits](notion/README.md): editable Markdown, CSV, fictional sample rows and original SVG cover graphics.
 - [Google Sheets workbook kits](sheets/README.md): XLSX with tracker, formula, dashboard/chart and validation; Three 2027 starter workbooks tested in native Google Sheets with live recalculation, chart/validation metadata, and restored synthetic inputs; remaining workbook imports and visual rendering are unverified.
@@ -9,6 +9,8 @@ Batches 01–03 contain **69 template filesets across 59 distinct workflow famil
 - Batch 02: [Notion business workflows](batch02/notion/README.md), [Sheets seller operations](batch02/sheets/README.md), [Obsidian knowledge and work](batch02/obsidian/README.md), [five additional automation commands](batch02/automations/README.md).
 - Batch 03: [Notion retail/team workflows](batch03/notion/README.md), [Sheets operating tools](batch03/sheets/README.md), [Obsidian study/career/web QA](batch03/obsidian/README.md), [five new automation commands](batch03/automations/README.md).
 - [2027 Reset Starter Pack listing draft](ready-to-sell/2027-reset-starter/Listing-draft.md) with checked ZIP, cover and PDF guide. Packaged from existing workflows; draft price $4.99; not marketplace-published, not counted as new templates.
+- Batch 04: [designed Sheets dashboards](batch04/sheets/README.md), [client delivery control-room vault](batch04/obsidian-vaults/service-delivery-control-room/README.md), [standalone Python scripts](batch04/python/README.md), [JS code kits](batch04/code/README.md), [n8n workflow starters](batch04/n8n/README.md), [portable AI agent packs](batch04/agents/README.md) and [detailed prompt kits](batch04/prompts/README.md).
+- [Quality gates and eight-category target](QUALITY-GATES.md): 10,000 distinct items per category, long-term target, no delivery or revenue guarantee. Global distinct template family count and category counts tracked separately.
 - [Next distinct-workflow backlog](NEXT.md) (ideas only, not counted as built).
 - [Checked catalog](catalog.json): file hashes, individual QA status, workflow-family deduplication.
 

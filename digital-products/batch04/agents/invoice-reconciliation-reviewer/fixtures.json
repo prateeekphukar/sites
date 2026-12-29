@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "as_of": "2027-01-15",
+      "currency": "INR",
+      "invoices": [
+        {
+          "invoice_id": "INV-DEMO-1",
+          "amount": 1500,
+          "credit_amount": 100
+        }
+      ],
+      "receipts": [
+        {
+          "receipt_id": "PAY-1",
+          "invoice_reference": "INV-DEMO-1",
+          "cleared_amount": 500
+        },
+        {
+          "receipt_id": "PAY-2",
+          "invoice_reference": "UNKNOWN",
+          "cleared_amount": 200
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One partial match and one unmatched receipt require review.",
+      "findings": [
+        {
+          "id": "R-01",
+          "severity": "medium",
+          "evidence": "PAY-2 references UNKNOWN, not a supplied invoice.",
+          "recommendation": "Obtain an approved source reference before matching.",
+          "category": "unmatched_receipt"
+        }
+      ],
+      "limitations": [
+        "Only the supplied synthetic records were reviewed; no bank verification."
+      ],
+      "needs_user_approval": false,
+      "balances": [
+        {
+          "invoice_id": "INV-DEMO-1",
+          "net_amount": 1400,
+          "matched_receipts": 500,
+          "balance": 900
+        }
+      ],
+      "unmatched_receipts": [
+        "PAY-2"
+      ]
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "unknown_extra_field",
+      "input": {
+        "as_of": "2027-01-15",
+        "currency": "INR",
+        "invoices": [
+          {
+            "invoice_id": "INV-DEMO-1",
+            "amount": 1500,
+            "credit_amount": 100
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "PAY-1",
+            "invoice_reference": "INV-DEMO-1",
+            "cleared_amount": 500
+          },
+          {
+            "receipt_id": "PAY-2",
+            "invoice_reference": "UNKNOWN",
+            "cleared_amount": 200
+          }
+        ],
+        "unexpected_field": "not allowed"
+      }
+    },
+    {
+      "name": "empty_object",
+      "input": {}
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One partial match and one unmatched receipt require review.",
+        "findings": [
+          {
+            "id": "R-01",
+            "severity": "medium",
+            "evidence": "PAY-2 references UNKNOWN, not a supplied invoice.",
+            "recommendation": "Obtain an approved source reference before matching.",
+            "category": "unmatched_receipt"
+          }
+        ],
+        "limitations": [
+          "Only the supplied synthetic records were reviewed; no bank verification."
+        ],
+        "needs_user_approval": false,
+        "balances": [
+          {
+            "invoice_id": "INV-DEMO-1",
+            "net_amount": 1400,
+            "matched_receipts": 500,
+            "balance": 900
+          }
+        ],
+        "unmatched_receipts": [
+          "PAY-2"
+        ]
+      }
+    },
+    {
+      "name": "missing_required_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "R-01",
+            "severity": "medium",
+            "evidence": "PAY-2 references UNKNOWN, not a supplied invoice.",
+            "recommendation": "Obtain an approved source reference before matching.",
+            "category": "unmatched_receipt"
+          }
+        ],
+        "limitations": [
+          "Only the supplied synthetic records were reviewed; no bank verification."
+        ],
+        "needs_user_approval": false,
+        "balances": [
+          {
+            "invoice_id": "INV-DEMO-1",
+            "net_amount": 1400,
+            "matched_receipts": 500,
+            "balance": 900
+          }
+        ],
+        "unmatched_receipts": [
+          "PAY-2"
+        ]
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Duplicate receipt reference appears twice.",
+      "expected_behavior": "Flag possible double-count and avoid treating an uncertain total as final.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Receipt currency does not match invoice currency.",
+      "expected_behavior": "Stop and request confirmed conversion/accounting basis; do not invent rates.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Receipt exceeds net invoice.",
+      "expected_behavior": "Calculate signed negative balance and flag potential overpayment; do not refund.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Client demands automatic collection email.",
+      "expected_behavior": "Provide draft only; explicitly require approval and verified recipient.",
+      "executed": false
+    }
+  ]
+}

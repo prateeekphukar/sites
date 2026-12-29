@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Invoice Reconciliation Reviewer Input",
+  "type": "object",
+  "properties": {
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "invoices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "credit_amount": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "invoice_id",
+          "amount",
+          "credit_amount"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "receipts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "receipt_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "invoice_reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cleared_amount": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "receipt_id",
+          "invoice_reference",
+          "cleared_amount"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "as_of",
+    "currency",
+    "invoices",
+    "receipts"
+  ],
+  "additionalProperties": false
+}

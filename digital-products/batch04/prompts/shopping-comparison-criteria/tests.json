@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Unknown shipping",
+      "input": "Only product price supplied",
+      "expected": "Mark shipping unknown and recommendation provisional."
+    },
+    {
+      "case": "Incompatible option",
+      "input": "Cheapest option fails mandatory spec",
+      "expected": "Exclude from recommendation."
+    },
+    {
+      "case": "Different currency",
+      "input": "USD and INR with no exchange rate",
+      "expected": "Do not produce direct exact ranking without verified conversion."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "category": "code",
+  "count": 6,
+  "runtime": "Node.js 18+; tested on v24.24.0",
+  "dependencies": [],
+  "tests": {
+    "command": "node --test test.mjs",
+    "passed": 43,
+    "failed": 0
+  },
+  "kits": [
+    {
+      "id": "meeting-agenda",
+      "workflow_family": "meeting-agenda",
+      "entrypoint": "meeting-agenda/index.mjs",
+      "runner": "run.mjs",
+      "sample": "meeting-agenda/sample.json",
+      "expected": "meeting-agenda/expected.json",
+      "guide": "meeting-agenda/README.md",
+      "graphic": "meeting-agenda/diagram.svg",
+      "qa": "6 core test cases plus actual CLI sample behavior checked"
+    },
+    {
+      "id": "event-range",
+      "workflow_family": "event-range",
+      "entrypoint": "event-range/index.mjs",
+      "runner": "run.mjs",
+      "sample": "event-range/sample.json",
+      "expected": "event-range/expected.json",
+      "guide": "event-range/README.md",
+      "graphic": "event-range/diagram.svg",
+      "qa": "6 core test cases plus actual CLI sample behavior checked"
+    },
+    {
+      "id": "filename-preview",
+      "workflow_family": "filename-preview",
+      "entrypoint": "filename-preview/index.mjs",
+      "runner": "run.mjs",
+      "sample": "filename-preview/sample.json",
+      "expected": "filename-preview/expected.json",
+      "guide": "filename-preview/README.md",
+      "graphic": "filename-preview/diagram.svg",
+      "qa": "6 core test cases plus actual CLI sample behavior checked"
+    },
+    {
+      "id": "contrast-check",
+      "workflow_family": "contrast-check",
+      "entrypoint": "contrast-check/index.mjs",
+      "runner": "run.mjs",
+      "sample": "contrast-check/sample.json",
+      "expected": "contrast-check/expected.json",
+      "guide": "contrast-check/README.md",
+      "graphic": "contrast-check/diagram.svg",
+      "qa": "6 core test cases plus actual CLI sample behavior checked"
+    },
+    {
+      "id": "text-metrics",
+      "workflow_family": "text-metrics",
+      "entrypoint": "text-metrics/index.mjs",
+      "runner": "run.mjs",
+      "sample": "text-metrics/sample.json",
+      "expected": "text-metrics/expected.json",
+      "guide": "text-metrics/README.md",
+      "graphic": "text-metrics/diagram.svg",
+      "qa": "6 core test cases plus actual CLI sample behavior checked"
+    },
+    {
+      "id": "link-review",
+      "workflow_family": "link-review",
+      "entrypoint": "link-review/index.mjs",
+      "runner": "run.mjs",
+      "sample": "link-review/sample.json",
+      "expected": "link-review/expected.json",
+      "guide": "link-review/README.md",
+      "graphic": "link-review/diagram.svg",
+      "qa": "6 core test cases plus actual CLI sample behavior checked"
+    }
+  ]
+}

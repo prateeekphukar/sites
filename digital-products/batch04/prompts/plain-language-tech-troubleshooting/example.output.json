@@ -1,0 +1,34 @@
+{
+  "observed": [
+    "Mobile menu overlap around 390px; desktop works",
+    "Appeared after adding navigation"
+  ],
+  "unknowns": [
+    "Browser and exact CSS not supplied."
+  ],
+  "hypotheses": [
+    {
+      "cause": "Header elements exceed mobile width",
+      "confidence": "medium",
+      "evidence": "Overlap occurs only at narrow width after navigation change.",
+      "reversible_check": "Inspect local/staging layout at 390px using browser responsive preview."
+    },
+    {
+      "cause": "Missing mobile navigation breakpoint",
+      "confidence": "low",
+      "evidence": "No styles supplied to confirm breakpoint behavior.",
+      "reversible_check": "Review CSS media queries in the authorized source without changing them."
+    }
+  ],
+  "first_step": {
+    "instruction": "Open a local or staging preview at 390px and note which elements overlap.",
+    "expected_if_pass": "Issue reproduced with identifiable elements.",
+    "expected_if_fail": "No overlap in this preview; compare browser and version."
+  },
+  "next_if_pass": "Review the implicated CSS layout and narrow-screen rule without editing production.",
+  "next_if_fail": "Gather exact browser, screen width and reproduction steps.",
+  "stop_conditions": [
+    "Stop before production edits or destructive resets."
+  ],
+  "changes_made": false
+}

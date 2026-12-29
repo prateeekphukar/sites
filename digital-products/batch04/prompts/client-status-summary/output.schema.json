@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "period": {
+      "type": "string"
+    },
+    "headline": {
+      "type": "string"
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "deliverable": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified_complete",
+              "in_progress",
+              "blocked",
+              "planned",
+              "unknown"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "deliverable",
+          "status",
+          "evidence",
+          "impact"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "issue": {
+            "type": "string"
+          },
+          "requested_action": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue",
+          "requested_action",
+          "owner"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "next_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "date_basis": {
+            "type": "string",
+            "enum": [
+              "agreed",
+              "proposed",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "owner",
+          "date",
+          "date_basis"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "draft_for_client": {
+      "type": "string"
+    },
+    "sent": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "period",
+    "headline",
+    "milestones",
+    "blockers",
+    "next_actions",
+    "draft_for_client",
+    "sent"
+  ],
+  "additionalProperties": false
+}

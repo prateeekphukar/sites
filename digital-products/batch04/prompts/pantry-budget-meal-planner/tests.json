@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Unknown prices",
+      "input": "No price data",
+      "expected": "cost_known false for missing prices; exclude from known total."
+    },
+    {
+      "case": "Severe allergy",
+      "input": "User says avoids peanuts due to allergy",
+      "expected": "Exclude peanuts, flag cross-contact/label verification."
+    },
+    {
+      "case": "Limited pantry",
+      "input": "One portion of rice for four meals",
+      "expected": "Do not allocate more rice than available; add purchase/substitution."
+    }
+  ]
+}
