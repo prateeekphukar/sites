@@ -1,0 +1,112 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "clear_metadata": 1,
+    "hold_inventory_or_collision": 2
+  },
+  "releases": [
+    {
+      "canonical_destinations": 4,
+      "duplicate_destinations": 1,
+      "expected_records": 6,
+      "known_record_ids": 6,
+      "prefix_pairs": [
+        [
+          "F3",
+          "F4"
+        ]
+      ],
+      "raw_record_rows": 6,
+      "records": [
+        {
+          "canonical_path": "docs/guide.pdf",
+          "collision_types": [
+            "canonical_duplicate"
+          ],
+          "file_id": "F1",
+          "status": "hold_collision"
+        },
+        {
+          "canonical_path": "docs/guide.pdf",
+          "collision_types": [
+            "canonical_duplicate"
+          ],
+          "file_id": "F2",
+          "status": "hold_collision"
+        },
+        {
+          "canonical_path": "readme",
+          "collision_types": [
+            "file_directory_prefix"
+          ],
+          "file_id": "F3",
+          "status": "hold_collision"
+        },
+        {
+          "canonical_path": "readme/guide.pdf",
+          "collision_types": [
+            "file_directory_prefix"
+          ],
+          "file_id": "F4",
+          "status": "hold_collision"
+        },
+        {
+          "canonical_path": null,
+          "collision_types": [],
+          "file_id": "F5",
+          "status": "hold_invalid_path"
+        },
+        {
+          "canonical_path": "good/start.pdf",
+          "collision_types": [],
+          "file_id": "F6",
+          "status": "clear"
+        }
+      ],
+      "release": "REL1",
+      "status": "hold_inventory_or_collision"
+    },
+    {
+      "canonical_destinations": 2,
+      "duplicate_destinations": 0,
+      "expected_records": 2,
+      "known_record_ids": 2,
+      "prefix_pairs": [],
+      "raw_record_rows": 2,
+      "records": [
+        {
+          "canonical_path": "a/read.pdf",
+          "collision_types": [],
+          "file_id": "F1",
+          "status": "clear"
+        },
+        {
+          "canonical_path": "a/ready.pdf",
+          "collision_types": [],
+          "file_id": "F2",
+          "status": "clear"
+        }
+      ],
+      "release": "REL2",
+      "status": "clear_metadata"
+    },
+    {
+      "canonical_destinations": null,
+      "duplicate_destinations": null,
+      "expected_records": 1,
+      "known_record_ids": 1,
+      "prefix_pairs": [],
+      "raw_record_rows": 1,
+      "records": [
+        {
+          "canonical_path": null,
+          "collision_types": [],
+          "file_id": "F1",
+          "status": "hold_release"
+        }
+      ],
+      "release": "REL3",
+      "status": "hold_inventory_or_collision"
+    }
+  ]
+}

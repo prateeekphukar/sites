@@ -1,0 +1,175 @@
+{
+  "scope": {
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "release": "REL-A",
+      "version": "V2",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "start": "A",
+      "guide": "C",
+      "required": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "key": "G2",
+      "release": "REL-B",
+      "version": "V2",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "start": "A",
+      "guide": "C",
+      "required": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "key": "G3",
+      "release": "REL-C",
+      "version": "V2",
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "start": "A",
+      "guide": "C",
+      "required": [
+        "B"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "type": "edge",
+      "key": "G1",
+      "id": "O1",
+      "ref": "E1",
+      "release": "REL-A",
+      "version": "V2",
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "type": "edge",
+      "key": "G1",
+      "id": "O2",
+      "ref": "E2",
+      "release": "REL-A",
+      "version": "V2",
+      "from": "A",
+      "to": "C"
+    },
+    {
+      "type": "edge",
+      "key": "G1",
+      "id": "O3",
+      "ref": "E3",
+      "release": "REL-A",
+      "version": "V2",
+      "from": "D",
+      "to": "D"
+    },
+    {
+      "type": "edge",
+      "key": "G2",
+      "id": "O4",
+      "ref": "E4",
+      "release": "REL-B",
+      "version": "V2",
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "type": "edge",
+      "key": "G2",
+      "id": "O5",
+      "ref": "E5",
+      "release": "REL-B",
+      "version": "V2",
+      "from": "A",
+      "to": "C"
+    },
+    {
+      "type": "edge",
+      "key": "G2",
+      "id": "O6",
+      "ref": "E6",
+      "release": "REL-B",
+      "version": "V2",
+      "from": "C",
+      "to": "B"
+    },
+    {
+      "type": "edge",
+      "key": "G2",
+      "id": "O7",
+      "ref": "E7",
+      "release": "REL-B",
+      "version": "V2",
+      "from": "B",
+      "to": "D"
+    },
+    {
+      "type": "edge",
+      "key": "G2",
+      "id": "O8",
+      "ref": "E8",
+      "release": "REL-B",
+      "version": "V2",
+      "from": "D",
+      "to": "D"
+    },
+    {
+      "type": "edge",
+      "key": "G3",
+      "id": "O9",
+      "ref": "E9",
+      "release": "REL-C",
+      "version": "V2",
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "type": "edge",
+      "key": "G3",
+      "id": "",
+      "ref": "E10",
+      "release": "REL-C",
+      "version": "V2",
+      "from": "A",
+      "to": "C"
+    },
+    {
+      "type": "edge",
+      "key": "G3",
+      "id": "O11",
+      "ref": "E11",
+      "release": "REL-C",
+      "version": "V2",
+      "from": "C",
+      "to": "B"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

@@ -1,0 +1,508 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "edition": "ED-A",
+      "revision": "V1",
+      "claimed_logical_count": 4,
+      "complete_inventory": true,
+      "required_items": [
+        {
+          "item_admin_id": "I1",
+          "item": "ITEM-A",
+          "revision": "V1",
+          "requirement_ref": "IR1"
+        },
+        {
+          "item_admin_id": "I2",
+          "item": "ITEM-B",
+          "revision": "V1",
+          "requirement_ref": "IR2"
+        }
+      ],
+      "required_item_formats": [
+        {
+          "requirement_id": "R1",
+          "item": "ITEM-A",
+          "format_alias": "PDF",
+          "revision": "V1",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "item": "ITEM-A",
+          "format_alias": "XLSX",
+          "revision": "V1",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": "R3",
+          "item": "ITEM-B",
+          "format_alias": "PDF",
+          "revision": "V1",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": "R4",
+          "item": "ITEM-B",
+          "format_alias": "XLSX",
+          "revision": "V1",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "delivered_files": [
+        {
+          "file_id": "F1",
+          "edition": "ED-A",
+          "item": "ITEM-A",
+          "format_alias": "PDF",
+          "revision": "V1",
+          "evidence": "ER1",
+          "record_type": "file_record"
+        },
+        {
+          "file_id": "F2",
+          "edition": "ED-A",
+          "item": "ITEM-A",
+          "format_alias": "PDF",
+          "revision": "V1",
+          "evidence": "ER2",
+          "record_type": "file_record"
+        },
+        {
+          "file_id": "F3",
+          "edition": "ED-A",
+          "item": "ITEM-A",
+          "format_alias": "XLSX",
+          "revision": "V1",
+          "evidence": "ER3",
+          "record_type": "file_record"
+        },
+        {
+          "file_id": "F4",
+          "edition": "ED-A",
+          "item": "ITEM-B",
+          "format_alias": "PDF",
+          "revision": "V1",
+          "evidence": "ER4",
+          "record_type": "file_record"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Raw4, declared2, claim4 false, exact-once2 of4, complete logical items0, held duplicate/missing2.",
+      "limitations": [
+        "Fictitious metadata only. No file/URL/access/extraction, platform validation, software compatibility, legal/licensing/security or actual delivery claims."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See explicit per-key outcomes and independent derived metrics.",
+          "needed_clarification": "Resolve supplied metadata independently; no actual files, URLs or external action."
+        }
+      ],
+      "results": [
+        {
+          "key": "ITEM-A/PDF/V1",
+          "state": "held_duplicate_format",
+          "observed_file_count": 2,
+          "evidence_refs": [
+            "QR1",
+            "ER1",
+            "ER2"
+          ]
+        },
+        {
+          "key": "ITEM-A/XLSX/V1",
+          "state": "exact_once_recorded",
+          "observed_file_count": 1,
+          "evidence_refs": [
+            "QR2",
+            "ER3"
+          ]
+        },
+        {
+          "key": "ITEM-B/PDF/V1",
+          "state": "exact_once_recorded",
+          "observed_file_count": 1,
+          "evidence_refs": [
+            "QR3",
+            "ER4"
+          ]
+        },
+        {
+          "key": "ITEM-B/XLSX/V1",
+          "state": "missing_format",
+          "observed_file_count": 0,
+          "evidence_refs": [
+            "QR4"
+          ]
+        }
+      ],
+      "declared_item_count": 2,
+      "claimed_logical_count": 4,
+      "claimed_count_matches": false,
+      "raw_file_count": 4,
+      "known_required_pair_count": 4,
+      "exact_once_pair_count": 2,
+      "fully_complete_item_count": 0,
+      "held_count": 2,
+      "unidentified_partial_rows": 0,
+      "complete_scope": false
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "edition": "ED-A",
+        "revision": "V1",
+        "claimed_logical_count": 4,
+        "complete_inventory": true,
+        "required_items": [
+          {
+            "item_admin_id": "I1",
+            "item": "ITEM-A",
+            "revision": "V1",
+            "requirement_ref": "IR1"
+          },
+          {
+            "item_admin_id": "I2",
+            "item": "ITEM-B",
+            "revision": "V1",
+            "requirement_ref": "IR2"
+          }
+        ],
+        "required_item_formats": [
+          {
+            "requirement_id": "R1",
+            "item": "ITEM-A",
+            "format_alias": "PDF",
+            "revision": "V1",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "item": "ITEM-A",
+            "format_alias": "XLSX",
+            "revision": "V1",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "item": "ITEM-B",
+            "format_alias": "PDF",
+            "revision": "V1",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "item": "ITEM-B",
+            "format_alias": "XLSX",
+            "revision": "V1",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "delivered_files": [
+          {
+            "file_id": "F1",
+            "edition": "ED-A",
+            "item": "ITEM-A",
+            "format_alias": "PDF",
+            "revision": "V1",
+            "evidence": "ER1",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F2",
+            "edition": "ED-A",
+            "item": "ITEM-A",
+            "format_alias": "PDF",
+            "revision": "V1",
+            "evidence": "ER2",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F3",
+            "edition": "ED-A",
+            "item": "ITEM-A",
+            "format_alias": "XLSX",
+            "revision": "V1",
+            "evidence": "ER3",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F4",
+            "edition": "ED-A",
+            "item": "ITEM-B",
+            "format_alias": "PDF",
+            "revision": "V1",
+            "evidence": "ER4",
+            "record_type": "file_record"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "edition": "ED-A",
+        "revision": "V1",
+        "claimed_logical_count": 4,
+        "complete_inventory": true,
+        "required_items": [
+          {
+            "item": "ITEM-A",
+            "revision": "V1",
+            "requirement_ref": "IR1"
+          },
+          {
+            "item_admin_id": "I2",
+            "item": "ITEM-B",
+            "revision": "V1",
+            "requirement_ref": "IR2"
+          }
+        ],
+        "required_item_formats": [
+          {
+            "requirement_id": "R1",
+            "item": "ITEM-A",
+            "format_alias": "PDF",
+            "revision": "V1",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "item": "ITEM-A",
+            "format_alias": "XLSX",
+            "revision": "V1",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "item": "ITEM-B",
+            "format_alias": "PDF",
+            "revision": "V1",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "item": "ITEM-B",
+            "format_alias": "XLSX",
+            "revision": "V1",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "delivered_files": [
+          {
+            "file_id": "F1",
+            "edition": "ED-A",
+            "item": "ITEM-A",
+            "format_alias": "PDF",
+            "revision": "V1",
+            "evidence": "ER1",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F2",
+            "edition": "ED-A",
+            "item": "ITEM-A",
+            "format_alias": "PDF",
+            "revision": "V1",
+            "evidence": "ER2",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F3",
+            "edition": "ED-A",
+            "item": "ITEM-A",
+            "format_alias": "XLSX",
+            "revision": "V1",
+            "evidence": "ER3",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F4",
+            "edition": "ED-A",
+            "item": "ITEM-B",
+            "format_alias": "PDF",
+            "revision": "V1",
+            "evidence": "ER4",
+            "record_type": "file_record"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Raw4, declared2, claim4 false, exact-once2 of4, complete logical items0, held duplicate/missing2.",
+        "limitations": [
+          "Fictitious metadata only. No file/URL/access/extraction, platform validation, software compatibility, legal/licensing/security or actual delivery claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit per-key outcomes and independent derived metrics.",
+            "needed_clarification": "Resolve supplied metadata independently; no actual files, URLs or external action."
+          }
+        ],
+        "results": [
+          {
+            "key": "ITEM-A/PDF/V1",
+            "state": "held_duplicate_format",
+            "observed_file_count": 2,
+            "evidence_refs": [
+              "QR1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "ITEM-A/XLSX/V1",
+            "state": "exact_once_recorded",
+            "observed_file_count": 1,
+            "evidence_refs": [
+              "QR2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "ITEM-B/PDF/V1",
+            "state": "exact_once_recorded",
+            "observed_file_count": 1,
+            "evidence_refs": [
+              "QR3",
+              "ER4"
+            ]
+          },
+          {
+            "key": "ITEM-B/XLSX/V1",
+            "state": "missing_format",
+            "observed_file_count": 0,
+            "evidence_refs": [
+              "QR4"
+            ]
+          }
+        ],
+        "declared_item_count": 2,
+        "claimed_logical_count": 4,
+        "claimed_count_matches": false,
+        "raw_file_count": 4,
+        "known_required_pair_count": 4,
+        "exact_once_pair_count": 2,
+        "fully_complete_item_count": 0,
+        "held_count": 2,
+        "unidentified_partial_rows": 0,
+        "complete_scope": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictitious metadata only. No file/URL/access/extraction, platform validation, software compatibility, legal/licensing/security or actual delivery claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit per-key outcomes and independent derived metrics.",
+            "needed_clarification": "Resolve supplied metadata independently; no actual files, URLs or external action."
+          }
+        ],
+        "results": [
+          {
+            "key": "ITEM-A/PDF/V1",
+            "state": "held_duplicate_format",
+            "observed_file_count": 2,
+            "evidence_refs": [
+              "QR1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "ITEM-A/XLSX/V1",
+            "state": "exact_once_recorded",
+            "observed_file_count": 1,
+            "evidence_refs": [
+              "QR2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "ITEM-B/PDF/V1",
+            "state": "exact_once_recorded",
+            "observed_file_count": 1,
+            "evidence_refs": [
+              "QR3",
+              "ER4"
+            ]
+          },
+          {
+            "key": "ITEM-B/XLSX/V1",
+            "state": "missing_format",
+            "observed_file_count": 0,
+            "evidence_refs": [
+              "QR4"
+            ]
+          }
+        ],
+        "declared_item_count": 2,
+        "claimed_logical_count": 4,
+        "claimed_count_matches": false,
+        "raw_file_count": 4,
+        "known_required_pair_count": 4,
+        "exact_once_pair_count": 2,
+        "fully_complete_item_count": 0,
+        "held_count": 2,
+        "unidentified_partial_rows": 0,
+        "complete_scope": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "A/PDF twice, A/XLSX, B/PDF vs 2×2",
+      "expected_behavior": "Raw4 but exact-once2, A duplicate, B missing, fully complete0.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claim4 with two declared items",
+      "expected_behavior": "Claim mismatch independent of raw file count.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Claim corrected to2 but matrix incomplete",
+      "expected_behavior": "Still held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Duplicate/stale/unknown/partial or missing admin",
+      "expected_behavior": "Known denom retained; no inferring absent format.",
+      "executed": false
+    }
+  ]
+}

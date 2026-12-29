@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Digital Edition Logical Item Format Count Reconcile Input",
+  "type": "object",
+  "properties": {
+    "edition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claimed_logical_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "complete_inventory": {
+      "type": "boolean"
+    },
+    "required_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_admin_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "item": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "requirement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "item_admin_id",
+          "item",
+          "revision",
+          "requirement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required_item_formats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "item": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "format_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "requirement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "requirement_id",
+          "item",
+          "format_alias",
+          "revision",
+          "requirement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "delivered_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "edition": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "item": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "format_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "file_id",
+          "edition",
+          "item",
+          "format_alias",
+          "revision",
+          "evidence",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "edition",
+    "revision",
+    "claimed_logical_count",
+    "complete_inventory",
+    "required_items",
+    "required_item_formats",
+    "delivered_files"
+  ],
+  "additionalProperties": false
+}

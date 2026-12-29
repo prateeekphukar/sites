@@ -1,0 +1,240 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "documented_checkpoint_reachability": 1,
+    "hold_graph_or_checkpoint": 2
+  },
+  "graphs": [
+    {
+      "bypass_only_required": 1,
+      "bypass_reachable_required": 1,
+      "checkpoint_node": "C",
+      "checkpoint_reachable": false,
+      "cycle_members": [
+        "C",
+        "D"
+      ],
+      "disconnected_cycle_members": [
+        "C",
+        "D"
+      ],
+      "disconnected_required": 1,
+      "edges": [
+        {
+          "edge_id": "E1",
+          "status": "valid_edge"
+        },
+        {
+          "edge_id": "E2",
+          "status": "valid_edge"
+        },
+        {
+          "edge_id": "E3",
+          "status": "valid_edge"
+        }
+      ],
+      "expected_nodes": 4,
+      "known_node_rows": 4,
+      "nodes": [
+        {
+          "in_cycle": false,
+          "minimum_hops": 0,
+          "minimum_hops_bypass": 0,
+          "minimum_hops_via_checkpoint": null,
+          "node": "A",
+          "required": false,
+          "status": "reachable"
+        },
+        {
+          "in_cycle": false,
+          "minimum_hops": 1,
+          "minimum_hops_bypass": 1,
+          "minimum_hops_via_checkpoint": null,
+          "node": "B",
+          "required": true,
+          "status": "hold_no_checkpoint_route"
+        },
+        {
+          "in_cycle": true,
+          "minimum_hops": null,
+          "minimum_hops_bypass": null,
+          "minimum_hops_via_checkpoint": null,
+          "node": "C",
+          "required": false,
+          "status": "unreachable_in_recorded_graph"
+        },
+        {
+          "in_cycle": true,
+          "minimum_hops": null,
+          "minimum_hops_bypass": null,
+          "minimum_hops_via_checkpoint": null,
+          "node": "D",
+          "required": true,
+          "status": "unreachable_in_recorded_graph"
+        }
+      ],
+      "reachable_required": 1,
+      "release": "REL1",
+      "required_nodes": 2,
+      "start_node": "A",
+      "status": "hold_graph_or_checkpoint",
+      "via_checkpoint_required": 0
+    },
+    {
+      "bypass_only_required": 1,
+      "bypass_reachable_required": 1,
+      "checkpoint_node": "C",
+      "checkpoint_reachable": true,
+      "cycle_members": [
+        "C",
+        "D"
+      ],
+      "disconnected_cycle_members": [],
+      "disconnected_required": 0,
+      "edges": [
+        {
+          "edge_id": "E4",
+          "status": "valid_edge"
+        },
+        {
+          "edge_id": "E5",
+          "status": "valid_edge"
+        },
+        {
+          "edge_id": "E6",
+          "status": "valid_edge"
+        },
+        {
+          "edge_id": "E7",
+          "status": "valid_edge"
+        }
+      ],
+      "expected_nodes": 4,
+      "known_node_rows": 4,
+      "nodes": [
+        {
+          "in_cycle": false,
+          "minimum_hops": 0,
+          "minimum_hops_bypass": 0,
+          "minimum_hops_via_checkpoint": null,
+          "node": "A",
+          "required": false,
+          "status": "reachable"
+        },
+        {
+          "in_cycle": false,
+          "minimum_hops": 1,
+          "minimum_hops_bypass": 1,
+          "minimum_hops_via_checkpoint": null,
+          "node": "B",
+          "required": true,
+          "status": "hold_no_checkpoint_route"
+        },
+        {
+          "in_cycle": true,
+          "minimum_hops": 1,
+          "minimum_hops_bypass": null,
+          "minimum_hops_via_checkpoint": 1,
+          "node": "C",
+          "required": false,
+          "status": "reachable"
+        },
+        {
+          "in_cycle": true,
+          "minimum_hops": 2,
+          "minimum_hops_bypass": null,
+          "minimum_hops_via_checkpoint": 2,
+          "node": "D",
+          "required": true,
+          "status": "reachable"
+        }
+      ],
+      "reachable_required": 2,
+      "release": "REL2",
+      "required_nodes": 2,
+      "start_node": "A",
+      "status": "hold_graph_or_checkpoint",
+      "via_checkpoint_required": 1
+    },
+    {
+      "bypass_only_required": 0,
+      "bypass_reachable_required": 1,
+      "checkpoint_node": "C",
+      "checkpoint_reachable": true,
+      "cycle_members": [
+        "C",
+        "D"
+      ],
+      "disconnected_cycle_members": [],
+      "disconnected_required": 0,
+      "edges": [
+        {
+          "edge_id": "E8",
+          "status": "valid_edge"
+        },
+        {
+          "edge_id": "E9",
+          "status": "valid_edge"
+        },
+        {
+          "edge_id": "E10",
+          "status": "valid_edge"
+        },
+        {
+          "edge_id": "E11",
+          "status": "valid_edge"
+        },
+        {
+          "edge_id": "E12",
+          "status": "valid_edge"
+        }
+      ],
+      "expected_nodes": 4,
+      "known_node_rows": 4,
+      "nodes": [
+        {
+          "in_cycle": false,
+          "minimum_hops": 0,
+          "minimum_hops_bypass": 0,
+          "minimum_hops_via_checkpoint": null,
+          "node": "A",
+          "required": false,
+          "status": "reachable"
+        },
+        {
+          "in_cycle": false,
+          "minimum_hops": 1,
+          "minimum_hops_bypass": 1,
+          "minimum_hops_via_checkpoint": 2,
+          "node": "B",
+          "required": true,
+          "status": "reachable"
+        },
+        {
+          "in_cycle": true,
+          "minimum_hops": 1,
+          "minimum_hops_bypass": null,
+          "minimum_hops_via_checkpoint": 1,
+          "node": "C",
+          "required": false,
+          "status": "reachable"
+        },
+        {
+          "in_cycle": true,
+          "minimum_hops": 2,
+          "minimum_hops_bypass": null,
+          "minimum_hops_via_checkpoint": 2,
+          "node": "D",
+          "required": true,
+          "status": "reachable"
+        }
+      ],
+      "reachable_required": 2,
+      "release": "REL3",
+      "required_nodes": 2,
+      "start_node": "A",
+      "status": "documented_checkpoint_reachability",
+      "via_checkpoint_required": 2
+    }
+  ]
+}

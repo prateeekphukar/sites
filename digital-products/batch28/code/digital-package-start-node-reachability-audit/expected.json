@@ -1,0 +1,83 @@
+{
+  "release": "REL1",
+  "version": "V1",
+  "start": "A",
+  "checkpoint": "B",
+  "checkpointReachable": true,
+  "required": 3,
+  "rawReachable": 1,
+  "viaCheckpoint": 0,
+  "bypassReachable": 1,
+  "bypassOnly": 1,
+  "coveragePct": 0,
+  "cycleNodes": [
+    "D",
+    "E"
+  ],
+  "detachedCycle": [
+    "D",
+    "E"
+  ],
+  "nodeRows": [
+    {
+      "node": "C",
+      "minimumHops": 1,
+      "viaCheckpointHops": null,
+      "bypassHops": 1,
+      "rawReachable": true,
+      "viaCheckpoint": false,
+      "bypass": true,
+      "status": "bypass-only"
+    },
+    {
+      "node": "D",
+      "minimumHops": null,
+      "viaCheckpointHops": null,
+      "bypassHops": null,
+      "rawReachable": false,
+      "viaCheckpoint": false,
+      "bypass": false,
+      "status": "unreachable"
+    },
+    {
+      "node": "E",
+      "minimumHops": null,
+      "viaCheckpointHops": null,
+      "bypassHops": null,
+      "rawReachable": false,
+      "viaCheckpoint": false,
+      "bypass": false,
+      "status": "unreachable"
+    }
+  ],
+  "rows": [
+    {
+      "from": "A",
+      "to": "B",
+      "status": "valid",
+      "reason": null
+    },
+    {
+      "from": "A",
+      "to": "C",
+      "status": "valid",
+      "reason": null
+    },
+    {
+      "from": "D",
+      "to": "E",
+      "status": "valid",
+      "reason": null
+    },
+    {
+      "from": "E",
+      "to": "D",
+      "status": "valid",
+      "reason": null
+    }
+  ],
+  "unidentified": [],
+  "extras": [],
+  "unclassifiedHeld": 0,
+  "status": "held"
+}

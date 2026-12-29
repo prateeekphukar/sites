@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Digital Workbook Blank Demo Role Parity Audit Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "held_blank_sample_leak",
+              "held_structural_token_mismatch",
+              "parity_recorded",
+              "held_missing_admin",
+              "held_duplicate",
+              "held_scope",
+              "held_invalid",
+              "held_evidence",
+              "held_unknown_type",
+              "held_incomplete",
+              "held_case_collision",
+              "held_prefix_collision",
+              "held_invalid_path",
+              "clear_recorded",
+              "per_slot_limit_exceeded",
+              "slot_within_recorded_limit",
+              "held_duplicate_format",
+              "exact_once_recorded",
+              "missing_format",
+              "held_role_mismatch",
+              "held_missing_pair",
+              "reachable_recorded",
+              "unreachable_recorded",
+              "held_node",
+              "eligible_recorded",
+              "not_eligible_recorded",
+              "held_route"
+            ]
+          },
+          "blank_presence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "demo_presence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "key",
+          "state",
+          "blank_presence",
+          "demo_presence",
+          "evidence_refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "known_required_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "valid_role_pair_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "blank_sample_leak_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "structural_mismatch_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "held_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unidentified_partial_rows": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "results",
+    "known_required_count",
+    "valid_role_pair_count",
+    "blank_sample_leak_count",
+    "structural_mismatch_count",
+    "held_count",
+    "unidentified_partial_rows"
+  ],
+  "additionalProperties": false
+}

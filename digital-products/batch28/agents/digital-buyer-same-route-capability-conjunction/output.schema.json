@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Digital Buyer Same Route Capability Conjunction Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "not_eligible_recorded",
+              "held_duplicate",
+              "held_scope",
+              "held_invalid",
+              "held_missing_admin",
+              "held_evidence",
+              "held_unknown_type",
+              "held_incomplete",
+              "held_case_collision",
+              "held_prefix_collision",
+              "held_invalid_path",
+              "clear_recorded",
+              "per_slot_limit_exceeded",
+              "slot_within_recorded_limit",
+              "held_duplicate_format",
+              "exact_once_recorded",
+              "missing_format",
+              "held_blank_sample_leak",
+              "held_structural_token_mismatch",
+              "held_role_mismatch",
+              "held_missing_pair",
+              "parity_recorded",
+              "reachable_recorded",
+              "unreachable_recorded",
+              "held_node",
+              "eligible_recorded",
+              "held_route"
+            ]
+          },
+          "supported_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "unsupported_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "unknown_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "unsupported_capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "unknown_capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "key",
+          "state",
+          "supported_count",
+          "unsupported_count",
+          "unknown_count",
+          "unsupported_capabilities",
+          "unknown_capabilities",
+          "evidence_refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "known_route_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "known_required_capability_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "eligible_route_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "union_supported_capability_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "held_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unidentified_partial_rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "complete_scope": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "results",
+    "known_route_count",
+    "known_required_capability_count",
+    "eligible_route_count",
+    "union_supported_capability_count",
+    "held_count",
+    "unidentified_partial_rows",
+    "complete_scope"
+  ],
+  "additionalProperties": false
+}

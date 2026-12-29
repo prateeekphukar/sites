@@ -1,0 +1,141 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "documented_eligible_route": 1,
+    "hold_no_eligible_or_incomplete": 2
+  },
+  "scenarios": [
+    {
+      "eligible_routes": 0,
+      "expected_routes_known": 2,
+      "held_capability_keys": [],
+      "held_route_keys": [],
+      "inventory_complete": true,
+      "release": "REL1",
+      "required_capabilities_known": 3,
+      "routes": [
+        {
+          "capabilities": [
+            {
+              "capability": "EDIT",
+              "status": "unsupported"
+            },
+            {
+              "capability": "FREE",
+              "status": "supported"
+            },
+            {
+              "capability": "OPEN",
+              "status": "supported"
+            }
+          ],
+          "eligible": false,
+          "held": 0,
+          "missing": 0,
+          "required_capabilities": 3,
+          "route": "ROUTE-A",
+          "supported": 2,
+          "unknown": 0,
+          "unsupported": 1
+        },
+        {
+          "capabilities": [
+            {
+              "capability": "EDIT",
+              "status": "supported"
+            },
+            {
+              "capability": "FREE",
+              "status": "unsupported"
+            },
+            {
+              "capability": "OPEN",
+              "status": "supported"
+            }
+          ],
+          "eligible": false,
+          "held": 0,
+          "missing": 0,
+          "required_capabilities": 3,
+          "route": "ROUTE-B",
+          "supported": 2,
+          "unknown": 0,
+          "unsupported": 1
+        }
+      ],
+      "scenario": "SC1",
+      "status": "hold_no_eligible_or_incomplete",
+      "union_supported_count": 3
+    },
+    {
+      "eligible_routes": 1,
+      "expected_routes_known": 1,
+      "held_capability_keys": [],
+      "held_route_keys": [],
+      "inventory_complete": true,
+      "release": "REL1",
+      "required_capabilities_known": 3,
+      "routes": [
+        {
+          "capabilities": [
+            {
+              "capability": "EDIT",
+              "status": "supported"
+            },
+            {
+              "capability": "FREE",
+              "status": "supported"
+            },
+            {
+              "capability": "OPEN",
+              "status": "supported"
+            }
+          ],
+          "eligible": true,
+          "held": 0,
+          "missing": 0,
+          "required_capabilities": 3,
+          "route": "ROUTE-C",
+          "supported": 3,
+          "unknown": 0,
+          "unsupported": 0
+        }
+      ],
+      "scenario": "SC2",
+      "status": "documented_eligible_route",
+      "union_supported_count": 3
+    },
+    {
+      "eligible_routes": null,
+      "expected_routes_known": 1,
+      "held_capability_keys": [
+        "OPEN"
+      ],
+      "held_route_keys": [],
+      "inventory_complete": false,
+      "release": "REL1",
+      "required_capabilities_known": 1,
+      "routes": [
+        {
+          "capabilities": [
+            {
+              "capability": "OPEN",
+              "status": "hold_unknown_or_invalid_key"
+            }
+          ],
+          "eligible": false,
+          "held": 1,
+          "missing": 0,
+          "required_capabilities": 1,
+          "route": "ROUTE-D",
+          "supported": 0,
+          "unknown": 0,
+          "unsupported": 0
+        }
+      ],
+      "scenario": "SC3",
+      "status": "hold_no_eligible_or_incomplete",
+      "union_supported_count": 0
+    }
+  ]
+}

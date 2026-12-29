@@ -1,0 +1,99 @@
+{
+  "scope": "Supplied fictional delivery metadata evidence only",
+  "results": [
+    {
+      "key": "F1",
+      "status": "verified",
+      "refs": [
+        "EB1",
+        "ED1"
+      ],
+      "reason": "Legitimate input sample state difference: blank EMPTY/demo SAMPLE.",
+      "blank_state": "EMPTY",
+      "demo_state": "SAMPLE",
+      "sample_leak": false,
+      "structural_mismatch": false
+    },
+    {
+      "key": "F2",
+      "status": "hold",
+      "refs": [
+        "EB2",
+        "ED2"
+      ],
+      "reason": "Blank SAMPLE leak; demo sample does not justify blank sample.",
+      "blank_state": "SAMPLE",
+      "demo_state": "SAMPLE",
+      "sample_leak": true,
+      "structural_mismatch": false
+    },
+    {
+      "key": "F3",
+      "status": "hold",
+      "refs": [
+        "EB3",
+        "ED3"
+      ],
+      "reason": "Same FORMULA state but opaque token differs in demo.",
+      "blank_state": "FORMULA",
+      "demo_state": "FORMULA",
+      "sample_leak": false,
+      "structural_mismatch": true
+    },
+    {
+      "key": "F4",
+      "status": "verified",
+      "refs": [
+        "EB4",
+        "ED4"
+      ],
+      "reason": "Both LABEL and exact token.",
+      "blank_state": "LABEL",
+      "demo_state": "LABEL",
+      "sample_leak": false,
+      "structural_mismatch": false
+    },
+    {
+      "key": "F5",
+      "status": "verified",
+      "refs": [
+        "EB5",
+        "ED5"
+      ],
+      "reason": "INPUT_EMPTY both empty allowed.",
+      "blank_state": "EMPTY",
+      "demo_state": "EMPTY",
+      "sample_leak": false,
+      "structural_mismatch": false
+    },
+    {
+      "key": "F6",
+      "status": "hold",
+      "refs": [
+        "EB6",
+        "ED6"
+      ],
+      "reason": "Blank record admin missing, parity unknown.",
+      "blank_state": null,
+      "demo_state": "FIXED",
+      "sample_leak": null,
+      "structural_mismatch": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 6,
+    "verified": 3,
+    "held_or_mismatch": 3,
+    "unclassified": 1,
+    "valid_role_pairs": 3,
+    "blank_sample_leaks": 1,
+    "structural_mismatches": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic supplied metadata only; no actual access, file inspection, extraction, compatibility or security/compliance verification."
+  ],
+  "external_action_taken": false
+}

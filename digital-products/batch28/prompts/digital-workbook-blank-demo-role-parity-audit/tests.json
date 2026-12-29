@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old same-count counterexample",
+    "input_change": "F2 BLANK SAMPLE and DEMO SAMPLE; F3 FORMULA token changed",
+    "expected": "Hold leak and structural mismatch despite equal population",
+    "model_executed": false
+  },
+  {
+    "scenario": "Legitimate demo sample",
+    "input_change": "F1 EMPTY/SAMPLE",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Empty input",
+    "input_change": "F5 EMPTY/EMPTY",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "F6 BLANK ID absent",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing expected token",
+    "input_change": "F4 declared token absent",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator/record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Separate unclassified held; known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known key",
+    "expected": "Held, no denominator drop",
+    "model_executed": false
+  }
+]

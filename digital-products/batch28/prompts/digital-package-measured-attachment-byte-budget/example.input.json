@@ -1,0 +1,138 @@
+{
+  "scope": {
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "D1",
+      "release": "REL-A",
+      "edition": "ED-A",
+      "version": "V2",
+      "max_count": 2,
+      "max_per_slot": 10,
+      "max_total": 20,
+      "slots": [
+        {
+          "slot": "S1",
+          "raw": 15
+        },
+        {
+          "slot": "S2",
+          "raw": 6
+        }
+      ]
+    },
+    {
+      "key": "D2",
+      "release": "REL-B",
+      "edition": "ED-A",
+      "version": "V2",
+      "max_count": 2,
+      "max_per_slot": 10,
+      "max_total": 14,
+      "slots": [
+        {
+          "slot": "S1",
+          "raw": 5
+        },
+        {
+          "slot": "S2",
+          "raw": 8
+        }
+      ]
+    },
+    {
+      "key": "D3",
+      "release": "REL-C",
+      "edition": "ED-A",
+      "version": "V2",
+      "max_count": 2,
+      "max_per_slot": 10,
+      "max_total": 20,
+      "slots": [
+        {
+          "slot": "S1",
+          "raw": 0
+        },
+        {
+          "slot": "S2",
+          "raw": 5
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "D1",
+      "id": "O1",
+      "ref": "E1",
+      "release": "REL-A",
+      "edition": "ED-A",
+      "version": "V2",
+      "slot": "S1",
+      "packed": 12
+    },
+    {
+      "type": "observation",
+      "key": "D1",
+      "id": "O2",
+      "ref": "E2",
+      "release": "REL-A",
+      "edition": "ED-A",
+      "version": "V2",
+      "slot": "S2",
+      "packed": 6
+    },
+    {
+      "type": "observation",
+      "key": "D2",
+      "id": "O3",
+      "ref": "E3",
+      "release": "REL-B",
+      "edition": "ED-A",
+      "version": "V2",
+      "slot": "S1",
+      "packed": 6
+    },
+    {
+      "type": "observation",
+      "key": "D2",
+      "id": "O4",
+      "ref": "E4",
+      "release": "REL-B",
+      "edition": "ED-A",
+      "version": "V2",
+      "slot": "S2",
+      "packed": 9
+    },
+    {
+      "type": "observation",
+      "key": "D3",
+      "id": "O5",
+      "ref": "E5",
+      "release": "REL-C",
+      "edition": "ED-A",
+      "version": "V2",
+      "slot": "S1",
+      "packed": 0
+    },
+    {
+      "type": "observation",
+      "key": "D3",
+      "id": "",
+      "ref": "E6",
+      "release": "REL-C",
+      "edition": "ED-A",
+      "version": "V2",
+      "slot": "S2",
+      "packed": 5
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

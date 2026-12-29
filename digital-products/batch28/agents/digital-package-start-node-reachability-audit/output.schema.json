@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Digital Package Start Node Reachability Audit Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "optional_diagnostic",
+              "held_missing_guide_route",
+              "held_duplicate",
+              "held_scope",
+              "held_invalid",
+              "held_missing_admin",
+              "held_evidence",
+              "held_unknown_type",
+              "held_incomplete",
+              "held_case_collision",
+              "held_prefix_collision",
+              "held_invalid_path",
+              "clear_recorded",
+              "held_unreachable",
+              "held_node",
+              "via_guide_recorded"
+            ]
+          },
+          "required_status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "raw_reachable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "via_guide": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "bypass_reachable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "raw_hops": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "via_guide_hops": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "disconnected_cycle": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "key",
+          "state",
+          "required_status",
+          "raw_reachable",
+          "via_guide",
+          "bypass_reachable",
+          "raw_hops",
+          "via_guide_hops",
+          "disconnected_cycle",
+          "evidence_refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "known_required_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "raw_reachable_required_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "via_guide_required_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "bypass_reachable_required_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "disconnected_required_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "guide_missing_required_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "disconnected_cycle_member_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "valid_edge_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "invalid_edge_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unidentified_partial_rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "complete_scope": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "results",
+    "known_required_count",
+    "raw_reachable_required_count",
+    "via_guide_required_count",
+    "bypass_reachable_required_count",
+    "disconnected_required_count",
+    "guide_missing_required_count",
+    "disconnected_cycle_member_count",
+    "valid_edge_count",
+    "invalid_edge_count",
+    "unidentified_partial_rows",
+    "complete_scope"
+  ],
+  "additionalProperties": false
+}

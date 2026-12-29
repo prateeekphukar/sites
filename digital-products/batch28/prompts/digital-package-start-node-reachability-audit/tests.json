@@ -1,0 +1,56 @@
+[
+  {
+    "scenario": "Old BFS counterexample",
+    "input_change": "G1 A→B direct, A→C guide, no C→B",
+    "expected": "B raw reachable but bypass-only, held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Connect guide",
+    "input_change": "G2 C→B added plus B→D",
+    "expected": "Both required through guide, verified even alternate bypass exists",
+    "model_executed": false
+  },
+  {
+    "scenario": "Disconnected cycle",
+    "input_change": "G1 D→D",
+    "expected": "Unreachable D cycle diagnostics",
+    "model_executed": false
+  },
+  {
+    "scenario": "Guide unreachable",
+    "input_change": "G3 A→C record missing admin",
+    "expected": "Guide not reachable, B bypass only",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate edge",
+    "input_change": "Repeat A→B",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Guide equals target",
+    "input_change": "Declare B as guide and required B",
+    "expected": "Hold invalid scope",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unknown record",
+    "expected": "Held unclassified and linked known graph blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear edge ID",
+    "expected": "Known key held and invalid edge excluded",
+    "model_executed": false
+  }
+]

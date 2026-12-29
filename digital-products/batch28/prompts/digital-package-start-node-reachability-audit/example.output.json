@@ -1,0 +1,179 @@
+{
+  "scope": "Supplied fictional mandatory-checkpoint graph metadata only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "hold",
+      "refs": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "reason": "A reaches B directly, C guide reachable, but no guide-to-B path; D detached cycle. Raw reachability cannot satisfy guide.",
+      "raw_reachable_required": [
+        "B"
+      ],
+      "via_guide_required": [],
+      "bypass_reachable_required": [
+        "B"
+      ],
+      "bypass_only_required": [
+        "B"
+      ],
+      "unreachable_required": [
+        "D"
+      ],
+      "guide_reachable": true,
+      "guide_hops": 1,
+      "hops": [
+        {
+          "node": "A",
+          "raw_distance": 0,
+          "via_guide_distance": null
+        },
+        {
+          "node": "B",
+          "raw_distance": 1,
+          "via_guide_distance": null
+        },
+        {
+          "node": "C",
+          "raw_distance": 1,
+          "via_guide_distance": 1
+        },
+        {
+          "node": "D",
+          "raw_distance": null,
+          "via_guide_distance": null
+        }
+      ],
+      "cycle_members": [
+        "D"
+      ],
+      "disconnected_cycle_members": [
+        "D"
+      ]
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "reason": "C→B and B→D make both required targets reachable through guide; bypass routes still exist but not bypass-only; reachable cycle remains diagnostic.",
+      "raw_reachable_required": [
+        "B",
+        "D"
+      ],
+      "via_guide_required": [
+        "B",
+        "D"
+      ],
+      "bypass_reachable_required": [
+        "B",
+        "D"
+      ],
+      "bypass_only_required": [],
+      "unreachable_required": [],
+      "guide_reachable": true,
+      "guide_hops": 1,
+      "hops": [
+        {
+          "node": "A",
+          "raw_distance": 0,
+          "via_guide_distance": null
+        },
+        {
+          "node": "B",
+          "raw_distance": 1,
+          "via_guide_distance": 2
+        },
+        {
+          "node": "C",
+          "raw_distance": 1,
+          "via_guide_distance": 1
+        },
+        {
+          "node": "D",
+          "raw_distance": 2,
+          "via_guide_distance": 3
+        }
+      ],
+      "cycle_members": [
+        "D"
+      ],
+      "disconnected_cycle_members": []
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E9",
+        "E10",
+        "E11"
+      ],
+      "reason": "Guide entry edge lacks admin ID, start can only reach B bypass, independent C→B doesn't help if guide unreachable.",
+      "raw_reachable_required": [
+        "B"
+      ],
+      "via_guide_required": [],
+      "bypass_reachable_required": [
+        "B"
+      ],
+      "bypass_only_required": [
+        "B"
+      ],
+      "unreachable_required": [],
+      "guide_reachable": false,
+      "guide_hops": null,
+      "hops": [
+        {
+          "node": "A",
+          "raw_distance": 0,
+          "via_guide_distance": null
+        },
+        {
+          "node": "B",
+          "raw_distance": 1,
+          "via_guide_distance": null
+        },
+        {
+          "node": "C",
+          "raw_distance": null,
+          "via_guide_distance": null
+        },
+        {
+          "node": "D",
+          "raw_distance": null,
+          "via_guide_distance": null
+        }
+      ],
+      "cycle_members": [],
+      "disconnected_cycle_members": []
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "raw_reachable_required_total": 4,
+    "via_guide_required_total": 2,
+    "bypass_reachable_required_total": 4,
+    "bypass_only_required_total": 2,
+    "unreachable_required_total": 1,
+    "disconnected_cycle_members_total": 1,
+    "verified_graphs": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic metadata traversal only; no actual navigation, access, security or compatibility verification."
+  ],
+  "external_action_taken": false
+}

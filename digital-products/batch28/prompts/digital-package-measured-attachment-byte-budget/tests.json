@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old total-only counterexample",
+    "input_change": "D1 packed12+6=18≤20",
+    "expected": "S1 fails10 limit; hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Separate total gate",
+    "input_change": "D2 6+9 both≤10",
+    "expected": "Total15>14 hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Measured larger than raw",
+    "input_change": "D2 S1 raw5 packed6",
+    "expected": "Delta+1 valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit zero",
+    "input_change": "D3 S1 packed0",
+    "expected": "Known zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "D3 S2 missing ID",
+    "expected": "Aggregate null",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator/record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Separate unclassified held; known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known key",
+    "expected": "Held, no denominator drop",
+    "model_executed": false
+  }
+]

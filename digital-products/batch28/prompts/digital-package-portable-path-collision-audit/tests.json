@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old raw equality counterexample",
+    "input_change": "Docs/Guide.pdf vs docs/guide.pdf",
+    "expected": "Canonical same destination, hold both",
+    "model_executed": false
+  },
+  {
+    "scenario": "Prefix conflict",
+    "input_change": "README vs README/Guide.pdf",
+    "expected": "Hold both",
+    "model_executed": false
+  },
+  {
+    "scenario": "Boundary",
+    "input_change": "README vs README2/Guide.pdf",
+    "expected": "No whole-component prefix",
+    "model_executed": false
+  },
+  {
+    "scenario": "Reserved alias",
+    "input_change": "NUL.txt",
+    "expected": "Invalid profile",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unsupported depth",
+    "input_change": "a/b/c/d/e.txt",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator/record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Separate unclassified held; known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known key",
+    "expected": "Held, no denominator drop",
+    "model_executed": false
+  }
+]

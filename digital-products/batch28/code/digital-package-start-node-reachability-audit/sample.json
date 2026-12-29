@@ -1,0 +1,56 @@
+{
+  "release": "REL1",
+  "version": "V1",
+  "nodes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "start": "A",
+  "checkpoint": "B",
+  "required": [
+    "C",
+    "D",
+    "E"
+  ],
+  "edges": [
+    {
+      "type": "edge",
+      "id": "E1",
+      "evidence": "E1",
+      "release": "REL1",
+      "version": "V1",
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "type": "edge",
+      "id": "E2",
+      "evidence": "E2",
+      "release": "REL1",
+      "version": "V1",
+      "from": "A",
+      "to": "C"
+    },
+    {
+      "type": "edge",
+      "id": "E3",
+      "evidence": "E3",
+      "release": "REL1",
+      "version": "V1",
+      "from": "D",
+      "to": "E"
+    },
+    {
+      "type": "edge",
+      "id": "E4",
+      "evidence": "E4",
+      "release": "REL1",
+      "version": "V1",
+      "from": "E",
+      "to": "D"
+    }
+  ]
+}

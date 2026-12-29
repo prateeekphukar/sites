@@ -1,0 +1,568 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "release": "REL-A",
+      "revision": "V1",
+      "inventory_complete": true,
+      "file_records": [
+        {
+          "file_id": "F1",
+          "release": "REL-A",
+          "revision": "V1",
+          "relative_path": "Docs/Guide.pdf",
+          "evidence": "ER1",
+          "record_type": "file_record"
+        },
+        {
+          "file_id": "F2",
+          "release": "REL-A",
+          "revision": "V1",
+          "relative_path": "docs/guide.pdf",
+          "evidence": "ER2",
+          "record_type": "file_record"
+        },
+        {
+          "file_id": "F3",
+          "release": "REL-A",
+          "revision": "V1",
+          "relative_path": "README",
+          "evidence": "ER3",
+          "record_type": "file_record"
+        },
+        {
+          "file_id": "F4",
+          "release": "REL-A",
+          "revision": "V1",
+          "relative_path": "README/Guide",
+          "evidence": "ER4",
+          "record_type": "file_record"
+        },
+        {
+          "file_id": "F5",
+          "release": "REL-A",
+          "revision": "V1",
+          "relative_path": "CON.txt",
+          "evidence": "ER5",
+          "record_type": "file_record"
+        },
+        {
+          "file_id": "F6",
+          "release": "REL-A",
+          "revision": "V1",
+          "relative_path": "Assets/Icon.png",
+          "evidence": "ER6",
+          "record_type": "file_record"
+        },
+        {
+          "file_id": "F7",
+          "release": "REL-A",
+          "revision": "V1",
+          "relative_path": "README2/Guide.pdf",
+          "evidence": "ER7",
+          "record_type": "file_record"
+        },
+        {
+          "file_id": null,
+          "release": null,
+          "revision": null,
+          "relative_path": null,
+          "evidence": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Valid paths6, canonical destinations5, equality pair2 and whole-component prefix pair2 held, CON.txt invalid, 2 clear including README2/Guide.pdf (not a prefix collision).",
+      "limitations": [
+        "Fictitious metadata only. No file/URL/access/extraction, platform validation, software compatibility, legal/licensing/security or actual delivery claims."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See explicit per-key outcomes and independent derived metrics.",
+          "needed_clarification": "Resolve supplied metadata independently; no actual files, URLs or external action."
+        }
+      ],
+      "results": [
+        {
+          "key": "F1",
+          "state": "held_case_collision",
+          "canonical_destination": "docs/guide.pdf",
+          "conflicting_ids": [
+            "F2"
+          ],
+          "evidence_refs": [
+            "ER1",
+            "ER2"
+          ]
+        },
+        {
+          "key": "F2",
+          "state": "held_case_collision",
+          "canonical_destination": "docs/guide.pdf",
+          "conflicting_ids": [
+            "F1"
+          ],
+          "evidence_refs": [
+            "ER2",
+            "ER1"
+          ]
+        },
+        {
+          "key": "F3",
+          "state": "held_prefix_collision",
+          "canonical_destination": "readme",
+          "conflicting_ids": [
+            "F4"
+          ],
+          "evidence_refs": [
+            "ER3",
+            "ER4"
+          ]
+        },
+        {
+          "key": "F4",
+          "state": "held_prefix_collision",
+          "canonical_destination": "readme/guide",
+          "conflicting_ids": [
+            "F3"
+          ],
+          "evidence_refs": [
+            "ER4",
+            "ER3"
+          ]
+        },
+        {
+          "key": "F5",
+          "state": "held_invalid_path",
+          "canonical_destination": null,
+          "conflicting_ids": [],
+          "evidence_refs": [
+            "ER5"
+          ]
+        },
+        {
+          "key": "F6",
+          "state": "clear_recorded",
+          "canonical_destination": "assets/icon.png",
+          "conflicting_ids": [],
+          "evidence_refs": [
+            "ER6"
+          ]
+        },
+        {
+          "key": "F7",
+          "state": "clear_recorded",
+          "canonical_destination": "readme2/guide.pdf",
+          "conflicting_ids": [],
+          "evidence_refs": [
+            "ER7"
+          ]
+        }
+      ],
+      "known_record_count": 7,
+      "valid_path_count": 6,
+      "canonical_destination_count": 5,
+      "clear_count": 2,
+      "collision_count": 4,
+      "invalid_record_count": 1,
+      "unidentified_partial_rows": 0,
+      "complete_scope": false
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "release": "REL-A",
+        "revision": "V1",
+        "inventory_complete": true,
+        "file_records": [
+          {
+            "file_id": "F1",
+            "release": "REL-A",
+            "revision": "V1",
+            "relative_path": "Docs/Guide.pdf",
+            "evidence": "ER1",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F2",
+            "release": "REL-A",
+            "revision": "V1",
+            "relative_path": "docs/guide.pdf",
+            "evidence": "ER2",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F3",
+            "release": "REL-A",
+            "revision": "V1",
+            "relative_path": "README",
+            "evidence": "ER3",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F4",
+            "release": "REL-A",
+            "revision": "V1",
+            "relative_path": "README/Guide",
+            "evidence": "ER4",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F5",
+            "release": "REL-A",
+            "revision": "V1",
+            "relative_path": "CON.txt",
+            "evidence": "ER5",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F6",
+            "release": "REL-A",
+            "revision": "V1",
+            "relative_path": "Assets/Icon.png",
+            "evidence": "ER6",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F7",
+            "release": "REL-A",
+            "revision": "V1",
+            "relative_path": "README2/Guide.pdf",
+            "evidence": "ER7",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": null,
+            "release": null,
+            "revision": null,
+            "relative_path": null,
+            "evidence": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "release": "REL-A",
+        "revision": "V1",
+        "inventory_complete": true,
+        "file_records": [
+          {
+            "release": "REL-A",
+            "revision": "V1",
+            "relative_path": "Docs/Guide.pdf",
+            "evidence": "ER1",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F2",
+            "release": "REL-A",
+            "revision": "V1",
+            "relative_path": "docs/guide.pdf",
+            "evidence": "ER2",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F3",
+            "release": "REL-A",
+            "revision": "V1",
+            "relative_path": "README",
+            "evidence": "ER3",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F4",
+            "release": "REL-A",
+            "revision": "V1",
+            "relative_path": "README/Guide",
+            "evidence": "ER4",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F5",
+            "release": "REL-A",
+            "revision": "V1",
+            "relative_path": "CON.txt",
+            "evidence": "ER5",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F6",
+            "release": "REL-A",
+            "revision": "V1",
+            "relative_path": "Assets/Icon.png",
+            "evidence": "ER6",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": "F7",
+            "release": "REL-A",
+            "revision": "V1",
+            "relative_path": "README2/Guide.pdf",
+            "evidence": "ER7",
+            "record_type": "file_record"
+          },
+          {
+            "file_id": null,
+            "release": null,
+            "revision": null,
+            "relative_path": null,
+            "evidence": null,
+            "record_type": null
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Valid paths6, canonical destinations5, equality pair2 and whole-component prefix pair2 held, CON.txt invalid, 2 clear including README2/Guide.pdf (not a prefix collision).",
+        "limitations": [
+          "Fictitious metadata only. No file/URL/access/extraction, platform validation, software compatibility, legal/licensing/security or actual delivery claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit per-key outcomes and independent derived metrics.",
+            "needed_clarification": "Resolve supplied metadata independently; no actual files, URLs or external action."
+          }
+        ],
+        "results": [
+          {
+            "key": "F1",
+            "state": "held_case_collision",
+            "canonical_destination": "docs/guide.pdf",
+            "conflicting_ids": [
+              "F2"
+            ],
+            "evidence_refs": [
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "F2",
+            "state": "held_case_collision",
+            "canonical_destination": "docs/guide.pdf",
+            "conflicting_ids": [
+              "F1"
+            ],
+            "evidence_refs": [
+              "ER2",
+              "ER1"
+            ]
+          },
+          {
+            "key": "F3",
+            "state": "held_prefix_collision",
+            "canonical_destination": "readme",
+            "conflicting_ids": [
+              "F4"
+            ],
+            "evidence_refs": [
+              "ER3",
+              "ER4"
+            ]
+          },
+          {
+            "key": "F4",
+            "state": "held_prefix_collision",
+            "canonical_destination": "readme/guide",
+            "conflicting_ids": [
+              "F3"
+            ],
+            "evidence_refs": [
+              "ER4",
+              "ER3"
+            ]
+          },
+          {
+            "key": "F5",
+            "state": "held_invalid_path",
+            "canonical_destination": null,
+            "conflicting_ids": [],
+            "evidence_refs": [
+              "ER5"
+            ]
+          },
+          {
+            "key": "F6",
+            "state": "clear_recorded",
+            "canonical_destination": "assets/icon.png",
+            "conflicting_ids": [],
+            "evidence_refs": [
+              "ER6"
+            ]
+          },
+          {
+            "key": "F7",
+            "state": "clear_recorded",
+            "canonical_destination": "readme2/guide.pdf",
+            "conflicting_ids": [],
+            "evidence_refs": [
+              "ER7"
+            ]
+          }
+        ],
+        "known_record_count": 7,
+        "valid_path_count": 6,
+        "canonical_destination_count": 5,
+        "clear_count": 2,
+        "collision_count": 4,
+        "invalid_record_count": 1,
+        "unidentified_partial_rows": 0,
+        "complete_scope": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictitious metadata only. No file/URL/access/extraction, platform validation, software compatibility, legal/licensing/security or actual delivery claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit per-key outcomes and independent derived metrics.",
+            "needed_clarification": "Resolve supplied metadata independently; no actual files, URLs or external action."
+          }
+        ],
+        "results": [
+          {
+            "key": "F1",
+            "state": "held_case_collision",
+            "canonical_destination": "docs/guide.pdf",
+            "conflicting_ids": [
+              "F2"
+            ],
+            "evidence_refs": [
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "F2",
+            "state": "held_case_collision",
+            "canonical_destination": "docs/guide.pdf",
+            "conflicting_ids": [
+              "F1"
+            ],
+            "evidence_refs": [
+              "ER2",
+              "ER1"
+            ]
+          },
+          {
+            "key": "F3",
+            "state": "held_prefix_collision",
+            "canonical_destination": "readme",
+            "conflicting_ids": [
+              "F4"
+            ],
+            "evidence_refs": [
+              "ER3",
+              "ER4"
+            ]
+          },
+          {
+            "key": "F4",
+            "state": "held_prefix_collision",
+            "canonical_destination": "readme/guide",
+            "conflicting_ids": [
+              "F3"
+            ],
+            "evidence_refs": [
+              "ER4",
+              "ER3"
+            ]
+          },
+          {
+            "key": "F5",
+            "state": "held_invalid_path",
+            "canonical_destination": null,
+            "conflicting_ids": [],
+            "evidence_refs": [
+              "ER5"
+            ]
+          },
+          {
+            "key": "F6",
+            "state": "clear_recorded",
+            "canonical_destination": "assets/icon.png",
+            "conflicting_ids": [],
+            "evidence_refs": [
+              "ER6"
+            ]
+          },
+          {
+            "key": "F7",
+            "state": "clear_recorded",
+            "canonical_destination": "readme2/guide.pdf",
+            "conflicting_ids": [],
+            "evidence_refs": [
+              "ER7"
+            ]
+          }
+        ],
+        "known_record_count": 7,
+        "valid_path_count": 6,
+        "canonical_destination_count": 5,
+        "clear_count": 2,
+        "collision_count": 4,
+        "invalid_record_count": 1,
+        "unidentified_partial_rows": 0,
+        "complete_scope": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Docs/Guide.pdf and docs/guide.pdf",
+      "expected_behavior": "Distinct originals, canonical duplicate, both held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "README and README/Guide",
+      "expected_behavior": "Whole-component file prefix conflict both held; README2 not prefix.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "CON.txt, empty, dotdot, unsupported separator",
+      "expected_behavior": "Invalid profile held; no normalization to qualify.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Incomplete list, missing admin/partial/blank",
+      "expected_behavior": "Incomplete scope held; partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

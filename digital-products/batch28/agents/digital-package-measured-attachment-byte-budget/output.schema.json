@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Digital Package Measured Attachment Byte Budget Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "per_slot_limit_exceeded",
+              "slot_within_recorded_limit",
+              "held_duplicate",
+              "held_scope",
+              "held_invalid",
+              "held_missing_admin",
+              "held_evidence",
+              "held_unknown_type",
+              "held_incomplete",
+              "held_case_collision",
+              "held_prefix_collision",
+              "held_invalid_path",
+              "clear_recorded",
+              "held_duplicate_format",
+              "exact_once_recorded",
+              "missing_format",
+              "held_blank_sample_leak",
+              "held_structural_token_mismatch",
+              "held_role_mismatch",
+              "held_missing_pair",
+              "parity_recorded",
+              "reachable_recorded",
+              "unreachable_recorded",
+              "held_node",
+              "eligible_recorded",
+              "not_eligible_recorded",
+              "held_route"
+            ]
+          },
+          "raw_estimated_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "packed_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "delta_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "slot_headroom_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "key",
+          "state",
+          "raw_estimated_bytes",
+          "packed_bytes",
+          "delta_bytes",
+          "slot_headroom_bytes",
+          "evidence_refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "known_required_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "measured_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "raw_total_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "packed_total_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "total_headroom_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "count_gate": {
+      "type": "boolean"
+    },
+    "total_gate": {
+      "type": "boolean"
+    },
+    "per_slot_gate": {
+      "type": "boolean"
+    },
+    "complete_scope": {
+      "type": "boolean"
+    },
+    "held_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unidentified_partial_rows": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "results",
+    "known_required_count",
+    "measured_count",
+    "raw_total_bytes",
+    "packed_total_bytes",
+    "total_headroom_bytes",
+    "count_gate",
+    "total_gate",
+    "per_slot_gate",
+    "complete_scope",
+    "held_count",
+    "unidentified_partial_rows"
+  ],
+  "additionalProperties": false
+}

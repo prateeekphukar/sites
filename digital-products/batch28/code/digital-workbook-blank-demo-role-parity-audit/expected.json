@@ -1,0 +1,41 @@
+{
+  "release": "REL1",
+  "version": "V1",
+  "required": 3,
+  "matched": 1,
+  "blankSampleLeaks": 1,
+  "coveragePct": 33.33,
+  "rows": [
+    {
+      "worksheet": "WS1",
+      "field": "F1",
+      "role": "INPUT_SAMPLE",
+      "blankState": "SAMPLE",
+      "demoState": "SAMPLE",
+      "status": "held",
+      "reason": "blank sample leak"
+    },
+    {
+      "worksheet": "WS1",
+      "field": "F2",
+      "role": "FORMULA",
+      "blankState": "FORMULA",
+      "demoState": "FORMULA",
+      "status": "held",
+      "reason": "structural token mismatch"
+    },
+    {
+      "worksheet": "WS1",
+      "field": "F3",
+      "role": "INPUT_EMPTY",
+      "blankState": "EMPTY",
+      "demoState": "EMPTY",
+      "status": "matched",
+      "reason": null
+    }
+  ],
+  "unidentified": [],
+  "extras": [],
+  "unclassifiedHeld": 0,
+  "status": "held"
+}

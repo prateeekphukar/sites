@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "hold",
+              "mismatch"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "valid_slots": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "packed_total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "total_headroom": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "count_gate": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "total_gate": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "per_slot_gate": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "slot_results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slot": {
+                  "type": "string"
+                },
+                "packed": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "delta": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "headroom": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "slot",
+                "packed",
+                "delta",
+                "headroom"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "key",
+          "status",
+          "refs",
+          "reason",
+          "valid_slots",
+          "packed_total",
+          "total_headroom",
+          "count_gate",
+          "total_gate",
+          "per_slot_gate",
+          "slot_results"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "logical_required_keys": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "held_or_mismatch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unclassified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "complete_measurement_groups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "count_gate_pass_groups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "per_slot_gate_fail_groups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_gate_fail_groups": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "logical_required_keys",
+        "verified",
+        "held_or_mismatch",
+        "unclassified",
+        "complete_measurement_groups",
+        "count_gate_pass_groups",
+        "per_slot_gate_fail_groups",
+        "total_gate_fail_groups"
+      ],
+      "additionalProperties": false
+    },
+    "unmatched_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "results",
+    "metrics",
+    "unmatched_evidence_refs",
+    "limitations",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

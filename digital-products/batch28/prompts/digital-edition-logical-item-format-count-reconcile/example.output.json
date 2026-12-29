@@ -1,0 +1,81 @@
+{
+  "scope": "Supplied fictional delivery metadata evidence only",
+  "results": [
+    {
+      "key": "ED1",
+      "status": "hold",
+      "refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "reason": "Four raw files but two exact-once cells, A/P duplicated B/X missing, zero fully complete logical items, claim4 differs from declared2.",
+      "declared_items": 2,
+      "claimed_items": 4,
+      "raw_file_records": 4,
+      "exact_once_combinations": 2,
+      "complete_items": 0,
+      "duplicate_pairs": [
+        "A/FMT-P"
+      ],
+      "missing_pairs": [
+        "B/FMT-X"
+      ],
+      "claim_matches": false
+    },
+    {
+      "key": "ED2",
+      "status": "verified",
+      "refs": [
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "reason": "Four raw files, four exact-once cells, two complete items and correct claim2.",
+      "declared_items": 2,
+      "claimed_items": 2,
+      "raw_file_records": 4,
+      "exact_once_combinations": 4,
+      "complete_items": 2,
+      "duplicate_pairs": [],
+      "missing_pairs": [],
+      "claim_matches": true
+    },
+    {
+      "key": "ED3",
+      "status": "hold",
+      "refs": [
+        "E9"
+      ],
+      "reason": "Claim1 correct but missing admin on required combination.",
+      "declared_items": 1,
+      "claimed_items": 1,
+      "raw_file_records": 1,
+      "exact_once_combinations": 0,
+      "complete_items": 0,
+      "duplicate_pairs": [],
+      "missing_pairs": [
+        "C/FMT-P"
+      ],
+      "claim_matches": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "verified_editions": 1,
+    "complete_items_total": 2,
+    "exact_once_total": 6
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic supplied metadata only; no actual access, file inspection, extraction, compatibility or security/compliance verification."
+  ],
+  "external_action_taken": false
+}

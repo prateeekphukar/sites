@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Digital package start node reachability audit",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0280000-0000-4000-8000-000000000051",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"releaseAlias\": \"RELEASE-A\",\n    \"releaseRevision\": \"R1\",\n    \"nodes\": [\n      \"A\",\n      \"B\",\n      \"C\",\n      \"D\"\n    ],\n    \"startNode\": \"A\",\n    \"requiredNodes\": [\n      \"B\",\n      \"D\"\n    ],\n    \"checkpointNode\": \"C\"\n  },\n  \"edgeRecords\": [\n    {\n      \"releaseAlias\": \"RELEASE-A\",\n      \"releaseRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"edgeId\": \"1\",\n      \"fromNode\": \"A\",\n      \"toNode\": \"B\",\n      \"evidenceRef\": \"E-1\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"releaseAlias\": \"RELEASE-A\",\n      \"releaseRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"edgeId\": \"2\",\n      \"fromNode\": \"A\",\n      \"toNode\": \"C\",\n      \"evidenceRef\": \"E-2\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"releaseAlias\": \"RELEASE-A\",\n      \"releaseRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"edgeId\": \"3\",\n      \"fromNode\": \"C\",\n      \"toNode\": \"D\",\n      \"evidenceRef\": \"E-3\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"releaseAlias\": \"RELEASE-A\",\n      \"releaseRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"edgeId\": \"4\",\n      \"fromNode\": \"D\",\n      \"toNode\": \"D\",\n      \"evidenceRef\": \"E-4\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0280000-0000-4000-8000-000000000052",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const inputs=$input.all();if(inputs.length!==1||!inputs[0]?.json||typeof inputs[0].json!=='object'||Array.isArray(inputs[0].json))throw Error('one JSON envelope required');\nconst cfg=inputs[0].json,scope=cfg.scope;\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst obj=v=>v&&typeof v==='object'&&!Array.isArray(v);\nconst key=(...a)=>JSON.stringify(a);\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw Error(k+' must be bounded array');return cfg[k]};\nconst group=(rows,get)=>{let m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1})}}return m};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst unique=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n)};\nconst cutoff=stamp(cfg.cutoff),effective=stamp(scope?.effectiveAt);if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef)||cutoff===null||effective===null||effective>cutoff)throw Error('invalid scope or cutoff');\nconst fresh=v=>{const n=stamp(v);return n!==null&&n>=effective&&n<=cutoff};\nconst exact=(r,s,fields)=>fields.every(k=>id(r[k])&&r[k]===s[k]);\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst classify=(e,o,logical)=>{const em=group(e,logical),om=group(o,logical),unclassified=unlinked([['expected',e,logical],['observed',o,logical]]);for(const [k,rs] of om)if(!em.has(k))unclassified.push({source:'observed',logicalKey:k,rowCount:rs.length,reason:'unknown_key'});return {em,om,unclassified}};\nconst pct=(n,d)=>d===0?null:100*n/d;\nconst finish=(results,unclassified,extra={})=>[{json:{cutoff:new Date(cutoff*60000).toISOString().slice(0,16)+'Z',results,unclassified,unclassifiedHeld:unclassified.length,reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','exact','complete','optional_absent'].includes(r.route)),...extra}}];\nconst reqState=ls=>{const st=new Set(ls.map(({r})=>r.requirement));const v=ls[0].r.requirement;return st.size===1&&['required','optional'].includes(v)?v:'unknown'};\nconst coverage=(rows,unclassified,pred)=>{const req=rows.filter(r=>r.requirement==='required');return rows.some(r=>r.requirement==='unknown')||unclassified.some(r=>r.source==='expected')?null:pct(req.filter(pred).length,req.length)};\nif(!id(scope.releaseAlias)||!id(scope.releaseRevision)||!id(scope.startNode)||!id(scope.checkpointNode)||scope.checkpointNode===scope.startNode||!Array.isArray(scope.nodes)||scope.nodes.length<3||scope.nodes.length>50||!scope.nodes.every(id)||new Set(scope.nodes).size!==scope.nodes.length||!scope.nodes.includes(scope.startNode)||!scope.nodes.includes(scope.checkpointNode)||!Array.isArray(scope.requiredNodes)||scope.requiredNodes.length<1||!scope.requiredNodes.every(id)||new Set(scope.requiredNodes).size!==scope.requiredNodes.length||!scope.requiredNodes.every(n=>scope.nodes.includes(n)&&n!==scope.startNode&&n!==scope.checkpointNode))throw Error('declared bounded graph with distinct required checkpoint needed');\nconst records=list('edgeRecords'),ei=ix(records,'edgeId'),ee=ix(records,'evidenceRef'),pair=r=>id(r.fromNode)&&id(r.toNode)?key(r.fromNode,r.toNode):null,ep=group(records,pair),scoped=r=>exact(r,scope,['releaseAlias','releaseRevision','version']);\nconst adj=new Map(scope.nodes.map(n=>[n,[]])),unclassified=[];\nfor(const [i,r] of records.entries()){if(!obj(r)||!scoped(r)||!unique(ei,r,'edgeId')||!unique(ee,r,'evidenceRef')||pair(r)===null||dup(ep,pair(r))||!fresh(r.observedAt)||!adj.has(r.fromNode)||!adj.has(r.toNode)){unclassified.push({source:'edge',row:i+1,reason:'invalid_or_duplicate_edge'});continue;}adj.get(r.fromNode).push(r.toNode);}\nconst bfs=(start,excluded=null)=>{const dist=new Map([[start,0]]),q=[start];for(let i=0;i<q.length;i++)for(const n of adj.get(q[i]))if(n!==excluded&&!dist.has(n)){dist.set(n,dist.get(q[i])+1);q.push(n);}return dist;};\nconst raw=bfs(scope.startNode),fromCheckpoint=bfs(scope.checkpointNode),bypass=bfs(scope.startNode,scope.checkpointNode);\nconst cycleMember=n=>{const seen=new Set(),queue=[...adj.get(n)];for(let i=0;i<queue.length;i++){const x=queue[i];if(x===n)return true;if(seen.has(x))continue;seen.add(x);queue.push(...adj.get(x));}return false};\nconst cycles=scope.nodes.filter(cycleMember),required=new Set(scope.requiredNodes),results=scope.nodes.map(n=>{const via=raw.has(scope.checkpointNode)&&fromCheckpoint.has(n);const rawReachable=raw.has(n),throughCheckpointHops=via?raw.get(scope.checkpointNode)+fromCheckpoint.get(n):null;return {nodeAlias:n,required:required.has(n),rawReachable,minimumRawHops:raw.get(n)??null,viaCheckpoint:via,minimumThroughCheckpointHops:throughCheckpointHops,bypassReachable:bypass.has(n),minimumBypassHops:bypass.get(n)??null,cycleMember:cycles.includes(n),route:required.has(n)&&!via?(rawReachable?'held':'unreachable'):'complete',reason:required.has(n)&&!via?(rawReachable?'reachable_only_without_checkpoint':'unreachable'):null};});\nconst req=results.filter(r=>r.required),rawCount=req.filter(r=>r.rawReachable).length,viaCount=req.filter(r=>r.viaCheckpoint).length,bypassCount=req.filter(r=>r.bypassReachable).length;\nreturn finish(results,unclassified,{requiredNodeCount:required.size,rawReachableRequiredCount:rawCount,viaCheckpointRequiredCount:viaCount,bypassReachableRequiredCount:bypassCount,unreachableRequiredCount:required.size-rawCount,cycleMembers:cycles,disconnectedCycleMembers:cycles.filter(n=>!raw.has(n)),allRequiredViaCheckpoint:viaCount===required.size&&unclassified.length===0,reviewRequired:viaCount!==required.size||unclassified.length>0});"
+      },
+      "id": "b0280000-0000-4000-8000-000000000053",
+      "name": "Review Digital package start node reachability audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Digital package start node reachability audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0281000-0000-4000-8000-000000000005",
+  "tags": []
+}

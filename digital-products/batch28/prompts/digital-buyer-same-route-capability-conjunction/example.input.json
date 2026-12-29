@@ -1,0 +1,226 @@
+{
+  "scope": {
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "Q1",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-A",
+      "required": [
+        "OPEN",
+        "EDIT",
+        "FREE"
+      ],
+      "routes": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "key": "Q2",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-B",
+      "required": [
+        "OPEN",
+        "EDIT",
+        "FREE"
+      ],
+      "routes": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "key": "Q3",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-C",
+      "required": [
+        "OPEN",
+        "EDIT"
+      ],
+      "routes": [
+        "A"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "Q1",
+      "id": "O1",
+      "ref": "E1",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-A",
+      "route": "A",
+      "capability": "OPEN",
+      "status": "SUPPORTED"
+    },
+    {
+      "type": "observation",
+      "key": "Q1",
+      "id": "O2",
+      "ref": "E2",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-A",
+      "route": "A",
+      "capability": "EDIT",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "type": "observation",
+      "key": "Q1",
+      "id": "O3",
+      "ref": "E3",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-A",
+      "route": "A",
+      "capability": "FREE",
+      "status": "SUPPORTED"
+    },
+    {
+      "type": "observation",
+      "key": "Q1",
+      "id": "O4",
+      "ref": "E4",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-A",
+      "route": "B",
+      "capability": "OPEN",
+      "status": "SUPPORTED"
+    },
+    {
+      "type": "observation",
+      "key": "Q1",
+      "id": "O5",
+      "ref": "E5",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-A",
+      "route": "B",
+      "capability": "EDIT",
+      "status": "SUPPORTED"
+    },
+    {
+      "type": "observation",
+      "key": "Q1",
+      "id": "O6",
+      "ref": "E6",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-A",
+      "route": "B",
+      "capability": "FREE",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "type": "observation",
+      "key": "Q2",
+      "id": "O7",
+      "ref": "E7",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-B",
+      "route": "A",
+      "capability": "OPEN",
+      "status": "SUPPORTED"
+    },
+    {
+      "type": "observation",
+      "key": "Q2",
+      "id": "O8",
+      "ref": "E8",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-B",
+      "route": "A",
+      "capability": "EDIT",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "type": "observation",
+      "key": "Q2",
+      "id": "O9",
+      "ref": "E9",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-B",
+      "route": "A",
+      "capability": "FREE",
+      "status": "SUPPORTED"
+    },
+    {
+      "type": "observation",
+      "key": "Q2",
+      "id": "O10",
+      "ref": "E10",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-B",
+      "route": "B",
+      "capability": "OPEN",
+      "status": "SUPPORTED"
+    },
+    {
+      "type": "observation",
+      "key": "Q2",
+      "id": "O11",
+      "ref": "E11",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-B",
+      "route": "B",
+      "capability": "EDIT",
+      "status": "SUPPORTED"
+    },
+    {
+      "type": "observation",
+      "key": "Q2",
+      "id": "O12",
+      "ref": "E12",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-B",
+      "route": "B",
+      "capability": "FREE",
+      "status": "SUPPORTED"
+    },
+    {
+      "type": "observation",
+      "key": "Q3",
+      "id": "O13",
+      "ref": "E13",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-C",
+      "route": "A",
+      "capability": "OPEN",
+      "status": "SUPPORTED"
+    },
+    {
+      "type": "observation",
+      "key": "Q3",
+      "id": "",
+      "ref": "E14",
+      "release": "REL-SYN",
+      "version": "V2",
+      "scenario": "SCEN-C",
+      "route": "A",
+      "capability": "EDIT",
+      "status": "SUPPORTED"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

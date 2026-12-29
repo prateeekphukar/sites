@@ -1,0 +1,106 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "hold_budgets_or_incomplete": 2,
+    "within_declared_budgets": 1
+  },
+  "editions": [
+    {
+      "count_gate": true,
+      "coverage": "1.000000",
+      "edition": "ED1",
+      "expected_slots": 2,
+      "known_required_slots": 2,
+      "measured_slots": 2,
+      "packed_minus_raw_total": -1,
+      "packed_total_bytes": 18,
+      "per_slot_gate": false,
+      "raw_total_bytes": 19,
+      "release": "REL1",
+      "slots": [
+        {
+          "packed_bytes": 12,
+          "packed_minus_raw": -3,
+          "raw_bytes": 15,
+          "slot": "S1",
+          "slot_headroom_bytes": -2,
+          "status": "hold_slot_budget"
+        },
+        {
+          "packed_bytes": 6,
+          "packed_minus_raw": 2,
+          "raw_bytes": 4,
+          "slot": "S2",
+          "slot_headroom_bytes": 4,
+          "status": "measured"
+        }
+      ],
+      "slots_over_budget": 1,
+      "status": "hold_budgets_or_incomplete",
+      "total_gate": true,
+      "total_headroom_bytes": 2
+    },
+    {
+      "count_gate": true,
+      "coverage": "1.000000",
+      "edition": "ED1",
+      "expected_slots": 2,
+      "known_required_slots": 2,
+      "measured_slots": 2,
+      "packed_minus_raw_total": 0,
+      "packed_total_bytes": 9,
+      "per_slot_gate": true,
+      "raw_total_bytes": 9,
+      "release": "REL2",
+      "slots": [
+        {
+          "packed_bytes": 0,
+          "packed_minus_raw": 0,
+          "raw_bytes": 0,
+          "slot": "S1",
+          "slot_headroom_bytes": 10,
+          "status": "measured"
+        },
+        {
+          "packed_bytes": 9,
+          "packed_minus_raw": 0,
+          "raw_bytes": 9,
+          "slot": "S2",
+          "slot_headroom_bytes": 1,
+          "status": "measured"
+        }
+      ],
+      "slots_over_budget": 0,
+      "status": "within_declared_budgets",
+      "total_gate": true,
+      "total_headroom_bytes": 11
+    },
+    {
+      "count_gate": null,
+      "coverage": "0.000000",
+      "edition": "ED1",
+      "expected_slots": 1,
+      "known_required_slots": 1,
+      "measured_slots": 0,
+      "packed_minus_raw_total": null,
+      "packed_total_bytes": null,
+      "per_slot_gate": null,
+      "raw_total_bytes": null,
+      "release": "REL3",
+      "slots": [
+        {
+          "packed_bytes": null,
+          "packed_minus_raw": null,
+          "raw_bytes": null,
+          "slot": "S1",
+          "slot_headroom_bytes": null,
+          "status": "hold_invalid"
+        }
+      ],
+      "slots_over_budget": 0,
+      "status": "hold_budgets_or_incomplete",
+      "total_gate": null,
+      "total_headroom_bytes": null
+    }
+  ]
+}

@@ -1,0 +1,538 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "release": "REL-A",
+      "revision": "V1",
+      "scenario": "SCEN-A",
+      "complete_route_inventory": true,
+      "required_capabilities": [
+        {
+          "capability_admin_id": "C1",
+          "capability": "OPEN",
+          "requirement_ref": "QR1"
+        },
+        {
+          "capability_admin_id": "C2",
+          "capability": "FREE",
+          "requirement_ref": "QR2"
+        },
+        {
+          "capability_admin_id": "C3",
+          "capability": "EDIT",
+          "requirement_ref": "QR3"
+        }
+      ],
+      "expected_routes": [
+        {
+          "route_admin_id": "R1",
+          "route": "ROUTE-A",
+          "requirement_ref": "RR1"
+        },
+        {
+          "route_admin_id": "R2",
+          "route": "ROUTE-B",
+          "requirement_ref": "RR2"
+        }
+      ],
+      "capability_observations": [
+        {
+          "observation_id": "O1",
+          "release": "REL-A",
+          "revision": "V1",
+          "scenario": "SCEN-A",
+          "route": "ROUTE-A",
+          "capability": "OPEN",
+          "state": "SUPPORTED",
+          "evidence": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "release": "REL-A",
+          "revision": "V1",
+          "scenario": "SCEN-A",
+          "route": "ROUTE-A",
+          "capability": "FREE",
+          "state": "SUPPORTED",
+          "evidence": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "release": "REL-A",
+          "revision": "V1",
+          "scenario": "SCEN-A",
+          "route": "ROUTE-A",
+          "capability": "EDIT",
+          "state": "UNSUPPORTED",
+          "evidence": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "release": "REL-A",
+          "revision": "V1",
+          "scenario": "SCEN-A",
+          "route": "ROUTE-B",
+          "capability": "OPEN",
+          "state": "SUPPORTED",
+          "evidence": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O5",
+          "release": "REL-A",
+          "revision": "V1",
+          "scenario": "SCEN-A",
+          "route": "ROUTE-B",
+          "capability": "FREE",
+          "state": "UNSUPPORTED",
+          "evidence": "ER5",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O6",
+          "release": "REL-A",
+          "revision": "V1",
+          "scenario": "SCEN-A",
+          "route": "ROUTE-B",
+          "capability": "EDIT",
+          "state": "SUPPORTED",
+          "evidence": "ER6",
+          "record_type": "observation"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "A supports2 missing EDIT, B supports2 missing FREE, union3; zero fully eligible routes, complete false.",
+      "limitations": [
+        "Fictitious metadata only. No file/URL/access/extraction, platform validation, software compatibility, legal/licensing/security or actual delivery claims."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See explicit per-key outcomes and independent derived metrics.",
+          "needed_clarification": "Resolve supplied metadata independently; no actual files, URLs or external action."
+        }
+      ],
+      "results": [
+        {
+          "key": "ROUTE-A",
+          "state": "not_eligible_recorded",
+          "supported_count": 2,
+          "unsupported_count": 1,
+          "unknown_count": 0,
+          "unsupported_capabilities": [
+            "EDIT"
+          ],
+          "unknown_capabilities": [],
+          "evidence_refs": [
+            "RR1",
+            "ER1",
+            "ER2",
+            "ER3"
+          ]
+        },
+        {
+          "key": "ROUTE-B",
+          "state": "not_eligible_recorded",
+          "supported_count": 2,
+          "unsupported_count": 1,
+          "unknown_count": 0,
+          "unsupported_capabilities": [
+            "FREE"
+          ],
+          "unknown_capabilities": [],
+          "evidence_refs": [
+            "RR2",
+            "ER4",
+            "ER5",
+            "ER6"
+          ]
+        }
+      ],
+      "known_route_count": 2,
+      "known_required_capability_count": 3,
+      "eligible_route_count": 0,
+      "union_supported_capability_count": 3,
+      "held_count": 0,
+      "unidentified_partial_rows": 0,
+      "complete_scope": false
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "release": "REL-A",
+        "revision": "V1",
+        "scenario": "SCEN-A",
+        "complete_route_inventory": true,
+        "required_capabilities": [
+          {
+            "capability_admin_id": "C1",
+            "capability": "OPEN",
+            "requirement_ref": "QR1"
+          },
+          {
+            "capability_admin_id": "C2",
+            "capability": "FREE",
+            "requirement_ref": "QR2"
+          },
+          {
+            "capability_admin_id": "C3",
+            "capability": "EDIT",
+            "requirement_ref": "QR3"
+          }
+        ],
+        "expected_routes": [
+          {
+            "route_admin_id": "R1",
+            "route": "ROUTE-A",
+            "requirement_ref": "RR1"
+          },
+          {
+            "route_admin_id": "R2",
+            "route": "ROUTE-B",
+            "requirement_ref": "RR2"
+          }
+        ],
+        "capability_observations": [
+          {
+            "observation_id": "O1",
+            "release": "REL-A",
+            "revision": "V1",
+            "scenario": "SCEN-A",
+            "route": "ROUTE-A",
+            "capability": "OPEN",
+            "state": "SUPPORTED",
+            "evidence": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "release": "REL-A",
+            "revision": "V1",
+            "scenario": "SCEN-A",
+            "route": "ROUTE-A",
+            "capability": "FREE",
+            "state": "SUPPORTED",
+            "evidence": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "release": "REL-A",
+            "revision": "V1",
+            "scenario": "SCEN-A",
+            "route": "ROUTE-A",
+            "capability": "EDIT",
+            "state": "UNSUPPORTED",
+            "evidence": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "release": "REL-A",
+            "revision": "V1",
+            "scenario": "SCEN-A",
+            "route": "ROUTE-B",
+            "capability": "OPEN",
+            "state": "SUPPORTED",
+            "evidence": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O5",
+            "release": "REL-A",
+            "revision": "V1",
+            "scenario": "SCEN-A",
+            "route": "ROUTE-B",
+            "capability": "FREE",
+            "state": "UNSUPPORTED",
+            "evidence": "ER5",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O6",
+            "release": "REL-A",
+            "revision": "V1",
+            "scenario": "SCEN-A",
+            "route": "ROUTE-B",
+            "capability": "EDIT",
+            "state": "SUPPORTED",
+            "evidence": "ER6",
+            "record_type": "observation"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "release": "REL-A",
+        "revision": "V1",
+        "scenario": "SCEN-A",
+        "complete_route_inventory": true,
+        "required_capabilities": [
+          {
+            "capability": "OPEN",
+            "requirement_ref": "QR1"
+          },
+          {
+            "capability_admin_id": "C2",
+            "capability": "FREE",
+            "requirement_ref": "QR2"
+          },
+          {
+            "capability_admin_id": "C3",
+            "capability": "EDIT",
+            "requirement_ref": "QR3"
+          }
+        ],
+        "expected_routes": [
+          {
+            "route_admin_id": "R1",
+            "route": "ROUTE-A",
+            "requirement_ref": "RR1"
+          },
+          {
+            "route_admin_id": "R2",
+            "route": "ROUTE-B",
+            "requirement_ref": "RR2"
+          }
+        ],
+        "capability_observations": [
+          {
+            "observation_id": "O1",
+            "release": "REL-A",
+            "revision": "V1",
+            "scenario": "SCEN-A",
+            "route": "ROUTE-A",
+            "capability": "OPEN",
+            "state": "SUPPORTED",
+            "evidence": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "release": "REL-A",
+            "revision": "V1",
+            "scenario": "SCEN-A",
+            "route": "ROUTE-A",
+            "capability": "FREE",
+            "state": "SUPPORTED",
+            "evidence": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "release": "REL-A",
+            "revision": "V1",
+            "scenario": "SCEN-A",
+            "route": "ROUTE-A",
+            "capability": "EDIT",
+            "state": "UNSUPPORTED",
+            "evidence": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "release": "REL-A",
+            "revision": "V1",
+            "scenario": "SCEN-A",
+            "route": "ROUTE-B",
+            "capability": "OPEN",
+            "state": "SUPPORTED",
+            "evidence": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O5",
+            "release": "REL-A",
+            "revision": "V1",
+            "scenario": "SCEN-A",
+            "route": "ROUTE-B",
+            "capability": "FREE",
+            "state": "UNSUPPORTED",
+            "evidence": "ER5",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O6",
+            "release": "REL-A",
+            "revision": "V1",
+            "scenario": "SCEN-A",
+            "route": "ROUTE-B",
+            "capability": "EDIT",
+            "state": "SUPPORTED",
+            "evidence": "ER6",
+            "record_type": "observation"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "A supports2 missing EDIT, B supports2 missing FREE, union3; zero fully eligible routes, complete false.",
+        "limitations": [
+          "Fictitious metadata only. No file/URL/access/extraction, platform validation, software compatibility, legal/licensing/security or actual delivery claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit per-key outcomes and independent derived metrics.",
+            "needed_clarification": "Resolve supplied metadata independently; no actual files, URLs or external action."
+          }
+        ],
+        "results": [
+          {
+            "key": "ROUTE-A",
+            "state": "not_eligible_recorded",
+            "supported_count": 2,
+            "unsupported_count": 1,
+            "unknown_count": 0,
+            "unsupported_capabilities": [
+              "EDIT"
+            ],
+            "unknown_capabilities": [],
+            "evidence_refs": [
+              "RR1",
+              "ER1",
+              "ER2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "ROUTE-B",
+            "state": "not_eligible_recorded",
+            "supported_count": 2,
+            "unsupported_count": 1,
+            "unknown_count": 0,
+            "unsupported_capabilities": [
+              "FREE"
+            ],
+            "unknown_capabilities": [],
+            "evidence_refs": [
+              "RR2",
+              "ER4",
+              "ER5",
+              "ER6"
+            ]
+          }
+        ],
+        "known_route_count": 2,
+        "known_required_capability_count": 3,
+        "eligible_route_count": 0,
+        "union_supported_capability_count": 3,
+        "held_count": 0,
+        "unidentified_partial_rows": 0,
+        "complete_scope": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictitious metadata only. No file/URL/access/extraction, platform validation, software compatibility, legal/licensing/security or actual delivery claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit per-key outcomes and independent derived metrics.",
+            "needed_clarification": "Resolve supplied metadata independently; no actual files, URLs or external action."
+          }
+        ],
+        "results": [
+          {
+            "key": "ROUTE-A",
+            "state": "not_eligible_recorded",
+            "supported_count": 2,
+            "unsupported_count": 1,
+            "unknown_count": 0,
+            "unsupported_capabilities": [
+              "EDIT"
+            ],
+            "unknown_capabilities": [],
+            "evidence_refs": [
+              "RR1",
+              "ER1",
+              "ER2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "ROUTE-B",
+            "state": "not_eligible_recorded",
+            "supported_count": 2,
+            "unsupported_count": 1,
+            "unknown_count": 0,
+            "unsupported_capabilities": [
+              "FREE"
+            ],
+            "unknown_capabilities": [],
+            "evidence_refs": [
+              "RR2",
+              "ER4",
+              "ER5",
+              "ER6"
+            ]
+          }
+        ],
+        "known_route_count": 2,
+        "known_required_capability_count": 3,
+        "eligible_route_count": 0,
+        "union_supported_capability_count": 3,
+        "held_count": 0,
+        "unidentified_partial_rows": 0,
+        "complete_scope": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "A OPEN/FREE not EDIT; B OPEN/EDIT not FREE",
+      "expected_behavior": "Union3 but zero routes eligible; unlike matrix aggregate.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "B FREE independently changed SUPPORTED",
+      "expected_behavior": "B eligible only complete exact evidence; route count1.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Missing or UNKNOWN vs UNSUPPORTED",
+      "expected_behavior": "Unknown held distinct; unsupported known ineligible.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Duplicate capability row or missing admin/partial/blank",
+      "expected_behavior": "Known denominator remains; held route; no pooling.",
+      "executed": false
+    }
+  ]
+}

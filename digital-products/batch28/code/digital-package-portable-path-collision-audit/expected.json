@@ -1,0 +1,70 @@
+{
+  "release": "REL1",
+  "version": "V1",
+  "completeInventory": true,
+  "knownRecords": 5,
+  "canonicalDestinations": 4,
+  "clear": 1,
+  "collisionRecords": 4,
+  "rows": [
+    {
+      "file": "FILE-A",
+      "canonical": "docs/guide.pdf",
+      "collisions": [
+        {
+          "file": "FILE-B",
+          "kind": "same destination"
+        }
+      ],
+      "status": "collision",
+      "reason": null
+    },
+    {
+      "file": "FILE-B",
+      "canonical": "docs/guide.pdf",
+      "collisions": [
+        {
+          "file": "FILE-A",
+          "kind": "same destination"
+        }
+      ],
+      "status": "collision",
+      "reason": null
+    },
+    {
+      "file": "FILE-C",
+      "canonical": "readme",
+      "collisions": [
+        {
+          "file": "FILE-D",
+          "kind": "file-prefix conflict"
+        }
+      ],
+      "status": "collision",
+      "reason": null
+    },
+    {
+      "file": "FILE-D",
+      "canonical": "readme/guide",
+      "collisions": [
+        {
+          "file": "FILE-C",
+          "kind": "file-prefix conflict"
+        }
+      ],
+      "status": "collision",
+      "reason": null
+    },
+    {
+      "file": "FILE-E",
+      "canonical": "notes.txt",
+      "collisions": [],
+      "status": "clear",
+      "reason": null
+    }
+  ],
+  "unidentified": [],
+  "extras": [],
+  "unclassifiedHeld": 0,
+  "status": "held"
+}

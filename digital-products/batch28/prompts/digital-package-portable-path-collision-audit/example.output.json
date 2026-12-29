@@ -1,0 +1,111 @@
+{
+  "scope": "Supplied fictional delivery metadata evidence only",
+  "results": [
+    {
+      "key": "F1",
+      "status": "hold",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Distinct original spelling collapses full canonical path.",
+      "canonical": "docs/guide.pdf",
+      "collision_type": "same_destination",
+      "conflicting_keys": [
+        "F2"
+      ]
+    },
+    {
+      "key": "F2",
+      "status": "hold",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Same canonical destination.",
+      "canonical": "docs/guide.pdf",
+      "collision_type": "same_destination",
+      "conflicting_keys": [
+        "F1"
+      ]
+    },
+    {
+      "key": "F3",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "Whole-component file-as-directory prefix conflict.",
+      "canonical": "readme",
+      "collision_type": "prefix",
+      "conflicting_keys": [
+        "F4"
+      ]
+    },
+    {
+      "key": "F4",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "Whole-component file-as-directory prefix conflict.",
+      "canonical": "readme/guide.pdf",
+      "collision_type": "prefix",
+      "conflicting_keys": [
+        "F3"
+      ]
+    },
+    {
+      "key": "F5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Reserved DOS base alias.",
+      "canonical": null,
+      "collision_type": "invalid_profile",
+      "conflicting_keys": []
+    },
+    {
+      "key": "F6",
+      "status": "verified",
+      "refs": [
+        "E6"
+      ],
+      "reason": "Valid conservative profile and no collision among supplied valid paths.",
+      "canonical": "extras/notes-1.txt",
+      "collision_type": "none",
+      "conflicting_keys": []
+    },
+    {
+      "key": "F7",
+      "status": "hold",
+      "refs": [
+        "E7"
+      ],
+      "reason": "Known file key missing record admin ID.",
+      "canonical": null,
+      "collision_type": "missing_evidence",
+      "conflicting_keys": []
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 7,
+    "verified": 1,
+    "held_or_mismatch": 6,
+    "unclassified": 1,
+    "canonical_destinations": 4,
+    "same_destination_keys": 2,
+    "prefix_conflict_keys": 2,
+    "valid_profile_records": 5
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic supplied metadata only; no actual access, file inspection, extraction, compatibility or security/compliance verification."
+  ],
+  "external_action_taken": false
+}

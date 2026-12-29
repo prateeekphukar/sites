@@ -1,0 +1,136 @@
+{
+  "scope": "Supplied fictional delivery metadata evidence only",
+  "results": [
+    {
+      "key": "Q1",
+      "status": "hold",
+      "refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "reason": "Union supports every required capability but no same-route conjunction.",
+      "routes": [
+        {
+          "route": "A",
+          "supported": [
+            "OPEN",
+            "FREE"
+          ],
+          "unsupported": [
+            "EDIT"
+          ],
+          "unknown": [],
+          "eligible": false
+        },
+        {
+          "route": "B",
+          "supported": [
+            "OPEN",
+            "EDIT"
+          ],
+          "unsupported": [
+            "FREE"
+          ],
+          "unknown": [],
+          "eligible": false
+        }
+      ],
+      "eligible_routes": 0,
+      "union_supported": [
+        "OPEN",
+        "EDIT",
+        "FREE"
+      ]
+    },
+    {
+      "key": "Q2",
+      "status": "verified",
+      "refs": [
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12"
+      ],
+      "reason": "Route B has all evidence independently supported.",
+      "routes": [
+        {
+          "route": "A",
+          "supported": [
+            "OPEN",
+            "FREE"
+          ],
+          "unsupported": [
+            "EDIT"
+          ],
+          "unknown": [],
+          "eligible": false
+        },
+        {
+          "route": "B",
+          "supported": [
+            "OPEN",
+            "EDIT",
+            "FREE"
+          ],
+          "unsupported": [],
+          "unknown": [],
+          "eligible": true
+        }
+      ],
+      "eligible_routes": 1,
+      "union_supported": [
+        "OPEN",
+        "EDIT",
+        "FREE"
+      ]
+    },
+    {
+      "key": "Q3",
+      "status": "hold",
+      "refs": [
+        "E13",
+        "E14"
+      ],
+      "reason": "OPEN supported, known EDIT row admin ID absent => unknown, not supported.",
+      "routes": [
+        {
+          "route": "A",
+          "supported": [
+            "OPEN"
+          ],
+          "unsupported": [],
+          "unknown": [
+            "EDIT"
+          ],
+          "eligible": false
+        }
+      ],
+      "eligible_routes": 0,
+      "union_supported": [
+        "OPEN"
+      ]
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "eligible_routes_total": 1,
+    "verified_scenarios": 1,
+    "union_complete_but_no_route": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic supplied metadata only; no actual access, file inspection, extraction, compatibility or security/compliance verification."
+  ],
+  "external_action_taken": false
+}

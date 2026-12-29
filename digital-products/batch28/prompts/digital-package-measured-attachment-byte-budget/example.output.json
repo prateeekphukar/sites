@@ -1,0 +1,109 @@
+{
+  "scope": "Supplied fictional delivery metadata evidence only",
+  "results": [
+    {
+      "key": "D1",
+      "status": "hold",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Total 18 fits20 but S1 measured12 exceeds per-slot10.",
+      "valid_slots": 2,
+      "packed_total": 18,
+      "total_headroom": 2,
+      "count_gate": true,
+      "total_gate": true,
+      "per_slot_gate": false,
+      "slot_results": [
+        {
+          "slot": "S1",
+          "packed": 12,
+          "delta": -3,
+          "headroom": -2
+        },
+        {
+          "slot": "S2",
+          "packed": 6,
+          "delta": 0,
+          "headroom": 4
+        }
+      ]
+    },
+    {
+      "key": "D2",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "Both slots fit but total15 exceeds14.",
+      "valid_slots": 2,
+      "packed_total": 15,
+      "total_headroom": -1,
+      "count_gate": true,
+      "total_gate": false,
+      "per_slot_gate": true,
+      "slot_results": [
+        {
+          "slot": "S1",
+          "packed": 6,
+          "delta": 1,
+          "headroom": 4
+        },
+        {
+          "slot": "S2",
+          "packed": 9,
+          "delta": 1,
+          "headroom": 1
+        }
+      ]
+    },
+    {
+      "key": "D3",
+      "status": "hold",
+      "refs": [
+        "E5",
+        "E6"
+      ],
+      "reason": "Explicit zero valid; S2 missing admin, total/gates incomplete.",
+      "valid_slots": 1,
+      "packed_total": null,
+      "total_headroom": null,
+      "count_gate": true,
+      "total_gate": null,
+      "per_slot_gate": null,
+      "slot_results": [
+        {
+          "slot": "S1",
+          "packed": 0,
+          "delta": 0,
+          "headroom": 10
+        },
+        {
+          "slot": "S2",
+          "packed": null,
+          "delta": null,
+          "headroom": null
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 0,
+    "held_or_mismatch": 3,
+    "unclassified": 1,
+    "complete_measurement_groups": 2,
+    "count_gate_pass_groups": 3,
+    "per_slot_gate_fail_groups": 1,
+    "total_gate_fail_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic supplied metadata only; no actual access, file inspection, extraction, compatibility or security/compliance verification."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old union counterexample",
+    "input_change": "Q1 A supports OPEN/FREE, B OPEN/EDIT",
+    "expected": "Union all3 but eligible routes0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Single route complete",
+    "input_change": "Q2 B supports all3",
+    "expected": "Eligible route1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Q3 EDIT row ID blank",
+    "expected": "Unknown, no eligible route",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit UNKNOWN",
+    "input_change": "Set Q2 B FREE UNKNOWN",
+    "expected": "No eligible route",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate capability",
+    "input_change": "Repeat B OPEN",
+    "expected": "Hold B",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator/record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Separate unclassified held; known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known key",
+    "expected": "Held, no denominator drop",
+    "model_executed": false
+  }
+]

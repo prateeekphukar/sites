@@ -1,0 +1,136 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "documented_complete_matrix": 1,
+    "hold_claim_or_matrix": 2
+  },
+  "editions": [
+    {
+      "claim_matches_declared": false,
+      "claimed_items": 4,
+      "complete_logical_items": 0,
+      "declared_items": 2,
+      "distinct_observed_base_aliases": 2,
+      "edition": "ED1",
+      "exact_once_pairs": 2,
+      "items": [
+        {
+          "base_item": "ITEM-A",
+          "declared_format_count": 2,
+          "exact_once_pairs": 1,
+          "known_required_pairs": 2,
+          "matrix": [
+            {
+              "delivered_rows": 2,
+              "format": "PDF",
+              "status": "hold_duplicate_delivered_format"
+            },
+            {
+              "delivered_rows": 1,
+              "format": "XLSX",
+              "status": "exact_once"
+            }
+          ],
+          "status": "hold_item"
+        },
+        {
+          "base_item": "ITEM-B",
+          "declared_format_count": 2,
+          "exact_once_pairs": 1,
+          "known_required_pairs": 2,
+          "matrix": [
+            {
+              "delivered_rows": 1,
+              "format": "PDF",
+              "status": "exact_once"
+            },
+            {
+              "delivered_rows": 0,
+              "format": "XLSX",
+              "status": "missing_format"
+            }
+          ],
+          "status": "hold_item"
+        }
+      ],
+      "raw_delivered_file_rows": 4,
+      "required_pairs_known": 4,
+      "status": "hold_claim_or_matrix"
+    },
+    {
+      "claim_matches_declared": true,
+      "claimed_items": 2,
+      "complete_logical_items": 2,
+      "declared_items": 2,
+      "distinct_observed_base_aliases": 2,
+      "edition": "ED2",
+      "exact_once_pairs": 3,
+      "items": [
+        {
+          "base_item": "ITEM-A",
+          "declared_format_count": 2,
+          "exact_once_pairs": 2,
+          "known_required_pairs": 2,
+          "matrix": [
+            {
+              "delivered_rows": 1,
+              "format": "PDF",
+              "status": "exact_once"
+            },
+            {
+              "delivered_rows": 1,
+              "format": "XLSX",
+              "status": "exact_once"
+            }
+          ],
+          "status": "complete_item"
+        },
+        {
+          "base_item": "ITEM-B",
+          "declared_format_count": 1,
+          "exact_once_pairs": 1,
+          "known_required_pairs": 1,
+          "matrix": [
+            {
+              "delivered_rows": 1,
+              "format": "PDF",
+              "status": "exact_once"
+            }
+          ],
+          "status": "complete_item"
+        }
+      ],
+      "raw_delivered_file_rows": 3,
+      "required_pairs_known": 3,
+      "status": "documented_complete_matrix"
+    },
+    {
+      "claim_matches_declared": true,
+      "claimed_items": 1,
+      "complete_logical_items": 0,
+      "declared_items": 1,
+      "distinct_observed_base_aliases": 1,
+      "edition": "ED3",
+      "exact_once_pairs": 0,
+      "items": [
+        {
+          "base_item": "ITEM-A",
+          "declared_format_count": 1,
+          "exact_once_pairs": 0,
+          "known_required_pairs": 1,
+          "matrix": [
+            {
+              "delivered_rows": 1,
+              "format": "PDF",
+              "status": "hold_item"
+            }
+          ],
+          "status": "hold_item"
+        }
+      ],
+      "raw_delivered_file_rows": 1,
+      "required_pairs_known": 1,
+      "status": "hold_claim_or_matrix"
+    }
+  ]
+}

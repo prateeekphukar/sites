@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old file count counterexample",
+    "input_change": "ED1 claim4, 4 files incl A/P twice and B/X missing",
+    "expected": "Declared2, exact once2, complete0 hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Claim correct but incomplete",
+    "input_change": "Change ED1 claim2",
+    "expected": "Still hold matrix",
+    "model_executed": false
+  },
+  {
+    "scenario": "Complete matrix",
+    "input_change": "ED2 4 exact once, claim2",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "ED3 C/FMT-P ID blank",
+    "expected": "Required pair missing",
+    "model_executed": false
+  },
+  {
+    "scenario": "Extra format",
+    "input_change": "Add ED2 C/FMT-X",
+    "expected": "Hold unexpected",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator/record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record",
+    "expected": "Separate unclassified held; known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known key",
+    "expected": "Held, no denominator drop",
+    "model_executed": false
+  }
+]

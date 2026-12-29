@@ -1,0 +1,57 @@
+{
+  "edition": "ED1",
+  "revision": "V1",
+  "claimedItems": 4,
+  "declaredItems": 2,
+  "rawFileCount": 4,
+  "observedLogicalBases": 2,
+  "completeItems": 0,
+  "requiredFormats": 4,
+  "exactFormats": 2,
+  "coveragePct": 50,
+  "countMatches": false,
+  "rows": [
+    {
+      "base": "A",
+      "requiredFormats": 2,
+      "exactFormats": 1,
+      "combinations": [
+        {
+          "format": "PDF",
+          "status": "held",
+          "reason": "duplicate format"
+        },
+        {
+          "format": "XLSX",
+          "status": "exact-once",
+          "reason": null
+        }
+      ],
+      "status": "held",
+      "reason": "format coverage incomplete"
+    },
+    {
+      "base": "B",
+      "requiredFormats": 2,
+      "exactFormats": 1,
+      "combinations": [
+        {
+          "format": "PDF",
+          "status": "exact-once",
+          "reason": null
+        },
+        {
+          "format": "XLSX",
+          "status": "held",
+          "reason": "missing format"
+        }
+      ],
+      "status": "held",
+      "reason": "format coverage incomplete"
+    }
+  ],
+  "unidentified": [],
+  "extras": [],
+  "unclassifiedHeld": 0,
+  "status": "held"
+}

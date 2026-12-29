@@ -1,0 +1,352 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "release": "REL-A",
+      "edition": "ED-A",
+      "revision": "V1",
+      "max_count": 2,
+      "max_per_attachment_bytes": 10,
+      "total_byte_limit": 20,
+      "complete_inventory": true,
+      "required_slots": [
+        {
+          "requirement_id": "R1",
+          "slot": "SLOT-A",
+          "revision": "V1",
+          "raw_estimated_bytes": 15,
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "slot": "SLOT-B",
+          "revision": "V1",
+          "raw_estimated_bytes": 6,
+          "requirement_ref": "QR2"
+        }
+      ],
+      "measured_attachments": [
+        {
+          "measurement_id": "M1",
+          "slot": "SLOT-A",
+          "revision": "V1",
+          "release": "REL-A",
+          "edition": "ED-A",
+          "packed_bytes": 12,
+          "evidence": "ER1",
+          "record_type": "measurement"
+        },
+        {
+          "measurement_id": "M2",
+          "slot": "SLOT-B",
+          "revision": "V1",
+          "release": "REL-A",
+          "edition": "ED-A",
+          "packed_bytes": 6,
+          "evidence": "ER2",
+          "record_type": "measurement"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Measured12+6=18 total within20; slot A headroom −2, raw delta −3; count2 within2; per-slot false.",
+      "limitations": [
+        "Fictitious metadata only. No file/URL/access/extraction, platform validation, software compatibility, legal/licensing/security or actual delivery claims."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See explicit per-key outcomes and independent derived metrics.",
+          "needed_clarification": "Resolve supplied metadata independently; no actual files, URLs or external action."
+        }
+      ],
+      "results": [
+        {
+          "key": "SLOT-A/V1",
+          "state": "per_slot_limit_exceeded",
+          "raw_estimated_bytes": 15,
+          "packed_bytes": 12,
+          "delta_bytes": -3,
+          "slot_headroom_bytes": -2,
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "SLOT-B/V1",
+          "state": "slot_within_recorded_limit",
+          "raw_estimated_bytes": 6,
+          "packed_bytes": 6,
+          "delta_bytes": 0,
+          "slot_headroom_bytes": 4,
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        }
+      ],
+      "known_required_count": 2,
+      "measured_count": 2,
+      "raw_total_bytes": 21,
+      "packed_total_bytes": 18,
+      "total_headroom_bytes": 2,
+      "count_gate": true,
+      "total_gate": true,
+      "per_slot_gate": false,
+      "complete_scope": false,
+      "held_count": 1,
+      "unidentified_partial_rows": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "release": "REL-A",
+        "edition": "ED-A",
+        "revision": "V1",
+        "max_count": 2,
+        "max_per_attachment_bytes": 10,
+        "total_byte_limit": 20,
+        "complete_inventory": true,
+        "required_slots": [
+          {
+            "requirement_id": "R1",
+            "slot": "SLOT-A",
+            "revision": "V1",
+            "raw_estimated_bytes": 15,
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "slot": "SLOT-B",
+            "revision": "V1",
+            "raw_estimated_bytes": 6,
+            "requirement_ref": "QR2"
+          }
+        ],
+        "measured_attachments": [
+          {
+            "measurement_id": "M1",
+            "slot": "SLOT-A",
+            "revision": "V1",
+            "release": "REL-A",
+            "edition": "ED-A",
+            "packed_bytes": 12,
+            "evidence": "ER1",
+            "record_type": "measurement"
+          },
+          {
+            "measurement_id": "M2",
+            "slot": "SLOT-B",
+            "revision": "V1",
+            "release": "REL-A",
+            "edition": "ED-A",
+            "packed_bytes": 6,
+            "evidence": "ER2",
+            "record_type": "measurement"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "release": "REL-A",
+        "edition": "ED-A",
+        "revision": "V1",
+        "max_count": 2,
+        "max_per_attachment_bytes": 10,
+        "total_byte_limit": 20,
+        "complete_inventory": true,
+        "required_slots": [
+          {
+            "slot": "SLOT-A",
+            "revision": "V1",
+            "raw_estimated_bytes": 15,
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "slot": "SLOT-B",
+            "revision": "V1",
+            "raw_estimated_bytes": 6,
+            "requirement_ref": "QR2"
+          }
+        ],
+        "measured_attachments": [
+          {
+            "measurement_id": "M1",
+            "slot": "SLOT-A",
+            "revision": "V1",
+            "release": "REL-A",
+            "edition": "ED-A",
+            "packed_bytes": 12,
+            "evidence": "ER1",
+            "record_type": "measurement"
+          },
+          {
+            "measurement_id": "M2",
+            "slot": "SLOT-B",
+            "revision": "V1",
+            "release": "REL-A",
+            "edition": "ED-A",
+            "packed_bytes": 6,
+            "evidence": "ER2",
+            "record_type": "measurement"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Measured12+6=18 total within20; slot A headroom −2, raw delta −3; count2 within2; per-slot false.",
+        "limitations": [
+          "Fictitious metadata only. No file/URL/access/extraction, platform validation, software compatibility, legal/licensing/security or actual delivery claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit per-key outcomes and independent derived metrics.",
+            "needed_clarification": "Resolve supplied metadata independently; no actual files, URLs or external action."
+          }
+        ],
+        "results": [
+          {
+            "key": "SLOT-A/V1",
+            "state": "per_slot_limit_exceeded",
+            "raw_estimated_bytes": 15,
+            "packed_bytes": 12,
+            "delta_bytes": -3,
+            "slot_headroom_bytes": -2,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "SLOT-B/V1",
+            "state": "slot_within_recorded_limit",
+            "raw_estimated_bytes": 6,
+            "packed_bytes": 6,
+            "delta_bytes": 0,
+            "slot_headroom_bytes": 4,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          }
+        ],
+        "known_required_count": 2,
+        "measured_count": 2,
+        "raw_total_bytes": 21,
+        "packed_total_bytes": 18,
+        "total_headroom_bytes": 2,
+        "count_gate": true,
+        "total_gate": true,
+        "per_slot_gate": false,
+        "complete_scope": false,
+        "held_count": 1,
+        "unidentified_partial_rows": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictitious metadata only. No file/URL/access/extraction, platform validation, software compatibility, legal/licensing/security or actual delivery claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit per-key outcomes and independent derived metrics.",
+            "needed_clarification": "Resolve supplied metadata independently; no actual files, URLs or external action."
+          }
+        ],
+        "results": [
+          {
+            "key": "SLOT-A/V1",
+            "state": "per_slot_limit_exceeded",
+            "raw_estimated_bytes": 15,
+            "packed_bytes": 12,
+            "delta_bytes": -3,
+            "slot_headroom_bytes": -2,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "SLOT-B/V1",
+            "state": "slot_within_recorded_limit",
+            "raw_estimated_bytes": 6,
+            "packed_bytes": 6,
+            "delta_bytes": 0,
+            "slot_headroom_bytes": 4,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          }
+        ],
+        "known_required_count": 2,
+        "measured_count": 2,
+        "raw_total_bytes": 21,
+        "packed_total_bytes": 18,
+        "total_headroom_bytes": 2,
+        "count_gate": true,
+        "total_gate": true,
+        "per_slot_gate": false,
+        "complete_scope": false,
+        "held_count": 1,
+        "unidentified_partial_rows": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Packed 12+6, per-slot10, total20",
+      "expected_behavior": "Total18 within but slot A exceeds by2; not ready.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Raw15 packed12",
+      "expected_behavior": "Measured delta−3, not compression prediction.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Explicit zero vs absent measured bytes",
+      "expected_behavior": "Zero valid, missing held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Duplicate/stale/extra or missing admin/partial",
+      "expected_behavior": "Hold denominator; incomplete aggregate null.",
+      "executed": false
+    }
+  ]
+}
