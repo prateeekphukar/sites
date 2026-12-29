@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Shared material",
+    "input_change": "CARDSTOCK appears in two confirmed BOMs",
+    "expected": "Aggregate 4×2+3×1+2=13 once",
+    "model_executed": false
+  },
+  {
+    "scenario": "Tentative plan",
+    "input_change": "P3 remains tentative",
+    "expected": "Exclude its demand",
+    "model_executed": false
+  },
+  {
+    "scenario": "Reservation exceeds stock",
+    "input_change": "AV-STICKER reserved12, stock11",
+    "expected": "Hold rather than clamp zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unit mismatch",
+    "input_change": "Paperband pack vs strip",
+    "expected": "Hold, no conversion",
+    "model_executed": false
+  }
+]

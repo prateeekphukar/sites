@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pet Sitter Routine Task Evidence Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "evidence",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pet_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "visit_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "task_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "done_recorded",
+              "skipped_recorded",
+              "missing_evidence",
+              "not_yet_due",
+              "held_duplicate",
+              "held_outside_window",
+              "held_unknown",
+              "held_missing_agreement",
+              "unexpected_task"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "pet_alias",
+          "visit_id",
+          "task_key",
+          "state",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "done_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "skipped_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "held_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "not_yet_due_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "findings",
+    "limitations",
+    "needs_user_approval",
+    "results",
+    "required_count",
+    "done_count",
+    "skipped_count",
+    "held_count",
+    "not_yet_due_count"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,63 @@
+{
+  "cutoff": "2027-01-03T12:00:00.000Z",
+  "rows": [
+    {
+      "windowId": "W1",
+      "supplyId": "TOY",
+      "unit": "piece",
+      "required": 2,
+      "recordedReceived": 2,
+      "status": "handoff-recorded-match",
+      "reasons": []
+    },
+    {
+      "windowId": "W1",
+      "supplyId": "TOWEL",
+      "unit": "piece",
+      "required": 2,
+      "recordedReceived": 2,
+      "status": "handoff-recorded-match",
+      "reasons": []
+    },
+    {
+      "windowId": "W2",
+      "supplyId": "BAG",
+      "unit": "piece",
+      "required": 3,
+      "recordedReceived": 2,
+      "status": "hold",
+      "reasons": [
+        "quantity-short"
+      ]
+    },
+    {
+      "windowId": "W2",
+      "supplyId": "BLANKET",
+      "unit": "piece",
+      "required": 1,
+      "recordedReceived": null,
+      "status": "hold",
+      "reasons": [
+        "late-or-future-handoff"
+      ]
+    }
+  ],
+  "windowReviews": [
+    {
+      "windowId": "W1",
+      "status": "known-requirements-matched"
+    },
+    {
+      "windowId": "W2",
+      "status": "hold"
+    },
+    {
+      "windowId": "W3",
+      "status": "hold"
+    }
+  ],
+  "unmatchedReceiptIds": [
+    "R6"
+  ],
+  "notice": "Owner-listed nonmedical supply handoff records only; no care, health, feeding or medication advice, physical availability guarantee or buying."
+}

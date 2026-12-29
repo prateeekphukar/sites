@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workshop Kit Component Completeness Input",
+  "type": "object",
+  "properties": {
+    "kits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kit_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bom_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "register_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "kit_id",
+          "project_id",
+          "bom_version",
+          "register_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required_components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bom_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "component_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_quantity": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "bom_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "project_id",
+          "bom_version",
+          "component_id",
+          "unit",
+          "required_quantity",
+          "bom_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "packed_component_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kit_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bom_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "component_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "packed_quantity": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "record_id",
+          "kit_id",
+          "project_id",
+          "bom_version",
+          "component_id",
+          "unit",
+          "packed_quantity",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "kits",
+    "required_components",
+    "packed_component_records"
+  ],
+  "additionalProperties": false
+}

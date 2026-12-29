@@ -1,0 +1,106 @@
+{
+  "rows": [
+    {
+      "kitId": "A",
+      "version": "V1",
+      "status": "known-BOM-count-matched",
+      "parts": [
+        {
+          "componentId": "CARD",
+          "unit": "piece",
+          "expected": 2,
+          "observed": 2,
+          "status": "count-matched",
+          "reasons": []
+        },
+        {
+          "componentId": "LABEL",
+          "unit": "piece",
+          "expected": 1,
+          "observed": 1,
+          "status": "count-matched",
+          "reasons": []
+        }
+      ],
+      "unexpectedRecordIds": [],
+      "reasons": []
+    },
+    {
+      "kitId": "B",
+      "version": "V1",
+      "status": "hold",
+      "parts": [
+        {
+          "componentId": "CARD",
+          "unit": "piece",
+          "expected": 2,
+          "observed": 2,
+          "status": "count-matched",
+          "reasons": []
+        },
+        {
+          "componentId": "LABEL",
+          "unit": "piece",
+          "expected": 1,
+          "observed": 1,
+          "status": "count-matched",
+          "reasons": []
+        }
+      ],
+      "unexpectedRecordIds": [
+        "R5"
+      ],
+      "reasons": [
+        "unexpected-component"
+      ]
+    },
+    {
+      "kitId": "C",
+      "version": "V1",
+      "status": "hold",
+      "parts": [
+        {
+          "componentId": "CARD",
+          "unit": "piece",
+          "expected": 2,
+          "observed": null,
+          "status": "hold",
+          "reasons": [
+            "component-version-or-unit-mismatch"
+          ]
+        },
+        {
+          "componentId": "LABEL",
+          "unit": "piece",
+          "expected": 1,
+          "observed": null,
+          "status": "hold",
+          "reasons": [
+            "missing-component-count"
+          ]
+        }
+      ],
+      "unexpectedRecordIds": [],
+      "reasons": [
+        "component-count-held"
+      ]
+    },
+    {
+      "kitId": "D",
+      "version": "V2",
+      "status": "hold",
+      "parts": [],
+      "unexpectedRecordIds": [],
+      "reasons": [
+        "missing-versioned-bom"
+      ]
+    }
+  ],
+  "kitCount": 4,
+  "matchedKits": 1,
+  "matchedPercent": 25,
+  "unmatchedObservationIds": [
+    "R7"
+  ],
+  "notice": "Observed count against the supplied paper-craft BOM revision only, not safety, usability, condition or completeness of unknown requirements."
+}

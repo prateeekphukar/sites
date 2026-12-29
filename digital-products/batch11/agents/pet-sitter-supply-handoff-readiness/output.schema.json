@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pet Sitter Supply Handoff Readiness Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "evidence",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "enough_recorded",
+              "short_recorded",
+              "missing_item",
+              "held_duplicate",
+              "held_unit_mismatch",
+              "held_source_mismatch",
+              "held_uncertain",
+              "held_expired",
+              "held_missing_evidence",
+              "unexpected_item"
+            ]
+          },
+          "required_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "confirmed_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "item_key",
+          "state",
+          "required_count",
+          "confirmed_count",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required_item_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "enough_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "held_or_missing_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "findings",
+    "limitations",
+    "needs_user_approval",
+    "results",
+    "required_item_count",
+    "enough_count",
+    "held_or_missing_count"
+  ],
+  "additionalProperties": false
+}

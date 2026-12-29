@@ -1,0 +1,52 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "hold_expired_or_future": 1,
+    "hold_unit_mismatch": 1,
+    "missing_handoff": 1,
+    "quantity_recorded_sufficient": 1,
+    "recorded_shortage": 1
+  },
+  "handoff_items": [
+    {
+      "care_period": "CP1",
+      "item_key": "litter_scoop",
+      "observed_qty": null,
+      "pet_alias": "P1",
+      "required_qty": 1,
+      "status": "missing_handoff"
+    },
+    {
+      "care_period": "CP1",
+      "item_key": "towel",
+      "observed_qty": 1,
+      "pet_alias": "P1",
+      "required_qty": 2,
+      "status": "recorded_shortage"
+    },
+    {
+      "care_period": "CP1",
+      "item_key": "waste_bags",
+      "observed_qty": 5,
+      "pet_alias": "P1",
+      "required_qty": 5,
+      "status": "quantity_recorded_sufficient"
+    },
+    {
+      "care_period": "CP2",
+      "item_key": "paper_waste_liner",
+      "observed_qty": null,
+      "pet_alias": "P2",
+      "required_qty": 4,
+      "status": "hold_expired_or_future"
+    },
+    {
+      "care_period": "CP2",
+      "item_key": "washable_bowl",
+      "observed_qty": null,
+      "pet_alias": "P2",
+      "required_qty": 2,
+      "status": "hold_unit_mismatch"
+    }
+  ]
+}

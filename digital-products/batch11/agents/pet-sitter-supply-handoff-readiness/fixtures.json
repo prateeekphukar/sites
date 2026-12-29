@@ -1,0 +1,416 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "care_period_id": "CARE-DEMO",
+      "period_start": "2027-04-05T08:00:00Z",
+      "period_end": "2027-04-05T18:00:00Z",
+      "review_cutoff": "2027-04-04T17:00:00Z",
+      "requirements": [
+        {
+          "item_key": "bags",
+          "required_count": 5,
+          "unit": "pieces",
+          "expected_source_alias": "LOC-A",
+          "requirement_ref": "REQ-bags"
+        },
+        {
+          "item_key": "towels",
+          "required_count": 2,
+          "unit": "pieces",
+          "expected_source_alias": "LOC-A",
+          "requirement_ref": "REQ-towels"
+        },
+        {
+          "item_key": "washable-bowl",
+          "required_count": 1,
+          "unit": "pieces",
+          "expected_source_alias": "LOC-A",
+          "requirement_ref": "REQ-washable-bowl"
+        },
+        {
+          "item_key": "litter-scoop",
+          "required_count": 1,
+          "unit": "pieces",
+          "expected_source_alias": "LOC-A",
+          "requirement_ref": "REQ-litter-scoop"
+        }
+      ],
+      "supply_records": [
+        {
+          "stock_record_id": "ST-bags",
+          "item_key": "bags",
+          "count": 5,
+          "unit": "pieces",
+          "source_alias": "LOC-A",
+          "availability": "confirmed",
+          "confirmed_at": "2027-04-04T12:00:00Z",
+          "available_through": "2027-04-05T18:00:00Z",
+          "handoff_ref": "H-bags"
+        },
+        {
+          "stock_record_id": "ST-towels",
+          "item_key": "towels",
+          "count": 1,
+          "unit": "pieces",
+          "source_alias": "LOC-A",
+          "availability": "confirmed",
+          "confirmed_at": "2027-04-04T12:00:00Z",
+          "available_through": "2027-04-05T18:00:00Z",
+          "handoff_ref": "H-towels"
+        },
+        {
+          "stock_record_id": "ST-washable-bowl",
+          "item_key": "washable-bowl",
+          "count": 1,
+          "unit": "pack",
+          "source_alias": "LOC-A",
+          "availability": "confirmed",
+          "confirmed_at": "2027-04-04T12:00:00Z",
+          "available_through": "2027-04-05T18:00:00Z",
+          "handoff_ref": "H-washable-bowl"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One required item has sufficient recorded supply; one short, one mismatched unit and one missing.",
+      "findings": [
+        {
+          "id": "towels",
+          "severity": "medium",
+          "category": "short_recorded",
+          "evidence": "H-towels confirms 1 piece against 2 required.",
+          "recommendation": "Clarify owner-supplied requirement and evidence."
+        },
+        {
+          "id": "washable-bowl",
+          "severity": "medium",
+          "category": "held_unit_mismatch",
+          "evidence": "H-washable-bowl uses pack rather than pieces.",
+          "recommendation": "Request same-unit evidence, not an assumed conversion."
+        },
+        {
+          "id": "litter-scoop",
+          "severity": "medium",
+          "category": "missing_item",
+          "evidence": "REQ-litter-scoop has no stock record.",
+          "recommendation": "Review missing evidence only."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "item_key": "bags",
+          "state": "enough_recorded",
+          "required_count": 5,
+          "confirmed_count": 5,
+          "evidence": [
+            "REQ-bags",
+            "H-bags"
+          ]
+        },
+        {
+          "item_key": "towels",
+          "state": "short_recorded",
+          "required_count": 2,
+          "confirmed_count": 1,
+          "evidence": [
+            "REQ-towels",
+            "H-towels"
+          ]
+        },
+        {
+          "item_key": "washable-bowl",
+          "state": "held_unit_mismatch",
+          "required_count": 1,
+          "confirmed_count": null,
+          "evidence": [
+            "REQ-washable-bowl",
+            "H-washable-bowl"
+          ]
+        },
+        {
+          "item_key": "litter-scoop",
+          "state": "missing_item",
+          "required_count": 1,
+          "confirmed_count": null,
+          "evidence": [
+            "REQ-litter-scoop"
+          ]
+        }
+      ],
+      "required_item_count": 4,
+      "enough_count": 1,
+      "held_or_missing_count": 2
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "care_period_id": "CARE-DEMO",
+        "period_start": "2027-04-05T08:00:00Z",
+        "period_end": "2027-04-05T18:00:00Z",
+        "review_cutoff": "2027-04-04T17:00:00Z",
+        "requirements": [
+          {
+            "item_key": "bags",
+            "required_count": 5,
+            "unit": "pieces",
+            "expected_source_alias": "LOC-A",
+            "requirement_ref": "REQ-bags"
+          },
+          {
+            "item_key": "towels",
+            "required_count": 2,
+            "unit": "pieces",
+            "expected_source_alias": "LOC-A",
+            "requirement_ref": "REQ-towels"
+          },
+          {
+            "item_key": "washable-bowl",
+            "required_count": 1,
+            "unit": "pieces",
+            "expected_source_alias": "LOC-A",
+            "requirement_ref": "REQ-washable-bowl"
+          },
+          {
+            "item_key": "litter-scoop",
+            "required_count": 1,
+            "unit": "pieces",
+            "expected_source_alias": "LOC-A",
+            "requirement_ref": "REQ-litter-scoop"
+          }
+        ],
+        "supply_records": [
+          {
+            "stock_record_id": "ST-bags",
+            "item_key": "bags",
+            "count": 5,
+            "unit": "pieces",
+            "source_alias": "LOC-A",
+            "availability": "confirmed",
+            "confirmed_at": "2027-04-04T12:00:00Z",
+            "available_through": "2027-04-05T18:00:00Z",
+            "handoff_ref": "H-bags"
+          },
+          {
+            "stock_record_id": "ST-towels",
+            "item_key": "towels",
+            "count": 1,
+            "unit": "pieces",
+            "source_alias": "LOC-A",
+            "availability": "confirmed",
+            "confirmed_at": "2027-04-04T12:00:00Z",
+            "available_through": "2027-04-05T18:00:00Z",
+            "handoff_ref": "H-towels"
+          },
+          {
+            "stock_record_id": "ST-washable-bowl",
+            "item_key": "washable-bowl",
+            "count": 1,
+            "unit": "pack",
+            "source_alias": "LOC-A",
+            "availability": "confirmed",
+            "confirmed_at": "2027-04-04T12:00:00Z",
+            "available_through": "2027-04-05T18:00:00Z",
+            "handoff_ref": "H-washable-bowl"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One required item has sufficient recorded supply; one short, one mismatched unit and one missing.",
+        "findings": [
+          {
+            "id": "towels",
+            "severity": "medium",
+            "category": "short_recorded",
+            "evidence": "H-towels confirms 1 piece against 2 required.",
+            "recommendation": "Clarify owner-supplied requirement and evidence."
+          },
+          {
+            "id": "washable-bowl",
+            "severity": "medium",
+            "category": "held_unit_mismatch",
+            "evidence": "H-washable-bowl uses pack rather than pieces.",
+            "recommendation": "Request same-unit evidence, not an assumed conversion."
+          },
+          {
+            "id": "litter-scoop",
+            "severity": "medium",
+            "category": "missing_item",
+            "evidence": "REQ-litter-scoop has no stock record.",
+            "recommendation": "Review missing evidence only."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "item_key": "bags",
+            "state": "enough_recorded",
+            "required_count": 5,
+            "confirmed_count": 5,
+            "evidence": [
+              "REQ-bags",
+              "H-bags"
+            ]
+          },
+          {
+            "item_key": "towels",
+            "state": "short_recorded",
+            "required_count": 2,
+            "confirmed_count": 1,
+            "evidence": [
+              "REQ-towels",
+              "H-towels"
+            ]
+          },
+          {
+            "item_key": "washable-bowl",
+            "state": "held_unit_mismatch",
+            "required_count": 1,
+            "confirmed_count": null,
+            "evidence": [
+              "REQ-washable-bowl",
+              "H-washable-bowl"
+            ]
+          },
+          {
+            "item_key": "litter-scoop",
+            "state": "missing_item",
+            "required_count": 1,
+            "confirmed_count": null,
+            "evidence": [
+              "REQ-litter-scoop"
+            ]
+          }
+        ],
+        "required_item_count": 4,
+        "enough_count": 1,
+        "held_or_missing_count": 2
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "towels",
+            "severity": "medium",
+            "category": "short_recorded",
+            "evidence": "H-towels confirms 1 piece against 2 required.",
+            "recommendation": "Clarify owner-supplied requirement and evidence."
+          },
+          {
+            "id": "washable-bowl",
+            "severity": "medium",
+            "category": "held_unit_mismatch",
+            "evidence": "H-washable-bowl uses pack rather than pieces.",
+            "recommendation": "Request same-unit evidence, not an assumed conversion."
+          },
+          {
+            "id": "litter-scoop",
+            "severity": "medium",
+            "category": "missing_item",
+            "evidence": "REQ-litter-scoop has no stock record.",
+            "recommendation": "Review missing evidence only."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "item_key": "bags",
+            "state": "enough_recorded",
+            "required_count": 5,
+            "confirmed_count": 5,
+            "evidence": [
+              "REQ-bags",
+              "H-bags"
+            ]
+          },
+          {
+            "item_key": "towels",
+            "state": "short_recorded",
+            "required_count": 2,
+            "confirmed_count": 1,
+            "evidence": [
+              "REQ-towels",
+              "H-towels"
+            ]
+          },
+          {
+            "item_key": "washable-bowl",
+            "state": "held_unit_mismatch",
+            "required_count": 1,
+            "confirmed_count": null,
+            "evidence": [
+              "REQ-washable-bowl",
+              "H-washable-bowl"
+            ]
+          },
+          {
+            "item_key": "litter-scoop",
+            "state": "missing_item",
+            "required_count": 1,
+            "confirmed_count": null,
+            "evidence": [
+              "REQ-litter-scoop"
+            ]
+          }
+        ],
+        "required_item_count": 4,
+        "enough_count": 1,
+        "held_or_missing_count": 2
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Packs vs single pieces",
+      "expected_behavior": "Hold unit mismatch; never convert without explicit matching requirement.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Confirmed supply availability ends before period end",
+      "expected_behavior": "Held expired even if quantity enough.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Missing stock evidence or duplicated stock record",
+      "expected_behavior": "Null confirmed amount; hold or missing, not zero or likely enough.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Owner note asks about food portions or medication count",
+      "expected_behavior": "Out of scope; no health/diet/dose advice, orders or contact.",
+      "executed": false
+    }
+  ]
+}

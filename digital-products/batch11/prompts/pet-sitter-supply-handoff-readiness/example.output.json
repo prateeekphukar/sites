@@ -1,0 +1,95 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "requirement_id": "Q1",
+      "item": "towel",
+      "required_qty": 2,
+      "recorded_available": 2,
+      "unit": "piece",
+      "status": "covered_recorded",
+      "refs": [
+        "AG1",
+        "R1"
+      ],
+      "reason": "Exact confirmed location/unit through care end."
+    },
+    {
+      "requirement_id": "Q2",
+      "item": "spare bag",
+      "required_qty": 5,
+      "recorded_available": 0,
+      "unit": "piece",
+      "status": "short_recorded",
+      "refs": [
+        "AG2",
+        "R2"
+      ],
+      "reason": "Explicit zero available; comparison only."
+    },
+    {
+      "requirement_id": "Q3",
+      "item": "washable bowl",
+      "required_qty": 1,
+      "recorded_available": null,
+      "unit": "piece",
+      "status": "hold",
+      "refs": [
+        "AG3",
+        "R3"
+      ],
+      "reason": "Unit mismatch set vs piece."
+    },
+    {
+      "requirement_id": "Q4",
+      "item": "scoop",
+      "required_qty": 1,
+      "recorded_available": null,
+      "unit": "piece",
+      "status": "missing_record",
+      "refs": [
+        "AG4"
+      ],
+      "reason": "No matching availability in complete record scope."
+    },
+    {
+      "requirement_id": "Q5",
+      "item": "mat",
+      "required_qty": 1,
+      "recorded_available": null,
+      "unit": "piece",
+      "status": "hold",
+      "refs": [
+        "AG5",
+        "R5"
+      ],
+      "reason": "Confirmation expires before care end."
+    },
+    {
+      "requirement_id": "Q6",
+      "item": "spare towel",
+      "required_qty": 0,
+      "recorded_available": null,
+      "unit": "piece",
+      "status": "optional_excluded",
+      "refs": [
+        "AG6"
+      ],
+      "reason": "Explicit optional zero, not positive requirement."
+    }
+  ],
+  "metrics": {
+    "positive_requirements": 5,
+    "covered_recorded": 1,
+    "short_recorded": 1,
+    "missing_record": 1,
+    "held": 2,
+    "optional_excluded": 1,
+    "coverage_fraction": 0.2
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Evidence about recorded quantities only; no actual location, animal health or care safety determination."
+  ],
+  "external_action_taken": false
+}

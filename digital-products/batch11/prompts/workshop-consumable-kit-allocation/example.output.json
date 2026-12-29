@@ -1,0 +1,74 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "component": "CARDSTOCK",
+      "unit": "sheet",
+      "confirmed_kit_demand": 11,
+      "spare_qty": 2,
+      "total_demand": 13,
+      "stock_recorded": 16,
+      "reserved_recorded": 2,
+      "net_available": 14,
+      "shortage": 0,
+      "status": "sufficient_recorded",
+      "refs": [
+        "P1",
+        "P2",
+        "B-CARDS-CARDSTOCK",
+        "B-BOOKMARKS-CARDSTOCK",
+        "S1",
+        "AV-CARDSTOCK"
+      ],
+      "reason": "4×2+3×1+2=13 vs net 14."
+    },
+    {
+      "component": "STICKER",
+      "unit": "piece",
+      "confirmed_kit_demand": 12,
+      "spare_qty": 0,
+      "total_demand": 12,
+      "stock_recorded": 11,
+      "reserved_recorded": 1,
+      "net_available": 10,
+      "shortage": 2,
+      "status": "short_recorded",
+      "refs": [
+        "P1",
+        "B-CARDS-STICKER",
+        "AV-STICKER"
+      ],
+      "reason": "4×3=12 vs net10; shortage2."
+    },
+    {
+      "component": "PAPERBAND",
+      "unit": "strip",
+      "confirmed_kit_demand": 6,
+      "spare_qty": 0,
+      "total_demand": 6,
+      "stock_recorded": null,
+      "reserved_recorded": null,
+      "net_available": null,
+      "shortage": null,
+      "status": "hold",
+      "refs": [
+        "P2",
+        "B-BOOKMARKS-PAPERBAND",
+        "AV-PAPERBAND"
+      ],
+      "reason": "Availability recorded as pack not strip; no invented conversion."
+    }
+  ],
+  "metrics": {
+    "assessed_components": 2,
+    "sufficient_recorded": 1,
+    "short_recorded": 1,
+    "held": 1,
+    "excluded_tentative_plans": 1
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Record arithmetic only; availability, physical stock and actual materials not independently verified."
+  ],
+  "external_action_taken": false
+}

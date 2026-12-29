@@ -1,0 +1,63 @@
+{
+  "cutoff": "2027-01-03T12:00:00.000Z",
+  "rows": [
+    {
+      "batchId": "A",
+      "status": "observation-recorded",
+      "planted": 10,
+      "latestObservedAt": "2027-01-02T10:00:00.000Z",
+      "recordedEmergence": 6,
+      "observedPercent": 60,
+      "reasons": []
+    },
+    {
+      "batchId": "B",
+      "status": "hold",
+      "planted": 8,
+      "latestObservedAt": "2027-01-02T10:00:00.000Z",
+      "recordedEmergence": null,
+      "observedPercent": null,
+      "reasons": [
+        "count-over-planted"
+      ]
+    },
+    {
+      "batchId": "C",
+      "status": "hold",
+      "planted": 10,
+      "latestObservedAt": "2027-01-02T10:00:00.000Z",
+      "recordedEmergence": null,
+      "observedPercent": null,
+      "reasons": [
+        "decreasing-cumulative-count"
+      ]
+    },
+    {
+      "batchId": "D",
+      "status": "hold",
+      "planted": 5,
+      "latestObservedAt": null,
+      "recordedEmergence": null,
+      "observedPercent": null,
+      "reasons": [
+        "no-cutoff-observation"
+      ]
+    },
+    {
+      "batchId": "E",
+      "status": "observation-recorded",
+      "planted": 0,
+      "latestObservedAt": "2027-01-02T10:00:00.000Z",
+      "recordedEmergence": 0,
+      "observedPercent": null,
+      "reasons": []
+    }
+  ],
+  "futureObservationIds": [
+    "03"
+  ],
+  "unmatchedObservationIds": [
+    "08"
+  ],
+  "notice": "Cumulative supplied emergence observations only; no viability, germination, health or growing recommendation."
+}

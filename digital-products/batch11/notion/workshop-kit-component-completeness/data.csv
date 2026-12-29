@@ -1,0 +1,12 @@
+Row ref,Kit ID,Project,Required BOM version,Required component,Unit,Required qty,Packed component,Packed version,Packed unit,Recorded qty,Recorded UTC,Evidence ref,Component outcome,Kit outcome,Review note
+R1,K1,CARDS,V1,CARDSTOCK,sheet,2,CARDSTOCK,V1,sheet,2,2027-05-01T09:00Z,EV-R1,Matched recorded,Complete recorded,Exact
+R2,K1,CARDS,V1,STICKER,piece,3,STICKER,V1,piece,3,2027-05-01T09:00Z,EV-R2,Matched recorded,Complete recorded,Exact
+R3,K2,CARDS,V1,CARDSTOCK,sheet,2,CARDSTOCK,V1,sheet,1,2027-05-01T09:00Z,EV-R3,Short recorded,Incomplete recorded,Short one
+R4,K2,CARDS,V1,STICKER,piece,3,STICKER,V1,piece,3,2027-05-01T09:00Z,EV-R4,Matched recorded,Incomplete recorded,Other component short
+R5,K3,CARDS,V1,CARDSTOCK,sheet,2,CARDSTOCK,V1,sheet,2,2027-05-01T09:00Z,EV-R5,Matched recorded,Incomplete recorded,Sticker missing
+REQ-K3-S,K3,CARDS,V1,STICKER,piece,3,,,,,,,Missing record,Incomplete recorded,Complete snapshot missing record
+R6,K4,CARDS,V1,CARDSTOCK,sheet,2,CARDSTOCK,V2,sheet,2,2027-05-01T09:00Z,EV-R6,Hold,Hold,Wrong version
+R7,K4,CARDS,V1,STICKER,piece,3,STICKER,V1,piece,3,2027-05-01T09:00Z,EV-R7,Matched recorded,Hold,Other invalid component
+R8,K5,CARDS,V1,CARDSTOCK,sheet,2,CARDSTOCK,V1,sheet,2,2027-05-01T09:00Z,EV-R8,Matched recorded,Hold,Unexpected item
+R9,K5,CARDS,V1,STICKER,piece,3,STICKER,V1,piece,3,2027-05-01T09:00Z,EV-R9,Matched recorded,Hold,Unexpected item
+R10,K5,CARDS,V1,,,,PAPERBAND,V1,strip,1,2027-05-01T09:00Z,EV-R10,Unexpected,Hold,Not required BOM

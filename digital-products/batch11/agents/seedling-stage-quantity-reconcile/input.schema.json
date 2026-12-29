@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Seedling Stage Quantity Reconcile Input",
+  "type": "object",
+  "properties": {
+    "cutoff": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cohorts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cohort_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "opening_stage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "opening_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "opening_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "opening_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "cohort_id",
+          "opening_stage",
+          "opening_count",
+          "opening_at",
+          "opening_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "transfers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cohort_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "occurred_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "from_stage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to_stage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "moved_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "transfer_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "event_id",
+          "cohort_id",
+          "occurred_at",
+          "from_stage",
+          "to_stage",
+          "moved_count",
+          "transfer_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "loss_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "loss_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cohort_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "occurred_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "lost_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "loss_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "loss_id",
+          "cohort_id",
+          "stage",
+          "occurred_at",
+          "lost_count",
+          "loss_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "stage_snapshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cohort_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observed_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "snapshot_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "snapshot_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "cohort_id",
+          "stage",
+          "observed_count",
+          "snapshot_at",
+          "snapshot_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "cutoff",
+    "cohorts",
+    "transfers",
+    "loss_records",
+    "stage_snapshots"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,8 @@
+Row ref,Occurrence ID,Pet alias,Visit alias,Owner-agreed task key,Agreement ref,Window start UTC,Window end UTC,Recorded UTC,Recorded outcome,Evidence alias,Review outcome,Review note
+R1,T1,PET-A,V1,place towel,AG1,2027-04-02T11:00Z,2027-04-02T12:00Z,2027-04-02T11:10Z,Done,EV-R1,Done recorded,Exact
+R2,T2,PET-A,V1,record washable bowl cleanup,AG2,2027-04-02T11:00Z,2027-04-02T12:00Z,2027-04-02T11:30Z,Skipped,EV-R2,Skipped recorded,Explicit skip
+REQ3,T3,PET-A,V1,return scoop to storage alias,AG3,2027-04-02T11:00Z,2027-04-02T12:00Z,,,,Missing record,"Known intended occurrence, no recorded task"
+R4,T4,PET-A,V1,put spare bags in storage alias,AG4,2027-04-02T11:00Z,2027-04-02T12:00Z,2027-04-02T12:00Z,Done,EV-R4,Hold,Window end excluded
+R5,T5,PET-A,V1,record mat placement,AG5,2027-04-02T11:00Z,2027-04-02T12:00Z,2027-04-02T11:40Z,Unknown,EV-R5,Hold,Unknown
+R6a,T6,PET-A,V1,record towel return,AG6,2027-04-02T11:00Z,2027-04-02T12:00Z,2027-04-02T11:15Z,Done,EV-R6a,Hold,Competing skip
+R6b,T6,PET-A,V1,record towel return,AG6,2027-04-02T11:00Z,2027-04-02T12:00Z,2027-04-02T11:50Z,Skipped,EV-R6b,Hold,Competing done

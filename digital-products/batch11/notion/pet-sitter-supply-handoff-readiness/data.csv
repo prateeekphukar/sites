@@ -1,0 +1,7 @@
+Requirement ID,Period ID,Item alias,Location alias,Unit,Required quantity,Optional,Agreement ref,Record ID,Recorded unit,Recorded quantity,Record status,Recorded UTC,Confirmed through UTC,Evidence ref,Review outcome,Review note
+Q1,CP1,towel,LOC-A,piece,2,FALSE,AG1,R1,piece,2,Confirmed,2027-04-01T10:00Z,2027-04-03T12:00Z,EV-R1,Covered recorded,Exact
+Q2,CP1,spare bag,LOC-A,piece,5,FALSE,AG2,R2,piece,0,Confirmed,2027-04-01T10:00Z,2027-04-03T12:00Z,EV-R2,Short recorded,Explicit zero
+Q3,CP1,washable bowl,LOC-A,piece,1,FALSE,AG3,R3,set,1,Confirmed,2027-04-01T10:00Z,2027-04-03T12:00Z,EV-R3,Hold,Unit mismatch
+Q4,CP1,scoop,LOC-A,piece,1,FALSE,AG4,,,,,,,,Missing record,No availability record
+Q5,CP1,mat,LOC-A,piece,1,FALSE,AG5,R5,piece,1,Confirmed,2027-04-01T10:00Z,2027-04-02T12:00Z,EV-R5,Hold,Expires before period end
+Q6,CP1,spare towel,LOC-A,piece,0,TRUE,AG6,,,,,,,,Optional excluded,Explicit optional zero

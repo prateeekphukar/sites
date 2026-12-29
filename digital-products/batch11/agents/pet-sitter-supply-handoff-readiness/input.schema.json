@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pet Sitter Supply Handoff Readiness Input",
+  "type": "object",
+  "properties": {
+    "care_period_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "period_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "period_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_cutoff": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_source_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requirement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "item_key",
+          "required_count",
+          "unit",
+          "expected_source_alias",
+          "requirement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "supply_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stock_record_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "item_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "availability": {
+            "enum": [
+              "confirmed",
+              "unavailable",
+              "unknown"
+            ]
+          },
+          "confirmed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "available_through": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "handoff_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "stock_record_id",
+          "item_key",
+          "count",
+          "unit",
+          "source_alias",
+          "availability",
+          "confirmed_at",
+          "available_through",
+          "handoff_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "care_period_id",
+    "period_start",
+    "period_end",
+    "review_cutoff",
+    "requirements",
+    "supply_records"
+  ],
+  "additionalProperties": false
+}

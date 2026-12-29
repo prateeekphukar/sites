@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Explicit zero",
+    "input_change": "R2 quantity 0",
+    "expected": "Short recorded, not missing",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong unit",
+    "input_change": "R3 set vs piece",
+    "expected": "Hold Q3",
+    "model_executed": false
+  },
+  {
+    "scenario": "Expired record",
+    "input_change": "R5 confirmed through before care end",
+    "expected": "Hold Q5",
+    "model_executed": false
+  },
+  {
+    "scenario": "No positive requirements",
+    "input_change": "Only optional zero Q6",
+    "expected": "Rate null, not ready",
+    "model_executed": false
+  }
+]

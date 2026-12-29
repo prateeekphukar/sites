@@ -1,0 +1,5 @@
+# Working records
+
+Duplicate template notes here only in an authorized private vault. Use anonymized aliases and locally controlled references. Keep source records intact, review duplicates manually, and do not act on any records just because a review marks them matched. No genuine personal, animal health, access or regulated data in public source.
+
+[[Home]]

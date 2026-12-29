@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Duplicate movement",
+    "input_change": "Repeat E1",
+    "expected": "Hold C1; do not double count",
+    "model_executed": false
+  },
+  {
+    "scenario": "Negative balance",
+    "input_change": "E4 qty 4 > baseline 3",
+    "expected": "Hold C3",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing stage snapshot",
+    "input_change": "Missing POT for C4",
+    "expected": "Hold, not assumed zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "Future transfer",
+    "input_change": "E5 occurs after cutoff",
+    "expected": "Excluded; expected tray 4 and pot 0, actual pot unknown",
+    "model_executed": false
+  }
+]

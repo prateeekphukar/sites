@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Unexpected component",
+    "input_change": "Add R10 to otherwise matching K5",
+    "expected": "Hold whole K5; no complete classification",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong BOM version",
+    "input_change": "K4 R6 V2 vs kit V1",
+    "expected": "Hold K4",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing component",
+    "input_change": "K3 sticker absent",
+    "expected": "Incomplete, recorded count null not zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "Empty BOM",
+    "input_change": "No V1 authoritative components",
+    "expected": "Hold all V1 kits; no vacuous complete",
+    "model_executed": false
+  }
+]

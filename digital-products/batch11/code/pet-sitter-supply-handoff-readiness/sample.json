@@ -1,0 +1,115 @@
+{
+  "cutoff": "2027-01-03T12:00Z",
+  "windows": [
+    {
+      "windowId": "W1",
+      "petId": "P1",
+      "start": "2027-01-04T09:00Z",
+      "end": "2027-01-04T18:00Z"
+    },
+    {
+      "windowId": "W2",
+      "petId": "P1",
+      "start": "2027-01-04T09:00Z",
+      "end": "2027-01-04T18:00Z"
+    },
+    {
+      "windowId": "W3",
+      "petId": "P1",
+      "start": "2027-01-04T09:00Z",
+      "end": "2027-01-04T18:00Z"
+    }
+  ],
+  "required": [
+    {
+      "windowId": "W1",
+      "supplyId": "TOY",
+      "unit": "piece",
+      "quantity": 2,
+      "instructionRef": "OWNER-W1TOY"
+    },
+    {
+      "windowId": "W1",
+      "supplyId": "TOWEL",
+      "unit": "piece",
+      "quantity": 2,
+      "instructionRef": "OWNER-W1TOWEL"
+    },
+    {
+      "windowId": "W2",
+      "supplyId": "BAG",
+      "unit": "piece",
+      "quantity": 3,
+      "instructionRef": "OWNER-W2BAG"
+    },
+    {
+      "windowId": "W2",
+      "supplyId": "BLANKET",
+      "unit": "piece",
+      "quantity": 1,
+      "instructionRef": "OWNER-W2BLANKET"
+    }
+  ],
+  "received": [
+    {
+      "recordId": "R1",
+      "windowId": "W1",
+      "supplyId": "TOY",
+      "unit": "piece",
+      "quantity": 1,
+      "at": "2027-01-02T10:00Z",
+      "state": "received",
+      "evidence": "SUP-R1"
+    },
+    {
+      "recordId": "R2",
+      "windowId": "W1",
+      "supplyId": "TOY",
+      "unit": "piece",
+      "quantity": 1,
+      "at": "2027-01-02T10:00Z",
+      "state": "received",
+      "evidence": "SUP-R2"
+    },
+    {
+      "recordId": "R3",
+      "windowId": "W1",
+      "supplyId": "TOWEL",
+      "unit": "piece",
+      "quantity": 2,
+      "at": "2027-01-02T10:00Z",
+      "state": "received",
+      "evidence": "SUP-R3"
+    },
+    {
+      "recordId": "R4",
+      "windowId": "W2",
+      "supplyId": "BAG",
+      "unit": "piece",
+      "quantity": 2,
+      "at": "2027-01-02T10:00Z",
+      "state": "received",
+      "evidence": "SUP-R4"
+    },
+    {
+      "recordId": "R5",
+      "windowId": "W2",
+      "supplyId": "BLANKET",
+      "unit": "piece",
+      "quantity": 1,
+      "at": "2027-01-04T10:00Z",
+      "state": "received",
+      "evidence": "SUP-R5"
+    },
+    {
+      "recordId": "R6",
+      "windowId": "UNKNOWN",
+      "supplyId": "TOWEL",
+      "unit": "piece",
+      "quantity": 1,
+      "at": "2027-01-02T10:00Z",
+      "state": "received",
+      "evidence": "SUP-R6"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "review": {
+    "care_period": "CP1",
+    "care_start": "2027-04-02T11:00Z",
+    "care_end": "2027-04-03T12:00Z",
+    "cutoff": "2027-04-02T09:00Z",
+    "requirements_complete": true,
+    "availability_complete": true
+  },
+  "requirements": [
+    {
+      "requirement_id": "Q1",
+      "item": "towel",
+      "period": "CP1",
+      "location_alias": "LOC-A",
+      "unit": "piece",
+      "required_qty": 2,
+      "optional": false,
+      "agreement_ref": "AG1"
+    },
+    {
+      "requirement_id": "Q2",
+      "item": "spare bag",
+      "period": "CP1",
+      "location_alias": "LOC-A",
+      "unit": "piece",
+      "required_qty": 5,
+      "optional": false,
+      "agreement_ref": "AG2"
+    },
+    {
+      "requirement_id": "Q3",
+      "item": "washable bowl",
+      "period": "CP1",
+      "location_alias": "LOC-A",
+      "unit": "piece",
+      "required_qty": 1,
+      "optional": false,
+      "agreement_ref": "AG3"
+    },
+    {
+      "requirement_id": "Q4",
+      "item": "scoop",
+      "period": "CP1",
+      "location_alias": "LOC-A",
+      "unit": "piece",
+      "required_qty": 1,
+      "optional": false,
+      "agreement_ref": "AG4"
+    },
+    {
+      "requirement_id": "Q5",
+      "item": "mat",
+      "period": "CP1",
+      "location_alias": "LOC-A",
+      "unit": "piece",
+      "required_qty": 1,
+      "optional": false,
+      "agreement_ref": "AG5"
+    },
+    {
+      "requirement_id": "Q6",
+      "item": "spare towel",
+      "period": "CP1",
+      "location_alias": "LOC-A",
+      "unit": "piece",
+      "required_qty": 0,
+      "optional": true,
+      "agreement_ref": "AG6"
+    }
+  ],
+  "availability": [
+    {
+      "record_id": "R1",
+      "requirement_id": "Q1",
+      "item": "towel",
+      "period": "CP1",
+      "location_alias": "LOC-A",
+      "unit": "piece",
+      "quantity": 2,
+      "state": "confirmed",
+      "recorded_at": "2027-04-01T10:00Z",
+      "confirmed_through": "2027-04-03T12:00Z",
+      "evidence_ref": "EV-R1"
+    },
+    {
+      "record_id": "R2",
+      "requirement_id": "Q2",
+      "item": "spare bag",
+      "period": "CP1",
+      "location_alias": "LOC-A",
+      "unit": "piece",
+      "quantity": 0,
+      "state": "confirmed",
+      "recorded_at": "2027-04-01T10:00Z",
+      "confirmed_through": "2027-04-03T12:00Z",
+      "evidence_ref": "EV-R2"
+    },
+    {
+      "record_id": "R3",
+      "requirement_id": "Q3",
+      "item": "washable bowl",
+      "period": "CP1",
+      "location_alias": "LOC-A",
+      "unit": "set",
+      "quantity": 1,
+      "state": "confirmed",
+      "recorded_at": "2027-04-01T10:00Z",
+      "confirmed_through": "2027-04-03T12:00Z",
+      "evidence_ref": "EV-R3"
+    },
+    {
+      "record_id": "R5",
+      "requirement_id": "Q5",
+      "item": "mat",
+      "period": "CP1",
+      "location_alias": "LOC-A",
+      "unit": "piece",
+      "quantity": 1,
+      "state": "confirmed",
+      "recorded_at": "2027-04-01T10:00Z",
+      "confirmed_through": "2027-04-02T12:00Z",
+      "evidence_ref": "EV-R5"
+    }
+  ],
+  "review_scope": "nonmedical owner-specified supply records"
+}

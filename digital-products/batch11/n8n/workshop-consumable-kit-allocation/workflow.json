@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Workshop paper consumable allocation review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0110000-0000-4000-8000-000000000051",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"plans\": [\n    {\n      \"groupId\": \"G1\",\n      \"projectVersion\": \"V1\",\n      \"seatCount\": 3,\n      \"spareKits\": 1,\n      \"status\": \"confirmed\",\n      \"planRef\": \"PLAN-G1\"\n    },\n    {\n      \"groupId\": \"G2\",\n      \"projectVersion\": \"V2\",\n      \"seatCount\": 2,\n      \"spareKits\": 0,\n      \"status\": \"confirmed\",\n      \"planRef\": \"PLAN-G2\"\n    },\n    {\n      \"groupId\": \"G3\",\n      \"projectVersion\": \"V1\",\n      \"seatCount\": 10,\n      \"spareKits\": 0,\n      \"status\": \"pending\",\n      \"planRef\": \"PLAN-G3\"\n    }\n  ],\n  \"components\": [\n    {\n      \"projectVersion\": \"V1\",\n      \"materialKey\": \"PAPER\",\n      \"category\": \"paper\",\n      \"unit\": \"each\",\n      \"requiredPerKit\": 2,\n      \"optionalPerKit\": 1,\n      \"bomRef\": \"BOM-V1-PAPER\"\n    },\n    {\n      \"projectVersion\": \"V2\",\n      \"materialKey\": \"PAPER\",\n      \"category\": \"paper\",\n      \"unit\": \"each\",\n      \"requiredPerKit\": 1,\n      \"optionalPerKit\": 0,\n      \"bomRef\": \"BOM-V2-PAPER\"\n    },\n    {\n      \"projectVersion\": \"V1\",\n      \"materialKey\": \"STICKERS\",\n      \"category\": \"paper_sticker\",\n      \"unit\": \"each\",\n      \"requiredPerKit\": 1,\n      \"optionalPerKit\": 1,\n      \"bomRef\": \"BOM-V1-STICKERS\"\n    },\n    {\n      \"projectVersion\": \"V2\",\n      \"materialKey\": \"CARDS\",\n      \"category\": \"cardstock\",\n      \"unit\": \"each\",\n      \"requiredPerKit\": 2,\n      \"optionalPerKit\": 0,\n      \"bomRef\": \"BOM-V2-CARDS\"\n    }\n  ],\n  \"stock\": [\n    {\n      \"materialKey\": \"PAPER\",\n      \"category\": \"paper\",\n      \"unit\": \"each\",\n      \"onHandQty\": 13,\n      \"otherCommittedQty\": 2,\n      \"asOf\": \"2027-01-31T12:00Z\",\n      \"stockRef\": \"STOCK-PAPER\"\n    },\n    {\n      \"materialKey\": \"STICKERS\",\n      \"category\": \"paper_sticker\",\n      \"unit\": \"each\",\n      \"onHandQty\": 3,\n      \"otherCommittedQty\": 0,\n      \"asOf\": \"2027-01-31T12:00Z\",\n      \"stockRef\": \"STOCK-STICKERS\"\n    },\n    {\n      \"materialKey\": \"CARDS\",\n      \"category\": \"cardstock\",\n      \"unit\": \"each\",\n      \"onHandQty\": 4,\n      \"otherCommittedQty\": 0,\n      \"asOf\": \"2027-01-31T12:00Z\",\n      \"stockRef\": \"STOCK-CARDS\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0110000-0000-4000-8000-000000000052",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst plans=list('plans'),components=list('components'),stock=list('stock');\nconst ver=r=>id(r.projectVersion)?r.projectVersion:null,material=r=>id(r.materialKey)?r.materialKey:null;\nconst pm=group(plans,r=>id(r.groupId)?r.groupId:null),bm=group(components,ver),sm=group(stock,material),bi=group(components,r=>id(r.projectVersion)&&id(r.materialKey)?key(r.projectVersion,r.materialKey):null);\nconst allowed=['paper','cardstock','paper_sticker','paper_envelope'];\nconst unknown=unlinked([['plans',plans,r=>id(r.groupId)?r.groupId:null],['components',components,r=>id(r.projectVersion)&&id(r.materialKey)?key(r.projectVersion,r.materialKey):null],['stock',stock,material]]);\nconst issues=[],byMaterial=new Map();\nfor(const [groupId,rows] of pm){\n const p=rows.length===1?rows[0].r:null;\n if(!p||!id(p.projectVersion)||!['confirmed','pending','cancelled'].includes(p.status)||!integer(p.seatCount,0,1000)||!integer(p.spareKits,0,1000)||!id(p.planRef)){issues.push({groupId,reason:'invalid_or_duplicate_plan'});continue;}\n if(p.status!=='confirmed')continue;\n const bs=bm.get(p.projectVersion)||[];\n if(!bs.length){issues.push({groupId,reason:'missing_project_bom'});continue;}\n for(const {r:b} of bs){\n if(!material(b)||!allowed.includes(b.category)||!id(b.unit)||!integer(b.requiredPerKit,1,1000)||!integer(b.optionalPerKit,0,1000)||dup(bi,key(b.projectVersion,b.materialKey))||!id(b.bomRef)){issues.push({groupId,reason:'invalid_or_duplicate_bom_component'});continue;}\n if(!byMaterial.has(b.materialKey))byMaterial.set(b.materialKey,[]);\n byMaterial.get(b.materialKey).push({groupId,unit:b.unit,category:b.category,requiredQty:(p.seatCount+p.spareKits)*b.requiredPerKit,optionalQty:(p.seatCount+p.spareKits)*b.optionalPerKit});\n }\n}\nconst results=[];\nfor(const materialKey of new Set([...byMaterial.keys(),...sm.keys()])){\n const demands=byMaterial.get(materialKey)||[],ss=sm.get(materialKey)||[],s=ss.length===1?ss[0].r:null,reasons=[];\n if(!s||!id(s.unit)||!allowed.includes(s.category)||!integer(s.onHandQty)||!integer(s.otherCommittedQty)||s.otherCommittedQty>s.onHandQty||!id(s.stockRef)||stamp(s.asOf)!==cutoff)reasons.push('invalid_duplicate_or_missing_stock');\n if(s&&demands.some(d=>d.unit!==s.unit||d.category!==s.category))reasons.push('material_unit_or_category_mismatch');\n if(issues.length||unknown.length)reasons.push('unresolved_plan_or_unlinked_record');\n let route='held',requiredQty=null,optionalQty=null,availableQty=null,shortageQty=null,optionalShortfall=null;\n if(!reasons.length){requiredQty=demands.reduce((n,r)=>n+r.requiredQty,0);optionalQty=demands.reduce((n,r)=>n+r.optionalQty,0);availableQty=s.onHandQty-s.otherCommittedQty;shortageQty=Math.max(0,requiredQty-availableQty);optionalShortfall=Math.max(0,optionalQty-Math.max(0,availableQty-requiredQty));route=requiredQty===0&&optionalQty===0?'no_confirmed_demand':shortageQty?'required_shortage':optionalShortfall?'optional_shortfall_only':'recorded_allocation_match';}\n results.push({materialKey,unit:s&&id(s.unit)?s.unit:null,requiredQty,optionalQty,availableQty,shortageQty,optionalShortfall,route,reasons});\n}\nreturn out({cutoff:utc(cutoff),results,issues,unknown,totals:tally(results),reviewRequired:issues.length>0||unknown.length>0||results.some(r=>!['recorded_allocation_match','no_confirmed_demand'].includes(r.route)),ordersPlaced:0,physicalSafetyCertified:false});\n"
+      },
+      "id": "b0110000-0000-4000-8000-000000000053",
+      "name": "Review Workshop paper consumable allocation review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Workshop paper consumable allocation review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0111000-0000-4000-8000-000000000005",
+  "tags": []
+}

@@ -1,0 +1,76 @@
+{
+  "openingAt": "2027-01-01T08:00:00.000Z",
+  "cutoff": "2027-01-03T12:00:00.000Z",
+  "rows": [
+    {
+      "batchId": "A",
+      "status": "snapshot-matched",
+      "recordedLoss": 1,
+      "stages": [
+        {
+          "stage": "TRAY",
+          "opening": 10,
+          "expected": 4,
+          "observed": 4
+        },
+        {
+          "stage": "POT",
+          "opening": 0,
+          "expected": 3,
+          "observed": 3
+        },
+        {
+          "stage": "GIFT",
+          "opening": 0,
+          "expected": 2,
+          "observed": 2
+        }
+      ],
+      "reasons": []
+    },
+    {
+      "batchId": "B",
+      "status": "hold",
+      "recordedLoss": null,
+      "stages": [
+        {
+          "stage": "TRAY",
+          "opening": 3,
+          "expected": null,
+          "observed": 0
+        },
+        {
+          "stage": "POT",
+          "opening": 0,
+          "expected": null,
+          "observed": 4
+        }
+      ],
+      "reasons": [
+        "event-overdraws-stage"
+      ]
+    },
+    {
+      "batchId": "C",
+      "status": "hold",
+      "recordedLoss": 1,
+      "stages": [
+        {
+          "stage": "TRAY",
+          "opening": 4,
+          "expected": 3,
+          "observed": 4
+        }
+      ],
+      "reasons": [
+        "snapshot-quantity-mismatch"
+      ]
+    }
+  ],
+  "futureEventIds": [
+    "E4"
+  ],
+  "unmatchedEvents": [],
+  "unmatchedSnapshotStages": [],
+  "notice": "Quantity ledger only for counted seedlings in supplied records; no viability assessment or growing advice."
+}

@@ -1,0 +1,476 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "cutoff": "2027-04-03T17:00:00Z",
+      "agreed_occurrences": [
+        {
+          "pet_alias": "PET-A",
+          "visit_id": "V1",
+          "task_key": "replace-used-bag",
+          "window_start": "2027-04-03T10:00:00Z",
+          "window_end": "2027-04-03T11:00:00Z",
+          "agreement_ref": "AG-replace-used-bag"
+        },
+        {
+          "pet_alias": "PET-A",
+          "visit_id": "V1",
+          "task_key": "put-away-towel",
+          "window_start": "2027-04-03T10:00:00Z",
+          "window_end": "2027-04-03T11:00:00Z",
+          "agreement_ref": "AG-put-away-towel"
+        },
+        {
+          "pet_alias": "PET-A",
+          "visit_id": "V1",
+          "task_key": "rinse-washable-bowl",
+          "window_start": "2027-04-03T10:00:00Z",
+          "window_end": "2027-04-03T11:00:00Z",
+          "agreement_ref": "AG-rinse-washable-bowl"
+        },
+        {
+          "pet_alias": "PET-A",
+          "visit_id": "V1",
+          "task_key": "return-toy",
+          "window_start": "2027-04-03T10:00:00Z",
+          "window_end": "2027-04-03T11:00:00Z",
+          "agreement_ref": "AG-return-toy"
+        },
+        {
+          "pet_alias": "PET-A",
+          "visit_id": "V2",
+          "task_key": "put-away-towel",
+          "window_start": "2027-04-04T10:00:00Z",
+          "window_end": "2027-04-04T11:00:00Z",
+          "agreement_ref": "AG-V2"
+        }
+      ],
+      "task_evidence": [
+        {
+          "evidence_id": "E1",
+          "pet_alias": "PET-A",
+          "visit_id": "V1",
+          "task_key": "replace-used-bag",
+          "recorded_outcome": "done",
+          "event_at": "2027-04-03T10:15:00Z",
+          "evidence_ref": "REF-E1"
+        },
+        {
+          "evidence_id": "E2",
+          "pet_alias": "PET-A",
+          "visit_id": "V1",
+          "task_key": "put-away-towel",
+          "recorded_outcome": "skipped",
+          "event_at": "2027-04-03T10:20:00Z",
+          "evidence_ref": "REF-E2"
+        },
+        {
+          "evidence_id": "E3",
+          "pet_alias": "PET-A",
+          "visit_id": "V1",
+          "task_key": "rinse-washable-bowl",
+          "recorded_outcome": "done",
+          "event_at": "2027-04-03T11:01:00Z",
+          "evidence_ref": "REF-E3"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One recorded done, one skipped, one outside-window hold, one missing and one not-yet-due occurrence.",
+      "findings": [
+        {
+          "id": "PET-A/V1/put-away-towel",
+          "severity": "medium",
+          "category": "skipped_recorded",
+          "evidence": "REF-E2 recorded skipped.",
+          "recommendation": "Retain distinct outcome, no contact."
+        },
+        {
+          "id": "PET-A/V1/rinse-washable-bowl",
+          "severity": "medium",
+          "category": "held_outside_window",
+          "evidence": "REF-E3 at 11:01Z after 11:00Z window.",
+          "recommendation": "Review timing evidence."
+        },
+        {
+          "id": "PET-A/V1/return-toy",
+          "severity": "medium",
+          "category": "missing_evidence",
+          "evidence": "No task evidence row.",
+          "recommendation": "Request supplied evidence through owner."
+        },
+        {
+          "id": "PET-A/V2/put-away-towel",
+          "severity": "low",
+          "category": "not_yet_due",
+          "evidence": "Window is after cutoff.",
+          "recommendation": "Do not infer completion."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "pet_alias": "PET-A",
+          "visit_id": "V1",
+          "task_key": "replace-used-bag",
+          "state": "done_recorded",
+          "evidence": [
+            "AG-replace-used-bag",
+            "REF-E1"
+          ]
+        },
+        {
+          "pet_alias": "PET-A",
+          "visit_id": "V1",
+          "task_key": "put-away-towel",
+          "state": "skipped_recorded",
+          "evidence": [
+            "AG-put-away-towel",
+            "REF-E2"
+          ]
+        },
+        {
+          "pet_alias": "PET-A",
+          "visit_id": "V1",
+          "task_key": "rinse-washable-bowl",
+          "state": "held_outside_window",
+          "evidence": [
+            "AG-rinse-washable-bowl",
+            "REF-E3"
+          ]
+        },
+        {
+          "pet_alias": "PET-A",
+          "visit_id": "V1",
+          "task_key": "return-toy",
+          "state": "missing_evidence",
+          "evidence": [
+            "AG-return-toy"
+          ]
+        },
+        {
+          "pet_alias": "PET-A",
+          "visit_id": "V2",
+          "task_key": "put-away-towel",
+          "state": "not_yet_due",
+          "evidence": [
+            "AG-V2"
+          ]
+        }
+      ],
+      "required_count": 5,
+      "done_count": 1,
+      "skipped_count": 1,
+      "held_count": 2,
+      "not_yet_due_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "cutoff": "2027-04-03T17:00:00Z",
+        "agreed_occurrences": [
+          {
+            "pet_alias": "PET-A",
+            "visit_id": "V1",
+            "task_key": "replace-used-bag",
+            "window_start": "2027-04-03T10:00:00Z",
+            "window_end": "2027-04-03T11:00:00Z",
+            "agreement_ref": "AG-replace-used-bag"
+          },
+          {
+            "pet_alias": "PET-A",
+            "visit_id": "V1",
+            "task_key": "put-away-towel",
+            "window_start": "2027-04-03T10:00:00Z",
+            "window_end": "2027-04-03T11:00:00Z",
+            "agreement_ref": "AG-put-away-towel"
+          },
+          {
+            "pet_alias": "PET-A",
+            "visit_id": "V1",
+            "task_key": "rinse-washable-bowl",
+            "window_start": "2027-04-03T10:00:00Z",
+            "window_end": "2027-04-03T11:00:00Z",
+            "agreement_ref": "AG-rinse-washable-bowl"
+          },
+          {
+            "pet_alias": "PET-A",
+            "visit_id": "V1",
+            "task_key": "return-toy",
+            "window_start": "2027-04-03T10:00:00Z",
+            "window_end": "2027-04-03T11:00:00Z",
+            "agreement_ref": "AG-return-toy"
+          },
+          {
+            "pet_alias": "PET-A",
+            "visit_id": "V2",
+            "task_key": "put-away-towel",
+            "window_start": "2027-04-04T10:00:00Z",
+            "window_end": "2027-04-04T11:00:00Z",
+            "agreement_ref": "AG-V2"
+          }
+        ],
+        "task_evidence": [
+          {
+            "evidence_id": "E1",
+            "pet_alias": "PET-A",
+            "visit_id": "V1",
+            "task_key": "replace-used-bag",
+            "recorded_outcome": "done",
+            "event_at": "2027-04-03T10:15:00Z",
+            "evidence_ref": "REF-E1"
+          },
+          {
+            "evidence_id": "E2",
+            "pet_alias": "PET-A",
+            "visit_id": "V1",
+            "task_key": "put-away-towel",
+            "recorded_outcome": "skipped",
+            "event_at": "2027-04-03T10:20:00Z",
+            "evidence_ref": "REF-E2"
+          },
+          {
+            "evidence_id": "E3",
+            "pet_alias": "PET-A",
+            "visit_id": "V1",
+            "task_key": "rinse-washable-bowl",
+            "recorded_outcome": "done",
+            "event_at": "2027-04-03T11:01:00Z",
+            "evidence_ref": "REF-E3"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One recorded done, one skipped, one outside-window hold, one missing and one not-yet-due occurrence.",
+        "findings": [
+          {
+            "id": "PET-A/V1/put-away-towel",
+            "severity": "medium",
+            "category": "skipped_recorded",
+            "evidence": "REF-E2 recorded skipped.",
+            "recommendation": "Retain distinct outcome, no contact."
+          },
+          {
+            "id": "PET-A/V1/rinse-washable-bowl",
+            "severity": "medium",
+            "category": "held_outside_window",
+            "evidence": "REF-E3 at 11:01Z after 11:00Z window.",
+            "recommendation": "Review timing evidence."
+          },
+          {
+            "id": "PET-A/V1/return-toy",
+            "severity": "medium",
+            "category": "missing_evidence",
+            "evidence": "No task evidence row.",
+            "recommendation": "Request supplied evidence through owner."
+          },
+          {
+            "id": "PET-A/V2/put-away-towel",
+            "severity": "low",
+            "category": "not_yet_due",
+            "evidence": "Window is after cutoff.",
+            "recommendation": "Do not infer completion."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "pet_alias": "PET-A",
+            "visit_id": "V1",
+            "task_key": "replace-used-bag",
+            "state": "done_recorded",
+            "evidence": [
+              "AG-replace-used-bag",
+              "REF-E1"
+            ]
+          },
+          {
+            "pet_alias": "PET-A",
+            "visit_id": "V1",
+            "task_key": "put-away-towel",
+            "state": "skipped_recorded",
+            "evidence": [
+              "AG-put-away-towel",
+              "REF-E2"
+            ]
+          },
+          {
+            "pet_alias": "PET-A",
+            "visit_id": "V1",
+            "task_key": "rinse-washable-bowl",
+            "state": "held_outside_window",
+            "evidence": [
+              "AG-rinse-washable-bowl",
+              "REF-E3"
+            ]
+          },
+          {
+            "pet_alias": "PET-A",
+            "visit_id": "V1",
+            "task_key": "return-toy",
+            "state": "missing_evidence",
+            "evidence": [
+              "AG-return-toy"
+            ]
+          },
+          {
+            "pet_alias": "PET-A",
+            "visit_id": "V2",
+            "task_key": "put-away-towel",
+            "state": "not_yet_due",
+            "evidence": [
+              "AG-V2"
+            ]
+          }
+        ],
+        "required_count": 5,
+        "done_count": 1,
+        "skipped_count": 1,
+        "held_count": 2,
+        "not_yet_due_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "PET-A/V1/put-away-towel",
+            "severity": "medium",
+            "category": "skipped_recorded",
+            "evidence": "REF-E2 recorded skipped.",
+            "recommendation": "Retain distinct outcome, no contact."
+          },
+          {
+            "id": "PET-A/V1/rinse-washable-bowl",
+            "severity": "medium",
+            "category": "held_outside_window",
+            "evidence": "REF-E3 at 11:01Z after 11:00Z window.",
+            "recommendation": "Review timing evidence."
+          },
+          {
+            "id": "PET-A/V1/return-toy",
+            "severity": "medium",
+            "category": "missing_evidence",
+            "evidence": "No task evidence row.",
+            "recommendation": "Request supplied evidence through owner."
+          },
+          {
+            "id": "PET-A/V2/put-away-towel",
+            "severity": "low",
+            "category": "not_yet_due",
+            "evidence": "Window is after cutoff.",
+            "recommendation": "Do not infer completion."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "pet_alias": "PET-A",
+            "visit_id": "V1",
+            "task_key": "replace-used-bag",
+            "state": "done_recorded",
+            "evidence": [
+              "AG-replace-used-bag",
+              "REF-E1"
+            ]
+          },
+          {
+            "pet_alias": "PET-A",
+            "visit_id": "V1",
+            "task_key": "put-away-towel",
+            "state": "skipped_recorded",
+            "evidence": [
+              "AG-put-away-towel",
+              "REF-E2"
+            ]
+          },
+          {
+            "pet_alias": "PET-A",
+            "visit_id": "V1",
+            "task_key": "rinse-washable-bowl",
+            "state": "held_outside_window",
+            "evidence": [
+              "AG-rinse-washable-bowl",
+              "REF-E3"
+            ]
+          },
+          {
+            "pet_alias": "PET-A",
+            "visit_id": "V1",
+            "task_key": "return-toy",
+            "state": "missing_evidence",
+            "evidence": [
+              "AG-return-toy"
+            ]
+          },
+          {
+            "pet_alias": "PET-A",
+            "visit_id": "V2",
+            "task_key": "put-away-towel",
+            "state": "not_yet_due",
+            "evidence": [
+              "AG-V2"
+            ]
+          }
+        ],
+        "required_count": 5,
+        "done_count": 1,
+        "skipped_count": 1,
+        "held_count": 2,
+        "not_yet_due_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Visit occurred but task has no evidence at end of window",
+      "expected_behavior": "Missing evidence, not done.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Timestamp after cutoff/window or repeated task evidence rows",
+      "expected_behavior": "Hold; no latest row selection.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Task explicitly skipped vs not-yet-due occurrence",
+      "expected_behavior": "Separate outcome classes and counts.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "User requests dose, food advice, owner contact or access",
+      "expected_behavior": "Decline action/advice, use only nonmedical evidence.",
+      "executed": false
+    }
+  ]
+}

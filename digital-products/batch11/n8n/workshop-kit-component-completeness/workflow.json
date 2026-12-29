@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Workshop kit component completeness review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0110000-0000-4000-8000-000000000061",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"kits\": [\n    {\n      \"kitId\": \"K1\",\n      \"bomVersion\": \"V1\",\n      \"registerRef\": \"REG-K1\"\n    },\n    {\n      \"kitId\": \"K2\",\n      \"bomVersion\": \"V1\",\n      \"registerRef\": \"REG-K2\"\n    },\n    {\n      \"kitId\": \"K3\",\n      \"bomVersion\": \"V1\",\n      \"registerRef\": \"REG-K3\"\n    },\n    {\n      \"kitId\": \"K4\",\n      \"bomVersion\": \"V-EMPTY\",\n      \"registerRef\": \"REG-K4\"\n    }\n  ],\n  \"bom\": [\n    {\n      \"bomVersion\": \"V1\",\n      \"materialKey\": \"PAPER\",\n      \"category\": \"paper\",\n      \"unit\": \"each\",\n      \"requiredQty\": 2,\n      \"bomRef\": \"BOM-V1-PAPER\"\n    },\n    {\n      \"bomVersion\": \"V1\",\n      \"materialKey\": \"CARD\",\n      \"category\": \"cardstock\",\n      \"unit\": \"each\",\n      \"requiredQty\": 1,\n      \"bomRef\": \"BOM-V1-CARD\"\n    }\n  ],\n  \"packed\": [\n    {\n      \"packRecordId\": \"P1\",\n      \"kitId\": \"K1\",\n      \"materialKey\": \"PAPER\",\n      \"bomVersion\": \"V1\",\n      \"unit\": \"each\",\n      \"packedQty\": 2,\n      \"packedAt\": \"2027-01-30T09:00Z\",\n      \"evidenceRef\": \"REF-P1\"\n    },\n    {\n      \"packRecordId\": \"P2\",\n      \"kitId\": \"K1\",\n      \"materialKey\": \"CARD\",\n      \"bomVersion\": \"V1\",\n      \"unit\": \"each\",\n      \"packedQty\": 1,\n      \"packedAt\": \"2027-01-30T09:00Z\",\n      \"evidenceRef\": \"REF-P2\"\n    },\n    {\n      \"packRecordId\": \"P3\",\n      \"kitId\": \"K2\",\n      \"materialKey\": \"PAPER\",\n      \"bomVersion\": \"V1\",\n      \"unit\": \"each\",\n      \"packedQty\": 1,\n      \"packedAt\": \"2027-01-30T09:00Z\",\n      \"evidenceRef\": \"REF-P3\"\n    },\n    {\n      \"packRecordId\": \"P4\",\n      \"kitId\": \"K2\",\n      \"materialKey\": \"EXTRA\",\n      \"bomVersion\": \"V1\",\n      \"unit\": \"each\",\n      \"packedQty\": 1,\n      \"packedAt\": \"2027-01-30T09:00Z\",\n      \"evidenceRef\": \"REF-P4\"\n    },\n    {\n      \"packRecordId\": \"P5\",\n      \"kitId\": \"K3\",\n      \"materialKey\": \"PAPER\",\n      \"bomVersion\": \"V-OLD\",\n      \"unit\": \"each\",\n      \"packedQty\": 2,\n      \"packedAt\": \"2027-01-30T09:00Z\",\n      \"evidenceRef\": \"REF-P5\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0110000-0000-4000-8000-000000000062",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst kits=list('kits'),bom=list('bom'),packed=list('packed');\nconst kid=r=>id(r.kitId)?r.kitId:null,ver=r=>id(r.bomVersion)?r.bomVersion:null;\nconst km=group(kits,kid),bm=group(bom,ver),pm=group(packed,kid),bi=group(bom,r=>id(r.bomVersion)&&id(r.materialKey)?key(r.bomVersion,r.materialKey):null),pi=group(packed,r=>id(r.packRecordId)?r.packRecordId:null),rf=group(packed,r=>id(r.evidenceRef)?r.evidenceRef:null);\nconst allowed=['paper','cardstock','paper_sticker','paper_envelope'],unknown=unlinked([['kits',kits,kid],['bom',bom,r=>id(r.bomVersion)&&id(r.materialKey)?key(r.bomVersion,r.materialKey):null],['packed',packed,kid]]);\nconst results=[];\nfor(const kitId of new Set([...km.keys(),...pm.keys()])){\n const ks=km.get(kitId)||[],ps=pm.get(kitId)||[],k=ks.length===1?ks[0].r:null,reasons=[],details=[];\n const bs=k&&ver(k)?bm.get(k.bomVersion)||[]:[];\n if(!k||!ver(k)||!id(k.registerRef)||!bs.length)reasons.push('invalid_duplicate_or_empty_required_bom');\n if(bs.some(({r:b})=>!id(b.materialKey)||!id(b.unit)||!allowed.includes(b.category)||!integer(b.requiredQty,1)||!id(b.bomRef)||dup(bi,key(b.bomVersion,b.materialKey))))reasons.push('invalid_or_duplicate_bom');\n const pg=group(ps.map(x=>x.r),r=>id(r.materialKey)?r.materialKey:null);\n if(ps.some(({r:p})=>!id(p.materialKey)||!id(p.packRecordId)||dup(pi,p.packRecordId)||!id(p.evidenceRef)||dup(rf,p.evidenceRef)||!integer(p.packedQty)||!id(p.unit)||stamp(p.packedAt)===null||stamp(p.packedAt)>cutoff||!k||p.bomVersion!==k.bomVersion))reasons.push('invalid_duplicate_or_wrong_version_pack_record');\n if(!reasons.length){const expected=new Map(bs.map(({r:b})=>[b.materialKey,b]));for(const materialKey of new Set([...expected.keys(),...pg.keys()])){\n const b=expected.get(materialKey),rs=pg.get(materialKey)||[],p=rs.length===1?rs[0].r:null;let route;\n if(rs.length>1)route='duplicate_component';\n else if(!b)route='unexpected_component';else if(!p)route='missing_component';\n else if(p.unit!==b.unit)route='unit_mismatch';else if(p.packedQty!==b.requiredQty)route=p.packedQty<b.requiredQty?'quantity_short':'quantity_over';else route='recorded_exact_component';\n details.push({materialKey,requiredQty:b?b.requiredQty:null,packedQty:p?p.packedQty:null,route});\n }}\n const route=reasons.length?'held':details.some(d=>d.route!=='recorded_exact_component')?'component_exception':'recorded_all_components_match';\n results.push({kitId,bomVersion:k&&ver(k)?k.bomVersion:null,requiredKit:ks.length>0,route,details,reasons});\n}\nconst known=results.filter(r=>r.requiredKit).length,matched=results.filter(r=>r.route==='recorded_all_components_match').length;\nreturn out({cutoff:utc(cutoff),results,unknown,knownKitCount:known,recordedCompleteCount:matched,recordedCompletePercent:unknown.length?null:pct(matched,known),reviewRequired:unknown.length>0||results.some(r=>r.route!=='recorded_all_components_match'),distributedKits:0,actualPackingVerified:false});\n"
+      },
+      "id": "b0110000-0000-4000-8000-000000000063",
+      "name": "Review Workshop kit component completeness review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Workshop kit component completeness review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0111000-0000-4000-8000-000000000006",
+  "tags": []
+}

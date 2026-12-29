@@ -1,0 +1,119 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "cohort_id": "C1",
+      "status": "match",
+      "stage_balances": [
+        {
+          "stage_id": "TRAY",
+          "expected_count": 2,
+          "actual_count": 2,
+          "actual_minus_expected": 0
+        },
+        {
+          "stage_id": "POT",
+          "expected_count": 7,
+          "actual_count": 7,
+          "actual_minus_expected": 0
+        }
+      ],
+      "refs": [
+        "BASE-C1",
+        "E1",
+        "E2",
+        "P-C1-TRAY",
+        "P-C1-POT"
+      ],
+      "reason": "10-7-1 tray=2, pot=7; loss separately recorded."
+    },
+    {
+      "cohort_id": "C2",
+      "status": "discrepancy",
+      "stage_balances": [
+        {
+          "stage_id": "TRAY",
+          "expected_count": 2,
+          "actual_count": 2,
+          "actual_minus_expected": 0
+        },
+        {
+          "stage_id": "POT",
+          "expected_count": 4,
+          "actual_count": 3,
+          "actual_minus_expected": -1
+        }
+      ],
+      "refs": [
+        "BASE-C2",
+        "E3",
+        "P-C2-TRAY",
+        "P-C2-POT"
+      ],
+      "reason": "POT actual 3 vs expected 4; compare evidence."
+    },
+    {
+      "cohort_id": "C3",
+      "status": "hold",
+      "stage_balances": [
+        {
+          "stage_id": "TRAY",
+          "expected_count": null,
+          "actual_count": 0,
+          "actual_minus_expected": null
+        },
+        {
+          "stage_id": "POT",
+          "expected_count": null,
+          "actual_count": 3,
+          "actual_minus_expected": null
+        }
+      ],
+      "refs": [
+        "BASE-C3",
+        "E4",
+        "P-C3-TRAY",
+        "P-C3-POT"
+      ],
+      "reason": "Transfer exceeds baseline; no valid derived balance."
+    },
+    {
+      "cohort_id": "C4",
+      "status": "hold",
+      "stage_balances": [
+        {
+          "stage_id": "TRAY",
+          "expected_count": 4,
+          "actual_count": 4,
+          "actual_minus_expected": 0
+        },
+        {
+          "stage_id": "POT",
+          "expected_count": 0,
+          "actual_count": null,
+          "actual_minus_expected": null
+        }
+      ],
+      "refs": [
+        "BASE-C4",
+        "E5",
+        "P-C4-TRAY"
+      ],
+      "reason": "Future event excluded; missing POT snapshot not assumed zero."
+    }
+  ],
+  "metrics": {
+    "distinct_cohorts": 4,
+    "matched": 1,
+    "discrepant": 1,
+    "held": 2,
+    "future_refs": [
+      "E5"
+    ]
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Partial within-cohort transfers tracked; cross-cohort merges/splits need separate explicit reconciliation. No horticulture judgments."
+  ],
+  "external_action_taken": false
+}

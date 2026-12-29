@@ -1,0 +1,152 @@
+{
+  "review": {
+    "cutoff": "2027-03-08T00:00Z",
+    "ledger_complete": true,
+    "snapshots_complete": true,
+    "stage_ids": [
+      "TRAY",
+      "POT"
+    ]
+  },
+  "baselines": [
+    {
+      "cohort_id": "C1",
+      "stage_id": "TRAY",
+      "count": 10,
+      "at": "2027-03-01T09:00Z",
+      "evidence_ref": "BASE-C1"
+    },
+    {
+      "cohort_id": "C2",
+      "stage_id": "TRAY",
+      "count": 6,
+      "at": "2027-03-01T09:00Z",
+      "evidence_ref": "BASE-C2"
+    },
+    {
+      "cohort_id": "C3",
+      "stage_id": "TRAY",
+      "count": 3,
+      "at": "2027-03-01T09:00Z",
+      "evidence_ref": "BASE-C3"
+    },
+    {
+      "cohort_id": "C4",
+      "stage_id": "TRAY",
+      "count": 4,
+      "at": "2027-03-01T09:00Z",
+      "evidence_ref": "BASE-C4"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "E1",
+      "cohort_id": "C1",
+      "kind": "transfer",
+      "from_stage": "TRAY",
+      "to_stage": "POT",
+      "quantity": 7,
+      "at": "2027-03-02T09:00Z",
+      "evidence_ref": "EV-E1"
+    },
+    {
+      "event_id": "E2",
+      "cohort_id": "C1",
+      "kind": "loss",
+      "from_stage": "TRAY",
+      "to_stage": null,
+      "quantity": 1,
+      "at": "2027-03-03T09:00Z",
+      "evidence_ref": "EV-E2"
+    },
+    {
+      "event_id": "E3",
+      "cohort_id": "C2",
+      "kind": "transfer",
+      "from_stage": "TRAY",
+      "to_stage": "POT",
+      "quantity": 4,
+      "at": "2027-03-02T09:00Z",
+      "evidence_ref": "EV-E3"
+    },
+    {
+      "event_id": "E4",
+      "cohort_id": "C3",
+      "kind": "transfer",
+      "from_stage": "TRAY",
+      "to_stage": "POT",
+      "quantity": 4,
+      "at": "2027-03-02T09:00Z",
+      "evidence_ref": "EV-E4"
+    },
+    {
+      "event_id": "E5",
+      "cohort_id": "C4",
+      "kind": "transfer",
+      "from_stage": "TRAY",
+      "to_stage": "POT",
+      "quantity": 2,
+      "at": "2027-03-09T09:00Z",
+      "evidence_ref": "EV-E5"
+    }
+  ],
+  "snapshots": [
+    {
+      "snapshot_id": "P-C1-TRAY",
+      "cohort_id": "C1",
+      "stage_id": "TRAY",
+      "actual_count": 2,
+      "at": "2027-03-08T00:00Z",
+      "evidence_ref": "OBS-C1-TRAY"
+    },
+    {
+      "snapshot_id": "P-C1-POT",
+      "cohort_id": "C1",
+      "stage_id": "POT",
+      "actual_count": 7,
+      "at": "2027-03-08T00:00Z",
+      "evidence_ref": "OBS-C1-POT"
+    },
+    {
+      "snapshot_id": "P-C2-TRAY",
+      "cohort_id": "C2",
+      "stage_id": "TRAY",
+      "actual_count": 2,
+      "at": "2027-03-08T00:00Z",
+      "evidence_ref": "OBS-C2-TRAY"
+    },
+    {
+      "snapshot_id": "P-C2-POT",
+      "cohort_id": "C2",
+      "stage_id": "POT",
+      "actual_count": 3,
+      "at": "2027-03-08T00:00Z",
+      "evidence_ref": "OBS-C2-POT"
+    },
+    {
+      "snapshot_id": "P-C3-TRAY",
+      "cohort_id": "C3",
+      "stage_id": "TRAY",
+      "actual_count": 0,
+      "at": "2027-03-08T00:00Z",
+      "evidence_ref": "OBS-C3-TRAY"
+    },
+    {
+      "snapshot_id": "P-C3-POT",
+      "cohort_id": "C3",
+      "stage_id": "POT",
+      "actual_count": 3,
+      "at": "2027-03-08T00:00Z",
+      "evidence_ref": "OBS-C3-POT"
+    },
+    {
+      "snapshot_id": "P-C4-TRAY",
+      "cohort_id": "C4",
+      "stage_id": "TRAY",
+      "actual_count": 4,
+      "at": "2027-03-08T00:00Z",
+      "evidence_ref": "OBS-C4-TRAY"
+    }
+  ],
+  "review_scope": "cohort ledger only"
+}

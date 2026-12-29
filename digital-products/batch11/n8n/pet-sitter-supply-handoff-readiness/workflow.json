@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Pet-sitter supply handoff readiness review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0110000-0000-4000-8000-000000000041",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"needs\": [\n    {\n      \"carePeriodId\": \"CARE-A\",\n      \"itemKey\": \"BAGS\",\n      \"category\": \"bags\",\n      \"unit\": \"each\",\n      \"requiredQty\": 5,\n      \"periodStart\": \"2027-02-01T09:00Z\",\n      \"periodEnd\": \"2027-02-02T09:00Z\",\n      \"ownerRequirementRef\": \"REQ-BAGS\"\n    },\n    {\n      \"carePeriodId\": \"CARE-A\",\n      \"itemKey\": \"TOWEL\",\n      \"category\": \"towel\",\n      \"unit\": \"each\",\n      \"requiredQty\": 2,\n      \"periodStart\": \"2027-02-01T09:00Z\",\n      \"periodEnd\": \"2027-02-02T09:00Z\",\n      \"ownerRequirementRef\": \"REQ-TOWEL\"\n    },\n    {\n      \"carePeriodId\": \"CARE-A\",\n      \"itemKey\": \"SCOOP\",\n      \"category\": \"litter_scoop\",\n      \"unit\": \"each\",\n      \"requiredQty\": 1,\n      \"periodStart\": \"2027-02-01T09:00Z\",\n      \"periodEnd\": \"2027-02-02T09:00Z\",\n      \"ownerRequirementRef\": \"REQ-SCOOP\"\n    },\n    {\n      \"carePeriodId\": \"CARE-A\",\n      \"itemKey\": \"BOWL\",\n      \"category\": \"washable_bowl\",\n      \"unit\": \"each\",\n      \"requiredQty\": 1,\n      \"periodStart\": \"2027-02-01T09:00Z\",\n      \"periodEnd\": \"2027-02-02T09:00Z\",\n      \"ownerRequirementRef\": \"REQ-BOWL\"\n    },\n    {\n      \"carePeriodId\": \"CARE-A\",\n      \"itemKey\": \"CLOTH\",\n      \"category\": \"nonmedical_cleaning_cloth\",\n      \"unit\": \"each\",\n      \"requiredQty\": 1,\n      \"periodStart\": \"2027-02-01T09:00Z\",\n      \"periodEnd\": \"2027-02-02T09:00Z\",\n      \"ownerRequirementRef\": \"REQ-CLOTH\"\n    }\n  ],\n  \"stored\": [\n    {\n      \"recordId\": \"S1\",\n      \"carePeriodId\": \"CARE-A\",\n      \"itemKey\": \"BAGS\",\n      \"unit\": \"each\",\n      \"availableQty\": 5,\n      \"storageAlias\": \"BIN-S1\",\n      \"status\": \"confirmed\",\n      \"confirmedAt\": \"2027-01-31T09:00Z\",\n      \"availableThrough\": \"2027-02-02T09:00Z\",\n      \"evidenceRef\": \"REF-S1\"\n    },\n    {\n      \"recordId\": \"S2\",\n      \"carePeriodId\": \"CARE-A\",\n      \"itemKey\": \"TOWEL\",\n      \"unit\": \"each\",\n      \"availableQty\": 1,\n      \"storageAlias\": \"BIN-S2\",\n      \"status\": \"confirmed\",\n      \"confirmedAt\": \"2027-01-31T09:00Z\",\n      \"availableThrough\": \"2027-02-02T09:00Z\",\n      \"evidenceRef\": \"REF-S2\"\n    },\n    {\n      \"recordId\": \"S3\",\n      \"carePeriodId\": \"CARE-A\",\n      \"itemKey\": \"BOWL\",\n      \"unit\": \"pack\",\n      \"availableQty\": 1,\n      \"storageAlias\": \"BIN-S3\",\n      \"status\": \"confirmed\",\n      \"confirmedAt\": \"2027-01-31T09:00Z\",\n      \"availableThrough\": \"2027-02-02T09:00Z\",\n      \"evidenceRef\": \"REF-S3\"\n    },\n    {\n      \"recordId\": \"S4\",\n      \"carePeriodId\": \"CARE-A\",\n      \"itemKey\": \"CLOTH\",\n      \"unit\": \"each\",\n      \"availableQty\": 1,\n      \"storageAlias\": \"BIN-S4\",\n      \"status\": \"confirmed\",\n      \"confirmedAt\": \"2027-01-31T09:00Z\",\n      \"availableThrough\": \"2027-02-01T09:00Z\",\n      \"evidenceRef\": \"REF-S4\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0110000-0000-4000-8000-000000000042",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst needs=list('needs'),stored=list('stored');\nconst item=r=>id(r.carePeriodId)&&id(r.itemKey)?key(r.carePeriodId,r.itemKey):null;\nconst nm=group(needs,item),sm=group(stored,item),ri=group(stored,r=>id(r.recordId)?r.recordId:null),refs=group(stored,r=>id(r.evidenceRef)?r.evidenceRef:null),unknown=unlinked([['needs',needs,item],['stored',stored,item]]);\nconst allowed=['bags','litter_scoop','washable_bowl','towel','nonmedical_cleaning_cloth'];\nconst results=[];\nfor(const k of new Set([...nm.keys(),...sm.keys()])){\n const [carePeriodId,itemKey]=JSON.parse(k),ns=nm.get(k)||[],ss=sm.get(k)||[],n=ns.length===1?ns[0].r:null,s=ss.length===1?ss[0].r:null,reasons=[];\n const start=n?stamp(n.periodStart):null,end=n?stamp(n.periodEnd):null;\n if(!n||!allowed.includes(n.category)||!id(n.unit)||!integer(n.requiredQty,1)||!id(n.ownerRequirementRef)||start===null||end===null||start>=end||end<=cutoff)reasons.push('invalid_duplicate_or_ended_requirement');\n if(ss.length>1)reasons.push('duplicate_storage_record');\n if(s&&(!id(s.recordId)||dup(ri,s.recordId)||!id(s.evidenceRef)||dup(refs,s.evidenceRef)||!id(s.storageAlias)||s.status!=='confirmed'||!integer(s.availableQty)||stamp(s.confirmedAt)===null||stamp(s.confirmedAt)>cutoff||stamp(s.availableThrough)===null||(end!==null&&stamp(s.availableThrough)<end)||!n||s.unit!==n.unit))reasons.push('invalid_expired_or_mismatched_handoff_evidence');\n let route='held',availableQty=null,shortageQty=null;\n if(!reasons.length){if(!s)route='missing_handoff_evidence';else {availableQty=s.availableQty;shortageQty=Math.max(0,n.requiredQty-availableQty);route=shortageQty?'recorded_shortage':'recorded_quantity_ready';}}\n results.push({carePeriodId,itemKey,required:n&&integer(n.requiredQty,1)?n.requiredQty:null,availableQty,shortageQty,route,reasons});\n}\nreturn out({cutoff:utc(cutoff),results,unknown,totals:tally(results),reviewRequired:unknown.length>0||results.some(r=>r.route!=='recorded_quantity_ready'),careSafetyCertified:false,purchasesMade:0});\n"
+      },
+      "id": "b0110000-0000-4000-8000-000000000043",
+      "name": "Review Pet-sitter supply handoff readiness review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Pet-sitter supply handoff readiness review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0111000-0000-4000-8000-000000000004",
+  "tags": []
+}

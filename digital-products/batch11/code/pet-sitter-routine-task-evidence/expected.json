@@ -1,0 +1,68 @@
+{
+  "cutoff": "2027-01-03T12:00:00.000Z",
+  "rows": [
+    {
+      "taskId": "A",
+      "petId": "P1",
+      "windowId": "W1",
+      "dueAtCutoff": true,
+      "status": "completion-recorded",
+      "reasons": []
+    },
+    {
+      "taskId": "B",
+      "petId": "P1",
+      "windowId": "W1",
+      "dueAtCutoff": true,
+      "status": "hold",
+      "reasons": [
+        "record-outside-window-or-cutoff"
+      ]
+    },
+    {
+      "taskId": "C",
+      "petId": "P1",
+      "windowId": "W1",
+      "dueAtCutoff": true,
+      "status": "hold",
+      "reasons": [
+        "pet-or-window-mismatch"
+      ]
+    },
+    {
+      "taskId": "D",
+      "petId": "P1",
+      "windowId": "W1",
+      "dueAtCutoff": true,
+      "status": "hold",
+      "reasons": [
+        "completion-not-evidenced"
+      ]
+    },
+    {
+      "taskId": "E",
+      "petId": "P1",
+      "windowId": "W2",
+      "dueAtCutoff": false,
+      "status": "not-yet-due",
+      "reasons": []
+    },
+    {
+      "taskId": "F",
+      "petId": "P1",
+      "windowId": "W1",
+      "dueAtCutoff": true,
+      "status": "hold",
+      "reasons": [
+        "missing-task-record"
+      ]
+    }
+  ],
+  "dueTaskCount": 5,
+  "dueCompletionRecorded": 1,
+  "dueEvidencePercent": 20,
+  "unmatchedRecordIds": [
+    "R5"
+  ],
+  "notice": "Owner-defined nonmedical routine records only. No animal health, feeding, medication, training or care recommendations."
+}

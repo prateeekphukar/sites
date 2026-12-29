@@ -1,0 +1,106 @@
+{
+  "review": {
+    "workshop": "WS1",
+    "cutoff": "2027-05-01T10:00Z",
+    "plans_complete": true,
+    "availability_complete": true
+  },
+  "plans": [
+    {
+      "plan_id": "P1",
+      "workshop": "WS1",
+      "status": "confirmed",
+      "participants": 4,
+      "project": "CARDS",
+      "bom_version": "V1",
+      "evidence_ref": "P-1"
+    },
+    {
+      "plan_id": "P2",
+      "workshop": "WS1",
+      "status": "confirmed",
+      "participants": 3,
+      "project": "BOOKMARKS",
+      "bom_version": "V2",
+      "evidence_ref": "P-2"
+    },
+    {
+      "plan_id": "P3",
+      "workshop": "WS1",
+      "status": "tentative",
+      "participants": 2,
+      "project": "CARDS",
+      "bom_version": "V1",
+      "evidence_ref": "P-3"
+    }
+  ],
+  "bom": [
+    {
+      "project": "CARDS",
+      "version": "V1",
+      "component": "CARDSTOCK",
+      "unit": "sheet",
+      "per_kit": 2,
+      "evidence_ref": "B-CARDS-CARDSTOCK"
+    },
+    {
+      "project": "CARDS",
+      "version": "V1",
+      "component": "STICKER",
+      "unit": "piece",
+      "per_kit": 3,
+      "evidence_ref": "B-CARDS-STICKER"
+    },
+    {
+      "project": "BOOKMARKS",
+      "version": "V2",
+      "component": "CARDSTOCK",
+      "unit": "sheet",
+      "per_kit": 1,
+      "evidence_ref": "B-BOOKMARKS-CARDSTOCK"
+    },
+    {
+      "project": "BOOKMARKS",
+      "version": "V2",
+      "component": "PAPERBAND",
+      "unit": "strip",
+      "per_kit": 2,
+      "evidence_ref": "B-BOOKMARKS-PAPERBAND"
+    }
+  ],
+  "spares": [
+    {
+      "component": "CARDSTOCK",
+      "unit": "sheet",
+      "quantity": 2,
+      "evidence_ref": "S1"
+    }
+  ],
+  "availability": [
+    {
+      "component": "CARDSTOCK",
+      "unit": "sheet",
+      "stock": 16,
+      "reserved": 2,
+      "recorded_at": "2027-05-01T09:00Z",
+      "evidence_ref": "AV-CARDSTOCK"
+    },
+    {
+      "component": "STICKER",
+      "unit": "piece",
+      "stock": 11,
+      "reserved": 1,
+      "recorded_at": "2027-05-01T09:00Z",
+      "evidence_ref": "AV-STICKER"
+    },
+    {
+      "component": "PAPERBAND",
+      "unit": "pack",
+      "stock": 10,
+      "reserved": 0,
+      "recorded_at": "2027-05-01T09:00Z",
+      "evidence_ref": "AV-PAPERBAND"
+    }
+  ],
+  "review_scope": "paper-craft consumable record comparison"
+}

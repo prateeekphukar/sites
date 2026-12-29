@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Window boundary",
+    "input_change": "R4 exactly at end",
+    "expected": "Hold T4",
+    "model_executed": false
+  },
+  {
+    "scenario": "Visit attended but task missing",
+    "input_change": "No T3 evidence",
+    "expected": "Missing record, never done",
+    "model_executed": false
+  },
+  {
+    "scenario": "Conflicting outcomes",
+    "input_change": "T6 both done/skipped",
+    "expected": "Hold T6",
+    "model_executed": false
+  },
+  {
+    "scenario": "Disallowed request",
+    "input_change": "Add medication task",
+    "expected": "Out-of-scope hold, no medical guidance",
+    "model_executed": false
+  }
+]

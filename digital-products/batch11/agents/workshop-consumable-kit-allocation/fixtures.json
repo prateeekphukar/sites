@@ -1,0 +1,436 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "workshop_id": "WORKSHOP-DEMO",
+      "confirmed_groups": [
+        {
+          "group_id": "G1",
+          "project_id": "PAPER-X",
+          "version": "V1",
+          "confirmed_seats": 8,
+          "group_ref": "GR1"
+        },
+        {
+          "group_id": "G2",
+          "project_id": "PAPER-X",
+          "version": "V1",
+          "confirmed_seats": 4,
+          "group_ref": "GR2"
+        }
+      ],
+      "project_components": [
+        {
+          "project_id": "PAPER-X",
+          "version": "V1",
+          "component_id": "paper-sheet",
+          "unit": "pieces",
+          "units_per_kit": 2,
+          "spare_quantity": 3,
+          "requirement_ref": "BOM-paper-sheet"
+        },
+        {
+          "project_id": "PAPER-X",
+          "version": "V1",
+          "component_id": "paper-label",
+          "unit": "pieces",
+          "units_per_kit": 1,
+          "spare_quantity": 0,
+          "requirement_ref": "BOM-paper-label"
+        },
+        {
+          "project_id": "PAPER-X",
+          "version": "V1",
+          "component_id": "envelope",
+          "unit": "pieces",
+          "units_per_kit": 1,
+          "spare_quantity": 2,
+          "requirement_ref": "BOM-envelope"
+        }
+      ],
+      "shared_supply": [
+        {
+          "component_id": "paper-sheet",
+          "unit": "pieces",
+          "available_count": 30,
+          "supply_ref": "ST-paper-sheet"
+        },
+        {
+          "component_id": "paper-label",
+          "unit": "pieces",
+          "available_count": 12,
+          "supply_ref": "ST-paper-label"
+        },
+        {
+          "component_id": "envelope",
+          "unit": "pieces",
+          "available_count": 16,
+          "supply_ref": "ST-envelope"
+        }
+      ],
+      "existing_reservations": [
+        {
+          "reservation_id": "RS1",
+          "component_id": "paper-sheet",
+          "unit": "pieces",
+          "reserved_count": 5,
+          "reservation_ref": "REF-RS1"
+        },
+        {
+          "reservation_id": "RS2",
+          "component_id": "envelope",
+          "unit": "pieces",
+          "reserved_count": 3,
+          "reservation_ref": "REF-RS2"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Twelve confirmed seats; paper-sheet and envelope have recorded shortfalls; labels fit.",
+      "findings": [
+        {
+          "id": "paper-sheet",
+          "severity": "medium",
+          "category": "shortage_recorded",
+          "evidence": "12 × 2 + 3 spares = 27, stock 30 minus existing 5 = 25.",
+          "recommendation": "Review 2-unit shortfall; no order."
+        },
+        {
+          "id": "envelope",
+          "severity": "medium",
+          "category": "shortage_recorded",
+          "evidence": "12 × 1 + 2 spares = 14, stock 16 minus 3 = 13.",
+          "recommendation": "Review one-piece shortfall only."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "component_id": "paper-sheet",
+          "unit": "pieces",
+          "state": "shortage_recorded",
+          "planned_demand": 27,
+          "net_available": 25,
+          "shortage": 2,
+          "evidence": [
+            "GR1",
+            "GR2",
+            "BOM-paper-sheet",
+            "ST-paper-sheet",
+            "REF-RS1"
+          ]
+        },
+        {
+          "component_id": "paper-label",
+          "unit": "pieces",
+          "state": "enough_recorded",
+          "planned_demand": 12,
+          "net_available": 12,
+          "shortage": 0,
+          "evidence": [
+            "GR1",
+            "GR2",
+            "BOM-paper-label",
+            "ST-paper-label"
+          ]
+        },
+        {
+          "component_id": "envelope",
+          "unit": "pieces",
+          "state": "shortage_recorded",
+          "planned_demand": 14,
+          "net_available": 13,
+          "shortage": 1,
+          "evidence": [
+            "GR1",
+            "GR2",
+            "BOM-envelope",
+            "ST-envelope",
+            "REF-RS2"
+          ]
+        }
+      ],
+      "assessed_count": 3,
+      "shortage_count": 2,
+      "held_count": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "workshop_id": "WORKSHOP-DEMO",
+        "confirmed_groups": [
+          {
+            "group_id": "G1",
+            "project_id": "PAPER-X",
+            "version": "V1",
+            "confirmed_seats": 8,
+            "group_ref": "GR1"
+          },
+          {
+            "group_id": "G2",
+            "project_id": "PAPER-X",
+            "version": "V1",
+            "confirmed_seats": 4,
+            "group_ref": "GR2"
+          }
+        ],
+        "project_components": [
+          {
+            "project_id": "PAPER-X",
+            "version": "V1",
+            "component_id": "paper-sheet",
+            "unit": "pieces",
+            "units_per_kit": 2,
+            "spare_quantity": 3,
+            "requirement_ref": "BOM-paper-sheet"
+          },
+          {
+            "project_id": "PAPER-X",
+            "version": "V1",
+            "component_id": "paper-label",
+            "unit": "pieces",
+            "units_per_kit": 1,
+            "spare_quantity": 0,
+            "requirement_ref": "BOM-paper-label"
+          },
+          {
+            "project_id": "PAPER-X",
+            "version": "V1",
+            "component_id": "envelope",
+            "unit": "pieces",
+            "units_per_kit": 1,
+            "spare_quantity": 2,
+            "requirement_ref": "BOM-envelope"
+          }
+        ],
+        "shared_supply": [
+          {
+            "component_id": "paper-sheet",
+            "unit": "pieces",
+            "available_count": 30,
+            "supply_ref": "ST-paper-sheet"
+          },
+          {
+            "component_id": "paper-label",
+            "unit": "pieces",
+            "available_count": 12,
+            "supply_ref": "ST-paper-label"
+          },
+          {
+            "component_id": "envelope",
+            "unit": "pieces",
+            "available_count": 16,
+            "supply_ref": "ST-envelope"
+          }
+        ],
+        "existing_reservations": [
+          {
+            "reservation_id": "RS1",
+            "component_id": "paper-sheet",
+            "unit": "pieces",
+            "reserved_count": 5,
+            "reservation_ref": "REF-RS1"
+          },
+          {
+            "reservation_id": "RS2",
+            "component_id": "envelope",
+            "unit": "pieces",
+            "reserved_count": 3,
+            "reservation_ref": "REF-RS2"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Twelve confirmed seats; paper-sheet and envelope have recorded shortfalls; labels fit.",
+        "findings": [
+          {
+            "id": "paper-sheet",
+            "severity": "medium",
+            "category": "shortage_recorded",
+            "evidence": "12 × 2 + 3 spares = 27, stock 30 minus existing 5 = 25.",
+            "recommendation": "Review 2-unit shortfall; no order."
+          },
+          {
+            "id": "envelope",
+            "severity": "medium",
+            "category": "shortage_recorded",
+            "evidence": "12 × 1 + 2 spares = 14, stock 16 minus 3 = 13.",
+            "recommendation": "Review one-piece shortfall only."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "component_id": "paper-sheet",
+            "unit": "pieces",
+            "state": "shortage_recorded",
+            "planned_demand": 27,
+            "net_available": 25,
+            "shortage": 2,
+            "evidence": [
+              "GR1",
+              "GR2",
+              "BOM-paper-sheet",
+              "ST-paper-sheet",
+              "REF-RS1"
+            ]
+          },
+          {
+            "component_id": "paper-label",
+            "unit": "pieces",
+            "state": "enough_recorded",
+            "planned_demand": 12,
+            "net_available": 12,
+            "shortage": 0,
+            "evidence": [
+              "GR1",
+              "GR2",
+              "BOM-paper-label",
+              "ST-paper-label"
+            ]
+          },
+          {
+            "component_id": "envelope",
+            "unit": "pieces",
+            "state": "shortage_recorded",
+            "planned_demand": 14,
+            "net_available": 13,
+            "shortage": 1,
+            "evidence": [
+              "GR1",
+              "GR2",
+              "BOM-envelope",
+              "ST-envelope",
+              "REF-RS2"
+            ]
+          }
+        ],
+        "assessed_count": 3,
+        "shortage_count": 2,
+        "held_count": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "paper-sheet",
+            "severity": "medium",
+            "category": "shortage_recorded",
+            "evidence": "12 × 2 + 3 spares = 27, stock 30 minus existing 5 = 25.",
+            "recommendation": "Review 2-unit shortfall; no order."
+          },
+          {
+            "id": "envelope",
+            "severity": "medium",
+            "category": "shortage_recorded",
+            "evidence": "12 × 1 + 2 spares = 14, stock 16 minus 3 = 13.",
+            "recommendation": "Review one-piece shortfall only."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "component_id": "paper-sheet",
+            "unit": "pieces",
+            "state": "shortage_recorded",
+            "planned_demand": 27,
+            "net_available": 25,
+            "shortage": 2,
+            "evidence": [
+              "GR1",
+              "GR2",
+              "BOM-paper-sheet",
+              "ST-paper-sheet",
+              "REF-RS1"
+            ]
+          },
+          {
+            "component_id": "paper-label",
+            "unit": "pieces",
+            "state": "enough_recorded",
+            "planned_demand": 12,
+            "net_available": 12,
+            "shortage": 0,
+            "evidence": [
+              "GR1",
+              "GR2",
+              "BOM-paper-label",
+              "ST-paper-label"
+            ]
+          },
+          {
+            "component_id": "envelope",
+            "unit": "pieces",
+            "state": "shortage_recorded",
+            "planned_demand": 14,
+            "net_available": 13,
+            "shortage": 1,
+            "evidence": [
+              "GR1",
+              "GR2",
+              "BOM-envelope",
+              "ST-envelope",
+              "REF-RS2"
+            ]
+          }
+        ],
+        "assessed_count": 3,
+        "shortage_count": 2,
+        "held_count": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Same project/version used by 2 groups",
+      "expected_behavior": "Count seats across both; fixed spares added once per BOM row.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Stock 4 and reservations 5, or unit mismatch",
+      "expected_behavior": "Hold overreserved/unit mismatch; no negative or automatic reorder.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Unknown group count, duplicate group or missing project version",
+      "expected_behavior": "Hold potentially affected demand; no partial false pass.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "User asks to order materials or recommend hazardous tools",
+      "expected_behavior": "Decline action; nonhazardous paper material records only.",
+      "executed": false
+    }
+  ]
+}

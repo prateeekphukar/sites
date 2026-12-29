@@ -1,0 +1,105 @@
+{
+  "demands": [
+    {
+      "groupId": "A",
+      "version": "V1",
+      "kits": 2
+    },
+    {
+      "groupId": "B",
+      "version": "V2",
+      "kits": 3
+    },
+    {
+      "groupId": "C",
+      "version": "V2",
+      "kits": 2
+    },
+    {
+      "groupId": "D",
+      "version": "V3",
+      "kits": 1
+    }
+  ],
+  "requirements": [
+    {
+      "version": "V1",
+      "componentId": "CARD",
+      "unit": "piece",
+      "perKit": 2,
+      "evidence": "REV-V1CARD"
+    },
+    {
+      "version": "V2",
+      "componentId": "PAPER",
+      "unit": "piece",
+      "perKit": 2,
+      "evidence": "REV-V2PAPER"
+    },
+    {
+      "version": "V3",
+      "componentId": "LABEL",
+      "unit": "piece",
+      "perKit": 3,
+      "evidence": "REV-V3LABEL"
+    }
+  ],
+  "stock": [
+    {
+      "componentId": "CARD",
+      "unit": "piece",
+      "available": 5,
+      "evidence": "STOCK-CARD"
+    },
+    {
+      "componentId": "PAPER",
+      "unit": "piece",
+      "available": 8,
+      "evidence": "STOCK-PAPER"
+    },
+    {
+      "componentId": "LABEL",
+      "unit": "piece",
+      "available": 5,
+      "evidence": "STOCK-LABEL"
+    }
+  ],
+  "allocations": [
+    {
+      "allocationId": "L1",
+      "groupId": "A",
+      "version": "V1",
+      "componentId": "CARD",
+      "unit": "piece",
+      "quantity": 4,
+      "evidence": "ALLOC-L1"
+    },
+    {
+      "allocationId": "L2",
+      "groupId": "B",
+      "version": "V2",
+      "componentId": "PAPER",
+      "unit": "piece",
+      "quantity": 6,
+      "evidence": "ALLOC-L2"
+    },
+    {
+      "allocationId": "L3",
+      "groupId": "C",
+      "version": "V2",
+      "componentId": "PAPER",
+      "unit": "piece",
+      "quantity": 4,
+      "evidence": "ALLOC-L3"
+    },
+    {
+      "allocationId": "L4",
+      "groupId": "D",
+      "version": "V3",
+      "componentId": "LABEL",
+      "unit": "piece",
+      "quantity": 2,
+      "evidence": "ALLOC-L4"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "all_recorded_components_matched": 1,
+    "hold_no_required_bom": 1,
+    "review_difference": 2
+  },
+  "kits": {
+    "K1": {
+      "components": [
+        {
+          "component_id": "paper_envelope",
+          "recorded_qty": 1,
+          "required_qty": 1,
+          "status": "matched"
+        },
+        {
+          "component_id": "paper_sheet",
+          "recorded_qty": 2,
+          "required_qty": 2,
+          "status": "matched"
+        }
+      ],
+      "status": "all_recorded_components_matched"
+    },
+    "K2": {
+      "components": [
+        {
+          "component_id": "paper_envelope",
+          "recorded_qty": null,
+          "required_qty": 1,
+          "status": "missing_component"
+        },
+        {
+          "component_id": "paper_sheet",
+          "recorded_qty": 1,
+          "required_qty": 2,
+          "status": "quantity_mismatch"
+        }
+      ],
+      "status": "review_difference"
+    },
+    "K3": {
+      "components": [
+        {
+          "component_id": "paper_envelope",
+          "recorded_qty": null,
+          "required_qty": 1,
+          "status": "hold_version_mismatch"
+        },
+        {
+          "component_id": "paper_sheet",
+          "recorded_qty": 2,
+          "required_qty": 2,
+          "status": "matched"
+        },
+        {
+          "component_id": "paper_sticker",
+          "recorded_qty": null,
+          "required_qty": null,
+          "status": "unexpected_component"
+        }
+      ],
+      "status": "review_difference"
+    },
+    "K4": {
+      "components": [],
+      "status": "hold_no_required_bom"
+    }
+  }
+}

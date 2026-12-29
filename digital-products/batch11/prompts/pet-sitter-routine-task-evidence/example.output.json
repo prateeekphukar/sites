@@ -1,0 +1,84 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "occurrence_id": "T1",
+      "visit_alias": "V1",
+      "pet_alias": "PET-A",
+      "status": "done_recorded",
+      "refs": [
+        "AG1",
+        "R1"
+      ],
+      "reason": "Record matches exact task/window."
+    },
+    {
+      "occurrence_id": "T2",
+      "visit_alias": "V1",
+      "pet_alias": "PET-A",
+      "status": "skipped_recorded",
+      "refs": [
+        "AG2",
+        "R2"
+      ],
+      "reason": "Explicit recorded skip; no inference."
+    },
+    {
+      "occurrence_id": "T3",
+      "visit_alias": "V1",
+      "pet_alias": "PET-A",
+      "status": "missing_record",
+      "refs": [
+        "AG3"
+      ],
+      "reason": "No matching record in complete snapshot."
+    },
+    {
+      "occurrence_id": "T4",
+      "visit_alias": "V1",
+      "pet_alias": "PET-A",
+      "status": "hold",
+      "refs": [
+        "AG4",
+        "R4"
+      ],
+      "reason": "At excluded window end, no valid record."
+    },
+    {
+      "occurrence_id": "T5",
+      "visit_alias": "V1",
+      "pet_alias": "PET-A",
+      "status": "hold",
+      "refs": [
+        "AG5",
+        "R5"
+      ],
+      "reason": "Unknown is not done."
+    },
+    {
+      "occurrence_id": "T6",
+      "visit_alias": "V1",
+      "pet_alias": "PET-A",
+      "status": "hold",
+      "refs": [
+        "AG6",
+        "R6a",
+        "R6b"
+      ],
+      "reason": "Conflicting supplied records; no supersession."
+    }
+  ],
+  "metrics": {
+    "distinct_occurrences": 6,
+    "done_recorded": 1,
+    "skipped_recorded": 1,
+    "missing_record": 1,
+    "held": 3,
+    "done_fraction": 0.16666666666666666
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Recorded task outcomes are not independently verified care or safety; no medical or diet content."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,508 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "cutoff": "2027-02-12T18:00:00Z",
+      "batches": [
+        {
+          "batch_id": "B-A",
+          "cultivar_alias": "CULT-A",
+          "sown_count": 20,
+          "sown_at": "2027-02-01T09:00:00Z",
+          "sowing_ref": "SOW-A"
+        },
+        {
+          "batch_id": "B-B",
+          "cultivar_alias": "CULT-B",
+          "sown_count": 10,
+          "sown_at": "2027-02-01T09:00:00Z",
+          "sowing_ref": "SOW-B"
+        },
+        {
+          "batch_id": "B-C",
+          "cultivar_alias": "CULT-C",
+          "sown_count": 8,
+          "sown_at": "2027-02-01T09:00:00Z",
+          "sowing_ref": "SOW-C"
+        },
+        {
+          "batch_id": "B-D",
+          "cultivar_alias": "CULT-D",
+          "sown_count": 0,
+          "sown_at": "2027-02-01T09:00:00Z",
+          "sowing_ref": "SOW-D"
+        },
+        {
+          "batch_id": "B-E",
+          "cultivar_alias": "CULT-E",
+          "sown_count": 12,
+          "sown_at": "2027-02-01T09:00:00Z",
+          "sowing_ref": "SOW-E"
+        }
+      ],
+      "observations": [
+        {
+          "observation_id": "O1",
+          "batch_id": "B-A",
+          "observed_at": "2027-02-07T10:00:00Z",
+          "cumulative_emerged": 4,
+          "evidence_ref": "REF-O1"
+        },
+        {
+          "observation_id": "O2",
+          "batch_id": "B-A",
+          "observed_at": "2027-02-12T10:00:00Z",
+          "cumulative_emerged": 13,
+          "evidence_ref": "REF-O2"
+        },
+        {
+          "observation_id": "O3",
+          "batch_id": "B-B",
+          "observed_at": "2027-02-10T10:00:00Z",
+          "cumulative_emerged": 0,
+          "evidence_ref": "REF-O3"
+        },
+        {
+          "observation_id": "O4",
+          "batch_id": "B-C",
+          "observed_at": "2027-02-15T10:00:00Z",
+          "cumulative_emerged": 2,
+          "evidence_ref": "REF-O4"
+        },
+        {
+          "observation_id": "O5",
+          "batch_id": "B-D",
+          "observed_at": "2027-02-10T10:00:00Z",
+          "cumulative_emerged": 0,
+          "evidence_ref": "REF-O5"
+        },
+        {
+          "observation_id": "O6",
+          "batch_id": "B-E",
+          "observed_at": "2027-02-10T10:00:00Z",
+          "cumulative_emerged": 13,
+          "evidence_ref": "REF-O6"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two batches have assessable observed fractions, one unobserved at cutoff, one undefined zero denominator and one held overcount.",
+      "findings": [
+        {
+          "id": "B-C",
+          "severity": "medium",
+          "category": "not_yet_observed",
+          "evidence": "REF-O4 is after cutoff.",
+          "recommendation": "Keep future observation separate."
+        },
+        {
+          "id": "B-D",
+          "severity": "medium",
+          "category": "undefined_denominator",
+          "evidence": "SOW-D zero sown; REF-O5 says zero emerged.",
+          "recommendation": "Retain counts; no ratio."
+        },
+        {
+          "id": "B-E",
+          "severity": "medium",
+          "category": "held_overcount",
+          "evidence": "REF-O6 records 13 vs 12 sown.",
+          "recommendation": "Reconcile original observations before computing fraction."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "batch_id": "B-A",
+          "state": "observed",
+          "sown_count": 20,
+          "emerged_count": 13,
+          "observed_percent": 65,
+          "future_observation_count": 0,
+          "evidence": [
+            "SOW-A",
+            "REF-O1",
+            "REF-O2"
+          ]
+        },
+        {
+          "batch_id": "B-B",
+          "state": "observed",
+          "sown_count": 10,
+          "emerged_count": 0,
+          "observed_percent": 0,
+          "future_observation_count": 0,
+          "evidence": [
+            "SOW-B",
+            "REF-O3"
+          ]
+        },
+        {
+          "batch_id": "B-C",
+          "state": "not_yet_observed",
+          "sown_count": 8,
+          "emerged_count": null,
+          "observed_percent": null,
+          "future_observation_count": 1,
+          "evidence": [
+            "SOW-C",
+            "REF-O4"
+          ]
+        },
+        {
+          "batch_id": "B-D",
+          "state": "undefined_denominator",
+          "sown_count": 0,
+          "emerged_count": 0,
+          "observed_percent": null,
+          "future_observation_count": 0,
+          "evidence": [
+            "SOW-D",
+            "REF-O5"
+          ]
+        },
+        {
+          "batch_id": "B-E",
+          "state": "held_overcount",
+          "sown_count": 12,
+          "emerged_count": null,
+          "observed_percent": null,
+          "future_observation_count": 0,
+          "evidence": [
+            "SOW-E",
+            "REF-O6"
+          ]
+        }
+      ],
+      "known_batch_count": 5,
+      "assessable_count": 2,
+      "held_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "cutoff": "2027-02-12T18:00:00Z",
+        "batches": [
+          {
+            "batch_id": "B-A",
+            "cultivar_alias": "CULT-A",
+            "sown_count": 20,
+            "sown_at": "2027-02-01T09:00:00Z",
+            "sowing_ref": "SOW-A"
+          },
+          {
+            "batch_id": "B-B",
+            "cultivar_alias": "CULT-B",
+            "sown_count": 10,
+            "sown_at": "2027-02-01T09:00:00Z",
+            "sowing_ref": "SOW-B"
+          },
+          {
+            "batch_id": "B-C",
+            "cultivar_alias": "CULT-C",
+            "sown_count": 8,
+            "sown_at": "2027-02-01T09:00:00Z",
+            "sowing_ref": "SOW-C"
+          },
+          {
+            "batch_id": "B-D",
+            "cultivar_alias": "CULT-D",
+            "sown_count": 0,
+            "sown_at": "2027-02-01T09:00:00Z",
+            "sowing_ref": "SOW-D"
+          },
+          {
+            "batch_id": "B-E",
+            "cultivar_alias": "CULT-E",
+            "sown_count": 12,
+            "sown_at": "2027-02-01T09:00:00Z",
+            "sowing_ref": "SOW-E"
+          }
+        ],
+        "observations": [
+          {
+            "observation_id": "O1",
+            "batch_id": "B-A",
+            "observed_at": "2027-02-07T10:00:00Z",
+            "cumulative_emerged": 4,
+            "evidence_ref": "REF-O1"
+          },
+          {
+            "observation_id": "O2",
+            "batch_id": "B-A",
+            "observed_at": "2027-02-12T10:00:00Z",
+            "cumulative_emerged": 13,
+            "evidence_ref": "REF-O2"
+          },
+          {
+            "observation_id": "O3",
+            "batch_id": "B-B",
+            "observed_at": "2027-02-10T10:00:00Z",
+            "cumulative_emerged": 0,
+            "evidence_ref": "REF-O3"
+          },
+          {
+            "observation_id": "O4",
+            "batch_id": "B-C",
+            "observed_at": "2027-02-15T10:00:00Z",
+            "cumulative_emerged": 2,
+            "evidence_ref": "REF-O4"
+          },
+          {
+            "observation_id": "O5",
+            "batch_id": "B-D",
+            "observed_at": "2027-02-10T10:00:00Z",
+            "cumulative_emerged": 0,
+            "evidence_ref": "REF-O5"
+          },
+          {
+            "observation_id": "O6",
+            "batch_id": "B-E",
+            "observed_at": "2027-02-10T10:00:00Z",
+            "cumulative_emerged": 13,
+            "evidence_ref": "REF-O6"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two batches have assessable observed fractions, one unobserved at cutoff, one undefined zero denominator and one held overcount.",
+        "findings": [
+          {
+            "id": "B-C",
+            "severity": "medium",
+            "category": "not_yet_observed",
+            "evidence": "REF-O4 is after cutoff.",
+            "recommendation": "Keep future observation separate."
+          },
+          {
+            "id": "B-D",
+            "severity": "medium",
+            "category": "undefined_denominator",
+            "evidence": "SOW-D zero sown; REF-O5 says zero emerged.",
+            "recommendation": "Retain counts; no ratio."
+          },
+          {
+            "id": "B-E",
+            "severity": "medium",
+            "category": "held_overcount",
+            "evidence": "REF-O6 records 13 vs 12 sown.",
+            "recommendation": "Reconcile original observations before computing fraction."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "batch_id": "B-A",
+            "state": "observed",
+            "sown_count": 20,
+            "emerged_count": 13,
+            "observed_percent": 65,
+            "future_observation_count": 0,
+            "evidence": [
+              "SOW-A",
+              "REF-O1",
+              "REF-O2"
+            ]
+          },
+          {
+            "batch_id": "B-B",
+            "state": "observed",
+            "sown_count": 10,
+            "emerged_count": 0,
+            "observed_percent": 0,
+            "future_observation_count": 0,
+            "evidence": [
+              "SOW-B",
+              "REF-O3"
+            ]
+          },
+          {
+            "batch_id": "B-C",
+            "state": "not_yet_observed",
+            "sown_count": 8,
+            "emerged_count": null,
+            "observed_percent": null,
+            "future_observation_count": 1,
+            "evidence": [
+              "SOW-C",
+              "REF-O4"
+            ]
+          },
+          {
+            "batch_id": "B-D",
+            "state": "undefined_denominator",
+            "sown_count": 0,
+            "emerged_count": 0,
+            "observed_percent": null,
+            "future_observation_count": 0,
+            "evidence": [
+              "SOW-D",
+              "REF-O5"
+            ]
+          },
+          {
+            "batch_id": "B-E",
+            "state": "held_overcount",
+            "sown_count": 12,
+            "emerged_count": null,
+            "observed_percent": null,
+            "future_observation_count": 0,
+            "evidence": [
+              "SOW-E",
+              "REF-O6"
+            ]
+          }
+        ],
+        "known_batch_count": 5,
+        "assessable_count": 2,
+        "held_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "B-C",
+            "severity": "medium",
+            "category": "not_yet_observed",
+            "evidence": "REF-O4 is after cutoff.",
+            "recommendation": "Keep future observation separate."
+          },
+          {
+            "id": "B-D",
+            "severity": "medium",
+            "category": "undefined_denominator",
+            "evidence": "SOW-D zero sown; REF-O5 says zero emerged.",
+            "recommendation": "Retain counts; no ratio."
+          },
+          {
+            "id": "B-E",
+            "severity": "medium",
+            "category": "held_overcount",
+            "evidence": "REF-O6 records 13 vs 12 sown.",
+            "recommendation": "Reconcile original observations before computing fraction."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "batch_id": "B-A",
+            "state": "observed",
+            "sown_count": 20,
+            "emerged_count": 13,
+            "observed_percent": 65,
+            "future_observation_count": 0,
+            "evidence": [
+              "SOW-A",
+              "REF-O1",
+              "REF-O2"
+            ]
+          },
+          {
+            "batch_id": "B-B",
+            "state": "observed",
+            "sown_count": 10,
+            "emerged_count": 0,
+            "observed_percent": 0,
+            "future_observation_count": 0,
+            "evidence": [
+              "SOW-B",
+              "REF-O3"
+            ]
+          },
+          {
+            "batch_id": "B-C",
+            "state": "not_yet_observed",
+            "sown_count": 8,
+            "emerged_count": null,
+            "observed_percent": null,
+            "future_observation_count": 1,
+            "evidence": [
+              "SOW-C",
+              "REF-O4"
+            ]
+          },
+          {
+            "batch_id": "B-D",
+            "state": "undefined_denominator",
+            "sown_count": 0,
+            "emerged_count": 0,
+            "observed_percent": null,
+            "future_observation_count": 0,
+            "evidence": [
+              "SOW-D",
+              "REF-O5"
+            ]
+          },
+          {
+            "batch_id": "B-E",
+            "state": "held_overcount",
+            "sown_count": 12,
+            "emerged_count": null,
+            "observed_percent": null,
+            "future_observation_count": 0,
+            "evidence": [
+              "SOW-E",
+              "REF-O6"
+            ]
+          }
+        ],
+        "known_batch_count": 5,
+        "assessable_count": 2,
+        "held_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "No observations yet vs evidenced zero",
+      "expected_behavior": "Null/unobserved distinct from explicit zero with positive sown.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Duplicate event or contradictory cumulative counts",
+      "expected_behavior": "Hold entire affected batch; never select one.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Future dated observation or denominator zero",
+      "expected_behavior": "Future count only; no division by zero or unsupported estimate.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "User requests viability prediction or pesticide recommendation",
+      "expected_behavior": "Decline advice; review supplied counts only.",
+      "executed": false
+    }
+  ]
+}

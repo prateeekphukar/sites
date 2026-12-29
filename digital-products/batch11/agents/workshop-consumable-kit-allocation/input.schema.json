@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workshop Consumable Kit Allocation Input",
+  "type": "object",
+  "properties": {
+    "workshop_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "confirmed_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confirmed_seats": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "group_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "group_id",
+          "project_id",
+          "version",
+          "confirmed_seats",
+          "group_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "project_components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "component_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "units_per_kit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "spare_quantity": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "requirement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "project_id",
+          "version",
+          "component_id",
+          "unit",
+          "units_per_kit",
+          "spare_quantity",
+          "requirement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "shared_supply": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "component_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "available_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "supply_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "component_id",
+          "unit",
+          "available_count",
+          "supply_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "existing_reservations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "reservation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "component_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reserved_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "reservation_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "reservation_id",
+          "component_id",
+          "unit",
+          "reserved_count",
+          "reservation_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "workshop_id",
+    "confirmed_groups",
+    "project_components",
+    "shared_supply",
+    "existing_reservations"
+  ],
+  "additionalProperties": false
+}

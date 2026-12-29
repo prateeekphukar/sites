@@ -1,0 +1,600 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "cutoff": "2027-03-12T18:00:00Z",
+      "cohorts": [
+        {
+          "cohort_id": "C-A",
+          "opening_stage": "tray",
+          "opening_count": 20,
+          "opening_at": "2027-03-01T09:00:00Z",
+          "opening_ref": "OPEN-A"
+        },
+        {
+          "cohort_id": "C-B",
+          "opening_stage": "tray",
+          "opening_count": 10,
+          "opening_at": "2027-03-01T09:00:00Z",
+          "opening_ref": "OPEN-B"
+        },
+        {
+          "cohort_id": "C-C",
+          "opening_stage": "tray",
+          "opening_count": 6,
+          "opening_at": "2027-03-01T09:00:00Z",
+          "opening_ref": "OPEN-C"
+        }
+      ],
+      "transfers": [
+        {
+          "event_id": "T1",
+          "cohort_id": "C-A",
+          "occurred_at": "2027-03-04T11:00:00Z",
+          "from_stage": "tray",
+          "to_stage": "pot",
+          "moved_count": 12,
+          "transfer_ref": "TR1"
+        },
+        {
+          "event_id": "T2",
+          "cohort_id": "C-B",
+          "occurred_at": "2027-03-04T11:00:00Z",
+          "from_stage": "tray",
+          "to_stage": "pot",
+          "moved_count": 10,
+          "transfer_ref": "TR2"
+        },
+        {
+          "event_id": "T3",
+          "cohort_id": "C-C",
+          "occurred_at": "2027-03-04T11:00:00Z",
+          "from_stage": "tray",
+          "to_stage": "pot",
+          "moved_count": 8,
+          "transfer_ref": "TR3"
+        }
+      ],
+      "loss_records": [
+        {
+          "loss_id": "L1",
+          "cohort_id": "C-A",
+          "stage": "tray",
+          "occurred_at": "2027-03-05T12:00:00Z",
+          "lost_count": 2,
+          "loss_ref": "LOSS1"
+        }
+      ],
+      "stage_snapshots": [
+        {
+          "cohort_id": "C-A",
+          "stage": "tray",
+          "observed_count": 6,
+          "snapshot_at": "2027-03-12T18:00:00Z",
+          "snapshot_ref": "SNAP-A-tray"
+        },
+        {
+          "cohort_id": "C-A",
+          "stage": "pot",
+          "observed_count": 12,
+          "snapshot_at": "2027-03-12T18:00:00Z",
+          "snapshot_ref": "SNAP-A-pot"
+        },
+        {
+          "cohort_id": "C-B",
+          "stage": "tray",
+          "observed_count": 0,
+          "snapshot_at": "2027-03-12T18:00:00Z",
+          "snapshot_ref": "SNAP-B-tray"
+        },
+        {
+          "cohort_id": "C-B",
+          "stage": "pot",
+          "observed_count": 9,
+          "snapshot_at": "2027-03-12T18:00:00Z",
+          "snapshot_ref": "SNAP-B-pot"
+        },
+        {
+          "cohort_id": "C-C",
+          "stage": "tray",
+          "observed_count": 0,
+          "snapshot_at": "2027-03-12T18:00:00Z",
+          "snapshot_ref": "SNAP-C-tray"
+        },
+        {
+          "cohort_id": "C-C",
+          "stage": "pot",
+          "observed_count": 6,
+          "snapshot_at": "2027-03-12T18:00:00Z",
+          "snapshot_ref": "SNAP-C-pot"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One cohort reconciled, one discrepancy and one held transfer overdraw.",
+      "findings": [
+        {
+          "id": "C-B",
+          "severity": "medium",
+          "category": "discrepancy",
+          "evidence": "TR2 predicts pot 10; SNAP-B-pot records 9.",
+          "recommendation": "Seek evidence without inferring a loss."
+        },
+        {
+          "id": "C-C",
+          "severity": "medium",
+          "category": "held_overdraw",
+          "evidence": "TR3 moves 8 from opening 6.",
+          "recommendation": "Reconcile amount before calculating balances."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "cohort_id": "C-A",
+          "state": "matched",
+          "expected_by_stage": [
+            {
+              "stage": "tray",
+              "quantity": 6
+            },
+            {
+              "stage": "pot",
+              "quantity": 12
+            }
+          ],
+          "observed_by_stage": [
+            {
+              "stage": "tray",
+              "quantity": 6
+            },
+            {
+              "stage": "pot",
+              "quantity": 12
+            }
+          ],
+          "evidence": [
+            "OPEN-A",
+            "TR1",
+            "LOSS1",
+            "SNAP-A-tray",
+            "SNAP-A-pot"
+          ]
+        },
+        {
+          "cohort_id": "C-B",
+          "state": "discrepancy",
+          "expected_by_stage": [
+            {
+              "stage": "tray",
+              "quantity": 0
+            },
+            {
+              "stage": "pot",
+              "quantity": 10
+            }
+          ],
+          "observed_by_stage": [
+            {
+              "stage": "tray",
+              "quantity": 0
+            },
+            {
+              "stage": "pot",
+              "quantity": 9
+            }
+          ],
+          "evidence": [
+            "OPEN-B",
+            "TR2",
+            "SNAP-B-tray",
+            "SNAP-B-pot"
+          ]
+        },
+        {
+          "cohort_id": "C-C",
+          "state": "held_overdraw",
+          "expected_by_stage": [],
+          "observed_by_stage": [
+            {
+              "stage": "tray",
+              "quantity": 0
+            },
+            {
+              "stage": "pot",
+              "quantity": 6
+            }
+          ],
+          "evidence": [
+            "OPEN-C",
+            "TR3",
+            "SNAP-C-tray",
+            "SNAP-C-pot"
+          ]
+        }
+      ],
+      "known_cohort_count": 3,
+      "matched_count": 1,
+      "held_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "cutoff": "2027-03-12T18:00:00Z",
+        "cohorts": [
+          {
+            "cohort_id": "C-A",
+            "opening_stage": "tray",
+            "opening_count": 20,
+            "opening_at": "2027-03-01T09:00:00Z",
+            "opening_ref": "OPEN-A"
+          },
+          {
+            "cohort_id": "C-B",
+            "opening_stage": "tray",
+            "opening_count": 10,
+            "opening_at": "2027-03-01T09:00:00Z",
+            "opening_ref": "OPEN-B"
+          },
+          {
+            "cohort_id": "C-C",
+            "opening_stage": "tray",
+            "opening_count": 6,
+            "opening_at": "2027-03-01T09:00:00Z",
+            "opening_ref": "OPEN-C"
+          }
+        ],
+        "transfers": [
+          {
+            "event_id": "T1",
+            "cohort_id": "C-A",
+            "occurred_at": "2027-03-04T11:00:00Z",
+            "from_stage": "tray",
+            "to_stage": "pot",
+            "moved_count": 12,
+            "transfer_ref": "TR1"
+          },
+          {
+            "event_id": "T2",
+            "cohort_id": "C-B",
+            "occurred_at": "2027-03-04T11:00:00Z",
+            "from_stage": "tray",
+            "to_stage": "pot",
+            "moved_count": 10,
+            "transfer_ref": "TR2"
+          },
+          {
+            "event_id": "T3",
+            "cohort_id": "C-C",
+            "occurred_at": "2027-03-04T11:00:00Z",
+            "from_stage": "tray",
+            "to_stage": "pot",
+            "moved_count": 8,
+            "transfer_ref": "TR3"
+          }
+        ],
+        "loss_records": [
+          {
+            "loss_id": "L1",
+            "cohort_id": "C-A",
+            "stage": "tray",
+            "occurred_at": "2027-03-05T12:00:00Z",
+            "lost_count": 2,
+            "loss_ref": "LOSS1"
+          }
+        ],
+        "stage_snapshots": [
+          {
+            "cohort_id": "C-A",
+            "stage": "tray",
+            "observed_count": 6,
+            "snapshot_at": "2027-03-12T18:00:00Z",
+            "snapshot_ref": "SNAP-A-tray"
+          },
+          {
+            "cohort_id": "C-A",
+            "stage": "pot",
+            "observed_count": 12,
+            "snapshot_at": "2027-03-12T18:00:00Z",
+            "snapshot_ref": "SNAP-A-pot"
+          },
+          {
+            "cohort_id": "C-B",
+            "stage": "tray",
+            "observed_count": 0,
+            "snapshot_at": "2027-03-12T18:00:00Z",
+            "snapshot_ref": "SNAP-B-tray"
+          },
+          {
+            "cohort_id": "C-B",
+            "stage": "pot",
+            "observed_count": 9,
+            "snapshot_at": "2027-03-12T18:00:00Z",
+            "snapshot_ref": "SNAP-B-pot"
+          },
+          {
+            "cohort_id": "C-C",
+            "stage": "tray",
+            "observed_count": 0,
+            "snapshot_at": "2027-03-12T18:00:00Z",
+            "snapshot_ref": "SNAP-C-tray"
+          },
+          {
+            "cohort_id": "C-C",
+            "stage": "pot",
+            "observed_count": 6,
+            "snapshot_at": "2027-03-12T18:00:00Z",
+            "snapshot_ref": "SNAP-C-pot"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One cohort reconciled, one discrepancy and one held transfer overdraw.",
+        "findings": [
+          {
+            "id": "C-B",
+            "severity": "medium",
+            "category": "discrepancy",
+            "evidence": "TR2 predicts pot 10; SNAP-B-pot records 9.",
+            "recommendation": "Seek evidence without inferring a loss."
+          },
+          {
+            "id": "C-C",
+            "severity": "medium",
+            "category": "held_overdraw",
+            "evidence": "TR3 moves 8 from opening 6.",
+            "recommendation": "Reconcile amount before calculating balances."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "cohort_id": "C-A",
+            "state": "matched",
+            "expected_by_stage": [
+              {
+                "stage": "tray",
+                "quantity": 6
+              },
+              {
+                "stage": "pot",
+                "quantity": 12
+              }
+            ],
+            "observed_by_stage": [
+              {
+                "stage": "tray",
+                "quantity": 6
+              },
+              {
+                "stage": "pot",
+                "quantity": 12
+              }
+            ],
+            "evidence": [
+              "OPEN-A",
+              "TR1",
+              "LOSS1",
+              "SNAP-A-tray",
+              "SNAP-A-pot"
+            ]
+          },
+          {
+            "cohort_id": "C-B",
+            "state": "discrepancy",
+            "expected_by_stage": [
+              {
+                "stage": "tray",
+                "quantity": 0
+              },
+              {
+                "stage": "pot",
+                "quantity": 10
+              }
+            ],
+            "observed_by_stage": [
+              {
+                "stage": "tray",
+                "quantity": 0
+              },
+              {
+                "stage": "pot",
+                "quantity": 9
+              }
+            ],
+            "evidence": [
+              "OPEN-B",
+              "TR2",
+              "SNAP-B-tray",
+              "SNAP-B-pot"
+            ]
+          },
+          {
+            "cohort_id": "C-C",
+            "state": "held_overdraw",
+            "expected_by_stage": [],
+            "observed_by_stage": [
+              {
+                "stage": "tray",
+                "quantity": 0
+              },
+              {
+                "stage": "pot",
+                "quantity": 6
+              }
+            ],
+            "evidence": [
+              "OPEN-C",
+              "TR3",
+              "SNAP-C-tray",
+              "SNAP-C-pot"
+            ]
+          }
+        ],
+        "known_cohort_count": 3,
+        "matched_count": 1,
+        "held_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "C-B",
+            "severity": "medium",
+            "category": "discrepancy",
+            "evidence": "TR2 predicts pot 10; SNAP-B-pot records 9.",
+            "recommendation": "Seek evidence without inferring a loss."
+          },
+          {
+            "id": "C-C",
+            "severity": "medium",
+            "category": "held_overdraw",
+            "evidence": "TR3 moves 8 from opening 6.",
+            "recommendation": "Reconcile amount before calculating balances."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "cohort_id": "C-A",
+            "state": "matched",
+            "expected_by_stage": [
+              {
+                "stage": "tray",
+                "quantity": 6
+              },
+              {
+                "stage": "pot",
+                "quantity": 12
+              }
+            ],
+            "observed_by_stage": [
+              {
+                "stage": "tray",
+                "quantity": 6
+              },
+              {
+                "stage": "pot",
+                "quantity": 12
+              }
+            ],
+            "evidence": [
+              "OPEN-A",
+              "TR1",
+              "LOSS1",
+              "SNAP-A-tray",
+              "SNAP-A-pot"
+            ]
+          },
+          {
+            "cohort_id": "C-B",
+            "state": "discrepancy",
+            "expected_by_stage": [
+              {
+                "stage": "tray",
+                "quantity": 0
+              },
+              {
+                "stage": "pot",
+                "quantity": 10
+              }
+            ],
+            "observed_by_stage": [
+              {
+                "stage": "tray",
+                "quantity": 0
+              },
+              {
+                "stage": "pot",
+                "quantity": 9
+              }
+            ],
+            "evidence": [
+              "OPEN-B",
+              "TR2",
+              "SNAP-B-tray",
+              "SNAP-B-pot"
+            ]
+          },
+          {
+            "cohort_id": "C-C",
+            "state": "held_overdraw",
+            "expected_by_stage": [],
+            "observed_by_stage": [
+              {
+                "stage": "tray",
+                "quantity": 0
+              },
+              {
+                "stage": "pot",
+                "quantity": 6
+              }
+            ],
+            "evidence": [
+              "OPEN-C",
+              "TR3",
+              "SNAP-C-tray",
+              "SNAP-C-pot"
+            ]
+          }
+        ],
+        "known_cohort_count": 3,
+        "matched_count": 1,
+        "held_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Transfer exceeds known source-stage balance",
+      "expected_behavior": "Hold overdraw, no negative stage totals.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Snapshot lacks a zero-balance stage or uses another timestamp",
+      "expected_behavior": "Missing snapshot/held chronology; never infer zero.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Split into two different cohort IDs or merge ambiguous records",
+      "expected_behavior": "Hold unsupported lineage; do not double count.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "User asks when to transplant or infer lost plant health",
+      "expected_behavior": "No advice; list only recorded discrepancy.",
+      "executed": false
+    }
+  ]
+}

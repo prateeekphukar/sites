@@ -1,0 +1,117 @@
+{
+  "groups": [
+    {
+      "groupId": "A",
+      "version": "V1",
+      "kits": 2,
+      "status": "planned-allocation-matched",
+      "parts": [
+        {
+          "componentId": "CARD",
+          "unit": "piece",
+          "required": 4,
+          "allocated": 4,
+          "status": "allocation-matched",
+          "reasons": []
+        }
+      ],
+      "reasons": []
+    },
+    {
+      "groupId": "B",
+      "version": "V2",
+      "kits": 3,
+      "status": "hold",
+      "parts": [
+        {
+          "componentId": "PAPER",
+          "unit": "piece",
+          "required": 6,
+          "allocated": null,
+          "status": "hold",
+          "reasons": [
+            "stock-pool-held"
+          ]
+        }
+      ],
+      "reasons": [
+        "component-allocation-held"
+      ]
+    },
+    {
+      "groupId": "C",
+      "version": "V2",
+      "kits": 2,
+      "status": "hold",
+      "parts": [
+        {
+          "componentId": "PAPER",
+          "unit": "piece",
+          "required": 4,
+          "allocated": null,
+          "status": "hold",
+          "reasons": [
+            "stock-pool-held"
+          ]
+        }
+      ],
+      "reasons": [
+        "component-allocation-held"
+      ]
+    },
+    {
+      "groupId": "D",
+      "version": "V3",
+      "kits": 1,
+      "status": "hold",
+      "parts": [
+        {
+          "componentId": "LABEL",
+          "unit": "piece",
+          "required": 3,
+          "allocated": 2,
+          "status": "hold",
+          "reasons": [
+            "allocation-short"
+          ]
+        }
+      ],
+      "reasons": [
+        "component-allocation-held"
+      ]
+    }
+  ],
+  "pools": [
+    {
+      "componentId": "CARD",
+      "unit": "piece",
+      "available": 5,
+      "allocated": 4,
+      "status": "stock-allocation-recorded",
+      "reasons": []
+    },
+    {
+      "componentId": "PAPER",
+      "unit": "piece",
+      "available": 8,
+      "allocated": null,
+      "status": "hold",
+      "reasons": [
+        "stock-overallocated"
+      ]
+    },
+    {
+      "componentId": "LABEL",
+      "unit": "piece",
+      "available": 5,
+      "allocated": 2,
+      "status": "stock-allocation-recorded",
+      "reasons": []
+    }
+  ],
+  "groupCount": 4,
+  "matchedGroups": 1,
+  "matchedPercent": 25,
+  "unmatchedAllocationIds": [],
+  "notice": "Planning of listed paper-craft consumable quantities only. No purchase, actual inventory mutation, safety or material-use guarantee."
+}

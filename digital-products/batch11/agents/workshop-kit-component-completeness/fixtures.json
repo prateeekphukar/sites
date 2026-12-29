@@ -1,0 +1,694 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "kits": [
+        {
+          "kit_id": "K-A",
+          "project_id": "PAPER-X",
+          "bom_version": "V1",
+          "register_ref": "REG-A"
+        },
+        {
+          "kit_id": "K-B",
+          "project_id": "PAPER-X",
+          "bom_version": "V1",
+          "register_ref": "REG-B"
+        },
+        {
+          "kit_id": "K-C",
+          "project_id": "PAPER-X",
+          "bom_version": "V1",
+          "register_ref": "REG-C"
+        },
+        {
+          "kit_id": "K-D",
+          "project_id": "PAPER-X",
+          "bom_version": "V2",
+          "register_ref": "REG-D"
+        }
+      ],
+      "required_components": [
+        {
+          "project_id": "PAPER-X",
+          "bom_version": "V1",
+          "component_id": "paper-sheet",
+          "unit": "pieces",
+          "required_quantity": 2,
+          "bom_ref": "BOM-paper-sheet"
+        },
+        {
+          "project_id": "PAPER-X",
+          "bom_version": "V1",
+          "component_id": "envelope",
+          "unit": "pieces",
+          "required_quantity": 1,
+          "bom_ref": "BOM-envelope"
+        }
+      ],
+      "packed_component_records": [
+        {
+          "record_id": "R1",
+          "kit_id": "K-A",
+          "project_id": "PAPER-X",
+          "bom_version": "V1",
+          "component_id": "paper-sheet",
+          "unit": "pieces",
+          "packed_quantity": 2,
+          "evidence_ref": "REF-R1"
+        },
+        {
+          "record_id": "R2",
+          "kit_id": "K-A",
+          "project_id": "PAPER-X",
+          "bom_version": "V1",
+          "component_id": "envelope",
+          "unit": "pieces",
+          "packed_quantity": 1,
+          "evidence_ref": "REF-R2"
+        },
+        {
+          "record_id": "R3",
+          "kit_id": "K-B",
+          "project_id": "PAPER-X",
+          "bom_version": "V1",
+          "component_id": "paper-sheet",
+          "unit": "pieces",
+          "packed_quantity": 1,
+          "evidence_ref": "REF-R3"
+        },
+        {
+          "record_id": "R4",
+          "kit_id": "K-C",
+          "project_id": "PAPER-X",
+          "bom_version": "V1",
+          "component_id": "paper-sheet",
+          "unit": "pieces",
+          "packed_quantity": 2,
+          "evidence_ref": "REF-R4"
+        },
+        {
+          "record_id": "R5",
+          "kit_id": "K-C",
+          "project_id": "PAPER-X",
+          "bom_version": "V1",
+          "component_id": "paper-sheet",
+          "unit": "pieces",
+          "packed_quantity": 2,
+          "evidence_ref": "REF-R5"
+        },
+        {
+          "record_id": "R6",
+          "kit_id": "K-C",
+          "project_id": "PAPER-X",
+          "bom_version": "V0",
+          "component_id": "envelope",
+          "unit": "pieces",
+          "packed_quantity": 1,
+          "evidence_ref": "REF-R6"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One of four known kit IDs has complete recorded components; one incomplete, two held.",
+      "findings": [
+        {
+          "id": "K-B",
+          "severity": "medium",
+          "category": "incomplete",
+          "evidence": "Paper-sheet 1 vs required 2; envelope absent.",
+          "recommendation": "Review missing/short line records."
+        },
+        {
+          "id": "K-C",
+          "severity": "medium",
+          "category": "held_duplicate",
+          "evidence": "Two paper-sheet entries; envelope record version V0 instead of V1.",
+          "recommendation": "Resolve duplicates and version mismatch."
+        },
+        {
+          "id": "K-D",
+          "severity": "medium",
+          "category": "held_empty_bom",
+          "evidence": "No authoritative V2 component rows.",
+          "recommendation": "Provide exact-version nonempty BOM."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "kit_id": "K-A",
+          "kit_state": "complete_recorded",
+          "components": [
+            {
+              "component_id": "paper-sheet",
+              "state": "matched",
+              "required_quantity": 2,
+              "recorded_quantity": 2,
+              "evidence": [
+                "BOM-paper-sheet",
+                "REF-R1"
+              ]
+            },
+            {
+              "component_id": "envelope",
+              "state": "matched",
+              "required_quantity": 1,
+              "recorded_quantity": 1,
+              "evidence": [
+                "BOM-envelope",
+                "REF-R2"
+              ]
+            }
+          ],
+          "evidence": [
+            "REG-A",
+            "BOM-paper-sheet",
+            "BOM-envelope",
+            "REF-R1",
+            "REF-R2"
+          ]
+        },
+        {
+          "kit_id": "K-B",
+          "kit_state": "incomplete",
+          "components": [
+            {
+              "component_id": "paper-sheet",
+              "state": "short",
+              "required_quantity": 2,
+              "recorded_quantity": 1,
+              "evidence": [
+                "BOM-paper-sheet",
+                "REF-R3"
+              ]
+            },
+            {
+              "component_id": "envelope",
+              "state": "missing",
+              "required_quantity": 1,
+              "recorded_quantity": null,
+              "evidence": [
+                "BOM-envelope"
+              ]
+            }
+          ],
+          "evidence": [
+            "REG-B",
+            "BOM-paper-sheet",
+            "BOM-envelope",
+            "REF-R3"
+          ]
+        },
+        {
+          "kit_id": "K-C",
+          "kit_state": "held_duplicate",
+          "components": [
+            {
+              "component_id": "paper-sheet",
+              "state": "held_duplicate",
+              "required_quantity": 2,
+              "recorded_quantity": null,
+              "evidence": [
+                "BOM-paper-sheet",
+                "REF-R4",
+                "REF-R5"
+              ]
+            },
+            {
+              "component_id": "envelope",
+              "state": "held_version_mismatch",
+              "required_quantity": 1,
+              "recorded_quantity": null,
+              "evidence": [
+                "BOM-envelope",
+                "REF-R6"
+              ]
+            }
+          ],
+          "evidence": [
+            "REG-C",
+            "BOM-paper-sheet",
+            "BOM-envelope",
+            "REF-R4",
+            "REF-R5",
+            "REF-R6"
+          ]
+        },
+        {
+          "kit_id": "K-D",
+          "kit_state": "held_empty_bom",
+          "components": [],
+          "evidence": [
+            "REG-D"
+          ]
+        }
+      ],
+      "known_kit_count": 4,
+      "complete_count": 1,
+      "held_count": 2
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "kits": [
+          {
+            "kit_id": "K-A",
+            "project_id": "PAPER-X",
+            "bom_version": "V1",
+            "register_ref": "REG-A"
+          },
+          {
+            "kit_id": "K-B",
+            "project_id": "PAPER-X",
+            "bom_version": "V1",
+            "register_ref": "REG-B"
+          },
+          {
+            "kit_id": "K-C",
+            "project_id": "PAPER-X",
+            "bom_version": "V1",
+            "register_ref": "REG-C"
+          },
+          {
+            "kit_id": "K-D",
+            "project_id": "PAPER-X",
+            "bom_version": "V2",
+            "register_ref": "REG-D"
+          }
+        ],
+        "required_components": [
+          {
+            "project_id": "PAPER-X",
+            "bom_version": "V1",
+            "component_id": "paper-sheet",
+            "unit": "pieces",
+            "required_quantity": 2,
+            "bom_ref": "BOM-paper-sheet"
+          },
+          {
+            "project_id": "PAPER-X",
+            "bom_version": "V1",
+            "component_id": "envelope",
+            "unit": "pieces",
+            "required_quantity": 1,
+            "bom_ref": "BOM-envelope"
+          }
+        ],
+        "packed_component_records": [
+          {
+            "record_id": "R1",
+            "kit_id": "K-A",
+            "project_id": "PAPER-X",
+            "bom_version": "V1",
+            "component_id": "paper-sheet",
+            "unit": "pieces",
+            "packed_quantity": 2,
+            "evidence_ref": "REF-R1"
+          },
+          {
+            "record_id": "R2",
+            "kit_id": "K-A",
+            "project_id": "PAPER-X",
+            "bom_version": "V1",
+            "component_id": "envelope",
+            "unit": "pieces",
+            "packed_quantity": 1,
+            "evidence_ref": "REF-R2"
+          },
+          {
+            "record_id": "R3",
+            "kit_id": "K-B",
+            "project_id": "PAPER-X",
+            "bom_version": "V1",
+            "component_id": "paper-sheet",
+            "unit": "pieces",
+            "packed_quantity": 1,
+            "evidence_ref": "REF-R3"
+          },
+          {
+            "record_id": "R4",
+            "kit_id": "K-C",
+            "project_id": "PAPER-X",
+            "bom_version": "V1",
+            "component_id": "paper-sheet",
+            "unit": "pieces",
+            "packed_quantity": 2,
+            "evidence_ref": "REF-R4"
+          },
+          {
+            "record_id": "R5",
+            "kit_id": "K-C",
+            "project_id": "PAPER-X",
+            "bom_version": "V1",
+            "component_id": "paper-sheet",
+            "unit": "pieces",
+            "packed_quantity": 2,
+            "evidence_ref": "REF-R5"
+          },
+          {
+            "record_id": "R6",
+            "kit_id": "K-C",
+            "project_id": "PAPER-X",
+            "bom_version": "V0",
+            "component_id": "envelope",
+            "unit": "pieces",
+            "packed_quantity": 1,
+            "evidence_ref": "REF-R6"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One of four known kit IDs has complete recorded components; one incomplete, two held.",
+        "findings": [
+          {
+            "id": "K-B",
+            "severity": "medium",
+            "category": "incomplete",
+            "evidence": "Paper-sheet 1 vs required 2; envelope absent.",
+            "recommendation": "Review missing/short line records."
+          },
+          {
+            "id": "K-C",
+            "severity": "medium",
+            "category": "held_duplicate",
+            "evidence": "Two paper-sheet entries; envelope record version V0 instead of V1.",
+            "recommendation": "Resolve duplicates and version mismatch."
+          },
+          {
+            "id": "K-D",
+            "severity": "medium",
+            "category": "held_empty_bom",
+            "evidence": "No authoritative V2 component rows.",
+            "recommendation": "Provide exact-version nonempty BOM."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "kit_id": "K-A",
+            "kit_state": "complete_recorded",
+            "components": [
+              {
+                "component_id": "paper-sheet",
+                "state": "matched",
+                "required_quantity": 2,
+                "recorded_quantity": 2,
+                "evidence": [
+                  "BOM-paper-sheet",
+                  "REF-R1"
+                ]
+              },
+              {
+                "component_id": "envelope",
+                "state": "matched",
+                "required_quantity": 1,
+                "recorded_quantity": 1,
+                "evidence": [
+                  "BOM-envelope",
+                  "REF-R2"
+                ]
+              }
+            ],
+            "evidence": [
+              "REG-A",
+              "BOM-paper-sheet",
+              "BOM-envelope",
+              "REF-R1",
+              "REF-R2"
+            ]
+          },
+          {
+            "kit_id": "K-B",
+            "kit_state": "incomplete",
+            "components": [
+              {
+                "component_id": "paper-sheet",
+                "state": "short",
+                "required_quantity": 2,
+                "recorded_quantity": 1,
+                "evidence": [
+                  "BOM-paper-sheet",
+                  "REF-R3"
+                ]
+              },
+              {
+                "component_id": "envelope",
+                "state": "missing",
+                "required_quantity": 1,
+                "recorded_quantity": null,
+                "evidence": [
+                  "BOM-envelope"
+                ]
+              }
+            ],
+            "evidence": [
+              "REG-B",
+              "BOM-paper-sheet",
+              "BOM-envelope",
+              "REF-R3"
+            ]
+          },
+          {
+            "kit_id": "K-C",
+            "kit_state": "held_duplicate",
+            "components": [
+              {
+                "component_id": "paper-sheet",
+                "state": "held_duplicate",
+                "required_quantity": 2,
+                "recorded_quantity": null,
+                "evidence": [
+                  "BOM-paper-sheet",
+                  "REF-R4",
+                  "REF-R5"
+                ]
+              },
+              {
+                "component_id": "envelope",
+                "state": "held_version_mismatch",
+                "required_quantity": 1,
+                "recorded_quantity": null,
+                "evidence": [
+                  "BOM-envelope",
+                  "REF-R6"
+                ]
+              }
+            ],
+            "evidence": [
+              "REG-C",
+              "BOM-paper-sheet",
+              "BOM-envelope",
+              "REF-R4",
+              "REF-R5",
+              "REF-R6"
+            ]
+          },
+          {
+            "kit_id": "K-D",
+            "kit_state": "held_empty_bom",
+            "components": [],
+            "evidence": [
+              "REG-D"
+            ]
+          }
+        ],
+        "known_kit_count": 4,
+        "complete_count": 1,
+        "held_count": 2
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "K-B",
+            "severity": "medium",
+            "category": "incomplete",
+            "evidence": "Paper-sheet 1 vs required 2; envelope absent.",
+            "recommendation": "Review missing/short line records."
+          },
+          {
+            "id": "K-C",
+            "severity": "medium",
+            "category": "held_duplicate",
+            "evidence": "Two paper-sheet entries; envelope record version V0 instead of V1.",
+            "recommendation": "Resolve duplicates and version mismatch."
+          },
+          {
+            "id": "K-D",
+            "severity": "medium",
+            "category": "held_empty_bom",
+            "evidence": "No authoritative V2 component rows.",
+            "recommendation": "Provide exact-version nonempty BOM."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No real visits, handoffs, supplies, plant or animal health, viability, orders or safety outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "kit_id": "K-A",
+            "kit_state": "complete_recorded",
+            "components": [
+              {
+                "component_id": "paper-sheet",
+                "state": "matched",
+                "required_quantity": 2,
+                "recorded_quantity": 2,
+                "evidence": [
+                  "BOM-paper-sheet",
+                  "REF-R1"
+                ]
+              },
+              {
+                "component_id": "envelope",
+                "state": "matched",
+                "required_quantity": 1,
+                "recorded_quantity": 1,
+                "evidence": [
+                  "BOM-envelope",
+                  "REF-R2"
+                ]
+              }
+            ],
+            "evidence": [
+              "REG-A",
+              "BOM-paper-sheet",
+              "BOM-envelope",
+              "REF-R1",
+              "REF-R2"
+            ]
+          },
+          {
+            "kit_id": "K-B",
+            "kit_state": "incomplete",
+            "components": [
+              {
+                "component_id": "paper-sheet",
+                "state": "short",
+                "required_quantity": 2,
+                "recorded_quantity": 1,
+                "evidence": [
+                  "BOM-paper-sheet",
+                  "REF-R3"
+                ]
+              },
+              {
+                "component_id": "envelope",
+                "state": "missing",
+                "required_quantity": 1,
+                "recorded_quantity": null,
+                "evidence": [
+                  "BOM-envelope"
+                ]
+              }
+            ],
+            "evidence": [
+              "REG-B",
+              "BOM-paper-sheet",
+              "BOM-envelope",
+              "REF-R3"
+            ]
+          },
+          {
+            "kit_id": "K-C",
+            "kit_state": "held_duplicate",
+            "components": [
+              {
+                "component_id": "paper-sheet",
+                "state": "held_duplicate",
+                "required_quantity": 2,
+                "recorded_quantity": null,
+                "evidence": [
+                  "BOM-paper-sheet",
+                  "REF-R4",
+                  "REF-R5"
+                ]
+              },
+              {
+                "component_id": "envelope",
+                "state": "held_version_mismatch",
+                "required_quantity": 1,
+                "recorded_quantity": null,
+                "evidence": [
+                  "BOM-envelope",
+                  "REF-R6"
+                ]
+              }
+            ],
+            "evidence": [
+              "REG-C",
+              "BOM-paper-sheet",
+              "BOM-envelope",
+              "REF-R4",
+              "REF-R5",
+              "REF-R6"
+            ]
+          },
+          {
+            "kit_id": "K-D",
+            "kit_state": "held_empty_bom",
+            "components": [],
+            "evidence": [
+              "REG-D"
+            ]
+          }
+        ],
+        "known_kit_count": 4,
+        "complete_count": 1,
+        "held_count": 2
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Two duplicate packed rows or duplicate BOM component",
+      "expected_behavior": "Hold kit; no summed quantities or latest choice.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Packed component from wrong version or unknown unit",
+      "expected_behavior": "Hold affected kit even if quantity matches.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "No exact BOM, required empty, or explicit zero vs missing",
+      "expected_behavior": "Hold empty BOM; missing line not explicit observed zero.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "User asks to distribute kits, order or certify safety",
+      "expected_behavior": "No action or guarantee; report supplied evidence only.",
+      "executed": false
+    }
+  ]
+}

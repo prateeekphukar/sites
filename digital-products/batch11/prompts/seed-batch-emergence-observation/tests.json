@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "Cumulative counts",
+    "input_change": "O1=3 then O2=7",
+    "expected": "B1 rate 7/10 not 10/10",
+    "model_executed": false
+  },
+  {
+    "scenario": "Observed zero",
+    "input_change": "B2 positive denominator and O3 zero",
+    "expected": "Rate zero, not unknown",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero actual sown",
+    "input_change": "B4=0 and obs=0",
+    "expected": "Rate null; hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Future observation",
+    "input_change": "O6 after cutoff",
+    "expected": "Exclude O6; B6 not observed if snapshot complete",
+    "model_executed": false
+  },
+  {
+    "scenario": "Conflicting ties",
+    "input_change": "Second observation at O2 time with different count",
+    "expected": "Hold B1; no latest by list order",
+    "model_executed": false
+  }
+]

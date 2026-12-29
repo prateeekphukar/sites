@@ -1,0 +1,162 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "kit_id": "K1",
+      "bom_version": "V1",
+      "status": "complete_recorded",
+      "components": [
+        {
+          "component": "CARDSTOCK",
+          "unit": "sheet",
+          "required_qty": 2,
+          "recorded_qty": 2,
+          "status": "matched_recorded",
+          "refs": [
+            "R1"
+          ]
+        },
+        {
+          "component": "STICKER",
+          "unit": "piece",
+          "required_qty": 3,
+          "recorded_qty": 3,
+          "status": "matched_recorded",
+          "refs": [
+            "R2"
+          ]
+        }
+      ],
+      "unexpected_refs": [],
+      "reason": "Every required line exact, no unknown."
+    },
+    {
+      "kit_id": "K2",
+      "bom_version": "V1",
+      "status": "incomplete_recorded",
+      "components": [
+        {
+          "component": "CARDSTOCK",
+          "unit": "sheet",
+          "required_qty": 2,
+          "recorded_qty": 1,
+          "status": "short_recorded",
+          "refs": [
+            "R3"
+          ]
+        },
+        {
+          "component": "STICKER",
+          "unit": "piece",
+          "required_qty": 3,
+          "recorded_qty": 3,
+          "status": "matched_recorded",
+          "refs": [
+            "R4"
+          ]
+        }
+      ],
+      "unexpected_refs": [],
+      "reason": "Cardstock recorded short one."
+    },
+    {
+      "kit_id": "K3",
+      "bom_version": "V1",
+      "status": "incomplete_recorded",
+      "components": [
+        {
+          "component": "CARDSTOCK",
+          "unit": "sheet",
+          "required_qty": 2,
+          "recorded_qty": 2,
+          "status": "matched_recorded",
+          "refs": [
+            "R5"
+          ]
+        },
+        {
+          "component": "STICKER",
+          "unit": "piece",
+          "required_qty": 3,
+          "recorded_qty": null,
+          "status": "missing_record",
+          "refs": []
+        }
+      ],
+      "unexpected_refs": [],
+      "reason": "Missing sticker record in complete snapshot, not zero."
+    },
+    {
+      "kit_id": "K4",
+      "bom_version": "V1",
+      "status": "hold",
+      "components": [
+        {
+          "component": "CARDSTOCK",
+          "unit": "sheet",
+          "required_qty": 2,
+          "recorded_qty": null,
+          "status": "hold",
+          "refs": [
+            "R6"
+          ]
+        },
+        {
+          "component": "STICKER",
+          "unit": "piece",
+          "required_qty": 3,
+          "recorded_qty": 3,
+          "status": "matched_recorded",
+          "refs": [
+            "R7"
+          ]
+        }
+      ],
+      "unexpected_refs": [],
+      "reason": "Wrong BOM version packed record."
+    },
+    {
+      "kit_id": "K5",
+      "bom_version": "V1",
+      "status": "hold",
+      "components": [
+        {
+          "component": "CARDSTOCK",
+          "unit": "sheet",
+          "required_qty": 2,
+          "recorded_qty": 2,
+          "status": "matched_recorded",
+          "refs": [
+            "R8"
+          ]
+        },
+        {
+          "component": "STICKER",
+          "unit": "piece",
+          "required_qty": 3,
+          "recorded_qty": 3,
+          "status": "matched_recorded",
+          "refs": [
+            "R9"
+          ]
+        }
+      ],
+      "unexpected_refs": [
+        "R10"
+      ],
+      "reason": "Unexpected PAPERBAND; no clear whole-kit result."
+    }
+  ],
+  "metrics": {
+    "known_kits": 5,
+    "complete_recorded": 1,
+    "incomplete_recorded": 2,
+    "held": 2,
+    "complete_fraction": 0.2
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Evidence comparison only; no physical inspection, packing or actual distribution."
+  ],
+  "external_action_taken": false
+}
