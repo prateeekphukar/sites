@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Explicit zero",
+    "input_change": "K3 minor=0",
+    "expected": "Known exact",
+    "model_executed": false
+  },
+  {
+    "scenario": "Currency mismatch",
+    "input_change": "K1 currency another alias",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Price type mismatch",
+    "input_change": "K2 observed base",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Stale",
+    "input_change": "K5 before earliest",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

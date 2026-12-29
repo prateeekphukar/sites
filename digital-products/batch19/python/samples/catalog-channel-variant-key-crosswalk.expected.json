@@ -1,0 +1,62 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "hold_competing_external_key": 2,
+    "hold_invalid": 1,
+    "mapped": 1,
+    "optional_not_recorded": 1
+  },
+  "coverage": "0.250000",
+  "mapped": 1,
+  "mappings": [
+    {
+      "channel": "CH1",
+      "external_key": null,
+      "market": "M1",
+      "product": "PROD1",
+      "required": true,
+      "status": "hold_competing_external_key",
+      "variant": "VAR1"
+    },
+    {
+      "channel": "CH2",
+      "external_key": [
+        "LIST1",
+        "EXT1"
+      ],
+      "market": "M2",
+      "product": "PROD1",
+      "required": true,
+      "status": "mapped",
+      "variant": "VAR1"
+    },
+    {
+      "channel": "CH1",
+      "external_key": null,
+      "market": "M1",
+      "product": "PROD1",
+      "required": true,
+      "status": "hold_competing_external_key",
+      "variant": "VAR2"
+    },
+    {
+      "channel": "CH2",
+      "external_key": null,
+      "market": "M2",
+      "product": "PROD1",
+      "required": false,
+      "status": "optional_not_recorded",
+      "variant": "VAR2"
+    },
+    {
+      "channel": "CH1",
+      "external_key": null,
+      "market": "M1",
+      "product": "PROD2",
+      "required": true,
+      "status": "hold_invalid",
+      "variant": "VAR1"
+    }
+  ],
+  "required": 4
+}

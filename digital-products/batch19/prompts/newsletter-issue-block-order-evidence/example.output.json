@@ -1,0 +1,66 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "B1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Alias role and ordinal match",
+      "expected_role": "intro",
+      "expected_ordinal": 1,
+      "observed_role": "intro",
+      "observed_ordinal": 1
+    },
+    {
+      "key": "B2",
+      "status": "mismatch",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Observed role resources differs from declared feature",
+      "expected_role": "feature",
+      "expected_ordinal": 2,
+      "observed_role": "resources",
+      "observed_ordinal": 2
+    },
+    {
+      "key": "B3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Missing record ID",
+      "expected_role": "resources",
+      "expected_ordinal": 3,
+      "observed_role": null,
+      "observed_ordinal": null
+    },
+    {
+      "key": "B4",
+      "status": "hold",
+      "refs": [],
+      "reason": "Required block not observed",
+      "expected_role": "closing",
+      "expected_ordinal": 4,
+      "observed_role": null,
+      "observed_ordinal": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "valid_compared_blocks": 2,
+    "exact_matches": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

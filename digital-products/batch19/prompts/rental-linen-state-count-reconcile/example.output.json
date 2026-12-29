@@ -1,0 +1,80 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "K1",
+      "status": "verified",
+      "refs": [
+        "E-K1-0",
+        "E-K1-1",
+        "E-K1-2",
+        "E-K1-3"
+      ],
+      "reason": "4+3+5+0=12 pieces, explicit zero verified",
+      "unit": "piece",
+      "declared_total": 12,
+      "recorded_sum": 12,
+      "difference": 0
+    },
+    {
+      "key": "K2",
+      "status": "mismatch",
+      "refs": [
+        "E-K2-0",
+        "E-K2-1",
+        "E-K2-2",
+        "E-K2-3"
+      ],
+      "reason": "3+2+1+1=7 vs 8 pieces",
+      "unit": "piece",
+      "declared_total": 8,
+      "recorded_sum": 7,
+      "difference": -1
+    },
+    {
+      "key": "K3",
+      "status": "hold",
+      "refs": [
+        "E-K3-0",
+        "E-K3-1",
+        "E-K3-2"
+      ],
+      "reason": "Withdrawn bucket absent, not zero",
+      "unit": "piece",
+      "declared_total": 6,
+      "recorded_sum": null,
+      "difference": null
+    },
+    {
+      "key": "K4",
+      "status": "hold",
+      "refs": [
+        "E-K4-0",
+        "E-K4-1",
+        "E-K4-2",
+        "E-K4-3"
+      ],
+      "reason": "Withdrawn bucket admin ID missing",
+      "unit": "piece",
+      "declared_total": 5,
+      "recorded_sum": null,
+      "difference": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "complete_kind_keys": 2,
+    "exact_matches": 1,
+    "mismatches": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

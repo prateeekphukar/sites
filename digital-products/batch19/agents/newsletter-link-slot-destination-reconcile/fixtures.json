@@ -1,0 +1,407 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "issue_alias": "ISS-A",
+      "revision": "V1",
+      "expected_slots": [
+        {
+          "requirement_id": "R1",
+          "slot": "SLOT-A",
+          "revision": "V1",
+          "status": "link",
+          "expected_target": "DEST-A",
+          "purpose": "PURPOSE-A",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "slot": "SLOT-B",
+          "revision": "V1",
+          "status": "link",
+          "expected_target": "DEST-B",
+          "purpose": "PURPOSE-B",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "slot": "SLOT-C",
+          "revision": "V1",
+          "status": "link",
+          "expected_target": "DEST-C",
+          "purpose": "PURPOSE-C",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": "R4",
+          "slot": "SLOT-D",
+          "revision": "V1",
+          "status": "no_link",
+          "expected_target": null,
+          "purpose": "PURPOSE-D",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "observed_slots": [
+        {
+          "observation_id": "O1",
+          "slot": "SLOT-A",
+          "revision": "V1",
+          "observed_target": "DEST-A",
+          "purpose": "PURPOSE-A",
+          "observed_status": "link",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "slot": "SLOT-B",
+          "revision": "V1",
+          "observed_target": "DEST-X",
+          "purpose": "PURPOSE-B",
+          "observed_status": "link",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "slot": "SLOT-C",
+          "revision": "V1",
+          "observed_target": "DEST-C",
+          "purpose": "PURPOSE-C",
+          "observed_status": "link",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "slot": "SLOT-D",
+          "revision": "V1",
+          "observed_target": null,
+          "purpose": "PURPOSE-D",
+          "observed_status": "no_link",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O5",
+          "slot": null,
+          "revision": "V1",
+          "observed_target": "DEST-A",
+          "purpose": "PURPOSE-A",
+          "observed_status": "link",
+          "evidence_ref": "ER5",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "slot": null,
+          "revision": null,
+          "observed_target": null,
+          "purpose": null,
+          "observed_status": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One of three known required link slots matched; destination mismatch and missing admin held; one explicit no-link verified separately.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real data, scraping, actual account/listing/stock changes, price recommendation, rental safety/guest readiness, recipient data, external fetching/sending or spam."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "SLOT-A/V1",
+          "state": "matched_recorded",
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "SLOT-B/V1",
+          "state": "held_destination_difference",
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "SLOT-C/V1",
+          "state": "held_missing_admin",
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "held_count": 2,
+      "unidentified_partial_rows": 1,
+      "known_required_link_count": 3,
+      "matched_count": 1,
+      "no_link_count": 1,
+      "no_link_verified_count": 1,
+      "no_link_held_count": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "issue_alias": "ISS-A",
+        "revision": "V1",
+        "expected_slots": [
+          {
+            "requirement_id": "R1",
+            "slot": "SLOT-A",
+            "revision": "V1",
+            "status": "link",
+            "expected_target": "DEST-A",
+            "purpose": "PURPOSE-A",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "slot": "SLOT-B",
+            "revision": "V1",
+            "status": "link",
+            "expected_target": "DEST-B",
+            "purpose": "PURPOSE-B",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "slot": "SLOT-C",
+            "revision": "V1",
+            "status": "link",
+            "expected_target": "DEST-C",
+            "purpose": "PURPOSE-C",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "slot": "SLOT-D",
+            "revision": "V1",
+            "status": "no_link",
+            "expected_target": null,
+            "purpose": "PURPOSE-D",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "observed_slots": [
+          {
+            "observation_id": "O1",
+            "slot": "SLOT-A",
+            "revision": "V1",
+            "observed_target": "DEST-A",
+            "purpose": "PURPOSE-A",
+            "observed_status": "link",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "slot": "SLOT-B",
+            "revision": "V1",
+            "observed_target": "DEST-X",
+            "purpose": "PURPOSE-B",
+            "observed_status": "link",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "slot": "SLOT-C",
+            "revision": "V1",
+            "observed_target": "DEST-C",
+            "purpose": "PURPOSE-C",
+            "observed_status": "link",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "slot": "SLOT-D",
+            "revision": "V1",
+            "observed_target": null,
+            "purpose": "PURPOSE-D",
+            "observed_status": "no_link",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O5",
+            "slot": null,
+            "revision": "V1",
+            "observed_target": "DEST-A",
+            "purpose": "PURPOSE-A",
+            "observed_status": "link",
+            "evidence_ref": "ER5",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "slot": null,
+            "revision": null,
+            "observed_target": null,
+            "purpose": null,
+            "observed_status": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One of three known required link slots matched; destination mismatch and missing admin held; one explicit no-link verified separately.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, scraping, actual account/listing/stock changes, price recommendation, rental safety/guest readiness, recipient data, external fetching/sending or spam."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "SLOT-A/V1",
+            "state": "matched_recorded",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "SLOT-B/V1",
+            "state": "held_destination_difference",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "SLOT-C/V1",
+            "state": "held_missing_admin",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_required_link_count": 3,
+        "matched_count": 1,
+        "no_link_count": 1,
+        "no_link_verified_count": 1,
+        "no_link_held_count": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, scraping, actual account/listing/stock changes, price recommendation, rental safety/guest readiness, recipient data, external fetching/sending or spam."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "SLOT-A/V1",
+            "state": "matched_recorded",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "SLOT-B/V1",
+            "state": "held_destination_difference",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "SLOT-C/V1",
+            "state": "held_missing_admin",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_required_link_count": 3,
+        "matched_count": 1,
+        "no_link_count": 1,
+        "no_link_verified_count": 1,
+        "no_link_held_count": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Exact target differs only case",
+      "expected_behavior": "Hold; no normalization or fetching.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "No-link spelled explicit vs missing",
+      "expected_behavior": "Explicit verified separately; missing held separately.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Wrong version, duplicate, unknown type or purpose mismatch",
+      "expected_behavior": "Hold.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin/partial/blank",
+      "expected_behavior": "Known required held; partial separate; blank ignored.",
+      "executed": false
+    }
+  ]
+}

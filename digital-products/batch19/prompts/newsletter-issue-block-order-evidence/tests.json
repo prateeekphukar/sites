@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Duplicate ordinal",
+    "input_change": "Set observed B2 ordinal 1",
+    "expected": "Hold both B1/B2",
+    "model_executed": false
+  },
+  {
+    "scenario": "Stale observation",
+    "input_change": "B1 V1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Optional record",
+    "input_change": "Add clearly optional declared block",
+    "expected": "Exclude from required denominator",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing block",
+    "input_change": "B4 absent",
+    "expected": "Hold B4",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

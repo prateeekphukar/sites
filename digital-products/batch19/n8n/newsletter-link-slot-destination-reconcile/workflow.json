@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Newsletter link slot destination reconcile",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0190000-0000-4000-8000-000000000061",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"issueAlias\": \"ISSUE-A\"\n  },\n  \"expectedSlots\": [\n    {\n      \"slotKey\": \"A\",\n      \"slotRowId\": \"S-A\",\n      \"linkState\": \"link\",\n      \"targetAlias\": \"TARGET-A\",\n      \"purposeAlias\": \"PURPOSE-A\",\n      \"requirementRef\": \"R-A\",\n      \"issueAlias\": \"ISSUE-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"slotKey\": \"B\",\n      \"slotRowId\": \"S-B\",\n      \"linkState\": \"link\",\n      \"targetAlias\": \"TARGET-B\",\n      \"purposeAlias\": \"PURPOSE-A\",\n      \"requirementRef\": \"R-B\",\n      \"issueAlias\": \"ISSUE-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"slotKey\": \"C\",\n      \"slotRowId\": \"S-C\",\n      \"linkState\": \"no_link\",\n      \"targetAlias\": null,\n      \"purposeAlias\": \"PURPOSE-A\",\n      \"requirementRef\": \"R-C\",\n      \"issueAlias\": \"ISSUE-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"slotKey\": \"D\",\n      \"slotRowId\": \"S-D\",\n      \"linkState\": \"no_link\",\n      \"targetAlias\": null,\n      \"purposeAlias\": \"PURPOSE-A\",\n      \"requirementRef\": \"R-D\",\n      \"issueAlias\": \"ISSUE-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"slotKey\": \"E\",\n      \"slotRowId\": null,\n      \"linkState\": \"link\",\n      \"targetAlias\": \"TARGET-E\",\n      \"purposeAlias\": \"PURPOSE-A\",\n      \"requirementRef\": \"R-E\",\n      \"issueAlias\": \"ISSUE-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"slotKey\": \"F\",\n      \"slotRowId\": \"S-F\",\n      \"linkState\": \"link\",\n      \"targetAlias\": \"TARGET-F\",\n      \"purposeAlias\": \"PURPOSE-A\",\n      \"requirementRef\": \"R-F\",\n      \"issueAlias\": \"ISSUE-A\",\n      \"version\": \"V1\"\n    }\n  ],\n  \"slotRecords\": [\n    {\n      \"slotKey\": \"A\",\n      \"recordId\": \"1\",\n      \"linkState\": \"link\",\n      \"targetAlias\": \"TARGET-A\",\n      \"purposeAlias\": \"PURPOSE-A\",\n      \"evidenceRef\": \"E-1\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"issueAlias\": \"ISSUE-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"slotKey\": \"B\",\n      \"recordId\": \"2\",\n      \"linkState\": \"link\",\n      \"targetAlias\": \"TARGET-X\",\n      \"purposeAlias\": \"PURPOSE-A\",\n      \"evidenceRef\": \"E-2\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"issueAlias\": \"ISSUE-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"slotKey\": \"D\",\n      \"recordId\": \"3\",\n      \"linkState\": \"no_link\",\n      \"targetAlias\": null,\n      \"purposeAlias\": \"PURPOSE-A\",\n      \"evidenceRef\": \"E-3\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"issueAlias\": \"ISSUE-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"slotKey\": \"E\",\n      \"recordId\": \"4\",\n      \"linkState\": \"link\",\n      \"targetAlias\": \"TARGET-E\",\n      \"purposeAlias\": \"PURPOSE-A\",\n      \"evidenceRef\": \"E-4\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"issueAlias\": \"ISSUE-A\",\n      \"version\": \"V1\"\n    },\n    {\n      \"slotKey\": \"EXTRA\",\n      \"recordId\": \"5\",\n      \"linkState\": \"link\",\n      \"targetAlias\": \"TARGET-X\",\n      \"purposeAlias\": \"PURPOSE-A\",\n      \"evidenceRef\": \"E-5\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"issueAlias\": \"ISSUE-A\",\n      \"version\": \"V1\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0190000-0000-4000-8000-000000000062",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst scope=cfg.scope;if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef))throw new Error('Declared version and scope reference required');\nconst stampOK=v=>{const t=stamp(v);return t!==null&&t<=cutoff;};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst exact=(r,ref,fields)=>fields.every(f=>id(r[f])&&r[f]===ref[f]);\nconst uniqueness=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst routes=(results,unclassified,extra={})=>({cutoff:utc(cutoff),results,unclassified,unclassifiedHeld:unclassified.length,counts:tally(results),reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','complete','exact'].includes(r.route)),...extra});\nconst start=stamp(scope.effectiveAt);if(start===null||start>cutoff)throw new Error('scope.effectiveAt must be explicit and no later than cutoff');\nconst fresh=v=>stampOK(v)&&stamp(v)>=start;\nif(!id(scope.issueAlias))throw new Error('Declared issue alias required');\nconst expected=list('expectedSlots'),observed=list('slotRecords'),logical=r=>id(r.slotKey)?r.slotKey:null;\nconst em=group(expected,logical),om=group(observed,logical),ei=ix(expected,'slotRowId'),oi=ix(observed,'recordId'),oe=ix(observed,'evidenceRef');\nconst unclassified=unlinked([['expected',expected,logical],['observed',observed,logical]]);\nfor(const [k,rs] of om)if(!em.has(k))unclassified.push({source:'observed',slotKey:k,rowCount:rs.length,reason:'unknown_slot'});\nconst scoped=r=>exact(r,scope,['issueAlias','version']);\nconst results=[];\nfor(const [k,ls] of em){const e=ls[0].r,rs=om.get(k)||[];let route='held',reason='invalid_expected',observedTarget=null,mismatchFields=null;\nconst statuses=new Set(ls.map(({r})=>r.linkState));const state=statuses.size===1&&['link','no_link'].includes(e.linkState)?e.linkState:'unknown';\nif(ls.length===1&&uniqueness(ei,e,'slotRowId')&&scoped(e)&&id(e.requirementRef)&&id(e.purposeAlias)&&((state==='link'&&id(e.targetAlias))||(state==='no_link'&&e.targetAlias===null))){\nif(rs.length===0){if(state==='no_link'){route='excluded_no_observation';reason=null;}else reason='missing_observation';}\nelse if(rs.length!==1)reason='duplicate_observation';\nelse{const r=rs[0].r;if(!scoped(r)||!uniqueness(oi,r,'recordId')||!uniqueness(oe,r,'evidenceRef')||!fresh(r.observedAt)||!id(r.purposeAlias)||!((r.linkState==='link'&&id(r.targetAlias))||(r.linkState==='no_link'&&r.targetAlias===null)))reason='invalid_observation';\nelse{observedTarget=r.targetAlias;mismatchFields=['linkState','targetAlias','purposeAlias'].filter(k=>e[k]!==r[k]);route=mismatchFields.length?'held':state==='no_link'?'excluded_confirmed_no_link':'matched';reason=mismatchFields.length?'destination_or_purpose_mismatch':null;}}}\nresults.push({slotKey:k,expectedState:state,expectedTarget:e.targetAlias??null,observedTarget,mismatchFields,route,reason});}\nconst req=results.filter(r=>r.expectedState==='link');\nconst unknown=results.some(r=>r.expectedState==='unknown')||unclassified.some(r=>r.source==='expected');\nreturn out(routes(results,unclassified,{requiredLinkSlots:req.length,matchedCoverage:unknown?null:pct(req.filter(r=>r.route==='matched').length,req.length),declaredNoLinkSlots:results.filter(r=>r.expectedState==='no_link').length,reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','excluded_no_observation','excluded_confirmed_no_link'].includes(r.route))}));\n"
+      },
+      "id": "b0190000-0000-4000-8000-000000000063",
+      "name": "Review Newsletter link slot destination reconcile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Newsletter link slot destination reconcile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0191000-0000-4000-8000-000000000006",
+  "tags": []
+}

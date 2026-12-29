@@ -1,0 +1,452 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "cutoff": "2027-01-06T11:00:00Z",
+      "expected_prices": [
+        {
+          "requirement_id": "R1",
+          "product": "P-A",
+          "variant": "V-A",
+          "revision": "R2",
+          "channel": "CH-A",
+          "market": "M-A",
+          "price_type": "base",
+          "currency": "USD",
+          "expected_minor": 1000,
+          "expected_utc": "2027-01-06T09:00:00Z",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "product": "P-A",
+          "variant": "V-A",
+          "revision": "R2",
+          "channel": "CH-A",
+          "market": "M-A",
+          "price_type": "sale",
+          "currency": "USD",
+          "expected_minor": 0,
+          "expected_utc": "2027-01-06T09:00:00Z",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "product": "P-B",
+          "variant": "V-B",
+          "revision": "R2",
+          "channel": "CH-A",
+          "market": "M-A",
+          "price_type": "base",
+          "currency": "USD",
+          "expected_minor": 500,
+          "expected_utc": "2027-01-06T09:00:00Z",
+          "requirement_ref": "QR3"
+        }
+      ],
+      "snapshots": [
+        {
+          "snapshot_id": "S1",
+          "product": "P-A",
+          "variant": "V-A",
+          "revision": "R2",
+          "channel": "CH-A",
+          "market": "M-A",
+          "price_type": "base",
+          "currency": "USD",
+          "observed_minor": 1100,
+          "observed_utc": "2027-01-06T10:00:00Z",
+          "evidence_ref": "ER1",
+          "record_type": "snapshot"
+        },
+        {
+          "snapshot_id": "S2",
+          "product": "P-A",
+          "variant": "V-A",
+          "revision": "R2",
+          "channel": "CH-A",
+          "market": "M-A",
+          "price_type": "sale",
+          "currency": "USD",
+          "observed_minor": 0,
+          "observed_utc": "2027-01-06T10:00:00Z",
+          "evidence_ref": "ER2",
+          "record_type": "snapshot"
+        },
+        {
+          "snapshot_id": "S3",
+          "product": "P-B",
+          "variant": "V-B",
+          "revision": "R2",
+          "channel": "CH-A",
+          "market": "M-A",
+          "price_type": "base",
+          "currency": "USD",
+          "observed_minor": 500,
+          "observed_utc": "2027-01-06T10:00:00Z",
+          "evidence_ref": "ER3",
+          "record_type": "snapshot"
+        },
+        {
+          "snapshot_id": "S4",
+          "product": null,
+          "variant": "V-B",
+          "revision": "R2",
+          "channel": "CH-A",
+          "market": "M-A",
+          "price_type": "base",
+          "currency": "USD",
+          "observed_minor": 500,
+          "observed_utc": "2027-01-06T10:00:00Z",
+          "evidence_ref": "ER4",
+          "record_type": "snapshot"
+        },
+        {
+          "snapshot_id": null,
+          "product": null,
+          "variant": null,
+          "revision": null,
+          "channel": null,
+          "market": null,
+          "price_type": null,
+          "currency": null,
+          "observed_minor": null,
+          "observed_utc": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two of three known exact price keys assessed: base +100 minor-unit variance, explicit zero sale exact; one held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real data, scraping, actual account/listing/stock changes, price recommendation, rental safety/guest readiness, recipient data, external fetching/sending or spam."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "P-A/V-A/R2/CH-A/M-A/base/USD",
+          "state": "difference_recorded",
+          "expected_minor": 1000,
+          "observed_minor": 1100,
+          "difference_minor": 100,
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "P-A/V-A/R2/CH-A/M-A/sale/USD",
+          "state": "matched_recorded",
+          "expected_minor": 0,
+          "observed_minor": 0,
+          "difference_minor": 0,
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "P-B/V-B/R2/CH-A/M-A/base/USD",
+          "state": "held_missing_admin",
+          "expected_minor": 500,
+          "observed_minor": null,
+          "difference_minor": null,
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_required_count": 3,
+      "assessed_count": 2,
+      "matched_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "cutoff": "2027-01-06T11:00:00Z",
+        "expected_prices": [
+          {
+            "requirement_id": "R1",
+            "product": "P-A",
+            "variant": "V-A",
+            "revision": "R2",
+            "channel": "CH-A",
+            "market": "M-A",
+            "price_type": "base",
+            "currency": "USD",
+            "expected_minor": 1000,
+            "expected_utc": "2027-01-06T09:00:00Z",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "product": "P-A",
+            "variant": "V-A",
+            "revision": "R2",
+            "channel": "CH-A",
+            "market": "M-A",
+            "price_type": "sale",
+            "currency": "USD",
+            "expected_minor": 0,
+            "expected_utc": "2027-01-06T09:00:00Z",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "product": "P-B",
+            "variant": "V-B",
+            "revision": "R2",
+            "channel": "CH-A",
+            "market": "M-A",
+            "price_type": "base",
+            "currency": "USD",
+            "expected_minor": 500,
+            "expected_utc": "2027-01-06T09:00:00Z",
+            "requirement_ref": "QR3"
+          }
+        ],
+        "snapshots": [
+          {
+            "snapshot_id": "S1",
+            "product": "P-A",
+            "variant": "V-A",
+            "revision": "R2",
+            "channel": "CH-A",
+            "market": "M-A",
+            "price_type": "base",
+            "currency": "USD",
+            "observed_minor": 1100,
+            "observed_utc": "2027-01-06T10:00:00Z",
+            "evidence_ref": "ER1",
+            "record_type": "snapshot"
+          },
+          {
+            "snapshot_id": "S2",
+            "product": "P-A",
+            "variant": "V-A",
+            "revision": "R2",
+            "channel": "CH-A",
+            "market": "M-A",
+            "price_type": "sale",
+            "currency": "USD",
+            "observed_minor": 0,
+            "observed_utc": "2027-01-06T10:00:00Z",
+            "evidence_ref": "ER2",
+            "record_type": "snapshot"
+          },
+          {
+            "snapshot_id": "S3",
+            "product": "P-B",
+            "variant": "V-B",
+            "revision": "R2",
+            "channel": "CH-A",
+            "market": "M-A",
+            "price_type": "base",
+            "currency": "USD",
+            "observed_minor": 500,
+            "observed_utc": "2027-01-06T10:00:00Z",
+            "evidence_ref": "ER3",
+            "record_type": "snapshot"
+          },
+          {
+            "snapshot_id": "S4",
+            "product": null,
+            "variant": "V-B",
+            "revision": "R2",
+            "channel": "CH-A",
+            "market": "M-A",
+            "price_type": "base",
+            "currency": "USD",
+            "observed_minor": 500,
+            "observed_utc": "2027-01-06T10:00:00Z",
+            "evidence_ref": "ER4",
+            "record_type": "snapshot"
+          },
+          {
+            "snapshot_id": null,
+            "product": null,
+            "variant": null,
+            "revision": null,
+            "channel": null,
+            "market": null,
+            "price_type": null,
+            "currency": null,
+            "observed_minor": null,
+            "observed_utc": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two of three known exact price keys assessed: base +100 minor-unit variance, explicit zero sale exact; one held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, scraping, actual account/listing/stock changes, price recommendation, rental safety/guest readiness, recipient data, external fetching/sending or spam."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "P-A/V-A/R2/CH-A/M-A/base/USD",
+            "state": "difference_recorded",
+            "expected_minor": 1000,
+            "observed_minor": 1100,
+            "difference_minor": 100,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "P-A/V-A/R2/CH-A/M-A/sale/USD",
+            "state": "matched_recorded",
+            "expected_minor": 0,
+            "observed_minor": 0,
+            "difference_minor": 0,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "P-B/V-B/R2/CH-A/M-A/base/USD",
+            "state": "held_missing_admin",
+            "expected_minor": 500,
+            "observed_minor": null,
+            "difference_minor": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, scraping, actual account/listing/stock changes, price recommendation, rental safety/guest readiness, recipient data, external fetching/sending or spam."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "P-A/V-A/R2/CH-A/M-A/base/USD",
+            "state": "difference_recorded",
+            "expected_minor": 1000,
+            "observed_minor": 1100,
+            "difference_minor": 100,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "P-A/V-A/R2/CH-A/M-A/sale/USD",
+            "state": "matched_recorded",
+            "expected_minor": 0,
+            "observed_minor": 0,
+            "difference_minor": 0,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "P-B/V-B/R2/CH-A/M-A/base/USD",
+            "state": "held_missing_admin",
+            "expected_minor": 500,
+            "observed_minor": null,
+            "difference_minor": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Explicit zero vs null",
+      "expected_behavior": "Zero comparable when fully evidenced; null held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Price type/currency mismatch",
+      "expected_behavior": "Hold; no conversion or discounts.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate, stale/future/unknown snapshot",
+      "expected_behavior": "Hold.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin/partial/blank",
+      "expected_behavior": "Known held denominator, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "version": "V1",
+  "cutoff": "2026-01-02T12:00Z",
+  "currencies": [
+    "USD",
+    "EUR"
+  ],
+  "expected": [
+    {
+      "type": "expected",
+      "id": "E1",
+      "version": "V1",
+      "evidence": "E1",
+      "product": "P1",
+      "variant": "V-A",
+      "channel": "CH1",
+      "market": "M1",
+      "basis": "base",
+      "currency": "USD",
+      "time": "2026-01-01T10:00Z",
+      "amount": 100
+    },
+    {
+      "type": "expected",
+      "id": "E2",
+      "version": "V1",
+      "evidence": "E2",
+      "product": "P1",
+      "variant": "V-A",
+      "channel": "CH2",
+      "market": "M2",
+      "basis": "sale",
+      "currency": "EUR",
+      "time": "2026-01-01T10:00Z",
+      "amount": 0
+    }
+  ],
+  "observed": [
+    {
+      "type": "observed",
+      "id": "O1",
+      "version": "V1",
+      "evidence": "O1",
+      "product": "P1",
+      "variant": "V-A",
+      "channel": "CH1",
+      "market": "M1",
+      "basis": "base",
+      "currency": "USD",
+      "time": "2026-01-01T11:00Z",
+      "amount": 110
+    },
+    {
+      "type": "observed",
+      "id": "O2",
+      "version": "V1",
+      "evidence": "O2",
+      "product": "P1",
+      "variant": "V-A",
+      "channel": "CH2",
+      "market": "M2",
+      "basis": "sale",
+      "currency": "EUR",
+      "time": "2026-01-01T11:00Z",
+      "amount": 0
+    }
+  ]
+}

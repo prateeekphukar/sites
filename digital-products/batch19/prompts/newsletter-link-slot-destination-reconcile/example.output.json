@@ -1,0 +1,68 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "L1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Exact target and purpose",
+      "target_alias": "TARGET-A",
+      "observed_alias": "TARGET-A",
+      "purpose": "resource",
+      "observed_purpose": "resource"
+    },
+    {
+      "key": "L2",
+      "status": "mismatch",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Observed alias TARGET-X differs",
+      "target_alias": "TARGET-B",
+      "observed_alias": "TARGET-X",
+      "purpose": "reference",
+      "observed_purpose": "reference"
+    },
+    {
+      "key": "L3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Missing observation admin ID",
+      "target_alias": "TARGET-C",
+      "observed_alias": null,
+      "purpose": "resource",
+      "observed_purpose": null
+    },
+    {
+      "key": "L4",
+      "status": "hold",
+      "refs": [],
+      "reason": "Required slot not observed",
+      "target_alias": "TARGET-D",
+      "observed_alias": null,
+      "purpose": "footer",
+      "observed_purpose": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "valid_compared_links": 2,
+    "exact_matches": 1,
+    "excluded_no_link_verified": 1,
+    "excluded_no_link_held": 0
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

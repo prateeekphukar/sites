@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Competing external variant",
+    "input_change": "K2/K3 same external tuple",
+    "expected": "Hold both",
+    "model_executed": false
+  },
+  {
+    "scenario": "Shared listing",
+    "input_change": "K1/K2 share listing, variant differs",
+    "expected": "Not itself conflict",
+    "model_executed": false
+  },
+  {
+    "scenario": "Stale evidence",
+    "input_change": "K1 date before earliest",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong revision",
+    "input_change": "K5 V1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "hold_incomplete_or_conflict": 2
+  },
+  "turnovers": [
+    {
+      "coverage": "0.333333",
+      "property": "P1",
+      "recorded": 1,
+      "required": 3,
+      "same_resource_overlaps": [
+        [
+          "TASK1",
+          "TASK2"
+        ]
+      ],
+      "status": "hold_incomplete_or_conflict",
+      "task_seconds_total": null,
+      "tasks": [
+        {
+          "required": true,
+          "status": "hold_resource_overlap",
+          "task": "TASK1"
+        },
+        {
+          "required": true,
+          "status": "hold_resource_overlap",
+          "task": "TASK2"
+        },
+        {
+          "required": true,
+          "status": "recorded_interval",
+          "task": "TASK3"
+        },
+        {
+          "required": false,
+          "status": "optional_not_recorded",
+          "task": "TASK4"
+        }
+      ],
+      "turnover": "T1"
+    },
+    {
+      "coverage": "0.000000",
+      "property": "P2",
+      "recorded": 0,
+      "required": 1,
+      "same_resource_overlaps": [],
+      "status": "hold_incomplete_or_conflict",
+      "task_seconds_total": null,
+      "tasks": [
+        {
+          "required": true,
+          "status": "hold_invalid",
+          "task": "TASK1"
+        }
+      ],
+      "turnover": "T1"
+    }
+  ]
+}

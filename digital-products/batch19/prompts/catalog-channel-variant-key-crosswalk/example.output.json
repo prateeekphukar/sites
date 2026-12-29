@@ -1,0 +1,72 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "K1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Exact master mapping and unique channel/market external key",
+      "external_listing": "LIST-A",
+      "external_variant": "EXT-A"
+    },
+    {
+      "key": "K2",
+      "status": "hold",
+      "refs": [
+        "E2",
+        "E3"
+      ],
+      "reason": "Competing external variant claim with K3",
+      "external_listing": null,
+      "external_variant": null
+    },
+    {
+      "key": "K3",
+      "status": "hold",
+      "refs": [
+        "E2",
+        "E3"
+      ],
+      "reason": "Competing external variant claim with K2",
+      "external_listing": null,
+      "external_variant": null
+    },
+    {
+      "key": "K4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Missing observation ID",
+      "external_listing": null,
+      "external_variant": null
+    },
+    {
+      "key": "K5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Wrong revision",
+      "external_listing": null,
+      "external_variant": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 5,
+    "verified": 1,
+    "held_or_exception": 4,
+    "unclassified": 1,
+    "competing_keys": 2,
+    "verified_mappings": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

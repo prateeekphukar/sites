@@ -1,0 +1,488 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "as_of": "2027-01-06",
+      "earliest_evidence_date": "2027-01-01",
+      "requirements": [
+        {
+          "requirement_id": "R1",
+          "product": "P-A",
+          "variant": "V-A",
+          "revision": "R2",
+          "channel": "CH-A",
+          "market": "M-A",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "product": "P-A",
+          "variant": "V-B",
+          "revision": "R2",
+          "channel": "CH-A",
+          "market": "M-A",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "product": "P-A",
+          "variant": "V-C",
+          "revision": "R2",
+          "channel": "CH-B",
+          "market": "M-A",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": "R4",
+          "product": "P-B",
+          "variant": "V-D",
+          "revision": "R2",
+          "channel": "CH-A",
+          "market": "M-A",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "mappings": [
+        {
+          "mapping_id": "E1",
+          "product": "P-A",
+          "variant": "V-A",
+          "revision": "R2",
+          "channel": "CH-A",
+          "market": "M-A",
+          "listing_key": "L1",
+          "external_variant_key": "X1",
+          "observed_date": "2027-01-05",
+          "evidence_ref": "ER1",
+          "record_type": "mapping"
+        },
+        {
+          "mapping_id": "E2",
+          "product": "P-A",
+          "variant": "V-B",
+          "revision": "R2",
+          "channel": "CH-A",
+          "market": "M-A",
+          "listing_key": "L1",
+          "external_variant_key": "X2",
+          "observed_date": "2027-01-05",
+          "evidence_ref": "ER2",
+          "record_type": "mapping"
+        },
+        {
+          "mapping_id": "E3",
+          "product": "P-A",
+          "variant": "V-C",
+          "revision": "R2",
+          "channel": "CH-B",
+          "market": "M-A",
+          "listing_key": "L2",
+          "external_variant_key": "X1",
+          "observed_date": "2027-01-05",
+          "evidence_ref": "ER3",
+          "record_type": "mapping"
+        },
+        {
+          "mapping_id": "E4",
+          "product": "P-B",
+          "variant": "V-D",
+          "revision": "R2",
+          "channel": "CH-A",
+          "market": "M-A",
+          "listing_key": "L1",
+          "external_variant_key": "X2",
+          "observed_date": "2027-01-05",
+          "evidence_ref": "ER4",
+          "record_type": "mapping"
+        },
+        {
+          "mapping_id": "E5",
+          "product": null,
+          "variant": "V-A",
+          "revision": "R2",
+          "channel": "CH-A",
+          "market": "M-A",
+          "listing_key": "L1",
+          "external_variant_key": "X3",
+          "observed_date": "2027-01-05",
+          "evidence_ref": "ER5",
+          "record_type": "mapping"
+        },
+        {
+          "mapping_id": null,
+          "product": null,
+          "variant": null,
+          "revision": null,
+          "channel": null,
+          "market": null,
+          "listing_key": null,
+          "external_variant_key": null,
+          "observed_date": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One of four distinct required mappings qualified; competing destination variant keys and missing admin held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real data, scraping, actual account/listing/stock changes, price recommendation, rental safety/guest readiness, recipient data, external fetching/sending or spam."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "P-A/V-A/R2/CH-A/M-A",
+          "state": "mapped_recorded",
+          "listing_key": "L1",
+          "external_variant_key": "X1",
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "P-A/V-B/R2/CH-A/M-A",
+          "state": "held_competing_key",
+          "listing_key": null,
+          "external_variant_key": null,
+          "evidence_refs": [
+            "QR2",
+            "ER2",
+            "ER4"
+          ]
+        },
+        {
+          "key": "P-A/V-C/R2/CH-B/M-A",
+          "state": "held_missing_admin",
+          "listing_key": null,
+          "external_variant_key": null,
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        },
+        {
+          "key": "P-B/V-D/R2/CH-A/M-A",
+          "state": "held_competing_key",
+          "listing_key": null,
+          "external_variant_key": null,
+          "evidence_refs": [
+            "QR4",
+            "ER2",
+            "ER4"
+          ]
+        }
+      ],
+      "held_count": 3,
+      "unidentified_partial_rows": 1,
+      "known_required_count": 4,
+      "mapped_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "as_of": "2027-01-06",
+        "earliest_evidence_date": "2027-01-01",
+        "requirements": [
+          {
+            "requirement_id": "R1",
+            "product": "P-A",
+            "variant": "V-A",
+            "revision": "R2",
+            "channel": "CH-A",
+            "market": "M-A",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "product": "P-A",
+            "variant": "V-B",
+            "revision": "R2",
+            "channel": "CH-A",
+            "market": "M-A",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "product": "P-A",
+            "variant": "V-C",
+            "revision": "R2",
+            "channel": "CH-B",
+            "market": "M-A",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "product": "P-B",
+            "variant": "V-D",
+            "revision": "R2",
+            "channel": "CH-A",
+            "market": "M-A",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "mappings": [
+          {
+            "mapping_id": "E1",
+            "product": "P-A",
+            "variant": "V-A",
+            "revision": "R2",
+            "channel": "CH-A",
+            "market": "M-A",
+            "listing_key": "L1",
+            "external_variant_key": "X1",
+            "observed_date": "2027-01-05",
+            "evidence_ref": "ER1",
+            "record_type": "mapping"
+          },
+          {
+            "mapping_id": "E2",
+            "product": "P-A",
+            "variant": "V-B",
+            "revision": "R2",
+            "channel": "CH-A",
+            "market": "M-A",
+            "listing_key": "L1",
+            "external_variant_key": "X2",
+            "observed_date": "2027-01-05",
+            "evidence_ref": "ER2",
+            "record_type": "mapping"
+          },
+          {
+            "mapping_id": "E3",
+            "product": "P-A",
+            "variant": "V-C",
+            "revision": "R2",
+            "channel": "CH-B",
+            "market": "M-A",
+            "listing_key": "L2",
+            "external_variant_key": "X1",
+            "observed_date": "2027-01-05",
+            "evidence_ref": "ER3",
+            "record_type": "mapping"
+          },
+          {
+            "mapping_id": "E4",
+            "product": "P-B",
+            "variant": "V-D",
+            "revision": "R2",
+            "channel": "CH-A",
+            "market": "M-A",
+            "listing_key": "L1",
+            "external_variant_key": "X2",
+            "observed_date": "2027-01-05",
+            "evidence_ref": "ER4",
+            "record_type": "mapping"
+          },
+          {
+            "mapping_id": "E5",
+            "product": null,
+            "variant": "V-A",
+            "revision": "R2",
+            "channel": "CH-A",
+            "market": "M-A",
+            "listing_key": "L1",
+            "external_variant_key": "X3",
+            "observed_date": "2027-01-05",
+            "evidence_ref": "ER5",
+            "record_type": "mapping"
+          },
+          {
+            "mapping_id": null,
+            "product": null,
+            "variant": null,
+            "revision": null,
+            "channel": null,
+            "market": null,
+            "listing_key": null,
+            "external_variant_key": null,
+            "observed_date": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One of four distinct required mappings qualified; competing destination variant keys and missing admin held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, scraping, actual account/listing/stock changes, price recommendation, rental safety/guest readiness, recipient data, external fetching/sending or spam."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "P-A/V-A/R2/CH-A/M-A",
+            "state": "mapped_recorded",
+            "listing_key": "L1",
+            "external_variant_key": "X1",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "P-A/V-B/R2/CH-A/M-A",
+            "state": "held_competing_key",
+            "listing_key": null,
+            "external_variant_key": null,
+            "evidence_refs": [
+              "QR2",
+              "ER2",
+              "ER4"
+            ]
+          },
+          {
+            "key": "P-A/V-C/R2/CH-B/M-A",
+            "state": "held_missing_admin",
+            "listing_key": null,
+            "external_variant_key": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "P-B/V-D/R2/CH-A/M-A",
+            "state": "held_competing_key",
+            "listing_key": null,
+            "external_variant_key": null,
+            "evidence_refs": [
+              "QR4",
+              "ER2",
+              "ER4"
+            ]
+          }
+        ],
+        "held_count": 3,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 4,
+        "mapped_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, scraping, actual account/listing/stock changes, price recommendation, rental safety/guest readiness, recipient data, external fetching/sending or spam."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "P-A/V-A/R2/CH-A/M-A",
+            "state": "mapped_recorded",
+            "listing_key": "L1",
+            "external_variant_key": "X1",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "P-A/V-B/R2/CH-A/M-A",
+            "state": "held_competing_key",
+            "listing_key": null,
+            "external_variant_key": null,
+            "evidence_refs": [
+              "QR2",
+              "ER2",
+              "ER4"
+            ]
+          },
+          {
+            "key": "P-A/V-C/R2/CH-B/M-A",
+            "state": "held_missing_admin",
+            "listing_key": null,
+            "external_variant_key": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "P-B/V-D/R2/CH-A/M-A",
+            "state": "held_competing_key",
+            "listing_key": null,
+            "external_variant_key": null,
+            "evidence_refs": [
+              "QR4",
+              "ER2",
+              "ER4"
+            ]
+          }
+        ],
+        "held_count": 3,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 4,
+        "mapped_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Two master variants claim same external key",
+      "expected_behavior": "Hold both, not first-wins.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Same listing distinct external variants",
+      "expected_behavior": "Valid when independent exact evidence.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Stale or wrong version, unknown type",
+      "expected_behavior": "Hold, no scraping.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known missing admin vs partial/blank",
+      "expected_behavior": "Known denominator held; partial separate; blank ignored.",
+      "executed": false
+    }
+  ]
+}

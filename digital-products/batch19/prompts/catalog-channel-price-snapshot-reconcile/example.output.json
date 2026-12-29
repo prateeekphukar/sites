@@ -1,0 +1,81 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "K1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Recorded base matches exact",
+      "currency": "XTS",
+      "expected_minor": 1200,
+      "observed_minor": 1200,
+      "difference": 0
+    },
+    {
+      "key": "K2",
+      "status": "mismatch",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Observed sale amount 900 vs declared 1000",
+      "currency": "XTS",
+      "expected_minor": 1000,
+      "observed_minor": 900,
+      "difference": -100
+    },
+    {
+      "key": "K3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Explicit zero equals expected zero",
+      "currency": "XTS",
+      "expected_minor": 0,
+      "observed_minor": 0,
+      "difference": 0
+    },
+    {
+      "key": "K4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Missing observation ID",
+      "currency": "XTS",
+      "expected_minor": 1000,
+      "observed_minor": null,
+      "difference": null
+    },
+    {
+      "key": "K5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Evidence older than declared earliest",
+      "currency": "XTS",
+      "expected_minor": 1200,
+      "observed_minor": null,
+      "difference": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 5,
+    "verified": 2,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "valid_compared": 3,
+    "exact_matches": 2,
+    "mismatches": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

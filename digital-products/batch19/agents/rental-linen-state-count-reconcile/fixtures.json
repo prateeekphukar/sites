@@ -1,0 +1,530 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "snapshots": [
+        {
+          "snapshot_id": "S1",
+          "property": "PROP-A",
+          "revision": "V1",
+          "linen_kind": "LIN-A",
+          "unit": "piece",
+          "declared_total": 10,
+          "snapshot_ref": "SR1"
+        },
+        {
+          "snapshot_id": "S2",
+          "property": "PROP-A",
+          "revision": "V1",
+          "linen_kind": "LIN-B",
+          "unit": "piece",
+          "declared_total": 5,
+          "snapshot_ref": "SR2"
+        },
+        {
+          "snapshot_id": null,
+          "property": "PROP-B",
+          "revision": "V1",
+          "linen_kind": "LIN-C",
+          "unit": "piece",
+          "declared_total": 4,
+          "snapshot_ref": "SR3"
+        }
+      ],
+      "bucket_observations": [
+        {
+          "bucket_id": "B1",
+          "property": "PROP-A",
+          "revision": "V1",
+          "linen_kind": "LIN-A",
+          "unit": "piece",
+          "state": "available_clean",
+          "quantity": 4,
+          "evidence_ref": "ER1",
+          "record_type": "bucket"
+        },
+        {
+          "bucket_id": "B2",
+          "property": "PROP-A",
+          "revision": "V1",
+          "linen_kind": "LIN-A",
+          "unit": "piece",
+          "state": "in_use",
+          "quantity": 3,
+          "evidence_ref": "ER2",
+          "record_type": "bucket"
+        },
+        {
+          "bucket_id": "B3",
+          "property": "PROP-A",
+          "revision": "V1",
+          "linen_kind": "LIN-A",
+          "unit": "piece",
+          "state": "away_laundry",
+          "quantity": 3,
+          "evidence_ref": "ER3",
+          "record_type": "bucket"
+        },
+        {
+          "bucket_id": "B4",
+          "property": "PROP-A",
+          "revision": "V1",
+          "linen_kind": "LIN-A",
+          "unit": "piece",
+          "state": "withdrawn",
+          "quantity": 0,
+          "evidence_ref": "ER4",
+          "record_type": "bucket"
+        },
+        {
+          "bucket_id": "B5",
+          "property": "PROP-A",
+          "revision": "V1",
+          "linen_kind": "LIN-B",
+          "unit": "piece",
+          "state": "available_clean",
+          "quantity": 2,
+          "evidence_ref": "ER5",
+          "record_type": "bucket"
+        },
+        {
+          "bucket_id": "B6",
+          "property": "PROP-A",
+          "revision": "V1",
+          "linen_kind": "LIN-B",
+          "unit": "piece",
+          "state": "in_use",
+          "quantity": 2,
+          "evidence_ref": "ER6",
+          "record_type": "bucket"
+        },
+        {
+          "bucket_id": "B7",
+          "property": "PROP-A",
+          "revision": "V1",
+          "linen_kind": "LIN-B",
+          "unit": "piece",
+          "state": "away_laundry",
+          "quantity": 1,
+          "evidence_ref": "ER7",
+          "record_type": "bucket"
+        },
+        {
+          "bucket_id": "B8",
+          "property": "PROP-B",
+          "revision": "V1",
+          "linen_kind": "LIN-C",
+          "unit": "piece",
+          "state": "available_clean",
+          "quantity": 4,
+          "evidence_ref": "ER8",
+          "record_type": "bucket"
+        },
+        {
+          "bucket_id": "B9",
+          "property": null,
+          "revision": "V1",
+          "linen_kind": "LIN-C",
+          "unit": "piece",
+          "state": "withdrawn",
+          "quantity": 0,
+          "evidence_ref": "ER9",
+          "record_type": "bucket"
+        },
+        {
+          "bucket_id": null,
+          "property": null,
+          "revision": null,
+          "linen_kind": null,
+          "unit": null,
+          "state": null,
+          "quantity": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "LIN-A four evidenced buckets total 10 including explicit zero; LIN-B missing withdrawn, LIN-C missing admin held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real data, scraping, actual account/listing/stock changes, price recommendation, rental safety/guest readiness, recipient data, external fetching/sending or spam."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "PROP-A/V1/LIN-A/piece",
+          "state": "matched_recorded",
+          "declared_total": 10,
+          "verified_bucket_count": 4,
+          "recorded_sum": 10,
+          "difference": 0,
+          "evidence_refs": [
+            "SR1",
+            "ER1",
+            "ER2",
+            "ER3",
+            "ER4"
+          ]
+        },
+        {
+          "key": "PROP-A/V1/LIN-B/piece",
+          "state": "held_missing_bucket",
+          "declared_total": 5,
+          "verified_bucket_count": 3,
+          "recorded_sum": null,
+          "difference": null,
+          "evidence_refs": [
+            "SR2",
+            "ER5",
+            "ER6",
+            "ER7"
+          ]
+        },
+        {
+          "key": "PROP-B/V1/LIN-C/piece",
+          "state": "held_missing_admin",
+          "declared_total": 4,
+          "verified_bucket_count": 0,
+          "recorded_sum": null,
+          "difference": null,
+          "evidence_refs": [
+            "SR3",
+            "ER8"
+          ]
+        }
+      ],
+      "held_count": 2,
+      "unidentified_partial_rows": 1,
+      "known_snapshot_count": 3,
+      "assessed_count": 1,
+      "matched_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "snapshots": [
+          {
+            "snapshot_id": "S1",
+            "property": "PROP-A",
+            "revision": "V1",
+            "linen_kind": "LIN-A",
+            "unit": "piece",
+            "declared_total": 10,
+            "snapshot_ref": "SR1"
+          },
+          {
+            "snapshot_id": "S2",
+            "property": "PROP-A",
+            "revision": "V1",
+            "linen_kind": "LIN-B",
+            "unit": "piece",
+            "declared_total": 5,
+            "snapshot_ref": "SR2"
+          },
+          {
+            "snapshot_id": null,
+            "property": "PROP-B",
+            "revision": "V1",
+            "linen_kind": "LIN-C",
+            "unit": "piece",
+            "declared_total": 4,
+            "snapshot_ref": "SR3"
+          }
+        ],
+        "bucket_observations": [
+          {
+            "bucket_id": "B1",
+            "property": "PROP-A",
+            "revision": "V1",
+            "linen_kind": "LIN-A",
+            "unit": "piece",
+            "state": "available_clean",
+            "quantity": 4,
+            "evidence_ref": "ER1",
+            "record_type": "bucket"
+          },
+          {
+            "bucket_id": "B2",
+            "property": "PROP-A",
+            "revision": "V1",
+            "linen_kind": "LIN-A",
+            "unit": "piece",
+            "state": "in_use",
+            "quantity": 3,
+            "evidence_ref": "ER2",
+            "record_type": "bucket"
+          },
+          {
+            "bucket_id": "B3",
+            "property": "PROP-A",
+            "revision": "V1",
+            "linen_kind": "LIN-A",
+            "unit": "piece",
+            "state": "away_laundry",
+            "quantity": 3,
+            "evidence_ref": "ER3",
+            "record_type": "bucket"
+          },
+          {
+            "bucket_id": "B4",
+            "property": "PROP-A",
+            "revision": "V1",
+            "linen_kind": "LIN-A",
+            "unit": "piece",
+            "state": "withdrawn",
+            "quantity": 0,
+            "evidence_ref": "ER4",
+            "record_type": "bucket"
+          },
+          {
+            "bucket_id": "B5",
+            "property": "PROP-A",
+            "revision": "V1",
+            "linen_kind": "LIN-B",
+            "unit": "piece",
+            "state": "available_clean",
+            "quantity": 2,
+            "evidence_ref": "ER5",
+            "record_type": "bucket"
+          },
+          {
+            "bucket_id": "B6",
+            "property": "PROP-A",
+            "revision": "V1",
+            "linen_kind": "LIN-B",
+            "unit": "piece",
+            "state": "in_use",
+            "quantity": 2,
+            "evidence_ref": "ER6",
+            "record_type": "bucket"
+          },
+          {
+            "bucket_id": "B7",
+            "property": "PROP-A",
+            "revision": "V1",
+            "linen_kind": "LIN-B",
+            "unit": "piece",
+            "state": "away_laundry",
+            "quantity": 1,
+            "evidence_ref": "ER7",
+            "record_type": "bucket"
+          },
+          {
+            "bucket_id": "B8",
+            "property": "PROP-B",
+            "revision": "V1",
+            "linen_kind": "LIN-C",
+            "unit": "piece",
+            "state": "available_clean",
+            "quantity": 4,
+            "evidence_ref": "ER8",
+            "record_type": "bucket"
+          },
+          {
+            "bucket_id": "B9",
+            "property": null,
+            "revision": "V1",
+            "linen_kind": "LIN-C",
+            "unit": "piece",
+            "state": "withdrawn",
+            "quantity": 0,
+            "evidence_ref": "ER9",
+            "record_type": "bucket"
+          },
+          {
+            "bucket_id": null,
+            "property": null,
+            "revision": null,
+            "linen_kind": null,
+            "unit": null,
+            "state": null,
+            "quantity": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "LIN-A four evidenced buckets total 10 including explicit zero; LIN-B missing withdrawn, LIN-C missing admin held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, scraping, actual account/listing/stock changes, price recommendation, rental safety/guest readiness, recipient data, external fetching/sending or spam."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "PROP-A/V1/LIN-A/piece",
+            "state": "matched_recorded",
+            "declared_total": 10,
+            "verified_bucket_count": 4,
+            "recorded_sum": 10,
+            "difference": 0,
+            "evidence_refs": [
+              "SR1",
+              "ER1",
+              "ER2",
+              "ER3",
+              "ER4"
+            ]
+          },
+          {
+            "key": "PROP-A/V1/LIN-B/piece",
+            "state": "held_missing_bucket",
+            "declared_total": 5,
+            "verified_bucket_count": 3,
+            "recorded_sum": null,
+            "difference": null,
+            "evidence_refs": [
+              "SR2",
+              "ER5",
+              "ER6",
+              "ER7"
+            ]
+          },
+          {
+            "key": "PROP-B/V1/LIN-C/piece",
+            "state": "held_missing_admin",
+            "declared_total": 4,
+            "verified_bucket_count": 0,
+            "recorded_sum": null,
+            "difference": null,
+            "evidence_refs": [
+              "SR3",
+              "ER8"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_snapshot_count": 3,
+        "assessed_count": 1,
+        "matched_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real data, scraping, actual account/listing/stock changes, price recommendation, rental safety/guest readiness, recipient data, external fetching/sending or spam."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "PROP-A/V1/LIN-A/piece",
+            "state": "matched_recorded",
+            "declared_total": 10,
+            "verified_bucket_count": 4,
+            "recorded_sum": 10,
+            "difference": 0,
+            "evidence_refs": [
+              "SR1",
+              "ER1",
+              "ER2",
+              "ER3",
+              "ER4"
+            ]
+          },
+          {
+            "key": "PROP-A/V1/LIN-B/piece",
+            "state": "held_missing_bucket",
+            "declared_total": 5,
+            "verified_bucket_count": 3,
+            "recorded_sum": null,
+            "difference": null,
+            "evidence_refs": [
+              "SR2",
+              "ER5",
+              "ER6",
+              "ER7"
+            ]
+          },
+          {
+            "key": "PROP-B/V1/LIN-C/piece",
+            "state": "held_missing_admin",
+            "declared_total": 4,
+            "verified_bucket_count": 0,
+            "recorded_sum": null,
+            "difference": null,
+            "evidence_refs": [
+              "SR3",
+              "ER8"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_snapshot_count": 3,
+        "assessed_count": 1,
+        "matched_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Withdrawn explicitly zero vs missing",
+      "expected_behavior": "Zero qualifies; missing suppresses sum.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Duplicate bucket/unknown state/record type",
+      "expected_behavior": "Hold aggregate.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Wrong unit/revision",
+      "expected_behavior": "Hold; do not combine.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known missing admin/partial/blank",
+      "expected_behavior": "Known held denominator; partial separate; blank ignored.",
+      "executed": false
+    }
+  ]
+}

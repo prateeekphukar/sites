@@ -1,0 +1,80 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "T1",
+      "status": "overlap",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Valid interval overlaps same resource RES-A with T2",
+      "resource": "RES-A",
+      "duration_minutes": 30,
+      "conflicting_keys": [
+        "T2"
+      ]
+    },
+    {
+      "key": "T2",
+      "status": "overlap",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Valid interval overlaps same resource RES-A with T1",
+      "resource": "RES-A",
+      "duration_minutes": 40,
+      "conflicting_keys": [
+        "T1"
+      ]
+    },
+    {
+      "key": "T3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Valid interval; overlaps time only with different resource",
+      "resource": "RES-B",
+      "duration_minutes": 20,
+      "conflicting_keys": []
+    },
+    {
+      "key": "T4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Missing observation admin ID",
+      "resource": "RES-B",
+      "duration_minutes": null,
+      "conflicting_keys": []
+    },
+    {
+      "key": "T5",
+      "status": "hold",
+      "refs": [],
+      "reason": "Required task no observed record",
+      "resource": "RES-C",
+      "duration_minutes": null,
+      "conflicting_keys": []
+    }
+  ],
+  "metrics": {
+    "logical_keys": 5,
+    "verified": 1,
+    "held_or_exception": 4,
+    "unclassified": 1,
+    "valid_timed_tasks": 3,
+    "overlap_tasks": 2,
+    "complete_total_minutes": null
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

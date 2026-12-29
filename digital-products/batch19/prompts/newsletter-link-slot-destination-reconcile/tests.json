@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Explicit no-link",
+    "input_change": "L5 observed no_link",
+    "expected": "Verified excluded, denominator unchanged",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unexpected link in excluded",
+    "input_change": "L5 state link_present",
+    "expected": "Held excluded no-link; separate review",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing observed required",
+    "input_change": "L4 absent",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact comparison",
+    "input_change": "L1 target lowercase",
+    "expected": "Mismatch; no normalization",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

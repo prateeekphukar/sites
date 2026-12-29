@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Explicit zero",
+    "input_change": "K1 withdrawn count 0",
+    "expected": "Valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing bucket",
+    "input_change": "K3 absent withdrawn",
+    "expected": "Hold, not zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate category",
+    "input_change": "Repeat K1 away_laundry",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong unit",
+    "input_change": "K2 bucket unit set",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "newsletter-link-slot-destination-reconcile",
+  "category": "newsletter-link-slot-destination-reconcile",
+  "title": "Newsletter Link Slot Destination Reconcile",
+  "description": "Compare explicitly required issue-slot destination aliases and purposes to independent recorded metadata.",
+  "version": "0.1.0",
+  "runtime_status": "portable_specification_only",
+  "system_prompt_file": "SYSTEM.md",
+  "input_schema": "input.schema.json",
+  "output_schema": "output.schema.json",
+  "fixtures": "fixtures.json",
+  "evaluation": "EVALUATION.md",
+  "workflow_graphic": "workflow.svg",
+  "default_tool_mode": "read_only",
+  "approval_required_for": [
+    "writes",
+    "external_communication",
+    "publication",
+    "spending",
+    "sharing_private_data"
+  ],
+  "side_effects": "none_by_default"
+}
