@@ -2,7 +2,7 @@
   "catalog_baseline_batch": 45,
   "catalog_product_types": 1870,
   "source_catalog_files": 10284,
-  "upgrade_files": 64,
+  "upgrade_files": 83,
   "additional_unique_product_types": 0,
   "upgraded_bundles": [
     {
@@ -44,6 +44,21 @@
       "blank_native_population_restoration_passed": 4,
       "native_kpi_values": 54,
       "human_time_savings_measured": false
+    },
+    {
+      "name": "Return Ledger Preflight",
+      "source_batch": 33,
+      "price_usd_proposed": 2.49,
+      "status": "buyer package QA ready, listing draft not published",
+      "zip_sha256": "14fc5f2973b8b343a85d74c4db9dc90b16d207933dc183e02976435813b79217",
+      "zip_entries": 21,
+      "tutorial_duration_s": 64,
+      "blank_native_population_restoration_passed": 4,
+      "native_formula_kpi_comparisons": 323,
+      "independent_row_statuses": 29,
+      "independent_arithmetic_comparisons": 245,
+      "blank_formula_cache_comparisons": 8259,
+      "human_time_savings_measured": false
     }
   ],
   "files": [
@@ -73,21 +88,21 @@
     },
     {
       "path": "package-improvement/audit/build_report.py",
-      "bytes": 9847,
-      "sha256": "408945a54677ce783d4d27e9819136d69989500bb70730c98fbc1943bcdb0222",
-      "git_blob": "3d830496745795e9f90064921ba7cc3bb76afc4f"
+      "bytes": 10434,
+      "sha256": "21d46071f6040abe3fef14b75ad51d59b4ad375dedd79185ef6ffae76df3c434",
+      "git_blob": "b20a19fe71fb8096b5743110b1570f3f9bb9deac"
     },
     {
       "path": "package-improvement/audit/bundle-report.xlsx",
-      "bytes": 51648,
-      "sha256": "8d15d5d4e993fe3702fe078d4cdabf216a53fae56c8d78f2a316c11564a11988",
-      "git_blob": "5609883837dd96ee782af3d1d24e98507b66a554"
+      "bytes": 54247,
+      "sha256": "e1c677bee5b2fbbb0995dbe17f790bbfc96de108a428efbe99dc0a8b99cc8d35",
+      "git_blob": "ec60bddfbad5aada791f891448e3815df1698804"
     },
     {
       "path": "package-improvement/audit/market-research.csv",
-      "bytes": 7746,
-      "sha256": "defe67e88e54bd126bc25dc8ef7b02b54025d3849c8c75ae249d87ee398dbc5e",
-      "git_blob": "96ca72b4f82f97774bc9a2c281926d0e1c6f69eb"
+      "bytes": 11799,
+      "sha256": "3842aa8f2ca4fd7bedd9785ea1b8759d90a7869797bcfe17b545cdfa3ec843ee",
+      "git_blob": "1c6e4084b7a3369f9da76f52e7469d46b821966f"
     },
     {
       "path": "package-improvement/audit/package-file-inventory.csv",
@@ -415,9 +430,9 @@
     },
     {
       "path": "package-improvement/audit/upgraded-listings.csv",
-      "bytes": 6189,
-      "sha256": "f32e7bbb5dbcbeb0814eca8c0de19d232cd4af795b1cef306e61c5782c091cda",
-      "git_blob": "e5b419c7291b4831663efa62093be905f5cac813"
+      "bytes": 8514,
+      "sha256": "4151f9598c786424704d534ca8871232ca205c711550ea322748cf547a53cf74",
+      "git_blob": "82ad0409a9a606c0b834561755c62cd68bca3bd3"
     },
     {
       "path": "package-improvement/audit/storefront-recheck.csv",
@@ -430,6 +445,120 @@
       "bytes": 744,
       "sha256": "6e70e02175f9c00ec9ef2bae61c9569632455ee6a66beb72183b9405f5d123fc",
       "git_blob": "1287277de3c44d7f09dfa0ea78c6c6bf1ab64ae0"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/Return-Ledger-Preflight-v1.zip",
+      "bytes": 1671165,
+      "sha256": "14fc5f2973b8b343a85d74c4db9dc90b16d207933dc183e02976435813b79217",
+      "git_blob": "44241cab3a0151aa713131bb2010d84b4ef4bfd8"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/Return-Ledger-Preflight-v1.zip.sha256",
+      "bytes": 97,
+      "sha256": "d56e3c7bb619024a25846e1f16fefd9153c74661d949c5d9930036b3bc6c8f18",
+      "git_blob": "138fea242f92227d7ca53f90f1224aee27a96b1a"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/LISTING-DRAFT.md",
+      "bytes": 3569,
+      "sha256": "5f519cf51fb3a6963184660d1f367e1f73bc5e01b566f63133ea63c3cd2de8fc",
+      "git_blob": "66914fb4b0c5496f9e0b1c635305319de461b561"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/PACKAGE-VERIFICATION.json",
+      "bytes": 4199,
+      "sha256": "acdaa3261ef70d6495afb5ce3c1d60af9052ef6a088503ddb8f0aef3c5f36841",
+      "git_blob": "160e08ba24eaf4a5a6b4e01505d0f029e7890f9a"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/POST-PACKAGE-NATIVE-QA.md",
+      "bytes": 1461,
+      "sha256": "a5631e7ed9f43fb0d57ca8bb47f25516127b41e4295a9139cfea0ba00f149bad",
+      "git_blob": "a9d0c3d2d6a52fd6741c29282c5e43a7ff7acd2c"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/buyer/COVER.png",
+      "bytes": 53780,
+      "sha256": "7eb0a388fc21ee8631aaef84d36449b2451ece286a07f689d677e867325561ba",
+      "git_blob": "3274700abd96aec9ec0988cd3a95080f68a1c46a"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/buyer/START-HERE.txt",
+      "bytes": 2416,
+      "sha256": "2cc06176d7f1b3c61bff8ac1a1e8a1def3062075099c3725d98ae76961124153",
+      "git_blob": "c5f6afbdf877f70ae9d4e9aab0da823e1fbb7c23"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/buyer/03-guide-and-review/START-HERE-Guide.pdf",
+      "bytes": 361603,
+      "sha256": "2da9a58c97678b3dbcd8bac6702ee16a0fd3b0ca08fc33a0229e3c6fbf9d6426",
+      "git_blob": "de75efebbc77cb740b2b5bfb4e0170cfb7bdb150"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/buyer/03-guide-and-review/Return-Ledger-Silent-Tutorial.mp4",
+      "bytes": 843789,
+      "sha256": "d060cbb5bbad003ce799c8c78a558d47510445be3f239f63c49e27b36a47a3ab",
+      "git_blob": "9948ef17503221e418e5ebf8291f777633a6f42b"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/qa/WORKBOOK-VERIFICATION.json",
+      "bytes": 2271,
+      "sha256": "f74fd6052d77dbe887fb21709d1f74caf792a93b5f023b9e5fa1410105f8b40d",
+      "git_blob": "daa5a6e2c54fa4f6eca5831ce002e2215d011a0d"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/qa/EXAMPLE-ARITHMETIC-VERIFICATION.json",
+      "bytes": 7169,
+      "sha256": "062f9bfee6e1975ec8a716fe8e898ce637d42aa53674ecb9c28b0b138450df1f",
+      "git_blob": "27ccba0a14768d379c075f631ba7c457f377fade"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/qa/VIDEO-VERIFICATION.json",
+      "bytes": 377,
+      "sha256": "8a5548c79b30988f518928c68d48b09b15c184937e7ce27b888e22d5c223ab3f",
+      "git_blob": "8a436a5e65ce0919a41b0c885aa96dd2c2aa46d7"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/qa/build_blank_editions.py",
+      "bytes": 1103,
+      "sha256": "cd0979c0b2cc63683c96cdc219ba416be00e95367b324f6ef80888378513412a",
+      "git_blob": "43cf46647a8416dc02061b1cb41bea266ffe0c0a"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/qa/build_guide.py",
+      "bytes": 13881,
+      "sha256": "60b9466ee18fe30ec65f743d80932c8dcca886dcb8c67f1327256b7333a36b0c",
+      "git_blob": "12eaee2af8c564dce3c4fb91f338ad33a7adc9b7"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/qa/build_video.py",
+      "bytes": 4601,
+      "sha256": "712ebfdd105aa800bd046e39494580be688aad819d5ca47b093209795d6f982c",
+      "git_blob": "4aa4970494f90bde4b26568f0ea5050a18355343"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/qa/verify_pack.py",
+      "bytes": 2926,
+      "sha256": "7fdccedba04aabb854e27018395f6e34061125b59be0032a5326695889f72164",
+      "git_blob": "ac686deb9873dd5e5bf759b4f58bd087627651dc"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/qa/verify_examples.py",
+      "bytes": 3411,
+      "sha256": "a97c738e0818552118b30b9368bef89812b35d4e0aa43962dcf573cf344c4c2e",
+      "git_blob": "4f0bdd34d26483429ebffb5fc14c2ab20b3e3086"
+    },
+    {
+      "path": "package-improvement/return-ledger-preflight/qa/render_tracker.mjs",
+      "bytes": 875,
+      "sha256": "a4126d517ffef81502bf848f2f544194e1bff27e8d2d0c72a8e16d0ec24d1857",
+      "git_blob": "aae3edac6cb14e6d7afa0f9b409a38c35279b7d3"
+    },
+    {
+      "path": "package-improvement/audit/RETURN-REPAIR-MARKET-REVIEW-2026-12-30.md",
+      "bytes": 3522,
+      "sha256": "3c85492051a23ef2058378e225182cb8170f197f063a1da6e8de06cf0ce4c00c",
+      "git_blob": "6273a94c95411caf534b1a71a1d535f3258e7b60"
     }
   ]
 }

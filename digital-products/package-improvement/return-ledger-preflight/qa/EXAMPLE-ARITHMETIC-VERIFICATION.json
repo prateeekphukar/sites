@@ -1,0 +1,331 @@
+{
+  "test": "independent Python integer arithmetic compared to exact synthetic workbook caches; no new spreadsheet engine claim",
+  "sample_rows": 29,
+  "valid_or_mismatch_rows": 16,
+  "malformed_rows": 13,
+  "numeric_or_blank_cells": 245,
+  "rows": [
+    {
+      "file": "return-order-discount-largest-remainder-audit.xlsx",
+      "row": 6,
+      "status": "Allocation matched",
+      "independent_numeric_expected": [
+        300,
+        0,
+        0,
+        0,
+        200,
+        200,
+        200,
+        2,
+        1,
+        1,
+        0,
+        99,
+        99,
+        100
+      ]
+    },
+    {
+      "file": "return-order-discount-largest-remainder-audit.xlsx",
+      "row": 7,
+      "status": "Held claimed allocation mismatch",
+      "independent_numeric_expected": [
+        300,
+        0,
+        0,
+        0,
+        200,
+        200,
+        200,
+        2,
+        1,
+        1,
+        0,
+        99,
+        99,
+        100
+      ]
+    },
+    {
+      "file": "return-order-discount-largest-remainder-audit.xlsx",
+      "row": 8,
+      "status": "Allocation matched",
+      "independent_numeric_expected": [
+        600,
+        1,
+        2,
+        3,
+        100,
+        200,
+        300,
+        1,
+        1,
+        2,
+        4,
+        99,
+        198,
+        296
+      ]
+    },
+    {
+      "file": "return-order-discount-largest-remainder-audit.xlsx",
+      "row": 9,
+      "status": "Allocation matched",
+      "independent_numeric_expected": [
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        50,
+        50
+      ]
+    },
+    {
+      "file": "return-order-discount-largest-remainder-audit.xlsx",
+      "row": 10,
+      "status": "Held missing record ID",
+      "expected_outputs": "all blank"
+    },
+    {
+      "file": "return-order-discount-largest-remainder-audit.xlsx",
+      "row": 11,
+      "status": "Held duplicate priority",
+      "expected_outputs": "all blank"
+    },
+    {
+      "file": "return-order-discount-largest-remainder-audit.xlsx",
+      "row": 12,
+      "status": "Held invalid gross/discount",
+      "expected_outputs": "all blank"
+    },
+    {
+      "file": "return-order-discount-largest-remainder-audit.xlsx",
+      "row": 13,
+      "status": "Held invalid gross/discount",
+      "expected_outputs": "all blank"
+    },
+    {
+      "file": "return-partial-quantity-cumulative-minor-unit-allocation.xlsx",
+      "row": 6,
+      "status": "Allocation matched",
+      "independent_numeric_expected": [
+        33,
+        100,
+        67,
+        100,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "return-partial-quantity-cumulative-minor-unit-allocation.xlsx",
+      "row": 7,
+      "status": "Held claimed allocation mismatch",
+      "independent_numeric_expected": [
+        33,
+        100,
+        67,
+        100,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "return-partial-quantity-cumulative-minor-unit-allocation.xlsx",
+      "row": 8,
+      "status": "Allocation matched",
+      "independent_numeric_expected": [
+        33,
+        66,
+        33,
+        66,
+        34,
+        1
+      ]
+    },
+    {
+      "file": "return-partial-quantity-cumulative-minor-unit-allocation.xlsx",
+      "row": 9,
+      "status": "Allocation matched",
+      "independent_numeric_expected": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "file": "return-partial-quantity-cumulative-minor-unit-allocation.xlsx",
+      "row": 10,
+      "status": "Held missing record ID",
+      "expected_outputs": "all blank"
+    },
+    {
+      "file": "return-partial-quantity-cumulative-minor-unit-allocation.xlsx",
+      "row": 11,
+      "status": "Held invalid quantity/chronology",
+      "expected_outputs": "all blank"
+    },
+    {
+      "file": "return-partial-quantity-cumulative-minor-unit-allocation.xlsx",
+      "row": 12,
+      "status": "Held invalid quantity/chronology",
+      "expected_outputs": "all blank"
+    },
+    {
+      "file": "return-split-tender-origin-cap-audit.xlsx",
+      "row": 6,
+      "status": "Held origin cap excess",
+      "independent_numeric_expected": [
+        10,
+        40,
+        10,
+        0,
+        50,
+        30,
+        1,
+        0
+      ]
+    },
+    {
+      "file": "return-split-tender-origin-cap-audit.xlsx",
+      "row": 7,
+      "status": "Origin caps matched",
+      "independent_numeric_expected": [
+        10,
+        40,
+        0,
+        0,
+        50,
+        30,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "return-split-tender-origin-cap-audit.xlsx",
+      "row": 8,
+      "status": "Origin caps matched",
+      "independent_numeric_expected": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "file": "return-split-tender-origin-cap-audit.xlsx",
+      "row": 9,
+      "status": "Held origin cap excess",
+      "independent_numeric_expected": [
+        10,
+        40,
+        10,
+        5,
+        50,
+        65,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "return-split-tender-origin-cap-audit.xlsx",
+      "row": 10,
+      "status": "Held missing record ID",
+      "expected_outputs": "all blank"
+    },
+    {
+      "file": "return-split-tender-origin-cap-audit.xlsx",
+      "row": 11,
+      "status": "Held invalid tender facts",
+      "expected_outputs": "all blank"
+    },
+    {
+      "file": "return-split-tender-origin-cap-audit.xlsx",
+      "row": 12,
+      "status": "Held invalid tender facts",
+      "expected_outputs": "all blank"
+    },
+    {
+      "file": "return-cash-versus-noncash-recovery-reconcile.xlsx",
+      "row": 6,
+      "status": "Recovery arithmetic matched",
+      "independent_numeric_expected": [
+        1300,
+        50,
+        400,
+        1250,
+        850
+      ]
+    },
+    {
+      "file": "return-cash-versus-noncash-recovery-reconcile.xlsx",
+      "row": 7,
+      "status": "Held cash/adjusted claim mismatch",
+      "independent_numeric_expected": [
+        1300,
+        50,
+        400,
+        1250,
+        850
+      ]
+    },
+    {
+      "file": "return-cash-versus-noncash-recovery-reconcile.xlsx",
+      "row": 8,
+      "status": "Recovery arithmetic matched",
+      "independent_numeric_expected": [
+        0,
+        50,
+        100,
+        -50,
+        -150
+      ]
+    },
+    {
+      "file": "return-cash-versus-noncash-recovery-reconcile.xlsx",
+      "row": 9,
+      "status": "Recovery arithmetic matched",
+      "independent_numeric_expected": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "return-cash-versus-noncash-recovery-reconcile.xlsx",
+      "row": 10,
+      "status": "Held missing record ID",
+      "expected_outputs": "all blank"
+    },
+    {
+      "file": "return-cash-versus-noncash-recovery-reconcile.xlsx",
+      "row": 11,
+      "status": "Held unit mismatch",
+      "expected_outputs": "all blank"
+    },
+    {
+      "file": "return-cash-versus-noncash-recovery-reconcile.xlsx",
+      "row": 12,
+      "status": "Held invalid recovery facts",
+      "expected_outputs": "all blank"
+    }
+  ]
+}
