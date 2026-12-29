@@ -1,0 +1,85 @@
+{
+  "all_aligned": false,
+  "configurations": [
+    {
+      "categories": [
+        {
+          "category": "CAT1",
+          "expected_bp": 6000,
+          "observed_bp": 6000,
+          "required": true,
+          "status": "matched"
+        },
+        {
+          "category": "CAT2",
+          "expected_bp": 4000,
+          "observed_bp": 4000,
+          "required": true,
+          "status": "matched"
+        },
+        {
+          "category": "CAT3",
+          "expected_bp": 0,
+          "observed_bp": 0,
+          "required": true,
+          "status": "matched"
+        },
+        {
+          "category": "CAT4",
+          "expected_bp": 1000,
+          "observed_bp": null,
+          "required": false,
+          "status": "optional_not_recorded"
+        }
+      ],
+      "configuration": "CFG1",
+      "coverage": "1.000000",
+      "gap_from_10000_bp": 0,
+      "matched": 3,
+      "required_categories": 3,
+      "required_total_bp": 10000,
+      "status": "aligned"
+    },
+    {
+      "categories": [
+        {
+          "category": "CAT1",
+          "expected_bp": 9999,
+          "observed_bp": 9999,
+          "required": true,
+          "status": "matched"
+        }
+      ],
+      "configuration": "CFG2",
+      "coverage": "1.000000",
+      "gap_from_10000_bp": -1,
+      "matched": 1,
+      "required_categories": 1,
+      "required_total_bp": 9999,
+      "status": "variance"
+    },
+    {
+      "categories": [
+        {
+          "category": "CAT1",
+          "expected_bp": null,
+          "observed_bp": null,
+          "required": true,
+          "status": "hold_invalid"
+        }
+      ],
+      "configuration": "CFG3",
+      "coverage": "0.000000",
+      "gap_from_10000_bp": null,
+      "matched": 0,
+      "required_categories": 1,
+      "required_total_bp": null,
+      "status": "hold_incomplete"
+    }
+  ],
+  "counts": {
+    "aligned": 1,
+    "hold_incomplete": 1,
+    "variance": 1
+  }
+}

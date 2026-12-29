@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Explicit failure",
+    "input_change": "C2 failed",
+    "expected": "Known failed, held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong card",
+    "input_change": "C1 CARD-B",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate capture",
+    "input_change": "Repeat O1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Optional clip",
+    "input_change": "C5 not copied",
+    "expected": "Excluded denominator",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or populated observation change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated",
+    "input_change": "Append unsupported type with evidence",
+    "expected": "Separate unclassified held; identified known key remains held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing administrative ID",
+    "input_change": "Clear observation ID for known key",
+    "expected": "Held, never omit known required key",
+    "model_executed": false
+  }
+]

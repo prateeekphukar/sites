@@ -1,0 +1,71 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "hold_or_shortfall": 2
+  },
+  "sets": [
+    {
+      "coverage": "0.333333",
+      "covered_pairs": 1,
+      "required_pairs": 3,
+      "set_alias": "SET1",
+      "status": "hold_or_shortfall",
+      "variants": [
+        {
+          "base_card": "CARD1",
+          "owned_count": 2,
+          "required": true,
+          "shortfall": 0,
+          "status": "target_covered",
+          "target_count": 2,
+          "variant": "plain"
+        },
+        {
+          "base_card": "CARD1",
+          "owned_count": 0,
+          "required": true,
+          "shortfall": 1,
+          "status": "recorded_shortfall",
+          "target_count": 1,
+          "variant": "variant_A"
+        },
+        {
+          "base_card": "CARD2",
+          "owned_count": null,
+          "required": true,
+          "shortfall": null,
+          "status": "hold_invalid",
+          "target_count": 1,
+          "variant": "plain"
+        },
+        {
+          "base_card": "CARD2",
+          "owned_count": 0,
+          "required": false,
+          "shortfall": 1,
+          "status": "recorded_shortfall",
+          "target_count": 1,
+          "variant": "variant_B"
+        }
+      ]
+    },
+    {
+      "coverage": "0.000000",
+      "covered_pairs": 0,
+      "required_pairs": 1,
+      "set_alias": "SET2",
+      "status": "hold_or_shortfall",
+      "variants": [
+        {
+          "base_card": "CARD1",
+          "owned_count": null,
+          "required": true,
+          "shortfall": null,
+          "status": "hold_zero_affirmation_conflict",
+          "target_count": 1,
+          "variant": "plain"
+        }
+      ]
+    }
+  ]
+}

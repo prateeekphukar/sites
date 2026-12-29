@@ -1,0 +1,76 @@
+{
+  "scope": "Supplied invented evidence review only",
+  "results": [
+    {
+      "key": "C1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Explicit zero human-entered points in bounds",
+      "maximum": 4,
+      "recorded_score": 0,
+      "recorded_state": "recorded"
+    },
+    {
+      "key": "C2",
+      "status": "verified",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Human-entered 3 within maximum",
+      "maximum": 3,
+      "recorded_score": 3,
+      "recorded_state": "recorded"
+    },
+    {
+      "key": "C3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Explicit not scored, not zero",
+      "maximum": 5,
+      "recorded_score": null,
+      "recorded_state": "not_scored"
+    },
+    {
+      "key": "C4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Missing admin ID",
+      "maximum": 2,
+      "recorded_score": null,
+      "recorded_state": null
+    },
+    {
+      "key": "C5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Recorded 2 exceeds max 1",
+      "maximum": 1,
+      "recorded_score": null,
+      "recorded_state": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 5,
+    "verified": 2,
+    "held_or_mismatch": 3,
+    "unclassified": 1,
+    "valid_scored_required": 2,
+    "total_declared_maximum": 15,
+    "complete_recorded_sum": null
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "No independent validation of real-world content or outcomes. No actual external action."
+  ],
+  "external_action_taken": false
+}

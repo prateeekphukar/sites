@@ -1,0 +1,370 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "local schema and independent synthetic fixture arithmetic passed; behavior not model-executed",
+  "valid_example": {
+    "input": {
+      "collection": "COL-A",
+      "binder": "BINDER-A",
+      "revision": "V1",
+      "page_count": 2,
+      "pockets_per_page": 3,
+      "expected_pockets": [
+        {
+          "requirement_id": "R1",
+          "page": 1,
+          "pocket": 1,
+          "copy": "COPY-A",
+          "revision": "V1",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "page": 1,
+          "pocket": 2,
+          "copy": "COPY-B",
+          "revision": "V1",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "page": 2,
+          "pocket": 1,
+          "copy": "COPY-C",
+          "revision": "V1",
+          "requirement_ref": "QR3"
+        }
+      ],
+      "observed_pockets": [
+        {
+          "observation_id": "O1",
+          "page": 1,
+          "pocket": 1,
+          "copy": "COPY-A",
+          "revision": "V1",
+          "state": "occupied",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "page": 1,
+          "pocket": 2,
+          "copy": null,
+          "revision": "V1",
+          "state": "empty",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "page": 2,
+          "pocket": 1,
+          "copy": "COPY-C",
+          "revision": "V1",
+          "state": "occupied",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "page": null,
+          "pocket": 2,
+          "copy": null,
+          "revision": "V1",
+          "state": "empty",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "page": null,
+          "pocket": null,
+          "copy": null,
+          "revision": null,
+          "state": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Known 3 coordinates, matched1, explicit empty1, held1.",
+      "limitations": [
+        "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See held logical keys and unidentified row count.",
+          "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+        }
+      ],
+      "results": [
+        {
+          "key": "1/1/V1",
+          "state": "matched_recorded",
+          "observed_copy": "COPY-A",
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "1/2/V1",
+          "state": "empty_recorded",
+          "observed_copy": null,
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "2/1/V1",
+          "state": "held_missing_admin",
+          "observed_copy": null,
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "known_required_count": 3,
+      "assessed_count": 2,
+      "matched_count": 1,
+      "held_count": 1,
+      "unidentified_partial_rows": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "collection": "COL-A",
+        "binder": "BINDER-A",
+        "revision": "V1",
+        "page_count": 2,
+        "pockets_per_page": 3,
+        "expected_pockets": [
+          {
+            "requirement_id": "R1",
+            "page": 1,
+            "pocket": 1,
+            "copy": "COPY-A",
+            "revision": "V1",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "page": 1,
+            "pocket": 2,
+            "copy": "COPY-B",
+            "revision": "V1",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "page": 2,
+            "pocket": 1,
+            "copy": "COPY-C",
+            "revision": "V1",
+            "requirement_ref": "QR3"
+          }
+        ],
+        "observed_pockets": [
+          {
+            "observation_id": "O1",
+            "page": 1,
+            "pocket": 1,
+            "copy": "COPY-A",
+            "revision": "V1",
+            "state": "occupied",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "page": 1,
+            "pocket": 2,
+            "copy": null,
+            "revision": "V1",
+            "state": "empty",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "page": 2,
+            "pocket": 1,
+            "copy": "COPY-C",
+            "revision": "V1",
+            "state": "occupied",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "page": null,
+            "pocket": 2,
+            "copy": null,
+            "revision": "V1",
+            "state": "empty",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "page": null,
+            "pocket": null,
+            "copy": null,
+            "revision": null,
+            "state": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Known 3 coordinates, matched1, explicit empty1, held1.",
+        "limitations": [
+          "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "1/1/V1",
+            "state": "matched_recorded",
+            "observed_copy": "COPY-A",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "1/2/V1",
+            "state": "empty_recorded",
+            "observed_copy": null,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "2/1/V1",
+            "state": "held_missing_admin",
+            "observed_copy": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1,
+        "held_count": 1,
+        "unidentified_partial_rows": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "1/1/V1",
+            "state": "matched_recorded",
+            "observed_copy": "COPY-A",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "1/2/V1",
+            "state": "empty_recorded",
+            "observed_copy": null,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "2/1/V1",
+            "state": "held_missing_admin",
+            "observed_copy": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1,
+        "held_count": 1,
+        "unidentified_partial_rows": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Occupied matches expected copy",
+      "expected_behavior": "Matched.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Empty vs missing",
+      "expected_behavior": "Empty explicit comparable, absent held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Same copy appears in two pockets",
+      "expected_behavior": "Hold both.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Out-of-bounds/unknown type/admin missing/partial blank",
+      "expected_behavior": "Hold known, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

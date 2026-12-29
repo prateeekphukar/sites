@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Wishlist",
+    "input_change": "K2 COPY-C wishlist",
+    "expected": "Not owned, zero if complete",
+    "model_executed": false
+  },
+  {
+    "scenario": "No copies",
+    "input_change": "K3 explicitly complete empty",
+    "expected": "Known zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate copy",
+    "input_change": "Add COPY-A to K2",
+    "expected": "Hold both pairs",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing completeness",
+    "input_change": "K3 copies_complete false",
+    "expected": "Hold not zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or populated observation change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated",
+    "input_change": "Append unsupported type with evidence",
+    "expected": "Separate unclassified held; identified known key remains held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing administrative ID",
+    "input_change": "Clear observation ID for known key",
+    "expected": "Held, never omit known required key",
+    "model_executed": false
+  }
+]

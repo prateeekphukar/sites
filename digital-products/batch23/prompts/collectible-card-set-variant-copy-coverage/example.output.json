@@ -1,0 +1,64 @@
+{
+  "scope": "Supplied invented evidence review only",
+  "results": [
+    {
+      "key": "K1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Two distinct owned copies match target",
+      "target": 2,
+      "owned_count": 2,
+      "difference": 0
+    },
+    {
+      "key": "K2",
+      "status": "mismatch",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Wishlist is not owned; zero affirmed distinct owned",
+      "target": 1,
+      "owned_count": 0,
+      "difference": -1
+    },
+    {
+      "key": "K3",
+      "status": "mismatch",
+      "refs": [],
+      "reason": "Complete explicitly affirmed empty copy list, zero owned",
+      "target": 1,
+      "owned_count": 0,
+      "difference": -1
+    },
+    {
+      "key": "K4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Missing copy observation ID; unknown count",
+      "target": 1,
+      "owned_count": null,
+      "difference": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 1,
+    "held_or_mismatch": 3,
+    "unclassified": 1,
+    "complete_required_pairs": 3,
+    "exact_matches": 1,
+    "optional_excluded_valid": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "No independent validation of real-world content or outcomes. No actual external action."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,341 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "local schema and independent synthetic fixture arithmetic passed; behavior not model-executed",
+  "valid_example": {
+    "input": {
+      "config": "CONFIG-A",
+      "revision": "V1",
+      "expected_categories": [
+        {
+          "requirement_id": "R1",
+          "category": "CAT-A",
+          "revision": "V1",
+          "weight_percent": "60.00",
+          "status": "required",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "category": "CAT-B",
+          "revision": "V1",
+          "weight_percent": "40.00",
+          "status": "required",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": "R3",
+          "category": "CAT-C",
+          "revision": "V1",
+          "weight_percent": "0.00",
+          "status": "required",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": "R4",
+          "category": "CAT-D",
+          "revision": "V1",
+          "weight_percent": "10.00",
+          "status": "optional",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "observed_weights": [
+        {
+          "observation_id": "O1",
+          "category": "CAT-A",
+          "revision": "V1",
+          "weight_percent": "60.00",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "category": "CAT-B",
+          "revision": "V1",
+          "weight_percent": "40.00",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "category": "CAT-C",
+          "revision": "V1",
+          "weight_percent": "0.00",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "category": null,
+          "revision": null,
+          "weight_percent": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "6000+4000+0=10000 basis points; signed gap0; optional excluded.",
+      "limitations": [
+        "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "results": [
+        {
+          "key": "CAT-A/V1",
+          "state": "matched_recorded",
+          "expected_bp": 6000,
+          "observed_bp": 6000,
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "CAT-B/V1",
+          "state": "matched_recorded",
+          "expected_bp": 4000,
+          "observed_bp": 4000,
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "CAT-C/V1",
+          "state": "matched_recorded",
+          "expected_bp": 0,
+          "observed_bp": 0,
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "known_required_count": 3,
+      "assessed_count": 3,
+      "matched_count": 3,
+      "held_count": 0,
+      "unidentified_partial_rows": 0,
+      "optional_count": 1,
+      "total_basis_points": 10000,
+      "signed_gap_basis_points": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "config": "CONFIG-A",
+        "revision": "V1",
+        "expected_categories": [
+          {
+            "requirement_id": "R1",
+            "category": "CAT-A",
+            "revision": "V1",
+            "weight_percent": "60.00",
+            "status": "required",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "category": "CAT-B",
+            "revision": "V1",
+            "weight_percent": "40.00",
+            "status": "required",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "category": "CAT-C",
+            "revision": "V1",
+            "weight_percent": "0.00",
+            "status": "required",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "category": "CAT-D",
+            "revision": "V1",
+            "weight_percent": "10.00",
+            "status": "optional",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "observed_weights": [
+          {
+            "observation_id": "O1",
+            "category": "CAT-A",
+            "revision": "V1",
+            "weight_percent": "60.00",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "category": "CAT-B",
+            "revision": "V1",
+            "weight_percent": "40.00",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "category": "CAT-C",
+            "revision": "V1",
+            "weight_percent": "0.00",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "category": null,
+            "revision": null,
+            "weight_percent": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "6000+4000+0=10000 basis points; signed gap0; optional excluded.",
+        "limitations": [
+          "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "results": [
+          {
+            "key": "CAT-A/V1",
+            "state": "matched_recorded",
+            "expected_bp": 6000,
+            "observed_bp": 6000,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "CAT-B/V1",
+            "state": "matched_recorded",
+            "expected_bp": 4000,
+            "observed_bp": 4000,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "CAT-C/V1",
+            "state": "matched_recorded",
+            "expected_bp": 0,
+            "observed_bp": 0,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 3,
+        "matched_count": 3,
+        "held_count": 0,
+        "unidentified_partial_rows": 0,
+        "optional_count": 1,
+        "total_basis_points": 10000,
+        "signed_gap_basis_points": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "ready",
+        "limitations": [
+          "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "results": [
+          {
+            "key": "CAT-A/V1",
+            "state": "matched_recorded",
+            "expected_bp": 6000,
+            "observed_bp": 6000,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "CAT-B/V1",
+            "state": "matched_recorded",
+            "expected_bp": 4000,
+            "observed_bp": 4000,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "CAT-C/V1",
+            "state": "matched_recorded",
+            "expected_bp": 0,
+            "observed_bp": 0,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 3,
+        "matched_count": 3,
+        "held_count": 0,
+        "unidentified_partial_rows": 0,
+        "optional_count": 1,
+        "total_basis_points": 10000,
+        "signed_gap_basis_points": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Exact 60.00 +40.00 +0.00",
+      "expected_behavior": "10000 bp and gap 0.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Mismatched expected vs observed",
+      "expected_behavior": "Hold aggregate, gap null.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Decimal >2 places, negative, >100, null",
+      "expected_behavior": "Hold; no rounding/inferred zero.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin/partial/blank/optional",
+      "expected_behavior": "Known held, partial separate, blank ignored; optional excluded.",
+      "executed": false
+    }
+  ]
+}

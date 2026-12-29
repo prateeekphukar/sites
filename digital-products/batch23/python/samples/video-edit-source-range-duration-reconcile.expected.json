@@ -1,0 +1,58 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "hold_or_variance": 2
+  },
+  "sources": [
+    {
+      "clip": "CL1",
+      "compared": 2,
+      "coverage": "0.666667",
+      "matched": 1,
+      "required_segments": 3,
+      "segments": [
+        {
+          "calculated_ms": 3000,
+          "difference_ms": 0,
+          "reported_ms": 3000,
+          "segment": "S1",
+          "status": "matched"
+        },
+        {
+          "calculated_ms": 2000,
+          "difference_ms": 100,
+          "reported_ms": 2100,
+          "segment": "S2",
+          "status": "variance"
+        },
+        {
+          "calculated_ms": null,
+          "difference_ms": null,
+          "reported_ms": null,
+          "segment": "S3",
+          "status": "hold_nonpositive_or_reversed"
+        }
+      ],
+      "source_duration_ms": 10000,
+      "status": "hold_or_variance"
+    },
+    {
+      "clip": "CL2",
+      "compared": 0,
+      "coverage": "0.000000",
+      "matched": 0,
+      "required_segments": 1,
+      "segments": [
+        {
+          "calculated_ms": null,
+          "difference_ms": null,
+          "reported_ms": null,
+          "segment": "S1",
+          "status": "hold_invalid"
+        }
+      ],
+      "source_duration_ms": 5000,
+      "status": "hold_or_variance"
+    }
+  ]
+}

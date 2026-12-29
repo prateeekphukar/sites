@@ -1,0 +1,64 @@
+{
+  "scope": "Supplied invented evidence review only",
+  "results": [
+    {
+      "key": "S1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "500−0=500 ms",
+      "calculated_ms": 500,
+      "reported_ms": 500,
+      "difference_ms": 0
+    },
+    {
+      "key": "S2",
+      "status": "mismatch",
+      "refs": [
+        "E2"
+      ],
+      "reason": "800−200=600 vs reported 550",
+      "calculated_ms": 600,
+      "reported_ms": 550,
+      "difference_ms": 50
+    },
+    {
+      "key": "S3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Zero length range invalid",
+      "calculated_ms": null,
+      "reported_ms": 0,
+      "difference_ms": null
+    },
+    {
+      "key": "S4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Missing observation ID",
+      "calculated_ms": null,
+      "reported_ms": 1000,
+      "difference_ms": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 1,
+    "held_or_mismatch": 3,
+    "unclassified": 1,
+    "valid_ranges": 2,
+    "exact_matches": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "No independent validation of real-world content or outcomes. No actual external action."
+  ],
+  "external_action_taken": false
+}

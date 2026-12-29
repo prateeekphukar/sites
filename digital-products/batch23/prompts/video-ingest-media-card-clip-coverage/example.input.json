@@ -1,0 +1,93 @@
+{
+  "scope": {
+    "production": "PROD-A",
+    "card": "CARD-A",
+    "revision": "V2",
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "C1",
+      "required": true,
+      "production": "PROD-A",
+      "card": "CARD-A",
+      "revision": "V2"
+    },
+    {
+      "key": "C2",
+      "required": true,
+      "production": "PROD-A",
+      "card": "CARD-A",
+      "revision": "V2"
+    },
+    {
+      "key": "C3",
+      "required": true,
+      "production": "PROD-A",
+      "card": "CARD-A",
+      "revision": "V2"
+    },
+    {
+      "key": "C4",
+      "required": true,
+      "production": "PROD-A",
+      "card": "CARD-A",
+      "revision": "V2"
+    },
+    {
+      "key": "C5",
+      "required": false,
+      "production": "PROD-A",
+      "card": "CARD-A",
+      "revision": "V2"
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "C1",
+      "id": "O1",
+      "ref": "E1",
+      "state": "copied",
+      "production": "PROD-A",
+      "card": "CARD-A",
+      "revision": "V2"
+    },
+    {
+      "type": "observation",
+      "key": "C2",
+      "id": "O2",
+      "ref": "E2",
+      "state": "failed",
+      "production": "PROD-A",
+      "card": "CARD-A",
+      "revision": "V2"
+    },
+    {
+      "type": "observation",
+      "key": "C3",
+      "id": "",
+      "ref": "E3",
+      "state": "copied",
+      "production": "PROD-A",
+      "card": "CARD-A",
+      "revision": "V2"
+    },
+    {
+      "type": "observation",
+      "key": "C5",
+      "id": "O5",
+      "ref": "E5",
+      "state": "not_copied",
+      "production": "PROD-A",
+      "card": "CARD-A",
+      "revision": "V2"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

@@ -1,0 +1,10 @@
+import {object,records,alias,recordType,logical,groups,duplicateSet,heldCount,one,pct} from '../common.mjs';
+export function run(input){
+ const x=object(input),project=alias(x.project),card=alias(x.card),revision=alias(x.revision),expected=records(x.expected,'expected'),observed=records(x.observed,'observed'),eg=groups(expected.filter(r=>logical(r,['clip'])),r=>r.clip),og=groups(observed.filter(r=>logical(r,['clip'])),r=>r.clip),ei=duplicateSet(expected,r=>r.id),oi=duplicateSet(observed,r=>r.id),oe=duplicateSet(observed,r=>r.evidence),rows=[];
+ const scope=r=>r.project===project&&r.card===card&&r.revision===revision,unidentified=[...expected.filter(r=>!logical(r,['clip'])).map(r=>({type:'expected',id:r.id??null})),...observed.filter(r=>!logical(r,['clip'])).map(r=>({type:'observed',id:r.id??null}))];
+ for(const [clip,es] of eg){const e=es[0];let reason=null,state=null,status='held';const policy=es.some(r=>r.policy==='required')?'required':e.policy??null;try{recordType(e,'expected');if(es.length!==1||ei.has(alias(e.id)))throw Error('duplicate expected clip');if(!scope(e))throw Error('wrong expected scope');one(e.policy,['required','optional'],'policy');const oo=og.get(clip)||[];if(!oo.length&&e.policy==='optional')status='optional-absent';else {
+ if(oo.length!==1)throw Error(oo.length?'duplicate/conflicting observation':'missing observation');const o=oo[0];recordType(o,'observed');if(oi.has(alias(o.id))||oe.has(alias(o.evidence)))throw Error('duplicate observation ID/evidence');if(!scope(o))throw Error('wrong observed scope');state=one(o.state,['copied','not-copied','failed'],'ingest state');status=state}
+ }catch(err){reason=err.message;status='held'}rows.push({clip,policy,state,status,reason})}
+ const extras=[...og.keys()].filter(k=>!eg.has(k)),required=rows.filter(r=>r.policy==='required').length,copied=rows.filter(r=>r.policy==='required'&&r.status==='copied').length;
+ return {project,card,revision,required,copied,coveragePct:pct(copied,required),rows,unidentified,extras,unclassifiedHeld:unidentified.length+extras.length,status:!required||copied!==required||heldCount(rows)||unidentified.length||extras.length?'held':'complete'};
+}

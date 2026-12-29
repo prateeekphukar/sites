@@ -1,0 +1,53 @@
+{
+  "scope": "Supplied invented evidence review only",
+  "results": [
+    {
+      "key": "W1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Exact 4550 basis points",
+      "expected_bp": 4550,
+      "observed_bp": 4550
+    },
+    {
+      "key": "W2",
+      "status": "verified",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Exact 5450 basis points",
+      "expected_bp": 5450,
+      "observed_bp": 5450
+    },
+    {
+      "key": "W3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Explicit zero basis points",
+      "expected_bp": 0,
+      "observed_bp": 0
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 3,
+    "held_or_mismatch": 0,
+    "unclassified": 1,
+    "valid_required": 3,
+    "required_weight_total_bp": 10000,
+    "gap_bp": 0,
+    "optional_excluded_valid": 1,
+    "unclassified_requires_review": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "No independent validation of real-world content or outcomes. No actual external action."
+  ],
+  "external_action_taken": false
+}

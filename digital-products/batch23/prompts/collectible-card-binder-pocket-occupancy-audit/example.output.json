@@ -1,0 +1,73 @@
+{
+  "scope": "Supplied invented evidence review only",
+  "results": [
+    {
+      "key": "P1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Exact coordinate and copy alias",
+      "observed_copy": "COPY-A",
+      "observed_state": "occupied"
+    },
+    {
+      "key": "P2",
+      "status": "mismatch",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Explicit empty pocket differs from expected",
+      "observed_copy": null,
+      "observed_state": "empty"
+    },
+    {
+      "key": "P3",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "Copy-D competing claim in two pockets",
+      "observed_copy": null,
+      "observed_state": null
+    },
+    {
+      "key": "P4",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "Copy-D competing claim in two pockets",
+      "observed_copy": null,
+      "observed_state": null
+    },
+    {
+      "key": "P5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Missing observation ID",
+      "observed_copy": null,
+      "observed_state": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 5,
+    "verified": 1,
+    "held_or_mismatch": 4,
+    "unclassified": 1,
+    "valid_compared_pockets": 2,
+    "exact_matches": 1,
+    "competing_copy_keys": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "No independent validation of real-world content or outcomes. No actual external action."
+  ],
+  "external_action_taken": false
+}

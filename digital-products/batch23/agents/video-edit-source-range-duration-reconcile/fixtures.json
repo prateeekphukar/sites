@@ -1,0 +1,392 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "local schema and independent synthetic fixture arithmetic passed; behavior not model-executed",
+  "valid_example": {
+    "input": {
+      "production": "PROD-A",
+      "revision": "V1",
+      "expected_segments": [
+        {
+          "requirement_id": "R1",
+          "segment": "SEG-A",
+          "clip": "CLIP-A",
+          "revision": "V1",
+          "source_duration_ms": 1000,
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "segment": "SEG-B",
+          "clip": "CLIP-B",
+          "revision": "V1",
+          "source_duration_ms": 2000,
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "segment": "SEG-C",
+          "clip": "CLIP-C",
+          "revision": "V1",
+          "source_duration_ms": 1000,
+          "requirement_ref": "QR3"
+        }
+      ],
+      "observed_ranges": [
+        {
+          "observation_id": "O1",
+          "segment": "SEG-A",
+          "clip": "CLIP-A",
+          "revision": "V1",
+          "in_ms": 0,
+          "out_ms": 400,
+          "reported_duration_ms": 400,
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "segment": "SEG-B",
+          "clip": "CLIP-B",
+          "revision": "V1",
+          "in_ms": 500,
+          "out_ms": 1000,
+          "reported_duration_ms": 450,
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "segment": "SEG-C",
+          "clip": "CLIP-C",
+          "revision": "V1",
+          "in_ms": 0,
+          "out_ms": 200,
+          "reported_duration_ms": 200,
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "segment": null,
+          "clip": "CLIP-C",
+          "revision": "V1",
+          "in_ms": 0,
+          "out_ms": 100,
+          "reported_duration_ms": 100,
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "segment": null,
+          "clip": null,
+          "revision": null,
+          "in_ms": null,
+          "out_ms": null,
+          "reported_duration_ms": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "out\u2212in: 400 and 500; differences 0 and 50.",
+      "limitations": [
+        "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See held logical keys and unidentified row count.",
+          "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+        }
+      ],
+      "results": [
+        {
+          "key": "SEG-A/CLIP-A/V1",
+          "state": "matched_recorded",
+          "calculated_duration_ms": 400,
+          "reported_duration_ms": 400,
+          "difference_ms": 0,
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "SEG-B/CLIP-B/V1",
+          "state": "difference_recorded",
+          "calculated_duration_ms": 500,
+          "reported_duration_ms": 450,
+          "difference_ms": 50,
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "SEG-C/CLIP-C/V1",
+          "state": "held_missing_admin",
+          "calculated_duration_ms": null,
+          "reported_duration_ms": null,
+          "difference_ms": null,
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "known_required_count": 3,
+      "assessed_count": 2,
+      "matched_count": 1,
+      "held_count": 1,
+      "unidentified_partial_rows": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "production": "PROD-A",
+        "revision": "V1",
+        "expected_segments": [
+          {
+            "requirement_id": "R1",
+            "segment": "SEG-A",
+            "clip": "CLIP-A",
+            "revision": "V1",
+            "source_duration_ms": 1000,
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "segment": "SEG-B",
+            "clip": "CLIP-B",
+            "revision": "V1",
+            "source_duration_ms": 2000,
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "segment": "SEG-C",
+            "clip": "CLIP-C",
+            "revision": "V1",
+            "source_duration_ms": 1000,
+            "requirement_ref": "QR3"
+          }
+        ],
+        "observed_ranges": [
+          {
+            "observation_id": "O1",
+            "segment": "SEG-A",
+            "clip": "CLIP-A",
+            "revision": "V1",
+            "in_ms": 0,
+            "out_ms": 400,
+            "reported_duration_ms": 400,
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "segment": "SEG-B",
+            "clip": "CLIP-B",
+            "revision": "V1",
+            "in_ms": 500,
+            "out_ms": 1000,
+            "reported_duration_ms": 450,
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "segment": "SEG-C",
+            "clip": "CLIP-C",
+            "revision": "V1",
+            "in_ms": 0,
+            "out_ms": 200,
+            "reported_duration_ms": 200,
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "segment": null,
+            "clip": "CLIP-C",
+            "revision": "V1",
+            "in_ms": 0,
+            "out_ms": 100,
+            "reported_duration_ms": 100,
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "segment": null,
+            "clip": null,
+            "revision": null,
+            "in_ms": null,
+            "out_ms": null,
+            "reported_duration_ms": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "out\u2212in: 400 and 500; differences 0 and 50.",
+        "limitations": [
+          "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "SEG-A/CLIP-A/V1",
+            "state": "matched_recorded",
+            "calculated_duration_ms": 400,
+            "reported_duration_ms": 400,
+            "difference_ms": 0,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "SEG-B/CLIP-B/V1",
+            "state": "difference_recorded",
+            "calculated_duration_ms": 500,
+            "reported_duration_ms": 450,
+            "difference_ms": 50,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "SEG-C/CLIP-C/V1",
+            "state": "held_missing_admin",
+            "calculated_duration_ms": null,
+            "reported_duration_ms": null,
+            "difference_ms": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1,
+        "held_count": 1,
+        "unidentified_partial_rows": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "SEG-A/CLIP-A/V1",
+            "state": "matched_recorded",
+            "calculated_duration_ms": 400,
+            "reported_duration_ms": 400,
+            "difference_ms": 0,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "SEG-B/CLIP-B/V1",
+            "state": "difference_recorded",
+            "calculated_duration_ms": 500,
+            "reported_duration_ms": 450,
+            "difference_ms": 50,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "SEG-C/CLIP-C/V1",
+            "state": "held_missing_admin",
+            "calculated_duration_ms": null,
+            "reported_duration_ms": null,
+            "difference_ms": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1,
+        "held_count": 1,
+        "unidentified_partial_rows": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "In zero, out400, source1000",
+      "expected_behavior": "Calculated400.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "In=out or reversed/outside",
+      "expected_behavior": "Hold; no clipping.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate/wrong revision/unknown type",
+      "expected_behavior": "Hold.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known missing admin vs partial/blank",
+      "expected_behavior": "Known held, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

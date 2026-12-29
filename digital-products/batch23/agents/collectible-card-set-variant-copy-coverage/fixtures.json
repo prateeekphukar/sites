@@ -1,0 +1,411 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "local schema and independent synthetic fixture arithmetic passed; behavior not model-executed",
+  "valid_example": {
+    "input": {
+      "set": "SET-A",
+      "revision": "V1",
+      "inventory_complete": true,
+      "expected_variants": [
+        {
+          "requirement_id": "R1",
+          "base_card": "CARD-A",
+          "variant": "PLAIN",
+          "revision": "V1",
+          "target_count": 2,
+          "status": "required",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "base_card": "CARD-A",
+          "variant": "VAR-A",
+          "revision": "V1",
+          "target_count": 1,
+          "status": "required",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "base_card": "CARD-B",
+          "variant": "VAR-B",
+          "revision": "V1",
+          "target_count": 1,
+          "status": "required",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": "R4",
+          "base_card": "CARD-C",
+          "variant": "PLAIN",
+          "revision": "V1",
+          "target_count": 1,
+          "status": "optional",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "copy_records": [
+        {
+          "observation_id": "O1",
+          "base_card": "CARD-A",
+          "variant": "PLAIN",
+          "revision": "V1",
+          "copy": "CP-A",
+          "ownership": "owned",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "base_card": "CARD-A",
+          "variant": "PLAIN",
+          "revision": "V1",
+          "copy": "CP-B",
+          "ownership": "owned",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "base_card": "CARD-B",
+          "variant": "VAR-B",
+          "revision": "V1",
+          "copy": "CP-C",
+          "ownership": "owned",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "base_card": null,
+          "variant": "VAR-B",
+          "revision": "V1",
+          "copy": "CP-D",
+          "ownership": "owned",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "base_card": null,
+          "variant": null,
+          "revision": null,
+          "copy": null,
+          "ownership": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "PLAIN count 2 of 2, VAR-A explicit zero of target1, missing admin held.",
+      "limitations": [
+        "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See held logical keys and unidentified row count.",
+          "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+        }
+      ],
+      "results": [
+        {
+          "key": "CARD-A/PLAIN/V1",
+          "state": "matched_recorded",
+          "target_count": 2,
+          "owned_count": 2,
+          "difference_count": 0,
+          "evidence_refs": [
+            "QR1",
+            "ER1",
+            "ER2"
+          ]
+        },
+        {
+          "key": "CARD-A/VAR-A/V1",
+          "state": "zero_owned_affirmed",
+          "target_count": 1,
+          "owned_count": 0,
+          "difference_count": -1,
+          "evidence_refs": [
+            "QR2"
+          ]
+        },
+        {
+          "key": "CARD-B/VAR-B/V1",
+          "state": "held_missing_admin",
+          "target_count": 1,
+          "owned_count": null,
+          "difference_count": null,
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "known_required_count": 3,
+      "assessed_count": 2,
+      "matched_count": 1,
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "optional_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "set": "SET-A",
+        "revision": "V1",
+        "inventory_complete": true,
+        "expected_variants": [
+          {
+            "requirement_id": "R1",
+            "base_card": "CARD-A",
+            "variant": "PLAIN",
+            "revision": "V1",
+            "target_count": 2,
+            "status": "required",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "base_card": "CARD-A",
+            "variant": "VAR-A",
+            "revision": "V1",
+            "target_count": 1,
+            "status": "required",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "base_card": "CARD-B",
+            "variant": "VAR-B",
+            "revision": "V1",
+            "target_count": 1,
+            "status": "required",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "base_card": "CARD-C",
+            "variant": "PLAIN",
+            "revision": "V1",
+            "target_count": 1,
+            "status": "optional",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "copy_records": [
+          {
+            "observation_id": "O1",
+            "base_card": "CARD-A",
+            "variant": "PLAIN",
+            "revision": "V1",
+            "copy": "CP-A",
+            "ownership": "owned",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "base_card": "CARD-A",
+            "variant": "PLAIN",
+            "revision": "V1",
+            "copy": "CP-B",
+            "ownership": "owned",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "base_card": "CARD-B",
+            "variant": "VAR-B",
+            "revision": "V1",
+            "copy": "CP-C",
+            "ownership": "owned",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "base_card": null,
+            "variant": "VAR-B",
+            "revision": "V1",
+            "copy": "CP-D",
+            "ownership": "owned",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "base_card": null,
+            "variant": null,
+            "revision": null,
+            "copy": null,
+            "ownership": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "PLAIN count 2 of 2, VAR-A explicit zero of target1, missing admin held.",
+        "limitations": [
+          "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "CARD-A/PLAIN/V1",
+            "state": "matched_recorded",
+            "target_count": 2,
+            "owned_count": 2,
+            "difference_count": 0,
+            "evidence_refs": [
+              "QR1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "CARD-A/VAR-A/V1",
+            "state": "zero_owned_affirmed",
+            "target_count": 1,
+            "owned_count": 0,
+            "difference_count": -1,
+            "evidence_refs": [
+              "QR2"
+            ]
+          },
+          {
+            "key": "CARD-B/VAR-B/V1",
+            "state": "held_missing_admin",
+            "target_count": 1,
+            "owned_count": null,
+            "difference_count": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1,
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "optional_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "CARD-A/PLAIN/V1",
+            "state": "matched_recorded",
+            "target_count": 2,
+            "owned_count": 2,
+            "difference_count": 0,
+            "evidence_refs": [
+              "QR1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "CARD-A/VAR-A/V1",
+            "state": "zero_owned_affirmed",
+            "target_count": 1,
+            "owned_count": 0,
+            "difference_count": -1,
+            "evidence_refs": [
+              "QR2"
+            ]
+          },
+          {
+            "key": "CARD-B/VAR-B/V1",
+            "state": "held_missing_admin",
+            "target_count": 1,
+            "owned_count": null,
+            "difference_count": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1,
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "optional_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Two distinct copies same variant",
+      "expected_behavior": "Count both.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Same copy across pairs",
+      "expected_behavior": "Hold affected pairs.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Zero no copies only affirmed",
+      "expected_behavior": "Count zero if complete; otherwise hold.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin / partial / blank / optional",
+      "expected_behavior": "Known held, partial separate, blank ignored, optional outside denominator.",
+      "executed": false
+    }
+  ]
+}

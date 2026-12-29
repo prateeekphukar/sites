@@ -1,0 +1,130 @@
+{
+  "scope": {
+    "collection": "COL-A",
+    "binder": "BINDER-A",
+    "revision": "V2",
+    "page_count": 2,
+    "pockets_per_page": 3,
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "P1",
+      "page": 1,
+      "pocket": 1,
+      "copy": "COPY-A",
+      "binder": "BINDER-A",
+      "revision": "V2",
+      "collection": "COL-A"
+    },
+    {
+      "key": "P2",
+      "page": 1,
+      "pocket": 2,
+      "copy": "COPY-B",
+      "binder": "BINDER-A",
+      "revision": "V2",
+      "collection": "COL-A"
+    },
+    {
+      "key": "P3",
+      "page": 1,
+      "pocket": 3,
+      "copy": "COPY-C",
+      "binder": "BINDER-A",
+      "revision": "V2",
+      "collection": "COL-A"
+    },
+    {
+      "key": "P4",
+      "page": 2,
+      "pocket": 1,
+      "copy": "COPY-D",
+      "binder": "BINDER-A",
+      "revision": "V2",
+      "collection": "COL-A"
+    },
+    {
+      "key": "P5",
+      "page": 2,
+      "pocket": 2,
+      "copy": "COPY-E",
+      "binder": "BINDER-A",
+      "revision": "V2",
+      "collection": "COL-A"
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "P1",
+      "id": "O1",
+      "ref": "E1",
+      "page": 1,
+      "pocket": 1,
+      "copy": "COPY-A",
+      "state": "occupied",
+      "binder": "BINDER-A",
+      "revision": "V2",
+      "collection": "COL-A"
+    },
+    {
+      "type": "observation",
+      "key": "P2",
+      "id": "O2",
+      "ref": "E2",
+      "page": 1,
+      "pocket": 2,
+      "copy": null,
+      "state": "empty",
+      "binder": "BINDER-A",
+      "revision": "V2",
+      "collection": "COL-A"
+    },
+    {
+      "type": "observation",
+      "key": "P3",
+      "id": "O3",
+      "ref": "E3",
+      "page": 1,
+      "pocket": 3,
+      "copy": "COPY-D",
+      "state": "occupied",
+      "binder": "BINDER-A",
+      "revision": "V2",
+      "collection": "COL-A"
+    },
+    {
+      "type": "observation",
+      "key": "P4",
+      "id": "O4",
+      "ref": "E4",
+      "page": 2,
+      "pocket": 1,
+      "copy": "COPY-D",
+      "state": "occupied",
+      "binder": "BINDER-A",
+      "revision": "V2",
+      "collection": "COL-A"
+    },
+    {
+      "type": "observation",
+      "key": "P5",
+      "id": "",
+      "ref": "E5",
+      "page": 2,
+      "pocket": 2,
+      "copy": "COPY-E",
+      "state": "occupied",
+      "binder": "BINDER-A",
+      "revision": "V2",
+      "collection": "COL-A"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

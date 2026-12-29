@@ -1,0 +1,127 @@
+{
+  "scope": {
+    "set": "SET-A",
+    "revision": "V2",
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "K1",
+      "base": "BASE-A",
+      "variant": "plain",
+      "target": 2,
+      "required": true,
+      "copies_complete": true,
+      "set": "SET-A",
+      "revision": "V2"
+    },
+    {
+      "key": "K2",
+      "base": "BASE-A",
+      "variant": "variant-A",
+      "target": 1,
+      "required": true,
+      "copies_complete": true,
+      "set": "SET-A",
+      "revision": "V2"
+    },
+    {
+      "key": "K3",
+      "base": "BASE-B",
+      "variant": "plain",
+      "target": 1,
+      "required": true,
+      "copies_complete": true,
+      "set": "SET-A",
+      "revision": "V2"
+    },
+    {
+      "key": "K4",
+      "base": "BASE-B",
+      "variant": "variant-B",
+      "target": 1,
+      "required": true,
+      "copies_complete": true,
+      "set": "SET-A",
+      "revision": "V2"
+    },
+    {
+      "key": "K5",
+      "base": "BASE-C",
+      "variant": "plain",
+      "target": 1,
+      "required": false,
+      "copies_complete": true,
+      "set": "SET-A",
+      "revision": "V2"
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "K1",
+      "id": "O1",
+      "ref": "E1",
+      "base": "BASE-A",
+      "variant": "plain",
+      "copy": "COPY-A",
+      "state": "owned",
+      "set": "SET-A",
+      "revision": "V2"
+    },
+    {
+      "type": "observation",
+      "key": "K1",
+      "id": "O2",
+      "ref": "E2",
+      "base": "BASE-A",
+      "variant": "plain",
+      "copy": "COPY-B",
+      "state": "owned",
+      "set": "SET-A",
+      "revision": "V2"
+    },
+    {
+      "type": "observation",
+      "key": "K2",
+      "id": "O3",
+      "ref": "E3",
+      "base": "BASE-A",
+      "variant": "variant-A",
+      "copy": "COPY-C",
+      "state": "wishlist",
+      "set": "SET-A",
+      "revision": "V2"
+    },
+    {
+      "type": "observation",
+      "key": "K4",
+      "id": "",
+      "ref": "E4",
+      "base": "BASE-B",
+      "variant": "variant-B",
+      "copy": "COPY-D",
+      "state": "owned",
+      "set": "SET-A",
+      "revision": "V2"
+    },
+    {
+      "type": "observation",
+      "key": "K5",
+      "id": "O5",
+      "ref": "E5",
+      "base": "BASE-C",
+      "variant": "plain",
+      "copy": "COPY-E",
+      "state": "owned",
+      "set": "SET-A",
+      "revision": "V2"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

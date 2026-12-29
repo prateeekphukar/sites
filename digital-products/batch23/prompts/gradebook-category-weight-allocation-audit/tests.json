@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Explicit zero",
+    "input_change": "W3 0.00",
+    "expected": "Valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Negative",
+    "input_change": "W1 -1.00",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "W2 ID blank",
+    "expected": "Hold, total and gap null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Weight mismatch",
+    "input_change": "W2 observed 54.49",
+    "expected": "Hold, total/gap null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Optional weight",
+    "input_change": "W4 5.00 optional",
+    "expected": "Excluded from total",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or populated observation change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated",
+    "input_change": "Append unsupported type with evidence",
+    "expected": "Separate unclassified held; identified known key remains held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing administrative ID",
+    "input_change": "Clear observation ID for known key",
+    "expected": "Held, never omit known required key",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,368 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "local schema and independent synthetic fixture arithmetic passed; behavior not model-executed",
+  "valid_example": {
+    "input": {
+      "production": "PROD-A",
+      "shoot": "SHOOT-A",
+      "card": "CARD-A",
+      "revision": "V1",
+      "expected_clips": [
+        {
+          "requirement_id": "R1",
+          "clip": "CLIP-A",
+          "card": "CARD-A",
+          "revision": "V1",
+          "status": "required",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "clip": "CLIP-B",
+          "card": "CARD-A",
+          "revision": "V1",
+          "status": "required",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "clip": "CLIP-C",
+          "card": "CARD-A",
+          "revision": "V1",
+          "status": "required",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": "R4",
+          "clip": "CLIP-D",
+          "card": "CARD-A",
+          "revision": "V1",
+          "status": "optional",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "ingest_records": [
+        {
+          "capture_id": "O1",
+          "clip": "CLIP-A",
+          "card": "CARD-A",
+          "revision": "V1",
+          "state": "copied",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "capture_id": "O2",
+          "clip": "CLIP-B",
+          "card": "CARD-A",
+          "revision": "V1",
+          "state": "failed",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "capture_id": "O3",
+          "clip": "CLIP-C",
+          "card": "CARD-A",
+          "revision": "V1",
+          "state": "not_copied",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "capture_id": "O4",
+          "clip": null,
+          "card": "CARD-A",
+          "revision": "V1",
+          "state": "copied",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "capture_id": null,
+          "clip": null,
+          "card": null,
+          "revision": null,
+          "state": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "known_required_count=3; copied_count=1; assessed_count=2",
+      "limitations": [
+        "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See held logical keys and unidentified row count.",
+          "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+        }
+      ],
+      "results": [
+        {
+          "key": "CLIP-A/CARD-A/V1",
+          "state": "copied_recorded",
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "CLIP-B/CARD-A/V1",
+          "state": "failed_recorded",
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "CLIP-C/CARD-A/V1",
+          "state": "held_missing_admin",
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "known_required_count": 3,
+      "assessed_count": 2,
+      "copied_count": 1,
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "optional_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "production": "PROD-A",
+        "shoot": "SHOOT-A",
+        "card": "CARD-A",
+        "revision": "V1",
+        "expected_clips": [
+          {
+            "requirement_id": "R1",
+            "clip": "CLIP-A",
+            "card": "CARD-A",
+            "revision": "V1",
+            "status": "required",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "clip": "CLIP-B",
+            "card": "CARD-A",
+            "revision": "V1",
+            "status": "required",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "clip": "CLIP-C",
+            "card": "CARD-A",
+            "revision": "V1",
+            "status": "required",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "clip": "CLIP-D",
+            "card": "CARD-A",
+            "revision": "V1",
+            "status": "optional",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "ingest_records": [
+          {
+            "capture_id": "O1",
+            "clip": "CLIP-A",
+            "card": "CARD-A",
+            "revision": "V1",
+            "state": "copied",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "capture_id": "O2",
+            "clip": "CLIP-B",
+            "card": "CARD-A",
+            "revision": "V1",
+            "state": "failed",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "capture_id": "O3",
+            "clip": "CLIP-C",
+            "card": "CARD-A",
+            "revision": "V1",
+            "state": "not_copied",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "capture_id": "O4",
+            "clip": null,
+            "card": "CARD-A",
+            "revision": "V1",
+            "state": "copied",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "capture_id": null,
+            "clip": null,
+            "card": null,
+            "revision": null,
+            "state": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "known_required_count=3; copied_count=1; assessed_count=2",
+        "limitations": [
+          "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "CLIP-A/CARD-A/V1",
+            "state": "copied_recorded",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "CLIP-B/CARD-A/V1",
+            "state": "failed_recorded",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "CLIP-C/CARD-A/V1",
+            "state": "held_missing_admin",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "copied_count": 1,
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "optional_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "CLIP-A/CARD-A/V1",
+            "state": "copied_recorded",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "CLIP-B/CARD-A/V1",
+            "state": "failed_recorded",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "CLIP-C/CARD-A/V1",
+            "state": "held_missing_admin",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "copied_count": 1,
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "optional_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Explicit failed vs not copied vs absent",
+      "expected_behavior": "Assess explicit state; missing held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Wrong card/version or duplicate capture",
+      "expected_behavior": "Hold affected logical key.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Unknown type, extra clip",
+      "expected_behavior": "Hold or separate outside denominator.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known missing admin / partial / wholly blank",
+      "expected_behavior": "Known held, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

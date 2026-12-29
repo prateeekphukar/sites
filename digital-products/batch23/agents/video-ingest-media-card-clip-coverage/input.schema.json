@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Video Ingest Media Card Clip Coverage Input",
+  "type": "object",
+  "properties": {
+    "production": {
+      "type": "string",
+      "minLength": 1
+    },
+    "shoot": {
+      "type": "string",
+      "minLength": 1
+    },
+    "card": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_clips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "clip": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "card": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "requirement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "requirement_id",
+          "clip",
+          "card",
+          "revision",
+          "status",
+          "requirement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ingest_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "capture_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "clip": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "card": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "capture_id",
+          "clip",
+          "card",
+          "revision",
+          "state",
+          "evidence_ref",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "production",
+    "shoot",
+    "card",
+    "revision",
+    "expected_clips",
+    "ingest_records"
+  ],
+  "additionalProperties": false
+}

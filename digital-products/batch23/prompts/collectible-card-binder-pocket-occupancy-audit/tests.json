@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Empty",
+    "input_change": "P2 empty",
+    "expected": "Known mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate copy",
+    "input_change": "P3/P4 both COPY-D",
+    "expected": "Hold both",
+    "model_executed": false
+  },
+  {
+    "scenario": "Outside layout",
+    "input_change": "P1 page 3",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong layout",
+    "input_change": "P1 V1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or populated observation change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated",
+    "input_change": "Append unsupported type with evidence",
+    "expected": "Separate unclassified held; identified known key remains held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing administrative ID",
+    "input_change": "Clear observation ID for known key",
+    "expected": "Held, never omit known required key",
+    "model_executed": false
+  }
+]

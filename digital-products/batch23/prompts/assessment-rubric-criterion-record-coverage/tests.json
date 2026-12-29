@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Explicit zero",
+    "input_change": "C1 score 0",
+    "expected": "Valid recorded value",
+    "model_executed": false
+  },
+  {
+    "scenario": "No score",
+    "input_change": "C3 not_scored",
+    "expected": "Known not scored, no total",
+    "model_executed": false
+  },
+  {
+    "scenario": "Out-of-range",
+    "input_change": "C5 score 2 > max 1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unauthorized exemption",
+    "input_change": "C2 exempt when false",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or populated observation change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated",
+    "input_change": "Append unsupported type with evidence",
+    "expected": "Separate unclassified held; identified known key remains held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing administrative ID",
+    "input_change": "Clear observation ID for known key",
+    "expected": "Held, never omit known required key",
+    "model_executed": false
+  }
+]

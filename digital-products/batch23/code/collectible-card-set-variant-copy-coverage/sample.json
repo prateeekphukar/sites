@@ -1,0 +1,66 @@
+{
+  "set": "SET1",
+  "revision": "V1",
+  "expected": [
+    {
+      "type": "expected",
+      "id": "E1",
+      "evidence": "E1",
+      "revision": "V1",
+      "set": "SET1",
+      "card": "CARD-A",
+      "variant": "plain",
+      "policy": "required",
+      "target": 2,
+      "zeroCopies": false
+    },
+    {
+      "type": "expected",
+      "id": "E2",
+      "evidence": "E2",
+      "revision": "V1",
+      "set": "SET1",
+      "card": "CARD-A",
+      "variant": "variant-A",
+      "policy": "required",
+      "target": 1,
+      "zeroCopies": true
+    },
+    {
+      "type": "expected",
+      "id": "E3",
+      "evidence": "E3",
+      "revision": "V1",
+      "set": "SET1",
+      "card": "CARD-B",
+      "variant": "variant-B",
+      "policy": "optional",
+      "target": 1,
+      "zeroCopies": false
+    }
+  ],
+  "observed": [
+    {
+      "type": "observed",
+      "id": "O1",
+      "evidence": "O1",
+      "revision": "V1",
+      "set": "SET1",
+      "card": "CARD-A",
+      "variant": "plain",
+      "copy": "CP1",
+      "state": "owned"
+    },
+    {
+      "type": "observed",
+      "id": "O2",
+      "evidence": "O2",
+      "revision": "V1",
+      "set": "SET1",
+      "card": "CARD-A",
+      "variant": "plain",
+      "copy": "CP2",
+      "state": "owned"
+    }
+  ]
+}

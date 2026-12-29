@@ -1,0 +1,362 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "local schema and independent synthetic fixture arithmetic passed; behavior not model-executed",
+  "valid_example": {
+    "input": {
+      "exercise": "EX-A",
+      "rubric_revision": "V1",
+      "exempt_allowed": false,
+      "required_criteria": [
+        {
+          "requirement_id": "R1",
+          "criterion": "CRIT-A",
+          "revision": "V1",
+          "max_points": 5,
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "criterion": "CRIT-B",
+          "revision": "V1",
+          "max_points": 3,
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "criterion": "CRIT-C",
+          "revision": "V1",
+          "max_points": 2,
+          "requirement_ref": "QR3"
+        }
+      ],
+      "score_records": [
+        {
+          "observation_id": "O1",
+          "criterion": "CRIT-A",
+          "revision": "V1",
+          "status": "recorded",
+          "recorded_score": 0,
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "criterion": "CRIT-B",
+          "revision": "V1",
+          "status": "recorded",
+          "recorded_score": 3,
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "criterion": "CRIT-C",
+          "revision": "V1",
+          "status": "not_scored",
+          "recorded_score": null,
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "criterion": null,
+          "revision": "V1",
+          "status": "recorded",
+          "recorded_score": 1,
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "criterion": null,
+          "revision": null,
+          "status": null,
+          "recorded_score": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two qualifying scores 0 and 3, missing admin prevents aggregate; both totals null.",
+      "limitations": [
+        "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See held logical keys and unidentified row count.",
+          "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+        }
+      ],
+      "results": [
+        {
+          "key": "CRIT-A/V1",
+          "state": "score_recorded",
+          "max_points": 5,
+          "recorded_score": 0,
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "CRIT-B/V1",
+          "state": "score_recorded",
+          "max_points": 3,
+          "recorded_score": 3,
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "CRIT-C/V1",
+          "state": "held_missing_admin",
+          "max_points": 2,
+          "recorded_score": null,
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "known_required_count": 3,
+      "scored_count": 2,
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "complete_recorded_points": null,
+      "complete_max_points": null
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "exercise": "EX-A",
+        "rubric_revision": "V1",
+        "exempt_allowed": false,
+        "required_criteria": [
+          {
+            "requirement_id": "R1",
+            "criterion": "CRIT-A",
+            "revision": "V1",
+            "max_points": 5,
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "criterion": "CRIT-B",
+            "revision": "V1",
+            "max_points": 3,
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "criterion": "CRIT-C",
+            "revision": "V1",
+            "max_points": 2,
+            "requirement_ref": "QR3"
+          }
+        ],
+        "score_records": [
+          {
+            "observation_id": "O1",
+            "criterion": "CRIT-A",
+            "revision": "V1",
+            "status": "recorded",
+            "recorded_score": 0,
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "criterion": "CRIT-B",
+            "revision": "V1",
+            "status": "recorded",
+            "recorded_score": 3,
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "criterion": "CRIT-C",
+            "revision": "V1",
+            "status": "not_scored",
+            "recorded_score": null,
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "criterion": null,
+            "revision": "V1",
+            "status": "recorded",
+            "recorded_score": 1,
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "criterion": null,
+            "revision": null,
+            "status": null,
+            "recorded_score": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two qualifying scores 0 and 3, missing admin prevents aggregate; both totals null.",
+        "limitations": [
+          "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "CRIT-A/V1",
+            "state": "score_recorded",
+            "max_points": 5,
+            "recorded_score": 0,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "CRIT-B/V1",
+            "state": "score_recorded",
+            "max_points": 3,
+            "recorded_score": 3,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "CRIT-C/V1",
+            "state": "held_missing_admin",
+            "max_points": 2,
+            "recorded_score": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "scored_count": 2,
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "complete_recorded_points": null,
+        "complete_max_points": null
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fabricated metadata only. No actual records, media, files, educational decisions, card imagery, trading or external action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve required administration/evidence independently; do not invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "CRIT-A/V1",
+            "state": "score_recorded",
+            "max_points": 5,
+            "recorded_score": 0,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "CRIT-B/V1",
+            "state": "score_recorded",
+            "max_points": 3,
+            "recorded_score": 3,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "CRIT-C/V1",
+            "state": "held_missing_admin",
+            "max_points": 2,
+            "recorded_score": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "scored_count": 2,
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "complete_recorded_points": null,
+        "complete_max_points": null
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Explicit zero vs blank",
+      "expected_behavior": "Zero scored; blank held if recorded.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Out of range/exempt without scope",
+      "expected_behavior": "Hold.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate/stale/unknown type",
+      "expected_behavior": "Hold.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin/partial/blank or incomplete set",
+      "expected_behavior": "Known required held, partial separate, blank ignored; totals null.",
+      "executed": false
+    }
+  ]
+}
