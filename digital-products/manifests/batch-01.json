@@ -68,7 +68,72 @@
   "batch": "01",
   "product_kits": [],
   "sales_packages": [],
-  "shared_product_files": [],
+  "shared_product_files": [
+    {
+      "path": "sheets/native-qa-resolution-habit-subscriptions.json",
+      "sha256": "0cf26322b9831b49a463a3d0853263aad433cdcbb4a6f30fb2f13cbc544710ac"
+    },
+    {
+      "path": "sheets/verify_review_recalc.py",
+      "sha256": "b0f1e5f8538f13620c78cb0d1219120901b4ea14fd2c12cd923d001cfb2a6b6c"
+    },
+    {
+      "path": "sheets/verify_sheets.py",
+      "sha256": "aecae8e3f8e57cf6c6e81490b4f387296efe76c71c1f0e11d4f4f4b5c604530e"
+    },
+    {
+      "path": "sheets/verification.json",
+      "sha256": "59ed3e7654be0fa6bba3c048108fb65dfd1ec10803be265d7ece13f6f6558de3"
+    },
+    {
+      "path": "sheets/review-recalc.json",
+      "sha256": "317e6bb9935cf6bc6377bfdae25a452ed8a22e3bb5658b373ba431d62348b607"
+    },
+    {
+      "path": "sheets/manifest.json",
+      "sha256": "05e835892a355d58aabb35a227ab493363e99024bfbe93631d316eca6da89247"
+    },
+    {
+      "path": "sheets/README.md",
+      "sha256": "1d513610d70ffddab61d76425f6e426dac57940f6fd3d2989913f429cfc321bc"
+    },
+    {
+      "path": "sheets/NATIVE-REPAIR-QA.md",
+      "sha256": "756e29f301b681a38251a2cbefb1d254121e2ef4c8134846ab95b034e5e551a5"
+    },
+    {
+      "path": "sheets/build_sheets.py",
+      "sha256": "86aec9a9e69502fd5951e1de6dd3372fe77464f61835c6ea13abb7f4e5a9acc4"
+    },
+    {
+      "path": "sheets/previews/freelance-project-profitability.png",
+      "sha256": "a1574cd80f2bac5932b7541138870ce28adcbce3a2c19cb99d4d573c6b3ef3f4"
+    },
+    {
+      "path": "sheets/previews/invoice-follow-up-desk.png",
+      "sha256": "5e1bd9d76e86236958811dc60f1ef92e78ccf68530446d1668923855249a7112"
+    },
+    {
+      "path": "sheets/previews/weekly-habit-scorecard.png",
+      "sha256": "1b8ced9ddb4e64de716284dc397cb8043073b7daf93c322b2c5c809b6afd196a"
+    },
+    {
+      "path": "sheets/previews/cash-movement-ledger.png",
+      "sha256": "4f6747d6088e2530f5f7c3802c004ac2d2e004662c60aa0934f9fd8a05ef0308"
+    },
+    {
+      "path": "sheets/previews/2027-resolution-milestones.png",
+      "sha256": "85a2884335fedea603fe7a0e63d1e90fbc51ddd02e74ee46ae09cee126da75d4"
+    },
+    {
+      "path": "sheets/previews/weekly-time-budget-audit.png",
+      "sha256": "b4a4c5ad7168394c4e879e9c97c3d12c6391db2407c59d94a3f81ea213ec0447"
+    },
+    {
+      "path": "sheets/previews/subscription-renewal-cost-planner.png",
+      "sha256": "f5887bcc0dbaa45f87a2738db7d513600da8f829a0ed6aa85348a9498aaca43c"
+    }
+  ],
   "templates": [
     {
       "files": [
@@ -330,84 +395,84 @@
       "files": [
         {
           "path": "sheets/2027-resolution-milestones.xlsx",
-          "sha256": "8e65052d202a30d24d9f14cc1ace4fdd46edbdf3dd3966bd35fa9dbec20af613"
+          "sha256": "e17c0083f10c77a8c496a465f08e729a339394402faf3b4c69058e67b2f269ba"
         }
       ],
       "id": "sheets/2027-resolution-milestones.xlsx",
       "platform": "sheets",
-      "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested; one native Google Sheets import subsequently verified: chart and cell validation present; fictional input 3 to 6 changed row progress 25% to 50%, dashboard 44.6667% to 49.6667%, restored original values. Visual rendering not checked.",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "goal-planning"
     },
     {
       "files": [
         {
           "path": "sheets/weekly-habit-scorecard.xlsx",
-          "sha256": "3a917e779914e0da90e6c19d42a922735c9e41aac5bf773399883c65bb970dc3"
+          "sha256": "2e1d5bbd1fc3862523906123de971f326ca552b473dc14eaf5047f6aa4c54221"
         }
       ],
       "id": "sheets/weekly-habit-scorecard.xlsx",
       "platform": "sheets",
-      "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested; subsequently imported natively to Google Sheets, chart/validation metadata verified, changed and restored a synthetic input; row and dashboard recalculate correctly. Visual rendering untested.",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "habit-experiment"
     },
     {
       "files": [
         {
           "path": "sheets/weekly-time-budget-audit.xlsx",
-          "sha256": "80d1a3b13665399e38fdf60cba85e216fb4be9101d828865d92496659b13aa93"
+          "sha256": "6342a61b44fb010f74622a83188f8c9cc8473396c78cf5249f0f295ce52db6fd"
         }
       ],
       "id": "sheets/weekly-time-budget-audit.xlsx",
       "platform": "sheets",
-      "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested; subsequently imported natively to Google Sheets, chart/validation metadata verified, changed and restored a synthetic input; row and dashboard recalculate correctly. Visual rendering untested.",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "weekly-capacity"
     },
     {
       "files": [
         {
           "path": "sheets/cash-movement-ledger.xlsx",
-          "sha256": "7bbd340c72d7dd23745fe80cb6ca975d3f61c31a8739fd2eea29950a19a8f5b7"
+          "sha256": "33dedf6ef70c41338350b2d6d2e508d1ce8a66ed006b5882ccd952f9454d1745"
         }
       ],
       "id": "sheets/cash-movement-ledger.xlsx",
       "platform": "sheets",
-      "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "cash-movement"
     },
     {
       "files": [
         {
           "path": "sheets/invoice-follow-up-desk.xlsx",
-          "sha256": "6fba1b6313254029d9d53235691a6ddecd27374cb010d544e0009576f248ab8f"
+          "sha256": "68e4ec041de001271fdf9ca172920845b65309693dbdfa0f488510344cccf595"
         }
       ],
       "id": "sheets/invoice-follow-up-desk.xlsx",
       "platform": "sheets",
-      "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "invoice-receivables"
     },
     {
       "files": [
         {
           "path": "sheets/subscription-renewal-cost-planner.xlsx",
-          "sha256": "80af40b4854ddfbb55953ca8ad4d3f0a1a120c5adc349a321f7eb7c5fc1edb07"
+          "sha256": "e753300316a17ea6e90dcbe49dd22e57d94c272663e28e10d13e01426be23a48"
         }
       ],
       "id": "sheets/subscription-renewal-cost-planner.xlsx",
       "platform": "sheets",
-      "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "subscription-renewals"
     },
     {
       "files": [
         {
           "path": "sheets/freelance-project-profitability.xlsx",
-          "sha256": "af11a31473aa3567127b664c0e3e14542788dc04b764bd67de7f626c215b098f"
+          "sha256": "2984d06522e536fc2bd8b4e30cbc05c65ca14a13f833382568aad5ecf124c8af"
         }
       ],
       "id": "sheets/freelance-project-profitability.xlsx",
       "platform": "sheets",
-      "qa": "XLSX file/chart/validation/formula structure and expected cached KPIs verified; native Sheets and independent engine recalculation not tested",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "freelance-profitability"
     }
   ]

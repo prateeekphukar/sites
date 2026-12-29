@@ -689,6 +689,58 @@
     {
       "path": "batch05/prompts/README.md",
       "sha256": "548dc410d7725f5451d3696636408d936e9a2e0f5e186d7e69a76df857a7b4f4"
+    },
+    {
+      "path": "batch05/sheets/verify_sheets.py",
+      "sha256": "575c72d71680d8db9249f4103f0c4fe5125f11a8a12fe4536eac20223c20081a"
+    },
+    {
+      "path": "batch05/sheets/verification.json",
+      "sha256": "f8eb1615dbf8456ad1f83112feea2cd49390ec017758751f5d109361bcc94989"
+    },
+    {
+      "path": "batch05/sheets/manifest.json",
+      "sha256": "6003caa22cc98937a8f0b646706f9bd994ac6cdbc00210b263c61871343d197a"
+    },
+    {
+      "path": "batch05/sheets/README.md",
+      "sha256": "ccb9bc53c28eb920adee3079d762e7cd7a9f39ad029e9a2509c1add32a50dd81"
+    },
+    {
+      "path": "batch05/sheets/NATIVE-REPAIR-QA.md",
+      "sha256": "95e63b82ca0defecfa520daf375ab4fe11b6d6d02be214def8cb55d8b9e14a4f"
+    },
+    {
+      "path": "batch05/sheets/CORRECTIVE-QA.md",
+      "sha256": "d03482933e0770fab08020639d6403a3e813c50bcf40d361384601d1b9fc7c23"
+    },
+    {
+      "path": "batch05/sheets/build_sheets.py",
+      "sha256": "d480114f29ce41959445dbd7ba6833eae39541092bd3e188c0b218fa09da5df9"
+    },
+    {
+      "path": "batch05/sheets/previews/stock-ageing-inactive-inventory-review.png",
+      "sha256": "311f18f95c7efd6286439976f1db2c859257d1cffc28ce389c390ab1914862ae"
+    },
+    {
+      "path": "batch05/sheets/previews/supplier-on-time-quality-scorecard.png",
+      "sha256": "c9088ee87bedf3bacd7dce542eb0431dc4808b4f7ea1a3980e309115445dd337"
+    },
+    {
+      "path": "batch05/sheets/previews/recurring-contract-renewal-decision-dashboard.png",
+      "sha256": "b07e00ef8882d94ea787eaa44b88382377aaf5720dfef24177ca4ebd7e312a91"
+    },
+    {
+      "path": "batch05/sheets/previews/purchase-request-threshold-review-verified-static.png",
+      "sha256": "68a51bbe5ce9aa0dc2951e51b97ebf58e1af87e1a54199f8bc70728425deb746"
+    },
+    {
+      "path": "batch05/sheets/previews/packaging-fit-unit-cost-comparison.png",
+      "sha256": "1eaea05c0469740027c87f703a7a725667bac4ca1002ebae5b2dfac32c17d2ff"
+    },
+    {
+      "path": "batch05/sheets/previews/sop-competency-signoff-evidence-matrix.png",
+      "sha256": "952f15331d3a2b207c2bc9d79bb967376994bd0373c6081ab2f477cbae3a5957"
     }
   ],
   "templates": [
@@ -896,72 +948,72 @@
       "files": [
         {
           "path": "batch05/sheets/supplier-on-time-quality-scorecard.xlsx",
-          "sha256": "bf7a038ca5072c751d8aad7fba0701aa6d214d166debcc636b559779370c930e"
+          "sha256": "8de9a95b072fc6b6edc04c9bedbb03886ad2e39ba04e8243b3c2e1f4a7ea2ccd"
         }
       ],
       "id": "batch05/sheets/supplier-on-time-quality-scorecard.xlsx",
       "platform": "sheets",
-      "qa": "Designed chart, KPI metrics, conditional highlights, 200 ready rows validation; 75 demo formula-cell and 18 KPI checks across six workbooks. Native Sheets import and visual rendering not checked.",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "supplier-performance-scorecard"
     },
     {
       "files": [
         {
           "path": "batch05/sheets/purchase-request-threshold-review.xlsx",
-          "sha256": "72bc0f8594f13728ea1cf4e03d71a18460f2c47dadf4b3fca2cb65d379e21bca"
+          "sha256": "ad3961cdfc12597e86c7e957ac845e83e1016f1cc54022a5733ba428f70c3503"
         }
       ],
       "id": "batch05/sheets/purchase-request-threshold-review.xlsx",
       "platform": "sheets",
-      "qa": "Designed chart, KPI metrics, conditional highlights, 200 ready rows validation; 75 demo formula-cell and 18 KPI checks across six workbooks. Native Sheets import and visual rendering not checked.",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results. Local source-layout snapshot uses native-confirmed stored values due to local renderer formula limitation.",
       "workflow_family": "purchase-threshold-review"
     },
     {
       "files": [
         {
           "path": "batch05/sheets/sop-competency-signoff-evidence-matrix.xlsx",
-          "sha256": "39d891494ff00c4fe8275c33de0552a9e24e2c0558801732a3f7f1ae72112563"
+          "sha256": "5d1dc50b616087b4711c4018b5d59ad9967342f849666f72490684b733d5db92"
         }
       ],
       "id": "batch05/sheets/sop-competency-signoff-evidence-matrix.xlsx",
       "platform": "sheets",
-      "qa": "Designed chart, KPI metrics, conditional highlights, 200 ready rows validation; 75 demo formula-cell and 18 KPI checks across six workbooks. Native Sheets import and visual rendering not checked.",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "sop-competency-evidence"
     },
     {
       "files": [
         {
           "path": "batch05/sheets/packaging-fit-unit-cost-comparison.xlsx",
-          "sha256": "272faec1783045447681c341fa96f2758eb45be3c28c8077ea356961bd4244db"
+          "sha256": "cdbbfc72931a842f06a93ac487f627d380d582dc1f08bb997c059863f59a15d3"
         }
       ],
       "id": "batch05/sheets/packaging-fit-unit-cost-comparison.xlsx",
       "platform": "sheets",
-      "qa": "Designed chart, KPI metrics, conditional highlights, 200 ready rows validation; 75 demo formula-cell and 18 KPI checks across six workbooks. Native Sheets import and visual rendering not checked.",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "packaging-fit-cost"
     },
     {
       "files": [
         {
           "path": "batch05/sheets/stock-ageing-inactive-inventory-review.xlsx",
-          "sha256": "4d445c698af612031d918567df1b11a4e05bf9b770cbb222ea163c0344b42e58"
+          "sha256": "b88981a74fce4e753a1ee4b7ca3d977c46919b6c21189b74c7f3d3d204aca071"
         }
       ],
       "id": "batch05/sheets/stock-ageing-inactive-inventory-review.xlsx",
       "platform": "sheets",
-      "qa": "Designed chart, KPI metrics, conditional highlights, 200 ready rows validation; 75 demo formula-cell and 18 KPI checks across six workbooks. Native Sheets import and visual rendering not checked.",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "stock-ageing"
     },
     {
       "files": [
         {
           "path": "batch05/sheets/recurring-contract-renewal-decision-dashboard.xlsx",
-          "sha256": "85597d603cb672d7b7ec1c5265c1c6bb08b47bbc2782a22312d6daf5dab4efb0"
+          "sha256": "b3388a48d1e036117b36298d75174ec70c8514ab1093953e52536ad24531ab4b"
         }
       ],
       "id": "batch05/sheets/recurring-contract-renewal-decision-dashboard.xlsx",
       "platform": "sheets",
-      "qa": "Designed chart, KPI metrics, conditional highlights, 200 ready rows validation; 75 demo formula-cell and 18 KPI checks across six workbooks. Native Sheets import and visual rendering not checked.",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "contract-renewal-decision"
     }
   ]

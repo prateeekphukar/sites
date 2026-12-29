@@ -9,9 +9,11 @@
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Weighted on-time delivery rate": 0.8571428571428571,
-      "Weighted unit acceptance rate": 0.9469387755102041,
-      "Units not accepted": 26
+      "Assessed weighted on-time rate": 0.8571428571428571,
+      "Assessed weighted acceptance rate": 0.9469387755102041,
+      "Assessed units not accepted": 26,
+      "Held identified input rows": 0,
+      "Unlinked supplier-period rows": 0
     },
     "workflow_family": "supplier-performance-scorecard",
     "dedup_note": "Treat matching Notion/Obsidian workflow as a format variant, not another unique family."
@@ -22,13 +24,15 @@
     "file": "purchase-request-threshold-review.xlsx",
     "sample_rows": 4,
     "ready_rows": 200,
-    "formula_columns": 3,
+    "formula_columns": 4,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Total requested value (all rows)": 570,
-      "Requests above threshold": 3,
-      "Needs approval-evidence review": 1
+      "Measured requested value": 570,
+      "Measured requests above threshold": 3,
+      "Measured: needs human review": 2,
+      "Held identified input rows": 0,
+      "Unlinked input rows (missing ID)": 0
     },
     "workflow_family": "purchase-threshold-review",
     "dedup_note": "Treat matching Notion/Obsidian workflow as a format variant, not another unique family."
@@ -39,13 +43,15 @@
     "file": "sop-competency-signoff-evidence-matrix.xlsx",
     "sample_rows": 5,
     "ready_rows": 200,
-    "formula_columns": 2,
+    "formula_columns": 3,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Assessments with status": 5,
-      "Evidence-backed sign-offs": 2,
-      "Sign-off fraction": 0.4
+      "Named member/SOP assessment rows": 5,
+      "Evidence-backed sign-off rows": 2,
+      "Sign-off share of named rows": 0.4,
+      "Held named assessment rows": 1,
+      "Unlinked rows (member/SOP missing)": 0
     },
     "workflow_family": "sop-competency-evidence",
     "dedup_note": "Treat matching Notion/Obsidian workflow as a format variant, not another unique family."
@@ -56,13 +62,15 @@
     "file": "packaging-fit-unit-cost-comparison.xlsx",
     "sample_rows": 4,
     "ready_rows": 200,
-    "formula_columns": 3,
+    "formula_columns": 4,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Dimensionally tested options": 4,
+      "Dimensionally assessed options": 4,
       "Dimensionally fitting options": 3,
-      "Lowest eligible material cost": 1.0
+      "Lowest eligible material cost": 1,
+      "Held identified input rows": 0,
+      "Unlinked options (missing ID)": 0
     },
     "workflow_family": "packaging-fit-cost",
     "dedup_note": "Treat matching Notion/Obsidian workflow as a format variant, not another unique family."
@@ -73,13 +81,15 @@
     "file": "stock-ageing-inactive-inventory-review.xlsx",
     "sample_rows": 5,
     "ready_rows": 200,
-    "formula_columns": 5,
+    "formula_columns": 6,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Recorded stock carrying value": 218,
-      "Received 90+ days value": 110,
-      "90+ days inactive review value": 60
+      "Assessed stock carrying value": 218,
+      "Assessed receipt 90+ days value": 110,
+      "Assessed inactive 90+ days value": 60,
+      "Held identified input rows": 0,
+      "Unlinked rows (missing lot ID)": 0
     },
     "workflow_family": "stock-ageing",
     "dedup_note": "Treat matching Notion/Obsidian workflow as a format variant, not another unique family."
@@ -90,13 +100,15 @@
     "file": "recurring-contract-renewal-decision-dashboard.xlsx",
     "sample_rows": 5,
     "ready_rows": 200,
-    "formula_columns": 4,
+    "formula_columns": 5,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Open notice deadlines ≤30 days": 4,
-      "Unresolved current annual cost": 2000,
-      "Proposed annual cost change": 300
+      "Assessed open deadlines ≤30 days": 4,
+      "Assessed unresolved annual cost": 2000,
+      "Assessed proposed cost change": 300,
+      "Held identified input rows": 0,
+      "Unlinked rows (missing agreement)": 0
     },
     "workflow_family": "contract-renewal-decision",
     "dedup_note": "Treat matching Notion/Obsidian workflow as a format variant, not another unique family."

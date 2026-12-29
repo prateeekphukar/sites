@@ -4,6 +4,7 @@ from pathlib import Path
 from datetime import date, datetime
 import json
 import xlsxwriter
+from xlsxwriter.utility import xl_col_to_name
 OUT=Path(__file__).resolve().parent
 START, END=6,205
 def rng(c):return "Tracker!$"+c+"$6:$"+c+"$205"
@@ -19,7 +20,83 @@ def total(rows,c):return sum(x[c] for x in rows)
 def cnt():return f'=COUNTA({rng("A")})'
 def metric(label,formula,value,kind="n"):return label,formula,value,kind
 
+# Eligibility policy: populated incomplete records held, explicit zero valid, empty rows excluded.
+# The only accepted inputs are the documented category + numeric/date ranges.
+POLICY={
+ "inventory-value-restock-planner":("H",("C","D","E","F","G","H"),("C","D","G","H"),{"C":1e7,"D":1e7,"E":1e12,"F":1e7,"G":365,"H":1e7}),
+ "order-fulfilment-backlog":("F",("C","D","E","F"),("C","D","E","F"),{"E":1e7,"F":1e7}),
+ "break-even-units-scenario-lab":("E",("C","D","E"),(),{"C":1e12,"D":1e12,"E":1e12}),
+ "payment-fee-scenario-estimator":("F",("C","D","E","F"),("C",),{"C":1e7,"D":1e12,"E":1,"F":1e12}),
+ "stocktake-variance-register":("E",("C","D","E"),("C","D"),{"C":1e7,"D":1e7,"E":1e12}),
+ "purchase-order-receiving-reconciliation":("F",("C","D","E","F"),("C","D","E"),{"C":1e7,"D":1e7,"E":1e7,"F":1e12}),
+ "campaign-utm-performance-log":("H",("D","E","F","G","H"),("D","E","F"),{"D":1e8,"E":1e8,"F":1e8,"G":1e12,"H":1e12}),
+}
+def state_formula(slug,r,groups):
+    last,nums,ints,limits=POLICY[slug]
+    valid_group='OR('+','.join(f'B{r}="{g}"' for g in groups)+')'
+    tests=[f'COUNT({",".join(c+str(r) for c in nums)})={len(nums)}']
+    tests += [f'AND({c}{r}>=0,{c}{r}<={v:g})' for c,v in limits.items()]
+    tests += [f'{c}{r}=INT({c}{r})' for c in ints]
+    if slug=="order-fulfilment-backlog":
+        tests += [f'AND(C{r}>=DATE(2000,1,1),C{r}<=DATE(2100,12,31),D{r}>=C{r},D{r}<=DATE(2100,12,31),ISNUMBER(Dashboard!$C$3),Dashboard!$C$3=INT(Dashboard!$C$3),Dashboard!$C$3>=DATE(2000,1,1),Dashboard!$C$3<=DATE(2100,12,31))']
+    logical = f'LEN(TRIM(B{r}&""))=0'
+    if slug=="campaign-utm-performance-log":logical=f'OR({logical},LEN(TRIM(C{r}&""))=0)'
+    # Aliases case-insensitive; Excel COUNTIF wildcard escapes make literal comparisons.
+    dup=f'COUNTIF($A$6:$A$205,"="&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(A{r}&"","~","~~"),"*","~*"),"?","~?"))>1'
+    extra='"Eligible"'
+    if slug=="break-even-units-scenario-lab":extra=f'IF(COUNTIF($B$6:$B$205,B{r})>1,"Held duplicate scenario category","Eligible")'
+    if slug=="purchase-order-receiving-reconciliation":extra=f'IF(D{r}+E{r}>C{r},"Held received excess","Eligible")'
+    if slug=="order-fulfilment-backlog":extra=f'IF(F{r}>E{r},"Held excess dispatch","Eligible")'
+    if slug=="campaign-utm-performance-log":extra=f'IF(E{r}>D{r},"Held clicks exceed impressions","Eligible")'
+    return f'=IF(COUNTA(A{r}:{last}{r})=0,"",IFERROR(IF(LEN(TRIM(A{r}&""))=0,"Held missing alias",IF({logical},"Held missing logical field",IF(TRIM(A{r}&"")<>A{r}&"","Held invalid alias whitespace",IF({dup},"Held duplicate alias",IF(NOT({valid_group}),"Held unknown category",IF(NOT(AND({",".join(tests)})),"Held invalid/missing input",{extra})))))),"Held invalid/missing input"))'
+def baseline_state(slug,row):
+    if slug=="purchase-order-receiving-reconciliation" and row[3]+row[4]>row[2]:return "Held received excess"
+    return "Eligible"
+def apply_policy(slug,headers,rows,formulas,types,metrics,groups,series,gs,gv,instructions):
+    status_index=len(headers);status_col=xl_col_to_name(status_index);status_range=rng(status_col)
+    eligible=[x for x in rows if baseline_state(slug,x)=="Eligible"]
+    new={}
+    for col,(fn,v) in formulas.items():
+        def fixed(r,fn=fn,col=col):
+            old=fn(r);prefix=f'=IF(A{r}="","",';assert old.startswith(prefix)
+            original=old[len(prefix):-1]
+            # Existing textual status columns display the explicit reason, not a fictitious clear.
+            fail=f'{status_col}{r}' if (slug,col) in [("order-fulfilment-backlog",7),("purchase-order-receiving-reconciliation",8)] else '""'
+            return f'=IF({status_col}{r}="","",IF({status_col}{r}="Eligible",{original},{fail}))'
+        def cache(x,v=v,col=col):
+            status=baseline_state(slug,x)
+            return v(x) if status=="Eligible" else status if (slug,col) in [("order-fulfilment-backlog",7),("purchase-order-receiving-reconciliation",8)] else ""
+        new[col]=(fixed,cache)
+    new[status_index]=(lambda r:state_formula(slug,r,groups),lambda x:baseline_state(slug,x))
+    headers=[*headers,"Input review"]
+    types={**types,status_index:"t"}
+    def esum(c):return f'SUMIF({status_range},"Eligible",{rng(c)})'
+    def egroup(c,r):return f'SUMIFS({rng(c)},{rng("B")},B{r},{status_range},"Eligible")'
+    if slug=="payment-fee-scenario-estimator":
+        metrics=[metric("Eligible aggregate gross",f'={esum("D")}',sum(x[3] for x in eligible),'a'),metrics[1],metrics[2]]
+    elif slug=="purchase-order-receiving-reconciliation":
+        metrics=[metric("Eligible units not accepted",f'=SUM({rng("G")})',sum(max(0,x[2]-x[3]) for x in eligible),'i'),metric("Eligible rejected units",f'={esum("E")}',sum(x[4] for x in eligible),'i'),metric("Eligible accepted at PO cost",f'=SUM({rng("H")})',sum(x[3]*x[5] for x in eligible),'a')]
+        gs=lambda r,j:f'={egroup("G" if j==0 else "E",r)}'
+        gv=lambda g,j:sum((max(0,x[2]-x[3]) if j==0 else x[4]) for x in eligible if x[1]==g)
+    elif slug=="campaign-utm-performance-log":
+        metrics=[metric("Eligible weighted click rate",f'=IF({esum("D")}=0,"",{esum("E")}/{esum("D")})',safe(total(eligible,4),total(eligible,3)),'p'),metric("Eligible conversions per click",f'=IF({esum("E")}=0,"",{esum("F")}/{esum("E")})',safe(total(eligible,5),total(eligible,4)),'p'),metric("Eligible revenue / spend",f'=IF({esum("H")}=0,"",{esum("G")}/{esum("H")})',safe(total(eligible,6),total(eligible,7)),'n')]
+        gs=lambda r,j:f'={egroup("G" if j==0 else "H",r)}'
+        gv=lambda g,j:breakdown(eligible,1,6,g,j)
+        # Explicit denominator zero means undefined at row level, not 0.
+    elif slug=="break-even-units-scenario-lab":
+        metrics=[metric("Eligible alternatives",f'=COUNTIF({status_range},"Eligible")',len(eligible),'i'),*metrics[1:]]
+        series=["Break-even units (blank if unavailable)"]
+        gs=lambda r,j:f'=IF(COUNTIFS({rng("B")},B{r},{rng("G")},">=0",{rng("G")},"<>")=0,"",SUMIF({rng("B")},B{r},{rng("G")}))'
+        import math
+        gv=lambda g,j:sum(math.ceil(x[4]/(x[2]-x[3])) for x in eligible if x[1]==g and x[2]>x[3]) if any(x[1]==g and x[2]>x[3] for x in eligible) else ""
+    metrics=[*metrics,metric("Held input rows",f'=COUNTIF({status_range},"Held*")',len(rows)-len(eligible),'i')]
+    instructions=[*instructions,"Held input rows are excluded from calculated results and eligible totals. Review the last Tracker column; missing alias, missing logical field, duplicate alias, unknown category or invalid input remains visible. Fully empty rows are excluded."]
+    if slug=="purchase-order-receiving-reconciliation":instructions.append("Excess receipts are held in full until reconciled; raw quantities remain visible in Tracker but are not included in eligible dashboard totals.")
+    if slug=="payment-fee-scenario-estimator":instructions.append("Totals are arithmetic across only comparable non-overlapping scenarios/periods in one currency. Do not sum mutually exclusive alternatives.")
+    if slug=="break-even-units-scenario-lab":instructions.append("No finite break-even shows a blank numeric result and dashboard breakdown cell; chart rendering of blanks varies by app. True numeric zero is distinct in the breakdown table.")
+    return headers,new,types,metrics,series,gs,gv,instructions
 def make(title,slug,description,headers,rows,formulas,validation,types,metrics,groups,series,gs,gv,instructions,asof=None):
+    headers,formulas,types,metrics,series,gs,gv,instructions=apply_policy(slug,headers,rows,formulas,types,metrics,groups,series,gs,gv,instructions)
     wb=xlsxwriter.Workbook(OUT/(slug+'.xlsx'))
     wb.set_properties({'title':title,'author':'Peedeefff','comments':'Original template with fictional example data. No macros.'})
     wb.set_calc_mode('auto')
@@ -28,6 +105,7 @@ def make(title,slug,description,headers,rows,formulas,validation,types,metrics,g
     hint=wb.add_format({'font_size':11,'font_color':'#536E7B','text_wrap':True,'valign':'vcenter'})
     heading=wb.add_format({'font_color':'#FFFFFF','bg_color':teal,'bold':True,'text_wrap':True,'valign':'vcenter'})
     card=wb.add_format({'font_color':navy,'bg_color':light,'bold':True,'valign':'vcenter','text_wrap':True})
+    attention=wb.add_format({'bg_color':'#FFE1D7','font_color':'#932D20','bold':True})
     text_style=wb.add_format({'font_size':12,'font_color':ink,'text_wrap':True,'valign':'vcenter'})
     styles={}
     for k,numfmt in {'t':'@','n':'0.00','i':'0','a':'#,##0.00;[Red]-#,##0.00','p':'0%','d':'yyyy-mm-dd'}.items():
@@ -67,6 +145,7 @@ def make(title,slug,description,headers,rows,formulas,validation,types,metrics,g
     for j in formulas:
         if types.get(j)=='p':
             tracker.conditional_format(START-1,j,END-1,j,{'type':'data_bar','bar_color':'#29B5AA'})
+    tracker.conditional_format(START-1,n-1,END-1,n-1,{'type':'text','criteria':'containing','value':'Held','format':attention})
     dash=wb.add_worksheet('Dashboard');dash.hide_gridlines(2);dash.set_tab_color('#F3AC58')
     dash.set_column('A:A',4);dash.set_column('B:B',31);dash.set_column('C:E',19);dash.set_column('F:L',13);dash.set_row(1,44)
     dash.merge_range('B2:L2',title+'  |  Dashboard',title_style)
@@ -84,8 +163,8 @@ def make(title,slug,description,headers,rows,formulas,validation,types,metrics,g
     chart=wb.add_chart({'type':'column'})
     for j in range(len(series)):
         chart.add_series({'name':['Dashboard',gr-1,j+2],'categories':['Dashboard',gr,1,gr+len(groups)-1,1],
-            'values':['Dashboard',gr,j+2,gr+len(groups)-1,j+2],'fill':{'color':[teal,'#F3AC58','#617E93'][j]},'border':{'none':True}})
-    chart.set_title({'name':'At a glance'});chart.set_legend({'position':'bottom'} if len(series)>1 else {'none':True})
+            'values':['Dashboard',gr,j+2,gr+len(groups)-1,j+2],'values_data':[None if gv(g,j)=='' else gv(g,j) for g in groups],'fill':{'color':[teal,'#F3AC58','#617E93'][j]},'border':{'none':True}})
+    chart.show_blanks_as('gap');chart.set_title({'name':'At a glance'});chart.set_legend({'position':'bottom'} if len(series)>1 else {'none':True})
     chart.set_chartarea({'border':{'none':True},'fill':{'color':'#FFFFFF'}})
     chart.set_plotarea({'border':{'none':True},'fill':{'color':'#F3FAF8'}})
     chart.set_size({'width':610,'height':345});dash.insert_chart('F5',chart)
@@ -117,7 +196,7 @@ def backlog():
     return make('Order Fulfilment Backlog','order-fulfilment-backlog','Write down dispatch commitments, partial shipments, open quantities and overdue work.',
       ['Order reference','Sales channel','Order date','Dispatch due','Units ordered','Units dispatched','Open units','Fulfilment status'],rows,
       {6:(guard(lambda r:f'IF(COUNT(E{r}:F{r})<2,"",MAX(0,E{r}-F{r}))'),balance),
-       7:(guard(lambda r:f'IF(OR(D{r}="",G{r}=""),"",IF(F{r}>E{r},"Review",IF(G{r}=0,"Complete",IF(D{r}<Dashboard!$C$3,"Overdue","Open"))))'),status)},
+       7:(guard(lambda r:f'IF(ISNUMBER(G{r}),IF(G{r}=0,"Complete",IF(D{r}<Dashboard!$C$3,"Overdue","Open")),"")'),status)},
       {1:options(groups),2:dateval(),3:dateval(),4:integer(10000000),5:integer(10000000)},{2:'d',3:'d',4:'i',5:'i',6:'i'},
       [metric('Open order units',f'=SUM({rng("G")})',sum(map(balance,rows)),'i'),metric('Overdue order units',f'=SUMIF({rng("H")},"Overdue",{rng("G")})',sum(balance(x) for x in rows if status(x)=='Overdue'),'i'),metric('Orders with outstanding units',f'=COUNTIF({rng("G")},">0")',sum(balance(x)>0 for x in rows),'i')],
       groups,['Open units'],lambda r,j:f'=SUMIF({rng("B")},B{r},{rng("G")})',lambda g,j:sum(balance(x) for x in rows if x[1]==g),
@@ -136,7 +215,7 @@ def break_even():
       {1:options(groups),2:positive(),3:positive(),4:positive()},{2:'a',3:'a',4:'a',5:'a',6:'i',7:'a'},
       [metric('Alternative scenarios',cnt(),len(rows),'i'),metric('Positive-margin scenarios',f'=COUNT({rng("G")})',sum(isinstance(units(x),int) for x in rows),'i'),metric('Fewest break-even units',f'=IF(COUNT({rng("G")})=0,"",MIN({rng("G")}))',min(units(x) for x in rows if isinstance(units(x),int)),'i')],
       groups,['Break-even units (zero may mean unavailable)'],lambda r,j:f'=SUMIF({rng("B")},B{r},{rng("G")})',lambda g,j:sum(units(x) for x in rows if x[1]==g and isinstance(units(x),int)),
-      ['Each row is a separate alternative price/cost scenario. Give each charted scenario a unique label to avoid summing alternative cases.','No positive unit contribution means no finite break-even under these assumptions; those cells are blank and appear zero in the chart. A true zero can occur with zero fixed costs. Estimates exclude omitted expenses; not pricing or financial advice.'])
+      ['Each row is a separate alternative price/cost scenario. Give each charted scenario a unique label to avoid summing alternative cases.','No positive unit contribution means no finite break-even under these assumptions; those cells are blank in the numeric result. A true zero can occur with zero fixed costs. Estimates exclude omitted expenses; not pricing or financial advice.'])
 def fees():
     rows=[('Web Jan','Website',20,800,.03,.30,None,None),('Market Jan','Marketplace',10,300,.05,.20,None,None),('Direct Jan','Direct',4,200,0,0,None,None),('Store Jan','Physical POS',5,250,.02,.10,None,None)]
     groups=['Website','Marketplace','Direct','Physical POS','Other']
@@ -145,7 +224,7 @@ def fees():
     return make('Payment Fee Scenario Estimator','payment-fee-scenario-estimator','Estimate percentage plus per-transaction costs using fee rates you explicitly enter.',
       ['Scenario/period','Payment channel','Transactions','Gross amount','Rate % (as %)','Fixed fee/transaction','Estimated fees','After estimated fees'],rows,
       {6:(guard(lambda r:f'IF(COUNT(C{r}:F{r})<4,"",D{r}*E{r}+C{r}*F{r})'),fee),
-       7:(guard(lambda r:f'IF(G{r}="","",D{r}-G{r})'),net)},
+       7:(guard(lambda r:f'IF(ISNUMBER(G{r}),D{r}-G{r},"")'),net)},
       {1:options(groups),2:integer(10000000),3:positive(),4:positive(1),5:positive()},{2:'i',3:'a',4:'p',5:'a',6:'a',7:'a'},
       [metric('Scenario gross amount',f'=SUM({rng("D")})',total(rows,3),'a'),metric('Estimated fees',f'=SUM({rng("G")})',sum(map(fee,rows)),'a'),metric('After estimated fees',f'=SUM({rng("H")})',sum(map(net,rows)),'a')],
       groups,['Estimated fees'],lambda r,j:f'=SUMIF({rng("B")},B{r},{rng("G")})',lambda g,j:sum(fee(x) for x in rows if x[1]==g),
@@ -183,9 +262,9 @@ def campaign():
     ctr=lambda x:safe(x[4],x[3]);conv=lambda x:safe(x[5],x[4]);roas=lambda x:safe(x[6],x[7]) if x[7]>0 else ''
     return make('Campaign UTM Performance Log','campaign-utm-performance-log','Manually compare aggregated performance from consistent attribution windows, including campaign cost and return ratios.',
       ['Campaign label','Channel','UTM campaign','Impressions','Clicks','Conversions','Attributed revenue','Ad spend','CTR %','Conversions/click %','Revenue/spend'],rows,
-      {8:(guard(lambda r:f'IF(OR(D{r}<=0,E{r}=""),"",E{r}/D{r})'),ctr),
-       9:(guard(lambda r:f'IF(OR(E{r}<=0,F{r}=""),"",F{r}/E{r})'),conv),
-       10:(guard(lambda r:f'IF(OR(H{r}<=0,G{r}=""),"",G{r}/H{r})'),roas)},
+      {8:(guard(lambda r:f'IF(D{r}<=0,"",E{r}/D{r})'),ctr),
+       9:(guard(lambda r:f'IF(E{r}<=0,"",F{r}/E{r})'),conv),
+       10:(guard(lambda r:f'IF(H{r}<=0,"",G{r}/H{r})'),roas)},
       {1:options(groups),3:integer(100000000),4:integer(100000000),5:integer(100000000),6:positive(),7:positive()},{3:'i',4:'i',5:'i',6:'a',7:'a',8:'p',9:'p',10:'n'},
       [metric('Weighted click rate',f'=IFERROR(SUM({rng("E")})/SUM({rng("D")}),0)',safe(total(rows,4),total(rows,3)),'p'),metric('Conversions per click',f'=IFERROR(SUM({rng("F")})/SUM({rng("E")}),0)',safe(total(rows,5),total(rows,4)),'p'),metric('Attributed revenue / spend',f'=IF(SUM({rng("H")})=0,"",SUM({rng("G")})/SUM({rng("H")}))',safe(total(rows,6),total(rows,7)),'n')],
       groups,['Attributed revenue','Ad spend'],lambda r,j:f'=SUMIF({rng("B")},B{r},{rng("G" if j==0 else "H")})',lambda g,j:breakdown(rows,1,6,g,j),

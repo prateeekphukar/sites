@@ -72,7 +72,64 @@
   "batch": "02",
   "product_kits": [],
   "sales_packages": [],
-  "shared_product_files": [],
+  "shared_product_files": [
+    {
+      "path": "batch02/sheets/verify_sheets.py",
+      "sha256": "4896ce84691ee3ba00d9d4def753e8b04eb7c5a9a8de5f4a6670e586e803f8ad"
+    },
+    {
+      "path": "batch02/sheets/verification.json",
+      "sha256": "39390768563ae3fb3d21f2263929dd99e564c9cf5fe383cbc62814262104682f"
+    },
+    {
+      "path": "batch02/sheets/manifest.json",
+      "sha256": "36ff0d955d79bce6cc1c53dbdda5088de369c882bd6b4476294ef6b2deac67e9"
+    },
+    {
+      "path": "batch02/sheets/README.md",
+      "sha256": "27438c0eb5198ecd579fcab796b9525bdc9dc28a6e4384386f21761d53489210"
+    },
+    {
+      "path": "batch02/sheets/NATIVE-REPAIR-QA.md",
+      "sha256": "f3284f6e81c940965f7c395cc279b5f009b33319b2bce2c5f7d843669d1a507e"
+    },
+    {
+      "path": "batch02/sheets/verify_repair_mutations.py",
+      "sha256": "aa8fc44a610e4872eb654263832e3ceedaf2d0603707a9a0c1dfed9b84ebcfc4"
+    },
+    {
+      "path": "batch02/sheets/build_sheets.py",
+      "sha256": "5bdefc189e8e9ffaf01edc1b74d7dfe3b4b49da53ed2f719c69eb6ba2af0c634"
+    },
+    {
+      "path": "batch02/sheets/previews/campaign-utm-performance-log.png",
+      "sha256": "fa045703ad8543abe1d5715d4cf3ec0a7e1cfb96b7981d005fc7144c09b0d841"
+    },
+    {
+      "path": "batch02/sheets/previews/order-fulfilment-backlog.png",
+      "sha256": "4f04da50b16089ed4ea283173814f065e930a03a084505c46e7e3bb93c70d456"
+    },
+    {
+      "path": "batch02/sheets/previews/break-even-units-scenario-lab.png",
+      "sha256": "acbc3c31f91f63fd6e6cce29d9a09fd6bd33d95d26d4ebde4a2626c222cb61a4"
+    },
+    {
+      "path": "batch02/sheets/previews/inventory-value-restock-planner.png",
+      "sha256": "33622acd11af21d6e3091142a9fb942e0f5cbf65cbd5fb2df29b49ed422fabfe"
+    },
+    {
+      "path": "batch02/sheets/previews/payment-fee-scenario-estimator.png",
+      "sha256": "a4d168e49283786c4d96f31d879b45bdbb7bc90ab1181a54d516c9ab6b1be772"
+    },
+    {
+      "path": "batch02/sheets/previews/stocktake-variance-register.png",
+      "sha256": "320e71be70e8fa483681e23878083d6706a1dba75ff66d63aef43fcec6caa38f"
+    },
+    {
+      "path": "batch02/sheets/previews/purchase-order-receiving-reconciliation.png",
+      "sha256": "1c6d5ea3e4d1214dea4f74a9dec697c33e98217cae6ff732d8d8eeb2c2aff851"
+    }
+  ],
   "templates": [
     {
       "files": [
@@ -334,84 +391,84 @@
       "files": [
         {
           "path": "batch02/sheets/inventory-value-restock-planner.xlsx",
-          "sha256": "a8425995b0bac983fdf1cd666374812bbd0df32979c3ed990e3c644eed3b4f1f"
+          "sha256": "dd41fd1cf7c725d0bc176a6e9bfbb3ec3b0f081d6805315e335dc74366ccd318"
         }
       ],
       "id": "batch02/sheets/inventory-value-restock-planner.xlsx",
       "platform": "sheets",
-      "qa": "XLSX file/chart/validation/52 sample formulas and 21 independently expected KPI metrics across batch; native Sheets import/recalculation not tested",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "stock-replenishment"
     },
     {
       "files": [
         {
           "path": "batch02/sheets/order-fulfilment-backlog.xlsx",
-          "sha256": "3cfce2cd98af47f5508787da3e5315d7f27294c3fde913f0d9dde501798ea335"
+          "sha256": "42d89eeeacb2d8b6a933d8e430b8f4a10baf32437bc10e3aefc22428478f503c"
         }
       ],
       "id": "batch02/sheets/order-fulfilment-backlog.xlsx",
       "platform": "sheets",
-      "qa": "XLSX file/chart/validation/52 sample formulas and 21 independently expected KPI metrics across batch; native Sheets import/recalculation not tested",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "order-fulfilment"
     },
     {
       "files": [
         {
           "path": "batch02/sheets/break-even-units-scenario-lab.xlsx",
-          "sha256": "0af1b6fadd2579ee2b48135d00749dbed3a9d80ee1a5871185bef601e6774a31"
+          "sha256": "00d9dcc5720efbd6519686ace5efdf6095704f4d3d6f65175e4bc9ebfe32bad3"
         }
       ],
       "id": "batch02/sheets/break-even-units-scenario-lab.xlsx",
       "platform": "sheets",
-      "qa": "XLSX file/chart/validation/52 sample formulas and 21 independently expected KPI metrics across batch; native Sheets import/recalculation not tested",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "break-even-units"
     },
     {
       "files": [
         {
           "path": "batch02/sheets/payment-fee-scenario-estimator.xlsx",
-          "sha256": "6f6ac70c08163c3a34226fb903ad7558264d88903d43b18db40dc98c966e72e3"
+          "sha256": "22109782d6fb8311ecb1b5e83ee652e44fe5f87866b4fb8ba358b636ae7b9101"
         }
       ],
       "id": "batch02/sheets/payment-fee-scenario-estimator.xlsx",
       "platform": "sheets",
-      "qa": "XLSX file/chart/validation/52 sample formulas and 21 independently expected KPI metrics across batch; native Sheets import/recalculation not tested",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "payment-fee-estimation"
     },
     {
       "files": [
         {
           "path": "batch02/sheets/stocktake-variance-register.xlsx",
-          "sha256": "09937aacf4a4431bf293cf1d6359d5894921a20e5e5831743eae24c7c079d965"
+          "sha256": "7e536bf1dcd99b7f32588cb30fc540347d0405e1cd6911545c40b5ae79cbd595"
         }
       ],
       "id": "batch02/sheets/stocktake-variance-register.xlsx",
       "platform": "sheets",
-      "qa": "XLSX file/chart/validation/52 sample formulas and 21 independently expected KPI metrics across batch; native Sheets import/recalculation not tested",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "stocktake-variance"
     },
     {
       "files": [
         {
           "path": "batch02/sheets/purchase-order-receiving-reconciliation.xlsx",
-          "sha256": "3606c0f29f37a55c29dbd36e196de9063baf8439bbb0d35dd6c4a3ce8855bcb6"
+          "sha256": "f0a21764e08f86a8de5422f82f2340cbf0741a6ed8b78ef97885f9376b11af8f"
         }
       ],
       "id": "batch02/sheets/purchase-order-receiving-reconciliation.xlsx",
       "platform": "sheets",
-      "qa": "XLSX file/chart/validation/52 sample formulas and 21 independently expected KPI metrics across batch; native Sheets import/recalculation not tested",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "po-receiving"
     },
     {
       "files": [
         {
           "path": "batch02/sheets/campaign-utm-performance-log.xlsx",
-          "sha256": "0d1c9babc6d3c2fa748b7ee15bcf8dcb0e78081c11540f058b4e12753abd3d5c"
+          "sha256": "c7998806aa94cb46acb2d244d85ee98c5e5c9d13f714f49195b0c2ef3adf2007"
         }
       ],
       "id": "batch02/sheets/campaign-utm-performance-log.xlsx",
       "platform": "sheets",
-      "qa": "XLSX file/chart/validation/52 sample formulas and 21 independently expected KPI metrics across batch; native Sheets import/recalculation not tested",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "utm-performance"
     }
   ]

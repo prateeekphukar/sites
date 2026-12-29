@@ -19,7 +19,121 @@ def total(rows,c):return sum(x[c] for x in rows)
 def cnt():return f'=COUNTA({rng("A")})'
 def metric(label,formula,value,kind="n"):return label,formula,value,kind
 
+# Review gates: no numeric result until the whole business record is identified and valid.
+def blank(c,r): return f'LEN(TRIM({c}{r}&""))=0'
+def date_ok(c,r): return f'AND(ISNUMBER({c}{r}),{c}{r}=INT({c}{r}),{c}{r}>=DATE(2000,1,1),{c}{r}<=DATE(2100,12,31))'
+def numeric(c,r,upper=1000000000000,lower=0,whole=False):
+    x=f'{c}{r}'; terms=[f'ISNUMBER({x})',f'{x}>={lower}',f'{x}<={upper}']
+    if whole:terms.append(f'{x}=INT({x})')
+    return 'AND('+','.join(terms)+')'
+def listed(c,r,values):return 'OR('+','.join(f'{c}{r}="{v}"' for v in values)+')'
+def allof(*expr):return 'AND('+','.join(expr)+')'
+def escaped(c):
+    return f'SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({c},"~","~~"),"*","~*"),"?","~?")'
+def review_formula(slug,r,groups,last):
+    # Input range is contiguous and excludes all formula cells.
+    checks=[]
+    def check(test,message):checks.append((test,message))
+    def required(c,label): check(blank(c,r),f'Held missing {label}')
+    def invalid(test,label):check(f'NOT({test})',f'Held invalid {label}')
+    date_first=slug in {'weekly-habit-scorecard','weekly-time-budget-audit','cash-movement-ledger'}
+    required('A', 'date' if date_first else {'2027-resolution-milestones':'resolution','invoice-follow-up-desk':'invoice reference','subscription-renewal-cost-planner':'subscription','freelance-project-profitability':'project'}[slug])
+    if date_first:invalid(date_ok('A',r),'date')
+    required('B',{'cash-movement-ledger':'direction','invoice-follow-up-desk':'client alias'}.get(slug,'category'))
+    if slug=='cash-movement-ledger':
+        invalid(listed('B',r,['Income','Expense']),'direction')
+        required('C','category');invalid(listed('C',r,groups),'category')
+        invalid(numeric('E',r),'amount')
+    elif slug=='invoice-follow-up-desk':
+        # Exact textual identifier, escaped wildcards; trimmed alias must be canonical.
+        invalid(f'A{r}=TRIM(A{r}&"")','invoice reference')
+        check(f'COUNTIF($A$6:$A$205,"="&{escaped(f"A{r}")})>1','Held duplicate invoice reference')
+        invalid(date_ok('C',r),'issue date');invalid(date_ok('D',r),'due date')
+        invalid('AND(ISNUMBER(Dashboard!$C$3),Dashboard!$C$3=INT(Dashboard!$C$3),Dashboard!$C$3>=DATE(2000,1,1),Dashboard!$C$3<=DATE(2100,12,31))','reporting date')
+        check(f'OR(D{r}<C{r},C{r}>Dashboard!$C$3)','Held date sequence')
+        invalid(numeric('E',r),'invoiced amount');invalid(numeric('F',r),'received amount')
+        check(f'F{r}>E{r}','Held excess receipt')
+    else:
+        invalid(listed('B',r,groups),'category')
+        if slug=='2027-resolution-milestones':
+            invalid(numeric('C',r),'target');check(f'C{r}<=0','Held nonpositive target')
+            invalid(numeric('D',r),'completed units');invalid(date_ok('E',r),'target date')
+        elif slug=='weekly-habit-scorecard':
+            invalid(numeric('C',r,7,1,True),'target days');invalid(numeric('D',r,7,0,True),'completed days')
+            check(f'COUNTIFS($A$6:$A$205,A{r},$B$6:$B$205,B{r})>1','Held duplicate habit week')
+        elif slug=='weekly-time-budget-audit':
+            invalid(numeric('C',r,168),'planned hours');invalid(numeric('D',r,168),'actual hours')
+            check(f'COUNTIFS($A$6:$A$205,A{r},$B$6:$B$205,B{r})>1','Held duplicate activity week')
+        elif slug=='subscription-renewal-cost-planner':
+            required('C','billing cycle');invalid(listed('C',r,['Monthly','Quarterly','Annual']),'billing cycle')
+            invalid(numeric('D',r),'charge');invalid(date_ok('E',r),'renewal date')
+        elif slug=='freelance-project-profitability':
+            for c,label in [('C','revenue'),('D','direct cost'),('F','actual hours'),('G','labor rate')]:
+                invalid(numeric(c,r),label)
+            # Estimated hours are contextual, optional; a provided value must be valid.
+            invalid(f'OR(ISBLANK(E{r}),{numeric("E",r)})','estimated hours')
+    core='"Valid"'
+    for cond,msg in reversed(checks):core=f'IF({cond},"{msg}",{core})'
+    return f'=IF(COUNTA(A{r}:{last}{r})=0,"",IFERROR({core},"Held invalid input"))'
+
+def prepare_review(slug,headers,rows,formulas,types,metrics,groups,gs,gv,instructions):
+    from string import ascii_uppercase as COL
+    n=len(headers);last=COL[min(formulas)-1];status_col=COL[n];status_range=rng(status_col)
+    headers=headers+['Review status']
+    # Numeric existing calculated outputs always rely on review gate, including downstream formulas.
+    expressions={
+        '2027-resolution-milestones':{5:'MIN(1,D{r}/C{r})'},
+        'weekly-habit-scorecard':{4:'MIN(1,D{r}/C{r})'},
+        'weekly-time-budget-audit':{4:'D{r}-C{r}'},
+        'cash-movement-ledger':{5:'IF(B{r}="Income",E{r},-E{r})'},
+        'invoice-follow-up-desk':{6:'E{r}-F{r}',7:'IF(G{r}=0,"Paid",IF(D{r}<Dashboard!$C$3,"Overdue","Open"))'},
+        'subscription-renewal-cost-planner':{5:'IF(C{r}="Monthly",D{r},IF(C{r}="Quarterly",D{r}/3,D{r}/12))',6:'12*F{r}'},
+        'freelance-project-profitability':{7:'C{r}-D{r}-F{r}*G{r}',8:'IF(C{r}=0,"",H{r}/C{r})'},
+    }[slug]
+    revised={}
+    for j,(_,v) in formulas.items():
+        expr=expressions[j]
+        revised[j]=(lambda r,expr=expr:f'=IF({status_col}{r}="Valid",{expr.format(r=r)},"")',v)
+    revised[n]=(lambda r:review_formula(slug,r,groups,last),lambda row:'Valid')
+    types=dict(types);types[n]='t'
+    valid_count=f'COUNTIF({status_range},"Valid")'
+    held_count=f'COUNTIF({status_range},"Held*")'
+    def sum_valid(c):return f'SUMIF({status_range},"Valid",{rng(c)})'
+    def sum_by(c,selector,group):return f'SUMIFS({rng(c)},{status_range},"Valid",{rng(selector)},{group})'
+    def setmetric(i,f,label=None):
+        l,old,v,k=metrics[i];metrics[i]=(label or l,f,v,k)
+    metrics=list(metrics)
+    if slug=='2027-resolution-milestones':
+        setmetric(0,'='+valid_count);setmetric(2,f'=IF(COUNT({rng("F")})=0,"",AVERAGE({rng("F")}))')
+    elif slug=='weekly-habit-scorecard':
+        setmetric(0,'='+valid_count);setmetric(2,f'=IF(COUNT({rng("E")})=0,"",AVERAGE({rng("E")}))')
+    elif slug=='subscription-renewal-cost-planner':setmetric(0,'='+valid_count)
+    elif slug=='weekly-time-budget-audit':
+        setmetric(0,'='+sum_valid('C'));setmetric(1,'='+sum_valid('D'))
+        gs=lambda r,j:f'={sum_by("C" if j==0 else "D","B",f"B{r}")}'
+    elif slug=='cash-movement-ledger':
+        setmetric(0,'='+sum_by('E','B','"Income"'));setmetric(1,'='+sum_by('E','B','"Expense"'))
+        gs=lambda r,j:f'=SUMIFS({rng("E")},{status_range},"Valid",{rng("C")},B{r},{rng("B")},"{"Income" if j==0 else "Expense"}")'
+    elif slug=='invoice-follow-up-desk':setmetric(0,'='+sum_valid('E'))
+    elif slug=='freelance-project-profitability':
+        setmetric(0,'='+sum_valid('C'));setmetric(2,f'=IF({sum_valid("C")}=0,"",SUM({rng("H")})/{sum_valid("C")})')
+        gs=lambda r,j:f'={sum_by("C" if j==0 else "H","B",f"B{r}")}'
+    if slug in {'2027-resolution-milestones','weekly-habit-scorecard'}:
+        col='F' if slug=='2027-resolution-milestones' else 'E'
+        gs=lambda r,j:f'=IF(COUNTIFS({rng("B")},B{r},{status_range},"Valid")=0,"",AVERAGEIF({rng("B")},B{r},{rng(col)}))'
+        oldgv=gv;gv=lambda g,j:oldgv(g,j) if any(x[1]==g for x in rows) else ''
+    metrics += [('Held rows','='+held_count,0,'i'),('Valid rows','='+valid_count,len(rows),'i')]
+    instructions=list(instructions)+['The Review status identifies populated incomplete, invalid or duplicated records. Held rows are excluded from all verified metrics and chart totals; fix inputs before relying on totals. Entirely empty rows remain blank. Zero is a recorded number; blanks are not zero.']
+    if slug in {'weekly-habit-scorecard','weekly-time-budget-audit','2027-resolution-milestones','subscription-renewal-cost-planner','freelance-project-profitability','cash-movement-ledger'}:
+        instructions+=['Choose one listed category (or Other where offered). If changing categories, update validation, review checks and chart labels together.']
+    if slug=='invoice-follow-up-desk':
+        instructions+=['Use unique trimmed invoice references. Report only issued invoices as of the review date with consistent issue/due dates and recorded amounts. Excess receipts are held; no later receipt history is inferred.']
+    if slug=='freelance-project-profitability':
+        instructions+=['Estimated hours are optional context; actual hours and labor rate are required. Weighted margin is undefined when verified revenue totals zero.']
+    return headers,revised,types,metrics,gs,gv,instructions
+
 def make(title,slug,description,headers,rows,formulas,validation,types,metrics,groups,series,gs,gv,instructions,asof=None):
+    headers,formulas,types,metrics,gs,gv,instructions=prepare_review(slug,headers,rows,formulas,types,metrics,groups,gs,gv,instructions)
     wb=xlsxwriter.Workbook(OUT/(slug+'.xlsx'))
     wb.set_properties({'title':title,'author':'Peedeefff','comments':'Original template with fictional example data. No macros.'})
     wb.set_calc_mode('auto')
@@ -41,7 +155,7 @@ def make(title,slug,description,headers,rows,formulas,validation,types,metrics,g
         'Replace or delete fictional sample input cells in Tracker (white). Keep the teal calculated cells, including formulas in preallocated blank rows.',
         'The Dashboard summarizes all records through row 205. Extend formulas, filters, validation and totals together if adding more rows.']
     for i,inst in enumerate(generic+instructions,7):
-        intro.merge_range(i,1,i,6,f'{i-6}. {inst}',text_style);intro.set_row(i,40)
+        intro.merge_range(i,1,i,6,f'{i-6}. {inst}',text_style);intro.set_row(i,50 if len(inst)>145 else 40)
     intro.merge_range(i+2,1,i+3,6,'General-purpose organizer only. Fictional examples. Not accounting, tax, financial, health or legal advice. Use one currency consistently in monetary templates.',hint)
     tracker=wb.add_worksheet('Tracker');tracker.hide_gridlines(2);tracker.set_tab_color(teal)
     n=len(headers);tracker.set_row(0,44);tracker.merge_range(0,0,0,n-1,title,title_style)
@@ -67,12 +181,14 @@ def make(title,slug,description,headers,rows,formulas,validation,types,metrics,g
     for j in formulas:
         if types.get(j)=='p':
             tracker.conditional_format(START-1,j,END-1,j,{'type':'data_bar','bar_color':'#29B5AA'})
+    tracker.set_column(n-1,n-1,35)
+    tracker.conditional_format(START-1,n-1,END-1,n-1,{'type':'text','criteria':'containing','value':'Held','format':wb.add_format({'bg_color':'#FCE4D6','font_color':'#9C2A16','bold':True})})
     dash=wb.add_worksheet('Dashboard');dash.hide_gridlines(2);dash.set_tab_color('#F3AC58')
     dash.set_column('A:A',4);dash.set_column('B:B',31);dash.set_column('C:E',19);dash.set_column('F:L',13);dash.set_row(1,44)
     dash.merge_range('B2:L2',title+'  |  Dashboard',title_style)
     if asof:
-        dash.write('B3','Reporting as of',hint);dash.write_datetime('C3',datetime.combine(asof,datetime.min.time()),styles['d','input'])
-    else:dash.merge_range('B3:L3','Live snapshot based on all rows in Tracker',hint)
+        dash.write('B3','Reporting as of',hint);dash.write_datetime('C3',datetime.combine(asof,datetime.min.time()),styles['d','input']);dash.merge_range('E3:L3','Verified rows only | Held rows excluded; review Tracker',hint);dash.data_validation('C3', {'error_type':'stop', **dateval()})
+    else:dash.merge_range('B3:L3','Verified rows only | Held rows excluded; review Tracker',hint)
     dash.write_row('B5',['KEY METRIC','VALUE'],heading)
     for i,(label,formula,value,kind) in enumerate(metrics,5):
         dash.write(i,1,label,card);dash.write_formula(i,2,formula,styles[kind,'calc'],value);dash.set_row(i,28)
@@ -84,8 +200,10 @@ def make(title,slug,description,headers,rows,formulas,validation,types,metrics,g
     chart=wb.add_chart({'type':'column'})
     for j in range(len(series)):
         chart.add_series({'name':['Dashboard',gr-1,j+2],'categories':['Dashboard',gr,1,gr+len(groups)-1,1],
-            'values':['Dashboard',gr,j+2,gr+len(groups)-1,j+2],'fill':{'color':[teal,'#F3AC58','#617E93'][j]},'border':{'none':True}})
-    chart.set_title({'name':'At a glance'});chart.set_legend({'position':'bottom'} if len(series)>1 else {'none':True})
+            'values':['Dashboard',gr,j+2,gr+len(groups)-1,j+2],
+            'values_data':[None if gv(g,j)=='' else gv(g,j) for g in groups],'fill':{'color':[teal,'#F3AC58','#617E93'][j]},'border':{'none':True}})
+    chart.show_blanks_as('gap')
+    chart.set_title({'name':'Verified rows — at a glance'});chart.set_legend({'position':'bottom'} if len(series)>1 else {'none':True})
     chart.set_chartarea({'border':{'none':True},'fill':{'color':'#FFFFFF'}})
     chart.set_plotarea({'border':{'none':True},'fill':{'color':'#F3FAF8'}})
     chart.set_size({'width':610,'height':345});dash.insert_chart('F5',chart)
@@ -105,7 +223,7 @@ def goals():
       {1:options(groups),2:positive(),3:positive(),4:dateval()},{2:'n',3:'n',4:'d',5:'p'},
       [metric('Active resolutions',cnt(),len(rows),'i'),metric('Reached target',f'=COUNTIF({rng("F")},">=1")',sum(rate(x)>=1 for x in rows),'i'),metric('Average progress',f'=IFERROR(AVERAGE({rng("F")}),0)',safe(sum(map(rate,rows)),len(rows)),'p')],
       groups,['Progress (fraction)'],lambda r,j:f'=IFERROR(AVERAGEIF({rng("B")},B{r},{rng("F")}),0)',lambda g,j:avg_rate(rows,1,g,rate),
-      ['Use a positive numeric target and choose a meaningful unit such as books, sessions or milestones.','A zero target leaves progress blank; values beyond target cap at 100%.'])
+      ['Use a positive numeric target and choose a meaningful unit such as books, sessions or milestones.','A zero target is held; values beyond target cap at 100%.'])
 def habits():
     rows=[(D(2027,1,4),'Reading',5,4,None),(D(2027,1,4),'Exercise',3,3,None),(D(2027,1,4),'Journal',7,5,None),(D(2027,1,11),'Reading',5,5,None),(D(2027,1,11),'Exercise',3,1,None),(D(2027,1,11),'Journal',7,7,None)]
     groups=['Reading','Exercise','Journal','Meditation','Learning'];rate=lambda row:min(1,safe(row[3],row[2]))
@@ -115,7 +233,7 @@ def habits():
       {0:dateval(),1:options(groups),2:integer(7),3:integer(7)},{0:'d',2:'i',3:'i',4:'p'},
       [metric('Habit-week records',cnt(),len(rows),'i'),metric('Targets met',f'=COUNTIF({rng("E")},">=1")',sum(rate(x)>=1 for x in rows),'i'),metric('Average completion',f'=IFERROR(AVERAGE({rng("E")}),0)',safe(sum(map(rate,rows)),len(rows)),'p')],
       groups,['Completion (fraction)'],lambda r,j:f'=IFERROR(AVERAGEIF({rng("B")},B{r},{rng("E")}),0)',lambda g,j:avg_rate(rows,1,g,rate),
-      ['Enter one row per habit per week and choose a realistic 1–7 day target.','A missed day is not a reset; add a new row next week. Edit the habit list and dashboard breakdown together if needed.'])
+      ['Enter one row per habit per week and choose a realistic 1–7 day target.','A missed day is not a reset; add a new row next week. Choose one listed habit; each habit-week key must be unique.'])
 def time_audit():
     rows=[(D(2027,1,4),'Deep work',12,10,None),(D(2027,1,4),'Admin',4,6,None),(D(2027,1,4),'Learning',5,3,None),(D(2027,1,4),'Rest',7,8,None),(D(2027,1,11),'Deep work',10,12,None)]
     groups=['Deep work','Admin','Learning','Rest','Other']
@@ -125,7 +243,7 @@ def time_audit():
       {0:dateval(),1:options(groups),2:positive(168),3:positive(168)},{0:'d',2:'n',3:'n',4:'n'},
       [metric('Planned hours',f'=SUM({rng("C")})',total(rows,2)),metric('Actual hours',f'=SUM({rng("D")})',total(rows,3)),metric('Variance hours',f'=SUM({rng("E")})',total(rows,3)-total(rows,2))],
       groups,['Planned hours','Actual hours'],lambda r,j:f'=SUMIF({rng("B")},B{r},{rng("C" if j==0 else "D")})',lambda g,j:breakdown(rows,1,2,g,j),
-      ['Record one category total per week and compare actual with planned hours.','The dashboard aggregates all recorded weeks. Filter Tracker to review an individual week.'])
+      ['Record one category total per week; duplicated category-week keys are held.','The dashboard aggregates all recorded weeks. Filter Tracker to review an individual week.'])
 def cash_ledger():
     rows=[(D(2027,1,2),'Income','Sales','Demo invoice',1200,None),(D(2027,1,3),'Expense','Software','Demo tool',45,None),(D(2027,1,4),'Expense','Travel','Demo travel',35,None),(D(2027,1,8),'Income','Services','Demo project',480,None),(D(2027,1,9),'Expense','Supplies','Demo supplies',92,None)]
     groups=['Sales','Services','Software','Supplies','Travel','Other']

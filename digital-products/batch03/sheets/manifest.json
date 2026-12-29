@@ -5,13 +5,14 @@
     "file": "wholesale-quantity-tier-landed-cost.xlsx",
     "sample_rows": 4,
     "ready_rows": 200,
-    "formula_columns": 2,
+    "formula_columns": 3,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Compared tiers": 4,
-      "Lowest landed cost / unit": 7.383333333333334,
-      "Smallest total outlay": 440
+      "Eligible compared tiers": 4,
+      "Lowest eligible landed cost / unit": 7.383333333333334,
+      "Smallest eligible total outlay": 440,
+      "Held input rows": 0
     },
     "workflow_family": "wholesale-landed-cost-tier"
   },
@@ -21,13 +22,17 @@
     "file": "returns-refunds-reconciliation.xlsx",
     "sample_rows": 4,
     "ready_rows": 200,
-    "formula_columns": 2,
+    "formula_columns": 4,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Approved refunds": 105,
-      "Actually refunded": 80,
-      "Positive outstanding refunds": 30
+      "Eligible approved refunds": 105,
+      "Eligible actually refunded": 80,
+      "Eligible positive outstanding": 30,
+      "Held input rows": 0,
+      "Eligible excess refund total": 5,
+      "Held positive observed gap": 0,
+      "Held observed excess total": 0
     },
     "workflow_family": "returns-refunds"
   },
@@ -37,13 +42,15 @@
     "file": "event-session-capacity-check-in.xlsx",
     "sample_rows": 4,
     "ready_rows": 200,
-    "formula_columns": 3,
+    "formula_columns": 6,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Recorded attendance": 120,
-      "Sessions over capacity": 1,
-      "Unused seats (not transferable)": 27
+      "Eligible recorded attendance": 120,
+      "Eligible sessions over capacity": 1,
+      "Eligible unused seats (not transferable)": 27,
+      "Held input rows": 0,
+      "Held rows: observed over capacity": 0
     },
     "workflow_family": "event-capacity"
   },
@@ -53,13 +60,15 @@
     "file": "recurring-maintenance-interval-register.xlsx",
     "sample_rows": 4,
     "ready_rows": 200,
-    "formula_columns": 3,
+    "formula_columns": 5,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Overdue tasks": 1,
-      "Due today–7 days": 2,
-      "Upcoming or overdue": 3
+      "Eligible overdue tasks": 1,
+      "Eligible due today–7 days": 2,
+      "Eligible upcoming or overdue": 3,
+      "Held input rows": 0,
+      "Held observed overdue rows": 0
     },
     "workflow_family": "maintenance-interval"
   },
@@ -69,13 +78,15 @@
     "file": "volunteer-shift-coverage-planner.xlsx",
     "sample_rows": 4,
     "ready_rows": 200,
-    "formula_columns": 2,
+    "formula_columns": 4,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Required person-shifts": 15,
-      "Confirmed person-shifts": 12,
-      "Unfilled slots across shifts": 4
+      "Eligible required person-shifts": 15,
+      "Eligible confirmed person-shifts": 12,
+      "Eligible unfilled slots across shifts": 4,
+      "Held input rows": 0,
+      "Held recorded unfilled slots": 0
     },
     "workflow_family": "volunteer-coverage"
   },
@@ -85,13 +96,14 @@
     "file": "digital-product-bundle-discount-scenarios.xlsx",
     "sample_rows": 4,
     "ready_rows": 200,
-    "formula_columns": 3,
+    "formula_columns": 4,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Scenario alternatives": 4,
-      "Highest projected contribution": 180,
-      "Largest listed discount": 0.28
+      "Eligible scenario alternatives": 4,
+      "Highest eligible projected contribution": 180,
+      "Largest eligible listed discount": 0.28,
+      "Held input rows": 0
     },
     "workflow_family": "bundle-pricing-scenarios"
   },
@@ -101,13 +113,15 @@
     "file": "monthly-project-resource-capacity-forecast.xlsx",
     "sample_rows": 4,
     "ready_rows": 200,
-    "formula_columns": 3,
+    "formula_columns": 5,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Effective capacity hours": 738.0,
-      "Demand hours": 745,
-      "Resource shortage hours": 50.0
+      "Eligible effective capacity hours": 738,
+      "Eligible demand hours": 745,
+      "Eligible shortage hours": 50,
+      "Held input rows": 0,
+      "Held recorded demand hours": 0
     },
     "workflow_family": "resource-capacity-forecast"
   }

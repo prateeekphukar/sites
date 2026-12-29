@@ -917,6 +917,62 @@
     {
       "path": "batch04/prompts/README.md",
       "sha256": "218a24d2f17da5dbd609677c0c8f7a8036e40cac374ac67a2be017e2f7386cd4"
+    },
+    {
+      "path": "batch04/sheets/verify_sheets.py",
+      "sha256": "b0efc96c7a430e7e8be30e95ad5c705da7484854f1505d9c9ddc96fa584b30c2"
+    },
+    {
+      "path": "batch04/sheets/verification.json",
+      "sha256": "9e8230133856c08b5bc05a94305e8e43dfafea30e86a74926fad7e959a898916"
+    },
+    {
+      "path": "batch04/sheets/manifest.json",
+      "sha256": "f820276c4b903a3a8c43089e2d13eec9eb7449f2b2b047b125f09d2f2a992fd3"
+    },
+    {
+      "path": "batch04/sheets/README.md",
+      "sha256": "9543449565576755d70f7a8671080beb05d6032318ceb5da41875f8de507fbea"
+    },
+    {
+      "path": "batch04/sheets/mutation_expectations.py",
+      "sha256": "319c29bc3d8bfe796385a424e5cc0e26a43a1b24778cd6f4cf52037c47f40b10"
+    },
+    {
+      "path": "batch04/sheets/NATIVE-REPAIR-QA.md",
+      "sha256": "07d4ab57780837130192947eb64f5a66cea8405bd73a70965456abec8ff779af"
+    },
+    {
+      "path": "batch04/sheets/build_sheets.py",
+      "sha256": "981e68ddcddf086f7ffe70b92f8a419fdd31034bac0f6238ba8039b6e768e694"
+    },
+    {
+      "path": "batch04/sheets/previews/lead-to-sale-funnel-conversion.png",
+      "sha256": "7d4f821f6e62c5314058127ed99a65327b333d57b8af44efd7f5e6dd9d292349"
+    },
+    {
+      "path": "batch04/sheets/previews/equipment-downtime-impact-estimator.png",
+      "sha256": "34f47a285fb677c239afb72ebe9908a8639acdc34709d08cd928ed420993c5ab"
+    },
+    {
+      "path": "batch04/sheets/previews/recurring-service-sla-performance.png",
+      "sha256": "6f0529520f7f2f72bff13e889485ebdbeffe75b0da568be6f5370e54fb78dcc4"
+    },
+    {
+      "path": "batch04/sheets/previews/accessibility-qa-severity-closure-metrics.png",
+      "sha256": "9b209e07603c0862534e19cdf22490365c6f7f9f0bcae6c59aff8d0af6be616a"
+    },
+    {
+      "path": "batch04/sheets/previews/event-expense-forecast-variance.png",
+      "sha256": "3c5ead0b33e770870a8c1d862aeb764adc7d56e234ca9e9ba7a5d714350acc96"
+    },
+    {
+      "path": "batch04/sheets/previews/content-publication-cycle-time-analysis-verified-static.png",
+      "sha256": "2b5422b938a001abd987eda479ef40bcd6e8f4f9c3998ae806ab1959e47aaef5"
+    },
+    {
+      "path": "batch04/sheets/previews/subscription-cohort-retention.png",
+      "sha256": "ab9d9a231a51c88f53ee760ab703d7ef96e9536056bcb8d860cd183b98e392d4"
     }
   ],
   "templates": [
@@ -924,84 +980,84 @@
       "files": [
         {
           "path": "batch04/sheets/lead-to-sale-funnel-conversion.xlsx",
-          "sha256": "9cf5bd8adf077f204b8ce33ee3fc6af5eaaee6e205ecce7ef44b11d30f528c6a"
+          "sha256": "61dbf0885c1b47bc8269b6187b63555b3cc4b8a6e15a2771f1f0485eced1d6ce"
         }
       ],
       "id": "batch04/sheets/lead-to-sale-funnel-conversion.xlsx",
       "platform": "sheets",
-      "qa": "Original dashboard and chart, conditional highlights, validation; structural/67 formula cell and 21 KPI checks across batch. Native import/render untested.; subsequent native Google Sheets import and chart/validation metadata verified. Synthetic F6 5→25 flagged Review counts, excluded row, totals 110 leads/9 wins; restored F6=5 and 210/14 (6.6667%). Visual rendering not checked.",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "lead-to-sale-funnel"
     },
     {
       "files": [
         {
           "path": "batch04/sheets/event-expense-forecast-variance.xlsx",
-          "sha256": "3b4270cc0d70750396c1faff9d3c8596540a3024ee6f2e3ccf439c4923a8cdc4"
+          "sha256": "b73907d6aa1af30feac2f16f80419ed0715471e480d51ab6004cc459f7aa4317"
         }
       ],
       "id": "batch04/sheets/event-expense-forecast-variance.xlsx",
       "platform": "sheets",
-      "qa": "Original dashboard and chart, conditional highlights, validation; structural/67 formula cell and 21 KPI checks across batch. Native import/render untested.",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "event-expense-variance"
     },
     {
       "files": [
         {
           "path": "batch04/sheets/subscription-cohort-retention.xlsx",
-          "sha256": "2910d61f8d22d203bc0004185dd6627d56e7792aee1a45991c3056780a64caad"
+          "sha256": "fcf8fa3ca391930d2198d2c6c16164059a6351d9b1b980932970e5cf68ae7fb2"
         }
       ],
       "id": "batch04/sheets/subscription-cohort-retention.xlsx",
       "platform": "sheets",
-      "qa": "Original dashboard and chart, conditional highlights, validation; structural/67 formula cell and 21 KPI checks across batch. Native import/render untested.; subsequent native Google Sheets import and chart/validation metadata verified. Synthetic F6 60→75 flagged Review cohort, excluded row, eligible 125 and M3 61.6%; restored F6=60 and 225/60.8889%. Visual rendering not checked.",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "subscription-cohort-retention"
     },
     {
       "files": [
         {
           "path": "batch04/sheets/recurring-service-sla-performance.xlsx",
-          "sha256": "b5badbc4757537d1522a5f587e38e9d442e4e338e1c5f25da8437984d72ec108"
+          "sha256": "d08f22e2f42a0149764879f46b473974faafe2f2892a275856eb457d31afc0c1"
         }
       ],
       "id": "batch04/sheets/recurring-service-sla-performance.xlsx",
       "platform": "sheets",
-      "qa": "Original dashboard and chart, conditional highlights, validation; structural/67 formula cell and 21 KPI checks across batch. Native import/render untested.",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "service-sla-performance"
     },
     {
       "files": [
         {
           "path": "batch04/sheets/equipment-downtime-impact-estimator.xlsx",
-          "sha256": "68629721d4b33ca128ced1194fa109f1cd6bdc4f20eab40fdb550f6143b1ef95"
+          "sha256": "c06d81f21a8be74340a1f8fb724fb37697cd4dcde61d2a9562a66912d525659a"
         }
       ],
       "id": "batch04/sheets/equipment-downtime-impact-estimator.xlsx",
       "platform": "sheets",
-      "qa": "Original dashboard and chart, conditional highlights, validation; structural/67 formula cell and 21 KPI checks across batch. Native import/render untested.",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "downtime-impact"
     },
     {
       "files": [
         {
           "path": "batch04/sheets/accessibility-qa-severity-closure-metrics.xlsx",
-          "sha256": "aefe67e465274ba59a8394cbebf3b039d3a72d6f33dbc1ac3efb095c69a62fce"
+          "sha256": "1c4ea66337052cd39a1a994abb9695f9c24289ff229aa2e10b19f8251ee009dd"
         }
       ],
       "id": "batch04/sheets/accessibility-qa-severity-closure-metrics.xlsx",
       "platform": "sheets",
-      "qa": "Original dashboard and chart, conditional highlights, validation; structural/67 formula cell and 21 KPI checks across batch. Native import/render untested.",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results.",
       "workflow_family": "accessibility-qa-closure"
     },
     {
       "files": [
         {
           "path": "batch04/sheets/content-publication-cycle-time-analysis.xlsx",
-          "sha256": "88648b7fc3ac823333ffe90802c5a7448284841bb35762209f0ef09d6797893d"
+          "sha256": "4b1266b4ffee82a170e6f601cbbe12a101cdc8cf1cee4539c83b18545a758e55"
         }
       ],
       "id": "batch04/sheets/content-publication-cycle-time-analysis.xlsx",
       "platform": "sheets",
-      "qa": "Original dashboard and chart, conditional highlights, validation; structural/67 formula cell and 21 KPI checks across batch. Native import/render untested.",
+      "qa": "29 Dec legacy corrective version: formula-bearing designed XLSX, independent synthetic baseline and scoped missing/invalid-input mutation fixtures verified; exact revised source converted to private native Google Sheets, actual baseline, targeted adversarial input and restoration checks passed. Dashboard source layout/chart visually checked locally against verified values; native visual rendering unverified. See per-batch NATIVE-REPAIR-QA.md for specific results. Local source-layout snapshot uses native-confirmed stored values due to local renderer formula limitation.",
       "workflow_family": "publication-cycle-time"
     },
     {

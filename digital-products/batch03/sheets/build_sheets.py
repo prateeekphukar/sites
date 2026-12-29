@@ -65,25 +65,29 @@ def make(title,slug,description,headers,rows,formulas,validation,types,metrics,g
     for j,rule in validation.items():
         tracker.data_validation(START-1,j,END-1,j,{'error_type':'stop','error_title':'Check input','error_message':'Choose an allowed value.',**rule})
     for j in formulas:
+        if types.get(j,'t')=='t':
+            for word in ('Held','Review excess','Overdue','Short','Over capacity'):
+                tracker.conditional_format(START-1,j,END-1,j,{'type':'text','criteria':'containing','value':word,'format':wb.add_format({'bg_color':'#FFE1D7','font_color':'#932D20','bold':True})})
         if types.get(j)=='p':
             tracker.conditional_format(START-1,j,END-1,j,{'type':'data_bar','bar_color':'#29B5AA'})
     dash=wb.add_worksheet('Dashboard');dash.hide_gridlines(2);dash.set_tab_color('#F3AC58')
-    dash.set_column('A:A',4);dash.set_column('B:B',31);dash.set_column('C:E',19);dash.set_column('F:L',13);dash.set_row(1,44)
+    dash.set_column('A:A',4);dash.set_column('B:B',43);dash.set_column('C:E',19);dash.set_column('F:L',13);dash.set_row(1,44)
     dash.merge_range('B2:L2',title+'  |  Dashboard',title_style)
     if asof:
-        dash.write('B3','Reporting as of',hint);dash.write_datetime('C3',datetime.combine(asof,datetime.min.time()),styles['d','input'])
+        dash.write('B3','Reporting as of',hint);dash.write_datetime('C3',datetime.combine(asof,datetime.min.time()),styles['d','input']);dash.data_validation('C3',dateval())
     else:dash.merge_range('B3:L3','Live snapshot based on all rows in Tracker',hint)
     dash.write_row('B5',['KEY METRIC','VALUE'],heading)
     for i,(label,formula,value,kind) in enumerate(metrics,5):
         dash.write(i,1,label,card);dash.write_formula(i,2,formula,styles[kind,'calc'],value);dash.set_row(i,28)
-    gr=11;dash.write_row(gr-1,1,['BREAKDOWN',*series],heading)
+    gr=max(11,6+len(metrics));dash.write_row(gr-1,1,['BREAKDOWN',*series],heading)
     for i,g in enumerate(groups,gr):
         dash.write(i,1,g,styles['t','input'])
         for c in range(len(series)):
             dash.write_formula(i,c+2,gs(i+1,c),styles['n','calc'],gv(g,c))
     chart=wb.add_chart({'type':'column'})
     for j in range(len(series)):
-        chart.add_series({'name':['Dashboard',gr-1,j+2],'categories':['Dashboard',gr,1,gr+len(groups)-1,1],
+        chart.show_blanks_as('gap')
+        chart.add_series({'values_data':[None if gv(g,j) in ('',None) else gv(g,j) for g in groups],'name':['Dashboard',gr-1,j+2],'categories':['Dashboard',gr,1,gr+len(groups)-1,1],
             'values':['Dashboard',gr,j+2,gr+len(groups)-1,j+2],'fill':{'color':[teal,'#F3AC58','#617E93'][j]},'border':{'none':True}})
     chart.set_title({'name':'At a glance'});chart.set_legend({'position':'bottom'} if len(series)>1 else {'none':True})
     chart.set_chartarea({'border':{'none':True},'fill':{'color':'#FFFFFF'}})
@@ -97,107 +101,96 @@ def avg_rate(rows,groupcol,group,fn):
     match=[fn(x) for x in rows if x[groupcol]==group]
     return safe(sum(match),len(match))
 from datetime import timedelta
-def wholesale():
-    rows=[('Demo tier A','Tier A',50,8,30,10,None,None),('Demo tier B','Tier B',100,7.5,45,15,None,None),('Demo tier C','Tier C',200,7,70,25,None,None),('Demo tier D','Tier D',300,6.8,125,50,None,None)]
-    groups=['Tier A','Tier B','Tier C','Tier D']
-    totalcost=lambda x:x[2]*x[3]+x[4]+x[5]
-    unit=lambda x:totalcost(x)/x[2]
-    return make('Wholesale Quantity-tier Landed Cost','wholesale-quantity-tier-landed-cost','Compare purchase tiers by total cash needed and effective per-unit landed cost after user-entered freight and other charges.',
-      ['Quote/tier label','Tier','Units','Quote per unit','Freight total','Other charge total','Total landed cost','Landed cost per unit'],rows,
-      {6:(guard(lambda r:f'IF(OR(C{r}<=0,COUNT(C{r}:F{r})<4),"",C{r}*D{r}+E{r}+F{r})'),totalcost),
-       7:(guard(lambda r:f'IF(OR(C{r}<=0,G{r}=""),"",G{r}/C{r})'),unit)},
-      {1:options(groups),2:integer(10000000),3:positive(),4:positive(),5:positive()},{2:'i',3:'a',4:'a',5:'a',6:'a',7:'a'},
-      [metric('Compared tiers',f'=COUNT({rng("H")})',len(rows),'i'),metric('Lowest landed cost / unit',f'=IF(COUNT({rng("H")})=0,"",MIN({rng("H")}))',min(map(unit,rows)),'a'),metric('Smallest total outlay',f'=IF(COUNT({rng("G")})=0,"",MIN({rng("G")}))',min(map(totalcost,rows)),'a')],
-      groups,['Landed cost per unit'],lambda r,j:f'=IFERROR(AVERAGEIF({rng("B")},B{r},{rng("H")}),0)',lambda g,j:avg_rate(rows,1,g,unit),
-      ['Enter separate alternatives with unique tier labels; fill zero when no freight/other charge applies. Divide total cost by ordered units. Quote rates are fictional.','Lowest unit cost and lowest total outlay may be different tiers. Confirm quantity requirements, actual freight/charges and supplier terms before purchasing. Chart zeros may mean no tested tier.'])
-def returns():
-    rows=[('RETURN-DEMO-1','Website',2,30,30,None,None),('RETURN-DEMO-2','Marketplace',3,50,20,None,None),('RETURN-DEMO-3','Website',1,25,30,None,None),('RETURN-DEMO-4','Direct',1,0,0,None,None)]
-    groups=['Website','Marketplace','Direct','Other']
-    delta=lambda x:x[3]-x[4]
-    status=lambda x:'Review excess' if delta(x)<0 else ('Matched' if delta(x)==0 else ('Partial' if x[4]>0 else 'Pending'))
-    return make('Returns & Refunds Reconciliation','returns-refunds-reconciliation','Compare approved refund amounts against actually processed amounts, separate outstanding and excess refunds.',
-      ['Return reference','Sales channel','Units returned','Approved refund','Actually refunded','Still to refund (signed)','Reconciliation status'],rows,
-      {5:(guard(lambda r:f'IF(COUNT(D{r}:E{r})<2,"",ROUND(D{r}-E{r},2))'),delta),
-       6:(guard(lambda r:f'IF(F{r}="","",IF(F{r}<0,"Review excess",IF(F{r}=0,"Matched",IF(E{r}>0,"Partial","Pending"))))'),status)},
-      {1:options(groups),2:integer(10000000),3:positive(),4:positive()},{2:'i',3:'a',4:'a',5:'a'},
-      [metric('Approved refunds',f'=SUM({rng("D")})',total(rows,3),'a'),metric('Actually refunded',f'=SUM({rng("E")})',total(rows,4),'a'),metric('Positive outstanding refunds',f'=SUMIF({rng("F")},">0",{rng("F")})',sum(max(0,delta(x)) for x in rows),'a')],
-      groups,['Approved','Actually refunded'],lambda r,j:f'=SUMIF({rng("B")},B{r},{rng("D" if j==0 else "E")})',lambda g,j:breakdown(rows,1,3,g,j),
-      ['Record one return line or case per row; amounts reflect your verified records, not automatic refund authorization. Enter 0 where applicable.','A negative signed balance means excess refund for review. Other adjustments, reversals and shipping compensation must be reconciled to source records. No refund is issued by the sheet.'])
+# Corrective calculation helpers: a row is blank only when ALL its input cells are blank.
+def q(v):return '"'+v+'"'
+def blank(c):return f'LEN(TRIM({c}&""))=0'
+def anyx(*cs):return 'OR('+','.join(cs)+')'
+def allx(*cs):return 'AND('+','.join(cs)+')'
+def notx(s):return 'NOT('+s+')'
+def num(c,lo=0,hi=1e12,whole=False):return f'IF(ISNUMBER({c}),AND({c}>={lo},{c}<={hi}'+(f',{c}=INT({c})' if whole else '')+'),FALSE)'
+def date_ok(c):return num(c,'DATE(2000,1,1)','DATE(2100,12,31)',True)
+def choice(c,opts):return anyx(*(f'EXACT({c},{q(v)})' for v in opts))
+def crit(c):return f'"="&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({c},"~","~~"),"*","~*"),"?","~?")'
+def countid(c,val):return f'COUNTIF({rng(c)},{crit(val)})'
+def ladder(pairs,good):
+    ret=q(good)
+    for cond,status in reversed(pairs):ret=f'IF({cond},{q(status)},{ret})'
+    return ret
+def gate(expr,last):
+    return lambda r:f'=IF(COUNTA(A{r}:{last}{r})=0,"",IF({blank(f"A{r}")},"Held missing reference",{expr(r)}))'
+def calc(status,expr):
+    return lambda r:f'=IF({status}{r}="Eligible",{expr(r)},"")'
+def cached(i):return lambda row:row[i]
+def held(s,n=0):return metric('Held input rows',f'=COUNTIF({rng(s)},"Held*")',n,'i')
+def eligible_sum(col,status):return f'SUMIF({rng(status)},"Eligible",{rng(col)})'
+def valid_chart(gcol,col,status,r):
+    # Both chart series use the same eligible population, and zero is a count / amount for it.
+    return f'=SUMIFS({rng(col)},{rng(gcol)},B{r},{rng(status)},"Eligible")'
+def heldnum(gatecol,expr,valid):
+    return lambda r:f'=IF(AND(LEFT({gatecol}{r},4)="Held",{valid(r)}),{expr(r)},"")'
 def events():
-    rows=[('Demo workshop A','Workshop',40,36,4,28,3,None,None,None),('Demo meetup B','Meetup',25,25,0,20,2,None,None,None),('Demo workshop C','Workshop',60,50,5,40,5,None,None,None),('Demo talk D','Talk',20,18,0,17,5,None,None,None)]
     groups=['Workshop','Meetup','Talk','Other']
-    active=lambda x:max(0,x[3]-x[4]);att=lambda x:x[5]+x[6];spare=lambda x:x[2]-att(x)
-    return make('Event Session Capacity & Check-in','event-session-capacity-check-in','Track aggregate reservations, cancellations and actual attendance for separate venue sessions.',
-      ['Session reference','Event type','Venue capacity','Reservations','Cancellations','Booked check-ins','Walk-ins','Active reservations','Actual attendance','Capacity remaining (signed)'],rows,
-      {7:(guard(lambda r:f'IF(COUNT(D{r}:E{r})<2,"",MAX(0,D{r}-E{r}))'),active),
-       8:(guard(lambda r:f'IF(COUNT(F{r}:G{r})<2,"",F{r}+G{r})'),att),
-       9:(guard(lambda r:f'IF(COUNT(C{r},I{r})<2,"",C{r}-I{r})'),spare)},
-      {1:options(groups),2:integer(1000000),3:integer(1000000),4:integer(1000000),5:integer(1000000),6:integer(1000000)},{2:'i',3:'i',4:'i',5:'i',6:'i',7:'i',8:'i',9:'i'},
-      [metric('Recorded attendance',f'=SUM({rng("I")})',sum(map(att,rows)),'i'),metric('Sessions over capacity',f'=COUNTIF({rng("J")},"<0")',sum(spare(x)<0 for x in rows),'i'),metric('Unused seats (not transferable)',f'=SUMIF({rng("J")},">0",{rng("J")})',sum(max(0,spare(x)) for x in rows),'i')],
-      groups,['Listed capacity','Actual attendance'],lambda r,j:f'=SUMIF({rng("B")},B{r},{rng("C" if j==0 else "I")})',lambda g,j:sum((x[2] if j==0 else att(x)) for x in rows if x[1]==g),
-      ['Enter aggregate counts only, not attendee names or contact details. Count booked check-ins and walk-ins separately; they should not overlap. Check-ins should be reconciled to reservations.','Negative remaining capacity requires immediate on-site review. Do not use a spreadsheet as your sole safety or venue compliance system; local authorized staff/official capacity limits take precedence.'])
-def maintenance():
-    asof=D(2027,1,31)
-    rows=[('Demo compressor','Equipment',D(2027,1,1),30,None,None,None),('Demo laptop','IT',D(2027,1,5),15,None,None,None),('Demo bench','Facilities',D(2027,1,20),30,None,None,None),('Demo scanner','IT',D(2027,1,30),7,None,None,None)]
-    groups=['Equipment','IT','Facilities','Other']
-    due=lambda x:x[2]+timedelta(days=x[3])
-    delta=lambda x:(due(x)-asof).days
-    status=lambda x:'Overdue' if delta(x)<0 else ('Due within 7 days' if delta(x)<=7 else 'Later')
-    return make('Recurring Maintenance Interval Register','recurring-maintenance-interval-register','Track recurring non-safety-critical maintenance tasks against an entered day interval and reporting date.',
-      ['Asset/task alias','Category','Last completion date','Repeat interval (days)','Next due date','Days until due','Planning status'],rows,
-      {4:(guard(lambda r:f'IF(OR(COUNT(C{r}:D{r})<2,D{r}<=0),"",C{r}+D{r})'),lambda x:(due(x)-D(1899,12,30)).days),
-       5:(guard(lambda r:f'IF(E{r}="","",E{r}-Dashboard!$C$3)'),delta),
-       6:(guard(lambda r:f'IF(F{r}="","",IF(F{r}<0,"Overdue",IF(F{r}<=7,"Due within 7 days","Later")))'),status)},
-      {1:options(groups),2:dateval(),3:integer(3650)},{2:'d',3:'i',4:'d',5:'i'},
-      [metric('Overdue tasks',f'=COUNTIF({rng("G")},"Overdue")',sum(status(x)=='Overdue' for x in rows),'i'),metric('Due today–7 days',f'=COUNTIF({rng("G")},"Due within 7 days")',sum(status(x)=='Due within 7 days' for x in rows),'i'),metric('Upcoming or overdue',f'=COUNTIF({rng("G")},"Overdue")+COUNTIF({rng("G")},"Due within 7 days")',sum(delta(x)<=7 for x in rows),'i')],
-      ['Overdue','Due within 7 days','Later'],['Task count'],lambda r,j:f'=COUNTIF({rng("G")},B{r})',lambda g,j:sum(status(x)==g for x in rows),
-      ['Set Dashboard reporting date. Enter the interval from an approved maintenance plan. Update last completion only when maintenance is actually performed. Zero interval leaves due date blank.','For routine administrative or equipment care only; follow manufacturer guidance and required inspection plans. Dates do not automatically trigger alerts or establish equipment safety.'],asof)
-def volunteer():
-    rows=[('AM desk','Welcome',D(2027,2,5),'09:00–11:00',6,4,None,None),('AM support','Support',D(2027,2,5),'09:00–11:00',3,3,None,None),('PM desk','Welcome',D(2027,2,5),'13:00–15:00',4,5,None,None),('PM setup','Setup',D(2027,2,5),'13:00–15:00',2,0,None,None)]
-    groups=['Welcome','Support','Setup','Other']
-    gap=lambda x:max(0,x[4]-x[5])
-    status=lambda x:'Short' if gap(x)>0 else ('Extra coverage' if x[5]>x[4] else 'Covered')
-    return make('Volunteer Shift Coverage Planner','volunteer-shift-coverage-planner','Compare required and confirmed volunteer headcount by role and shift; identify recruitment gaps.',
-      ['Shift label','Role','Shift date','Local time block','Volunteers required','Confirmed volunteers','Unfilled slots','Coverage status'],rows,
-      {6:(guard(lambda r:f'IF(COUNT(E{r}:F{r})<2,"",MAX(0,E{r}-F{r}))'),gap),
-       7:(guard(lambda r:f'IF(G{r}="","",IF(G{r}>0,"Short",IF(F{r}>E{r},"Extra coverage","Covered")))'),status)},
-      {1:options(groups),2:dateval(),4:integer(1000000),5:integer(1000000)},{2:'d',4:'i',5:'i',6:'i'},
-      [metric('Required person-shifts',f'=SUM({rng("E")})',total(rows,4),'i'),metric('Confirmed person-shifts',f'=SUM({rng("F")})',total(rows,5),'i'),metric('Unfilled slots across shifts',f'=SUM({rng("G")})',sum(map(gap,rows)),'i')],
-      groups,['Required','Confirmed'],lambda r,j:f'=SUMIF({rng("B")},B{r},{rng("E" if j==0 else "F")})',lambda g,j:breakdown(rows,1,4,g,j),
-      ['A shift row is an aggregate role/time block with a dedicated headcount. Use aliases and avoid recording personal data in public/shared copies.','Counts across shifts represent person-shifts, not unique people. Spot overlapping volunteer commitments separately; extra volunteers on one shift do not automatically cover another.'])
-def bundles():
-    rows=[('Demo starter','Starter',12,9,1,20,None,None,None),('Demo professional','Pro',25,18,3,12,None,None,None),('Demo collection','Complete',40,32,4,5,None,None,None),('Demo premium test','Premium',10,12,2,6,None,None,None)]
-    groups=['Starter','Pro','Complete','Premium']
-    discount=lambda x:1-x[3]/x[2]
-    per=lambda x:x[3]-x[4]
-    projected=lambda x:per(x)*x[5]
-    return make('Digital Product Bundle Discount Scenarios','digital-product-bundle-discount-scenarios','Evaluate bundle discount, per-bundle contribution and hypothetical sales volumes for distinct offers.',
-      ['Bundle alternative','Offer label','Combined standalone list','Proposed bundle price','Direct cost per bundle','Assumed units sold','Discount %','Contribution per bundle','Projected contribution'],rows,
-      {6:(guard(lambda r:f'IF(OR(C{r}<=0,D{r}=""),"",1-D{r}/C{r})'),discount),
-       7:(guard(lambda r:f'IF(COUNT(D{r}:E{r})<2,"",D{r}-E{r})'),per),
-       8:(guard(lambda r:f'IF(COUNT(F{r},H{r})<2,"",F{r}*H{r})'),projected)},
-      {1:options(groups),2:positive(),3:positive(),4:positive(),5:integer(100000000)},{2:'a',3:'a',4:'a',5:'i',6:'p',7:'a',8:'a'},
-      [metric('Scenario alternatives',cnt(),len(rows),'i'),metric('Highest projected contribution',f'=IF(COUNT({rng("I")})=0,"",MAX({rng("I")}))',max(map(projected,rows)),'a'),metric('Largest listed discount',f'=IF(COUNT({rng("G")})=0,"",MAX({rng("G")}))',max(map(discount,rows)),'p')],
-      groups,['Projected contribution'],lambda r,j:f'=SUMIF({rng("B")},B{r},{rng("I")})',lambda g,j:sum(projected(x) for x in rows if x[1]==g),
-      ['One independent offer per row. Use a unique offer label. List price total should be a truthful sum of separately offered products. A negative discount means the bundle is priced above that total.','Units sold are assumptions rather than demand forecasts. Projected contribution excludes all omitted fees, overhead and taxes. Do not sum mutually exclusive scenarios or advertise fictitious discounts.'])
+    rows=[('Demo workshop A','Workshop',40,36,4,28,3,32,31,9,'Eligible','', 'Within listed capacity'),('Demo meetup B','Meetup',25,25,0,20,2,25,22,3,'Eligible','','Within listed capacity'),('Demo workshop C','Workshop',60,50,5,40,5,45,45,15,'Eligible','','Within listed capacity'),('Demo talk D','Talk',20,18,0,17,5,18,22,-2,'Eligible','','Over capacity')]
+    def observed(r):return allx(*(num(f'{c}{r}',0,1000000,True) for c in 'CFG'))
+    def expr(r):
+      A,B,C,D,E,F,G=[f'{c}{r}' for c in 'ABCDEFG']
+      return ladder([(countid('A',A)+'>1','Held duplicate session'),(notx(choice(B,groups)),'Held event type'),(anyx(*(notx(num(v,0,1000000,True)) for v in (C,D,E,F,G))),'Held missing/invalid count'),(E+'>'+D,'Held cancellations exceed reservations'),(F+'>'+D+'-'+E,'Held booked check-ins exceed active reservations')],'Eligible')
+    k=[metric('Eligible recorded attendance',f'=SUM({rng("I")})',120,'i'),metric('Eligible sessions over capacity',f'=COUNTIF({rng("J")},"<0")',1,'i'),metric('Eligible unused seats (not transferable)',f'=SUMIF({rng("J")},">0",{rng("J")})',27,'i'),held('K'),metric('Held rows: observed over capacity',f'=COUNTIF({rng("L")},"<0")',0,'i')]
+    return make('Event Session Capacity & Check-in','event-session-capacity-check-in','Reconcile explicit aggregate session counts; verified-subset and held observed capacity gaps stay separate.', ['Session reference','Event type','Venue capacity','Reservations','Cancellations','Booked check-ins','Walk-ins','Active reservations','Actual attendance','Capacity remaining (signed)','Input review','Held observed capacity gap','Capacity review'],rows,{7:(calc('K',lambda r:f'D{r}-E{r}'),cached(7)),8:(calc('K',lambda r:f'F{r}+G{r}'),cached(8)),9:(calc('K',lambda r:f'C{r}-I{r}'),cached(9)),10:(gate(expr,'G'),cached(10)),11:(heldnum('K',lambda r:f'C{r}-F{r}-G{r}',observed),cached(11)),12:(calc('K',lambda r:f'IF(J{r}<0,"Over capacity","Within listed capacity")'),cached(12))},{1:options(groups),**{j:integer(1000000) for j in range(2,7)}},{**{j:'i' for j in range(2,10)},11:'i'},k,groups,['Eligible listed capacity','Eligible actual attendance'],lambda r,j:valid_chart('B','C' if j==0 else 'I','K',r),lambda g,j:sum(x[2 if j==0 else 8] for x in rows if x[1]==g),['One uniquely identified session per row; integer counts incl explicit zero. Cancellations cannot exceed reservations, booked check-ins cannot exceed remaining booked reservations. Held rows are excluded consistently from all eligible totals/chart.','Held rows with known valid listed capacity and check-in counts still show signed observed gap and separate over-capacity count, not a verified session. Review held and over-capacity evidence with authorized on-site staff; no safety, legal or venue compliance claim.'])
+def returns():
+    groups=['Website','Marketplace','Direct','Other']
+    rows=[('RETURN-DEMO-1','Website',2,30,30,0,'Matched','Eligible',''),('RETURN-DEMO-2','Marketplace',3,50,20,30,'Partial','Eligible',''),('RETURN-DEMO-3','Website',1,25,30,-5,'Review excess','Eligible',''),('RETURN-DEMO-4','Direct',1,0,0,0,'Matched','Eligible','')]
+    def amounts(r):return allx(num(f'D{r}'),num(f'E{r}'))
+    def expr(r):
+      A,B,C,D,E=[f'{c}{r}' for c in 'ABCDE']
+      return ladder([(countid('A',A)+'>1','Held duplicate return'),(notx(choice(B,groups)),'Held channel'),(notx(num(C,0,10000000,True)),'Held invalid units'),(notx(amounts(r)),'Held missing/invalid amount')],'Eligible')
+    k=[metric('Eligible approved refunds','='+eligible_sum('D','H'),105,'a'),metric('Eligible actually refunded','='+eligible_sum('E','H'),80,'a'),metric('Eligible positive outstanding',f'=SUMIF({rng("F")},">0",{rng("F")})',30,'a'),held('H'),metric('Eligible excess refund total',f'=-SUMIF({rng("F")},"<0",{rng("F")})',5,'a'),metric('Held positive observed gap',f'=SUMIF({rng("I")},">0",{rng("I")})',0,'a'),metric('Held observed excess total',f'=-SUMIF({rng("I")},"<0",{rng("I")})',0,'a')]
+    return make('Returns & Refunds Reconciliation','returns-refunds-reconciliation','Compare explicit approved and processed refunds, keeping held numeric evidence and excess visible.', ['Return reference','Sales channel','Units returned','Approved refund','Actually refunded','Still to refund (signed)','Reconciliation status','Input review','Held observed signed gap'],rows,{5:(calc('H',lambda r:f'ROUND(D{r}-E{r},2)'),cached(5)),6:(lambda r:f'=IF(H{r}="","",IF(H{r}<>"Eligible",H{r},IF(F{r}<0,"Review excess",IF(F{r}=0,"Matched",IF(E{r}>0,"Partial","Pending")))))',cached(6)),7:(gate(expr,'E'),cached(7)),8:(heldnum('H',lambda r:f'ROUND(D{r}-E{r},2)',amounts),cached(8))},{1:options(groups),2:integer(10000000),3:positive(),4:positive()},{2:'i',3:'a',4:'a',5:'a',8:'a'},k,groups,['Eligible approved','Eligible actually refunded'],lambda r,j:valid_chart('B','D' if j==0 else 'E','H',r),lambda g,j:sum(x[3+j] for x in rows if x[1]==g),['One unique return case or line reference, one consistent currency, explicit nonnegative amounts and count including zero. All eligible totals/chart use same row subset. Signed gap is rounded to 2 decimals; positive outstanding and excess summed separately, not netted against each other.','Held rows with numeric amounts show observed signed gap separately, not approved or verified. Negative gap is excess evidence to review, never silently clamped. No refund issued, payment, accounting or legal advice.'])
 def resource():
-    rows=[('Design Jan','Design',D(2027,1,1),2,120,.8,180,None,None,None),('Dev Jan','Development',D(2027,1,1),3,120,.75,300,None,None,None),('QA Jan','QA',D(2027,1,1),1,120,.8,65,None,None,None),('Dev Feb','Development',D(2027,2,1),2,120,.75,200,None,None,None)]
     groups=['Design','Development','QA','Operations','Other']
-    capacity=lambda x:x[3]*x[4]*x[5]
-    variance=lambda x:capacity(x)-x[6]
-    status=lambda x:'Short' if variance(x)<0 else ('Balanced' if variance(x)==0 else 'Spare')
-    return make('Monthly Project Resource Capacity Forecast','monthly-project-resource-capacity-forecast','Estimate effective available team hours by month and role and compare against demand from planned projects.',
-      ['Plan line','Staffing role','Month starts','Available FTE','Gross hours/FTE','Project focus %','Demand hours','Effective capacity','Capacity minus demand','Planning status'],rows,
-      {7:(guard(lambda r:f'IF(COUNT(D{r}:F{r})<3,"",D{r}*E{r}*F{r})'),capacity),
-       8:(guard(lambda r:f'IF(COUNT(G{r}:H{r})<2,"",H{r}-G{r})'),variance),
-       9:(guard(lambda r:f'IF(I{r}="","",IF(I{r}<0,"Short",IF(I{r}=0,"Balanced","Spare")))'),status)},
-      {1:options(groups),2:dateval(),3:positive(10000),4:positive(744),5:positive(1),6:positive(10000000)},{2:'d',3:'n',4:'n',5:'p',6:'n',7:'n',8:'n'},
-      [metric('Effective capacity hours',f'=SUM({rng("H")})',sum(map(capacity,rows))),metric('Demand hours',f'=SUM({rng("G")})',total(rows,6)),metric('Resource shortage hours',f'=-SUMIF({rng("I")},"<0",{rng("I")})',sum(max(0,-variance(x)) for x in rows))],
-      groups,['Capacity hours','Demand hours'],lambda r,j:f'=SUMIF({rng("B")},B{r},{rng("H" if j==0 else "G")})',lambda g,j:sum((capacity(x) if j==0 else x[6]) for x in rows if x[1]==g),
-      ['Use one staffing role per month, with full-time-equivalent capacity, gross hours and a realistic focus percentage for project work. Enter the first date of the month.','Hours are multi-month totals; inspect each role-month separately because spare hours in another month or role may not cover shortages. This is resource forecasting, not timesheets or compensation advice.'])
+    rows=[('Design Jan','Design',D(2027,1,1),2,120,.8,180,192,12,'Spare','Eligible',''),('Dev Jan','Development',D(2027,1,1),3,120,.75,300,270,-30,'Short','Eligible',''),('QA Jan','QA',D(2027,1,1),1,120,.8,65,96,31,'Spare','Eligible',''),('Dev Feb','Development',D(2027,2,1),2,120,.75,200,180,-20,'Short','Eligible','')]
+    def expr(r):
+      A,B,C,Dd,E,F,G=[f'{c}{r}' for c in 'ABCDEFG']
+      dup=f'COUNTIFS({rng("B")},{crit(B)},{rng("C")},{C})'
+      return ladder([(countid('A',A)+'>1','Held duplicate plan label'),(notx(choice(B,groups)),'Held role'),(notx(date_ok(C)),'Held missing/invalid month'),(f'DAY({C})<>1','Held month not first day'),(dup+'>1','Held duplicate role-month'),(anyx(*(notx(num(v,0,m)) for v,m in [(Dd,10000),(E,744),(F,1),(G,10000000)])),'Held missing/invalid hours or focus')],'Eligible')
+    k=[metric('Eligible effective capacity hours',f'=SUM({rng("H")})',738),metric('Eligible demand hours','='+eligible_sum('G','K'),745),metric('Eligible shortage hours',f'=-SUMIF({rng("I")},"<0",{rng("I")})',50),held('K'),metric('Held recorded demand hours',f'=SUM({rng("L")})',0)]
+    return make('Monthly Project Resource Capacity Forecast','monthly-project-resource-capacity-forecast','Compare role/month capacity and demand on one complete and identified planning row at a time.', ['Plan line','Staffing role','Month starts','Available FTE','Gross hours/FTE','Project focus %','Demand hours','Effective capacity','Capacity minus demand','Planning status','Input review','Held recorded demand hours'],rows,{7:(calc('K',lambda r:f'D{r}*E{r}*F{r}'),cached(7)),8:(calc('K',lambda r:f'H{r}-G{r}'),cached(8)),9:(lambda r:f'=IF(K{r}="","",IF(K{r}<>"Eligible",K{r},IF(I{r}<0,"Short",IF(I{r}=0,"Balanced","Spare"))))',cached(9)),10:(gate(expr,'G'),cached(10)),11:(heldnum('K',lambda r:f'G{r}',lambda r:num(f'G{r}',0,10000000)),cached(11))},{1:options(groups),2:dateval(),3:positive(10000),4:positive(744),5:positive(1),6:positive(10000000)},{2:'d',3:'n',4:'n',5:'p',6:'n',7:'n',8:'n',11:'n'},k,groups,['Eligible capacity hours','Eligible demand hours'],lambda r,j:valid_chart('B','H' if j==0 else 'G','K',r),lambda g,j:sum(x[7 if j==0 else 6] for x in rows if x[1]==g),['One distinct role/month first-day key and unique plan-line alias. All numeric inputs required; explicit zero valid. Missing label holds the known role/month rather than silently dropping its demand. Duplicate keys, blank/invalid values, bad month held.','Chart and three capacity/demand/shortage KPIs aligned to eligible rows; separately show recorded demand for held rows only when valid numeric. These are forecasts, not timesheets or advice. Hours across roles/months are not transferable.'])
+def volunteer():
+    groups=['Welcome','Support','Setup','Other']
+    rows=[('AM desk','Welcome',D(2027,2,5),'09:00–11:00',6,4,2,'Short','Eligible',''),('AM support','Support',D(2027,2,5),'09:00–11:00',3,3,0,'Covered','Eligible',''),('PM desk','Welcome',D(2027,2,5),'13:00–15:00',4,5,0,'Extra coverage','Eligible',''),('PM setup','Setup',D(2027,2,5),'13:00–15:00',2,0,2,'Short','Eligible','')]
+    def expr(r):
+      A,B,C,D,E,F=[f'{c}{r}' for c in 'ABCDEF']
+      dup=f'COUNTIFS({rng("B")},{crit(B)},{rng("C")},{C},{rng("D")},{crit(D)})'
+      return ladder([(countid('A',A)+'>1','Held duplicate shift label'),(notx(choice(B,groups)),'Held role'),(notx(date_ok(C)),'Held missing/invalid date'),(blank(D),'Held missing time block'),(dup+'>1','Held duplicate role-date-block'),(anyx(notx(num(E,0,1000000,True)),notx(num(F,0,1000000,True))),'Held missing/invalid count')],'Eligible')
+    k=[metric('Eligible required person-shifts','='+eligible_sum('E','I'),15,'i'),metric('Eligible confirmed person-shifts','='+eligible_sum('F','I'),12,'i'),metric('Eligible unfilled slots across shifts',f'=SUM({rng("G")})',4,'i'),held('I'),metric('Held recorded unfilled slots',f'=SUM({rng("J")})',0,'i')]
+    return make('Volunteer Shift Coverage Planner','volunteer-shift-coverage-planner','Compare explicit required and confirmed role/time person-shift quantities; isolate held rows.', ['Shift label','Role','Shift date','Local time block','Volunteers required','Confirmed volunteers','Unfilled slots','Coverage status','Input review','Held observed unfilled slots'],rows,{6:(calc('I',lambda r:f'MAX(0,E{r}-F{r})'),cached(6)),7:(lambda r:f'=IF(I{r}="","",IF(I{r}<>"Eligible",I{r},IF(G{r}>0,"Short",IF(F{r}>E{r},"Extra coverage","Covered"))))',cached(7)),8:(gate(expr,'F'),cached(8)),9:(heldnum('I',lambda r:f'MAX(0,E{r}-F{r})',lambda r:allx(num(f'E{r}',0,1000000,True),num(f'F{r}',0,1000000,True))),cached(9))},{1:options(groups),2:dateval(),4:integer(1000000),5:integer(1000000)},{2:'d',4:'i',5:'i',6:'i',9:'i'},k,groups,['Eligible required','Eligible confirmed'],lambda r,j:valid_chart('B','E' if j==0 else 'F','I',r),lambda g,j:sum(x[4+j] for x in rows if x[1]==g),['One unique shift label and role/date/local time-block key. Time block is a descriptive exact label, not parsed or conflict checked. Enter both integer counts including true zero. Missing label holds known shift but preserves observed numeric gap separately; unknown/duplicate inputs held.','Person-shifts not unique people. Held rows are excluded equally from eligible required/confirmed and gap/chart, with numeric held gap shown separately. Extra coverage is not transferable. No personal data, staffing commitments or external action.'])
+def maintenance():
+    asof=D(2027,1,31);groups=['Equipment','IT','Facilities','Other']
+    rows=[('Demo compressor','Equipment',D(2027,1,1),30,(D(2027,1,31)-D(1899,12,30)).days,0,'Due within 7 days','Eligible',''),('Demo laptop','IT',D(2027,1,5),15,(D(2027,1,20)-D(1899,12,30)).days,-11,'Overdue','Eligible',''),('Demo bench','Facilities',D(2027,1,20),30,(D(2027,2,19)-D(1899,12,30)).days,19,'Later','Eligible',''),('Demo scanner','IT',D(2027,1,30),7,(D(2027,2,6)-D(1899,12,30)).days,6,'Due within 7 days','Eligible','')]
+    def arithmetic(r):return allx(date_ok(f'C{r}'),num(f'D{r}',1,3650,True),date_ok('Dashboard!$C$3'),f'C{r}<=Dashboard!$C$3')
+    def expr(r):
+      A,B,C,Dd=[f'{c}{r}' for c in 'ABCD']
+      return ladder([(countid('A',A)+'>1','Held duplicate task alias'),(notx(choice(B,groups)),'Held category'),(notx(date_ok('Dashboard!$C$3')),'Held reporting date'),(notx(date_ok(C)),'Held missing/invalid completion date'),(C+'>Dashboard!$C$3','Held future completion'),(notx(num(Dd,1,3650,True)),'Held invalid interval')],'Eligible')
+    k=[metric('Eligible overdue tasks',f'=COUNTIF({rng("G")},"Overdue")',1,'i'),metric('Eligible due today–7 days',f'=COUNTIF({rng("G")},"Due within 7 days")',2,'i'),metric('Eligible upcoming or overdue',f'=COUNTIF({rng("G")},"Overdue")+COUNTIF({rng("G")},"Due within 7 days")',3,'i'),held('H'),metric('Held observed overdue rows',f'=COUNTIF({rng("I")},"<0")',0,'i')]
+    return make('Recurring Maintenance Interval Register','recurring-maintenance-interval-register','Record routine non-safety-critical task intervals against explicit completion and reporting dates.', ['Asset/task alias','Category','Last completion date','Repeat interval (days)','Next due date','Days until due','Planning status','Input review','Held observed days until due'],rows,{4:(calc('H',lambda r:f'C{r}+D{r}'),cached(4)),5:(calc('H',lambda r:f'E{r}-Dashboard!$C$3'),cached(5)),6:(lambda r:f'=IF(H{r}="","",IF(H{r}<>"Eligible",H{r},IF(F{r}<0,"Overdue",IF(F{r}<=7,"Due within 7 days","Later"))))',cached(6)),7:(gate(expr,'D'),cached(7)),8:(heldnum('H',lambda r:f'C{r}+D{r}-Dashboard!$C$3',arithmetic),cached(8))},{1:options(groups),2:dateval(),3:{'validate':'integer','criteria':'between','minimum':1,'maximum':3650}},{2:'d',3:'i',4:'d',5:'i',8:'i'},k,['Overdue','Due within 7 days','Later','Held'],['Task count'],lambda r,j:f'=IF(B{r}="Held",COUNTIF({rng("H")},"Held*"),COUNTIF({rng("G")},B{r}))',lambda g,j:sum(x[6]==g for x in rows),['Unique task alias, valid explicit completion date no later than reporting date, positive integer interval from user-approved plan. Report date valid; zero interval invalid. Date arithmetic is blank for invalid rows; held rows with valid observed date arithmetic separately flag overdue.','Only routine non-safety-critical administrative task organizer. No maintenance instructions, alerts, safety, manufacturer/inspection compliance guarantee. Dates not proof of completion. Chart includes held row count.'],asof)
+def bundles():
+    groups=['Starter','Pro','Complete','Premium']
+    rows=[('Demo starter','Starter',12,9,1,20,.25,8,160,'Eligible'),('Demo professional','Pro',25,18,3,12,.28,15,180,'Eligible'),('Demo collection','Complete',40,32,4,5,.2,28,140,'Eligible'),('Demo premium test','Premium',10,12,2,6,-.2,10,60,'Eligible')]
+    def expr(r):
+      A,B,C,D,E,F=[f'{c}{r}' for c in 'ABCDEF']
+      return ladder([(countid('A',A)+'>1','Held duplicate alternative'),(notx(choice(B,groups)),'Held offer label'),(countid('B',B)+'>1','Held duplicate offer'),(anyx(notx(num(C,0)),C+'<=0',notx(num(D)),notx(num(E)),notx(num(F,0,100000000,True))),'Held invalid scenario inputs')],'Eligible')
+    k=[metric('Eligible scenario alternatives',f'=COUNT({rng("I")})',4,'i'),metric('Highest eligible projected contribution',f'=IF(COUNT({rng("I")})=0,"",MAX({rng("I")}))',180,'a'),metric('Largest eligible listed discount',f'=IF(COUNT({rng("G")})=0,"",MAX({rng("G")}))',.28,'p'),held('J')]
+    return make('Digital Product Bundle Discount Scenarios','digital-product-bundle-discount-scenarios','Compare independent hypothetical bundle scenarios on complete inputs and explicit labels; no actual sales.', ['Bundle alternative','Offer label','Combined standalone list','Proposed bundle price','Direct cost per bundle','Assumed units sold','Discount %','Contribution per bundle','Projected contribution','Input review'],rows,{6:(calc('J',lambda r:f'1-D{r}/C{r}'),cached(6)),7:(calc('J',lambda r:f'D{r}-E{r}'),cached(7)),8:(calc('J',lambda r:f'F{r}*H{r}'),cached(8)),9:(gate(expr,'F'),cached(9))},{1:options(groups),2:positive(),3:positive(),4:positive(),5:integer(100000000)},{2:'a',3:'a',4:'a',5:'i',6:'p',7:'a',8:'a'},k,groups,['Eligible projected contribution'],lambda r,j:f'=IF(COUNTIFS({rng("B")},B{r},{rng("J")},"Eligible")=0,"",SUMIFS({rng("I")},{rng("B")},B{r},{rng("J")},"Eligible"))',lambda g,j:sum(x[8] for x in rows if x[1]==g),['One distinct alternative label and offer category per test; positive standalone list, nonnegative amounts and integer assumed units including true zero. Missing administrative label holds known offer, visible in held count. Chart blank when no eligible scenario; true zero contribution valid. Negative discount indicates price above list.','Hypothetical comparison in one currency, not a demand forecast, accounting statement, advertising claim or actual sale. Do not sum alternatives. Contribution excludes omitted costs.'])
+def wholesale():
+    groups=['Tier A','Tier B','Tier C','Tier D']
+    rows=[('Demo tier A','Tier A',50,8,30,10,440,8.8,'Eligible'),('Demo tier B','Tier B',100,7.5,45,15,810,8.1,'Eligible'),('Demo tier C','Tier C',200,7,70,25,1495,7.475,'Eligible'),('Demo tier D','Tier D',300,6.8,125,50,2215,2215/300,'Eligible')]
+    def expr(r):
+      A,B,C,D,E,F=[f'{c}{r}' for c in 'ABCDEF']
+      return ladder([(countid('A',A)+'>1','Held duplicate quote label'),(notx(choice(B,groups)),'Held tier label'),(countid('B',B)+'>1','Held duplicate tier'),(anyx(notx(num(C,1,10000000,True)),notx(num(D)),notx(num(E)),notx(num(F))),'Held invalid quote inputs')],'Eligible')
+    k=[metric('Eligible compared tiers',f'=COUNT({rng("H")})',4,'i'),metric('Lowest eligible landed cost / unit',f'=IF(COUNT({rng("H")})=0,"",MIN({rng("H")}))',2215/300,'a'),metric('Smallest eligible total outlay',f'=IF(COUNT({rng("G")})=0,"",MIN({rng("G")}))',440,'a'),held('I')]
+    return make('Wholesale Quantity-tier Landed Cost','wholesale-quantity-tier-landed-cost','Compare explicit complete tier alternatives in one currency, after entered freight and charges.', ['Quote/tier label','Tier','Units','Quote per unit','Freight total','Other charge total','Total landed cost','Landed cost per unit','Input review'],rows,{6:(calc('I',lambda r:f'C{r}*D{r}+E{r}+F{r}'),cached(6)),7:(calc('I',lambda r:f'G{r}/C{r}'),cached(7)),8:(gate(expr,'F'),cached(8))},{1:options(groups),2:{'validate':'integer','criteria':'between','minimum':1,'maximum':10000000},3:positive(),4:positive(),5:positive()},{2:'i',3:'a',4:'a',5:'a',6:'a',7:'a'},k,groups,['Eligible landed cost per unit'],lambda r,j:f'=IF(COUNTIFS({rng("B")},B{r},{rng("I")},"Eligible")=0,"",SUMIFS({rng("H")},{rng("B")},B{r},{rng("I")},"Eligible"))',lambda g,j:sum(x[7] for x in rows if x[1]==g),['One uniquely labeled alternative per declared tier, positive whole quantity, explicit nonnegative unit price/freight/charges (zero valid). Missing label holds known tier; not a silently cheaper or discarded alternative. Chart blank if no eligible tier, true zero valid.','Lowest unit cost and smallest total outlay may differ. One consistent currency, hypothetical comparison only, no purchase, financing decision or actual supplier verification.'])
 if __name__=='__main__':
     records=[fn() for fn in (wholesale,returns,events,maintenance,volunteer,bundles,resource)]
     families=['wholesale-landed-cost-tier','returns-refunds','event-capacity','maintenance-interval','volunteer-coverage','bundle-pricing-scenarios','resource-capacity-forecast']
     for m,f in zip(records,families):m['workflow_family']=f
     (OUT/'manifest.json').write_text(json.dumps(records,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
-    print('Generated',len(records),'formula-bearing workbooks')

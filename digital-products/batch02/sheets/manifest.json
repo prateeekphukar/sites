@@ -5,13 +5,14 @@
     "file": "inventory-value-restock-planner.xlsx",
     "sample_rows": 4,
     "ready_rows": 200,
-    "formula_columns": 2,
+    "formula_columns": 3,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
       "Stock value": 146,
       "SKUs to reorder": 2,
-      "Indicative restock units": 16
+      "Indicative restock units": 16,
+      "Held input rows": 0
     }
   },
   {
@@ -20,13 +21,14 @@
     "file": "order-fulfilment-backlog.xlsx",
     "sample_rows": 5,
     "ready_rows": 200,
-    "formula_columns": 2,
+    "formula_columns": 3,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
       "Open order units": 13,
       "Overdue order units": 5,
-      "Orders with outstanding units": 4
+      "Orders with outstanding units": 4,
+      "Held input rows": 0
     }
   },
   {
@@ -35,13 +37,14 @@
     "file": "break-even-units-scenario-lab.xlsx",
     "sample_rows": 4,
     "ready_rows": 200,
-    "formula_columns": 3,
+    "formula_columns": 4,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Alternative scenarios": 4,
+      "Eligible alternatives": 4,
       "Positive-margin scenarios": 3,
-      "Fewest break-even units": 10
+      "Fewest break-even units": 10,
+      "Held input rows": 0
     }
   },
   {
@@ -50,13 +53,14 @@
     "file": "payment-fee-scenario-estimator.xlsx",
     "sample_rows": 4,
     "ready_rows": 200,
-    "formula_columns": 2,
+    "formula_columns": 3,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Scenario gross amount": 1550,
+      "Eligible aggregate gross": 1550,
       "Estimated fees": 52.5,
-      "After estimated fees": 1497.5
+      "After estimated fees": 1497.5,
+      "Held input rows": 0
     }
   },
   {
@@ -65,13 +69,14 @@
     "file": "stocktake-variance-register.xlsx",
     "sample_rows": 4,
     "ready_rows": 200,
-    "formula_columns": 3,
+    "formula_columns": 4,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
       "Net value variance": -20,
       "Absolute value gaps": 40,
-      "SKU lines with quantity variance": 3
+      "SKU lines with quantity variance": 3,
+      "Held input rows": 0
     }
   },
   {
@@ -80,13 +85,14 @@
     "file": "purchase-order-receiving-reconciliation.xlsx",
     "sample_rows": 4,
     "ready_rows": 200,
-    "formula_columns": 3,
+    "formula_columns": 4,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Units not accepted yet": 22,
-      "Rejected units": 7,
-      "Accepted at PO cost": 224
+      "Eligible units not accepted": 22,
+      "Eligible rejected units": 7,
+      "Eligible accepted at PO cost": 164,
+      "Held input rows": 1
     }
   },
   {
@@ -95,13 +101,14 @@
     "file": "campaign-utm-performance-log.xlsx",
     "sample_rows": 4,
     "ready_rows": 200,
-    "formula_columns": 3,
+    "formula_columns": 4,
     "has_chart": true,
     "native_google_sheets": false,
     "metrics": {
-      "Weighted click rate": 0.07297297297297298,
-      "Conversions per click": 0.07407407407407407,
-      "Attributed revenue / spend": 4.5
+      "Eligible weighted click rate": 0.07297297297297298,
+      "Eligible conversions per click": 0.07407407407407407,
+      "Eligible revenue / spend": 4.5,
+      "Held input rows": 0
     }
   }
 ]
