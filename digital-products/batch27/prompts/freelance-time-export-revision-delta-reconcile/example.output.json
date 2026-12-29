@@ -1,0 +1,78 @@
+{
+  "scope": "Supplied fictional work-record arithmetic only",
+  "results": [
+    {
+      "key": "T1",
+      "status": "verified",
+      "refs": [
+        "OLD1",
+        "E1",
+        "E2",
+        "EA1"
+      ],
+      "reason": "Current replacement55−old60=-5, exact adjustment.",
+      "old_minutes": 60,
+      "replacement_minutes": 55,
+      "expected_delta": -5,
+      "recorded_delta": -5
+    },
+    {
+      "key": "T2",
+      "status": "mismatch",
+      "refs": [
+        "OLD2",
+        "E3",
+        "E4",
+        "EA2"
+      ],
+      "reason": "Correct linkage but +55 is replacement total, not signed delta -5.",
+      "old_minutes": 60,
+      "replacement_minutes": 55,
+      "expected_delta": -5,
+      "recorded_delta": 55
+    },
+    {
+      "key": "T3",
+      "status": "verified",
+      "refs": [
+        "OLD3",
+        "VOID3",
+        "EA3"
+      ],
+      "reason": "Explicit void complete empty, replacement0−old10=-10.",
+      "old_minutes": 10,
+      "replacement_minutes": 0,
+      "expected_delta": -10,
+      "recorded_delta": -10
+    },
+    {
+      "key": "T4",
+      "status": "verified",
+      "refs": [
+        "OLD4",
+        "E5",
+        "EA4"
+      ],
+      "reason": "Explicit no change replacement20−old20=0, adjustment evidence valid.",
+      "old_minutes": 20,
+      "replacement_minutes": 20,
+      "expected_delta": 0,
+      "recorded_delta": 0
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 3,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "exact_adjustments": 3,
+    "mismatch_adjustments": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied metadata only, no actual time tracking, policy recommendation, billing or work verification."
+  ],
+  "external_action_taken": false
+}

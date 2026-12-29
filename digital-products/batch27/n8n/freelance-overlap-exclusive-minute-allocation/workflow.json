@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Freelance overlap exclusive minute allocation",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0270000-0000-4000-8000-000000000021",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"workAlias\": \"WORK-A\",\n    \"windowAlias\": \"WINDOW-A\",\n    \"scopeRevision\": \"R1\"\n  },\n  \"declaredWindows\": [\n    {\n      \"workAlias\": \"WORK-A\",\n      \"windowAlias\": \"WINDOW-A\",\n      \"scopeRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"windowRowId\": \"W-1\",\n      \"windowRef\": \"REF-W\",\n      \"start\": 0,\n      \"end\": 120,\n      \"pairComplete\": true\n    }\n  ],\n  \"sessions\": [\n    {\n      \"workAlias\": \"WORK-A\",\n      \"windowAlias\": \"WINDOW-A\",\n      \"scopeRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"sessionId\": \"A\",\n      \"projectAlias\": \"PROJECT-A\",\n      \"start\": 0,\n      \"end\": 60,\n      \"evidenceRef\": \"E-A\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"workAlias\": \"WORK-A\",\n      \"windowAlias\": \"WINDOW-A\",\n      \"scopeRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"sessionId\": \"B\",\n      \"projectAlias\": \"PROJECT-B\",\n      \"start\": 30,\n      \"end\": 90,\n      \"evidenceRef\": \"E-B\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0270000-0000-4000-8000-000000000022",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const inputs=$input.all();if(inputs.length!==1||!inputs[0]?.json||typeof inputs[0].json!=='object'||Array.isArray(inputs[0].json))throw Error('one JSON envelope required');\nconst cfg=inputs[0].json,scope=cfg.scope;\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst obj=v=>v&&typeof v==='object'&&!Array.isArray(v);\nconst key=(...a)=>JSON.stringify(a);\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw Error(k+' must be bounded array');return cfg[k]};\nconst group=(rows,get)=>{let m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1})}}return m};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst unique=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n)};\nconst cutoff=stamp(cfg.cutoff),effective=stamp(scope?.effectiveAt);if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef)||cutoff===null||effective===null||effective>cutoff)throw Error('invalid scope or cutoff');\nconst fresh=v=>{const n=stamp(v);return n!==null&&n>=effective&&n<=cutoff};\nconst exact=(r,s,fields)=>fields.every(k=>id(r[k])&&r[k]===s[k]);\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst classify=(e,o,logical)=>{const em=group(e,logical),om=group(o,logical),unclassified=unlinked([['expected',e,logical],['observed',o,logical]]);for(const [k,rs] of om)if(!em.has(k))unclassified.push({source:'observed',logicalKey:k,rowCount:rs.length,reason:'unknown_key'});return {em,om,unclassified}};\nconst pct=(n,d)=>d===0?null:100*n/d;\nconst finish=(results,unclassified,extra={})=>[{json:{cutoff:new Date(cutoff*60000).toISOString().slice(0,16)+'Z',results,unclassified,unclassifiedHeld:unclassified.length,reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','exact','complete','optional_absent'].includes(r.route)),...extra}}];\nconst reqState=ls=>{const st=new Set(ls.map(({r})=>r.requirement));const v=ls[0].r.requirement;return st.size===1&&['required','optional'].includes(v)?v:'unknown'};\nconst coverage=(rows,unclassified,pred)=>{const req=rows.filter(r=>r.requirement==='required');return rows.some(r=>r.requirement==='unknown')||unclassified.some(r=>r.source==='expected')?null:pct(req.filter(pred).length,req.length)};\nif(!id(scope.workAlias)||!id(scope.windowAlias)||!id(scope.scopeRevision))throw Error('declared fictional work window required');\nconst scoped=r=>exact(r,scope,['workAlias','windowAlias','scopeRevision','version']),minute=x=>integer(x,0,2880);\nconst windows=list('declaredWindows'),sessions=list('sessions'),si=ix(sessions,'sessionId'),se=ix(sessions,'evidenceRef');\nconst w=windows[0];let reason=null,contested=null,uniqueMinutes=null,exclusive=null;\nif(windows.length!==1||!obj(w)||!scoped(w)||!id(w.windowRowId)||!id(w.windowRef)||!minute(w.start)||!minute(w.end)||w.end<=w.start||w.pairComplete!==true)reason='invalid_window_or_pair';\nelse if(sessions.length!==2)reason='pair_count_not_two';\nelse{for(const r of sessions)if(!obj(r)||!scoped(r)||!unique(si,r,'sessionId')||!unique(se,r,'evidenceRef')||!id(r.projectAlias)||!fresh(r.observedAt)||!minute(r.start)||!minute(r.end)||r.end<=r.start||r.start<w.start||r.end>w.end)reason='invalid_session';\nif(!reason&&sessions[0].projectAlias===sessions[1].projectAlias)reason='same_project_pair';\nif(!reason){const [a,b]=sessions;contested=Math.max(0,Math.min(a.end,b.end)-Math.max(a.start,b.start));const d1=a.end-a.start,d2=b.end-b.start;uniqueMinutes=d1+d2-contested;exclusive=[{projectAlias:a.projectAlias,exclusiveMinutes:d1-contested},{projectAlias:b.projectAlias,exclusiveMinutes:d2-contested}];}}\nreturn finish([{windowAlias:scope.windowAlias,contestedMinutes:contested,uniqueMinutes,exclusive,route:reason?'held':'complete',reason}],[],{requiredSessions:2});"
+      },
+      "id": "b0270000-0000-4000-8000-000000000023",
+      "name": "Review Freelance overlap exclusive minute allocation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Freelance overlap exclusive minute allocation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0271000-0000-4000-8000-000000000002",
+  "tags": []
+}

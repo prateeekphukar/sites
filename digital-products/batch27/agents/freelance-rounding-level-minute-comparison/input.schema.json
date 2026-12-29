@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Freelance Rounding Level Minute Comparison Input",
+  "type": "object",
+  "properties": {
+    "group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "client_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "day_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "increment": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60
+    },
+    "complete_inventory": {
+      "type": "boolean"
+    },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "group": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "record_id",
+          "group",
+          "minutes",
+          "evidence",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "rounding_observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "group": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "policy_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "rule": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "recorded_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "record_id",
+          "group",
+          "policy_alias",
+          "rule",
+          "recorded_minutes",
+          "evidence",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "group",
+    "client_alias",
+    "day_alias",
+    "policy_alias",
+    "increment",
+    "complete_inventory",
+    "sessions",
+    "rounding_observations"
+  ],
+  "additionalProperties": false
+}

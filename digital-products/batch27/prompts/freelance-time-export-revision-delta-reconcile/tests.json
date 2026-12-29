@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old snapshot counterexample",
+    "input_change": "T2 old60 new20+35, adjustment +55",
+    "expected": "Expected −5, mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit void",
+    "input_change": "T3 complete empty + void evidence",
+    "expected": "Replacement0 delta−10",
+    "model_executed": false
+  },
+  {
+    "scenario": "No change",
+    "input_change": "T4 recorded signed0",
+    "expected": "Known valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Stale adjustment",
+    "input_change": "T1 references V1→V3",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing segment",
+    "input_change": "Remove T1 S2",
+    "expected": "Hold replacement/delta",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No change to record count or denominator",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported record type with evidence",
+    "expected": "Unclassified held separate; known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing administrative ID",
+    "input_change": "Clear ID, retain required subject",
+    "expected": "Known key held, not omitted",
+    "model_executed": false
+  }
+]

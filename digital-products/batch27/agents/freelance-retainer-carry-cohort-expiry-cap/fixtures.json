@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "period": "PERIOD-A",
+      "cutoff_day": 100,
+      "carry_cap": 60,
+      "fresh_minutes": 60,
+      "policy_receipt": "POL1",
+      "complete_cohorts": true,
+      "carry_cohorts": [
+        {
+          "cohort_id": "C-A",
+          "period": "PERIOD-A",
+          "priority": 1,
+          "remainder_minutes": 40,
+          "expiry_day": 100,
+          "evidence": "ER1",
+          "record_type": "cohort"
+        },
+        {
+          "cohort_id": "C-B",
+          "period": "PERIOD-A",
+          "priority": 2,
+          "remainder_minutes": 40,
+          "expiry_day": 120,
+          "evidence": "ER2",
+          "record_type": "cohort"
+        }
+      ],
+      "usage_records": [
+        {
+          "record_id": "U1",
+          "period": "PERIOD-A",
+          "usage_minutes": 90,
+          "evidence": "UE1",
+          "record_type": "usage"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Raw80; expired40; eligible/accepted40; carry used40; fresh used50, remaining10; overage0. Both unexpired cap60 yields fresh remaining30.",
+      "limitations": [
+        "Synthetic bounded-minute arithmetic only. No real worker/client records, time tracking, payroll, labor law/tax, payment/invoice/contract or recommendations. Explicit simulated policies only."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "results": [
+        {
+          "key": "PERIOD-A",
+          "state": "reconciled_recorded",
+          "raw_remainder": 80,
+          "expired_minutes": 40,
+          "eligible_minutes": 40,
+          "cap_excluded_minutes": 0,
+          "accepted_carry": 40,
+          "carry_used": 40,
+          "carry_remaining": 0,
+          "fresh_used": 50,
+          "fresh_remaining": 10,
+          "overage_minutes": 0,
+          "evidence_refs": [
+            "POL1",
+            "ER1",
+            "ER2",
+            "UE1"
+          ]
+        }
+      ],
+      "known_scenario_count": 1,
+      "assessed_count": 1,
+      "held_count": 0,
+      "unidentified_partial_rows": 0,
+      "cohort_results": [
+        {
+          "cohort": "C-A",
+          "expired": 40,
+          "eligible": 0,
+          "cap_excluded": 0,
+          "accepted": 0,
+          "used": 0,
+          "remaining": 0
+        },
+        {
+          "cohort": "C-B",
+          "expired": 0,
+          "eligible": 40,
+          "cap_excluded": 0,
+          "accepted": 40,
+          "used": 40,
+          "remaining": 0
+        }
+      ]
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "period": "PERIOD-A",
+        "cutoff_day": 100,
+        "carry_cap": 60,
+        "fresh_minutes": 60,
+        "policy_receipt": "POL1",
+        "complete_cohorts": true,
+        "carry_cohorts": [
+          {
+            "cohort_id": "C-A",
+            "period": "PERIOD-A",
+            "priority": 1,
+            "remainder_minutes": 40,
+            "expiry_day": 100,
+            "evidence": "ER1",
+            "record_type": "cohort"
+          },
+          {
+            "cohort_id": "C-B",
+            "period": "PERIOD-A",
+            "priority": 2,
+            "remainder_minutes": 40,
+            "expiry_day": 120,
+            "evidence": "ER2",
+            "record_type": "cohort"
+          }
+        ],
+        "usage_records": [
+          {
+            "record_id": "U1",
+            "period": "PERIOD-A",
+            "usage_minutes": 90,
+            "evidence": "UE1",
+            "record_type": "usage"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "period": "PERIOD-A",
+        "cutoff_day": 100,
+        "carry_cap": 60,
+        "fresh_minutes": 60,
+        "policy_receipt": "POL1",
+        "complete_cohorts": true,
+        "carry_cohorts": [
+          {
+            "period": "PERIOD-A",
+            "priority": 1,
+            "remainder_minutes": 40,
+            "expiry_day": 100,
+            "evidence": "ER1",
+            "record_type": "cohort"
+          },
+          {
+            "cohort_id": "C-B",
+            "period": "PERIOD-A",
+            "priority": 2,
+            "remainder_minutes": 40,
+            "expiry_day": 120,
+            "evidence": "ER2",
+            "record_type": "cohort"
+          }
+        ],
+        "usage_records": [
+          {
+            "record_id": "U1",
+            "period": "PERIOD-A",
+            "usage_minutes": 90,
+            "evidence": "UE1",
+            "record_type": "usage"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Raw80; expired40; eligible/accepted40; carry used40; fresh used50, remaining10; overage0. Both unexpired cap60 yields fresh remaining30.",
+        "limitations": [
+          "Synthetic bounded-minute arithmetic only. No real worker/client records, time tracking, payroll, labor law/tax, payment/invoice/contract or recommendations. Explicit simulated policies only."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "results": [
+          {
+            "key": "PERIOD-A",
+            "state": "reconciled_recorded",
+            "raw_remainder": 80,
+            "expired_minutes": 40,
+            "eligible_minutes": 40,
+            "cap_excluded_minutes": 0,
+            "accepted_carry": 40,
+            "carry_used": 40,
+            "carry_remaining": 0,
+            "fresh_used": 50,
+            "fresh_remaining": 10,
+            "overage_minutes": 0,
+            "evidence_refs": [
+              "POL1",
+              "ER1",
+              "ER2",
+              "UE1"
+            ]
+          }
+        ],
+        "known_scenario_count": 1,
+        "assessed_count": 1,
+        "held_count": 0,
+        "unidentified_partial_rows": 0,
+        "cohort_results": [
+          {
+            "cohort": "C-A",
+            "expired": 40,
+            "eligible": 0,
+            "cap_excluded": 0,
+            "accepted": 0,
+            "used": 0,
+            "remaining": 0
+          },
+          {
+            "cohort": "C-B",
+            "expired": 0,
+            "eligible": 40,
+            "cap_excluded": 0,
+            "accepted": 40,
+            "used": 40,
+            "remaining": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "ready",
+        "limitations": [
+          "Synthetic bounded-minute arithmetic only. No real worker/client records, time tracking, payroll, labor law/tax, payment/invoice/contract or recommendations. Explicit simulated policies only."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "results": [
+          {
+            "key": "PERIOD-A",
+            "state": "reconciled_recorded",
+            "raw_remainder": 80,
+            "expired_minutes": 40,
+            "eligible_minutes": 40,
+            "cap_excluded_minutes": 0,
+            "accepted_carry": 40,
+            "carry_used": 40,
+            "carry_remaining": 0,
+            "fresh_used": 50,
+            "fresh_remaining": 10,
+            "overage_minutes": 0,
+            "evidence_refs": [
+              "POL1",
+              "ER1",
+              "ER2",
+              "UE1"
+            ]
+          }
+        ],
+        "known_scenario_count": 1,
+        "assessed_count": 1,
+        "held_count": 0,
+        "unidentified_partial_rows": 0,
+        "cohort_results": [
+          {
+            "cohort": "C-A",
+            "expired": 40,
+            "eligible": 0,
+            "cap_excluded": 0,
+            "accepted": 0,
+            "used": 0,
+            "remaining": 0
+          },
+          {
+            "cohort": "C-B",
+            "expired": 0,
+            "eligible": 40,
+            "cap_excluded": 0,
+            "accepted": 40,
+            "used": 40,
+            "remaining": 0
+          }
+        ]
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "40 expiry day100, 40 expiry120, cutoff100, cap60 fresh60 usage90",
+      "expected_behavior": "40 expired, carry40 used; fresh50, 10 remaining.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Both cohorts unexpired, cap60, same raw/count",
+      "expected_behavior": "Accepted40+20; cap-excluded20; carry60 used, fresh30, fresh remaining30, different result.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate priority, missing expiry/evidence or unknown policy",
+      "expected_behavior": "Hold, never assume FIFO.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Zero carry/fresh/usage explicit vs omitted",
+      "expected_behavior": "Zero valid; missing held; overage arithmetic when usage exceeds available.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Freelance Retainer Carry Cohort Expiry Cap Input",
+  "type": "object",
+  "properties": {
+    "period": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cutoff_day": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "carry_cap": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2880
+    },
+    "fresh_minutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2880
+    },
+    "policy_receipt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "complete_cohorts": {
+      "type": "boolean"
+    },
+    "carry_cohorts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cohort_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "period": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "priority": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "remainder_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "expiry_day": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "cohort_id",
+          "period",
+          "priority",
+          "remainder_minutes",
+          "expiry_day",
+          "evidence",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "usage_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "period": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "usage_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "record_id",
+          "period",
+          "usage_minutes",
+          "evidence",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "period",
+    "cutoff_day",
+    "carry_cap",
+    "fresh_minutes",
+    "policy_receipt",
+    "complete_cohorts",
+    "carry_cohorts",
+    "usage_records"
+  ],
+  "additionalProperties": false
+}

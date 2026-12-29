@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old overlap count counterexample",
+    "input_change": "G1 [0,60),[30,90)",
+    "expected": "Unique90, contested30, each exclusive30; not 120",
+    "model_executed": false
+  },
+  {
+    "scenario": "Touching",
+    "input_change": "G2 30 boundary",
+    "expected": "Contested0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "G3 second ID blank",
+    "expected": "Hold all quantities",
+    "model_executed": false
+  },
+  {
+    "scenario": "Same project",
+    "input_change": "G1 P-A twice",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Outside window",
+    "input_change": "G1 end101",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No change to record count or denominator",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported record type with evidence",
+    "expected": "Unclassified held separate; known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing administrative ID",
+    "input_change": "Clear ID, retain required subject",
+    "expected": "Known key held, not omitted",
+    "model_executed": false
+  }
+]

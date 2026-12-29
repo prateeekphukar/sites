@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Freelance Overlap Exclusive Minute Allocation Input",
+  "type": "object",
+  "properties": {
+    "report_window_start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2880
+    },
+    "report_window_end": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2880
+    },
+    "work_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "complete_pair": {
+      "type": "boolean"
+    },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "work_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "project": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "start": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "end": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "record_id",
+          "work_alias",
+          "project",
+          "start",
+          "end",
+          "evidence",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "report_window_start",
+    "report_window_end",
+    "work_alias",
+    "complete_pair",
+    "sessions"
+  ],
+  "additionalProperties": false
+}

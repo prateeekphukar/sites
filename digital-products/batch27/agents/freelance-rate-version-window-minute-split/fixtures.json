@@ -1,0 +1,385 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "session": "SES-A",
+      "client_alias": "CLIENT-X",
+      "project": "PROJ-A",
+      "start": 0,
+      "end": 60,
+      "complete_windows": true,
+      "version_windows": [
+        {
+          "window_id": "W1",
+          "session": "SES-A",
+          "client_alias": "CLIENT-X",
+          "project": "PROJ-A",
+          "version": "V1",
+          "start": 0,
+          "end": 30,
+          "points_per_minute": 2,
+          "evidence": "ER1",
+          "record_type": "version_window"
+        },
+        {
+          "window_id": "W2",
+          "session": "SES-A",
+          "client_alias": "CLIENT-X",
+          "project": "PROJ-A",
+          "version": "V2",
+          "start": 30,
+          "end": 60,
+          "points_per_minute": 3,
+          "evidence": "ER2",
+          "record_type": "version_window"
+        }
+      ],
+      "recorded_breakdown": [
+        {
+          "record_id": "R1",
+          "session": "SES-A",
+          "client_alias": "CLIENT-X",
+          "project": "PROJ-A",
+          "version": "V1",
+          "minutes": 0,
+          "points": 0,
+          "evidence": "RE1",
+          "record_type": "breakdown"
+        },
+        {
+          "record_id": "R2",
+          "session": "SES-A",
+          "client_alias": "CLIENT-X",
+          "project": "PROJ-A",
+          "version": "V2",
+          "minutes": 60,
+          "points": 180,
+          "evidence": "RE2",
+          "record_type": "breakdown"
+        }
+      ],
+      "recorded_total": [
+        {
+          "record_id": "T1",
+          "session": "SES-A",
+          "total_points": 180,
+          "evidence": "TE1",
+          "record_type": "total"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "30+30 covered, gap/overlap0; contributions60+90=150 points. Recorded latest180 mismatch −30, wrong version breakdown.",
+      "limitations": [
+        "Synthetic bounded-minute arithmetic only. No real worker/client records, time tracking, payroll, labor law/tax, payment/invoice/contract or recommendations. Explicit simulated policies only."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "recorded_mismatch",
+          "source_key": "scope",
+          "evidence": "See exact computed and independently recorded values.",
+          "needed_clarification": "Resolve supplied evidence without applying a policy or taking action."
+        }
+      ],
+      "results": [
+        {
+          "key": "SES-A",
+          "state": "held_recorded_mismatch",
+          "v1_minutes": 30,
+          "v2_minutes": 30,
+          "covered_minutes": 60,
+          "gap_minutes": 0,
+          "overlap_minutes": 0,
+          "v1_points": 60,
+          "v2_points": 90,
+          "calculated_total_points": 150,
+          "recorded_total_points": 180,
+          "total_difference": -30,
+          "evidence_refs": [
+            "ER1",
+            "ER2",
+            "RE1",
+            "RE2",
+            "TE1"
+          ]
+        }
+      ],
+      "known_session_count": 1,
+      "coherent_calculation_count": 1,
+      "matched_count": 0,
+      "held_count": 1,
+      "unidentified_partial_rows": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "session": "SES-A",
+        "client_alias": "CLIENT-X",
+        "project": "PROJ-A",
+        "start": 0,
+        "end": 60,
+        "complete_windows": true,
+        "version_windows": [
+          {
+            "window_id": "W1",
+            "session": "SES-A",
+            "client_alias": "CLIENT-X",
+            "project": "PROJ-A",
+            "version": "V1",
+            "start": 0,
+            "end": 30,
+            "points_per_minute": 2,
+            "evidence": "ER1",
+            "record_type": "version_window"
+          },
+          {
+            "window_id": "W2",
+            "session": "SES-A",
+            "client_alias": "CLIENT-X",
+            "project": "PROJ-A",
+            "version": "V2",
+            "start": 30,
+            "end": 60,
+            "points_per_minute": 3,
+            "evidence": "ER2",
+            "record_type": "version_window"
+          }
+        ],
+        "recorded_breakdown": [
+          {
+            "record_id": "R1",
+            "session": "SES-A",
+            "client_alias": "CLIENT-X",
+            "project": "PROJ-A",
+            "version": "V1",
+            "minutes": 0,
+            "points": 0,
+            "evidence": "RE1",
+            "record_type": "breakdown"
+          },
+          {
+            "record_id": "R2",
+            "session": "SES-A",
+            "client_alias": "CLIENT-X",
+            "project": "PROJ-A",
+            "version": "V2",
+            "minutes": 60,
+            "points": 180,
+            "evidence": "RE2",
+            "record_type": "breakdown"
+          }
+        ],
+        "recorded_total": [
+          {
+            "record_id": "T1",
+            "session": "SES-A",
+            "total_points": 180,
+            "evidence": "TE1",
+            "record_type": "total"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "session": "SES-A",
+        "client_alias": "CLIENT-X",
+        "project": "PROJ-A",
+        "start": 0,
+        "end": 60,
+        "complete_windows": true,
+        "version_windows": [
+          {
+            "session": "SES-A",
+            "client_alias": "CLIENT-X",
+            "project": "PROJ-A",
+            "version": "V1",
+            "start": 0,
+            "end": 30,
+            "points_per_minute": 2,
+            "evidence": "ER1",
+            "record_type": "version_window"
+          },
+          {
+            "window_id": "W2",
+            "session": "SES-A",
+            "client_alias": "CLIENT-X",
+            "project": "PROJ-A",
+            "version": "V2",
+            "start": 30,
+            "end": 60,
+            "points_per_minute": 3,
+            "evidence": "ER2",
+            "record_type": "version_window"
+          }
+        ],
+        "recorded_breakdown": [
+          {
+            "record_id": "R1",
+            "session": "SES-A",
+            "client_alias": "CLIENT-X",
+            "project": "PROJ-A",
+            "version": "V1",
+            "minutes": 0,
+            "points": 0,
+            "evidence": "RE1",
+            "record_type": "breakdown"
+          },
+          {
+            "record_id": "R2",
+            "session": "SES-A",
+            "client_alias": "CLIENT-X",
+            "project": "PROJ-A",
+            "version": "V2",
+            "minutes": 60,
+            "points": 180,
+            "evidence": "RE2",
+            "record_type": "breakdown"
+          }
+        ],
+        "recorded_total": [
+          {
+            "record_id": "T1",
+            "session": "SES-A",
+            "total_points": 180,
+            "evidence": "TE1",
+            "record_type": "total"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "30+30 covered, gap/overlap0; contributions60+90=150 points. Recorded latest180 mismatch −30, wrong version breakdown.",
+        "limitations": [
+          "Synthetic bounded-minute arithmetic only. No real worker/client records, time tracking, payroll, labor law/tax, payment/invoice/contract or recommendations. Explicit simulated policies only."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "recorded_mismatch",
+            "source_key": "scope",
+            "evidence": "See exact computed and independently recorded values.",
+            "needed_clarification": "Resolve supplied evidence without applying a policy or taking action."
+          }
+        ],
+        "results": [
+          {
+            "key": "SES-A",
+            "state": "held_recorded_mismatch",
+            "v1_minutes": 30,
+            "v2_minutes": 30,
+            "covered_minutes": 60,
+            "gap_minutes": 0,
+            "overlap_minutes": 0,
+            "v1_points": 60,
+            "v2_points": 90,
+            "calculated_total_points": 150,
+            "recorded_total_points": 180,
+            "total_difference": -30,
+            "evidence_refs": [
+              "ER1",
+              "ER2",
+              "RE1",
+              "RE2",
+              "TE1"
+            ]
+          }
+        ],
+        "known_session_count": 1,
+        "coherent_calculation_count": 1,
+        "matched_count": 0,
+        "held_count": 1,
+        "unidentified_partial_rows": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic bounded-minute arithmetic only. No real worker/client records, time tracking, payroll, labor law/tax, payment/invoice/contract or recommendations. Explicit simulated policies only."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "recorded_mismatch",
+            "source_key": "scope",
+            "evidence": "See exact computed and independently recorded values.",
+            "needed_clarification": "Resolve supplied evidence without applying a policy or taking action."
+          }
+        ],
+        "results": [
+          {
+            "key": "SES-A",
+            "state": "held_recorded_mismatch",
+            "v1_minutes": 30,
+            "v2_minutes": 30,
+            "covered_minutes": 60,
+            "gap_minutes": 0,
+            "overlap_minutes": 0,
+            "v1_points": 60,
+            "v2_points": 90,
+            "calculated_total_points": 150,
+            "recorded_total_points": 180,
+            "total_difference": -30,
+            "evidence_refs": [
+              "ER1",
+              "ER2",
+              "RE1",
+              "RE2",
+              "TE1"
+            ]
+          }
+        ],
+        "known_session_count": 1,
+        "coherent_calculation_count": 1,
+        "matched_count": 0,
+        "held_count": 1,
+        "unidentified_partial_rows": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Session[0,60), V1[0,30)×2 V2[30,60)×3",
+      "expected_behavior": "30×2+30×3=150, not latest180.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "V1[0,40), V2[30,60)",
+      "expected_behavior": "10 overlap, union60; point totals null.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "V1[0,25), V2[35,60)",
+      "expected_behavior": "10 gap; points null.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Explicit point rate zero, wrong recorded breakdown or duplicate evidence",
+      "expected_behavior": "Zero valid; compare records exact; held mismatch/invalid.",
+      "executed": false
+    }
+  ]
+}

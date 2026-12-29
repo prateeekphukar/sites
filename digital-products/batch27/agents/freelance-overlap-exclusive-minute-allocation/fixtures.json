@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "report_window_start": 0,
+      "report_window_end": 90,
+      "work_alias": "WORK-A",
+      "complete_pair": true,
+      "sessions": [
+        {
+          "record_id": "A",
+          "work_alias": "WORK-A",
+          "project": "PROJ-A",
+          "start": 0,
+          "end": 60,
+          "evidence": "ER1",
+          "record_type": "session"
+        },
+        {
+          "record_id": "B",
+          "work_alias": "WORK-A",
+          "project": "PROJ-B",
+          "start": 30,
+          "end": 90,
+          "evidence": "ER2",
+          "record_type": "session"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "A60 B60 contested30 exclusive30+30 union90, not 120; ambiguous minutes unallocated.",
+      "limitations": [
+        "Synthetic bounded-minute arithmetic only. No real worker/client records, time tracking, payroll, labor law/tax, payment/invoice/contract or recommendations. Explicit simulated policies only."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "results": [
+        {
+          "key": "WORK-A",
+          "state": "contested_recorded",
+          "duration_a": 60,
+          "duration_b": 60,
+          "contested_minutes": 30,
+          "exclusive_a": 30,
+          "exclusive_b": 30,
+          "union_minutes": 90,
+          "evidence_refs": [
+            "ER1",
+            "ER2"
+          ]
+        }
+      ],
+      "known_pair_count": 1,
+      "assessed_count": 1,
+      "held_count": 0,
+      "unidentified_partial_rows": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "report_window_start": 0,
+        "report_window_end": 90,
+        "work_alias": "WORK-A",
+        "complete_pair": true,
+        "sessions": [
+          {
+            "record_id": "A",
+            "work_alias": "WORK-A",
+            "project": "PROJ-A",
+            "start": 0,
+            "end": 60,
+            "evidence": "ER1",
+            "record_type": "session"
+          },
+          {
+            "record_id": "B",
+            "work_alias": "WORK-A",
+            "project": "PROJ-B",
+            "start": 30,
+            "end": 90,
+            "evidence": "ER2",
+            "record_type": "session"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "report_window_start": 0,
+        "report_window_end": 90,
+        "work_alias": "WORK-A",
+        "complete_pair": true,
+        "sessions": [
+          {
+            "work_alias": "WORK-A",
+            "project": "PROJ-A",
+            "start": 0,
+            "end": 60,
+            "evidence": "ER1",
+            "record_type": "session"
+          },
+          {
+            "record_id": "B",
+            "work_alias": "WORK-A",
+            "project": "PROJ-B",
+            "start": 30,
+            "end": 90,
+            "evidence": "ER2",
+            "record_type": "session"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "A60 B60 contested30 exclusive30+30 union90, not 120; ambiguous minutes unallocated.",
+        "limitations": [
+          "Synthetic bounded-minute arithmetic only. No real worker/client records, time tracking, payroll, labor law/tax, payment/invoice/contract or recommendations. Explicit simulated policies only."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "results": [
+          {
+            "key": "WORK-A",
+            "state": "contested_recorded",
+            "duration_a": 60,
+            "duration_b": 60,
+            "contested_minutes": 30,
+            "exclusive_a": 30,
+            "exclusive_b": 30,
+            "union_minutes": 90,
+            "evidence_refs": [
+              "ER1",
+              "ER2"
+            ]
+          }
+        ],
+        "known_pair_count": 1,
+        "assessed_count": 1,
+        "held_count": 0,
+        "unidentified_partial_rows": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "ready",
+        "limitations": [
+          "Synthetic bounded-minute arithmetic only. No real worker/client records, time tracking, payroll, labor law/tax, payment/invoice/contract or recommendations. Explicit simulated policies only."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "results": [
+          {
+            "key": "WORK-A",
+            "state": "contested_recorded",
+            "duration_a": 60,
+            "duration_b": 60,
+            "contested_minutes": 30,
+            "exclusive_a": 30,
+            "exclusive_b": 30,
+            "union_minutes": 90,
+            "evidence_refs": [
+              "ER1",
+              "ER2"
+            ]
+          }
+        ],
+        "known_pair_count": 1,
+        "assessed_count": 1,
+        "held_count": 0,
+        "unidentified_partial_rows": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "[0,60), [30,90)",
+      "expected_behavior": "Dur60 each, exclusive30 each, contested30, union90 not120.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Touching [0,30),[30,60)",
+      "expected_behavior": "Zero contested; positive exclusive each.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Same project or outside window",
+      "expected_behavior": "Hold pair; no guessed allocation.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Duplicate/missing admin/evidence or third interval",
+      "expected_behavior": "Hold pair, no silent drop.",
+      "executed": false
+    }
+  ]
+}

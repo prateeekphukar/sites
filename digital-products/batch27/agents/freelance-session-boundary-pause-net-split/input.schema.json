@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Freelance Session Boundary Pause Net Split Input",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session": {
+      "type": "string",
+      "minLength": 1
+    },
+    "start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2880
+    },
+    "end": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2880
+    },
+    "boundary": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2880
+    },
+    "complete_pause_inventory": {
+      "type": "boolean"
+    },
+    "no_pauses_affirmed": {
+      "type": "boolean"
+    },
+    "pause_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pause_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "session": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "start": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "end": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "pause_id",
+          "session",
+          "start",
+          "end",
+          "evidence",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "recorded_split": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "session": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "before_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "after_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "record_id",
+          "session",
+          "before_minutes",
+          "after_minutes",
+          "evidence",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "scope",
+    "session",
+    "start",
+    "end",
+    "boundary",
+    "complete_pause_inventory",
+    "no_pauses_affirmed",
+    "pause_records",
+    "recorded_split"
+  ],
+  "additionalProperties": false
+}

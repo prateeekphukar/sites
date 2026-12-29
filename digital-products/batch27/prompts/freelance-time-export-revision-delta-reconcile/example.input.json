@@ -1,0 +1,178 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "minute_bounds": [
+      0,
+      2880
+    ]
+  },
+  "expected": [
+    {
+      "key": "T1",
+      "record": "TIME-A",
+      "project": "PROJ-A",
+      "old_revision": "V1",
+      "old_minutes": 60,
+      "old_receipt": "OLD1",
+      "current_revision": "V2",
+      "segment_keys": [
+        "S1",
+        "S2"
+      ],
+      "complete": true,
+      "void": false,
+      "void_evidence": null
+    },
+    {
+      "key": "T2",
+      "record": "TIME-B",
+      "project": "PROJ-A",
+      "old_revision": "V1",
+      "old_minutes": 60,
+      "old_receipt": "OLD2",
+      "current_revision": "V2",
+      "segment_keys": [
+        "S1",
+        "S2"
+      ],
+      "complete": true,
+      "void": false,
+      "void_evidence": null
+    },
+    {
+      "key": "T3",
+      "record": "TIME-C",
+      "project": "PROJ-A",
+      "old_revision": "V1",
+      "old_minutes": 10,
+      "old_receipt": "OLD3",
+      "current_revision": "V2",
+      "segment_keys": [],
+      "complete": true,
+      "void": true,
+      "void_evidence": "VOID3"
+    },
+    {
+      "key": "T4",
+      "record": "TIME-D",
+      "project": "PROJ-A",
+      "old_revision": "V1",
+      "old_minutes": 20,
+      "old_receipt": "OLD4",
+      "current_revision": "V2",
+      "segment_keys": [
+        "S1"
+      ],
+      "complete": true,
+      "void": false,
+      "void_evidence": null
+    }
+  ],
+  "observations": [
+    {
+      "type": "segment",
+      "key": "T1",
+      "record": "TIME-A",
+      "project": "PROJ-A",
+      "revision": "V2",
+      "segment": "S1",
+      "id": "O1",
+      "ref": "E1",
+      "minutes": 20
+    },
+    {
+      "type": "segment",
+      "key": "T1",
+      "record": "TIME-A",
+      "project": "PROJ-A",
+      "revision": "V2",
+      "segment": "S2",
+      "id": "O2",
+      "ref": "E2",
+      "minutes": 35
+    },
+    {
+      "type": "segment",
+      "key": "T2",
+      "record": "TIME-B",
+      "project": "PROJ-A",
+      "revision": "V2",
+      "segment": "S1",
+      "id": "O3",
+      "ref": "E3",
+      "minutes": 20
+    },
+    {
+      "type": "segment",
+      "key": "T2",
+      "record": "TIME-B",
+      "project": "PROJ-A",
+      "revision": "V2",
+      "segment": "S2",
+      "id": "O4",
+      "ref": "E4",
+      "minutes": 35
+    },
+    {
+      "type": "segment",
+      "key": "T4",
+      "record": "TIME-D",
+      "project": "PROJ-A",
+      "revision": "V2",
+      "segment": "S1",
+      "id": "O5",
+      "ref": "E5",
+      "minutes": 20
+    },
+    {
+      "type": "adjustment",
+      "key": "T1",
+      "record": "TIME-A",
+      "project": "PROJ-A",
+      "old_revision": "V1",
+      "current_revision": "V2",
+      "id": "A1",
+      "ref": "EA1",
+      "signed_minutes": -5
+    },
+    {
+      "type": "adjustment",
+      "key": "T2",
+      "record": "TIME-B",
+      "project": "PROJ-A",
+      "old_revision": "V1",
+      "current_revision": "V2",
+      "id": "A2",
+      "ref": "EA2",
+      "signed_minutes": 55
+    },
+    {
+      "type": "adjustment",
+      "key": "T3",
+      "record": "TIME-C",
+      "project": "PROJ-A",
+      "old_revision": "V1",
+      "current_revision": "V2",
+      "id": "A3",
+      "ref": "EA3",
+      "signed_minutes": -10
+    },
+    {
+      "type": "adjustment",
+      "key": "T4",
+      "record": "TIME-D",
+      "project": "PROJ-A",
+      "old_revision": "V1",
+      "current_revision": "V2",
+      "id": "A4",
+      "ref": "EA4",
+      "signed_minutes": 0
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

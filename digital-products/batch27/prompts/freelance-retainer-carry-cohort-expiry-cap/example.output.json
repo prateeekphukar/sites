@@ -1,0 +1,110 @@
+{
+  "scope": "Supplied fictional work-record arithmetic only",
+  "results": [
+    {
+      "key": "P1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2",
+        "EU1",
+        "POL-1"
+      ],
+      "reason": "C1 expires at cutoff, C2 accepted40 then fresh50 used, remaining10.",
+      "eligible_prior": 40,
+      "expired": 40,
+      "cap_excluded": 0,
+      "accepted_carry": 40,
+      "cohorts": [
+        {
+          "cohort": "C1",
+          "accepted": 0,
+          "used": 0
+        },
+        {
+          "cohort": "C2",
+          "accepted": 40,
+          "used": 40
+        }
+      ],
+      "current_used": 50,
+      "remaining": 10,
+      "overage": 0
+    },
+    {
+      "key": "P2",
+      "status": "verified",
+      "refs": [
+        "E3",
+        "E4",
+        "EU2",
+        "POL-2"
+      ],
+      "reason": "Both eligible80, cap60 applied in priority order 40+20, fresh30 used, remaining30.",
+      "eligible_prior": 80,
+      "expired": 0,
+      "cap_excluded": 20,
+      "accepted_carry": 60,
+      "cohorts": [
+        {
+          "cohort": "C1",
+          "accepted": 40,
+          "used": 40
+        },
+        {
+          "cohort": "C2",
+          "accepted": 20,
+          "used": 20
+        }
+      ],
+      "current_used": 30,
+      "remaining": 30,
+      "overage": 0
+    },
+    {
+      "key": "P3",
+      "status": "hold",
+      "refs": [
+        "E5",
+        "E6",
+        "EU3",
+        "POL-3"
+      ],
+      "reason": "Missing usage admin ID; valid availability 40 carry, usage-dependent values unknown.",
+      "eligible_prior": 40,
+      "expired": 0,
+      "cap_excluded": 0,
+      "accepted_carry": 40,
+      "cohorts": [
+        {
+          "cohort": "C1",
+          "accepted": 40,
+          "used": null
+        },
+        {
+          "cohort": "C2",
+          "accepted": 0,
+          "used": null
+        }
+      ],
+      "current_used": null,
+      "remaining": null,
+      "overage": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "valid_consumption_groups": 2,
+    "held_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied metadata only, no actual time tracking, policy recommendation, billing or work verification."
+  ],
+  "external_action_taken": false
+}

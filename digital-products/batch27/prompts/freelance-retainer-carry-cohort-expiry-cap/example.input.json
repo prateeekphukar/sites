@@ -1,0 +1,148 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "minute_bounds": [
+      0,
+      2880
+    ]
+  },
+  "expected": [
+    {
+      "key": "P1",
+      "cutoff_day": 10,
+      "carry_cap": 60,
+      "fresh": 60,
+      "cohort_keys": [
+        "C1",
+        "C2"
+      ],
+      "complete": true,
+      "policy_ref": "POL-1",
+      "carry_before_fresh": true
+    },
+    {
+      "key": "P2",
+      "cutoff_day": 10,
+      "carry_cap": 60,
+      "fresh": 60,
+      "cohort_keys": [
+        "C1",
+        "C2"
+      ],
+      "complete": true,
+      "policy_ref": "POL-2",
+      "carry_before_fresh": true
+    },
+    {
+      "key": "P3",
+      "cutoff_day": 10,
+      "carry_cap": 60,
+      "fresh": 60,
+      "cohort_keys": [
+        "C1",
+        "C2"
+      ],
+      "complete": true,
+      "policy_ref": "POL-3",
+      "carry_before_fresh": true
+    }
+  ],
+  "observations": [
+    {
+      "type": "cohort",
+      "key": "P1",
+      "cohort": "C1",
+      "id": "O1",
+      "ref": "E1",
+      "remainder": 40,
+      "expiry_day": 10,
+      "priority": 1,
+      "policy_ref": "POL-1"
+    },
+    {
+      "type": "cohort",
+      "key": "P1",
+      "cohort": "C2",
+      "id": "O2",
+      "ref": "E2",
+      "remainder": 40,
+      "expiry_day": 11,
+      "priority": 2,
+      "policy_ref": "POL-1"
+    },
+    {
+      "type": "cohort",
+      "key": "P2",
+      "cohort": "C1",
+      "id": "O3",
+      "ref": "E3",
+      "remainder": 40,
+      "expiry_day": 11,
+      "priority": 1,
+      "policy_ref": "POL-2"
+    },
+    {
+      "type": "cohort",
+      "key": "P2",
+      "cohort": "C2",
+      "id": "O4",
+      "ref": "E4",
+      "remainder": 40,
+      "expiry_day": 12,
+      "priority": 2,
+      "policy_ref": "POL-2"
+    },
+    {
+      "type": "cohort",
+      "key": "P3",
+      "cohort": "C1",
+      "id": "O5",
+      "ref": "E5",
+      "remainder": 40,
+      "expiry_day": 11,
+      "priority": 1,
+      "policy_ref": "POL-3"
+    },
+    {
+      "type": "cohort",
+      "key": "P3",
+      "cohort": "C2",
+      "id": "O6",
+      "ref": "E6",
+      "remainder": 0,
+      "expiry_day": 12,
+      "priority": 2,
+      "policy_ref": "POL-3"
+    },
+    {
+      "type": "usage",
+      "key": "P1",
+      "id": "U-P1",
+      "ref": "EU1",
+      "minutes": 90,
+      "policy_ref": "POL-1"
+    },
+    {
+      "type": "usage",
+      "key": "P2",
+      "id": "U-P2",
+      "ref": "EU2",
+      "minutes": 90,
+      "policy_ref": "POL-2"
+    },
+    {
+      "type": "usage",
+      "key": "P3",
+      "id": "",
+      "ref": "EU3",
+      "minutes": 20,
+      "policy_ref": "POL-3"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

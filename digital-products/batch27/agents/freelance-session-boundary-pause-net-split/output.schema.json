@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Freelance Session Boundary Pause Net Split Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "held_side_difference",
+              "matched_recorded",
+              "difference_recorded",
+              "coherent_unrecorded",
+              "contested_recorded",
+              "exclusive_recorded",
+              "reconciled_recorded",
+              "held_duplicate",
+              "held_scope",
+              "held_invalid",
+              "held_missing_admin",
+              "held_evidence",
+              "held_unknown_type",
+              "held_incomplete",
+              "held_overlap_gap",
+              "held_recorded_mismatch",
+              "held_adjustment_mismatch"
+            ]
+          },
+          "before_elapsed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "after_elapsed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "before_pause_union": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "after_pause_union": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "calculated_before": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "calculated_after": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "calculated_total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "recorded_before": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "recorded_after": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "difference_before": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "difference_after": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "key",
+          "state",
+          "before_elapsed",
+          "after_elapsed",
+          "before_pause_union",
+          "after_pause_union",
+          "calculated_before",
+          "calculated_after",
+          "calculated_total",
+          "recorded_before",
+          "recorded_after",
+          "difference_before",
+          "difference_after",
+          "evidence_refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "known_session_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "coherent_calculation_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "matched_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "held_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unidentified_partial_rows": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "results",
+    "known_session_count",
+    "coherent_calculation_count",
+    "matched_count",
+    "held_count",
+    "unidentified_partial_rows"
+  ],
+  "additionalProperties": false
+}

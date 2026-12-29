@@ -1,0 +1,59 @@
+{
+  "scope": "Supplied fictional work-record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "30 contested, 30 each exclusive, unique 90 not summed 120.",
+      "contested": 30,
+      "first_exclusive": 30,
+      "second_exclusive": 30,
+      "unique_union": 90
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "Touching boundaries: 0 contested, 30 exclusive each.",
+      "contested": 0,
+      "first_exclusive": 30,
+      "second_exclusive": 30,
+      "unique_union": 60
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E5",
+        "E6"
+      ],
+      "reason": "Second independent session missing ID; pair undefined.",
+      "contested": null,
+      "first_exclusive": null,
+      "second_exclusive": null,
+      "unique_union": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "valid_pairs": 2,
+    "contested_minutes_valid": 30
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied metadata only, no actual time tracking, policy recommendation, billing or work verification."
+  ],
+  "external_action_taken": false
+}

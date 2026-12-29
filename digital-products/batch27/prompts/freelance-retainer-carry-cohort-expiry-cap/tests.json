@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old raw balance counterexample",
+    "input_change": "P1 expiry day cutoff excludes 40; P2 both eligible capped60",
+    "expected": "P1 remaining10 vs P2 remaining30 despite raw carry80 each",
+    "model_executed": false
+  },
+  {
+    "scenario": "Expiry boundary",
+    "input_change": "P1 C1 expiry=10 cutoff10",
+    "expected": "Expired",
+    "model_executed": false
+  },
+  {
+    "scenario": "Priority",
+    "input_change": "Swap P2 priorities",
+    "expected": "Accepted distribution changes by supplied order",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing usage ID",
+    "input_change": "P3",
+    "expected": "Known availability, usage outputs null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Overage",
+    "input_change": "P1 usage120",
+    "expected": "20 overage, remaining0",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No change to record count or denominator",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported record type with evidence",
+    "expected": "Unclassified held separate; known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing administrative ID",
+    "input_change": "Clear ID, retain required subject",
+    "expected": "Known key held, not omitted",
+    "model_executed": false
+  }
+]

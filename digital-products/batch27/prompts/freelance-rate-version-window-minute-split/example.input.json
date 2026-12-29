@@ -1,0 +1,190 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "minute_bounds": [
+      0,
+      2880
+    ]
+  },
+  "expected": [
+    {
+      "key": "S1",
+      "client": "CLIENT-SYN",
+      "project": "PROJECT-SYN",
+      "start": 0,
+      "end": 60,
+      "version_keys": [
+        "V1",
+        "V2"
+      ],
+      "complete": true
+    },
+    {
+      "key": "S2",
+      "client": "CLIENT-SYN",
+      "project": "PROJECT-SYN",
+      "start": 0,
+      "end": 60,
+      "version_keys": [
+        "V1",
+        "V2"
+      ],
+      "complete": true
+    },
+    {
+      "key": "S3",
+      "client": "CLIENT-SYN",
+      "project": "PROJECT-SYN",
+      "start": 0,
+      "end": 60,
+      "version_keys": [
+        "V1",
+        "V2"
+      ],
+      "complete": true
+    }
+  ],
+  "observations": [
+    {
+      "type": "rate_window",
+      "key": "S1",
+      "id": "W1",
+      "ref": "E1",
+      "version": "V1",
+      "start": 0,
+      "end": 30,
+      "points_per_minute": 2,
+      "client": "CLIENT-SYN",
+      "project": "PROJECT-SYN"
+    },
+    {
+      "type": "rate_window",
+      "key": "S1",
+      "id": "W2",
+      "ref": "E2",
+      "version": "V2",
+      "start": 30,
+      "end": 60,
+      "points_per_minute": 3,
+      "client": "CLIENT-SYN",
+      "project": "PROJECT-SYN"
+    },
+    {
+      "type": "rate_window",
+      "key": "S2",
+      "id": "W3",
+      "ref": "E3",
+      "version": "V1",
+      "start": 0,
+      "end": 40,
+      "points_per_minute": 2,
+      "client": "CLIENT-SYN",
+      "project": "PROJECT-SYN"
+    },
+    {
+      "type": "rate_window",
+      "key": "S2",
+      "id": "W4",
+      "ref": "E4",
+      "version": "V2",
+      "start": 30,
+      "end": 60,
+      "points_per_minute": 3,
+      "client": "CLIENT-SYN",
+      "project": "PROJECT-SYN"
+    },
+    {
+      "type": "rate_window",
+      "key": "S3",
+      "id": "W5",
+      "ref": "E5",
+      "version": "V1",
+      "start": 0,
+      "end": 30,
+      "points_per_minute": 0,
+      "client": "CLIENT-SYN",
+      "project": "PROJECT-SYN"
+    },
+    {
+      "type": "rate_window",
+      "key": "S3",
+      "id": "W6",
+      "ref": "E6",
+      "version": "V2",
+      "start": 30,
+      "end": 60,
+      "points_per_minute": 3,
+      "client": "CLIENT-SYN",
+      "project": "PROJECT-SYN"
+    },
+    {
+      "type": "recorded_breakdown",
+      "key": "S1",
+      "id": "R1",
+      "ref": "E7",
+      "versions": [
+        {
+          "version": "V1",
+          "minutes": 30,
+          "points": 60
+        },
+        {
+          "version": "V2",
+          "minutes": 30,
+          "points": 90
+        }
+      ],
+      "total": 150,
+      "client": "CLIENT-SYN",
+      "project": "PROJECT-SYN"
+    },
+    {
+      "type": "recorded_breakdown",
+      "key": "S2",
+      "id": "R2",
+      "ref": "E8",
+      "versions": [
+        {
+          "version": "V1",
+          "minutes": 40,
+          "points": 80
+        },
+        {
+          "version": "V2",
+          "minutes": 30,
+          "points": 90
+        }
+      ],
+      "total": 170,
+      "client": "CLIENT-SYN",
+      "project": "PROJECT-SYN"
+    },
+    {
+      "type": "recorded_breakdown",
+      "key": "S3",
+      "id": "R3",
+      "ref": "E9",
+      "versions": [
+        {
+          "version": "V1",
+          "minutes": 30,
+          "points": 0
+        },
+        {
+          "version": "V2",
+          "minutes": 30,
+          "points": 90
+        }
+      ],
+      "total": 90,
+      "client": "CLIENT-SYN",
+      "project": "PROJECT-SYN"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

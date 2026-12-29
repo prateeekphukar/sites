@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old range total counterexample",
+    "input_change": "S1 pause crosses midpoint",
+    "expected": "20 before+20 after, not 40 all before",
+    "model_executed": false
+  },
+  {
+    "scenario": "Overlapping pauses",
+    "input_change": "S2 [1420,1440),[1430,1450)",
+    "expected": "Union split 20+10; net 10+20; 15+15 record mismatches",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing allocation ID",
+    "input_change": "S3",
+    "expected": "Hold known key, compute net separately",
+    "model_executed": false
+  },
+  {
+    "scenario": "Incomplete empty pauses",
+    "input_change": "S3 pauses_complete false",
+    "expected": "Hold calculated net",
+    "model_executed": false
+  },
+  {
+    "scenario": "Outside pause",
+    "input_change": "S1 pause start 1400",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No change to record count or denominator",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported record type with evidence",
+    "expected": "Unclassified held separate; known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing administrative ID",
+    "input_change": "Clear ID, retain required subject",
+    "expected": "Known key held, not omitted",
+    "model_executed": false
+  }
+]

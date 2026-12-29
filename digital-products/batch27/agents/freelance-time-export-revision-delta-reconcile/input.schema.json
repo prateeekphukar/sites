@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Freelance Time Export Revision Delta Reconcile Input",
+  "type": "object",
+  "properties": {
+    "time_record": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1
+    },
+    "old_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "original_minutes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2880
+    },
+    "original_receipt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "complete_segments": {
+      "type": "boolean"
+    },
+    "void_recorded": {
+      "type": "boolean"
+    },
+    "void_evidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "replacement_segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "segment_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "time_record": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "project": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "segment_id",
+          "time_record",
+          "project",
+          "revision",
+          "minutes",
+          "evidence",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "adjustment_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "adjustment_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "time_record": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "project": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "old_revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "current_revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "signed_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "adjustment_id",
+          "time_record",
+          "project",
+          "old_revision",
+          "current_revision",
+          "signed_minutes",
+          "evidence",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "time_record",
+    "project",
+    "old_revision",
+    "current_revision",
+    "original_minutes",
+    "original_receipt",
+    "complete_segments",
+    "void_recorded",
+    "void_evidence",
+    "replacement_segments",
+    "adjustment_records"
+  ],
+  "additionalProperties": false
+}

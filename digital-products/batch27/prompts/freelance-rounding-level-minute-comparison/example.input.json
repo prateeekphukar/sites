@@ -1,0 +1,121 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "minute_bounds": [
+      0,
+      2880
+    ]
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "policy_alias": "POL-A",
+      "period": "DAY-1",
+      "increment": 15,
+      "session_keys": [
+        "S1",
+        "S2"
+      ],
+      "complete": true
+    },
+    {
+      "key": "G2",
+      "policy_alias": "POL-A",
+      "period": "DAY-2",
+      "increment": 15,
+      "session_keys": [
+        "S1",
+        "S2"
+      ],
+      "complete": true
+    },
+    {
+      "key": "G3",
+      "policy_alias": "POL-A",
+      "period": "DAY-3",
+      "increment": 15,
+      "session_keys": [
+        "S1"
+      ],
+      "complete": true
+    }
+  ],
+  "observations": [
+    {
+      "type": "duration",
+      "key": "G1",
+      "id": "D1",
+      "ref": "E1",
+      "session_key": "S1",
+      "minutes": 7,
+      "policy_alias": "POL-A",
+      "period": "DAY-1"
+    },
+    {
+      "type": "duration",
+      "key": "G1",
+      "id": "D2",
+      "ref": "E2",
+      "session_key": "S2",
+      "minutes": 7,
+      "policy_alias": "POL-A",
+      "period": "DAY-1"
+    },
+    {
+      "type": "recorded_rounding",
+      "key": "G1",
+      "id": "R1",
+      "ref": "E3",
+      "approach": "per_session",
+      "minutes": 15,
+      "policy_alias": "POL-A",
+      "period": "DAY-1"
+    },
+    {
+      "type": "duration",
+      "key": "G2",
+      "id": "D3",
+      "ref": "E4",
+      "session_key": "S1",
+      "minutes": 0,
+      "policy_alias": "POL-A",
+      "period": "DAY-2"
+    },
+    {
+      "type": "duration",
+      "key": "G2",
+      "id": "D4",
+      "ref": "E5",
+      "session_key": "S2",
+      "minutes": 15,
+      "policy_alias": "POL-A",
+      "period": "DAY-2"
+    },
+    {
+      "type": "recorded_rounding",
+      "key": "G2",
+      "id": "R2",
+      "ref": "E6",
+      "approach": "pooled",
+      "minutes": 15,
+      "policy_alias": "POL-A",
+      "period": "DAY-2"
+    },
+    {
+      "type": "duration",
+      "key": "G3",
+      "id": "D5",
+      "ref": "E7",
+      "session_key": "S1",
+      "minutes": 7,
+      "policy_alias": "POL-A",
+      "period": "DAY-3"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

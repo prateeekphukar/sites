@@ -1,0 +1,316 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope": "SCOPE-A",
+      "session": "SES-A",
+      "start": 1410,
+      "end": 1470,
+      "boundary": 1440,
+      "complete_pause_inventory": true,
+      "no_pauses_affirmed": false,
+      "pause_records": [
+        {
+          "pause_id": "P1",
+          "session": "SES-A",
+          "start": 1420,
+          "end": 1440,
+          "evidence": "PE1",
+          "record_type": "pause"
+        },
+        {
+          "pause_id": "P2",
+          "session": "SES-A",
+          "start": 1430,
+          "end": 1450,
+          "evidence": "PE2",
+          "record_type": "pause"
+        },
+        {
+          "pause_id": null,
+          "session": null,
+          "start": null,
+          "end": null,
+          "evidence": null,
+          "record_type": null
+        }
+      ],
+      "recorded_split": [
+        {
+          "record_id": "R1",
+          "session": "SES-A",
+          "before_minutes": 20,
+          "after_minutes": 10,
+          "evidence": "RE1",
+          "record_type": "recorded_split"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Elapsed30+30; overlapping pause union20+10; net10+20=30. Recorded20+10 same total but deltas −10/+10 held.",
+      "limitations": [
+        "Synthetic bounded-minute arithmetic only. No real worker/client records, time tracking, payroll, labor law/tax, payment/invoice/contract or recommendations. Explicit simulated policies only."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "recorded_mismatch",
+          "source_key": "scope",
+          "evidence": "See exact computed and independently recorded values.",
+          "needed_clarification": "Resolve supplied evidence without applying a policy or taking action."
+        }
+      ],
+      "results": [
+        {
+          "key": "SES-A",
+          "state": "held_side_difference",
+          "before_elapsed": 30,
+          "after_elapsed": 30,
+          "before_pause_union": 20,
+          "after_pause_union": 10,
+          "calculated_before": 10,
+          "calculated_after": 20,
+          "calculated_total": 30,
+          "recorded_before": 20,
+          "recorded_after": 10,
+          "difference_before": -10,
+          "difference_after": 10,
+          "evidence_refs": [
+            "PE1",
+            "PE2",
+            "RE1"
+          ]
+        }
+      ],
+      "known_session_count": 1,
+      "coherent_calculation_count": 1,
+      "matched_count": 0,
+      "held_count": 1,
+      "unidentified_partial_rows": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope": "SCOPE-A",
+        "session": "SES-A",
+        "start": 1410,
+        "end": 1470,
+        "boundary": 1440,
+        "complete_pause_inventory": true,
+        "no_pauses_affirmed": false,
+        "pause_records": [
+          {
+            "pause_id": "P1",
+            "session": "SES-A",
+            "start": 1420,
+            "end": 1440,
+            "evidence": "PE1",
+            "record_type": "pause"
+          },
+          {
+            "pause_id": "P2",
+            "session": "SES-A",
+            "start": 1430,
+            "end": 1450,
+            "evidence": "PE2",
+            "record_type": "pause"
+          },
+          {
+            "pause_id": null,
+            "session": null,
+            "start": null,
+            "end": null,
+            "evidence": null,
+            "record_type": null
+          }
+        ],
+        "recorded_split": [
+          {
+            "record_id": "R1",
+            "session": "SES-A",
+            "before_minutes": 20,
+            "after_minutes": 10,
+            "evidence": "RE1",
+            "record_type": "recorded_split"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "scope": "SCOPE-A",
+        "session": "SES-A",
+        "start": 1410,
+        "end": 1470,
+        "boundary": 1440,
+        "complete_pause_inventory": true,
+        "no_pauses_affirmed": false,
+        "pause_records": [
+          {
+            "session": "SES-A",
+            "start": 1420,
+            "end": 1440,
+            "evidence": "PE1",
+            "record_type": "pause"
+          },
+          {
+            "pause_id": "P2",
+            "session": "SES-A",
+            "start": 1430,
+            "end": 1450,
+            "evidence": "PE2",
+            "record_type": "pause"
+          },
+          {
+            "pause_id": null,
+            "session": null,
+            "start": null,
+            "end": null,
+            "evidence": null,
+            "record_type": null
+          }
+        ],
+        "recorded_split": [
+          {
+            "record_id": "R1",
+            "session": "SES-A",
+            "before_minutes": 20,
+            "after_minutes": 10,
+            "evidence": "RE1",
+            "record_type": "recorded_split"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Elapsed30+30; overlapping pause union20+10; net10+20=30. Recorded20+10 same total but deltas −10/+10 held.",
+        "limitations": [
+          "Synthetic bounded-minute arithmetic only. No real worker/client records, time tracking, payroll, labor law/tax, payment/invoice/contract or recommendations. Explicit simulated policies only."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "recorded_mismatch",
+            "source_key": "scope",
+            "evidence": "See exact computed and independently recorded values.",
+            "needed_clarification": "Resolve supplied evidence without applying a policy or taking action."
+          }
+        ],
+        "results": [
+          {
+            "key": "SES-A",
+            "state": "held_side_difference",
+            "before_elapsed": 30,
+            "after_elapsed": 30,
+            "before_pause_union": 20,
+            "after_pause_union": 10,
+            "calculated_before": 10,
+            "calculated_after": 20,
+            "calculated_total": 30,
+            "recorded_before": 20,
+            "recorded_after": 10,
+            "difference_before": -10,
+            "difference_after": 10,
+            "evidence_refs": [
+              "PE1",
+              "PE2",
+              "RE1"
+            ]
+          }
+        ],
+        "known_session_count": 1,
+        "coherent_calculation_count": 1,
+        "matched_count": 0,
+        "held_count": 1,
+        "unidentified_partial_rows": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic bounded-minute arithmetic only. No real worker/client records, time tracking, payroll, labor law/tax, payment/invoice/contract or recommendations. Explicit simulated policies only."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "recorded_mismatch",
+            "source_key": "scope",
+            "evidence": "See exact computed and independently recorded values.",
+            "needed_clarification": "Resolve supplied evidence without applying a policy or taking action."
+          }
+        ],
+        "results": [
+          {
+            "key": "SES-A",
+            "state": "held_side_difference",
+            "before_elapsed": 30,
+            "after_elapsed": 30,
+            "before_pause_union": 20,
+            "after_pause_union": 10,
+            "calculated_before": 10,
+            "calculated_after": 20,
+            "calculated_total": 30,
+            "recorded_before": 20,
+            "recorded_after": 10,
+            "difference_before": -10,
+            "difference_after": 10,
+            "evidence_refs": [
+              "PE1",
+              "PE2",
+              "RE1"
+            ]
+          }
+        ],
+        "known_session_count": 1,
+        "coherent_calculation_count": 1,
+        "matched_count": 0,
+        "held_count": 1,
+        "unidentified_partial_rows": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "[1410,1470), boundary1440, pause[1430,1450)",
+      "expected_behavior": "Net20 before +20 after; not all40 to one day.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Overlapping pauses [1420,1440),[1430,1450)",
+      "expected_behavior": "Union before20, after10; net10+20=30.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Recorded20+10 has same net30",
+      "expected_behavior": "Hold side difference; -10/+10.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Empty inventory without affirmation, duplicate/unknown/missing evidence",
+      "expected_behavior": "Held; no guessed pause.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old rounding counterexample",
+    "input_change": "G1 7+7 with increment15",
+    "expected": "Exact14 separate30 pooled15; recorded per_session15 mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero",
+    "input_change": "G2 session0",
+    "expected": "Zero rounding",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unrecorded",
+    "input_change": "G3 no rounding row",
+    "expected": "Calculated but no comparison",
+    "model_executed": false
+  },
+  {
+    "scenario": "Invalid increment",
+    "input_change": "Set increment0",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate session",
+    "input_change": "Repeat D1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No change to record count or denominator",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported record type with evidence",
+    "expected": "Unclassified held separate; known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing administrative ID",
+    "input_change": "Clear ID, retain required subject",
+    "expected": "Known key held, not omitted",
+    "model_executed": false
+  }
+]

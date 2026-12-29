@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old all-latest counterexample",
+    "input_change": "S1 split 0–30 at2, 30–60 at3",
+    "expected": "150 not 180",
+    "model_executed": false
+  },
+  {
+    "scenario": "Overlap",
+    "input_change": "S2 overlap 30–40",
+    "expected": "10 contested, total null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit zero rate",
+    "input_change": "S3 V1 0",
+    "expected": "Valid 0 contribution",
+    "model_executed": false
+  },
+  {
+    "scenario": "Gap",
+    "input_change": "Shift S1 V2 start40",
+    "expected": "Gap10 hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong recorded split",
+    "input_change": "Change S1 breakdown minutes",
+    "expected": "Mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No change to record count or denominator",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported record type with evidence",
+    "expected": "Unclassified held separate; known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing administrative ID",
+    "input_change": "Clear ID, retain required subject",
+    "expected": "Known key held, not omitted",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "scope": "Supplied fictional work-record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "mismatch",
+      "refs": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "reason": "Per-session rounding 30, pooled 15; recorded per-session 15 mismatches.",
+      "exact": 14,
+      "per_session": 30,
+      "pooled": 15,
+      "level_delta": 15,
+      "recorded_approach": "per_session",
+      "recorded_minutes": 15
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "reason": "Zero duration contributes zero, both totals 15.",
+      "exact": 15,
+      "per_session": 15,
+      "pooled": 15,
+      "level_delta": 0,
+      "recorded_approach": "pooled",
+      "recorded_minutes": 15
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E7"
+      ],
+      "reason": "Valid computed arithmetic but no independently recorded rounding method/quantity.",
+      "exact": 7,
+      "per_session": 15,
+      "pooled": 15,
+      "level_delta": 0,
+      "recorded_approach": null,
+      "recorded_minutes": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "calculated_groups": 3,
+    "recorded_exact_matches": 1,
+    "recorded_unavailable": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied metadata only, no actual time tracking, policy recommendation, billing or work verification."
+  ],
+  "external_action_taken": false
+}

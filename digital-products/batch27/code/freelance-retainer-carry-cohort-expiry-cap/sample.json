@@ -1,0 +1,49 @@
+{
+  "scenario": "SC1",
+  "policy": "POL-A",
+  "cutoff": 100,
+  "cap": 60,
+  "fresh": 60,
+  "completeCohorts": true,
+  "zeroCohorts": false,
+  "cohorts": [
+    {
+      "type": "cohort",
+      "id": "C1",
+      "evidence": "C1",
+      "scenario": "SC1",
+      "policy": "POL-A",
+      "cohort": "CO1",
+      "priority": 1,
+      "remainder": 40,
+      "expiry": 100
+    },
+    {
+      "type": "cohort",
+      "id": "C2",
+      "evidence": "C2",
+      "scenario": "SC1",
+      "policy": "POL-A",
+      "cohort": "CO2",
+      "priority": 2,
+      "remainder": 40,
+      "expiry": 110
+    }
+  ],
+  "usage": {
+    "type": "usage",
+    "id": "U1",
+    "evidence": "U1",
+    "scenario": "SC1",
+    "policy": "POL-A",
+    "minutes": 90
+  },
+  "policyReceipt": {
+    "type": "policy",
+    "id": "P1",
+    "evidence": "P1",
+    "scenario": "SC1",
+    "policy": "POL-A",
+    "order": "priority-carry-then-fresh"
+  }
+}

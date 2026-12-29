@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Freelance retainer carry cohort expiry cap",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0270000-0000-4000-8000-000000000051",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"scenarioAlias\": \"SCENARIO-A\",\n    \"periodAlias\": \"PERIOD-A\",\n    \"policyRevision\": \"R1\"\n  },\n  \"declaredPolicies\": [\n    {\n      \"scenarioAlias\": \"SCENARIO-A\",\n      \"periodAlias\": \"PERIOD-A\",\n      \"policyRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"policyRowId\": \"POL-1\",\n      \"policyReceipt\": \"REF-POL\",\n      \"cutoffDay\": 20,\n      \"carryCap\": 60,\n      \"freshMinutes\": 60,\n      \"consumeOrder\": \"declared_priority_carry_first\",\n      \"cohortInventoryComplete\": true,\n      \"requiredCohortCount\": 2\n    }\n  ],\n  \"carryCohorts\": [\n    {\n      \"scenarioAlias\": \"SCENARIO-A\",\n      \"periodAlias\": \"PERIOD-A\",\n      \"policyRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"cohortAlias\": \"A\",\n      \"remainder\": 40,\n      \"expiryDay\": 20,\n      \"priority\": 1,\n      \"evidenceRef\": \"E-A\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"scenarioAlias\": \"SCENARIO-A\",\n      \"periodAlias\": \"PERIOD-A\",\n      \"policyRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"cohortAlias\": \"B\",\n      \"remainder\": 40,\n      \"expiryDay\": 50,\n      \"priority\": 2,\n      \"evidenceRef\": \"E-B\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ],\n  \"usageRecords\": [\n    {\n      \"scenarioAlias\": \"SCENARIO-A\",\n      \"periodAlias\": \"PERIOD-A\",\n      \"policyRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"usageRowId\": \"U-1\",\n      \"usageEvidence\": \"REF-USE\",\n      \"usedMinutes\": 90,\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0270000-0000-4000-8000-000000000052",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const inputs=$input.all();if(inputs.length!==1||!inputs[0]?.json||typeof inputs[0].json!=='object'||Array.isArray(inputs[0].json))throw Error('one JSON envelope required');\nconst cfg=inputs[0].json,scope=cfg.scope;\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst obj=v=>v&&typeof v==='object'&&!Array.isArray(v);\nconst key=(...a)=>JSON.stringify(a);\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw Error(k+' must be bounded array');return cfg[k]};\nconst group=(rows,get)=>{let m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1})}}return m};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst unique=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n)};\nconst cutoff=stamp(cfg.cutoff),effective=stamp(scope?.effectiveAt);if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef)||cutoff===null||effective===null||effective>cutoff)throw Error('invalid scope or cutoff');\nconst fresh=v=>{const n=stamp(v);return n!==null&&n>=effective&&n<=cutoff};\nconst exact=(r,s,fields)=>fields.every(k=>id(r[k])&&r[k]===s[k]);\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst classify=(e,o,logical)=>{const em=group(e,logical),om=group(o,logical),unclassified=unlinked([['expected',e,logical],['observed',o,logical]]);for(const [k,rs] of om)if(!em.has(k))unclassified.push({source:'observed',logicalKey:k,rowCount:rs.length,reason:'unknown_key'});return {em,om,unclassified}};\nconst pct=(n,d)=>d===0?null:100*n/d;\nconst finish=(results,unclassified,extra={})=>[{json:{cutoff:new Date(cutoff*60000).toISOString().slice(0,16)+'Z',results,unclassified,unclassifiedHeld:unclassified.length,reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','exact','complete','optional_absent'].includes(r.route)),...extra}}];\nconst reqState=ls=>{const st=new Set(ls.map(({r})=>r.requirement));const v=ls[0].r.requirement;return st.size===1&&['required','optional'].includes(v)?v:'unknown'};\nconst coverage=(rows,unclassified,pred)=>{const req=rows.filter(r=>r.requirement==='required');return rows.some(r=>r.requirement==='unknown')||unclassified.some(r=>r.source==='expected')?null:pct(req.filter(pred).length,req.length)};\nif(!id(scope.scenarioAlias)||!id(scope.periodAlias)||!id(scope.policyRevision))throw Error('declared fictional period policy required');\nconst scoped=r=>exact(r,scope,['scenarioAlias','periodAlias','policyRevision','version']),minute=x=>integer(x,0,2880);\nconst policies=list('declaredPolicies'),cohorts=list('carryCohorts'),usages=list('usageRecords'),ci=ix(cohorts,'cohortAlias'),ce=ix(cohorts,'evidenceRef'),priorities=group(cohorts,r=>integer(r.priority,1,10000)?r.priority:null);\nconst p=policies[0],u=usages[0];let reason=null,rows=null,expired=null,eligible=null,capExcluded=null,acceptedCarry=null,usedCarry=null,usedFresh=null,remaining=null,overage=null;\nif(policies.length!==1||!obj(p)||!scoped(p)||!id(p.policyRowId)||!id(p.policyReceipt)||!integer(p.cutoffDay,0,3650)||!minute(p.carryCap)||!minute(p.freshMinutes)||p.consumeOrder!=='declared_priority_carry_first'||p.cohortInventoryComplete!==true||!integer(p.requiredCohortCount,0,10000)||cohorts.length!==p.requiredCohortCount)reason='invalid_policy_or_inventory';\nelse if(usages.length!==1||!obj(u)||!scoped(u)||!id(u.usageRowId)||!id(u.usageEvidence)||!fresh(u.observedAt)||!minute(u.usedMinutes))reason='invalid_usage_record';\nelse{for(const c of cohorts)if(!obj(c)||!scoped(c)||!unique(ci,c,'cohortAlias')||!unique(ce,c,'evidenceRef')||!fresh(c.observedAt)||!minute(c.remainder)||!integer(c.expiryDay,0,3650)||!integer(c.priority,1,10000)||dup(priorities,c.priority))reason='invalid_or_duplicate_cohort';\nif(!reason){let cap=p.carryCap,demand=u.usedMinutes;expired=0;eligible=0;capExcluded=0;acceptedCarry=0;usedCarry=0;rows=[];\nfor(const c of [...cohorts].sort((a,b)=>a.priority-b.priority)){const expiredQty=c.expiryDay<=p.cutoffDay?c.remainder:0,eligibleQty=c.remainder-expiredQty,accepted=Math.min(eligibleQty,cap),excluded=eligibleQty-accepted,used=Math.min(accepted,demand);\ncap-=accepted;demand-=used;expired+=expiredQty;eligible+=eligibleQty;capExcluded+=excluded;acceptedCarry+=accepted;usedCarry+=used;rows.push({cohortAlias:c.cohortAlias,priority:c.priority,expired:expiredQty,eligible:eligibleQty,capExcluded:excluded,accepted,used,remaining:accepted-used});}\nusedFresh=Math.min(p.freshMinutes,demand);overage=demand-usedFresh;remaining=acceptedCarry-usedCarry+p.freshMinutes-usedFresh;}}\nreturn finish([{scenarioAlias:scope.scenarioAlias,cohorts:rows,expired,eligible,capExcluded,acceptedCarry,usedCarry,usedFresh,remaining,overage,route:reason?'held':'complete',reason}],[],{requiredCohorts:p&&integer(p.requiredCohortCount,0,10000)?p.requiredCohortCount:null});"
+      },
+      "id": "b0270000-0000-4000-8000-000000000053",
+      "name": "Review Freelance retainer carry cohort expiry cap",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Freelance retainer carry cohort expiry cap",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0271000-0000-4000-8000-000000000005",
+  "tags": []
+}

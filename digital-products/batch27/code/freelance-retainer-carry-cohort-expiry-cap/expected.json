@@ -1,0 +1,61 @@
+{
+  "scenario": "SC1",
+  "policy": "POL-A",
+  "cutoff": 100,
+  "cap": 60,
+  "fresh": 60,
+  "eligiblePrior": 40,
+  "expired": 40,
+  "capExcluded": 0,
+  "carryAccepted": 40,
+  "usage": 90,
+  "carryUsed": 40,
+  "currentUsed": 50,
+  "remaining": 10,
+  "overage": 0,
+  "allocations": [
+    {
+      "cohort": "CO1",
+      "priority": 1,
+      "expired": 40,
+      "eligible": 0,
+      "accepted": 0,
+      "capExcluded": 0,
+      "used": 0,
+      "remaining": 0
+    },
+    {
+      "cohort": "CO2",
+      "priority": 2,
+      "expired": 0,
+      "eligible": 40,
+      "accepted": 40,
+      "capExcluded": 0,
+      "used": 40,
+      "remaining": 0
+    }
+  ],
+  "rows": [
+    {
+      "cohort": "CO1",
+      "remainder": 40,
+      "expiry": 100,
+      "priority": 1,
+      "status": "verified",
+      "reason": null
+    },
+    {
+      "cohort": "CO2",
+      "remainder": 40,
+      "expiry": 110,
+      "priority": 2,
+      "status": "verified",
+      "reason": null
+    }
+  ],
+  "unidentified": [],
+  "extras": [],
+  "unclassifiedHeld": 0,
+  "status": "complete",
+  "reason": null
+}

@@ -1,0 +1,52 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "aligned": 1,
+    "computed_unrecorded": 1,
+    "hold_rounding_rule_mismatch": 1
+  },
+  "groups": [
+    {
+      "client": "C1",
+      "day": "DAY1",
+      "exact_minutes": 14,
+      "expected_sessions": 2,
+      "increment_minutes": 15,
+      "per_minus_pooled": 15,
+      "per_session_ceiling": 30,
+      "policy_alias": "POL1",
+      "pooled_ceiling": 15,
+      "recorded_minutes": 15,
+      "recorded_rule": "pooled",
+      "status": "aligned"
+    },
+    {
+      "client": "C1",
+      "day": "DAY2",
+      "exact_minutes": 0,
+      "expected_sessions": 1,
+      "increment_minutes": 15,
+      "per_minus_pooled": 0,
+      "per_session_ceiling": 0,
+      "policy_alias": "POL1",
+      "pooled_ceiling": 0,
+      "recorded_minutes": null,
+      "recorded_rule": null,
+      "status": "computed_unrecorded"
+    },
+    {
+      "client": "C1",
+      "day": "DAY3",
+      "exact_minutes": 14,
+      "expected_sessions": 2,
+      "increment_minutes": 15,
+      "per_minus_pooled": 15,
+      "per_session_ceiling": 30,
+      "policy_alias": "POL1",
+      "pooled_ceiling": 15,
+      "recorded_minutes": 15,
+      "recorded_rule": "per_session",
+      "status": "hold_rounding_rule_mismatch"
+    }
+  ]
+}

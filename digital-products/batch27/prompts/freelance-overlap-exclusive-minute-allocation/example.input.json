@@ -1,0 +1,100 @@
+{
+  "scope": {
+    "minute_bounds": [
+      0,
+      2880
+    ],
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "window_start": 0,
+      "window_end": 100,
+      "work_alias": "W-A",
+      "complete_pair": true
+    },
+    {
+      "key": "G2",
+      "window_start": 0,
+      "window_end": 100,
+      "work_alias": "W-B",
+      "complete_pair": true
+    },
+    {
+      "key": "G3",
+      "window_start": 0,
+      "window_end": 100,
+      "work_alias": "W-C",
+      "complete_pair": true
+    }
+  ],
+  "observations": [
+    {
+      "type": "session",
+      "key": "G1",
+      "id": "O1",
+      "ref": "E1",
+      "work_alias": "W-A",
+      "project": "P-A",
+      "start": 0,
+      "end": 60
+    },
+    {
+      "type": "session",
+      "key": "G1",
+      "id": "O2",
+      "ref": "E2",
+      "work_alias": "W-A",
+      "project": "P-B",
+      "start": 30,
+      "end": 90
+    },
+    {
+      "type": "session",
+      "key": "G2",
+      "id": "O3",
+      "ref": "E3",
+      "work_alias": "W-B",
+      "project": "P-A",
+      "start": 0,
+      "end": 30
+    },
+    {
+      "type": "session",
+      "key": "G2",
+      "id": "O4",
+      "ref": "E4",
+      "work_alias": "W-B",
+      "project": "P-B",
+      "start": 30,
+      "end": 60
+    },
+    {
+      "type": "session",
+      "key": "G3",
+      "id": "O5",
+      "ref": "E5",
+      "work_alias": "W-C",
+      "project": "P-A",
+      "start": 0,
+      "end": 50
+    },
+    {
+      "type": "session",
+      "key": "G3",
+      "id": "",
+      "ref": "E6",
+      "work_alias": "W-C",
+      "project": "P-B",
+      "start": 20,
+      "end": 70
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

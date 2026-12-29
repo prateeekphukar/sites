@@ -1,0 +1,91 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "minute_bounds": [
+      0,
+      2880
+    ]
+  },
+  "expected": [
+    {
+      "key": "S1",
+      "start": 1410,
+      "end": 1470,
+      "boundary": 1440,
+      "pauses_complete": true,
+      "no_pauses": false
+    },
+    {
+      "key": "S2",
+      "start": 1410,
+      "end": 1470,
+      "boundary": 1440,
+      "pauses_complete": true,
+      "no_pauses": false
+    },
+    {
+      "key": "S3",
+      "start": 10,
+      "end": 40,
+      "boundary": 20,
+      "pauses_complete": true,
+      "no_pauses": true
+    }
+  ],
+  "observations": [
+    {
+      "type": "pause",
+      "key": "S1",
+      "id": "P1",
+      "ref": "E1",
+      "start": 1430,
+      "end": 1450
+    },
+    {
+      "type": "allocation",
+      "key": "S1",
+      "id": "A1",
+      "ref": "E2",
+      "before": 20,
+      "after": 20
+    },
+    {
+      "type": "pause",
+      "key": "S2",
+      "id": "P2",
+      "ref": "E3",
+      "start": 1420,
+      "end": 1440
+    },
+    {
+      "type": "pause",
+      "key": "S2",
+      "id": "P3",
+      "ref": "E4",
+      "start": 1430,
+      "end": 1450
+    },
+    {
+      "type": "allocation",
+      "key": "S2",
+      "id": "A2",
+      "ref": "E5",
+      "before": 15,
+      "after": 15
+    },
+    {
+      "type": "allocation",
+      "key": "S3",
+      "id": "",
+      "ref": "E6",
+      "before": 10,
+      "after": 20
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

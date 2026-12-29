@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "group": "GROUP-A",
+      "client_alias": "CLIENT-X",
+      "day_alias": "DAY-A",
+      "policy_alias": "POLICY-A",
+      "increment": 15,
+      "complete_inventory": true,
+      "sessions": [
+        {
+          "record_id": "S1",
+          "group": "GROUP-A",
+          "minutes": 7,
+          "evidence": "ER1",
+          "record_type": "session"
+        },
+        {
+          "record_id": "S2",
+          "group": "GROUP-A",
+          "minutes": 7,
+          "evidence": "ER2",
+          "record_type": "session"
+        },
+        {
+          "record_id": "S3",
+          "group": "GROUP-A",
+          "minutes": 0,
+          "evidence": "ER3",
+          "record_type": "session"
+        },
+        {
+          "record_id": null,
+          "group": null,
+          "minutes": null,
+          "evidence": null,
+          "record_type": null
+        }
+      ],
+      "rounding_observations": [
+        {
+          "record_id": "R1",
+          "group": "GROUP-A",
+          "policy_alias": "POLICY-A",
+          "rule": "pooled",
+          "recorded_minutes": 30,
+          "evidence": "RE1",
+          "record_type": "rounding_observation"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "7+7+0=14 exact; per-session30, pooled15, delta15; recorded pooled30 held difference −15.",
+      "limitations": [
+        "Synthetic bounded-minute arithmetic only. No real worker/client records, time tracking, payroll, labor law/tax, payment/invoice/contract or recommendations. Explicit simulated policies only."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "recorded_mismatch",
+          "source_key": "scope",
+          "evidence": "See exact computed and independently recorded values.",
+          "needed_clarification": "Resolve supplied evidence without applying a policy or taking action."
+        }
+      ],
+      "results": [
+        {
+          "key": "GROUP-A",
+          "state": "held_recorded_mismatch",
+          "exact_total": 14,
+          "per_session_ceiling": 30,
+          "pooled_ceiling": 15,
+          "level_difference": 15,
+          "recorded_minutes": 30,
+          "recorded_rule": "pooled",
+          "comparison_difference": -15,
+          "evidence_refs": [
+            "ER1",
+            "ER2",
+            "ER3",
+            "RE1"
+          ]
+        }
+      ],
+      "known_group_count": 1,
+      "coherent_calculation_count": 1,
+      "matched_count": 0,
+      "held_count": 1,
+      "unidentified_partial_rows": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "group": "GROUP-A",
+        "client_alias": "CLIENT-X",
+        "day_alias": "DAY-A",
+        "policy_alias": "POLICY-A",
+        "increment": 15,
+        "complete_inventory": true,
+        "sessions": [
+          {
+            "record_id": "S1",
+            "group": "GROUP-A",
+            "minutes": 7,
+            "evidence": "ER1",
+            "record_type": "session"
+          },
+          {
+            "record_id": "S2",
+            "group": "GROUP-A",
+            "minutes": 7,
+            "evidence": "ER2",
+            "record_type": "session"
+          },
+          {
+            "record_id": "S3",
+            "group": "GROUP-A",
+            "minutes": 0,
+            "evidence": "ER3",
+            "record_type": "session"
+          },
+          {
+            "record_id": null,
+            "group": null,
+            "minutes": null,
+            "evidence": null,
+            "record_type": null
+          }
+        ],
+        "rounding_observations": [
+          {
+            "record_id": "R1",
+            "group": "GROUP-A",
+            "policy_alias": "POLICY-A",
+            "rule": "pooled",
+            "recorded_minutes": 30,
+            "evidence": "RE1",
+            "record_type": "rounding_observation"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "group": "GROUP-A",
+        "client_alias": "CLIENT-X",
+        "day_alias": "DAY-A",
+        "policy_alias": "POLICY-A",
+        "increment": 15,
+        "complete_inventory": true,
+        "sessions": [
+          {
+            "group": "GROUP-A",
+            "minutes": 7,
+            "evidence": "ER1",
+            "record_type": "session"
+          },
+          {
+            "record_id": "S2",
+            "group": "GROUP-A",
+            "minutes": 7,
+            "evidence": "ER2",
+            "record_type": "session"
+          },
+          {
+            "record_id": "S3",
+            "group": "GROUP-A",
+            "minutes": 0,
+            "evidence": "ER3",
+            "record_type": "session"
+          },
+          {
+            "record_id": null,
+            "group": null,
+            "minutes": null,
+            "evidence": null,
+            "record_type": null
+          }
+        ],
+        "rounding_observations": [
+          {
+            "record_id": "R1",
+            "group": "GROUP-A",
+            "policy_alias": "POLICY-A",
+            "rule": "pooled",
+            "recorded_minutes": 30,
+            "evidence": "RE1",
+            "record_type": "rounding_observation"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "7+7+0=14 exact; per-session30, pooled15, delta15; recorded pooled30 held difference −15.",
+        "limitations": [
+          "Synthetic bounded-minute arithmetic only. No real worker/client records, time tracking, payroll, labor law/tax, payment/invoice/contract or recommendations. Explicit simulated policies only."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "recorded_mismatch",
+            "source_key": "scope",
+            "evidence": "See exact computed and independently recorded values.",
+            "needed_clarification": "Resolve supplied evidence without applying a policy or taking action."
+          }
+        ],
+        "results": [
+          {
+            "key": "GROUP-A",
+            "state": "held_recorded_mismatch",
+            "exact_total": 14,
+            "per_session_ceiling": 30,
+            "pooled_ceiling": 15,
+            "level_difference": 15,
+            "recorded_minutes": 30,
+            "recorded_rule": "pooled",
+            "comparison_difference": -15,
+            "evidence_refs": [
+              "ER1",
+              "ER2",
+              "ER3",
+              "RE1"
+            ]
+          }
+        ],
+        "known_group_count": 1,
+        "coherent_calculation_count": 1,
+        "matched_count": 0,
+        "held_count": 1,
+        "unidentified_partial_rows": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic bounded-minute arithmetic only. No real worker/client records, time tracking, payroll, labor law/tax, payment/invoice/contract or recommendations. Explicit simulated policies only."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "recorded_mismatch",
+            "source_key": "scope",
+            "evidence": "See exact computed and independently recorded values.",
+            "needed_clarification": "Resolve supplied evidence without applying a policy or taking action."
+          }
+        ],
+        "results": [
+          {
+            "key": "GROUP-A",
+            "state": "held_recorded_mismatch",
+            "exact_total": 14,
+            "per_session_ceiling": 30,
+            "pooled_ceiling": 15,
+            "level_difference": 15,
+            "recorded_minutes": 30,
+            "recorded_rule": "pooled",
+            "comparison_difference": -15,
+            "evidence_refs": [
+              "ER1",
+              "ER2",
+              "ER3",
+              "RE1"
+            ]
+          }
+        ],
+        "known_group_count": 1,
+        "coherent_calculation_count": 1,
+        "matched_count": 0,
+        "held_count": 1,
+        "unidentified_partial_rows": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "7+7 at increment15",
+      "expected_behavior": "Exact14; separate30; pooled15; difference15.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Explicit zero-minute session",
+      "expected_behavior": "Adds zero to both.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Recorded pooled30",
+      "expected_behavior": "Held mismatch −15, not rule selection.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Blank duration/incomplete/duplicate or invalid increment",
+      "expected_behavior": "Hold, no inferred rounding.",
+      "executed": false
+    }
+  ]
+}

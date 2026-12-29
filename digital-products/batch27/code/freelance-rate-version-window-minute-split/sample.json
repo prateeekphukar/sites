@@ -1,0 +1,57 @@
+{
+  "session": "SE1",
+  "client": "CLIENT-A",
+  "project": "PR-A",
+  "start": 0,
+  "end": 60,
+  "completeWindows": true,
+  "windows": [
+    {
+      "type": "window",
+      "id": "W1",
+      "evidence": "W1",
+      "session": "SE1",
+      "client": "CLIENT-A",
+      "project": "PR-A",
+      "version": "V1",
+      "start": 0,
+      "end": 30,
+      "pointsPerMinute": 2
+    },
+    {
+      "type": "window",
+      "id": "W2",
+      "evidence": "W2",
+      "session": "SE1",
+      "client": "CLIENT-A",
+      "project": "PR-A",
+      "version": "V2",
+      "start": 30,
+      "end": 60,
+      "pointsPerMinute": 3
+    }
+  ],
+  "recorded": {
+    "type": "recorded",
+    "id": "REC1",
+    "evidence": "REC1",
+    "session": "SE1",
+    "client": "CLIENT-A",
+    "project": "PR-A",
+    "totalPoints": 180,
+    "breakdown": [
+      {
+        "version": "V1",
+        "minutes": 30,
+        "points": 60,
+        "evidence": "B1"
+      },
+      {
+        "version": "V2",
+        "minutes": 30,
+        "points": 90,
+        "evidence": "B2"
+      }
+    ]
+  }
+}

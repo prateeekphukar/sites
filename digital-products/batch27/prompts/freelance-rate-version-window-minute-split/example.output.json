@@ -1,0 +1,98 @@
+{
+  "scope": "Supplied fictional work-record arithmetic only",
+  "results": [
+    {
+      "key": "S1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2",
+        "E7"
+      ],
+      "reason": "30×2 + 30×3 =150, not all-latest 180.",
+      "covered": 60,
+      "gap": 0,
+      "overlap": 0,
+      "contributions": [
+        {
+          "version": "V1",
+          "minutes": 30,
+          "points": 60
+        },
+        {
+          "version": "V2",
+          "minutes": 30,
+          "points": 90
+        }
+      ],
+      "total_points": 150
+    },
+    {
+      "key": "S2",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "E4",
+        "E8"
+      ],
+      "reason": "Two windows overlap 10 minutes; no weighted total even though independent record supplied.",
+      "covered": 60,
+      "gap": 0,
+      "overlap": 10,
+      "contributions": [
+        {
+          "version": "V1",
+          "minutes": 40,
+          "points": null
+        },
+        {
+          "version": "V2",
+          "minutes": 30,
+          "points": null
+        }
+      ],
+      "total_points": null
+    },
+    {
+      "key": "S3",
+      "status": "verified",
+      "refs": [
+        "E5",
+        "E6",
+        "E9"
+      ],
+      "reason": "Explicit zero point rate; 30×0+30×3=90.",
+      "covered": 60,
+      "gap": 0,
+      "overlap": 0,
+      "contributions": [
+        {
+          "version": "V1",
+          "minutes": 30,
+          "points": 0
+        },
+        {
+          "version": "V2",
+          "minutes": 30,
+          "points": 90
+        }
+      ],
+      "total_points": 90
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "valid_covered_sessions": 2,
+    "overlap_sessions": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied metadata only, no actual time tracking, policy recommendation, billing or work verification."
+  ],
+  "external_action_taken": false
+}

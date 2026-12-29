@@ -1,0 +1,68 @@
+{
+  "scope": "Supplied fictional work-record arithmetic only",
+  "results": [
+    {
+      "key": "S1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Pause crosses boundary, 20 minutes net each side.",
+      "pause_before": 10,
+      "pause_after": 10,
+      "net_before": 20,
+      "net_after": 20,
+      "net_total": 40,
+      "recorded_before": 20,
+      "recorded_after": 20
+    },
+    {
+      "key": "S2",
+      "status": "mismatch",
+      "refs": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "reason": "Union of overlapping pauses gives 10+20 net; same recorded total 30 but wrong side allocation.",
+      "pause_before": 20,
+      "pause_after": 10,
+      "net_before": 10,
+      "net_after": 20,
+      "net_total": 30,
+      "recorded_before": 15,
+      "recorded_after": 15
+    },
+    {
+      "key": "S3",
+      "status": "hold",
+      "refs": [
+        "E6"
+      ],
+      "reason": "Explicit empty complete pause inventory permits net calculation, but independent allocation ID absent.",
+      "pause_before": 0,
+      "pause_after": 0,
+      "net_before": 10,
+      "net_after": 20,
+      "net_total": 30,
+      "recorded_before": null,
+      "recorded_after": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "calculated_sessions": 3,
+    "exact_side_matches": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied metadata only, no actual time tracking, policy recommendation, billing or work verification."
+  ],
+  "external_action_taken": false
+}
