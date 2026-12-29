@@ -764,11 +764,11 @@
     },
     {
       "path": "batch06/sheets/README.md",
-      "sha256": "a155591c7fe8eb76ecc56ceaf6193f5bab6352ed5ab9b16d32585288a266f16a"
+      "sha256": "bbcd695fdf179401dde4f38d46f0886a9861e908b6e142f470d8c6c1f6a19f9d"
     },
     {
       "path": "batch06/sheets/build_sheets.py",
-      "sha256": "dce2f0fe9be3271580bf247764769b57d2939ea8f2df7073af6f74d095188dcd"
+      "sha256": "3c1229f7ca48e4e230a7b68cde555a36c68932c880c98d7e205b099d021cb2f8"
     },
     {
       "path": "batch06/sheets/manifest.json",
@@ -781,6 +781,14 @@
     {
       "path": "batch06/sheets/verify_sheets.py",
       "sha256": "f36f65dd12697998a9681aa3e3f97ff662256fee9b32a0bb59fb009d37b2aee6"
+    },
+    {
+      "path": "batch06/sheets/verify_missing_id_recalc.py",
+      "sha256": "11dc3f3f15e9f340bf2141251a10170fbcb2561c402b2a0a498da3618afdbe12"
+    },
+    {
+      "path": "batch06/sheets/NATIVE-REPAIR-QA.md",
+      "sha256": "3f75c8122279dd644a2bd3a851dcf0a73e5a72d99c85f48bc3679ada951283e7"
     }
   ],
   "templates": [
@@ -988,72 +996,72 @@
       "files": [
         {
           "path": "batch06/sheets/scope-baseline-delta-review.xlsx",
-          "sha256": "68713abd02c93c4f143ea39de87fcf360bc3f9918aa11b597c9791d23de9cfc9"
+          "sha256": "2978985e41b16abdc97f90b0f5e695e45f706beee088478f51887e5e5ccf51b4"
         }
       ],
       "id": "batch06/sheets/scope-baseline-delta-review.xlsx",
       "platform": "sheets",
-      "qa": "Formula and cached sample verification, chart, validation and negative examples. Native Sheets import, chart metadata and stale approval recalculation/restore verified; rendering not inspected.",
+      "qa": "Exact 29 Dec corrected source: original baseline formula cache, chart and validation preserved; private native Sheets tested missing administrative alias, populated partial row, blank row and restoration; chart metadata verified. Native visual rendering unverified. Stale approved proposal version tested and restored on revised source.",
       "workflow_family": "scope-baseline-delta"
     },
     {
       "files": [
         {
           "path": "batch06/sheets/handoff-exception-remediation-gate.xlsx",
-          "sha256": "e2ea3c2d7542b6c295c7ae885c9a391a06196037eff428d8e4ad94d975b35ae5"
+          "sha256": "1444e488b7289cc07933f678a5cbef6c694832ff973638d803282349cfd7fef9"
         }
       ],
       "id": "batch06/sheets/handoff-exception-remediation-gate.xlsx",
       "platform": "sheets",
-      "qa": "Formula and cached sample verification, chart, validation and negative examples. Native import and visual rendering not verified.",
+      "qa": "Exact 29 Dec corrected source: original baseline formula cache, chart and validation preserved; private native Sheets tested missing administrative alias, populated partial row, blank row and restoration; chart metadata verified. Native visual rendering unverified.",
       "workflow_family": "handoff-exception-remediation"
     },
     {
       "files": [
         {
           "path": "batch06/sheets/support-policy-evidence-escalation-review.xlsx",
-          "sha256": "1eff395f129f5edf528bb1deb4bb11b7d8c60fc13d119a4a23f1fa9e1c029745"
+          "sha256": "5f7780b7fa417c2e8d83702bf254098fec55a5ab2ce5d0acb9fbe40fe12f2456"
         }
       ],
       "id": "batch06/sheets/support-policy-evidence-escalation-review.xlsx",
       "platform": "sheets",
-      "qa": "Formula and cached sample verification, chart, validation and negative examples. Native import and visual rendering not verified.",
+      "qa": "Exact 29 Dec corrected source: original baseline formula cache, chart and validation preserved; private native Sheets tested missing administrative alias, populated partial row, blank row and restoration; chart metadata verified. Native visual rendering unverified.",
       "workflow_family": "support-policy-escalation"
     },
     {
       "files": [
         {
           "path": "batch06/sheets/client-feedback-conflict-resolution-log.xlsx",
-          "sha256": "92008c8018f33228dd4ad64ed543b05b7a3e34cb6955c122a43b1a672d83459f"
+          "sha256": "d1ee8f18f05d996629b001c2c58c1a9a91c842d9da6678ecb721f9534929dcf9"
         }
       ],
       "id": "batch06/sheets/client-feedback-conflict-resolution-log.xlsx",
       "platform": "sheets",
-      "qa": "Formula and cached sample verification, chart, validation and negative examples. Native import and visual rendering not verified.",
+      "qa": "Exact 29 Dec corrected source: original baseline formula cache, chart and validation preserved; private native Sheets tested missing administrative alias, populated partial row, blank row and restoration; chart metadata verified. Native visual rendering unverified.",
       "workflow_family": "client-feedback-conflict-resolution"
     },
     {
       "files": [
         {
           "path": "batch06/sheets/change-impact-dependency-review-matrix.xlsx",
-          "sha256": "a675b2051cbce6c1a4b1a06f8e8f2b246c4fc1009d460e77e590879421a827e0"
+          "sha256": "7bfb8297e20f9edfe0f75a062d670e5111a0f607ae53748a6e11b686e95e2966"
         }
       ],
       "id": "batch06/sheets/change-impact-dependency-review-matrix.xlsx",
       "platform": "sheets",
-      "qa": "Formula and cached sample verification, chart, validation and negative examples. Native import and visual rendering not verified.",
+      "qa": "Exact 29 Dec corrected source: original baseline formula cache, chart and validation preserved; private native Sheets tested missing administrative alias, populated partial row, blank row and restoration; chart metadata verified. Native visual rendering unverified.",
       "workflow_family": "change-impact-dependency-review"
     },
     {
       "files": [
         {
           "path": "batch06/sheets/acceptance-defect-retest-coverage.xlsx",
-          "sha256": "371e16b4b9c7a3d2ecd8e42b8ccf4c7841dca7dba2184e19abc4520236c5ee83"
+          "sha256": "ab2c3c22df708fa8c9e85b0c8a6582a2974d22d8f0e28e6f68e3b23f6eff0e71"
         }
       ],
       "id": "batch06/sheets/acceptance-defect-retest-coverage.xlsx",
       "platform": "sheets",
-      "qa": "Formula and cached sample verification, chart, validation and negative examples. Native import and visual rendering not verified.",
+      "qa": "Exact 29 Dec corrected source: original baseline formula cache, chart and validation preserved; private native Sheets tested missing administrative alias, populated partial row, blank row and restoration; chart metadata verified. Native visual rendering unverified.",
       "workflow_family": "acceptance-defect-retest-coverage"
     }
   ]

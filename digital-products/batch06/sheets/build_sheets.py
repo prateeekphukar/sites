@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Seven original spreadsheet templates by Peedeefff; requires XlsxWriter."""
+"""Six original spreadsheet templates by Peedeefff; requires XlsxWriter."""
 from pathlib import Path
+from xlsxwriter.utility import xl_col_to_name
 from datetime import date, datetime
 import json
 import xlsxwriter
@@ -15,6 +16,18 @@ def integer(n):return {"validate":"integer","criteria":"between","minimum":0,"ma
 def options(values):return {"validate":"list","source":list(values)}
 def guard(expr):
     return lambda r:f'=IF(A{r}="","",{expr(r)})'
+def repaired_guard(slug, column, row, formula, last_input):
+    """Keep existing business rules; expose missing administrative alias, preserve wholly empty rows."""
+    prefix = f'=IF(A{row}="","",'
+    assert formula.startswith(prefix) and formula.endswith(')')
+    rest = formula[len(prefix):-1]
+    empty = f'COUNTA(A{row}:{last_input}{row})=0'
+    missing = f'LEN(TRIM(A{row}))=0'
+    if slug == 'scope-baseline-delta-review' and column in ('K','L','M'):
+        # K is recorded numeric delta; L/M are controlled exclusively by N's approval gate.
+        return f'=IF({empty},"",{rest})'
+    outcome = 'Missing current evidence' if slug == 'acceptance-defect-retest-coverage' and column == 'H' else 'Review missing row ID'
+    return f'=IF({empty},"",IF({missing},"{outcome}",{rest}))'
 def total(rows,c):return sum(x[c] for x in rows)
 def cnt():return f'=COUNTA({rng("A")})'
 def metric(label,formula,value,kind="n"):return label,formula,value,kind
@@ -58,7 +71,8 @@ def make(title,slug,description,headers,rows,formulas,validation,types,metrics,g
             typ=types.get(j,'t')
             if j in formulas:
                 fn,v=formulas[j]
-                tracker.write_formula(r-1,j,fn(r),styles[typ,'calc'],v(row) if row else '')
+                formula=repaired_guard(slug,xl_col_to_name(j),r,fn(r),xl_col_to_name(min(formulas)-1))
+                tracker.write_formula(r-1,j,formula,styles[typ,'calc'],v(row) if row else '')
             elif row is None:
                 tracker.write_blank(r-1,j,None,styles[typ,'input'])
             elif isinstance(row[j],date):

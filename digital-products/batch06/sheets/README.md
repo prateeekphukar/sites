@@ -42,3 +42,24 @@ All records are fictional. No purchases, account actions, support replies, appro
 ## Independent native Google Sheets QA (29 Dec 2026)
 
 The scope-baseline-delta-review workbook was imported as a private native Sheets QA copy with fictional data. The three tabs, chart title, 21 Tracker conditional format rules, numeric/list validation and exact formulas were verified by readback. Changing synthetic Tracker J6 from prop-v2 to stale prop-v1 changed L6/M6 from 4/0 to 0/4 and N6 to “Review approval version”; Dashboard approved/held changed 2/15 to -2/19. Restoring prop-v2 restored 4/0 and 2/15. Source XLSX remained unchanged. Native visual rendering was not inspected. The other five Batch06 workbooks remain native-import unverified; generation verification.json records the generator-side checks, distinct from this post-build test.
+
+## Missing administrative alias repair (29 Dec 2026)
+
+The six repaired XLSX sources preserve all original cached data, dashboard formulas and chart cache, styles, validations, and original ZIP components other than Tracker sheet XML. Across 2,000 Tracker formula cells, the former A-only blank shortcut is replaced by an input-range COUNTA blank test and an explicit missing-row-ID review gate. Completely empty inputs remain blank. Acceptance coverage uses “Missing current evidence” and its gate uses “Review missing row ID” so a populated criterion is unresolved rather than omitted from coverage. Scope retains the signed raw proposal delta in K when numeric inputs exist; the N gate holds the missing ID, L excludes the unapproved change and M retains the raw delta as held. Partially populated rows without numeric inputs do not invent a delta. Normal formula bodies are retained.
+
+The revised generator reproduces every staged worksheet value and formula (2,074 formulas including dashboards), independently compared against temporary rebuilds. All 63 original demo formula cells, 18 KPI values and chart/validation/packaging checks passed the original static verifier. Original baseline verification.json is unchanged.
+
+Reproduce missing ID regression with `python verify_missing_id_recalc.py` (requires openpyxl and LibreOffice Calc). This makes disposable synthetic copies, clears A6 on a previously recorded sample, enters “Other” in B204 with missing A204, keeps row 205 wholly empty, recalculates and checks the missing-ID statuses, acceptance coverage, scope raw/approved/held values and dashboard totals. Expected combined-mutation KPIs C6:C8 are:
+
+| Workbook | Expected KPI after mutation |
+|---|---|
+| acceptance-defect-retest-coverage | 7, 1/7, 7 |
+| change-impact-dependency-review-matrix | 8, 0, 5 |
+| client-feedback-conflict-resolution-log | 7, 0, 7 |
+| handoff-exception-remediation-gate | 6, 6, 3 |
+| scope-baseline-delta-review | 38, -2, 19 |
+| support-policy-evidence-escalation-review | 6, 6, 1 |
+
+These are independently specified expected outcomes, not a claim of engine recalculation on their own. Source XLSX files are not modified by the mutation runner.
+
+**Current exact-source native correction QA:** All six revised workbooks now successfully converted to private native Sheets and passed missing-alias, partially populated row, blank-row and baseline restoration tests. Scope stale approval version also retested. See [NATIVE-REPAIR-QA.md](NATIVE-REPAIR-QA.md) for exact hashes and results. The earlier paragraph describes the pre-correction source; current native tests supersede its native-coverage limitation. Native visual rendering remains unverified. No claim that the optional Calc reproduction ran successfully.
