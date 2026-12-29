@@ -2,7 +2,7 @@
   "catalog_baseline_batch": 45,
   "catalog_product_types": 1870,
   "source_catalog_files": 10284,
-  "upgrade_files": 28,
+  "upgrade_files": 45,
   "additional_unique_product_types": 0,
   "upgraded_bundles": [
     {
@@ -15,6 +15,20 @@
       "native_checklist_edits_restored": 2,
       "blank_native_tested": false,
       "elapsed_time_savings_measured": false
+    },
+    {
+      "name": "Digital Download Delivery QA",
+      "source_batch": 28,
+      "price_usd_proposed": 2.49,
+      "status": "buyer package QA ready, listing draft not published",
+      "zip_sha256": "a56fe3d58864c1ed770cdb2418fb459cc843a2b943388798eff330581c802c35",
+      "zip_entries": 67,
+      "tutorial_duration_s": 36,
+      "blank_native_population_restoration_passed": 2,
+      "node_tests_passed": 100,
+      "worked_cli_calls": 4,
+      "median_repeated_cli_seconds": 0.2252,
+      "human_time_savings_measured": false
     }
   ],
   "files": [
@@ -44,21 +58,21 @@
     },
     {
       "path": "package-improvement/audit/build_report.py",
-      "bytes": 8600,
-      "sha256": "a6dcbe0d82180764a69610396fde125d78110bf827a3d74fa7c6af88bf571bae",
-      "git_blob": "5c4dcbbe70ae127951035c4fd550b9af503ab2de"
+      "bytes": 9076,
+      "sha256": "ef46ef916c74c74ed761b62754ef04462df26e315a6f315db9cfa830b7cbf7ba",
+      "git_blob": "5374b0dd00dab7f6d08a394720165e7f48cd299e"
     },
     {
       "path": "package-improvement/audit/bundle-report.xlsx",
-      "bytes": 46021,
-      "sha256": "f3a26e54efecc10d52a95917a84ae2c70c6a49ae162272b30b60f19c34d971c2",
-      "git_blob": "23bced6980029102de01bf0c6d56a41f5f7f1d6f"
+      "bytes": 47668,
+      "sha256": "76236d92897708f4cc11badb9e48a3ebf60e4b0bb73a803f94713d7974f3aa05",
+      "git_blob": "4b071633d4c5466549917fa5b509a1a88fc3bc55"
     },
     {
       "path": "package-improvement/audit/market-research.csv",
-      "bytes": 4311,
-      "sha256": "69e4da2787053a07e5cdcbfd0e6c0f96f21bc4754e26d128d0d0a2112e0ad421",
-      "git_blob": "995cf95a55c10b847b3fc03ea51a93946265c759"
+      "bytes": 7746,
+      "sha256": "defe67e88e54bd126bc25dc8ef7b02b54025d3849c8c75ae249d87ee398dbc5e",
+      "git_blob": "96ca72b4f82f97774bc9a2c281926d0e1c6f69eb"
     },
     {
       "path": "package-improvement/audit/package-file-inventory.csv",
@@ -176,15 +190,117 @@
     },
     {
       "path": "package-improvement/README.md",
-      "bytes": 1247,
-      "sha256": "e539ab70bb1d47966e93ce8be7cd64b02335e1cdea2950c14acc6e133d359bef",
-      "git_blob": "b8ca4456e76837dd9cf2ef694939ee74dd615331"
+      "bytes": 2122,
+      "sha256": "eaf70f76fa0f9c2041644c8dae7b7600ca9f05517094a75d506381f93b505564",
+      "git_blob": "0efcf4c2d0a0dc2c9dbb7482d779f6e8e7f20438"
     },
     {
       "path": "package-improvement/freelance-time-client-delivery/POST-PACKAGE-NATIVE-QA.md",
       "bytes": 990,
       "sha256": "c99b371ee7c884b48465677213d1d0c228450191cc8e1273e43b907b0157711f",
       "git_blob": "d3e87e9270238120c6d0b32f6ca883f2c3ce4339"
+    },
+    {
+      "path": "package-improvement/digital-delivery-qa/BENCHMARK.json",
+      "bytes": 254,
+      "sha256": "ca0f9b67ed8bb614ee818bb71e952beaff1937f58a102432c39c9d5e2fcb879d",
+      "git_blob": "d421b6b40ad4a6c7bdb0fac4a1a0025f3f28eb6a"
+    },
+    {
+      "path": "package-improvement/digital-delivery-qa/BUILD-QA.json",
+      "bytes": 1421,
+      "sha256": "acac53233922e9b38c90c96e5f4bbeb60ce99f91cd55bfb826b6da1cd6b56077",
+      "git_blob": "28868fbddc9d1d16a34e6e6c1c0041cef45d8bf2"
+    },
+    {
+      "path": "package-improvement/digital-delivery-qa/COVER.png",
+      "bytes": 76217,
+      "sha256": "977457547689043991aae00be6bf1c7278516e18fa462f7d6b82bcab07e167b0",
+      "git_blob": "2b149fb0048345c45c5865729b86da75122a1315"
+    },
+    {
+      "path": "package-improvement/digital-delivery-qa/Digital-Download-Delivery-QA-v1.zip",
+      "bytes": 711387,
+      "sha256": "a56fe3d58864c1ed770cdb2418fb459cc843a2b943388798eff330581c802c35",
+      "git_blob": "ec674e4d03336ae1206e70cd41ea3d2938b0215f"
+    },
+    {
+      "path": "package-improvement/digital-delivery-qa/GUIDE.pdf",
+      "bytes": 13414,
+      "sha256": "44e226b13a9ddd006136548b0e99096d1d11dc45296f008b333b9a5cbcfe11c0",
+      "git_blob": "bfd4ee4b725318a9312a898927e743001d142767"
+    },
+    {
+      "path": "package-improvement/digital-delivery-qa/Guide-preview.png",
+      "bytes": 80781,
+      "sha256": "4989bd75a732e3b5302e64560330db490284d7d1174198c33e40a3968c0f5b85",
+      "git_blob": "01f82ce828dbc8278683b166777e72ff8c9cc01f"
+    },
+    {
+      "path": "package-improvement/digital-delivery-qa/LISTING-DRAFT.md",
+      "bytes": 1521,
+      "sha256": "ea77f7d8e446691255156f5a036c6fc790357d47d523bc51dc1ac50855489259",
+      "git_blob": "ce7845cfa5f5bde73c74e29ddefd24dbb7868ed5"
+    },
+    {
+      "path": "package-improvement/digital-delivery-qa/PACKAGE-MANIFEST.csv",
+      "bytes": 7667,
+      "sha256": "4abc07f831d90aeebd7dff93e652e42acd677a109e1639a01e54c14a99e2019f",
+      "git_blob": "e1a61bb08a8a931c6ac12ccea183d082fb2c88d6"
+    },
+    {
+      "path": "package-improvement/digital-delivery-qa/POST-PACKAGE-NATIVE-QA.md",
+      "bytes": 1234,
+      "sha256": "b3a885b059978ddf800c52f36cdde16f34e55bd68bb1869f37c19fc3ef5b734c",
+      "git_blob": "5a6d1ab7484be49d131afe75493e3666ed1c164d"
+    },
+    {
+      "path": "package-improvement/digital-delivery-qa/Playback-1.png",
+      "bytes": 161127,
+      "sha256": "3e70271513d3a0f7e5057799c4cf9c3d6a097499b14690d15dc4e1b87b55134d",
+      "git_blob": "b68a8637330270ff48945b09d39804eadccf2a1e"
+    },
+    {
+      "path": "package-improvement/digital-delivery-qa/Playback-3.png",
+      "bytes": 156428,
+      "sha256": "96343e15a9c1091e420c40593f01dd2167f66632a59e8034a2d1bb22b82311d3",
+      "git_blob": "336b556a99868c681b184f0b34f2be3a0052c8be"
+    },
+    {
+      "path": "package-improvement/digital-delivery-qa/Playback-5.png",
+      "bytes": 124239,
+      "sha256": "17070d3127322d46f2adedd34e0693e412b964111f191f40f6c361abb31e88cb",
+      "git_blob": "b21ff19b67e4f71fdd24e36948bd1f3bd90a3be1"
+    },
+    {
+      "path": "package-improvement/digital-delivery-qa/RELEASE-FILES.json",
+      "bytes": 3624,
+      "sha256": "c766073ad103e20185bfa6cf662da4346c05d056fd6fb0c47125b2e0ba3a7602",
+      "git_blob": "53ff51e0a06ad3f53d5f913a5214cf3cd743e209"
+    },
+    {
+      "path": "package-improvement/digital-delivery-qa/START-HERE.md",
+      "bytes": 913,
+      "sha256": "28b35d828f945d93230489c5e4d31e0151952e9c565d0a585ac890bc450bcc3c",
+      "git_blob": "6f8b5a118f03827b3ba106008f1383832fef2aab"
+    },
+    {
+      "path": "package-improvement/digital-delivery-qa/WALKTHROUGH.mp4",
+      "bytes": 279527,
+      "sha256": "00b267c2772c766684ed9729c8176b140a8c7fafd9263365150369bed3aa9036",
+      "git_blob": "462d682d8ac788eb24a3fb3eb91fccd9ffc0c740"
+    },
+    {
+      "path": "package-improvement/digital-delivery-qa/build_delivery.py",
+      "bytes": 26068,
+      "sha256": "614df5d146728be487feaeb7bc84615728275124d50a3ca040faecef2eef38dd",
+      "git_blob": "fb2406f1af56c9cd572236f7b3d8a3b0d09512e7"
+    },
+    {
+      "path": "package-improvement/audit/SALON-MARKET-REVIEW-2026-12-30.md",
+      "bytes": 5411,
+      "sha256": "a85481828fb456e5826d945c112239f993debee7a53909716bc7d9ae8102b008",
+      "git_blob": "cbf289120f25c8b1b58005c21b8bb0505f9409c0"
     }
   ]
 }

@@ -5,7 +5,7 @@ from xlsxwriter.utility import xl_col_to_name
 p=pathlib.Path(__file__).resolve().parent
 data=list(csv.DictReader((p/'package-inventory.csv').open(encoding='utf-8-sig')))
 market=list(csv.reader((p/'market-research.csv').open()))
-assert len(data)==47 and len(market)==11
+assert len(data)==47 and len(market)>=11
 w=xlsxwriter.Workbook(str(p/'bundle-report.xlsx'),{'strings_to_urls':False,'strings_to_formulas':False})
 w.set_properties({'title':'Peedeefff Bundle Product & Market QA','comments':'Maintained by Shantaram; original sources; draft pricing only.'})
 head=w.add_format({'bold':True,'bg_color':'#E8EEF0','font_color':'#172934','text_wrap':True,'valign':'vcenter','bottom':2,'bottom_color':'#007C83'})
@@ -31,7 +31,7 @@ s=w.add_worksheet('Overview');s.hide_gridlines(2);s.set_tab_color('#007C83');s.s
 s.merge_range('A1:F2','PEEDEEFF / Bundle upgrade report',title)
 s.merge_range('A3:F3','30 Dec 2026 IST • Maintained by Shantaram • Quality-first, not volume-first',note)
 s.set_row(2,29)
-items=[('Existing verified product types',1870,'Factory baseline — no sales attribution'),('Factory convenience ZIPs',37,'All CRC and catalog hashes passed'),('Historical Gumroad products',10,'Current listing/download status unverified'),('Nested charted workbook entries',74,'Chart metadata, not native visual test'),('ZIPs with guides',37,'Guide content needs first-use review'),('ZIPs with standalone visuals',6,'Original visuals; other packs have charted workbooks'),('Tutorial videos in existing ZIPs',0,'Actual tutorial creation is the top quality gap'),('Fresh comparable listing observations',10,'Asking prices and review signals only')]
+items=[('Existing verified product types',1870,'Factory baseline — no sales attribution'),('Factory convenience ZIPs',37,'All CRC and catalog hashes passed'),('Historical Gumroad products',10,'Current listing/download status unverified'),('Nested charted workbook entries',74,'Chart metadata, not native visual test'),('ZIPs with guides',37,'Guide content needs first-use review'),('ZIPs with standalone visuals',6,'Original visuals; other packs have charted workbooks'),('Tutorial videos in existing ZIPs',0,'Actual tutorial creation is the top quality gap'),('Comparable listing/service observations',len(market)-1,'Asking prices and review signals only; no unit sales')]
 for i,(k,v,n) in enumerate(items,4):
  s.set_row(i,30);s.write(i,0,k,label);s.write_number(i,1,v,metric);s.merge_range(i,2,i,5,n,note)
 s.merge_range('A14:F14','Priority: useful, competitive workflow bundles',label)
@@ -54,8 +54,8 @@ kl=['product','status','url_or_path','price_usd','customer','core_tool','honest_
 table('Historical Gumroad',['Product','Historical status','Listing URL','Historical USD','Customer','Core tool','Description','How to use','Benchmark hypothesis','Next action'],[[d[k] for k in kl] for d in live],[31,44,46,14,30,45,60,56,75,70],(3,),108)
 table('Upgrade Queue',['Bundle','Owner-value focus','Status','Next proof','Proposed price','Evidence'],[
  ['Freelance Time & Client Delivery Preflight','Check time records and handoff evidence before billing','QA READY — listing draft','6 exact examples + 6 blank editions; 18-check sheet native tested 2 restored edits; 9-page PDF; 59s silent tutorial; verified 27-member ZIP','$3.99 proposed','SHA-256 131e0db1de121bd8dd1f401ec59904862ec681483dfd26b7cc18757fa354ddae; 9,484 blank formula/cache checks; time savings unmeasured; native blank runtime unverified'],
- ['Digital Download Delivery QA','Catch invalid paths and delivery size issues before listing','IN PROGRESS','Practice ZIP + local tools + PDF + original video','Pending evidence','Batch 28 verified workbook/CLI source'],
- ['Salon Appointment & Resource Review','Identify attendance and staff/station exceptions','QUEUED','Tested resource grid and attendance; blank/demo + walkthrough','Pending evidence','B8 + B44 original sources'],
+ ['Digital Download Delivery QA','Catch invalid paths and delivery size issues before listing','QA READY — listing draft','2 exact examples + 2 blank editions (native populated/restored); 6 CLI tools; 2 practice ZIPs; 9-page PDF; 36s tutorial; verified 67-member ZIP','$2.49 proposed','100 Node tests + 4 worked calls; 3,430 identical blank formulas/caches; 5,000 empty input cells; 10 repeated local CLI runs median 0.2252s; no human time baseline; 2 native blank population/restoration tests pass; native visual unverified'],
+ ['Salon Appointment & Resource Review','Identify attendance and staff/station exceptions','NEXT PRIORITY','Two-resource slot grid + staff/station occupancy; attendance and waitlist; blank/demo, PDF and tutorial','$1.99 focused starter hypothesis','10 salon offers reviewed; 8 distinct additions; free live-booking competition; offline evidence only'],
  ['Return Ledger / Repair Counter','Find incorrect return allocation or missing custody evidence','QUEUED','Separate sector-specific bundles; new market checks','Pending evidence','B33 + B42 existing sources'],
  ['Remaining factory packs + 10 historical listings','Research, improve and verify each','QUEUED','Detailed per-package plan in Bundle Plan, historical check separately','Unvalidated','Inventory is not marketplace confirmation']
  ],[42,64,22,70,24,58],(),80)
