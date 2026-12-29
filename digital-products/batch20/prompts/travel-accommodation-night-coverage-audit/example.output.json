@@ -1,0 +1,71 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "W1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "5-night union; adjacent intervals valid",
+      "expected_nights": 5,
+      "covered_nights": 5,
+      "gap_nights": 0,
+      "overlap_nights": 0
+    },
+    {
+      "key": "W2",
+      "status": "gap",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "Missing local night [Dec 30,Dec 31)",
+      "expected_nights": 5,
+      "covered_nights": 4,
+      "gap_nights": 1,
+      "overlap_nights": 0
+    },
+    {
+      "key": "W3",
+      "status": "overlap",
+      "refs": [
+        "E5",
+        "E6"
+      ],
+      "reason": "Overlapping local night [Dec 30,Dec 31); hold clearance",
+      "expected_nights": 5,
+      "covered_nights": 5,
+      "gap_nights": 0,
+      "overlap_nights": 1
+    },
+    {
+      "key": "W4",
+      "status": "hold",
+      "refs": [
+        "E7"
+      ],
+      "reason": "Missing observation admin ID",
+      "expected_nights": 5,
+      "covered_nights": null,
+      "gap_nights": null,
+      "overlap_nights": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "gap_nights_valid": 1,
+    "overlap_nights_valid": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

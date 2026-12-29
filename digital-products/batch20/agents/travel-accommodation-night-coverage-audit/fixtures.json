@@ -1,0 +1,388 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "allow_zero_night": true,
+      "windows": [
+        {
+          "window_id": "W1",
+          "trip": "TRIP-A",
+          "group": "GROUP-A",
+          "start": "2027-01-06",
+          "end": "2027-01-11",
+          "scope_ref": "WR1"
+        },
+        {
+          "window_id": "W2",
+          "trip": "TRIP-B",
+          "group": "GROUP-B",
+          "start": "2027-01-06",
+          "end": "2027-01-06",
+          "scope_ref": "WR2"
+        },
+        {
+          "window_id": null,
+          "trip": "TRIP-C",
+          "group": "GROUP-C",
+          "start": "2027-01-06",
+          "end": "2027-01-08",
+          "scope_ref": "WR3"
+        }
+      ],
+      "lodging_observations": [
+        {
+          "booking_id": "B1",
+          "trip": "TRIP-A",
+          "group": "GROUP-A",
+          "start": "2027-01-06",
+          "end": "2027-01-08",
+          "status": "confirmed",
+          "evidence_ref": "ER1",
+          "record_type": "booking_observation"
+        },
+        {
+          "booking_id": "B2",
+          "trip": "TRIP-A",
+          "group": "GROUP-A",
+          "start": "2027-01-07",
+          "end": "2027-01-09",
+          "status": "confirmed",
+          "evidence_ref": "ER2",
+          "record_type": "booking_observation"
+        },
+        {
+          "booking_id": "B3",
+          "trip": "TRIP-A",
+          "group": "GROUP-A",
+          "start": "2027-01-10",
+          "end": "2027-01-11",
+          "status": "confirmed",
+          "evidence_ref": "ER3",
+          "record_type": "booking_observation"
+        },
+        {
+          "booking_id": "B4",
+          "trip": null,
+          "group": "GROUP-C",
+          "start": "2027-01-06",
+          "end": "2027-01-08",
+          "status": "confirmed",
+          "evidence_ref": "ER4",
+          "record_type": "booking_observation"
+        },
+        {
+          "booking_id": null,
+          "trip": null,
+          "group": null,
+          "start": null,
+          "end": null,
+          "status": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "TRIP-A five expected nights; union four covered, one gap and one overlapping. TRIP-B explicit zero-night. TRIP-C held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real person or health/fitness data, training advice, actual bookings/passports/addresses/payment, travel feasibility, body dimensions/photos, clothing styling or shopping advice."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "TRIP-A/GROUP-A/2027-01-06/2027-01-11",
+          "state": "coverage_conflict",
+          "expected_nights": 5,
+          "covered_nights": 4,
+          "gap_nights": 1,
+          "overlap_nights": 1,
+          "evidence_refs": [
+            "WR1",
+            "ER1",
+            "ER2",
+            "ER3"
+          ]
+        },
+        {
+          "key": "TRIP-B/GROUP-B/2027-01-06/2027-01-06",
+          "state": "zero_night_recorded",
+          "expected_nights": 0,
+          "covered_nights": 0,
+          "gap_nights": 0,
+          "overlap_nights": 0,
+          "evidence_refs": [
+            "WR2"
+          ]
+        },
+        {
+          "key": "TRIP-C/GROUP-C/2027-01-06/2027-01-08",
+          "state": "held_missing_admin",
+          "expected_nights": 2,
+          "covered_nights": null,
+          "gap_nights": null,
+          "overlap_nights": null,
+          "evidence_refs": [
+            "WR3"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_window_count": 3,
+      "assessed_count": 2
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "allow_zero_night": true,
+        "windows": [
+          {
+            "window_id": "W1",
+            "trip": "TRIP-A",
+            "group": "GROUP-A",
+            "start": "2027-01-06",
+            "end": "2027-01-11",
+            "scope_ref": "WR1"
+          },
+          {
+            "window_id": "W2",
+            "trip": "TRIP-B",
+            "group": "GROUP-B",
+            "start": "2027-01-06",
+            "end": "2027-01-06",
+            "scope_ref": "WR2"
+          },
+          {
+            "window_id": null,
+            "trip": "TRIP-C",
+            "group": "GROUP-C",
+            "start": "2027-01-06",
+            "end": "2027-01-08",
+            "scope_ref": "WR3"
+          }
+        ],
+        "lodging_observations": [
+          {
+            "booking_id": "B1",
+            "trip": "TRIP-A",
+            "group": "GROUP-A",
+            "start": "2027-01-06",
+            "end": "2027-01-08",
+            "status": "confirmed",
+            "evidence_ref": "ER1",
+            "record_type": "booking_observation"
+          },
+          {
+            "booking_id": "B2",
+            "trip": "TRIP-A",
+            "group": "GROUP-A",
+            "start": "2027-01-07",
+            "end": "2027-01-09",
+            "status": "confirmed",
+            "evidence_ref": "ER2",
+            "record_type": "booking_observation"
+          },
+          {
+            "booking_id": "B3",
+            "trip": "TRIP-A",
+            "group": "GROUP-A",
+            "start": "2027-01-10",
+            "end": "2027-01-11",
+            "status": "confirmed",
+            "evidence_ref": "ER3",
+            "record_type": "booking_observation"
+          },
+          {
+            "booking_id": "B4",
+            "trip": null,
+            "group": "GROUP-C",
+            "start": "2027-01-06",
+            "end": "2027-01-08",
+            "status": "confirmed",
+            "evidence_ref": "ER4",
+            "record_type": "booking_observation"
+          },
+          {
+            "booking_id": null,
+            "trip": null,
+            "group": null,
+            "start": null,
+            "end": null,
+            "status": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "TRIP-A five expected nights; union four covered, one gap and one overlapping. TRIP-B explicit zero-night. TRIP-C held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real person or health/fitness data, training advice, actual bookings/passports/addresses/payment, travel feasibility, body dimensions/photos, clothing styling or shopping advice."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "TRIP-A/GROUP-A/2027-01-06/2027-01-11",
+            "state": "coverage_conflict",
+            "expected_nights": 5,
+            "covered_nights": 4,
+            "gap_nights": 1,
+            "overlap_nights": 1,
+            "evidence_refs": [
+              "WR1",
+              "ER1",
+              "ER2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "TRIP-B/GROUP-B/2027-01-06/2027-01-06",
+            "state": "zero_night_recorded",
+            "expected_nights": 0,
+            "covered_nights": 0,
+            "gap_nights": 0,
+            "overlap_nights": 0,
+            "evidence_refs": [
+              "WR2"
+            ]
+          },
+          {
+            "key": "TRIP-C/GROUP-C/2027-01-06/2027-01-08",
+            "state": "held_missing_admin",
+            "expected_nights": 2,
+            "covered_nights": null,
+            "gap_nights": null,
+            "overlap_nights": null,
+            "evidence_refs": [
+              "WR3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_window_count": 3,
+        "assessed_count": 2
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real person or health/fitness data, training advice, actual bookings/passports/addresses/payment, travel feasibility, body dimensions/photos, clothing styling or shopping advice."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "TRIP-A/GROUP-A/2027-01-06/2027-01-11",
+            "state": "coverage_conflict",
+            "expected_nights": 5,
+            "covered_nights": 4,
+            "gap_nights": 1,
+            "overlap_nights": 1,
+            "evidence_refs": [
+              "WR1",
+              "ER1",
+              "ER2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "TRIP-B/GROUP-B/2027-01-06/2027-01-06",
+            "state": "zero_night_recorded",
+            "expected_nights": 0,
+            "covered_nights": 0,
+            "gap_nights": 0,
+            "overlap_nights": 0,
+            "evidence_refs": [
+              "WR2"
+            ]
+          },
+          {
+            "key": "TRIP-C/GROUP-C/2027-01-06/2027-01-08",
+            "state": "held_missing_admin",
+            "expected_nights": 2,
+            "covered_nights": null,
+            "gap_nights": null,
+            "overlap_nights": null,
+            "evidence_refs": [
+              "WR3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_window_count": 3,
+        "assessed_count": 2
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Adjacent valid booked periods",
+      "expected_behavior": "No overlap.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Nested/triple intervals",
+      "expected_behavior": "Union and overlap each date-night once.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Outside/reversed/duplicate/nonconfirmed",
+      "expected_behavior": "Hold scope; no clipping.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Explicit zero-night and missing admin/partial/blank",
+      "expected_behavior": "Zero only allowed explicitly; known held/partial separate/blank ignored.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "session_alias": "SES-A",
+      "reported_totals": [
+        {
+          "total_id": "T1",
+          "exercise": "EX-A",
+          "equipment": "EQ-A",
+          "revision": "V1",
+          "mass_unit": "kg",
+          "reported_total": 31,
+          "total_ref": "TR1"
+        },
+        {
+          "total_id": "T2",
+          "exercise": "EX-B",
+          "equipment": "EQ-B",
+          "revision": "V1",
+          "mass_unit": "lb",
+          "reported_total": 15,
+          "total_ref": "TR2"
+        }
+      ],
+      "expected_sets": [
+        {
+          "requirement_id": "R1",
+          "exercise": "EX-A",
+          "equipment": "EQ-A",
+          "revision": "V1",
+          "mass_unit": "kg",
+          "set_key": "SET-A",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "exercise": "EX-A",
+          "equipment": "EQ-A",
+          "revision": "V1",
+          "mass_unit": "kg",
+          "set_key": "SET-B",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "exercise": "EX-B",
+          "equipment": "EQ-B",
+          "revision": "V1",
+          "mass_unit": "lb",
+          "set_key": "SET-A",
+          "requirement_ref": "QR3"
+        }
+      ],
+      "set_observations": [
+        {
+          "observation_id": "O1",
+          "exercise": "EX-A",
+          "equipment": "EQ-A",
+          "revision": "V1",
+          "mass_unit": "kg",
+          "set_key": "SET-A",
+          "load": 10,
+          "reps": 3,
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "exercise": "EX-A",
+          "equipment": "EQ-A",
+          "revision": "V1",
+          "mass_unit": "kg",
+          "set_key": "SET-B",
+          "load": 0,
+          "reps": 4,
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "exercise": "EX-B",
+          "equipment": "EQ-B",
+          "revision": "V1",
+          "mass_unit": "lb",
+          "set_key": "SET-A",
+          "load": 5,
+          "reps": 3,
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "exercise": null,
+          "equipment": "EQ-B",
+          "revision": "V1",
+          "mass_unit": "lb",
+          "set_key": "SET-A",
+          "load": 5,
+          "reps": 3,
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "exercise": null,
+          "equipment": null,
+          "revision": null,
+          "mass_unit": null,
+          "set_key": null,
+          "load": null,
+          "reps": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "EX-A reported 31, calculated 30 kg×reps, difference −1; EX-B held missing known set admin.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real person or health/fitness data, training advice, actual bookings/passports/addresses/payment, travel feasibility, body dimensions/photos, clothing styling or shopping advice."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "EX-A/EQ-A/V1/kg",
+          "state": "difference_recorded",
+          "required_set_count": 2,
+          "verified_set_count": 2,
+          "reported_total": 31,
+          "calculated_total": 30,
+          "difference": -1,
+          "evidence_refs": [
+            "TR1",
+            "ER1",
+            "ER2"
+          ]
+        },
+        {
+          "key": "EX-B/EQ-B/V1/lb",
+          "state": "held_missing_admin",
+          "required_set_count": 1,
+          "verified_set_count": 0,
+          "reported_total": 15,
+          "calculated_total": null,
+          "difference": null,
+          "evidence_refs": [
+            "TR2",
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_context_count": 2,
+      "assessed_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "session_alias": "SES-A",
+        "reported_totals": [
+          {
+            "total_id": "T1",
+            "exercise": "EX-A",
+            "equipment": "EQ-A",
+            "revision": "V1",
+            "mass_unit": "kg",
+            "reported_total": 31,
+            "total_ref": "TR1"
+          },
+          {
+            "total_id": "T2",
+            "exercise": "EX-B",
+            "equipment": "EQ-B",
+            "revision": "V1",
+            "mass_unit": "lb",
+            "reported_total": 15,
+            "total_ref": "TR2"
+          }
+        ],
+        "expected_sets": [
+          {
+            "requirement_id": "R1",
+            "exercise": "EX-A",
+            "equipment": "EQ-A",
+            "revision": "V1",
+            "mass_unit": "kg",
+            "set_key": "SET-A",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "exercise": "EX-A",
+            "equipment": "EQ-A",
+            "revision": "V1",
+            "mass_unit": "kg",
+            "set_key": "SET-B",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "exercise": "EX-B",
+            "equipment": "EQ-B",
+            "revision": "V1",
+            "mass_unit": "lb",
+            "set_key": "SET-A",
+            "requirement_ref": "QR3"
+          }
+        ],
+        "set_observations": [
+          {
+            "observation_id": "O1",
+            "exercise": "EX-A",
+            "equipment": "EQ-A",
+            "revision": "V1",
+            "mass_unit": "kg",
+            "set_key": "SET-A",
+            "load": 10,
+            "reps": 3,
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "exercise": "EX-A",
+            "equipment": "EQ-A",
+            "revision": "V1",
+            "mass_unit": "kg",
+            "set_key": "SET-B",
+            "load": 0,
+            "reps": 4,
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "exercise": "EX-B",
+            "equipment": "EQ-B",
+            "revision": "V1",
+            "mass_unit": "lb",
+            "set_key": "SET-A",
+            "load": 5,
+            "reps": 3,
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "exercise": null,
+            "equipment": "EQ-B",
+            "revision": "V1",
+            "mass_unit": "lb",
+            "set_key": "SET-A",
+            "load": 5,
+            "reps": 3,
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "exercise": null,
+            "equipment": null,
+            "revision": null,
+            "mass_unit": null,
+            "set_key": null,
+            "load": null,
+            "reps": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "EX-A reported 31, calculated 30 kg×reps, difference −1; EX-B held missing known set admin.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real person or health/fitness data, training advice, actual bookings/passports/addresses/payment, travel feasibility, body dimensions/photos, clothing styling or shopping advice."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "EX-A/EQ-A/V1/kg",
+            "state": "difference_recorded",
+            "required_set_count": 2,
+            "verified_set_count": 2,
+            "reported_total": 31,
+            "calculated_total": 30,
+            "difference": -1,
+            "evidence_refs": [
+              "TR1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "EX-B/EQ-B/V1/lb",
+            "state": "held_missing_admin",
+            "required_set_count": 1,
+            "verified_set_count": 0,
+            "reported_total": 15,
+            "calculated_total": null,
+            "difference": null,
+            "evidence_refs": [
+              "TR2",
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_context_count": 2,
+        "assessed_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real person or health/fitness data, training advice, actual bookings/passports/addresses/payment, travel feasibility, body dimensions/photos, clothing styling or shopping advice."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "EX-A/EQ-A/V1/kg",
+            "state": "difference_recorded",
+            "required_set_count": 2,
+            "verified_set_count": 2,
+            "reported_total": 31,
+            "calculated_total": 30,
+            "difference": -1,
+            "evidence_refs": [
+              "TR1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "EX-B/EQ-B/V1/lb",
+            "state": "held_missing_admin",
+            "required_set_count": 1,
+            "verified_set_count": 0,
+            "reported_total": 15,
+            "calculated_total": null,
+            "difference": null,
+            "evidence_refs": [
+              "TR2",
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_context_count": 2,
+        "assessed_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Load zero × reps",
+      "expected_behavior": "Explicit zero contributes zero, null held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Mixed unit/revision or duplicate set",
+      "expected_behavior": "Hold, no conversion.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Missing/extra set",
+      "expected_behavior": "Aggregate null.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known set missing admin, partial/blank/unknown",
+      "expected_behavior": "Known denominator retained; partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

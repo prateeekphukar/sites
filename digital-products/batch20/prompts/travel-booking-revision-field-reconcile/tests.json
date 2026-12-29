@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Offset equivalence",
+    "input_change": "B1 +02:00 vs Z",
+    "expected": "Exact same UTC instants",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit not booked",
+    "input_change": "B3 recorded not_booked",
+    "expected": "Known",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing observation",
+    "input_change": "B5 absent",
+    "expected": "Hold, no canceled inference",
+    "model_executed": false
+  },
+  {
+    "scenario": "Stale revision",
+    "input_change": "B1 R1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

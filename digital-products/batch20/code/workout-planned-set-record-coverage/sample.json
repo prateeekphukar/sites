@@ -1,0 +1,60 @@
+{
+  "session": "S1",
+  "revision": "V1",
+  "expected": [
+    {
+      "type": "expected",
+      "id": "E1",
+      "evidence": "E1",
+      "session": "S1",
+      "revision": "V1",
+      "exercise": "EX1",
+      "set": "SET1",
+      "policy": "required"
+    },
+    {
+      "type": "expected",
+      "id": "E2",
+      "evidence": "E2",
+      "session": "S1",
+      "revision": "V1",
+      "exercise": "EX1",
+      "set": "SET2",
+      "policy": "required"
+    },
+    {
+      "type": "expected",
+      "id": "E3",
+      "evidence": "E3",
+      "session": "S1",
+      "revision": "V1",
+      "exercise": "EX1",
+      "set": "SET3",
+      "policy": "optional"
+    }
+  ],
+  "observed": [
+    {
+      "type": "observed",
+      "id": "O1",
+      "evidence": "O1",
+      "session": "S1",
+      "revision": "V1",
+      "exercise": "EX1",
+      "set": "SET1",
+      "state": "performed",
+      "repetitions": 5
+    },
+    {
+      "type": "observed",
+      "id": "O2",
+      "evidence": "O2",
+      "session": "S1",
+      "revision": "V1",
+      "exercise": "EX1",
+      "set": "SET2",
+      "state": "skipped",
+      "repetitions": 0
+    }
+  ]
+}

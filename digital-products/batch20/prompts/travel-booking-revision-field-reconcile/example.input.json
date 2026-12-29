@@ -1,0 +1,125 @@
+{
+  "scope": {
+    "trip": "TRIP-A",
+    "inventory_complete": true,
+    "earliest": "2026-12-26T00:00:00Z",
+    "cutoff": "2026-12-28T00:00:00Z"
+  },
+  "expected": [
+    {
+      "key": "B1",
+      "trip": "TRIP-A",
+      "booking_type": "transport",
+      "revision": "R2",
+      "reference_alias": "REF-A",
+      "status": "confirmed",
+      "service_start": "2026-12-28T10:00:00+02:00",
+      "service_end": "2026-12-28T12:00:00+02:00"
+    },
+    {
+      "key": "B2",
+      "trip": "TRIP-A",
+      "booking_type": "lodging",
+      "revision": "R2",
+      "reference_alias": "REF-B",
+      "status": "confirmed",
+      "service_start": "2026-12-28T14:00:00+02:00",
+      "service_end": "2026-12-30T11:00:00+02:00"
+    },
+    {
+      "key": "B3",
+      "trip": "TRIP-A",
+      "booking_type": "non_time",
+      "revision": "R2",
+      "reference_alias": "REF-C",
+      "status": "not_booked",
+      "service_start": null,
+      "service_end": null
+    },
+    {
+      "key": "B4",
+      "trip": "TRIP-A",
+      "booking_type": "transport",
+      "revision": "R2",
+      "reference_alias": "REF-D",
+      "status": "confirmed",
+      "service_start": "2026-12-30T10:00:00+02:00",
+      "service_end": "2026-12-30T11:00:00+02:00"
+    },
+    {
+      "key": "B5",
+      "trip": "TRIP-A",
+      "booking_type": "non_time",
+      "revision": "R2",
+      "reference_alias": "REF-E",
+      "status": "canceled",
+      "service_start": null,
+      "service_end": null
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "B1",
+      "id": "O1",
+      "ref": "E1",
+      "trip": "TRIP-A",
+      "booking_type": "transport",
+      "revision": "R2",
+      "reference_alias": "REF-A",
+      "status": "confirmed",
+      "service_start": "2026-12-28T08:00:00Z",
+      "service_end": "2026-12-28T10:00:00Z",
+      "observed_at": "2026-12-27T12:00:00Z"
+    },
+    {
+      "type": "observation",
+      "key": "B2",
+      "id": "O2",
+      "ref": "E2",
+      "trip": "TRIP-A",
+      "booking_type": "lodging",
+      "revision": "R2",
+      "reference_alias": "REF-B",
+      "status": "confirmed",
+      "service_start": "2026-12-28T15:00:00+02:00",
+      "service_end": "2026-12-30T11:00:00+02:00",
+      "observed_at": "2026-12-27T12:00:00Z"
+    },
+    {
+      "type": "observation",
+      "key": "B3",
+      "id": "O3",
+      "ref": "E3",
+      "trip": "TRIP-A",
+      "booking_type": "non_time",
+      "revision": "R2",
+      "reference_alias": "REF-C",
+      "status": "not_booked",
+      "service_start": null,
+      "service_end": null,
+      "observed_at": "2026-12-27T12:00:00Z"
+    },
+    {
+      "type": "observation",
+      "key": "B4",
+      "id": "",
+      "ref": "E4",
+      "trip": "TRIP-A",
+      "booking_type": "transport",
+      "revision": "R2",
+      "reference_alias": "REF-D",
+      "status": "confirmed",
+      "service_start": "2026-12-30T10:00:00+02:00",
+      "service_end": "2026-12-30T11:00:00+02:00",
+      "observed_at": "2026-12-27T12:00:00Z"
+    },
+    {
+      "type": "unknown",
+      "key": "",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "plan_date": "2027-01-06",
+      "earliest_observed": "2027-01-05",
+      "expected_items": [
+        {
+          "requirement_id": "R1",
+          "outfit": "OUT-A",
+          "item": "ITEM-A",
+          "revision": "V1",
+          "category": "CAT-A",
+          "required_status": "required",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "outfit": "OUT-A",
+          "item": "ITEM-B",
+          "revision": "V1",
+          "category": "CAT-A",
+          "required_status": "required",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "outfit": "OUT-A",
+          "item": "ITEM-C",
+          "revision": "V1",
+          "category": "CAT-B",
+          "required_status": "required",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": "R4",
+          "outfit": "OUT-A",
+          "item": "ITEM-D",
+          "revision": "V1",
+          "category": "CAT-B",
+          "required_status": "optional",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "item_observations": [
+        {
+          "observation_id": "O1",
+          "outfit": "OUT-A",
+          "item": "ITEM-A",
+          "revision": "V1",
+          "state": "available",
+          "observed_date": "2027-01-06",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "outfit": "OUT-A",
+          "item": "ITEM-B",
+          "revision": "V1",
+          "state": "laundry",
+          "observed_date": "2027-01-06",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "outfit": "OUT-A",
+          "item": "ITEM-C",
+          "revision": "V1",
+          "state": "available",
+          "observed_date": "2027-01-06",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "outfit": "OUT-A",
+          "item": null,
+          "revision": "V1",
+          "state": "unknown",
+          "observed_date": "2027-01-06",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "outfit": null,
+          "item": null,
+          "revision": null,
+          "state": null,
+          "observed_date": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two of three known required items assessed; one available, one laundry; known missing admin held, optional separate.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real person or health/fitness data, training advice, actual bookings/passports/addresses/payment, travel feasibility, body dimensions/photos, clothing styling or shopping advice."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "OUT-A/ITEM-A/V1",
+          "state": "available_recorded",
+          "recorded_availability": "available",
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "OUT-A/ITEM-B/V1",
+          "state": "not_available_recorded",
+          "recorded_availability": "laundry",
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "OUT-A/ITEM-C/V1",
+          "state": "held_missing_admin",
+          "recorded_availability": null,
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_required_count": 3,
+      "assessed_count": 2,
+      "available_count": 1,
+      "optional_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "plan_date": "2027-01-06",
+        "earliest_observed": "2027-01-05",
+        "expected_items": [
+          {
+            "requirement_id": "R1",
+            "outfit": "OUT-A",
+            "item": "ITEM-A",
+            "revision": "V1",
+            "category": "CAT-A",
+            "required_status": "required",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "outfit": "OUT-A",
+            "item": "ITEM-B",
+            "revision": "V1",
+            "category": "CAT-A",
+            "required_status": "required",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "outfit": "OUT-A",
+            "item": "ITEM-C",
+            "revision": "V1",
+            "category": "CAT-B",
+            "required_status": "required",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "outfit": "OUT-A",
+            "item": "ITEM-D",
+            "revision": "V1",
+            "category": "CAT-B",
+            "required_status": "optional",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "item_observations": [
+          {
+            "observation_id": "O1",
+            "outfit": "OUT-A",
+            "item": "ITEM-A",
+            "revision": "V1",
+            "state": "available",
+            "observed_date": "2027-01-06",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "outfit": "OUT-A",
+            "item": "ITEM-B",
+            "revision": "V1",
+            "state": "laundry",
+            "observed_date": "2027-01-06",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "outfit": "OUT-A",
+            "item": "ITEM-C",
+            "revision": "V1",
+            "state": "available",
+            "observed_date": "2027-01-06",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "outfit": "OUT-A",
+            "item": null,
+            "revision": "V1",
+            "state": "unknown",
+            "observed_date": "2027-01-06",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "outfit": null,
+            "item": null,
+            "revision": null,
+            "state": null,
+            "observed_date": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two of three known required items assessed; one available, one laundry; known missing admin held, optional separate.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real person or health/fitness data, training advice, actual bookings/passports/addresses/payment, travel feasibility, body dimensions/photos, clothing styling or shopping advice."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "OUT-A/ITEM-A/V1",
+            "state": "available_recorded",
+            "recorded_availability": "available",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "OUT-A/ITEM-B/V1",
+            "state": "not_available_recorded",
+            "recorded_availability": "laundry",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "OUT-A/ITEM-C/V1",
+            "state": "held_missing_admin",
+            "recorded_availability": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "available_count": 1,
+        "optional_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real person or health/fitness data, training advice, actual bookings/passports/addresses/payment, travel feasibility, body dimensions/photos, clothing styling or shopping advice."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "OUT-A/ITEM-A/V1",
+            "state": "available_recorded",
+            "recorded_availability": "available",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "OUT-A/ITEM-B/V1",
+            "state": "not_available_recorded",
+            "recorded_availability": "laundry",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "OUT-A/ITEM-C/V1",
+            "state": "held_missing_admin",
+            "recorded_availability": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "available_count": 1,
+        "optional_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Laundry/repair/unavailable explicit",
+      "expected_behavior": "Assessed as not available, not unknown.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Unknown state/type or missing observation",
+      "expected_behavior": "Hold, never assume available.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Stale/wrong revision or duplicates",
+      "expected_behavior": "Hold.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known missing admin vs partial/blank/optional",
+      "expected_behavior": "Known held, partial separate, blank ignored; optional separate.",
+      "executed": false
+    }
+  ]
+}

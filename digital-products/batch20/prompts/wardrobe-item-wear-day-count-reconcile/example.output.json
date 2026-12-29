@@ -1,0 +1,72 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "I1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Opening 10 + two distinct days = reported 12",
+      "opening": 10,
+      "reported_closing": 12,
+      "distinct_days": 2,
+      "calculated_closing": 12,
+      "difference": 0
+    },
+    {
+      "key": "I2",
+      "status": "mismatch",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "Opening 5 + two days = 7 vs reported 8",
+      "opening": 5,
+      "reported_closing": 8,
+      "distinct_days": 2,
+      "calculated_closing": 7,
+      "difference": -1
+    },
+    {
+      "key": "I3",
+      "status": "verified",
+      "refs": [],
+      "reason": "Explicit complete empty events; zero recorded days",
+      "opening": 0,
+      "reported_closing": 0,
+      "distinct_days": 0,
+      "calculated_closing": 0,
+      "difference": 0
+    },
+    {
+      "key": "I4",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Missing event admin ID makes total unknown",
+      "opening": 3,
+      "reported_closing": 4,
+      "distinct_days": null,
+      "calculated_closing": null,
+      "difference": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 2,
+    "held_or_exception": 2,
+    "unclassified": 1,
+    "complete_items": 3,
+    "exact_matches": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

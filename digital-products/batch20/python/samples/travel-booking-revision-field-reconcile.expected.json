@@ -1,0 +1,41 @@
+{
+  "all_aligned": false,
+  "bookings": [
+    {
+      "booking_key": "K1",
+      "matched_state": "confirmed",
+      "required": true,
+      "status": "matched",
+      "trip": "TR1"
+    },
+    {
+      "booking_key": "K2",
+      "matched_state": "not_booked",
+      "required": true,
+      "status": "matched",
+      "trip": "TR1"
+    },
+    {
+      "booking_key": "K3",
+      "matched_state": null,
+      "required": true,
+      "status": "hold_invalid",
+      "trip": "TR1"
+    },
+    {
+      "booking_key": "K4",
+      "matched_state": null,
+      "required": false,
+      "status": "optional_not_recorded",
+      "trip": "TR1"
+    }
+  ],
+  "counts": {
+    "hold_invalid": 1,
+    "matched": 2,
+    "optional_not_recorded": 1
+  },
+  "coverage": "0.666667",
+  "matched": 2,
+  "required": 3
+}

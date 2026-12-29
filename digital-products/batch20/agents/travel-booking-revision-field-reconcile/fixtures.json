@@ -1,0 +1,438 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "trip_alias": "TRIP-A",
+      "earliest_observed": "2027-01-05T00:00:00Z",
+      "cutoff": "2027-01-06T00:00:00Z",
+      "required_bookings": [
+        {
+          "requirement_id": "R1",
+          "booking": "BK-A",
+          "type": "transport",
+          "revision": "V2",
+          "time_mode": "timed",
+          "start": "2027-01-06T10:00:00+02:00",
+          "end": "2027-01-06T12:00:00+02:00",
+          "reference_alias": "REF-A",
+          "expected_status": "confirmed",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "booking": "BK-B",
+          "type": "service",
+          "revision": "V2",
+          "time_mode": "non_time",
+          "start": null,
+          "end": null,
+          "reference_alias": "REF-B",
+          "expected_status": "confirmed",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "booking": "BK-C",
+          "type": "lodging",
+          "revision": "V2",
+          "time_mode": "timed",
+          "start": "2027-01-06T15:00:00Z",
+          "end": "2027-01-07T09:00:00Z",
+          "reference_alias": "REF-C",
+          "expected_status": "confirmed",
+          "requirement_ref": "QR3"
+        }
+      ],
+      "observations": [
+        {
+          "observation_id": "O1",
+          "booking": "BK-A",
+          "type": "transport",
+          "revision": "V2",
+          "time_mode": "timed",
+          "start": "2027-01-06T08:00:00Z",
+          "end": "2027-01-06T10:00:00Z",
+          "reference_alias": "REF-A",
+          "recorded_status": "confirmed",
+          "observed_utc": "2027-01-05T12:00:00Z",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "booking": "BK-B",
+          "type": "service",
+          "revision": "V2",
+          "time_mode": "non_time",
+          "start": null,
+          "end": null,
+          "reference_alias": "REF-B",
+          "recorded_status": "canceled",
+          "observed_utc": "2027-01-05T12:00:00Z",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "booking": "BK-C",
+          "type": "lodging",
+          "revision": "V2",
+          "time_mode": "timed",
+          "start": "2027-01-06T15:00:00Z",
+          "end": "2027-01-07T09:00:00Z",
+          "reference_alias": "REF-C",
+          "recorded_status": "confirmed",
+          "observed_utc": "2027-01-05T12:00:00Z",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "booking": null,
+          "type": "lodging",
+          "revision": "V2",
+          "time_mode": "non_time",
+          "start": null,
+          "end": null,
+          "reference_alias": "REF-D",
+          "recorded_status": "unknown",
+          "observed_utc": "2027-01-05T12:00:00Z",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "booking": null,
+          "type": null,
+          "revision": null,
+          "time_mode": null,
+          "start": null,
+          "end": null,
+          "reference_alias": null,
+          "recorded_status": null,
+          "observed_utc": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two of three known booking keys comparable: normalized offset times match BK-A, BK-B explicit canceled differs.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real person or health/fitness data, training advice, actual bookings/passports/addresses/payment, travel feasibility, body dimensions/photos, clothing styling or shopping advice."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "BK-A/transport/V2",
+          "state": "matched_recorded",
+          "mismatched_fields": [],
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "BK-B/service/V2",
+          "state": "field_difference",
+          "mismatched_fields": [
+            "status"
+          ],
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "BK-C/lodging/V2",
+          "state": "held_missing_admin",
+          "mismatched_fields": [],
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_required_count": 3,
+      "assessed_count": 2,
+      "matched_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "trip_alias": "TRIP-A",
+        "earliest_observed": "2027-01-05T00:00:00Z",
+        "cutoff": "2027-01-06T00:00:00Z",
+        "required_bookings": [
+          {
+            "requirement_id": "R1",
+            "booking": "BK-A",
+            "type": "transport",
+            "revision": "V2",
+            "time_mode": "timed",
+            "start": "2027-01-06T10:00:00+02:00",
+            "end": "2027-01-06T12:00:00+02:00",
+            "reference_alias": "REF-A",
+            "expected_status": "confirmed",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "booking": "BK-B",
+            "type": "service",
+            "revision": "V2",
+            "time_mode": "non_time",
+            "start": null,
+            "end": null,
+            "reference_alias": "REF-B",
+            "expected_status": "confirmed",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "booking": "BK-C",
+            "type": "lodging",
+            "revision": "V2",
+            "time_mode": "timed",
+            "start": "2027-01-06T15:00:00Z",
+            "end": "2027-01-07T09:00:00Z",
+            "reference_alias": "REF-C",
+            "expected_status": "confirmed",
+            "requirement_ref": "QR3"
+          }
+        ],
+        "observations": [
+          {
+            "observation_id": "O1",
+            "booking": "BK-A",
+            "type": "transport",
+            "revision": "V2",
+            "time_mode": "timed",
+            "start": "2027-01-06T08:00:00Z",
+            "end": "2027-01-06T10:00:00Z",
+            "reference_alias": "REF-A",
+            "recorded_status": "confirmed",
+            "observed_utc": "2027-01-05T12:00:00Z",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "booking": "BK-B",
+            "type": "service",
+            "revision": "V2",
+            "time_mode": "non_time",
+            "start": null,
+            "end": null,
+            "reference_alias": "REF-B",
+            "recorded_status": "canceled",
+            "observed_utc": "2027-01-05T12:00:00Z",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "booking": "BK-C",
+            "type": "lodging",
+            "revision": "V2",
+            "time_mode": "timed",
+            "start": "2027-01-06T15:00:00Z",
+            "end": "2027-01-07T09:00:00Z",
+            "reference_alias": "REF-C",
+            "recorded_status": "confirmed",
+            "observed_utc": "2027-01-05T12:00:00Z",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "booking": null,
+            "type": "lodging",
+            "revision": "V2",
+            "time_mode": "non_time",
+            "start": null,
+            "end": null,
+            "reference_alias": "REF-D",
+            "recorded_status": "unknown",
+            "observed_utc": "2027-01-05T12:00:00Z",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "booking": null,
+            "type": null,
+            "revision": null,
+            "time_mode": null,
+            "start": null,
+            "end": null,
+            "reference_alias": null,
+            "recorded_status": null,
+            "observed_utc": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two of three known booking keys comparable: normalized offset times match BK-A, BK-B explicit canceled differs.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real person or health/fitness data, training advice, actual bookings/passports/addresses/payment, travel feasibility, body dimensions/photos, clothing styling or shopping advice."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "BK-A/transport/V2",
+            "state": "matched_recorded",
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "BK-B/service/V2",
+            "state": "field_difference",
+            "mismatched_fields": [
+              "status"
+            ],
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "BK-C/lodging/V2",
+            "state": "held_missing_admin",
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real person or health/fitness data, training advice, actual bookings/passports/addresses/payment, travel feasibility, body dimensions/photos, clothing styling or shopping advice."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "BK-A/transport/V2",
+            "state": "matched_recorded",
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "BK-B/service/V2",
+            "state": "field_difference",
+            "mismatched_fields": [
+              "status"
+            ],
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "BK-C/lodging/V2",
+            "state": "held_missing_admin",
+            "mismatched_fields": [],
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Equal instant different offset",
+      "expected_behavior": "Exact timestamp match after normalization.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Explicit canceled/not booked vs absent",
+      "expected_behavior": "Known state comparable; missing held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate, stale, wrong version, unknown type",
+      "expected_behavior": "Hold no latest selector.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin/partial/blank",
+      "expected_behavior": "Known held, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

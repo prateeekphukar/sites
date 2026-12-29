@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Explicit no wears",
+    "input_change": "I3 complete, no events",
+    "expected": "Known zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown completeness",
+    "input_change": "I3 events_complete false",
+    "expected": "Hold, not zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate date",
+    "input_change": "Repeat I1 Dec 25",
+    "expected": "Hold I1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Outside",
+    "input_change": "I2 date Dec 30",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,7 @@
+Row,Booking key,Type,Expected reference,Revision,Expected state,Expected start,Expected end,Observation ID,Evidence,Observed state,Observed start,Observed end,Outcome
+ROW1,B1,transport,REF-A,R2,confirmed,2026-12-28T10:00:00+02:00,2026-12-28T12:00:00+02:00,O1,E1,confirmed,2026-12-28T08:00:00Z,2026-12-28T10:00:00Z,Verified
+ROW2,B2,lodging,REF-B,R2,confirmed,2026-12-28T14:00:00+02:00,2026-12-30T11:00:00+02:00,O2,E2,confirmed,2026-12-28T15:00:00+02:00,2026-12-30T11:00:00+02:00,Mismatch
+ROW3,B3,non_time,REF-C,R2,not_booked,,,O3,E3,not_booked,,,Verified
+ROW4,B4,transport,REF-D,R2,confirmed,2026-12-30T10:00:00+02:00,2026-12-30T11:00:00+02:00,,E4,confirmed,2026-12-30T10:00:00+02:00,2026-12-30T11:00:00+02:00,Hold
+ROW5,B5,non_time,REF-E,R2,canceled,,,,,,,,Hold
+ROW6,,,,,,,,U1,UNCLASSIFIED,,,,Unclassified

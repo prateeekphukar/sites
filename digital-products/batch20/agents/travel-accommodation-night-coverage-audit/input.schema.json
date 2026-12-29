@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Travel Accommodation Night Coverage Audit Input",
+  "type": "object",
+  "properties": {
+    "allow_zero_night": {
+      "type": "boolean"
+    },
+    "windows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "window_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "trip": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "group": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "start": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "end": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "scope_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "window_id",
+          "trip",
+          "group",
+          "start",
+          "end",
+          "scope_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "lodging_observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "booking_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "trip": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "group": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "start": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "end": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "booking_id",
+          "trip",
+          "group",
+          "start",
+          "end",
+          "status",
+          "evidence_ref",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "allow_zero_night",
+    "windows",
+    "lodging_observations"
+  ],
+  "additionalProperties": false
+}

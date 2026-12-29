@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Zero load",
+    "input_change": "K1 S2 load=0",
+    "expected": "Valid zero contribution",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing load",
+    "input_change": "K1 S2 load null",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Mixed unit",
+    "input_change": "K2 S2 lb",
+    "expected": "Hold context",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate set",
+    "input_change": "Repeat K1 S1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

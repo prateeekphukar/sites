@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Adjacency",
+    "input_change": "W1 first end equals second start",
+    "expected": "No overlap",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate reference",
+    "input_change": "Repeat REF1",
+    "expected": "Hold W1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Nonconfirmed",
+    "input_change": "W1 O2 canceled",
+    "expected": "No confirmed coverage for that interval",
+    "model_executed": false
+  },
+  {
+    "scenario": "Outside",
+    "input_change": "W2 end Jan 3",
+    "expected": "Hold W2",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "aligned": 1,
+    "hold_incomplete_or_overlap": 2,
+    "zero_window": 1
+  },
+  "trips": [
+    {
+      "confirmed_union_nights": 5,
+      "expected_nights": 6,
+      "gaps": [
+        {
+          "end_date": "2027-02-06",
+          "nights": 1,
+          "start_date": "2027-02-05"
+        }
+      ],
+      "group_alias": "G1",
+      "lodgings": [
+        {
+          "lodging_key": "L1",
+          "status": "recorded_confirmed"
+        },
+        {
+          "lodging_key": "L2",
+          "status": "recorded_confirmed"
+        },
+        {
+          "lodging_key": "L3",
+          "status": "recorded_confirmed"
+        }
+      ],
+      "overlaps": [
+        {
+          "active_bookings": 2,
+          "end_date": "2027-02-04",
+          "nights": 1,
+          "start_date": "2027-02-03"
+        }
+      ],
+      "status": "hold_incomplete_or_overlap",
+      "trip": "TR1"
+    },
+    {
+      "confirmed_union_nights": 0,
+      "expected_nights": 0,
+      "gaps": [],
+      "group_alias": "G2",
+      "lodgings": [],
+      "overlaps": [],
+      "status": "zero_window",
+      "trip": "TR2"
+    },
+    {
+      "confirmed_union_nights": 0,
+      "expected_nights": 2,
+      "gaps": [
+        {
+          "end_date": "2027-02-03",
+          "nights": 2,
+          "start_date": "2027-02-01"
+        }
+      ],
+      "group_alias": "G3",
+      "lodgings": [
+        {
+          "lodging_key": "L1",
+          "status": "hold_not_confirmed"
+        }
+      ],
+      "overlaps": [],
+      "status": "hold_incomplete_or_overlap",
+      "trip": "TR3"
+    },
+    {
+      "confirmed_union_nights": 2,
+      "expected_nights": 2,
+      "gaps": [],
+      "group_alias": "G4",
+      "lodgings": [
+        {
+          "lodging_key": "L1",
+          "status": "recorded_confirmed"
+        },
+        {
+          "lodging_key": "L2",
+          "status": "recorded_confirmed"
+        }
+      ],
+      "overlaps": [],
+      "status": "aligned",
+      "trip": "TR4"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "scope": {
+    "session": "SESSION-A",
+    "revision": "V2",
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "S1",
+      "session": "SESSION-A",
+      "revision": "V2",
+      "exercise": "EX-A",
+      "required": true
+    },
+    {
+      "key": "S2",
+      "session": "SESSION-A",
+      "revision": "V2",
+      "exercise": "EX-A",
+      "required": true
+    },
+    {
+      "key": "S3",
+      "session": "SESSION-A",
+      "revision": "V2",
+      "exercise": "EX-A",
+      "required": true
+    },
+    {
+      "key": "S4",
+      "session": "SESSION-A",
+      "revision": "V2",
+      "exercise": "EX-A",
+      "required": true
+    },
+    {
+      "key": "S5",
+      "session": "SESSION-A",
+      "revision": "V2",
+      "exercise": "EX-B",
+      "required": false
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "S1",
+      "id": "O1",
+      "ref": "E1",
+      "session": "SESSION-A",
+      "revision": "V2",
+      "exercise": "EX-A",
+      "state": "performed",
+      "reps": 8
+    },
+    {
+      "type": "observation",
+      "key": "S2",
+      "id": "O2",
+      "ref": "E2",
+      "session": "SESSION-A",
+      "revision": "V2",
+      "exercise": "EX-A",
+      "state": "skipped",
+      "reps": 0
+    },
+    {
+      "type": "observation",
+      "key": "S3",
+      "id": "",
+      "ref": "E3",
+      "session": "SESSION-A",
+      "revision": "V2",
+      "exercise": "EX-A",
+      "state": "performed",
+      "reps": 5
+    },
+    {
+      "type": "observation",
+      "key": "S5",
+      "id": "O5",
+      "ref": "E5",
+      "session": "SESSION-A",
+      "revision": "V2",
+      "exercise": "EX-B",
+      "state": "performed",
+      "reps": 3
+    },
+    {
+      "type": "unknown",
+      "key": "",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}
