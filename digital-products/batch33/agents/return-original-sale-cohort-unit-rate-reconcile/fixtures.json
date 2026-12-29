@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/alternate calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "window_start": 0,
+      "window_end": 10,
+      "cutoff": 30,
+      "orders": [
+        {
+          "alias": "A",
+          "sale_day": 5,
+          "sold_quantity": 5,
+          "return_day": 25,
+          "return_quantity": 2
+        },
+        {
+          "alias": "B",
+          "sale_day": 12,
+          "sold_quantity": 7,
+          "return_day": 45,
+          "return_quantity": 3
+        },
+        {
+          "alias": "C",
+          "sale_day": 8,
+          "sold_quantity": 3,
+          "return_day": 40,
+          "return_quantity": 1
+        }
+      ],
+      "recorded_claim": {
+        "sold": 8,
+        "returned": 5,
+        "rate_bps": 6250
+      }
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Original cohort sold8, linked returned2, rate2500 bps. Outside B3 remains outside even after cutoff, cohort C1 after cutoff. Recorded claim8/5/6250 does not match.",
+      "limitations": [
+        "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "claim_mismatch",
+          "source_key": "scope",
+          "evidence": "Supplied original cohort count and rate differ from recorded claim.",
+          "needed_clarification": "Review the hypothetical recorded totals."
+        }
+      ],
+      "cohort_sold_units": 8,
+      "cohort_returned_units": 2,
+      "cohort_rate_bps": 2500,
+      "outside_cohort_return_units": 3,
+      "after_cutoff_cohort_return_units": 1,
+      "cohort_order_count": 2,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "alternate_positive",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "window_start": 0,
+        "window_end": 10,
+        "cutoff": 40,
+        "orders": [
+          {
+            "alias": "A",
+            "sale_day": 5,
+            "sold_quantity": 5,
+            "return_day": 25,
+            "return_quantity": 2
+          },
+          {
+            "alias": "B",
+            "sale_day": 12,
+            "sold_quantity": 7,
+            "return_day": 20,
+            "return_quantity": 3
+          },
+          {
+            "alias": "C",
+            "sale_day": 8,
+            "sold_quantity": 3,
+            "return_day": 40,
+            "return_quantity": 1
+          }
+        ],
+        "recorded_claim": {
+          "sold": 8,
+          "returned": 3,
+          "rate_bps": 3750
+        }
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate fictional arithmetic matches explicit supplied claims or changed cutoff.",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "cohort_sold_units": 8,
+        "cohort_returned_units": 3,
+        "cohort_rate_bps": 3750,
+        "outside_cohort_return_units": 3,
+        "after_cutoff_cohort_return_units": 0,
+        "cohort_order_count": 2,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "window_start": 0,
+        "window_end": 10,
+        "cutoff": 30,
+        "orders": [
+          {
+            "alias": "A",
+            "sale_day": 5,
+            "sold_quantity": 5,
+            "return_day": 25,
+            "return_quantity": 2
+          },
+          {
+            "alias": "B",
+            "sale_day": 12,
+            "sold_quantity": 7,
+            "return_day": 20,
+            "return_quantity": 3
+          },
+          {
+            "alias": "C",
+            "sale_day": 8,
+            "sold_quantity": 3,
+            "return_day": 40,
+            "return_quantity": 1
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "window_start": 0,
+        "window_end": 10,
+        "cutoff": 30,
+        "orders": []
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Cohort A+C sold8, A ret2 by30 =>2500bps; B outside3, C after cutoff1. Cutoff40 gives3/8=3750bps.",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "cohort_sold_units": 8,
+        "cohort_returned_units": 2,
+        "cohort_rate_bps": 2500,
+        "outside_cohort_return_units": 3,
+        "after_cutoff_cohort_return_units": 1,
+        "cohort_order_count": 2
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "ready",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "cohort_sold_units": 8,
+        "cohort_returned_units": 2,
+        "cohort_rate_bps": 2500,
+        "outside_cohort_return_units": 3,
+        "after_cutoff_cohort_return_units": 1,
+        "cohort_order_count": 2
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "A sale5 qty5 ret25 qty2; B sale12 ret20 qty3; C sale8 qty3 ret40 qty1; window0–10 cutoff30",
+      "expected_behavior": "Denom8 num2 2500bps; outside3 after cutoff1.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Cutoff40",
+      "expected_behavior": "C now included numerator3, 3750bps; outside3 unchanged.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "No cohort sold units",
+      "expected_behavior": "Denom0, rate null.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Return before sale or qty>sold/duplicate alias",
+      "expected_behavior": "Blocked, no guessed eligibility.",
+      "executed": false
+    }
+  ]
+}

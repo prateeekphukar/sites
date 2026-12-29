@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/alternate calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "unit_alias": "UNIT-X",
+      "refund": 1000,
+      "freight": 200,
+      "processing": 100,
+      "received_cash_credit": 50,
+      "noncash_recovery": 400,
+      "claimed_cash_impact": 850,
+      "claimed_adjusted_impact": 850
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Cash1250, adjusted850; claiming cash850 gives +400 mismatch despite adjusted correct.",
+      "limitations": [
+        "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "Cash1250, adjusted850; claiming cash850 gives +400 mismatch despite adjusted correct.",
+          "needed_clarification": "Review supplied fictional claim data; no actual refund/payment action."
+        }
+      ],
+      "cash_impact": 1250,
+      "adjusted_impact": 850,
+      "cash_claim_delta": 400,
+      "adjusted_claim_delta": 0,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "alternate_positive",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "unit_alias": "UNIT-X",
+        "refund": 1000,
+        "freight": 200,
+        "processing": 100,
+        "received_cash_credit": 50,
+        "noncash_recovery": 400,
+        "claimed_cash_impact": 1250,
+        "claimed_adjusted_impact": 850
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate fictional arithmetic matches explicit supplied claims or changed cutoff.",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "cash_impact": 1250,
+        "adjusted_impact": 850,
+        "cash_claim_delta": 0,
+        "adjusted_claim_delta": 0,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "unit_alias": "UNIT-X",
+        "refund": 1000,
+        "freight": 200,
+        "processing": 100,
+        "received_cash_credit": 50,
+        "noncash_recovery": 400,
+        "claimed_cash_impact": 850,
+        "claimed_adjusted_impact": 850,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "unit_alias": "UNIT-X",
+        "refund": -1,
+        "freight": 200,
+        "processing": 100,
+        "received_cash_credit": 50,
+        "noncash_recovery": 400,
+        "claimed_cash_impact": 850,
+        "claimed_adjusted_impact": 850
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Cash1250, adjusted850; claiming cash850 gives +400 mismatch despite adjusted correct.",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Cash1250, adjusted850; claiming cash850 gives +400 mismatch despite adjusted correct.",
+            "needed_clarification": "Review supplied fictional claim data; no actual refund/payment action."
+          }
+        ],
+        "cash_impact": 1250,
+        "adjusted_impact": 850,
+        "cash_claim_delta": 400,
+        "adjusted_claim_delta": 0,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Cash1250, adjusted850; claiming cash850 gives +400 mismatch despite adjusted correct.",
+            "needed_clarification": "Review supplied fictional claim data; no actual refund/payment action."
+          }
+        ],
+        "cash_impact": 1250,
+        "adjusted_impact": 850,
+        "cash_claim_delta": 400,
+        "adjusted_claim_delta": 0,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "1000+200+100−50, noncash400",
+      "expected_behavior": "Cash1250, adjusted850; cash claim850 wrong.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claims1250 and850",
+      "expected_behavior": "Both exact.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Credit exceeds cash costs",
+      "expected_behavior": "Signed cash negative valid; don't clamp.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Blank/negative component or missing unit",
+      "expected_behavior": "Blocked, no inferred amount.",
+      "executed": false
+    }
+  ]
+}

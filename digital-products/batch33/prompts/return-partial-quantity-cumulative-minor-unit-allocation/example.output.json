@@ -1,0 +1,59 @@
+{
+  "scope": "Supplied fictional minor-unit/count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Cumulative first floor33, cumulative3 floor100, second residual67.",
+      "first_allocated": 33,
+      "second_allocated": 67,
+      "cumulative_allocated": 100,
+      "remaining_quantity": 0,
+      "claim_matches": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Standalone second floor66 misses residual; expected67.",
+      "first_allocated": 33,
+      "second_allocated": 67,
+      "cumulative_allocated": 100,
+      "remaining_quantity": 0,
+      "claim_matches": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Explicit zero first event, remaining one-unit event cumulative33.",
+      "first_allocated": 0,
+      "second_allocated": 33,
+      "cumulative_allocated": 33,
+      "remaining_quantity": 2,
+      "claim_matches": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held": 1,
+    "unclassified": 1,
+    "valid_groups": 3,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Metadata arithmetic only, no actual refund/payment, transaction validation, tax/accounting or eligibility decision."
+  ],
+  "external_action_taken": false
+}

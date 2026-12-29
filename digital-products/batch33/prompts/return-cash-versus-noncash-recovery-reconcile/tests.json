@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old recovery conflation counterexample",
+    "input_change": "1000+200+100−50 cash1250; noncash400 adjusted850, claim cash850",
+    "expected": "Hold cash mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact two measures",
+    "input_change": "G1",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Negative cash",
+    "input_change": "G3 credit50, zero costs",
+    "expected": "Cash−50 adjusted−450",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing noncash",
+    "input_change": "Clear noncash field",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Negative component",
+    "input_change": "refund−1",
+    "expected": "Invalid hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Unclassified held; linked expected key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known required key",
+    "expected": "Hold, no denominator drop",
+    "model_executed": false
+  }
+]

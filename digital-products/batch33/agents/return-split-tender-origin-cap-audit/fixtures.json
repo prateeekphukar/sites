@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/alternate calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "tenders": [
+        {
+          "alias": "T-A",
+          "capture": 60,
+          "prior_settled": 50,
+          "later_recorded": 20
+        },
+        {
+          "alias": "T-B",
+          "capture": 40,
+          "prior_settled": 0,
+          "later_recorded": 10
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Origins remaining10/40; later20/10 excess10 on first; pooled remaining50 vs30 passes diagnostic only. Later10/20 per-origin pass.",
+      "limitations": [
+        "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "Origins remaining10/40; later20/10 excess10 on first; pooled remaining50 vs30 passes diagnostic only. Later10/20 per-origin pass.",
+          "needed_clarification": "Review supplied fictional claim data; no actual refund/payment action."
+        }
+      ],
+      "tenders": [
+        {
+          "alias": "T-A",
+          "remaining": 10,
+          "later_recorded": 20,
+          "excess": 10
+        },
+        {
+          "alias": "T-B",
+          "remaining": 40,
+          "later_recorded": 10,
+          "excess": 0
+        }
+      ],
+      "pooled_remaining": 50,
+      "pooled_later": 30,
+      "pooled_headroom": 20,
+      "per_tender_gate": false,
+      "pooled_gate": true
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "alternate_positive",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "tenders": [
+          {
+            "alias": "T-A",
+            "capture": 60,
+            "prior_settled": 50,
+            "later_recorded": 10
+          },
+          {
+            "alias": "T-B",
+            "capture": 40,
+            "prior_settled": 0,
+            "later_recorded": 20
+          }
+        ]
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate fictional arithmetic matches explicit supplied claims or changed cutoff.",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "tenders": [
+          {
+            "alias": "T-A",
+            "remaining": 10,
+            "later_recorded": 10,
+            "excess": 0
+          },
+          {
+            "alias": "T-B",
+            "remaining": 40,
+            "later_recorded": 20,
+            "excess": 0
+          }
+        ],
+        "pooled_remaining": 50,
+        "pooled_later": 30,
+        "pooled_headroom": 20,
+        "per_tender_gate": true,
+        "pooled_gate": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "tenders": [
+          {
+            "alias": "T-A",
+            "capture": 60,
+            "prior_settled": 50,
+            "later_recorded": 20
+          },
+          {
+            "alias": "T-B",
+            "capture": 40,
+            "prior_settled": 0,
+            "later_recorded": 10
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "tenders": []
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Origins remaining10/40; later20/10 excess10 on first; pooled remaining50 vs30 passes diagnostic only. Later10/20 per-origin pass.",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Origins remaining10/40; later20/10 excess10 on first; pooled remaining50 vs30 passes diagnostic only. Later10/20 per-origin pass.",
+            "needed_clarification": "Review supplied fictional claim data; no actual refund/payment action."
+          }
+        ],
+        "tenders": [
+          {
+            "alias": "T-A",
+            "remaining": 10,
+            "later_recorded": 20,
+            "excess": 10
+          },
+          {
+            "alias": "T-B",
+            "remaining": 40,
+            "later_recorded": 10,
+            "excess": 0
+          }
+        ],
+        "pooled_remaining": 50,
+        "pooled_later": 30,
+        "pooled_headroom": 20,
+        "per_tender_gate": false,
+        "pooled_gate": true
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Origins remaining10/40; later20/10 excess10 on first; pooled remaining50 vs30 passes diagnostic only. Later10/20 per-origin pass.",
+            "needed_clarification": "Review supplied fictional claim data; no actual refund/payment action."
+          }
+        ],
+        "tenders": [
+          {
+            "alias": "T-A",
+            "remaining": 10,
+            "later_recorded": 20,
+            "excess": 10
+          },
+          {
+            "alias": "T-B",
+            "remaining": 40,
+            "later_recorded": 10,
+            "excess": 0
+          }
+        ],
+        "pooled_remaining": 50,
+        "pooled_later": 30,
+        "pooled_headroom": 20,
+        "per_tender_gate": false,
+        "pooled_gate": true
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Capture60/40, prior50/0, later20/10",
+      "expected_behavior": "Remaining10/40, excess10/0, pooled later30≤50 but per tender holds.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Later10/20",
+      "expected_behavior": "Both exact within per-origin caps.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Prior>capture or negative",
+      "expected_behavior": "Blocked, no clipping.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Duplicate or missing tender alias/amount",
+      "expected_behavior": "Invalid, no inferred credit.",
+      "executed": false
+    }
+  ]
+}

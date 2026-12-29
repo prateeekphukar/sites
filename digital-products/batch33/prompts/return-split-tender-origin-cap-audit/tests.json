@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old pooled cap counterexample",
+    "input_change": "Capture60+40 prior50/0 later20/10",
+    "expected": "Pooled remaining50≥30 but T1 exceeds10, hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Origin compliant",
+    "input_change": "Later10/20",
+    "expected": "Both within cap",
+    "model_executed": false
+  },
+  {
+    "scenario": "Prior exceeds capture",
+    "input_change": "T1 prior61",
+    "expected": "Hold invalid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Distinct aliases",
+    "input_change": "Both T1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "G3",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Unclassified held; linked expected key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known required key",
+    "expected": "Hold, no denominator drop",
+    "model_executed": false
+  }
+]

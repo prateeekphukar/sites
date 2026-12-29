@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Return Linked Ledger Compensation Reference Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "settled": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "amount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "claimed_net": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "alias",
+          "scope_alias",
+          "unit_alias",
+          "sequence",
+          "amount",
+          "claimed_net"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "compensation": {
+      "type": "object",
+      "properties": {
+        "alias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "linked_original": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_alias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit_alias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "alias",
+        "linked_original",
+        "scope_alias",
+        "unit_alias",
+        "sequence",
+        "amount"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "scope_alias",
+    "unit_alias",
+    "settled",
+    "compensation"
+  ],
+  "additionalProperties": false
+}

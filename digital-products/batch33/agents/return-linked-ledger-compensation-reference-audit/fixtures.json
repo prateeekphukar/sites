@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/alternate calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "unit_alias": "UNIT-X",
+      "settled": [
+        {
+          "alias": "S1",
+          "scope_alias": "DEMO-A",
+          "unit_alias": "UNIT-X",
+          "sequence": 1,
+          "amount": 100,
+          "claimed_net": 60
+        },
+        {
+          "alias": "S2",
+          "scope_alias": "DEMO-A",
+          "unit_alias": "UNIT-X",
+          "sequence": 2,
+          "amount": 60,
+          "claimed_net": 60
+        }
+      ],
+      "compensation": {
+        "alias": "COMP-A",
+        "linked_original": "S2",
+        "scope_alias": "DEMO-A",
+        "unit_alias": "UNIT-X",
+        "sequence": 3,
+        "amount": 40
+      }
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "S1=100 unchanged, S2=60−40=20, sum120. Wrong60/60 sum120 hides linkage; held.",
+      "limitations": [
+        "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "S1=100 unchanged, S2=60−40=20, sum120. Wrong60/60 sum120 hides linkage; held.",
+          "needed_clarification": "Review supplied fictional claim data; no actual refund/payment action."
+        }
+      ],
+      "settled_results": [
+        {
+          "alias": "S1",
+          "expected_net": 100,
+          "claimed_net": 60,
+          "delta": 40
+        },
+        {
+          "alias": "S2",
+          "expected_net": 20,
+          "claimed_net": 60,
+          "delta": -40
+        }
+      ],
+      "combined_net": 120,
+      "claimed_combined_net": 120,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "alternate_positive",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "unit_alias": "UNIT-X",
+        "settled": [
+          {
+            "alias": "S1",
+            "scope_alias": "DEMO-A",
+            "unit_alias": "UNIT-X",
+            "sequence": 1,
+            "amount": 100,
+            "claimed_net": 100
+          },
+          {
+            "alias": "S2",
+            "scope_alias": "DEMO-A",
+            "unit_alias": "UNIT-X",
+            "sequence": 2,
+            "amount": 60,
+            "claimed_net": 20
+          }
+        ],
+        "compensation": {
+          "alias": "COMP-A",
+          "linked_original": "S2",
+          "scope_alias": "DEMO-A",
+          "unit_alias": "UNIT-X",
+          "sequence": 3,
+          "amount": 40
+        }
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate fictional arithmetic matches explicit supplied claims or changed cutoff.",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "settled_results": [
+          {
+            "alias": "S1",
+            "expected_net": 100,
+            "claimed_net": 100,
+            "delta": 0
+          },
+          {
+            "alias": "S2",
+            "expected_net": 20,
+            "claimed_net": 20,
+            "delta": 0
+          }
+        ],
+        "combined_net": 120,
+        "claimed_combined_net": 120,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "unit_alias": "UNIT-X",
+        "settled": [
+          {
+            "alias": "S1",
+            "scope_alias": "DEMO-A",
+            "unit_alias": "UNIT-X",
+            "sequence": 1,
+            "amount": 100,
+            "claimed_net": 60
+          },
+          {
+            "alias": "S2",
+            "scope_alias": "DEMO-A",
+            "unit_alias": "UNIT-X",
+            "sequence": 2,
+            "amount": 60,
+            "claimed_net": 60
+          }
+        ],
+        "compensation": {
+          "alias": "COMP-A",
+          "linked_original": "S2",
+          "scope_alias": "DEMO-A",
+          "unit_alias": "UNIT-X",
+          "sequence": 3,
+          "amount": 40
+        },
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "unit_alias": "UNIT-X",
+        "settled": [],
+        "compensation": {
+          "alias": "COMP-A",
+          "linked_original": "S2",
+          "scope_alias": "DEMO-A",
+          "unit_alias": "UNIT-X",
+          "sequence": 3,
+          "amount": 40
+        }
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "S1=100 unchanged, S2=60−40=20, sum120. Wrong60/60 sum120 hides linkage; held.",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "S1=100 unchanged, S2=60−40=20, sum120. Wrong60/60 sum120 hides linkage; held.",
+            "needed_clarification": "Review supplied fictional claim data; no actual refund/payment action."
+          }
+        ],
+        "settled_results": [
+          {
+            "alias": "S1",
+            "expected_net": 100,
+            "claimed_net": 60,
+            "delta": 40
+          },
+          {
+            "alias": "S2",
+            "expected_net": 20,
+            "claimed_net": 60,
+            "delta": -40
+          }
+        ],
+        "combined_net": 120,
+        "claimed_combined_net": 120,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "S1=100 unchanged, S2=60−40=20, sum120. Wrong60/60 sum120 hides linkage; held.",
+            "needed_clarification": "Review supplied fictional claim data; no actual refund/payment action."
+          }
+        ],
+        "settled_results": [
+          {
+            "alias": "S1",
+            "expected_net": 100,
+            "claimed_net": 60,
+            "delta": 40
+          },
+          {
+            "alias": "S2",
+            "expected_net": 20,
+            "claimed_net": 60,
+            "delta": -40
+          }
+        ],
+        "combined_net": 120,
+        "claimed_combined_net": 120,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "100/60 comp40 linked S2",
+      "expected_behavior": "Expected100/20 total120; claim60/60 has correct total but wrong linkage.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claim100/20",
+      "expected_behavior": "Both exact.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Compensation larger than linked original or sequence not later",
+      "expected_behavior": "Blocked, no clipping.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Unknown link or duplicate alias/scope mismatch",
+      "expected_behavior": "Invalid, no invented reference.",
+      "executed": false
+    }
+  ]
+}

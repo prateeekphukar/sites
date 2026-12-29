@@ -1,0 +1,64 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "fictional minor units"
+  },
+  "expected": [
+    {
+      "key": "G1"
+    },
+    {
+      "key": "G2"
+    },
+    {
+      "key": "G3"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "id": "O1",
+      "ref": "E1",
+      "refund": 1000,
+      "freight": 200,
+      "processing": 100,
+      "cash_credit": 50,
+      "noncash_recovery": 400,
+      "claim_cash": 1250,
+      "claim_adjusted": 850
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "id": "O2",
+      "ref": "E2",
+      "refund": 1000,
+      "freight": 200,
+      "processing": 100,
+      "cash_credit": 50,
+      "noncash_recovery": 400,
+      "claim_cash": 850,
+      "claim_adjusted": 850
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "id": "O3",
+      "ref": "E3",
+      "refund": 0,
+      "freight": 0,
+      "processing": 0,
+      "cash_credit": 50,
+      "noncash_recovery": 400,
+      "claim_cash": -50,
+      "claim_adjusted": -450
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

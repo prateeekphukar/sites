@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Return Cash Versus Noncash Recovery Reconcile Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "refund": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "freight": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "processing": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "received_cash_credit": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "noncash_recovery": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_cash_impact": {
+      "type": "integer",
+      "minimum": -1000000,
+      "maximum": 3000000
+    },
+    "claimed_adjusted_impact": {
+      "type": "integer",
+      "minimum": -2000000,
+      "maximum": 3000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "unit_alias",
+    "refund",
+    "freight",
+    "processing",
+    "received_cash_credit",
+    "noncash_recovery",
+    "claimed_cash_impact",
+    "claimed_adjusted_impact"
+  ],
+  "additionalProperties": false
+}

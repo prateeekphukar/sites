@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old return-date window counterexample",
+    "input_change": "G1 A sold day5 return25 qty2, C sold day8 return40 qty1, B sold day12 return20 qty3",
+    "expected": "Denom8, num2, rate2500bps, exclude3 outside,1 after",
+    "model_executed": false
+  },
+  {
+    "scenario": "Later cutoff",
+    "input_change": "G2 cutoff45 with independently recorded stale 2/8, 2500bps",
+    "expected": "Numerator3, 3750bps, stale claim held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Empty original cohort",
+    "input_change": "G3 no original sale in window",
+    "expected": "Denom0 rate null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Return qty greater sold",
+    "input_change": "A return6 sold5",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing order ID",
+    "input_change": "Clear B ID",
+    "expected": "Hold group totals",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Unclassified held; linked expected key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known required key",
+    "expected": "Hold, no denominator drop",
+    "model_executed": false
+  }
+]

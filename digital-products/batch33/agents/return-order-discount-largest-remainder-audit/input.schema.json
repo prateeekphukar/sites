@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Return Order Discount Largest Remainder Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "discount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3000000
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gross": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "claimed_discount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          }
+        },
+        "required": [
+          "alias",
+          "gross",
+          "priority",
+          "claimed_discount"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 3
+    }
+  },
+  "required": [
+    "scope_alias",
+    "discount",
+    "lines"
+  ],
+  "additionalProperties": false
+}

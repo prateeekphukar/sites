@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/alternate calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "discount": 2,
+      "lines": [
+        {
+          "alias": "A",
+          "gross": 100,
+          "priority": 1,
+          "claimed_discount": 0
+        },
+        {
+          "alias": "B",
+          "gross": 100,
+          "priority": 2,
+          "claimed_discount": 1
+        },
+        {
+          "alias": "C",
+          "gross": 100,
+          "priority": 3,
+          "claimed_discount": 1
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "100 each D2 => base0 all, remainder200 all; expected1,1,0, claimed0,1,1 wrong. 100/200/300 D7 gives1,2,4.",
+      "limitations": [
+        "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "100 each D2 => base0 all, remainder200 all; expected1,1,0, claimed0,1,1 wrong. 100/200/300 D7 gives1,2,4.",
+          "needed_clarification": "Review supplied fictional claim data; no actual refund/payment action."
+        }
+      ],
+      "gross_total": 300,
+      "allocated_discount_total": 2,
+      "net_total": 298,
+      "remaining_after_floors": 2,
+      "lines": [
+        {
+          "alias": "A",
+          "base_floor": 0,
+          "remainder": 200,
+          "expected_discount": 1,
+          "net": 99,
+          "claim_delta": 1
+        },
+        {
+          "alias": "B",
+          "base_floor": 0,
+          "remainder": 200,
+          "expected_discount": 1,
+          "net": 99,
+          "claim_delta": 0
+        },
+        {
+          "alias": "C",
+          "base_floor": 0,
+          "remainder": 200,
+          "expected_discount": 0,
+          "net": 100,
+          "claim_delta": -1
+        }
+      ],
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "alternate_positive",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "discount": 7,
+        "lines": [
+          {
+            "alias": "A",
+            "gross": 100,
+            "priority": 1,
+            "claimed_discount": 1
+          },
+          {
+            "alias": "B",
+            "gross": 200,
+            "priority": 2,
+            "claimed_discount": 2
+          },
+          {
+            "alias": "C",
+            "gross": 300,
+            "priority": 3,
+            "claimed_discount": 4
+          }
+        ]
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate fictional arithmetic matches explicit supplied claims or changed cutoff.",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "gross_total": 600,
+        "allocated_discount_total": 7,
+        "net_total": 593,
+        "remaining_after_floors": 1,
+        "lines": [
+          {
+            "alias": "A",
+            "base_floor": 1,
+            "remainder": 100,
+            "expected_discount": 1,
+            "net": 99,
+            "claim_delta": 0
+          },
+          {
+            "alias": "B",
+            "base_floor": 2,
+            "remainder": 200,
+            "expected_discount": 2,
+            "net": 198,
+            "claim_delta": 0
+          },
+          {
+            "alias": "C",
+            "base_floor": 3,
+            "remainder": 300,
+            "expected_discount": 4,
+            "net": 296,
+            "claim_delta": 0
+          }
+        ],
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "discount": 2,
+        "lines": [
+          {
+            "alias": "A",
+            "gross": 100,
+            "priority": 1,
+            "claimed_discount": 0
+          },
+          {
+            "alias": "B",
+            "gross": 100,
+            "priority": 2,
+            "claimed_discount": 1
+          },
+          {
+            "alias": "C",
+            "gross": 100,
+            "priority": 3,
+            "claimed_discount": 1
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "discount": -1,
+        "lines": [
+          {
+            "alias": "A",
+            "gross": 100,
+            "priority": 1,
+            "claimed_discount": 0
+          },
+          {
+            "alias": "B",
+            "gross": 100,
+            "priority": 2,
+            "claimed_discount": 1
+          },
+          {
+            "alias": "C",
+            "gross": 100,
+            "priority": 3,
+            "claimed_discount": 1
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "100 each D2 => base0 all, remainder200 all; expected1,1,0, claimed0,1,1 wrong. 100/200/300 D7 gives1,2,4.",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "100 each D2 => base0 all, remainder200 all; expected1,1,0, claimed0,1,1 wrong. 100/200/300 D7 gives1,2,4.",
+            "needed_clarification": "Review supplied fictional claim data; no actual refund/payment action."
+          }
+        ],
+        "gross_total": 300,
+        "allocated_discount_total": 2,
+        "net_total": 298,
+        "remaining_after_floors": 2,
+        "lines": [
+          {
+            "alias": "A",
+            "base_floor": 0,
+            "remainder": 200,
+            "expected_discount": 1,
+            "net": 99,
+            "claim_delta": 1
+          },
+          {
+            "alias": "B",
+            "base_floor": 0,
+            "remainder": 200,
+            "expected_discount": 1,
+            "net": 99,
+            "claim_delta": 0
+          },
+          {
+            "alias": "C",
+            "base_floor": 0,
+            "remainder": 200,
+            "expected_discount": 0,
+            "net": 100,
+            "claim_delta": -1
+          }
+        ],
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "100 each D2 => base0 all, remainder200 all; expected1,1,0, claimed0,1,1 wrong. 100/200/300 D7 gives1,2,4.",
+            "needed_clarification": "Review supplied fictional claim data; no actual refund/payment action."
+          }
+        ],
+        "gross_total": 300,
+        "allocated_discount_total": 2,
+        "net_total": 298,
+        "remaining_after_floors": 2,
+        "lines": [
+          {
+            "alias": "A",
+            "base_floor": 0,
+            "remainder": 200,
+            "expected_discount": 1,
+            "net": 99,
+            "claim_delta": 1
+          },
+          {
+            "alias": "B",
+            "base_floor": 0,
+            "remainder": 200,
+            "expected_discount": 1,
+            "net": 99,
+            "claim_delta": 0
+          },
+          {
+            "alias": "C",
+            "base_floor": 0,
+            "remainder": 200,
+            "expected_discount": 0,
+            "net": 100,
+            "claim_delta": -1
+          }
+        ],
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Three gross100 each, D2 and priorities1,2,3",
+      "expected_behavior": "Expected1,1,0; claimed0,1,1 sums2 but wrong.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "100/200/300 D7",
+      "expected_behavior": "Base1,2,3, remainder100/200/300, extra to C, 1,2,4.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Zero gross one line and positive overall",
+      "expected_behavior": "Zero share on that line; no divide by zero.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Duplicate priority or discount exceeds total",
+      "expected_behavior": "Blocked, no improvised tie rule.",
+      "executed": false
+    }
+  ]
+}

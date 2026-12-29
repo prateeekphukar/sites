@@ -1,0 +1,68 @@
+{
+  "scope": "Supplied fictional minor-unit/count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E-G1-A",
+        "E-G1-B",
+        "E-G1-C"
+      ],
+      "reason": "Original sale cohort A day5 sold5 + C day8 sold3=8; A return2 by30, C return1 after cutoff, B return3 outside cohort.",
+      "denominator": 8,
+      "numerator": 2,
+      "rate_bps": 2500,
+      "outside_cohort_return_units": 3,
+      "after_cutoff_cohort_units": 1,
+      "claim_matches": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E-G2-A",
+        "E-G2-B",
+        "E-G2-C"
+      ],
+      "reason": "C return1 now within cutoff45, numerator3/8 and rate3750 bps, but independently supplied recorded claim still2/8 and2500; hold.",
+      "denominator": 8,
+      "numerator": 3,
+      "rate_bps": 3750,
+      "outside_cohort_return_units": 3,
+      "after_cutoff_cohort_units": 0,
+      "claim_matches": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E-G3-A",
+        "E-G3-B",
+        "E-G3-C"
+      ],
+      "reason": "No original sale in [0,1), denominator0 and rate null, all return units outside cohort.",
+      "denominator": 0,
+      "numerator": 0,
+      "rate_bps": null,
+      "outside_cohort_return_units": 6,
+      "after_cutoff_cohort_units": 0,
+      "claim_matches": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held": 1,
+    "unclassified": 1,
+    "complete_cohort_groups": 3,
+    "positive_denominator_groups": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Metadata arithmetic only, no actual refund/payment, transaction validation, tax/accounting or eligibility decision."
+  ],
+  "external_action_taken": false
+}

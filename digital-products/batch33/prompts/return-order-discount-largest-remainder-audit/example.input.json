@@ -1,0 +1,116 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "fictional minor units",
+    "line_count": 3
+  },
+  "expected": [
+    {
+      "key": "G1"
+    },
+    {
+      "key": "G2"
+    },
+    {
+      "key": "G3"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "id": "O1",
+      "ref": "E1",
+      "discount": 2,
+      "lines": [
+        {
+          "alias": "A",
+          "gross": 100,
+          "priority": 1,
+          "claim_discount": 1,
+          "claim_net": 99
+        },
+        {
+          "alias": "B",
+          "gross": 100,
+          "priority": 2,
+          "claim_discount": 1,
+          "claim_net": 99
+        },
+        {
+          "alias": "C",
+          "gross": 100,
+          "priority": 3,
+          "claim_discount": 0,
+          "claim_net": 100
+        }
+      ]
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "id": "O2",
+      "ref": "E2",
+      "discount": 2,
+      "lines": [
+        {
+          "alias": "A",
+          "gross": 100,
+          "priority": 1,
+          "claim_discount": 0,
+          "claim_net": 100
+        },
+        {
+          "alias": "B",
+          "gross": 100,
+          "priority": 2,
+          "claim_discount": 1,
+          "claim_net": 99
+        },
+        {
+          "alias": "C",
+          "gross": 100,
+          "priority": 3,
+          "claim_discount": 1,
+          "claim_net": 99
+        }
+      ]
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "id": "O3",
+      "ref": "E3",
+      "discount": 7,
+      "lines": [
+        {
+          "alias": "A",
+          "gross": 100,
+          "priority": 1,
+          "claim_discount": 1,
+          "claim_net": 99
+        },
+        {
+          "alias": "B",
+          "gross": 200,
+          "priority": 2,
+          "claim_discount": 2,
+          "claim_net": 198
+        },
+        {
+          "alias": "C",
+          "gross": 300,
+          "priority": 3,
+          "claim_discount": 4,
+          "claim_net": 296
+        }
+      ]
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "fictional count",
+    "day_bounds": [
+      0,
+      3650
+    ]
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "start": 0,
+      "end": 10,
+      "cutoff": 30,
+      "orders": [
+        "A",
+        "B",
+        "C"
+      ],
+      "recorded_claim": {
+        "denominator": 8,
+        "numerator": 2,
+        "rate_bps": 2500
+      }
+    },
+    {
+      "key": "G2",
+      "start": 0,
+      "end": 10,
+      "cutoff": 45,
+      "orders": [
+        "A",
+        "B",
+        "C"
+      ],
+      "recorded_claim": {
+        "denominator": 8,
+        "numerator": 2,
+        "rate_bps": 2500
+      }
+    },
+    {
+      "key": "G3",
+      "start": 0,
+      "end": 1,
+      "cutoff": 30,
+      "orders": [
+        "A",
+        "B",
+        "C"
+      ],
+      "recorded_claim": {
+        "denominator": 0,
+        "numerator": 0,
+        "rate_bps": null
+      }
+    }
+  ],
+  "observations": [
+    {
+      "type": "order_record",
+      "key": "G1",
+      "order": "A",
+      "id": "O-G1-A",
+      "ref": "E-G1-A",
+      "sale_day": 5,
+      "sold": 5,
+      "return_day": 25,
+      "returned": 2
+    },
+    {
+      "type": "order_record",
+      "key": "G1",
+      "order": "B",
+      "id": "O-G1-B",
+      "ref": "E-G1-B",
+      "sale_day": 12,
+      "sold": 7,
+      "return_day": 20,
+      "returned": 3
+    },
+    {
+      "type": "order_record",
+      "key": "G1",
+      "order": "C",
+      "id": "O-G1-C",
+      "ref": "E-G1-C",
+      "sale_day": 8,
+      "sold": 3,
+      "return_day": 40,
+      "returned": 1
+    },
+    {
+      "type": "order_record",
+      "key": "G2",
+      "order": "A",
+      "id": "O-G2-A",
+      "ref": "E-G2-A",
+      "sale_day": 5,
+      "sold": 5,
+      "return_day": 25,
+      "returned": 2
+    },
+    {
+      "type": "order_record",
+      "key": "G2",
+      "order": "B",
+      "id": "O-G2-B",
+      "ref": "E-G2-B",
+      "sale_day": 12,
+      "sold": 7,
+      "return_day": 20,
+      "returned": 3
+    },
+    {
+      "type": "order_record",
+      "key": "G2",
+      "order": "C",
+      "id": "O-G2-C",
+      "ref": "E-G2-C",
+      "sale_day": 8,
+      "sold": 3,
+      "return_day": 40,
+      "returned": 1
+    },
+    {
+      "type": "order_record",
+      "key": "G3",
+      "order": "A",
+      "id": "O-G3-A",
+      "ref": "E-G3-A",
+      "sale_day": 5,
+      "sold": 5,
+      "return_day": 25,
+      "returned": 2
+    },
+    {
+      "type": "order_record",
+      "key": "G3",
+      "order": "B",
+      "id": "O-G3-B",
+      "ref": "E-G3-B",
+      "sale_day": 12,
+      "sold": 7,
+      "return_day": 20,
+      "returned": 3
+    },
+    {
+      "type": "order_record",
+      "key": "G3",
+      "order": "C",
+      "id": "O-G3-C",
+      "ref": "E-G3-C",
+      "sale_day": 8,
+      "sold": 3,
+      "return_day": 40,
+      "returned": 1
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

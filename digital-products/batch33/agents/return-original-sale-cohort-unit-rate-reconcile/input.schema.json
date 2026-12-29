@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Return Original Sale Cohort Unit Rate Reconcile Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "window_start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "window_end": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "cutoff": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "orders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sale_day": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3650
+          },
+          "sold_quantity": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "return_day": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3650
+          },
+          "return_quantity": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "alias",
+          "sale_day",
+          "sold_quantity",
+          "return_day",
+          "return_quantity"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "recorded_claim": {
+      "type": "object",
+      "properties": {
+        "sold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3000
+        },
+        "returned": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3000
+        },
+        "rate_bps": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "sold",
+        "returned",
+        "rate_bps"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "scope_alias",
+    "window_start",
+    "window_end",
+    "cutoff",
+    "orders",
+    "recorded_claim"
+  ],
+  "additionalProperties": false
+}

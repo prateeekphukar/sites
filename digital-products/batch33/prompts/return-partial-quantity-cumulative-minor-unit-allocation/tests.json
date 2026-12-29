@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old independent floor counterexample",
+    "input_change": "100/3 q1=1 q2=2, claim33/66",
+    "expected": "Expected33/67, hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Full quantity",
+    "input_change": "G1 cumulative3",
+    "expected": "Total100",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero event",
+    "input_change": "G3 q1=0",
+    "expected": "Known amount0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Excess quantity",
+    "input_change": "q1+q2>Q",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate event",
+    "input_change": "EV1 alias repeated",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Unclassified held; linked expected key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known required key",
+    "expected": "Hold, no denominator drop",
+    "model_executed": false
+  }
+]

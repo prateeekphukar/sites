@@ -1,0 +1,53 @@
+{
+  "scope": "Supplied fictional minor-unit/count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Cash=1000+200+100−50=1250; adjusted=1250−400=850.",
+      "cash": 1250,
+      "adjusted": 850,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Cash claim850 conflates noncash recovery with cash1250.",
+      "cash": 1250,
+      "adjusted": 850,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Signed cash -50 and adjusted -450, no clipping.",
+      "cash": -50,
+      "adjusted": -450,
+      "claims_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held": 1,
+    "unclassified": 1,
+    "valid_records": 3,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Metadata arithmetic only, no actual refund/payment, transaction validation, tax/accounting or eligibility decision."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,124 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "fictional minor units"
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "scope_alias": "SCOPE-A",
+      "unit": "UNIT-SYN"
+    },
+    {
+      "key": "G2",
+      "scope_alias": "SCOPE-A",
+      "unit": "UNIT-SYN"
+    },
+    {
+      "key": "G3",
+      "scope_alias": "SCOPE-A",
+      "unit": "UNIT-SYN"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "id": "O1",
+      "ref": "E1",
+      "scope_alias": "SCOPE-A",
+      "unit": "UNIT-SYN",
+      "settled": [
+        {
+          "alias": "S1",
+          "amount": 100,
+          "sequence": 1
+        },
+        {
+          "alias": "S2",
+          "amount": 60,
+          "sequence": 2
+        }
+      ],
+      "comp": {
+        "alias": "C1",
+        "linked": "S2",
+        "amount": 40,
+        "sequence": 3
+      },
+      "claimed": {
+        "S1": 100,
+        "S2": 20,
+        "total": 120
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "id": "O2",
+      "ref": "E2",
+      "scope_alias": "SCOPE-A",
+      "unit": "UNIT-SYN",
+      "settled": [
+        {
+          "alias": "S1",
+          "amount": 100,
+          "sequence": 1
+        },
+        {
+          "alias": "S2",
+          "amount": 60,
+          "sequence": 2
+        }
+      ],
+      "comp": {
+        "alias": "C1",
+        "linked": "S2",
+        "amount": 40,
+        "sequence": 3
+      },
+      "claimed": {
+        "S1": 60,
+        "S2": 60,
+        "total": 120
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "id": "O3",
+      "ref": "E3",
+      "scope_alias": "SCOPE-A",
+      "unit": "UNIT-SYN",
+      "settled": [
+        {
+          "alias": "S1",
+          "amount": 100,
+          "sequence": 1
+        },
+        {
+          "alias": "S2",
+          "amount": 60,
+          "sequence": 2
+        }
+      ],
+      "comp": {
+        "alias": "C1",
+        "linked": "S2",
+        "amount": 70,
+        "sequence": 3
+      },
+      "claimed": {
+        "S1": 100,
+        "S2": 0,
+        "total": 100
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

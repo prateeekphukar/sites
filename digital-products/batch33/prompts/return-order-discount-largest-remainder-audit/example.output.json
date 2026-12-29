@@ -1,0 +1,125 @@
+{
+  "scope": "Supplied fictional minor-unit/count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Equal remainder tie priority A then B, expected 1/1/0.",
+      "gross_total": 300,
+      "discount_total": 2,
+      "leftover_units": 2,
+      "lines": [
+        {
+          "alias": "A",
+          "base": 0,
+          "remainder": 200,
+          "allocated": 1,
+          "net": 99
+        },
+        {
+          "alias": "B",
+          "base": 0,
+          "remainder": 200,
+          "allocated": 1,
+          "net": 99
+        },
+        {
+          "alias": "C",
+          "base": 0,
+          "remainder": 200,
+          "allocated": 0,
+          "net": 100
+        }
+      ],
+      "claim_matches": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Claim total2 still conserved but prioritization A/B required, not B/C.",
+      "gross_total": 300,
+      "discount_total": 2,
+      "leftover_units": 2,
+      "lines": [
+        {
+          "alias": "A",
+          "base": 0,
+          "remainder": 200,
+          "allocated": 1,
+          "net": 99
+        },
+        {
+          "alias": "B",
+          "base": 0,
+          "remainder": 200,
+          "allocated": 1,
+          "net": 99
+        },
+        {
+          "alias": "C",
+          "base": 0,
+          "remainder": 200,
+          "allocated": 0,
+          "net": 100
+        }
+      ],
+      "claim_matches": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Gross total600, bases1/2/3, remainder300 C highest, allocation1/2/4.",
+      "gross_total": 600,
+      "discount_total": 7,
+      "leftover_units": 1,
+      "lines": [
+        {
+          "alias": "A",
+          "base": 1,
+          "remainder": 100,
+          "allocated": 1,
+          "net": 99
+        },
+        {
+          "alias": "B",
+          "base": 2,
+          "remainder": 200,
+          "allocated": 2,
+          "net": 198
+        },
+        {
+          "alias": "C",
+          "base": 3,
+          "remainder": 300,
+          "allocated": 4,
+          "net": 296
+        }
+      ],
+      "claim_matches": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held": 1,
+    "unclassified": 1,
+    "complete_groups": 3,
+    "exact_allocations": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Metadata arithmetic only, no actual refund/payment, transaction validation, tax/accounting or eligibility decision."
+  ],
+  "external_action_taken": false
+}

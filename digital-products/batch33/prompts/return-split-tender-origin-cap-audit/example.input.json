@@ -1,0 +1,85 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "fictional minor units"
+  },
+  "expected": [
+    {
+      "key": "G1"
+    },
+    {
+      "key": "G2"
+    },
+    {
+      "key": "G3"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "id": "O1",
+      "ref": "E1",
+      "tenders": [
+        {
+          "alias": "T1",
+          "capture": 60,
+          "prior_settled": 50,
+          "later_recorded": 20
+        },
+        {
+          "alias": "T2",
+          "capture": 40,
+          "prior_settled": 0,
+          "later_recorded": 10
+        }
+      ]
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "id": "O2",
+      "ref": "E2",
+      "tenders": [
+        {
+          "alias": "T1",
+          "capture": 60,
+          "prior_settled": 50,
+          "later_recorded": 10
+        },
+        {
+          "alias": "T2",
+          "capture": 40,
+          "prior_settled": 0,
+          "later_recorded": 20
+        }
+      ]
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "id": "",
+      "ref": "E3",
+      "tenders": [
+        {
+          "alias": "T1",
+          "capture": 60,
+          "prior_settled": 50,
+          "later_recorded": 10
+        },
+        {
+          "alias": "T2",
+          "capture": 40,
+          "prior_settled": 0,
+          "later_recorded": 20
+        }
+      ]
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

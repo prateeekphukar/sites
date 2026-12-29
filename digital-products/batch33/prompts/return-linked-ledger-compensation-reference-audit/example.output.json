@@ -1,0 +1,71 @@
+{
+  "scope": "Supplied fictional minor-unit/count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Compensation40 linked S2 only, nets100/20 total120.",
+      "nets": [
+        {
+          "alias": "S1",
+          "net": 100
+        },
+        {
+          "alias": "S2",
+          "net": 20
+        }
+      ],
+      "total_net": 120,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Claimed total120 matches but offset wrong origin S1; exact link S2.",
+      "nets": [
+        {
+          "alias": "S1",
+          "net": 100
+        },
+        {
+          "alias": "S2",
+          "net": 20
+        }
+      ],
+      "total_net": 120,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Compensation70 exceeds linked settled origin60.",
+      "nets": [],
+      "total_net": null,
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "valid_link_records": 2,
+    "exact_claims": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Metadata arithmetic only, no actual refund/payment, transaction validation, tax/accounting or eligibility decision."
+  ],
+  "external_action_taken": false
+}

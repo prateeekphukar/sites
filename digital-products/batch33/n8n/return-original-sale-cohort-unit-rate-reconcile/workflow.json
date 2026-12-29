@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Original sale cohort unit rate reconcile",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0330000-0000-4000-8000-000000000051",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"reportAlias\": \"REPORT-A\",\n    \"recordRevision\": \"R1\",\n    \"unitAlias\": \"UNIT-A\",\n    \"cohortStartDay\": 0,\n    \"cohortEndDay\": 10,\n    \"cutoffDay\": 30\n  },\n  \"saleRecords\": [\n    {\n      \"reportAlias\": \"REPORT-A\",\n      \"recordRevision\": \"R1\",\n      \"unitAlias\": \"UNIT-A\",\n      \"version\": \"V1\",\n      \"orderAlias\": \"A\",\n      \"saleDay\": 5,\n      \"soldQuantity\": 5,\n      \"evidenceRef\": \"E-A\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"reportAlias\": \"REPORT-A\",\n      \"recordRevision\": \"R1\",\n      \"unitAlias\": \"UNIT-A\",\n      \"version\": \"V1\",\n      \"orderAlias\": \"B\",\n      \"saleDay\": 12,\n      \"soldQuantity\": 7,\n      \"evidenceRef\": \"E-B\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"reportAlias\": \"REPORT-A\",\n      \"recordRevision\": \"R1\",\n      \"unitAlias\": \"UNIT-A\",\n      \"version\": \"V1\",\n      \"orderAlias\": \"C\",\n      \"saleDay\": 8,\n      \"soldQuantity\": 3,\n      \"evidenceRef\": \"E-C\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ],\n  \"returnRecords\": [\n    {\n      \"reportAlias\": \"REPORT-A\",\n      \"recordRevision\": \"R1\",\n      \"unitAlias\": \"UNIT-A\",\n      \"version\": \"V1\",\n      \"linkedOrderAlias\": \"A\",\n      \"returnDay\": 25,\n      \"returnQuantity\": 2,\n      \"returnAlias\": \"RET-A\",\n      \"evidenceRef\": \"E-RET-A\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"reportAlias\": \"REPORT-A\",\n      \"recordRevision\": \"R1\",\n      \"unitAlias\": \"UNIT-A\",\n      \"version\": \"V1\",\n      \"linkedOrderAlias\": \"B\",\n      \"returnDay\": 20,\n      \"returnQuantity\": 3,\n      \"returnAlias\": \"RET-B\",\n      \"evidenceRef\": \"E-RET-B\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"reportAlias\": \"REPORT-A\",\n      \"recordRevision\": \"R1\",\n      \"unitAlias\": \"UNIT-A\",\n      \"version\": \"V1\",\n      \"linkedOrderAlias\": \"C\",\n      \"returnDay\": 40,\n      \"returnQuantity\": 1,\n      \"returnAlias\": \"RET-C\",\n      \"evidenceRef\": \"E-RET-C\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ],\n  \"rateClaims\": [\n    {\n      \"reportAlias\": \"REPORT-A\",\n      \"recordRevision\": \"R1\",\n      \"unitAlias\": \"UNIT-A\",\n      \"version\": \"V1\",\n      \"claimId\": \"RATE-A\",\n      \"claimedRateBps\": 2500,\n      \"evidenceRef\": \"E-RATE\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0330000-0000-4000-8000-000000000052",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const inputs=$input.all();if(inputs.length!==1||!inputs[0]?.json||typeof inputs[0].json!=='object'||Array.isArray(inputs[0].json))throw Error('one JSON envelope required');\nconst cfg=inputs[0].json,scope=cfg.scope;\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst obj=v=>v&&typeof v==='object'&&!Array.isArray(v);\nconst key=(...a)=>JSON.stringify(a);\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw Error(k+' must be bounded array');return cfg[k]};\nconst group=(rows,get)=>{let m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1})}}return m};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst unique=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n)};\nconst cutoff=stamp(cfg.cutoff),effective=stamp(scope?.effectiveAt);if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef)||cutoff===null||effective===null||effective>cutoff)throw Error('invalid scope or cutoff');\nconst fresh=v=>{const n=stamp(v);return n!==null&&n>=effective&&n<=cutoff};\nconst exact=(r,s,fields)=>fields.every(k=>id(r[k])&&r[k]===s[k]);\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst classify=(e,o,logical)=>{const em=group(e,logical),om=group(o,logical),unclassified=unlinked([['expected',e,logical],['observed',o,logical]]);for(const [k,rs] of om)if(!em.has(k))unclassified.push({source:'observed',logicalKey:k,rowCount:rs.length,reason:'unknown_key'});return {em,om,unclassified}};\nconst pct=(n,d)=>d===0?null:100*n/d;\nconst finish=(results,unclassified,extra={})=>[{json:{cutoff:new Date(cutoff*60000).toISOString().slice(0,16)+'Z',results,unclassified,unclassifiedHeld:unclassified.length,reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','exact','complete','optional_absent'].includes(r.route)),...extra}}];\nconst reqState=ls=>{const st=new Set(ls.map(({r})=>r.requirement));const v=ls[0].r.requirement;return st.size===1&&['required','optional'].includes(v)?v:'unknown'};\nconst coverage=(rows,unclassified,pred)=>{const req=rows.filter(r=>r.requirement==='required');return rows.some(r=>r.requirement==='unknown')||unclassified.some(r=>r.source==='expected')?null:pct(req.filter(pred).length,req.length)};\nif(!id(scope.reportAlias)||!id(scope.recordRevision)||!id(scope.unitAlias)||!integer(scope.cohortStartDay,0,3650)||!integer(scope.cohortEndDay,1,3650)||scope.cohortEndDay<=scope.cohortStartDay||!integer(scope.cutoffDay,0,3650)||scope.cutoffDay<scope.cohortEndDay)throw Error('declared fictional cohort and cutoff required');\nconst sales=list('saleRecords'),returns=list('returnRecords'),claims=list('rateClaims'),scoped=r=>exact(r,scope,['reportAlias','recordRevision','unitAlias','version']),si=ix(sales,'orderAlias'),se=ix(sales,'evidenceRef'),ri=ix(returns,'returnAlias'),re=ix(returns,'evidenceRef'),rm=ix(returns,'linkedOrderAlias');\nlet reason=null,denominator=null,numerator=null,outside=null,after=null,rateBps=null,claimMatches=null,rows=null;\nif(sales.length!==3||returns.length!==3||claims.length!==1)reason='invalid_required_record_count';\nelse{for(const s of sales)if(!obj(s)||!scoped(s)||!unique(si,s,'orderAlias')||!unique(se,s,'evidenceRef')||!fresh(s.observedAt)||!integer(s.saleDay,0,3650)||!integer(s.soldQuantity,0,1000))reason='invalid_sale_record';\nfor(const r of returns)if(!obj(r)||!scoped(r)||!unique(ri,r,'returnAlias')||!unique(re,r,'evidenceRef')||!fresh(r.observedAt)||!id(r.linkedOrderAlias)||!integer(r.returnDay,0,3650)||!integer(r.returnQuantity,0,1000))reason='invalid_return_record';\nif(!reason){rows=[];denominator=0;numerator=0;outside=0;after=0;\nfor(const s of sales){const ls=rm.get(s.orderAlias)||[];if(ls.length!==1){reason='missing_or_duplicate_linked_return';continue;}const r=ls[0].r;if(r.returnDay<s.saleDay||r.returnQuantity>s.soldQuantity){reason='invalid_linked_return_range';continue;}const inCohort=s.saleDay>=scope.cohortStartDay&&s.saleDay<scope.cohortEndDay;let category;if(!inCohort){outside+=r.returnQuantity;category='outside_cohort';}else{denominator+=s.soldQuantity;if(r.returnDay>scope.cutoffDay){after+=r.returnQuantity;category='after_cutoff';}else{numerator+=r.returnQuantity;category='included';}}rows.push({orderAlias:s.orderAlias,soldQuantity:s.soldQuantity,returnQuantity:r.returnQuantity,category});}\nif(reason){denominator=numerator=outside=after=null;rows=null;}else{rateBps=denominator===0?null:Math.floor(10000*numerator/denominator);const c=claims[0];claimMatches=obj(c)&&scoped(c)&&id(c.claimId)&&id(c.evidenceRef)&&fresh(c.observedAt)&&(rateBps===null?c.claimedRateBps===null:integer(c.claimedRateBps,0,10000)&&c.claimedRateBps===rateBps);if(!claimMatches)reason='missing_or_mismatched_rate_claim';}}}\nreturn finish([{rows,cohortSold:denominator,cohortReturnedThroughCutoff:numerator,outsideCohortReturns:outside,cohortReturnsAfterCutoff:after,rateBps,claimMatches,route:reason?'held':'matched',reason}],[],{requiredSaleRecords:3,requiredLinkedReturns:3});"
+      },
+      "id": "b0330000-0000-4000-8000-000000000053",
+      "name": "Review Original sale cohort unit rate reconcile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Original sale cohort unit rate reconcile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0331000-0000-4000-8000-000000000005",
+  "tags": []
+}

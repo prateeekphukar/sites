@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/alternate calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "original_net": 100,
+      "original_quantity": 3,
+      "events": [
+        {
+          "alias": "R1",
+          "sequence": 1,
+          "quantity": 1,
+          "claimed_minor_units": 33
+        },
+        {
+          "alias": "R2",
+          "sequence": 2,
+          "quantity": 2,
+          "claimed_minor_units": 66
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "100×1/3 floor33, cumulative100 for 3, second67, claimed66 mismatch+1.",
+      "limitations": [
+        "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "100×1/3 floor33, cumulative100 for 3, second67, claimed66 mismatch+1.",
+          "needed_clarification": "Review supplied fictional claim data; no actual refund/payment action."
+        }
+      ],
+      "first_expected": 33,
+      "second_expected": 67,
+      "cumulative_expected": 100,
+      "unallocated_minor_units": 0,
+      "first_delta": 0,
+      "second_delta": 1,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "alternate_positive",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "original_net": 100,
+        "original_quantity": 3,
+        "events": [
+          {
+            "alias": "R1",
+            "sequence": 1,
+            "quantity": 1,
+            "claimed_minor_units": 33
+          },
+          {
+            "alias": "R2",
+            "sequence": 2,
+            "quantity": 2,
+            "claimed_minor_units": 67
+          }
+        ]
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate fictional arithmetic matches explicit supplied claims or changed cutoff.",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "first_expected": 33,
+        "second_expected": 67,
+        "cumulative_expected": 100,
+        "unallocated_minor_units": 0,
+        "first_delta": 0,
+        "second_delta": 0,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "original_net": 100,
+        "original_quantity": 3,
+        "events": [
+          {
+            "alias": "R1",
+            "sequence": 1,
+            "quantity": 1,
+            "claimed_minor_units": 33
+          },
+          {
+            "alias": "R2",
+            "sequence": 2,
+            "quantity": 2,
+            "claimed_minor_units": 66
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "original_net": 100,
+        "original_quantity": 0,
+        "events": [
+          {
+            "alias": "R1",
+            "sequence": 1,
+            "quantity": 1,
+            "claimed_minor_units": 33
+          },
+          {
+            "alias": "R2",
+            "sequence": 2,
+            "quantity": 2,
+            "claimed_minor_units": 66
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "100×1/3 floor33, cumulative100 for 3, second67, claimed66 mismatch+1.",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "100×1/3 floor33, cumulative100 for 3, second67, claimed66 mismatch+1.",
+            "needed_clarification": "Review supplied fictional claim data; no actual refund/payment action."
+          }
+        ],
+        "first_expected": 33,
+        "second_expected": 67,
+        "cumulative_expected": 100,
+        "unallocated_minor_units": 0,
+        "first_delta": 0,
+        "second_delta": 1,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic bookkeeping minor-unit arithmetic only. No real orders, eligibility/accounting/tax advice, refunds, payments, provider actions or legal claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "100×1/3 floor33, cumulative100 for 3, second67, claimed66 mismatch+1.",
+            "needed_clarification": "Review supplied fictional claim data; no actual refund/payment action."
+          }
+        ],
+        "first_expected": 33,
+        "second_expected": 67,
+        "cumulative_expected": 100,
+        "unallocated_minor_units": 0,
+        "first_delta": 0,
+        "second_delta": 1,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "N100/Q3 q1=1 q2=2",
+      "expected_behavior": "First33 second67, cumulative100, not33+66.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Correct claims33+67",
+      "expected_behavior": "Both exact.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "q1+q2<Q",
+      "expected_behavior": "Cumulative floor and remainder retained.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Combined exceeds Q, duplicate aliases, unknown qty",
+      "expected_behavior": "Blocked; no cap or invented event.",
+      "executed": false
+    }
+  ]
+}

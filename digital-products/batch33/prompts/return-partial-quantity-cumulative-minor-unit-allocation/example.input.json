@@ -1,0 +1,91 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "fictional minor units"
+  },
+  "expected": [
+    {
+      "key": "G1"
+    },
+    {
+      "key": "G2"
+    },
+    {
+      "key": "G3"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "id": "O1",
+      "ref": "E1",
+      "N": 100,
+      "Q": 3,
+      "events": [
+        {
+          "alias": "EV1",
+          "sequence": 1,
+          "quantity": 1,
+          "claim": 33
+        },
+        {
+          "alias": "EV2",
+          "sequence": 2,
+          "quantity": 2,
+          "claim": 67
+        }
+      ]
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "id": "O2",
+      "ref": "E2",
+      "N": 100,
+      "Q": 3,
+      "events": [
+        {
+          "alias": "EV1",
+          "sequence": 1,
+          "quantity": 1,
+          "claim": 33
+        },
+        {
+          "alias": "EV2",
+          "sequence": 2,
+          "quantity": 2,
+          "claim": 66
+        }
+      ]
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "id": "O3",
+      "ref": "E3",
+      "N": 100,
+      "Q": 3,
+      "events": [
+        {
+          "alias": "EV1",
+          "sequence": 1,
+          "quantity": 0,
+          "claim": 0
+        },
+        {
+          "alias": "EV2",
+          "sequence": 2,
+          "quantity": 1,
+          "claim": 33
+        }
+      ]
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old total-only counterexample",
+    "input_change": "100/60 comp40 linked S2, claimed60/60 total120",
+    "expected": "Expected100/20 total120, hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact linked original",
+    "input_change": "G1",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Over compensation",
+    "input_change": "G3 comp70>S2 60",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong sequence",
+    "input_change": "Comp seq2",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown link",
+    "input_change": "Link S3",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Unclassified held; linked expected key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known required key",
+    "expected": "Hold, no denominator drop",
+    "model_executed": false
+  }
+]

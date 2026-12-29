@@ -1,0 +1,38 @@
+{
+  "scopes": [
+    {
+      "known_expected": 2,
+      "observed_count": 2,
+      "result": {
+        "allocated_total": 100,
+        "events": [
+          {
+            "allocation": 33,
+            "claimed": 33,
+            "cumulative_minor": 33,
+            "cumulative_qty": 1,
+            "event": "E1",
+            "returned_qty": 1
+          },
+          {
+            "allocation": 67,
+            "claimed": 66,
+            "cumulative_minor": 100,
+            "cumulative_qty": 3,
+            "event": "E2",
+            "returned_qty": 2
+          }
+        ],
+        "residual": 0
+      },
+      "scope": "S",
+      "status": "held"
+    }
+  ],
+  "summary": {
+    "all_aligned": false,
+    "counts": {
+      "held": 1
+    }
+  }
+}

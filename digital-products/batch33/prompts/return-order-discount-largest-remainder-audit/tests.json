@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old total-only counterexample",
+    "input_change": "100 each D2 priority A/B/C, claim0/1/1",
+    "expected": "Hold expected1/1/0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unequal remainder",
+    "input_change": "100/200/300 D7",
+    "expected": "Base1/2/3, +1 to C =>1/2/4",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero discount",
+    "input_change": "D0",
+    "expected": "All allocations0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate priority",
+    "input_change": "A/B both1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero gross sum",
+    "input_change": "All gross0",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Unclassified held; linked expected key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known required key",
+    "expected": "Hold, no denominator drop",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "scope": "Supplied fictional minor-unit/count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "hold",
+      "refs": [
+        "E1"
+      ],
+      "reason": "T1 remaining10, later20 exceeds by10 despite pooled remaining50≥later30.",
+      "tenders": [
+        {
+          "alias": "T1",
+          "remaining_before": 10,
+          "excess": 10,
+          "within_cap": false
+        },
+        {
+          "alias": "T2",
+          "remaining_before": 40,
+          "excess": 0,
+          "within_cap": true
+        }
+      ],
+      "pooled_remaining": 50,
+      "pooled_later": 30,
+      "pooled_gate": true,
+      "all_tender_gate": false
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Later10≤T1 remaining10 and 20≤T2 remaining40.",
+      "tenders": [
+        {
+          "alias": "T1",
+          "remaining_before": 10,
+          "excess": 0,
+          "within_cap": true
+        },
+        {
+          "alias": "T2",
+          "remaining_before": 40,
+          "excess": 0,
+          "within_cap": true
+        }
+      ],
+      "pooled_remaining": 50,
+      "pooled_later": 30,
+      "pooled_gate": true,
+      "all_tender_gate": true
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Missing administrative ID, no complete cap assessment.",
+      "tenders": [],
+      "pooled_remaining": null,
+      "pooled_later": null,
+      "pooled_gate": null,
+      "all_tender_gate": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "valid_cap_groups": 2,
+    "origin_cap_pass_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Metadata arithmetic only, no actual refund/payment, transaction validation, tax/accounting or eligibility decision."
+  ],
+  "external_action_taken": false
+}
