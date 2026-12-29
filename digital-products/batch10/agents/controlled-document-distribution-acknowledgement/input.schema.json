@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Document Distribution Acknowledgement Input",
+  "type": "object",
+  "properties": {
+    "cutoff": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "issued_documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "current_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "issued_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "issue_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "document_id",
+          "current_revision",
+          "issued_at",
+          "issue_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "recipient_assignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recipient_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assignment_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "document_id",
+          "recipient_alias",
+          "assignment_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ack_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ack_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recipient_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "received_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "ack_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "receipt_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "ack_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "ack_id",
+          "document_id",
+          "recipient_alias",
+          "revision",
+          "received_at",
+          "ack_at",
+          "receipt_ref",
+          "ack_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "cutoff",
+    "issued_documents",
+    "recipient_assignments",
+    "ack_records"
+  ],
+  "additionalProperties": false
+}

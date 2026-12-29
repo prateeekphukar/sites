@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Superseded Copy Retrieval Audit Input",
+  "type": "object",
+  "properties": {
+    "cutoff": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "current_documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "issued_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "issued_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "issue_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "document_id",
+          "issued_revision",
+          "issued_at",
+          "issue_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "known_old_copies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "copy_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "superseded_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "copy_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "copy_id",
+          "document_id",
+          "location_alias",
+          "superseded_revision",
+          "copy_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "retrieval_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "retrieval_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "copy_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "old_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outcome": {
+            "enum": [
+              "withdrawn",
+              "replaced",
+              "still_present",
+              "unknown"
+            ]
+          },
+          "replacement_revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "recorded_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "retrieval_id",
+          "copy_id",
+          "document_id",
+          "location_alias",
+          "old_revision",
+          "outcome",
+          "replacement_revision",
+          "recorded_at",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "cutoff",
+    "current_documents",
+    "known_old_copies",
+    "retrieval_records"
+  ],
+  "additionalProperties": false
+}

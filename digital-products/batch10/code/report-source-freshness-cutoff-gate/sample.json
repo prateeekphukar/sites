@@ -1,0 +1,79 @@
+{
+  "cutoff": "2027-01-02T12:00:00Z",
+  "sources": [
+    {
+      "sourceId": "A",
+      "required": true,
+      "maxAgeMinutes": 60
+    },
+    {
+      "sourceId": "B",
+      "required": true,
+      "maxAgeMinutes": 60
+    },
+    {
+      "sourceId": "C",
+      "required": true,
+      "maxAgeMinutes": 60
+    },
+    {
+      "sourceId": "D",
+      "required": false,
+      "maxAgeMinutes": 30
+    },
+    {
+      "sourceId": "E",
+      "required": true,
+      "maxAgeMinutes": 60
+    },
+    {
+      "sourceId": "F",
+      "required": true,
+      "maxAgeMinutes": 60
+    }
+  ],
+  "refreshes": [
+    {
+      "eventId": "R1",
+      "sourceId": "A",
+      "at": "2027-01-02T16:30:00+05:30",
+      "state": "success",
+      "evidence": "EV-R1"
+    },
+    {
+      "eventId": "R2",
+      "sourceId": "B",
+      "at": "2027-01-02T10:59:00Z",
+      "state": "success",
+      "evidence": "EV-R2"
+    },
+    {
+      "eventId": "R3",
+      "sourceId": "C",
+      "at": "2027-01-02T11:30Z",
+      "state": "failed",
+      "evidence": "EV-R3"
+    },
+    {
+      "eventId": "R4",
+      "sourceId": "D",
+      "at": "2027-01-02T12:01Z",
+      "state": "success",
+      "evidence": "EV-R4"
+    },
+    {
+      "eventId": "R5",
+      "sourceId": "F",
+      "at": "2027-01-02T11:00Z",
+      "state": "success",
+      "evidence": null
+    },
+    {
+      "eventId": "R6",
+      "sourceId": "OTHER",
+      "at": "2027-01-02T11:30Z",
+      "state": "success",
+      "evidence": "EV-R6"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "review": {
+    "cutoff": "2027-01-04T10:00:00Z",
+    "complete": true
+  },
+  "sources": [
+    {
+      "source_id": "S-A",
+      "required": true,
+      "max_age_minutes": 60
+    },
+    {
+      "source_id": "S-B",
+      "required": true,
+      "max_age_minutes": 30
+    },
+    {
+      "source_id": "S-C",
+      "required": true,
+      "max_age_minutes": 60
+    },
+    {
+      "source_id": "S-D",
+      "required": false,
+      "max_age_minutes": 15
+    }
+  ],
+  "events": [
+    {
+      "event_id": "E1",
+      "source_id": "S-A",
+      "completed_at": "2027-01-04T10:00:00+01:00",
+      "status": "success",
+      "evidence_ref": "P1"
+    },
+    {
+      "event_id": "E2",
+      "source_id": "S-B",
+      "completed_at": "2027-01-04T09:00:00Z",
+      "status": "success",
+      "evidence_ref": "P2"
+    },
+    {
+      "event_id": "E3",
+      "source_id": "S-C",
+      "completed_at": "2027-01-04T09:10:00Z",
+      "status": "success",
+      "evidence_ref": "P3"
+    },
+    {
+      "event_id": "E4",
+      "source_id": "S-C",
+      "completed_at": "2027-01-04T09:45:00Z",
+      "status": "failed",
+      "evidence_ref": "P4"
+    },
+    {
+      "event_id": "E5",
+      "source_id": "S-D",
+      "completed_at": "2027-01-04T10:05:00Z",
+      "status": "success",
+      "evidence_ref": "P5"
+    }
+  ],
+  "review_scope": "read-only evidence cutoff"
+}

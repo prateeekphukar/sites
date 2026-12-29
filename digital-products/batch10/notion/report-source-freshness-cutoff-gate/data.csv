@@ -1,0 +1,7 @@
+Row ref,Source ID,Required?,Max age min,Event completed UTC,Status,Evidence ref,Review cutoff UTC,Manual outcome,Review note
+E1,S-A,Required,60,2027-01-04T09:00:00Z,Success,P1,2027-01-04T10:00:00Z,Fresh,Exact threshold
+E2,S-B,Required,30,2027-01-04T09:00:00Z,Success,P2,2027-01-04T10:00:00Z,Stale,Age 60 > 30
+E3,S-C,Required,60,2027-01-04T09:10:00Z,Success,P3,2027-01-04T10:00:00Z,Hold,Newer failure E4
+E4,S-C,Required,60,2027-01-04T09:45:00Z,Failed,P4,2027-01-04T10:00:00Z,Hold,Latest failed
+E5,S-D,Optional,15,2027-01-04T10:05:00Z,Success,P5,2027-01-04T10:00:00Z,Hold,Future only
+REQ5,S-E,Required,20,,Missing,,2027-01-04T10:00:00Z,Hold,Required source with no event

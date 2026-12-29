@@ -1,0 +1,66 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "source_id": "S-A",
+      "required": true,
+      "status": "fresh",
+      "age_minutes": 60,
+      "refs": [
+        "E1",
+        "P1"
+      ],
+      "reason": "Exact 60-minute threshold; manual release review only."
+    },
+    {
+      "source_id": "S-B",
+      "required": true,
+      "status": "stale",
+      "age_minutes": 60,
+      "refs": [
+        "E2",
+        "P2"
+      ],
+      "reason": "60 > 30; check next source refresh."
+    },
+    {
+      "source_id": "S-C",
+      "required": true,
+      "status": "hold",
+      "age_minutes": null,
+      "refs": [
+        "E3",
+        "E4",
+        "P4"
+      ],
+      "reason": "Latest attempt failed; do not substitute older success."
+    },
+    {
+      "source_id": "S-D",
+      "required": false,
+      "status": "hold",
+      "age_minutes": null,
+      "refs": [
+        "E5"
+      ],
+      "reason": "Only event after cutoff; optional source separately held."
+    }
+  ],
+  "metrics": {
+    "required_distinct": 3,
+    "required_fresh": 1,
+    "required_stale": 1,
+    "required_held": 1,
+    "optional_distinct": 1,
+    "required_fresh_rate": 0.3333333333333333,
+    "gate": "hold",
+    "future_event_refs": [
+      "E5"
+    ]
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Freshness does not prove coverage or accuracy. No live queries or report release."
+  ],
+  "external_action_taken": false
+}

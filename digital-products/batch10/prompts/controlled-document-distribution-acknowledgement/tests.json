@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Old revision",
+    "input_change": "A1 revision R2",
+    "expected": "Wrong revision",
+    "model_executed": false
+  },
+  {
+    "scenario": "Invalid chronology",
+    "input_change": "A1 ack before receipt",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero assignments",
+    "input_change": "Complete empty inventory",
+    "expected": "Ack fraction null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Conflicting acknowledgements",
+    "input_change": "Repeat A1 with another revision",
+    "expected": "Hold AS1",
+    "model_executed": false
+  }
+]

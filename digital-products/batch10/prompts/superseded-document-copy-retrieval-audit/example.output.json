@@ -1,0 +1,73 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "copy_id": "C1",
+      "location_alias": "LOC1",
+      "status": "withdrawal_recorded",
+      "refs": [
+        "REV1",
+        "W1",
+        "WR1"
+      ],
+      "reason": "Exact copy withdrawal evidence."
+    },
+    {
+      "copy_id": "C2",
+      "location_alias": "LOC2",
+      "status": "replacement_recorded",
+      "refs": [
+        "REV1",
+        "W2",
+        "WR2",
+        "RP2"
+      ],
+      "reason": "Old copy withdrawal and exact R2 replacement evidence."
+    },
+    {
+      "copy_id": "C3",
+      "location_alias": "LOC3",
+      "status": "hold",
+      "refs": [
+        "REV1",
+        "W3",
+        "RP3"
+      ],
+      "reason": "New copy evidence without old withdrawal."
+    },
+    {
+      "copy_id": "C4",
+      "location_alias": "LOC4",
+      "status": "open",
+      "refs": [
+        "REV1"
+      ],
+      "reason": "No matching retrieval in complete supplied snapshot."
+    },
+    {
+      "copy_id": "C5",
+      "location_alias": "LOC5",
+      "status": "hold",
+      "refs": [
+        "REV1",
+        "W5",
+        "WR5",
+        "RP5"
+      ],
+      "reason": "Replacement R3 not authoritative R2."
+    }
+  ],
+  "metrics": {
+    "known_copies": 5,
+    "withdrawal_recorded": 1,
+    "replacement_recorded": 1,
+    "open": 1,
+    "held": 2,
+    "recorded_closure_fraction": 0.4
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Unknown copies outside supplied register not assessed. No deletion or regulatory determination."
+  ],
+  "external_action_taken": false
+}

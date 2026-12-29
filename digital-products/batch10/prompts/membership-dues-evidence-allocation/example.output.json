@@ -1,0 +1,113 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "obligation_id": "O1",
+      "member_alias": "M1",
+      "period_id": "2027-01",
+      "currency": "USD",
+      "status": "exact",
+      "effective_due_minor": 1000,
+      "verified_allocated_minor": 1000,
+      "allocation_minus_due_minor": 0,
+      "refs": [
+        "OR1",
+        "R1",
+        "AL1"
+      ],
+      "reason": "Exact allocation."
+    },
+    {
+      "obligation_id": "O2",
+      "member_alias": "M2",
+      "period_id": "2027-01",
+      "currency": "USD",
+      "status": "partial",
+      "effective_due_minor": 1200,
+      "verified_allocated_minor": 500,
+      "allocation_minus_due_minor": -700,
+      "refs": [
+        "OR2",
+        "R2",
+        "AL2"
+      ],
+      "reason": "Partial recorded amount, no collection action."
+    },
+    {
+      "obligation_id": "O3",
+      "member_alias": "M3",
+      "period_id": "2027-01",
+      "currency": "USD",
+      "status": "exempt",
+      "effective_due_minor": 0,
+      "verified_allocated_minor": 0,
+      "allocation_minus_due_minor": 0,
+      "refs": [
+        "OR3"
+      ],
+      "reason": "Explicit zero exempt and no allocations."
+    },
+    {
+      "obligation_id": "O4",
+      "member_alias": "M4",
+      "period_id": "2027-01",
+      "currency": "USD",
+      "status": "over",
+      "effective_due_minor": 900,
+      "verified_allocated_minor": 1000,
+      "allocation_minus_due_minor": 100,
+      "refs": [
+        "OR4",
+        "R4",
+        "AL4"
+      ],
+      "reason": "Recorded allocation exceeds obligation; manual reconcile."
+    },
+    {
+      "obligation_id": "O5",
+      "member_alias": "M5",
+      "period_id": "2027-01",
+      "currency": "USD",
+      "status": "hold",
+      "effective_due_minor": 800,
+      "verified_allocated_minor": null,
+      "allocation_minus_due_minor": null,
+      "refs": [
+        "OR5",
+        "R5",
+        "AL5"
+      ],
+      "reason": "Allocation 800 exceeds receipt 600; hold."
+    },
+    {
+      "obligation_id": "O6",
+      "member_alias": "M6",
+      "period_id": "2027-01",
+      "currency": "USD",
+      "status": "no_verified_allocation",
+      "effective_due_minor": 500,
+      "verified_allocated_minor": 0,
+      "allocation_minus_due_minor": -500,
+      "refs": [
+        "OR6"
+      ],
+      "reason": "No confirmed allocation in complete snapshot."
+    }
+  ],
+  "metrics": {
+    "obligations": 6,
+    "exact": 1,
+    "partial": 1,
+    "over": 1,
+    "exempt": 1,
+    "no_verified_allocation": 1,
+    "held": 1,
+    "assessable_due": 4,
+    "exact_due_fraction": 0.25
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "USD minor units refer to supplied records only. No entitlement, tax, collection, balance or verified settlement conclusion."
+  ],
+  "external_action_taken": false
+}

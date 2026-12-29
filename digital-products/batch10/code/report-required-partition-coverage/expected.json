@@ -1,0 +1,73 @@
+{
+  "rows": [
+    {
+      "sourceId": "A",
+      "partitionId": "P1",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "required": true,
+      "status": "covered-recorded",
+      "reasons": []
+    },
+    {
+      "sourceId": "A",
+      "partitionId": "P2",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "required": true,
+      "status": "hold",
+      "reasons": [
+        "missing-slice"
+      ]
+    },
+    {
+      "sourceId": "A",
+      "partitionId": "P3",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "required": true,
+      "status": "hold",
+      "reasons": [
+        "duplicate-slice",
+        "conflicting-checksum"
+      ]
+    },
+    {
+      "sourceId": "A",
+      "partitionId": "P4",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "required": false,
+      "status": "hold",
+      "reasons": [
+        "missing-slice"
+      ]
+    },
+    {
+      "sourceId": "B",
+      "partitionId": "P5",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "required": true,
+      "status": "hold",
+      "reasons": [
+        "missing-slice"
+      ]
+    }
+  ],
+  "requiredCount": 4,
+  "requiredCovered": 1,
+  "coveragePercent": 25,
+  "unexpected": [
+    {
+      "recordId": "R4",
+      "status": "unexpected-key"
+    },
+    {
+      "recordId": "R5",
+      "status": "out-of-period"
+    }
+  ],
+  "gate": "hold",
+  "notice": "Coverage of supplied expected partition keys only. Checksums are supplied labels, not file hashes recomputed by this program."
+}

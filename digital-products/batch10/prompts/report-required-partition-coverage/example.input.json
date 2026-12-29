@@ -1,0 +1,92 @@
+{
+  "review": {
+    "window_start": "2027-01-01T00:00Z",
+    "window_end": "2027-01-03T00:00Z",
+    "cutoff": "2027-01-04T00:00Z",
+    "inventory_complete": true,
+    "receipt_snapshot_complete": true
+  },
+  "expected": [
+    {
+      "source_id": "SRC1",
+      "partition_key": "P1",
+      "start": "2027-01-01T00:00Z",
+      "end": "2027-01-02T00:00Z",
+      "expected_digest_alias": "H1"
+    },
+    {
+      "source_id": "SRC1",
+      "partition_key": "P2",
+      "start": "2027-01-02T00:00Z",
+      "end": "2027-01-03T00:00Z",
+      "expected_digest_alias": "H2"
+    },
+    {
+      "source_id": "SRC2",
+      "partition_key": "P1",
+      "start": "2027-01-01T00:00Z",
+      "end": "2027-01-02T00:00Z",
+      "expected_digest_alias": "H3"
+    },
+    {
+      "source_id": "SRC2",
+      "partition_key": "P2",
+      "start": "2027-01-02T00:00Z",
+      "end": "2027-01-03T00:00Z",
+      "expected_digest_alias": "H4"
+    }
+  ],
+  "received": [
+    {
+      "receipt_id": "R1",
+      "source_id": "SRC1",
+      "partition_key": "P1",
+      "start": "2027-01-01T00:00Z",
+      "end": "2027-01-02T00:00Z",
+      "received_at": "2027-01-03T03:00Z",
+      "digest_alias": "H1",
+      "evidence_ref": "REF1"
+    },
+    {
+      "receipt_id": "R2",
+      "source_id": "SRC1",
+      "partition_key": "P2",
+      "start": "2027-01-02T00:00Z",
+      "end": "2027-01-03T00:00Z",
+      "received_at": "2027-01-03T03:00Z",
+      "digest_alias": "H2",
+      "evidence_ref": "REF2"
+    },
+    {
+      "receipt_id": "R3",
+      "source_id": "SRC1",
+      "partition_key": "P2",
+      "start": "2027-01-02T00:00Z",
+      "end": "2027-01-03T00:00Z",
+      "received_at": "2027-01-03T03:00Z",
+      "digest_alias": "WRONG",
+      "evidence_ref": "REF3"
+    },
+    {
+      "receipt_id": "R4",
+      "source_id": "SRC2",
+      "partition_key": "P2",
+      "start": "2027-01-02T00:00Z",
+      "end": "2027-01-03T00:00Z",
+      "received_at": "2027-01-03T03:00Z",
+      "digest_alias": "H9",
+      "evidence_ref": "REF4"
+    },
+    {
+      "receipt_id": "R5",
+      "source_id": "SRC3",
+      "partition_key": "P9",
+      "start": "2027-01-01T00:00Z",
+      "end": "2027-01-02T00:00Z",
+      "received_at": "2027-01-03T03:00Z",
+      "digest_alias": "H5",
+      "evidence_ref": "REF5"
+    }
+  ],
+  "review_scope": "read-only partition receipt audit"
+}

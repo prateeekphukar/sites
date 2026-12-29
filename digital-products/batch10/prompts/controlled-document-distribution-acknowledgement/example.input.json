@@ -1,0 +1,70 @@
+{
+  "review": {
+    "cutoff": "2027-01-05T15:00Z",
+    "register_complete": true,
+    "ack_snapshot_complete": true
+  },
+  "issues": [
+    {
+      "document_id": "D1",
+      "current_revision": "R3",
+      "issued_at": "2027-01-04T09:00Z",
+      "issue_ref": "I1"
+    }
+  ],
+  "assignments": [
+    {
+      "assignment_id": "AS1",
+      "document_id": "D1",
+      "recipient_alias": "REC1"
+    },
+    {
+      "assignment_id": "AS2",
+      "document_id": "D1",
+      "recipient_alias": "REC2"
+    },
+    {
+      "assignment_id": "AS3",
+      "document_id": "D1",
+      "recipient_alias": "REC3"
+    },
+    {
+      "assignment_id": "AS4",
+      "document_id": "D1",
+      "recipient_alias": "REC4"
+    }
+  ],
+  "acknowledgements": [
+    {
+      "ack_id": "A1",
+      "assignment_id": "AS1",
+      "recipient_alias": "REC1",
+      "document_id": "D1",
+      "revision": "R3",
+      "received_at": "2027-01-04T10:00Z",
+      "ack_at": "2027-01-04T11:00Z",
+      "evidence_ref": "ACK1"
+    },
+    {
+      "ack_id": "A2",
+      "assignment_id": "AS2",
+      "recipient_alias": "REC2",
+      "document_id": "D1",
+      "revision": "R2",
+      "received_at": "2027-01-04T10:00Z",
+      "ack_at": "2027-01-04T11:00Z",
+      "evidence_ref": "ACK2"
+    },
+    {
+      "ack_id": "A4",
+      "assignment_id": "AS4",
+      "recipient_alias": "REC4",
+      "document_id": "D1",
+      "revision": "R3",
+      "received_at": "2027-01-04T10:00Z",
+      "ack_at": "2027-01-04T08:00Z",
+      "evidence_ref": "ACK4"
+    }
+  ],
+  "review_scope": "read-only distribution records"
+}

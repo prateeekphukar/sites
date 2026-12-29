@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Future event",
+    "input_change": "E5 dated after cutoff",
+    "expected": "Not joined if prior complete, future listed",
+    "model_executed": false
+  },
+  {
+    "scenario": "Invalid transition",
+    "input_change": "Resumed from not_joined",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate event identity",
+    "input_change": "E2 appears twice with conflicting event",
+    "expected": "Hold M2",
+    "model_executed": false
+  },
+  {
+    "scenario": "No intended members",
+    "input_change": "Empty complete inventory",
+    "expected": "Rate null",
+    "model_executed": false
+  }
+]

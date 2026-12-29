@@ -1,0 +1,63 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "source_id": "SRC1",
+      "partition_key": "P1",
+      "start": "2027-01-01T00:00Z",
+      "end": "2027-01-02T00:00Z",
+      "status": "covered",
+      "refs": [
+        "R1",
+        "REF1"
+      ],
+      "reason": "Exact source, scope, digest and received cutoff."
+    },
+    {
+      "source_id": "SRC1",
+      "partition_key": "P2",
+      "start": "2027-01-02T00:00Z",
+      "end": "2027-01-03T00:00Z",
+      "status": "hold",
+      "refs": [
+        "R2",
+        "R3"
+      ],
+      "reason": "Competing receipts; no evidenced supersession."
+    },
+    {
+      "source_id": "SRC2",
+      "partition_key": "P1",
+      "start": "2027-01-01T00:00Z",
+      "end": "2027-01-02T00:00Z",
+      "status": "missing",
+      "refs": [],
+      "reason": "No exact receipt in complete supplied snapshot."
+    },
+    {
+      "source_id": "SRC2",
+      "partition_key": "P2",
+      "start": "2027-01-02T00:00Z",
+      "end": "2027-01-03T00:00Z",
+      "status": "hold",
+      "refs": [
+        "R4"
+      ],
+      "reason": "Digest alias disagrees; inspect source."
+    }
+  ],
+  "metrics": {
+    "expected_distinct": 4,
+    "covered": 1,
+    "missing": 1,
+    "held": 2,
+    "coverage_fraction": 0.25
+  },
+  "unmatched_evidence_refs": [
+    "R5"
+  ],
+  "limitations": [
+    "Digest aliases supplied only; no actual data or cryptographic verification."
+  ],
+  "external_action_taken": false
+}

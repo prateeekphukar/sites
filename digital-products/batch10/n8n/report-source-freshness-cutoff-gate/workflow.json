@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Source freshness at report cutoff",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0100000-0000-4000-8000-000000000011",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"sources\": [\n    {\n      \"sourceId\": \"ORDERS\",\n      \"required\": true,\n      \"maxAgeMinutes\": 60\n    },\n    {\n      \"sourceId\": \"SUPPORT\",\n      \"required\": true,\n      \"maxAgeMinutes\": 60\n    },\n    {\n      \"sourceId\": \"CRM\",\n      \"required\": true,\n      \"maxAgeMinutes\": 60\n    },\n    {\n      \"sourceId\": \"WEB\",\n      \"required\": false,\n      \"maxAgeMinutes\": 60\n    },\n    {\n      \"sourceId\": \"FIN\",\n      \"required\": true,\n      \"maxAgeMinutes\": 60\n    }\n  ],\n  \"runs\": [\n    {\n      \"runId\": \"R1\",\n      \"sourceId\": \"ORDERS\",\n      \"finishedAt\": \"2027-01-31T16:30+05:30\",\n      \"status\": \"success\",\n      \"evidenceRef\": \"REF-R1\"\n    },\n    {\n      \"runId\": \"R2\",\n      \"sourceId\": \"SUPPORT\",\n      \"finishedAt\": \"2027-01-31T10:59Z\",\n      \"status\": \"success\",\n      \"evidenceRef\": \"REF-R2\"\n    },\n    {\n      \"runId\": \"R3\",\n      \"sourceId\": \"CRM\",\n      \"finishedAt\": \"2027-01-31T11:30Z\",\n      \"status\": \"success\",\n      \"evidenceRef\": \"REF-R3\"\n    },\n    {\n      \"runId\": \"R4\",\n      \"sourceId\": \"CRM\",\n      \"finishedAt\": \"2027-01-31T11:45Z\",\n      \"status\": \"failed\",\n      \"evidenceRef\": \"REF-R4\"\n    },\n    {\n      \"runId\": \"R5\",\n      \"sourceId\": \"WEB\",\n      \"finishedAt\": \"2027-01-31T11:50Z\",\n      \"status\": \"success\",\n      \"evidenceRef\": \"REF-R5\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0100000-0000-4000-8000-000000000012",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst sources=list('sources'),runs=list('runs');\nconst sid=r=>id(r.sourceId)?r.sourceId:null;\nconst sm=group(sources,sid),rm=group(runs,sid),rid=group(runs,r=>id(r.runId)?r.runId:null),ref=group(runs,r=>id(r.evidenceRef)?r.evidenceRef:null);\nconst unknown=unlinked([['sources',sources,sid],['runs',runs,sid]]);\nconst results=[];\nfor(const sourceId of new Set([...sm.keys(),...rm.keys()])){\n const s=sm.get(sourceId)||[],rs=rm.get(sourceId)||[];const reasons=[];let latest=null,ageMinutes=null,route='held',required=null;\n if(s.length!==1){reasons.push(s.length?'duplicate_source_definition':'unexpected_source');if(s.length&&s.every(({r})=>typeof r.required==='boolean'&&r.required===s[0].r.required))required=s[0].r.required;}\n else{const r=s[0].r;if(typeof r.required==='boolean')required=r.required;if(required===null||!integer(r.maxAgeMinutes,0,525600))reasons.push('invalid_source_policy');}\n const valid=[];\n for(const {r} of rs){const t=stamp(r.finishedAt);\n  if(!id(r.runId)||dup(rid,r.runId)||!id(r.evidenceRef)||dup(ref,r.evidenceRef)||t===null||!['success','failed'].includes(r.status)){reasons.push('invalid_or_duplicate_run_evidence');continue;}\n  if(t>cutoff){reasons.push('future_run_requires_review');continue;}\n  valid.push({r,t});\n }\n valid.sort((a,b)=>b.t-a.t);\n if(!valid.length)reasons.push('missing_run_at_cutoff');\n else if(valid.length>1&&valid[0].t===valid[1].t)reasons.push('ambiguous_latest_run');\n else if(valid[0].r.status!=='success')reasons.push('latest_run_failed');\n if(!reasons.length){latest=valid[0].t;ageMinutes=cutoff-latest;route=ageMinutes<=s[0].r.maxAgeMinutes?'fresh_at_cutoff':'stale_at_cutoff';}\n results.push({sourceId,required,route,ageMinutes,latestSuccessAt:latest===null?null:utc(latest),reasons:[...new Set(reasons)]});\n}\nconst required=results.filter(r=>r.required===true),fresh=required.filter(r=>r.route==='fresh_at_cutoff').length;\nreturn out({cutoff:utc(cutoff),results,unknown,requiredCount:required.length,requiredFresh:fresh,requiredFreshPercent:results.some(r=>r.required===null)||unknown.some(r=>r.source==='sources')?null:pct(fresh,required.length),unresolvedRequirementCount:results.filter(r=>r.required===null).length,optionalCount:results.filter(r=>r.required===false).length,reviewRequired:unknown.length>0||results.some(r=>r.required!==false&&r.route!=='fresh_at_cutoff'),reportPublished:false,dataTruthVerified:false});\n"
+      },
+      "id": "b0100000-0000-4000-8000-000000000013",
+      "name": "Review Source freshness at report cutoff",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Source freshness at report cutoff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0101000-0000-4000-8000-000000000001",
+  "tags": []
+}

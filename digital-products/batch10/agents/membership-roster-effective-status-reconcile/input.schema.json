@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Membership Roster Status Reconcile Input",
+  "type": "object",
+  "properties": {
+    "cutoff": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "roster_snapshot": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "member_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "snapshot_status": {
+            "enum": [
+              "active",
+              "paused",
+              "left",
+              "not_joined",
+              "unknown"
+            ]
+          },
+          "snapshot_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "member_alias",
+          "snapshot_status",
+          "snapshot_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "status_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "member_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "event_type": {
+            "enum": [
+              "join",
+              "active",
+              "pause",
+              "resume",
+              "leave",
+              "unknown"
+            ]
+          },
+          "effective_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "event_id",
+          "member_alias",
+          "event_type",
+          "effective_at",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "cutoff",
+    "roster_snapshot",
+    "status_events"
+  ],
+  "additionalProperties": false
+}

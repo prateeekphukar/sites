@@ -4,12 +4,13 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from catalog_store import read_verified_index
 
 ROOT = Path(__file__).resolve().parent
 CATS = ('code', 'notion', 'sheets', 'obsidian', 'python', 'n8n', 'agent', 'prompt')
 
 def load_records(root=ROOT):
-    index = json.loads((root/'catalog-index.json').read_text(encoding='utf-8'))
+    index = read_verified_index(root)
     for shard in index['shards']:
         p = root/shard['file']
         if root.resolve() not in p.resolve().parents:

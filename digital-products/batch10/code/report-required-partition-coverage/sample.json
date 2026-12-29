@@ -1,0 +1,93 @@
+{
+  "periodStart": "2027-01-01",
+  "periodEndExclusive": "2027-01-03",
+  "expected": [
+    {
+      "sourceId": "A",
+      "partitionId": "P1",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "required": true
+    },
+    {
+      "sourceId": "A",
+      "partitionId": "P2",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "required": true
+    },
+    {
+      "sourceId": "A",
+      "partitionId": "P3",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "required": true
+    },
+    {
+      "sourceId": "A",
+      "partitionId": "P4",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "required": false
+    },
+    {
+      "sourceId": "B",
+      "partitionId": "P5",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "required": true
+    }
+  ],
+  "received": [
+    {
+      "sourceId": "A",
+      "partitionId": "P1",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "recordId": "R1",
+      "state": "confirmed",
+      "evidence": "EV-R1",
+      "checksum": "HASH-R1"
+    },
+    {
+      "sourceId": "A",
+      "partitionId": "P3",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "recordId": "R2",
+      "state": "confirmed",
+      "evidence": "EV-R2",
+      "checksum": "HASH-R2"
+    },
+    {
+      "sourceId": "A",
+      "partitionId": "P3",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "recordId": "R3",
+      "state": "confirmed",
+      "evidence": "EV-R3",
+      "checksum": "HASH-R3"
+    },
+    {
+      "sourceId": "A",
+      "partitionId": "PX",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "recordId": "R4",
+      "state": "confirmed",
+      "evidence": "EV-R4",
+      "checksum": "HASH-R4"
+    },
+    {
+      "sourceId": "B",
+      "partitionId": "P5",
+      "start": "2026-12-31",
+      "end": "2027-01-01",
+      "recordId": "R5",
+      "state": "confirmed",
+      "evidence": "EV-R5",
+      "checksum": "HASH-R5"
+    }
+  ]
+}

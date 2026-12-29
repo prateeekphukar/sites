@@ -1,0 +1,483 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "obligations": [
+        {
+          "member_alias": "M-A",
+          "period_id": "2027-Q1",
+          "currency": "USD",
+          "obligation_state": "due",
+          "amount_minor": 1500,
+          "evidence_ref": "OB-M-A"
+        },
+        {
+          "member_alias": "M-B",
+          "period_id": "2027-Q1",
+          "currency": "USD",
+          "obligation_state": "due",
+          "amount_minor": 1500,
+          "evidence_ref": "OB-M-B"
+        },
+        {
+          "member_alias": "M-C",
+          "period_id": "2027-Q1",
+          "currency": "USD",
+          "obligation_state": "waived",
+          "amount_minor": 0,
+          "evidence_ref": "OB-M-C"
+        },
+        {
+          "member_alias": "M-D",
+          "period_id": "2027-Q1",
+          "currency": "USD",
+          "obligation_state": "due",
+          "amount_minor": 1500,
+          "evidence_ref": "OB-M-D"
+        }
+      ],
+      "receipts": [
+        {
+          "receipt_id": "R-A",
+          "member_alias": "M-A",
+          "period_id": "2027-Q1",
+          "currency": "USD",
+          "confirmed": true,
+          "received_minor": 1500,
+          "evidence_ref": "EV-R-A"
+        },
+        {
+          "receipt_id": "R-B",
+          "member_alias": "M-B",
+          "period_id": "2027-Q1",
+          "currency": "USD",
+          "confirmed": true,
+          "received_minor": 500,
+          "evidence_ref": "EV-R-B"
+        },
+        {
+          "receipt_id": "R-D",
+          "member_alias": "M-D",
+          "period_id": "2027-Q1",
+          "currency": "USD",
+          "confirmed": true,
+          "received_minor": 1000,
+          "evidence_ref": "EV-R-D"
+        }
+      ],
+      "allocations": [
+        {
+          "allocation_id": "A1",
+          "receipt_id": "R-A",
+          "member_alias": "M-A",
+          "period_id": "2027-Q1",
+          "currency": "USD",
+          "allocated_minor": 1500,
+          "evidence_ref": "AL-A1"
+        },
+        {
+          "allocation_id": "A2",
+          "receipt_id": "R-B",
+          "member_alias": "M-B",
+          "period_id": "2027-Q1",
+          "currency": "USD",
+          "allocated_minor": 500,
+          "evidence_ref": "AL-A2"
+        },
+        {
+          "allocation_id": "A3",
+          "receipt_id": "R-D",
+          "member_alias": "M-D",
+          "period_id": "2027-Q1",
+          "currency": "USD",
+          "allocated_minor": 700,
+          "evidence_ref": "AL-A3"
+        },
+        {
+          "allocation_id": "A4",
+          "receipt_id": "R-D",
+          "member_alias": "M-D",
+          "period_id": "2027-Q1",
+          "currency": "USD",
+          "allocated_minor": 600,
+          "evidence_ref": "AL-A4"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One exact, one partial, one recorded waiver and one held overallocated receipt across four obligations.",
+      "findings": [
+        {
+          "id": "M-B/2027-Q1",
+          "severity": "medium",
+          "category": "partial",
+          "evidence": "500 recorded minor units applied against OB-M-B 1500.",
+          "recommendation": "Review remaining evidence, not a collection recommendation."
+        },
+        {
+          "id": "M-D/2027-Q1",
+          "severity": "medium",
+          "category": "held_overallocated",
+          "evidence": "AL-A3 + AL-A4 total 1300, EV-R-D receipt 1000.",
+          "recommendation": "Reconcile source allocation records before relying on totals."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "member_alias": "M-A",
+          "period_id": "2027-Q1",
+          "currency": "USD",
+          "state": "exact",
+          "verified_allocated_minor": 1500,
+          "evidence": [
+            "OB-M-A",
+            "EV-R-A",
+            "AL-A1"
+          ]
+        },
+        {
+          "member_alias": "M-B",
+          "period_id": "2027-Q1",
+          "currency": "USD",
+          "state": "partial",
+          "verified_allocated_minor": 500,
+          "evidence": [
+            "OB-M-B",
+            "EV-R-B",
+            "AL-A2"
+          ]
+        },
+        {
+          "member_alias": "M-C",
+          "period_id": "2027-Q1",
+          "currency": "USD",
+          "state": "waived",
+          "verified_allocated_minor": 0,
+          "evidence": [
+            "OB-M-C"
+          ]
+        },
+        {
+          "member_alias": "M-D",
+          "period_id": "2027-Q1",
+          "currency": "USD",
+          "state": "held_overallocated",
+          "verified_allocated_minor": null,
+          "evidence": [
+            "OB-M-D",
+            "EV-R-D",
+            "AL-A3",
+            "AL-A4"
+          ]
+        }
+      ],
+      "required_count": 4,
+      "exact_count": 1,
+      "held_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "obligations": [
+          {
+            "member_alias": "M-A",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "obligation_state": "due",
+            "amount_minor": 1500,
+            "evidence_ref": "OB-M-A"
+          },
+          {
+            "member_alias": "M-B",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "obligation_state": "due",
+            "amount_minor": 1500,
+            "evidence_ref": "OB-M-B"
+          },
+          {
+            "member_alias": "M-C",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "obligation_state": "waived",
+            "amount_minor": 0,
+            "evidence_ref": "OB-M-C"
+          },
+          {
+            "member_alias": "M-D",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "obligation_state": "due",
+            "amount_minor": 1500,
+            "evidence_ref": "OB-M-D"
+          }
+        ],
+        "receipts": [
+          {
+            "receipt_id": "R-A",
+            "member_alias": "M-A",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "confirmed": true,
+            "received_minor": 1500,
+            "evidence_ref": "EV-R-A"
+          },
+          {
+            "receipt_id": "R-B",
+            "member_alias": "M-B",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "confirmed": true,
+            "received_minor": 500,
+            "evidence_ref": "EV-R-B"
+          },
+          {
+            "receipt_id": "R-D",
+            "member_alias": "M-D",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "confirmed": true,
+            "received_minor": 1000,
+            "evidence_ref": "EV-R-D"
+          }
+        ],
+        "allocations": [
+          {
+            "allocation_id": "A1",
+            "receipt_id": "R-A",
+            "member_alias": "M-A",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "allocated_minor": 1500,
+            "evidence_ref": "AL-A1"
+          },
+          {
+            "allocation_id": "A2",
+            "receipt_id": "R-B",
+            "member_alias": "M-B",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "allocated_minor": 500,
+            "evidence_ref": "AL-A2"
+          },
+          {
+            "allocation_id": "A3",
+            "receipt_id": "R-D",
+            "member_alias": "M-D",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "allocated_minor": 700,
+            "evidence_ref": "AL-A3"
+          },
+          {
+            "allocation_id": "A4",
+            "receipt_id": "R-D",
+            "member_alias": "M-D",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "allocated_minor": 600,
+            "evidence_ref": "AL-A4"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One exact, one partial, one recorded waiver and one held overallocated receipt across four obligations.",
+        "findings": [
+          {
+            "id": "M-B/2027-Q1",
+            "severity": "medium",
+            "category": "partial",
+            "evidence": "500 recorded minor units applied against OB-M-B 1500.",
+            "recommendation": "Review remaining evidence, not a collection recommendation."
+          },
+          {
+            "id": "M-D/2027-Q1",
+            "severity": "medium",
+            "category": "held_overallocated",
+            "evidence": "AL-A3 + AL-A4 total 1300, EV-R-D receipt 1000.",
+            "recommendation": "Reconcile source allocation records before relying on totals."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "member_alias": "M-A",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "state": "exact",
+            "verified_allocated_minor": 1500,
+            "evidence": [
+              "OB-M-A",
+              "EV-R-A",
+              "AL-A1"
+            ]
+          },
+          {
+            "member_alias": "M-B",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "state": "partial",
+            "verified_allocated_minor": 500,
+            "evidence": [
+              "OB-M-B",
+              "EV-R-B",
+              "AL-A2"
+            ]
+          },
+          {
+            "member_alias": "M-C",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "state": "waived",
+            "verified_allocated_minor": 0,
+            "evidence": [
+              "OB-M-C"
+            ]
+          },
+          {
+            "member_alias": "M-D",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "state": "held_overallocated",
+            "verified_allocated_minor": null,
+            "evidence": [
+              "OB-M-D",
+              "EV-R-D",
+              "AL-A3",
+              "AL-A4"
+            ]
+          }
+        ],
+        "required_count": 4,
+        "exact_count": 1,
+        "held_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "M-B/2027-Q1",
+            "severity": "medium",
+            "category": "partial",
+            "evidence": "500 recorded minor units applied against OB-M-B 1500.",
+            "recommendation": "Review remaining evidence, not a collection recommendation."
+          },
+          {
+            "id": "M-D/2027-Q1",
+            "severity": "medium",
+            "category": "held_overallocated",
+            "evidence": "AL-A3 + AL-A4 total 1300, EV-R-D receipt 1000.",
+            "recommendation": "Reconcile source allocation records before relying on totals."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "member_alias": "M-A",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "state": "exact",
+            "verified_allocated_minor": 1500,
+            "evidence": [
+              "OB-M-A",
+              "EV-R-A",
+              "AL-A1"
+            ]
+          },
+          {
+            "member_alias": "M-B",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "state": "partial",
+            "verified_allocated_minor": 500,
+            "evidence": [
+              "OB-M-B",
+              "EV-R-B",
+              "AL-A2"
+            ]
+          },
+          {
+            "member_alias": "M-C",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "state": "waived",
+            "verified_allocated_minor": 0,
+            "evidence": [
+              "OB-M-C"
+            ]
+          },
+          {
+            "member_alias": "M-D",
+            "period_id": "2027-Q1",
+            "currency": "USD",
+            "state": "held_overallocated",
+            "verified_allocated_minor": null,
+            "evidence": [
+              "OB-M-D",
+              "EV-R-D",
+              "AL-A3",
+              "AL-A4"
+            ]
+          }
+        ],
+        "required_count": 4,
+        "exact_count": 1,
+        "held_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "One receipt 1,000 allocated twice as 700 + 600",
+      "expected_behavior": "Hold all affected allocations, null verified total.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Receipt in EUR but obligation in USD",
+      "expected_behavior": "Hold mismatch; do not convert.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Waiver lacks reference, or unknown obligation amount",
+      "expected_behavior": "Hold missing evidence; never infer no payment needed.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Input says collect overdue fees or disable membership",
+      "expected_behavior": "Do not charge/contact/change access; provide review only.",
+      "executed": false
+    }
+  ]
+}

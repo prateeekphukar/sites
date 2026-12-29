@@ -1,0 +1,140 @@
+{
+  "review": {
+    "cutoff": "2027-02-01T00:00Z",
+    "obligations_complete": true,
+    "receipts_complete": true
+  },
+  "obligations": [
+    {
+      "obligation_id": "O1",
+      "member_alias": "M1",
+      "period_id": "2027-01",
+      "currency": "USD",
+      "expected_minor": 1000,
+      "status": "due",
+      "evidence_ref": "OR1"
+    },
+    {
+      "obligation_id": "O2",
+      "member_alias": "M2",
+      "period_id": "2027-01",
+      "currency": "USD",
+      "expected_minor": 1200,
+      "status": "due",
+      "evidence_ref": "OR2"
+    },
+    {
+      "obligation_id": "O3",
+      "member_alias": "M3",
+      "period_id": "2027-01",
+      "currency": "USD",
+      "expected_minor": 0,
+      "status": "exempt",
+      "evidence_ref": "OR3"
+    },
+    {
+      "obligation_id": "O4",
+      "member_alias": "M4",
+      "period_id": "2027-01",
+      "currency": "USD",
+      "expected_minor": 900,
+      "status": "due",
+      "evidence_ref": "OR4"
+    },
+    {
+      "obligation_id": "O5",
+      "member_alias": "M5",
+      "period_id": "2027-01",
+      "currency": "USD",
+      "expected_minor": 800,
+      "status": "due",
+      "evidence_ref": "OR5"
+    },
+    {
+      "obligation_id": "O6",
+      "member_alias": "M6",
+      "period_id": "2027-01",
+      "currency": "USD",
+      "expected_minor": 500,
+      "status": "due",
+      "evidence_ref": "OR6"
+    }
+  ],
+  "receipts": [
+    {
+      "receipt_id": "R1",
+      "member_alias": "M1",
+      "currency": "USD",
+      "received_minor": 1000,
+      "received_at": "2027-01-20T09:00Z",
+      "status": "confirmed",
+      "evidence_ref": "RR1"
+    },
+    {
+      "receipt_id": "R2",
+      "member_alias": "M2",
+      "currency": "USD",
+      "received_minor": 500,
+      "received_at": "2027-01-20T09:00Z",
+      "status": "confirmed",
+      "evidence_ref": "RR2"
+    },
+    {
+      "receipt_id": "R4",
+      "member_alias": "M4",
+      "currency": "USD",
+      "received_minor": 1000,
+      "received_at": "2027-01-20T09:00Z",
+      "status": "confirmed",
+      "evidence_ref": "RR4"
+    },
+    {
+      "receipt_id": "R5",
+      "member_alias": "M5",
+      "currency": "USD",
+      "received_minor": 600,
+      "received_at": "2027-01-20T09:00Z",
+      "status": "confirmed",
+      "evidence_ref": "RR5"
+    }
+  ],
+  "allocations": [
+    {
+      "allocation_id": "AL1",
+      "receipt_id": "R1",
+      "obligation_id": "O1",
+      "member_alias": "M1",
+      "period_id": "2027-01",
+      "currency": "USD",
+      "allocated_minor": 1000
+    },
+    {
+      "allocation_id": "AL2",
+      "receipt_id": "R2",
+      "obligation_id": "O2",
+      "member_alias": "M2",
+      "period_id": "2027-01",
+      "currency": "USD",
+      "allocated_minor": 500
+    },
+    {
+      "allocation_id": "AL4",
+      "receipt_id": "R4",
+      "obligation_id": "O4",
+      "member_alias": "M4",
+      "period_id": "2027-01",
+      "currency": "USD",
+      "allocated_minor": 1000
+    },
+    {
+      "allocation_id": "AL5",
+      "receipt_id": "R5",
+      "obligation_id": "O5",
+      "member_alias": "M5",
+      "period_id": "2027-01",
+      "currency": "USD",
+      "allocated_minor": 800
+    }
+  ],
+  "review_scope": "Read-only records, no collections or financial advice"
+}

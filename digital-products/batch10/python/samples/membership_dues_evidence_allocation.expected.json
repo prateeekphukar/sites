@@ -1,0 +1,53 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "exact": 1,
+    "hold_receipt_conflict": 2,
+    "missing_receipt_allocation": 1,
+    "over": 1,
+    "partial": 1,
+    "waived_recorded": 1
+  },
+  "held_receipt_ids": [
+    "R4",
+    "R5"
+  ],
+  "obligations": {
+    "O1": {
+      "due_minor": 1000,
+      "status": "exact",
+      "verified_allocated_minor": 1000
+    },
+    "O2": {
+      "due_minor": 1000,
+      "status": "partial",
+      "verified_allocated_minor": 400
+    },
+    "O3": {
+      "due_minor": 0,
+      "status": "waived_recorded",
+      "verified_allocated_minor": 0
+    },
+    "O4": {
+      "due_minor": 1000,
+      "status": "hold_receipt_conflict",
+      "verified_allocated_minor": null
+    },
+    "O5": {
+      "due_minor": 1500,
+      "status": "hold_receipt_conflict",
+      "verified_allocated_minor": null
+    },
+    "O6": {
+      "due_minor": 1000,
+      "status": "missing_receipt_allocation",
+      "verified_allocated_minor": 0
+    },
+    "O7": {
+      "due_minor": 1000,
+      "status": "over",
+      "verified_allocated_minor": 1200
+    }
+  },
+  "unallocated_receipt_ids": []
+}

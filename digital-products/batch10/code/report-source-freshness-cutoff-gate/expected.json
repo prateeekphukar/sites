@@ -1,0 +1,73 @@
+{
+  "cutoff": "2027-01-02T12:00:00.000Z",
+  "rows": [
+    {
+      "sourceId": "A",
+      "required": true,
+      "status": "fresh-recorded",
+      "latestEventAt": "2027-01-02T11:00:00.000Z",
+      "successfulAgeMinutes": 60,
+      "reasons": []
+    },
+    {
+      "sourceId": "B",
+      "required": true,
+      "status": "hold",
+      "latestEventAt": "2027-01-02T10:59:00.000Z",
+      "successfulAgeMinutes": 61,
+      "reasons": [
+        "stale"
+      ]
+    },
+    {
+      "sourceId": "C",
+      "required": true,
+      "status": "hold",
+      "latestEventAt": "2027-01-02T11:30:00.000Z",
+      "successfulAgeMinutes": null,
+      "reasons": [
+        "latest-failed"
+      ]
+    },
+    {
+      "sourceId": "D",
+      "required": false,
+      "status": "hold",
+      "latestEventAt": null,
+      "successfulAgeMinutes": null,
+      "reasons": [
+        "future-event",
+        "no-cutoff-record"
+      ]
+    },
+    {
+      "sourceId": "E",
+      "required": true,
+      "status": "hold",
+      "latestEventAt": null,
+      "successfulAgeMinutes": null,
+      "reasons": [
+        "no-cutoff-record"
+      ]
+    },
+    {
+      "sourceId": "F",
+      "required": true,
+      "status": "hold",
+      "latestEventAt": "2027-01-02T11:00:00.000Z",
+      "successfulAgeMinutes": null,
+      "reasons": [
+        "missing-evidence"
+      ]
+    }
+  ],
+  "requiredCount": 5,
+  "requiredFresh": 1,
+  "requiredFreshPercent": 20,
+  "optionalCount": 1,
+  "unexpectedEventIds": [
+    "R6"
+  ],
+  "gate": "hold",
+  "notice": "Supplied logs only; freshness does not prove completeness or correctness. No live connectivity."
+}

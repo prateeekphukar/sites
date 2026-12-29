@@ -1,0 +1,68 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "assignment_id": "AS1",
+      "document_id": "D1",
+      "recipient_alias": "REC1",
+      "current_revision": "R3",
+      "status": "acknowledged_recorded",
+      "refs": [
+        "I1",
+        "A1",
+        "ACK1"
+      ],
+      "reason": "Exact issued revision and valid chronological evidence."
+    },
+    {
+      "assignment_id": "AS2",
+      "document_id": "D1",
+      "recipient_alias": "REC2",
+      "current_revision": "R3",
+      "status": "wrong_revision",
+      "refs": [
+        "I1",
+        "A2",
+        "ACK2"
+      ],
+      "reason": "Receipt is for R2, not current R3."
+    },
+    {
+      "assignment_id": "AS3",
+      "document_id": "D1",
+      "recipient_alias": "REC3",
+      "current_revision": "R3",
+      "status": "missing_ack",
+      "refs": [
+        "I1"
+      ],
+      "reason": "No matching ack in supplied complete snapshot."
+    },
+    {
+      "assignment_id": "AS4",
+      "document_id": "D1",
+      "recipient_alias": "REC4",
+      "current_revision": "R3",
+      "status": "hold",
+      "refs": [
+        "I1",
+        "A4",
+        "ACK4"
+      ],
+      "reason": "Ack precedes receipt and issue; verify chronology."
+    }
+  ],
+  "metrics": {
+    "intended_pairs": 4,
+    "acknowledged": 1,
+    "wrong_revision": 1,
+    "missing": 1,
+    "held": 1,
+    "ack_fraction": 0.25
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Recorded acknowledgements are not proof of actual reading or regulatory compliance."
+  ],
+  "external_action_taken": false
+}

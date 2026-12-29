@@ -5,6 +5,7 @@ not an additional commercial product. Run after verify_catalog.py and shard chec
 """
 from pathlib import Path
 import argparse, json, collections, urllib.parse
+from catalog_store import read_verified_index, digest
 ROOT=Path(__file__).resolve().parent
 LABELS={'code':'Code utilities','notion':'Notion import kits','sheets':'Sheets workbooks',
         'obsidian':'Obsidian vaults/notes','python':'Python tools','n8n':'n8n starters',
@@ -19,7 +20,12 @@ def target(item,platform):
     return ident
 def build(batch):
     path=ROOT/'manifests'/f'batch-{batch:02d}.json'
-    data=json.loads(path.read_text())
+    index=read_verified_index(ROOT)
+    matches=[s for s in index['shards'] if s['file']==str(path.relative_to(ROOT))]
+    if len(matches)!=1: raise ValueError('Batch not present in checked index')
+    raw=path.read_bytes()
+    if digest(raw)!=matches[0]['sha256']: raise ValueError('Batch shard checksum mismatch')
+    data=json.loads(raw)
     buckets=collections.defaultdict(list)
     for item in data['templates']: buckets[item['platform']].append(item)
     for item in data['product_kits']: buckets[item['category']].append(item)

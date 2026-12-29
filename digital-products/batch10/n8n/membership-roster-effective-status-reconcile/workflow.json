@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Effective membership roster status reconciliation",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0100000-0000-4000-8000-000000000061",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"roster\": [\n    {\n      \"memberAlias\": \"MEM-A\",\n      \"status\": \"active\",\n      \"snapshotAt\": \"2027-01-31T12:00Z\",\n      \"snapshotRef\": \"SNAP-MEM-A\"\n    },\n    {\n      \"memberAlias\": \"MEM-B\",\n      \"status\": \"active\",\n      \"snapshotAt\": \"2027-01-31T12:00Z\",\n      \"snapshotRef\": \"SNAP-MEM-B\"\n    },\n    {\n      \"memberAlias\": \"MEM-C\",\n      \"status\": \"paused\",\n      \"snapshotAt\": \"2027-01-31T12:00Z\",\n      \"snapshotRef\": \"SNAP-MEM-C\"\n    },\n    {\n      \"memberAlias\": \"MEM-D\",\n      \"status\": \"left\",\n      \"snapshotAt\": \"2027-01-31T12:00Z\",\n      \"snapshotRef\": \"SNAP-MEM-D\"\n    }\n  ],\n  \"events\": [\n    {\n      \"eventId\": \"E1\",\n      \"memberAlias\": \"MEM-A\",\n      \"event\": \"joined\",\n      \"effectiveAt\": \"2027-01-01T10:00Z\",\n      \"evidenceRef\": \"REF-E1\"\n    },\n    {\n      \"eventId\": \"E2\",\n      \"memberAlias\": \"MEM-A\",\n      \"event\": \"paused\",\n      \"effectiveAt\": \"2027-02-01T10:00Z\",\n      \"evidenceRef\": \"REF-E2\"\n    },\n    {\n      \"eventId\": \"E3\",\n      \"memberAlias\": \"MEM-B\",\n      \"event\": \"joined\",\n      \"effectiveAt\": \"2027-01-01T10:00Z\",\n      \"evidenceRef\": \"REF-E3\"\n    },\n    {\n      \"eventId\": \"E4\",\n      \"memberAlias\": \"MEM-B\",\n      \"event\": \"paused\",\n      \"effectiveAt\": \"2027-01-05T10:00Z\",\n      \"evidenceRef\": \"REF-E4\"\n    },\n    {\n      \"eventId\": \"E5\",\n      \"memberAlias\": \"MEM-C\",\n      \"event\": \"paused\",\n      \"effectiveAt\": \"2027-01-05T10:00Z\",\n      \"evidenceRef\": \"REF-E5\"\n    },\n    {\n      \"eventId\": \"E6\",\n      \"memberAlias\": \"MEM-D\",\n      \"event\": \"joined\",\n      \"effectiveAt\": \"2027-01-02T10:00Z\",\n      \"evidenceRef\": \"REF-E6\"\n    },\n    {\n      \"eventId\": \"E7\",\n      \"memberAlias\": \"MEM-D\",\n      \"event\": \"left\",\n      \"effectiveAt\": \"2027-01-05T10:00Z\",\n      \"evidenceRef\": \"REF-E7\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0100000-0000-4000-8000-000000000062",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst roster=list('roster'),events=list('events');\nconst member=r=>id(r.memberAlias)?r.memberAlias:null;\nconst rm=group(roster,member),em=group(events,member),ei=group(events,r=>id(r.eventId)?r.eventId:null),rf=group(events,r=>id(r.evidenceRef)?r.evidenceRef:null);\nconst unknown=unlinked([['roster',roster,member],['events',events,member]]);\nconst results=[];\nfor(const memberAlias of new Set([...rm.keys(),...em.keys()])){\n const rs=rm.get(memberAlias)||[],es=em.get(memberAlias)||[],r=rs.length===1?rs[0].r:null,reasons=[],future=[],history=[];\n if(!r||!['active','paused','left'].includes(r.status)||!id(r.snapshotRef)||stamp(r.snapshotAt)!==cutoff)reasons.push('missing_duplicate_or_invalid_cutoff_snapshot');\n for(const {r:e} of es){const t=stamp(e.effectiveAt);if(!id(e.eventId)||dup(ei,e.eventId)||!id(e.evidenceRef)||dup(rf,e.evidenceRef)||t===null||!['joined','paused','resumed','left'].includes(e.event)){reasons.push('invalid_or_duplicate_event');continue;}\n if(t>cutoff)future.push(e.eventId);else history.push({e,t});}\n history.sort((a,b)=>a.t-b.t);\n if(history.some((v,i)=>i>0&&history[i-1].t===v.t))reasons.push('ambiguous_simultaneous_transition');\n if(!history.length)reasons.push('missing_status_history_at_cutoff');\n let derived=null;\n if(!reasons.length){for(const {e} of history){const next=e.event==='joined'&&derived===null?'active':e.event==='paused'&&derived==='active'?'paused':e.event==='resumed'&&derived==='paused'?'active':e.event==='left'&&['active','paused'].includes(derived)?'left':null;\n if(next===null){reasons.push('unsupported_status_transition');break;}derived=next;}}\n if(reasons.length)derived=null;\n const route=reasons.length?'held':derived===r.status?'recorded_status_match':'status_mismatch';\n results.push({memberAlias,recordedStatus:r&&id(r.status)?r.status:null,derivedStatus:derived,route,excludedFutureEventIds:future,reasons:[...new Set(reasons)]});\n}\nconst matched=results.filter(r=>r.route==='recorded_status_match').length;\nreturn out({cutoff:utc(cutoff),results,unknown,memberAliasCount:results.length,matchedDistinct:matched,matchPercent:unknown.length?null:pct(matched,results.length),reviewRequired:unknown.length>0||results.some(r=>r.route!=='recorded_status_match'),memberAccessChanged:false,memberContacted:false});\n"
+      },
+      "id": "b0100000-0000-4000-8000-000000000063",
+      "name": "Review Effective membership roster status reconciliation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Effective membership roster status reconciliation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0101000-0000-4000-8000-000000000006",
+  "tags": []
+}

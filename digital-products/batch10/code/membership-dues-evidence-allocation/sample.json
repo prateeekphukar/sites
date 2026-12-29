@@ -1,0 +1,141 @@
+{
+  "obligations": [
+    {
+      "memberId": "A",
+      "period": "JAN",
+      "currency": "INR",
+      "state": "due",
+      "dueMinor": 1000,
+      "evidence": "OB-A-JAN"
+    },
+    {
+      "memberId": "A",
+      "period": "FEB",
+      "currency": "INR",
+      "state": "due",
+      "dueMinor": 1000,
+      "evidence": "OB-A-FEB"
+    },
+    {
+      "memberId": "B",
+      "period": "JAN",
+      "currency": "INR",
+      "state": "due",
+      "dueMinor": 1000,
+      "evidence": "OB-B-JAN"
+    },
+    {
+      "memberId": "C",
+      "period": "JAN",
+      "currency": "INR",
+      "state": "waived",
+      "dueMinor": 0,
+      "evidence": "OB-C-JAN"
+    },
+    {
+      "memberId": "D",
+      "period": "JAN",
+      "currency": "INR",
+      "state": "due",
+      "dueMinor": 1000,
+      "evidence": "OB-D-JAN"
+    },
+    {
+      "memberId": "E",
+      "period": "JAN",
+      "currency": "USD",
+      "state": "due",
+      "dueMinor": 1000,
+      "evidence": "OB-E-JAN"
+    }
+  ],
+  "receipts": [
+    {
+      "receiptId": "R1",
+      "memberId": "A",
+      "currency": "INR",
+      "totalMinor": 1500,
+      "state": "confirmed",
+      "evidence": "REC-R1",
+      "periods": [
+        "JAN",
+        "FEB"
+      ]
+    },
+    {
+      "receiptId": "R2",
+      "memberId": "B",
+      "currency": "INR",
+      "totalMinor": 800,
+      "state": "confirmed",
+      "evidence": "REC-R2",
+      "periods": [
+        "JAN"
+      ]
+    },
+    {
+      "receiptId": "R3",
+      "memberId": "D",
+      "currency": "INR",
+      "totalMinor": 1000,
+      "state": "confirmed",
+      "evidence": "REC-R3",
+      "periods": [
+        "JAN"
+      ]
+    },
+    {
+      "receiptId": "R4",
+      "memberId": "E",
+      "currency": "USD",
+      "totalMinor": 1000,
+      "state": "confirmed",
+      "evidence": "REC-R4",
+      "periods": [
+        "JAN"
+      ]
+    }
+  ],
+  "allocations": [
+    {
+      "allocationId": "L1",
+      "receiptId": "R1",
+      "memberId": "A",
+      "period": "JAN",
+      "currency": "INR",
+      "amountMinor": 1000
+    },
+    {
+      "allocationId": "L2",
+      "receiptId": "R1",
+      "memberId": "A",
+      "period": "FEB",
+      "currency": "INR",
+      "amountMinor": 500
+    },
+    {
+      "allocationId": "L3",
+      "receiptId": "R2",
+      "memberId": "B",
+      "period": "JAN",
+      "currency": "INR",
+      "amountMinor": 900
+    },
+    {
+      "allocationId": "L4",
+      "receiptId": "R3",
+      "memberId": "D",
+      "period": "MAR",
+      "currency": "INR",
+      "amountMinor": 1000
+    },
+    {
+      "allocationId": "L5",
+      "receiptId": "R4",
+      "memberId": "E",
+      "period": "JAN",
+      "currency": "USD",
+      "amountMinor": 1000
+    }
+  ]
+}

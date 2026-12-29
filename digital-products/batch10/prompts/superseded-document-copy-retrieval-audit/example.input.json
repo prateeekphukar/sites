@@ -1,0 +1,99 @@
+{
+  "review": {
+    "cutoff": "2027-01-05T15:00Z",
+    "copy_inventory_complete_for_known_scope": true,
+    "retrieval_snapshot_complete": true
+  },
+  "revisions": [
+    {
+      "document_id": "D1",
+      "old_revision": "R1",
+      "current_revision": "R2",
+      "superseded_at": "2027-01-03T10:00Z",
+      "issue_ref": "REV1"
+    }
+  ],
+  "copies": [
+    {
+      "copy_id": "C1",
+      "document_id": "D1",
+      "location_alias": "LOC1",
+      "old_revision": "R1"
+    },
+    {
+      "copy_id": "C2",
+      "document_id": "D1",
+      "location_alias": "LOC2",
+      "old_revision": "R1"
+    },
+    {
+      "copy_id": "C3",
+      "document_id": "D1",
+      "location_alias": "LOC3",
+      "old_revision": "R1"
+    },
+    {
+      "copy_id": "C4",
+      "document_id": "D1",
+      "location_alias": "LOC4",
+      "old_revision": "R1"
+    },
+    {
+      "copy_id": "C5",
+      "document_id": "D1",
+      "location_alias": "LOC5",
+      "old_revision": "R1"
+    }
+  ],
+  "retrievals": [
+    {
+      "record_id": "W1",
+      "copy_id": "C1",
+      "document_id": "D1",
+      "location_alias": "LOC1",
+      "old_revision": "R1",
+      "action": "withdrawn",
+      "occurred_at": "2027-01-04T10:00Z",
+      "withdrawal_ref": "WR1",
+      "replacement_revision": null,
+      "replacement_ref": null
+    },
+    {
+      "record_id": "W2",
+      "copy_id": "C2",
+      "document_id": "D1",
+      "location_alias": "LOC2",
+      "old_revision": "R1",
+      "action": "replaced",
+      "occurred_at": "2027-01-04T10:00Z",
+      "withdrawal_ref": "WR2",
+      "replacement_revision": "R2",
+      "replacement_ref": "RP2"
+    },
+    {
+      "record_id": "W3",
+      "copy_id": "C3",
+      "document_id": "D1",
+      "location_alias": "LOC3",
+      "old_revision": "R1",
+      "action": "replaced",
+      "occurred_at": "2027-01-04T10:00Z",
+      "withdrawal_ref": null,
+      "replacement_revision": "R2",
+      "replacement_ref": "RP3"
+    },
+    {
+      "record_id": "W5",
+      "copy_id": "C5",
+      "document_id": "D1",
+      "location_alias": "LOC5",
+      "old_revision": "R1",
+      "action": "replaced",
+      "occurred_at": "2027-01-04T10:00Z",
+      "withdrawal_ref": "WR5",
+      "replacement_revision": "R3",
+      "replacement_ref": "RP5"
+    }
+  ],
+  "review_scope": "read-only known-copy audit"
+}

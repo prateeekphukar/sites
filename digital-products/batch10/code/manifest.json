@@ -1,0 +1,79 @@
+{
+  "category": "code",
+  "count": 6,
+  "runtime": "Node.js 18+; tested Node v24.24.0",
+  "dependencies": [],
+  "tests": {
+    "command": "node --test test.mjs",
+    "passed": 59,
+    "failed": 0
+  },
+  "kits": [
+    {
+      "id": "report-source-freshness-cutoff-gate",
+      "workflow_family": "report-source-freshness-cutoff-gate",
+      "entrypoint": "report-source-freshness-cutoff-gate/index.mjs",
+      "runner": "run.mjs",
+      "sample": "report-source-freshness-cutoff-gate/sample.json",
+      "expected": "report-source-freshness-cutoff-gate/expected.json",
+      "guide": "report-source-freshness-cutoff-gate/README.md",
+      "graphic": "report-source-freshness-cutoff-gate/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "report-required-partition-coverage",
+      "workflow_family": "report-required-partition-coverage",
+      "entrypoint": "report-required-partition-coverage/index.mjs",
+      "runner": "run.mjs",
+      "sample": "report-required-partition-coverage/sample.json",
+      "expected": "report-required-partition-coverage/expected.json",
+      "guide": "report-required-partition-coverage/README.md",
+      "graphic": "report-required-partition-coverage/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "controlled-document-distribution-acknowledgement",
+      "workflow_family": "controlled-document-distribution-acknowledgement",
+      "entrypoint": "controlled-document-distribution-acknowledgement/index.mjs",
+      "runner": "run.mjs",
+      "sample": "controlled-document-distribution-acknowledgement/sample.json",
+      "expected": "controlled-document-distribution-acknowledgement/expected.json",
+      "guide": "controlled-document-distribution-acknowledgement/README.md",
+      "graphic": "controlled-document-distribution-acknowledgement/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "superseded-document-copy-retrieval-audit",
+      "workflow_family": "superseded-document-copy-retrieval-audit",
+      "entrypoint": "superseded-document-copy-retrieval-audit/index.mjs",
+      "runner": "run.mjs",
+      "sample": "superseded-document-copy-retrieval-audit/sample.json",
+      "expected": "superseded-document-copy-retrieval-audit/expected.json",
+      "guide": "superseded-document-copy-retrieval-audit/README.md",
+      "graphic": "superseded-document-copy-retrieval-audit/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "membership-dues-evidence-allocation",
+      "workflow_family": "membership-dues-evidence-allocation",
+      "entrypoint": "membership-dues-evidence-allocation/index.mjs",
+      "runner": "run.mjs",
+      "sample": "membership-dues-evidence-allocation/sample.json",
+      "expected": "membership-dues-evidence-allocation/expected.json",
+      "guide": "membership-dues-evidence-allocation/README.md",
+      "graphic": "membership-dues-evidence-allocation/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "membership-roster-effective-status-reconcile",
+      "workflow_family": "membership-roster-effective-status-reconcile",
+      "entrypoint": "membership-roster-effective-status-reconcile/index.mjs",
+      "runner": "run.mjs",
+      "sample": "membership-roster-effective-status-reconcile/sample.json",
+      "expected": "membership-roster-effective-status-reconcile/expected.json",
+      "guide": "membership-roster-effective-status-reconcile/README.md",
+      "graphic": "membership-roster-effective-status-reconcile/diagram.svg",
+      "qa": "test.mjs"
+    }
+  ]
+}

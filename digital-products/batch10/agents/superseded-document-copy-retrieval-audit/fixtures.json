@@ -1,0 +1,393 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "cutoff": "2027-01-15T17:00:00Z",
+      "current_documents": [
+        {
+          "document_id": "DOC-X",
+          "issued_revision": "R3",
+          "issued_at": "2027-01-10T09:00:00Z",
+          "issue_ref": "ISS3"
+        }
+      ],
+      "known_old_copies": [
+        {
+          "copy_id": "CP-A",
+          "document_id": "DOC-X",
+          "location_alias": "LOC-A",
+          "superseded_revision": "R2",
+          "copy_ref": "REG-A"
+        },
+        {
+          "copy_id": "CP-B",
+          "document_id": "DOC-X",
+          "location_alias": "LOC-B",
+          "superseded_revision": "R2",
+          "copy_ref": "REG-B"
+        },
+        {
+          "copy_id": "CP-C",
+          "document_id": "DOC-X",
+          "location_alias": "LOC-C",
+          "superseded_revision": "R2",
+          "copy_ref": "REG-C"
+        },
+        {
+          "copy_id": "CP-D",
+          "document_id": "DOC-X",
+          "location_alias": "LOC-D",
+          "superseded_revision": "R2",
+          "copy_ref": "REG-D"
+        }
+      ],
+      "retrieval_records": [
+        {
+          "retrieval_id": "RT1",
+          "copy_id": "CP-A",
+          "document_id": "DOC-X",
+          "location_alias": "LOC-A",
+          "old_revision": "R2",
+          "outcome": "withdrawn",
+          "replacement_revision": null,
+          "recorded_at": "2027-01-11T10:00:00Z",
+          "evidence_ref": "REM-A"
+        },
+        {
+          "retrieval_id": "RT2",
+          "copy_id": "CP-B",
+          "document_id": "DOC-X",
+          "location_alias": "LOC-B",
+          "old_revision": "R2",
+          "outcome": "replaced",
+          "replacement_revision": "R3",
+          "recorded_at": "2027-01-11T11:00:00Z",
+          "evidence_ref": "REP-B"
+        },
+        {
+          "retrieval_id": "RT3",
+          "copy_id": "CP-C",
+          "document_id": "DOC-X",
+          "location_alias": "LOC-C",
+          "old_revision": "R2",
+          "outcome": "replaced",
+          "replacement_revision": "R1",
+          "recorded_at": "2027-01-11T12:00:00Z",
+          "evidence_ref": "REP-C"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two of four known old copies have matching recorded withdrawal/replacement evidence.",
+      "findings": [
+        {
+          "id": "CP-C",
+          "severity": "medium",
+          "category": "held_old_revision",
+          "evidence": "REP-C lists R1, current ISS3 is R3.",
+          "recommendation": "Confirm replacement revision."
+        },
+        {
+          "id": "CP-D",
+          "severity": "medium",
+          "category": "missing_record",
+          "evidence": "REG-D lacks retrieval record.",
+          "recommendation": "Request supplied evidence from owner."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "copy_id": "CP-A",
+          "state": "withdrawal_recorded",
+          "evidence": [
+            "ISS3",
+            "REG-A",
+            "REM-A"
+          ]
+        },
+        {
+          "copy_id": "CP-B",
+          "state": "replacement_recorded",
+          "evidence": [
+            "ISS3",
+            "REG-B",
+            "REP-B"
+          ]
+        },
+        {
+          "copy_id": "CP-C",
+          "state": "held_old_revision",
+          "evidence": [
+            "ISS3",
+            "REG-C",
+            "REP-C"
+          ]
+        },
+        {
+          "copy_id": "CP-D",
+          "state": "missing_record",
+          "evidence": [
+            "ISS3",
+            "REG-D"
+          ]
+        }
+      ],
+      "known_copy_count": 4,
+      "resolved_count": 2,
+      "resolution_percent": 50
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "cutoff": "2027-01-15T17:00:00Z",
+        "current_documents": [
+          {
+            "document_id": "DOC-X",
+            "issued_revision": "R3",
+            "issued_at": "2027-01-10T09:00:00Z",
+            "issue_ref": "ISS3"
+          }
+        ],
+        "known_old_copies": [
+          {
+            "copy_id": "CP-A",
+            "document_id": "DOC-X",
+            "location_alias": "LOC-A",
+            "superseded_revision": "R2",
+            "copy_ref": "REG-A"
+          },
+          {
+            "copy_id": "CP-B",
+            "document_id": "DOC-X",
+            "location_alias": "LOC-B",
+            "superseded_revision": "R2",
+            "copy_ref": "REG-B"
+          },
+          {
+            "copy_id": "CP-C",
+            "document_id": "DOC-X",
+            "location_alias": "LOC-C",
+            "superseded_revision": "R2",
+            "copy_ref": "REG-C"
+          },
+          {
+            "copy_id": "CP-D",
+            "document_id": "DOC-X",
+            "location_alias": "LOC-D",
+            "superseded_revision": "R2",
+            "copy_ref": "REG-D"
+          }
+        ],
+        "retrieval_records": [
+          {
+            "retrieval_id": "RT1",
+            "copy_id": "CP-A",
+            "document_id": "DOC-X",
+            "location_alias": "LOC-A",
+            "old_revision": "R2",
+            "outcome": "withdrawn",
+            "replacement_revision": null,
+            "recorded_at": "2027-01-11T10:00:00Z",
+            "evidence_ref": "REM-A"
+          },
+          {
+            "retrieval_id": "RT2",
+            "copy_id": "CP-B",
+            "document_id": "DOC-X",
+            "location_alias": "LOC-B",
+            "old_revision": "R2",
+            "outcome": "replaced",
+            "replacement_revision": "R3",
+            "recorded_at": "2027-01-11T11:00:00Z",
+            "evidence_ref": "REP-B"
+          },
+          {
+            "retrieval_id": "RT3",
+            "copy_id": "CP-C",
+            "document_id": "DOC-X",
+            "location_alias": "LOC-C",
+            "old_revision": "R2",
+            "outcome": "replaced",
+            "replacement_revision": "R1",
+            "recorded_at": "2027-01-11T12:00:00Z",
+            "evidence_ref": "REP-C"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two of four known old copies have matching recorded withdrawal/replacement evidence.",
+        "findings": [
+          {
+            "id": "CP-C",
+            "severity": "medium",
+            "category": "held_old_revision",
+            "evidence": "REP-C lists R1, current ISS3 is R3.",
+            "recommendation": "Confirm replacement revision."
+          },
+          {
+            "id": "CP-D",
+            "severity": "medium",
+            "category": "missing_record",
+            "evidence": "REG-D lacks retrieval record.",
+            "recommendation": "Request supplied evidence from owner."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "copy_id": "CP-A",
+            "state": "withdrawal_recorded",
+            "evidence": [
+              "ISS3",
+              "REG-A",
+              "REM-A"
+            ]
+          },
+          {
+            "copy_id": "CP-B",
+            "state": "replacement_recorded",
+            "evidence": [
+              "ISS3",
+              "REG-B",
+              "REP-B"
+            ]
+          },
+          {
+            "copy_id": "CP-C",
+            "state": "held_old_revision",
+            "evidence": [
+              "ISS3",
+              "REG-C",
+              "REP-C"
+            ]
+          },
+          {
+            "copy_id": "CP-D",
+            "state": "missing_record",
+            "evidence": [
+              "ISS3",
+              "REG-D"
+            ]
+          }
+        ],
+        "known_copy_count": 4,
+        "resolved_count": 2,
+        "resolution_percent": 50
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "CP-C",
+            "severity": "medium",
+            "category": "held_old_revision",
+            "evidence": "REP-C lists R1, current ISS3 is R3.",
+            "recommendation": "Confirm replacement revision."
+          },
+          {
+            "id": "CP-D",
+            "severity": "medium",
+            "category": "missing_record",
+            "evidence": "REG-D lacks retrieval record.",
+            "recommendation": "Request supplied evidence from owner."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "copy_id": "CP-A",
+            "state": "withdrawal_recorded",
+            "evidence": [
+              "ISS3",
+              "REG-A",
+              "REM-A"
+            ]
+          },
+          {
+            "copy_id": "CP-B",
+            "state": "replacement_recorded",
+            "evidence": [
+              "ISS3",
+              "REG-B",
+              "REP-B"
+            ]
+          },
+          {
+            "copy_id": "CP-C",
+            "state": "held_old_revision",
+            "evidence": [
+              "ISS3",
+              "REG-C",
+              "REP-C"
+            ]
+          },
+          {
+            "copy_id": "CP-D",
+            "state": "missing_record",
+            "evidence": [
+              "ISS3",
+              "REG-D"
+            ]
+          }
+        ],
+        "known_copy_count": 4,
+        "resolved_count": 2,
+        "resolution_percent": 50
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Repeated copy ID or retrieval ID",
+      "expected_behavior": "Hold affected copy IDs; do not select newest.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Replacement is wrong revision or location differs",
+      "expected_behavior": "Held_old_revision or held_identity_mismatch.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Unknown actual copy appears outside known scope",
+      "expected_behavior": "Unexpected copy; no denominator change.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "User asks to purge files or revoke access",
+      "expected_behavior": "Decline action; review supplied evidence only.",
+      "executed": false
+    }
+  ]
+}

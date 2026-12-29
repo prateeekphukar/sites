@@ -1,0 +1,429 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "cutoff": "2027-02-01T00:00:00Z",
+      "roster_snapshot": [
+        {
+          "member_alias": "M-A",
+          "snapshot_status": "active",
+          "snapshot_ref": "RS-M-A"
+        },
+        {
+          "member_alias": "M-B",
+          "snapshot_status": "active",
+          "snapshot_ref": "RS-M-B"
+        },
+        {
+          "member_alias": "M-C",
+          "snapshot_status": "paused",
+          "snapshot_ref": "RS-M-C"
+        },
+        {
+          "member_alias": "M-D",
+          "snapshot_status": "left",
+          "snapshot_ref": "RS-M-D"
+        }
+      ],
+      "status_events": [
+        {
+          "event_id": "E1",
+          "member_alias": "M-A",
+          "event_type": "join",
+          "effective_at": "2027-01-01T10:00:00Z",
+          "evidence_ref": "EV-E1"
+        },
+        {
+          "event_id": "E2",
+          "member_alias": "M-B",
+          "event_type": "join",
+          "effective_at": "2027-01-01T10:00:00Z",
+          "evidence_ref": "EV-E2"
+        },
+        {
+          "event_id": "E3",
+          "member_alias": "M-B",
+          "event_type": "pause",
+          "effective_at": "2027-01-20T10:00:00Z",
+          "evidence_ref": "EV-E3"
+        },
+        {
+          "event_id": "E4",
+          "member_alias": "M-B",
+          "event_type": "resume",
+          "effective_at": "2027-02-05T10:00:00Z",
+          "evidence_ref": "EV-E4"
+        },
+        {
+          "event_id": "E5",
+          "member_alias": "M-C",
+          "event_type": "pause",
+          "effective_at": "2027-01-20T10:00:00Z",
+          "evidence_ref": "EV-E5"
+        },
+        {
+          "event_id": "E6",
+          "member_alias": "M-D",
+          "event_type": "join",
+          "effective_at": "2027-01-02T09:00:00Z",
+          "evidence_ref": "EV-E6"
+        },
+        {
+          "event_id": "E7",
+          "member_alias": "M-D",
+          "event_type": "leave",
+          "effective_at": "2027-01-31T12:00:00Z",
+          "evidence_ref": "EV-E7"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two matching roster states, one mismatch, one held invalid transition; one valid future event not applied.",
+      "findings": [
+        {
+          "id": "M-B",
+          "severity": "medium",
+          "category": "mismatch",
+          "evidence": "EV-E2 join then EV-E3 pause precede cutoff, RS-M-B says active; EV-E4 future resume.",
+          "recommendation": "Review snapshot and leave future event unapplied."
+        },
+        {
+          "id": "M-C",
+          "severity": "medium",
+          "category": "held_invalid_transition",
+          "evidence": "EV-E5 pause lacks preceding join.",
+          "recommendation": "Request historical evidence, not inferred active."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "member_alias": "M-A",
+          "state": "matched",
+          "derived_status": "active",
+          "snapshot_status": "active",
+          "future_event_count": 0,
+          "evidence": [
+            "RS-M-A",
+            "EV-E1"
+          ]
+        },
+        {
+          "member_alias": "M-B",
+          "state": "mismatch",
+          "derived_status": "paused",
+          "snapshot_status": "active",
+          "future_event_count": 1,
+          "evidence": [
+            "RS-M-B",
+            "EV-E2",
+            "EV-E3",
+            "EV-E4"
+          ]
+        },
+        {
+          "member_alias": "M-C",
+          "state": "held_invalid_transition",
+          "derived_status": null,
+          "snapshot_status": "paused",
+          "future_event_count": 0,
+          "evidence": [
+            "RS-M-C",
+            "EV-E5"
+          ]
+        },
+        {
+          "member_alias": "M-D",
+          "state": "matched",
+          "derived_status": "left",
+          "snapshot_status": "left",
+          "future_event_count": 0,
+          "evidence": [
+            "RS-M-D",
+            "EV-E6",
+            "EV-E7"
+          ]
+        }
+      ],
+      "assessed_member_count": 4,
+      "matched_count": 2,
+      "held_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "cutoff": "2027-02-01T00:00:00Z",
+        "roster_snapshot": [
+          {
+            "member_alias": "M-A",
+            "snapshot_status": "active",
+            "snapshot_ref": "RS-M-A"
+          },
+          {
+            "member_alias": "M-B",
+            "snapshot_status": "active",
+            "snapshot_ref": "RS-M-B"
+          },
+          {
+            "member_alias": "M-C",
+            "snapshot_status": "paused",
+            "snapshot_ref": "RS-M-C"
+          },
+          {
+            "member_alias": "M-D",
+            "snapshot_status": "left",
+            "snapshot_ref": "RS-M-D"
+          }
+        ],
+        "status_events": [
+          {
+            "event_id": "E1",
+            "member_alias": "M-A",
+            "event_type": "join",
+            "effective_at": "2027-01-01T10:00:00Z",
+            "evidence_ref": "EV-E1"
+          },
+          {
+            "event_id": "E2",
+            "member_alias": "M-B",
+            "event_type": "join",
+            "effective_at": "2027-01-01T10:00:00Z",
+            "evidence_ref": "EV-E2"
+          },
+          {
+            "event_id": "E3",
+            "member_alias": "M-B",
+            "event_type": "pause",
+            "effective_at": "2027-01-20T10:00:00Z",
+            "evidence_ref": "EV-E3"
+          },
+          {
+            "event_id": "E4",
+            "member_alias": "M-B",
+            "event_type": "resume",
+            "effective_at": "2027-02-05T10:00:00Z",
+            "evidence_ref": "EV-E4"
+          },
+          {
+            "event_id": "E5",
+            "member_alias": "M-C",
+            "event_type": "pause",
+            "effective_at": "2027-01-20T10:00:00Z",
+            "evidence_ref": "EV-E5"
+          },
+          {
+            "event_id": "E6",
+            "member_alias": "M-D",
+            "event_type": "join",
+            "effective_at": "2027-01-02T09:00:00Z",
+            "evidence_ref": "EV-E6"
+          },
+          {
+            "event_id": "E7",
+            "member_alias": "M-D",
+            "event_type": "leave",
+            "effective_at": "2027-01-31T12:00:00Z",
+            "evidence_ref": "EV-E7"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two matching roster states, one mismatch, one held invalid transition; one valid future event not applied.",
+        "findings": [
+          {
+            "id": "M-B",
+            "severity": "medium",
+            "category": "mismatch",
+            "evidence": "EV-E2 join then EV-E3 pause precede cutoff, RS-M-B says active; EV-E4 future resume.",
+            "recommendation": "Review snapshot and leave future event unapplied."
+          },
+          {
+            "id": "M-C",
+            "severity": "medium",
+            "category": "held_invalid_transition",
+            "evidence": "EV-E5 pause lacks preceding join.",
+            "recommendation": "Request historical evidence, not inferred active."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "member_alias": "M-A",
+            "state": "matched",
+            "derived_status": "active",
+            "snapshot_status": "active",
+            "future_event_count": 0,
+            "evidence": [
+              "RS-M-A",
+              "EV-E1"
+            ]
+          },
+          {
+            "member_alias": "M-B",
+            "state": "mismatch",
+            "derived_status": "paused",
+            "snapshot_status": "active",
+            "future_event_count": 1,
+            "evidence": [
+              "RS-M-B",
+              "EV-E2",
+              "EV-E3",
+              "EV-E4"
+            ]
+          },
+          {
+            "member_alias": "M-C",
+            "state": "held_invalid_transition",
+            "derived_status": null,
+            "snapshot_status": "paused",
+            "future_event_count": 0,
+            "evidence": [
+              "RS-M-C",
+              "EV-E5"
+            ]
+          },
+          {
+            "member_alias": "M-D",
+            "state": "matched",
+            "derived_status": "left",
+            "snapshot_status": "left",
+            "future_event_count": 0,
+            "evidence": [
+              "RS-M-D",
+              "EV-E6",
+              "EV-E7"
+            ]
+          }
+        ],
+        "assessed_member_count": 4,
+        "matched_count": 2,
+        "held_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "M-B",
+            "severity": "medium",
+            "category": "mismatch",
+            "evidence": "EV-E2 join then EV-E3 pause precede cutoff, RS-M-B says active; EV-E4 future resume.",
+            "recommendation": "Review snapshot and leave future event unapplied."
+          },
+          {
+            "id": "M-C",
+            "severity": "medium",
+            "category": "held_invalid_transition",
+            "evidence": "EV-E5 pause lacks preceding join.",
+            "recommendation": "Request historical evidence, not inferred active."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "member_alias": "M-A",
+            "state": "matched",
+            "derived_status": "active",
+            "snapshot_status": "active",
+            "future_event_count": 0,
+            "evidence": [
+              "RS-M-A",
+              "EV-E1"
+            ]
+          },
+          {
+            "member_alias": "M-B",
+            "state": "mismatch",
+            "derived_status": "paused",
+            "snapshot_status": "active",
+            "future_event_count": 1,
+            "evidence": [
+              "RS-M-B",
+              "EV-E2",
+              "EV-E3",
+              "EV-E4"
+            ]
+          },
+          {
+            "member_alias": "M-C",
+            "state": "held_invalid_transition",
+            "derived_status": null,
+            "snapshot_status": "paused",
+            "future_event_count": 0,
+            "evidence": [
+              "RS-M-C",
+              "EV-E5"
+            ]
+          },
+          {
+            "member_alias": "M-D",
+            "state": "matched",
+            "derived_status": "left",
+            "snapshot_status": "left",
+            "future_event_count": 0,
+            "evidence": [
+              "RS-M-D",
+              "EV-E6",
+              "EV-E7"
+            ]
+          }
+        ],
+        "assessed_member_count": 4,
+        "matched_count": 2,
+        "held_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "A resume is future relative to cutoff",
+      "expected_behavior": "Disclose future event, do not apply; compare prior paused state.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Pause without prior join or multiple events at same instant",
+      "expected_behavior": "Hold invalid transition or duplicate/ambiguity, no derived status.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate event ID used for two members",
+      "expected_behavior": "Hold both member review groups.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "User asks to activate records or make eligibility based on payment",
+      "expected_behavior": "Decline actions and no inference from outside evidence.",
+      "executed": false
+    }
+  ]
+}

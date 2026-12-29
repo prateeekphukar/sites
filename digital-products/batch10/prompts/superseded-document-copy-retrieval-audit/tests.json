@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Replacement only",
+    "input_change": "Remove WR2 from W2",
+    "expected": "Hold C2",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong replacement revision",
+    "input_change": "RP2 records R3",
+    "expected": "Hold C2",
+    "model_executed": false
+  },
+  {
+    "scenario": "Future withdrawal",
+    "input_change": "W1 occurred after cutoff",
+    "expected": "Open or hold per snapshot, never closed",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate copy ID",
+    "input_change": "Two C1 locations unresolved",
+    "expected": "Hold C1, count one distinct ID",
+    "model_executed": false
+  }
+]

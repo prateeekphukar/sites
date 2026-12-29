@@ -1,0 +1,58 @@
+{
+  "rows": [
+    {
+      "documentId": "DOC",
+      "recipientId": "A",
+      "currentRevision": "v2",
+      "status": "exact-ack-recorded",
+      "reasons": []
+    },
+    {
+      "documentId": "DOC",
+      "recipientId": "B",
+      "currentRevision": "v2",
+      "status": "hold",
+      "reasons": [
+        "wrong-revision"
+      ]
+    },
+    {
+      "documentId": "DOC",
+      "recipientId": "C",
+      "currentRevision": "v2",
+      "status": "hold",
+      "reasons": [
+        "chronology-invalid"
+      ]
+    },
+    {
+      "documentId": "DOC",
+      "recipientId": "D",
+      "currentRevision": "v2",
+      "status": "hold",
+      "reasons": [
+        "ack-not-evidenced"
+      ]
+    },
+    {
+      "documentId": "DOC",
+      "recipientId": "E",
+      "currentRevision": "v2",
+      "status": "hold",
+      "reasons": [
+        "missing-ack-record"
+      ]
+    }
+  ],
+  "assignmentCount": 5,
+  "exactAcknowledged": 1,
+  "ackPercent": 20,
+  "unmatchedRecordIds": [
+    "A5"
+  ],
+  "unassignedDocumentIds": [
+    "DOC2"
+  ],
+  "gate": "hold",
+  "notice": "Recorded recipient acknowledgement only; no assumption the document was read, understood or approved. No sending or compliance decision."
+}

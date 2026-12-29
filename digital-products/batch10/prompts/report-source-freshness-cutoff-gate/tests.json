@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Threshold boundary",
+    "input_change": "E1 age 60 exactly",
+    "expected": "Fresh",
+    "model_executed": false
+  },
+  {
+    "scenario": "Failed after success",
+    "input_change": "E4 failed newer than E3",
+    "expected": "Hold S-C; no old-success fallback",
+    "model_executed": false
+  },
+  {
+    "scenario": "No required sources",
+    "input_change": "Set every source optional",
+    "expected": "Not assessable; rate null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate event",
+    "input_change": "Repeat E1 with conflicting timestamp",
+    "expected": "Hold S-A; no count double",
+    "model_executed": false
+  }
+]

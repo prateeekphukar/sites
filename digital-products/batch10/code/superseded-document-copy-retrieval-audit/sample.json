@@ -1,0 +1,95 @@
+{
+  "cutoff": "2027-01-02T12:00:00Z",
+  "documents": [
+    {
+      "documentId": "DOC",
+      "currentRevision": "v2",
+      "issuedAt": "2027-01-02T08:00Z",
+      "issueEvidence": "ISS-DOC"
+    }
+  ],
+  "copies": [
+    {
+      "copyId": "A",
+      "documentId": "DOC",
+      "oldRevision": "v1",
+      "location": "LOC-A"
+    },
+    {
+      "copyId": "B",
+      "documentId": "DOC",
+      "oldRevision": "v1",
+      "location": "LOC-B"
+    },
+    {
+      "copyId": "C",
+      "documentId": "DOC",
+      "oldRevision": "v1",
+      "location": "LOC-C"
+    },
+    {
+      "copyId": "D",
+      "documentId": "DOC",
+      "oldRevision": "v1",
+      "location": "LOC-D"
+    },
+    {
+      "copyId": "E",
+      "documentId": "DOC",
+      "oldRevision": "v2",
+      "location": "LOC-E"
+    }
+  ],
+  "retrievals": [
+    {
+      "recordId": "R1",
+      "copyId": "A",
+      "documentId": "DOC",
+      "oldRevision": "v1",
+      "state": "withdrawn",
+      "replacementRevision": null,
+      "at": "2027-01-02T10:00Z",
+      "evidence": "RET-R1"
+    },
+    {
+      "recordId": "R2",
+      "copyId": "B",
+      "documentId": "DOC",
+      "oldRevision": "v1",
+      "state": "replaced",
+      "replacementRevision": "v2",
+      "at": "2027-01-02T10:00Z",
+      "evidence": "RET-R2"
+    },
+    {
+      "recordId": "R3",
+      "copyId": "C",
+      "documentId": "DOC",
+      "oldRevision": "v1",
+      "state": "replaced",
+      "replacementRevision": "v1",
+      "at": "2027-01-02T10:00Z",
+      "evidence": "RET-R3"
+    },
+    {
+      "recordId": "R4",
+      "copyId": "E",
+      "documentId": "DOC",
+      "oldRevision": "v2",
+      "state": "withdrawn",
+      "replacementRevision": null,
+      "at": "2027-01-02T10:00Z",
+      "evidence": "RET-R4"
+    },
+    {
+      "recordId": "R5",
+      "copyId": "OTHER",
+      "documentId": "DOC",
+      "oldRevision": "v1",
+      "state": "withdrawn",
+      "replacementRevision": null,
+      "at": "2027-01-02T10:00Z",
+      "evidence": "RET-R5"
+    }
+  ]
+}

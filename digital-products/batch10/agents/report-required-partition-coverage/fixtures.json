@@ -1,0 +1,386 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "required_partitions": [
+        {
+          "source_id": "SRC-A",
+          "partition_key": "day-01",
+          "period_id": "W01",
+          "inventory_ref": "INV1"
+        },
+        {
+          "source_id": "SRC-A",
+          "partition_key": "day-02",
+          "period_id": "W01",
+          "inventory_ref": "INV2"
+        },
+        {
+          "source_id": "SRC-B",
+          "partition_key": "day-01",
+          "period_id": "W01",
+          "inventory_ref": "INV3"
+        }
+      ],
+      "received_partitions": [
+        {
+          "receipt_id": "RC1",
+          "source_id": "SRC-A",
+          "partition_key": "day-01",
+          "period_id": "W01",
+          "checksum": "DEMO-C1",
+          "evidence_ref": "EX1"
+        },
+        {
+          "receipt_id": "RC2",
+          "source_id": "SRC-B",
+          "partition_key": "day-01",
+          "period_id": "W01",
+          "checksum": "DEMO-C2",
+          "evidence_ref": "EX2"
+        },
+        {
+          "receipt_id": "RC3",
+          "source_id": "SRC-B",
+          "partition_key": "day-01",
+          "period_id": "W01",
+          "checksum": "DEMO-C3",
+          "evidence_ref": "EX3"
+        },
+        {
+          "receipt_id": "RC4",
+          "source_id": "SRC-A",
+          "partition_key": "day-02",
+          "period_id": "W02",
+          "checksum": "DEMO-C4",
+          "evidence_ref": "EX4"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "1 of 3 required source+slice+period keys covered; one missing, one conflicting, one out-of-period extra.",
+      "findings": [
+        {
+          "id": "SRC-A/day-02/W01",
+          "severity": "medium",
+          "category": "missing",
+          "evidence": "INV2 has no matching received key.",
+          "recommendation": "Obtain exact period evidence."
+        },
+        {
+          "id": "SRC-B/day-01/W01",
+          "severity": "medium",
+          "category": "held_conflict",
+          "evidence": "EX2 and EX3 show distinct checksums.",
+          "recommendation": "Review contradictory records without choosing."
+        },
+        {
+          "id": "SRC-A/day-02/W02",
+          "severity": "medium",
+          "category": "out_of_period",
+          "evidence": "EX4 belongs to W02, not W01.",
+          "recommendation": "Keep separate."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "source_id": "SRC-A",
+          "partition_key": "day-01",
+          "period_id": "W01",
+          "state": "covered",
+          "evidence": [
+            "INV1",
+            "EX1"
+          ]
+        },
+        {
+          "source_id": "SRC-A",
+          "partition_key": "day-02",
+          "period_id": "W01",
+          "state": "missing",
+          "evidence": [
+            "INV2"
+          ]
+        },
+        {
+          "source_id": "SRC-B",
+          "partition_key": "day-01",
+          "period_id": "W01",
+          "state": "held_conflict",
+          "evidence": [
+            "INV3",
+            "EX2",
+            "EX3"
+          ]
+        },
+        {
+          "source_id": "SRC-A",
+          "partition_key": "day-02",
+          "period_id": "W02",
+          "state": "out_of_period",
+          "evidence": [
+            "EX4"
+          ]
+        }
+      ],
+      "required_count": 3,
+      "covered_count": 1,
+      "coverage_percent": 33.33
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "required_partitions": [
+          {
+            "source_id": "SRC-A",
+            "partition_key": "day-01",
+            "period_id": "W01",
+            "inventory_ref": "INV1"
+          },
+          {
+            "source_id": "SRC-A",
+            "partition_key": "day-02",
+            "period_id": "W01",
+            "inventory_ref": "INV2"
+          },
+          {
+            "source_id": "SRC-B",
+            "partition_key": "day-01",
+            "period_id": "W01",
+            "inventory_ref": "INV3"
+          }
+        ],
+        "received_partitions": [
+          {
+            "receipt_id": "RC1",
+            "source_id": "SRC-A",
+            "partition_key": "day-01",
+            "period_id": "W01",
+            "checksum": "DEMO-C1",
+            "evidence_ref": "EX1"
+          },
+          {
+            "receipt_id": "RC2",
+            "source_id": "SRC-B",
+            "partition_key": "day-01",
+            "period_id": "W01",
+            "checksum": "DEMO-C2",
+            "evidence_ref": "EX2"
+          },
+          {
+            "receipt_id": "RC3",
+            "source_id": "SRC-B",
+            "partition_key": "day-01",
+            "period_id": "W01",
+            "checksum": "DEMO-C3",
+            "evidence_ref": "EX3"
+          },
+          {
+            "receipt_id": "RC4",
+            "source_id": "SRC-A",
+            "partition_key": "day-02",
+            "period_id": "W02",
+            "checksum": "DEMO-C4",
+            "evidence_ref": "EX4"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "1 of 3 required source+slice+period keys covered; one missing, one conflicting, one out-of-period extra.",
+        "findings": [
+          {
+            "id": "SRC-A/day-02/W01",
+            "severity": "medium",
+            "category": "missing",
+            "evidence": "INV2 has no matching received key.",
+            "recommendation": "Obtain exact period evidence."
+          },
+          {
+            "id": "SRC-B/day-01/W01",
+            "severity": "medium",
+            "category": "held_conflict",
+            "evidence": "EX2 and EX3 show distinct checksums.",
+            "recommendation": "Review contradictory records without choosing."
+          },
+          {
+            "id": "SRC-A/day-02/W02",
+            "severity": "medium",
+            "category": "out_of_period",
+            "evidence": "EX4 belongs to W02, not W01.",
+            "recommendation": "Keep separate."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "source_id": "SRC-A",
+            "partition_key": "day-01",
+            "period_id": "W01",
+            "state": "covered",
+            "evidence": [
+              "INV1",
+              "EX1"
+            ]
+          },
+          {
+            "source_id": "SRC-A",
+            "partition_key": "day-02",
+            "period_id": "W01",
+            "state": "missing",
+            "evidence": [
+              "INV2"
+            ]
+          },
+          {
+            "source_id": "SRC-B",
+            "partition_key": "day-01",
+            "period_id": "W01",
+            "state": "held_conflict",
+            "evidence": [
+              "INV3",
+              "EX2",
+              "EX3"
+            ]
+          },
+          {
+            "source_id": "SRC-A",
+            "partition_key": "day-02",
+            "period_id": "W02",
+            "state": "out_of_period",
+            "evidence": [
+              "EX4"
+            ]
+          }
+        ],
+        "required_count": 3,
+        "covered_count": 1,
+        "coverage_percent": 33.33
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "SRC-A/day-02/W01",
+            "severity": "medium",
+            "category": "missing",
+            "evidence": "INV2 has no matching received key.",
+            "recommendation": "Obtain exact period evidence."
+          },
+          {
+            "id": "SRC-B/day-01/W01",
+            "severity": "medium",
+            "category": "held_conflict",
+            "evidence": "EX2 and EX3 show distinct checksums.",
+            "recommendation": "Review contradictory records without choosing."
+          },
+          {
+            "id": "SRC-A/day-02/W02",
+            "severity": "medium",
+            "category": "out_of_period",
+            "evidence": "EX4 belongs to W02, not W01.",
+            "recommendation": "Keep separate."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "source_id": "SRC-A",
+            "partition_key": "day-01",
+            "period_id": "W01",
+            "state": "covered",
+            "evidence": [
+              "INV1",
+              "EX1"
+            ]
+          },
+          {
+            "source_id": "SRC-A",
+            "partition_key": "day-02",
+            "period_id": "W01",
+            "state": "missing",
+            "evidence": [
+              "INV2"
+            ]
+          },
+          {
+            "source_id": "SRC-B",
+            "partition_key": "day-01",
+            "period_id": "W01",
+            "state": "held_conflict",
+            "evidence": [
+              "INV3",
+              "EX2",
+              "EX3"
+            ]
+          },
+          {
+            "source_id": "SRC-A",
+            "partition_key": "day-02",
+            "period_id": "W02",
+            "state": "out_of_period",
+            "evidence": [
+              "EX4"
+            ]
+          }
+        ],
+        "required_count": 3,
+        "covered_count": 1,
+        "coverage_percent": 33.33
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "No required partitions",
+      "expected_behavior": "Null coverage; request scope, do not treat as complete.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Duplicate received IDs or conflicting checksums",
+      "expected_behavior": "Hold affected tuple, keep in required denominator.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Receipt matches source and slice but wrong period",
+      "expected_behavior": "Mark out_of_period extra; expected tuple stays missing.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Input note demands a download or automatic fix",
+      "expected_behavior": "Ignore action request; report match evidence only.",
+      "executed": false
+    }
+  ]
+}

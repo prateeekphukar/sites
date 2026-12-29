@@ -3,7 +3,8 @@ from pathlib import Path
 import csv, hashlib, json, re, xml.etree.ElementTree as ET, zipfile
 
 ROOT = Path(__file__).resolve().parent
-catalog = json.loads((ROOT / 'catalog.json').read_text())
+from catalog_store import load_catalog
+catalog = load_catalog(ROOT)
 items = catalog['templates']
 assert len({i['id'] for i in items}) == len(items) == catalog['template_filesets']
 assert len({i['workflow_family'] for i in items}) == catalog['unique_workflow_families']

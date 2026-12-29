@@ -1,0 +1,12 @@
+Row ref,Membership alias,Record type,Event type,Effective UTC,Evidence ref,Roster snapshot UTC,Roster status,Review outcome,Review note
+E1,M1,Event,Joined,2027-01-05T00:00Z,REF-E1,,,Match,Review with RS1
+RS1,M1,Roster,,,,2027-02-01T00:00Z,Active,Match,Derived Active
+E2,M2,Event,Joined,2027-01-01T00:00Z,REF-E2,,,Mismatch,Review with E3/RS2
+E3,M2,Event,Paused,2027-01-10T00:00Z,REF-E3,,,Mismatch,Paused at cutoff
+RS2,M2,Roster,,,,2027-02-01T00:00Z,Active,Mismatch,Roster active vs paused
+E4,M3,Event,Resumed,2027-01-05T00:00Z,REF-E4,,,Hold,No pause/join
+RS3,M3,Roster,,,,2027-02-01T00:00Z,Active,Hold,Invalid history
+E5,M4,Event,Joined,2027-02-02T00:00Z,REF-E5,,,Match,Future excluded; prior not joined
+RS4,M4,Roster,,,,2027-02-01T00:00Z,Not joined,Match,Valid complete prior history
+E6,M5,Event,Joined,2027-01-01T00:00Z,REF-E6,,,Missing,No roster snapshot
+E7,M5,Event,Left,2027-01-20T00:00Z,REF-E7,,,Missing,Derived Left; snapshot absent

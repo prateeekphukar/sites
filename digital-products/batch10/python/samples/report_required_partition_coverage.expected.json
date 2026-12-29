@@ -1,0 +1,46 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "covered": 1,
+    "hold_duplicate_evidence": 1,
+    "hold_duplicate_partition": 1,
+    "missing_partition": 1,
+    "period_mismatch": 1,
+    "unexpected_partition": 1
+  },
+  "coverage_fraction": 0.2,
+  "covered": 1,
+  "partitions": [
+    {
+      "partition_id": "P1",
+      "source_id": "S1",
+      "status": "covered"
+    },
+    {
+      "partition_id": "P2",
+      "source_id": "S1",
+      "status": "missing_partition"
+    },
+    {
+      "partition_id": "P3",
+      "source_id": "S2",
+      "status": "period_mismatch"
+    },
+    {
+      "partition_id": "P4",
+      "source_id": "S2",
+      "status": "hold_duplicate_partition"
+    },
+    {
+      "partition_id": "P5",
+      "source_id": "S3",
+      "status": "hold_duplicate_evidence"
+    },
+    {
+      "partition_id": "P6",
+      "source_id": "S4",
+      "status": "unexpected_partition"
+    }
+  ],
+  "required_distinct_keys": 5
+}

@@ -1,0 +1,98 @@
+{
+  "rows": [
+    {
+      "memberId": "A",
+      "period": "JAN",
+      "currency": "INR",
+      "dueMinor": 1000,
+      "confirmedAllocatedMinor": 1000,
+      "status": "exact-recorded",
+      "reasons": []
+    },
+    {
+      "memberId": "A",
+      "period": "FEB",
+      "currency": "INR",
+      "dueMinor": 1000,
+      "confirmedAllocatedMinor": 500,
+      "status": "partial-recorded",
+      "reasons": []
+    },
+    {
+      "memberId": "B",
+      "period": "JAN",
+      "currency": "INR",
+      "dueMinor": 1000,
+      "confirmedAllocatedMinor": null,
+      "status": "hold",
+      "reasons": [
+        "receipt-allocation-held"
+      ]
+    },
+    {
+      "memberId": "C",
+      "period": "JAN",
+      "currency": "INR",
+      "dueMinor": 0,
+      "confirmedAllocatedMinor": 0,
+      "status": "waived-recorded",
+      "reasons": []
+    },
+    {
+      "memberId": "D",
+      "period": "JAN",
+      "currency": "INR",
+      "dueMinor": 1000,
+      "confirmedAllocatedMinor": 0,
+      "status": "no-allocation-recorded",
+      "reasons": []
+    },
+    {
+      "memberId": "E",
+      "period": "JAN",
+      "currency": "USD",
+      "dueMinor": 1000,
+      "confirmedAllocatedMinor": 1000,
+      "status": "exact-recorded",
+      "reasons": []
+    }
+  ],
+  "receiptReviews": [
+    {
+      "receiptId": "R1",
+      "status": "receipt-allocation-recorded",
+      "unallocatedMinor": 0,
+      "reasons": []
+    },
+    {
+      "receiptId": "R2",
+      "status": "hold",
+      "unallocatedMinor": null,
+      "reasons": [
+        "receipt-overallocated"
+      ]
+    },
+    {
+      "receiptId": "R3",
+      "status": "hold",
+      "unallocatedMinor": null,
+      "reasons": [
+        "allocation-to-unregistered-obligation",
+        "receipt-period-mismatch"
+      ]
+    },
+    {
+      "receiptId": "R4",
+      "status": "receipt-allocation-recorded",
+      "unallocatedMinor": 0,
+      "reasons": []
+    }
+  ],
+  "obligationCount": 6,
+  "recordedReconciled": 3,
+  "reconciledPercent": 50,
+  "unmatchedAllocationIds": [
+    "L4"
+  ],
+  "notice": "Record review only, in supplied integer minor units; do not combine currencies. No charge, collection, tax, financial advice or access decision."
+}

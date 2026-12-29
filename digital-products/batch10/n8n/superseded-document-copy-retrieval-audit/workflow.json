@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Superseded copy retrieval evidence audit",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0100000-0000-4000-8000-000000000041",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"documents\": [\n    {\n      \"documentId\": \"DOC1\",\n      \"currentRevision\": \"R2\",\n      \"issuedAt\": \"2027-01-08T10:00Z\",\n      \"issueRef\": \"ISS1\",\n      \"supersededRevisions\": [\n        \"R1\"\n      ]\n    }\n  ],\n  \"copies\": [\n    {\n      \"copyId\": \"C1\",\n      \"documentId\": \"DOC1\",\n      \"locationAlias\": \"DESK-A\",\n      \"oldRevision\": \"R1\",\n      \"registerRef\": \"REG-C1\"\n    },\n    {\n      \"copyId\": \"C2\",\n      \"documentId\": \"DOC1\",\n      \"locationAlias\": \"DESK-B\",\n      \"oldRevision\": \"R1\",\n      \"registerRef\": \"REG-C2\"\n    },\n    {\n      \"copyId\": \"C3\",\n      \"documentId\": \"DOC1\",\n      \"locationAlias\": \"DESK-C\",\n      \"oldRevision\": \"R1\",\n      \"registerRef\": \"REG-C3\"\n    },\n    {\n      \"copyId\": \"C4\",\n      \"documentId\": \"DOC1\",\n      \"locationAlias\": \"DESK-D\",\n      \"oldRevision\": \"R1\",\n      \"registerRef\": \"REG-C4\"\n    }\n  ],\n  \"withdrawals\": [\n    {\n      \"withdrawalId\": \"W1\",\n      \"copyId\": \"C1\",\n      \"locationAlias\": \"DESK-A\",\n      \"oldRevision\": \"R1\",\n      \"action\": \"withdrawn\",\n      \"newRevision\": null,\n      \"recordedAt\": \"2027-01-12T10:00Z\",\n      \"evidenceRef\": \"REF-W1\"\n    },\n    {\n      \"withdrawalId\": \"W2\",\n      \"copyId\": \"C2\",\n      \"locationAlias\": \"DESK-B\",\n      \"oldRevision\": \"R1\",\n      \"action\": \"replaced\",\n      \"newRevision\": \"R2\",\n      \"recordedAt\": \"2027-01-12T10:00Z\",\n      \"evidenceRef\": \"REF-W2\"\n    },\n    {\n      \"withdrawalId\": \"W3\",\n      \"copyId\": \"C3\",\n      \"locationAlias\": \"DESK-C\",\n      \"oldRevision\": \"R1\",\n      \"action\": \"replaced\",\n      \"newRevision\": \"R1\",\n      \"recordedAt\": \"2027-01-12T10:00Z\",\n      \"evidenceRef\": \"REF-W3\"\n    },\n    {\n      \"withdrawalId\": \"W9\",\n      \"copyId\": \"C9\",\n      \"locationAlias\": \"DESK-Z\",\n      \"oldRevision\": \"R1\",\n      \"action\": \"withdrawn\",\n      \"newRevision\": null,\n      \"recordedAt\": \"2027-01-12T10:00Z\",\n      \"evidenceRef\": \"REF-W9\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0100000-0000-4000-8000-000000000042",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst docs=list('documents'),copies=list('copies'),withdrawals=list('withdrawals');\nconst docKey=r=>id(r.documentId)?r.documentId:null,cp=r=>id(r.copyId)?r.copyId:null;\nconst dm=group(docs,docKey),cm=group(copies,cp),wm=group(withdrawals,cp),ids=group(withdrawals,r=>id(r.withdrawalId)?r.withdrawalId:null),refs=group(withdrawals,r=>id(r.evidenceRef)?r.evidenceRef:null);\nconst unknown=unlinked([['documents',docs,docKey],['copies',copies,cp],['withdrawals',withdrawals,cp]]),results=[];\nfor(const copyId of new Set([...cm.keys(),...wm.keys()])){\n const cs=cm.get(copyId)||[],ws=wm.get(copyId)||[],c=cs.length===1?cs[0].r:null,w=ws.length===1?ws[0].r:null,reasons=[];\n const ds=c&&id(c.documentId)?dm.get(c.documentId)||[]:[],d=ds.length===1?ds[0].r:null;\n const issued=d?stamp(d.issuedAt):null,at=w?stamp(w.recordedAt):null;\n if(!c)reasons.push(cs.length?'duplicate_copy_id':'unknown_copy');\n if(c&&(!id(c.locationAlias)||!id(c.oldRevision)||!id(c.registerRef)||!d||!id(d.currentRevision)||!id(d.issueRef)||issued===null||issued>cutoff||!Array.isArray(d.supersededRevisions)||d.supersededRevisions.some(x=>!id(x))||new Set(d.supersededRevisions).size!==d.supersededRevisions.length||d.supersededRevisions.includes(d.currentRevision)))reasons.push('invalid_copy_or_current_issue');\n if(c&&d&&Array.isArray(d.supersededRevisions)&&!d.supersededRevisions.includes(c.oldRevision))reasons.push('copy_revision_not_confirmed_superseded');\n if(ws.length>1)reasons.push('duplicate_withdrawal_evidence');\n if(w&&(!c||!id(w.withdrawalId)||dup(ids,w.withdrawalId)||!id(w.evidenceRef)||dup(refs,w.evidenceRef)||w.oldRevision!==c.oldRevision||w.locationAlias!==c.locationAlias||!['withdrawn','replaced'].includes(w.action)||at===null||at>cutoff||(issued!==null&&at<issued)))reasons.push('invalid_or_mismatched_retrieval_evidence');\n if(w&&((w.action==='replaced'&&(!d||w.newRevision!==d.currentRevision))||(w.action==='withdrawn'&&w.newRevision!==null)))reasons.push('replacement_revision_mismatch');\n const route=reasons.length?'held':!w?'missing_retrieval_record':w.action==='replaced'?'recorded_replaced':'recorded_withdrawn';\n results.push({copyId,registered:cs.length>0,documentId:c?c.documentId:null,route,reasons});\n}\nconst documentsWithoutRegisteredCopies=[...dm.keys()].filter(d=>!copies.some(c=>obj(c)&&c.documentId===d&&cp(c)!==null));\nconst expected=results.filter(r=>r.registered).length,complete=results.filter(r=>['recorded_replaced','recorded_withdrawn'].includes(r.route)).length;\nreturn out({cutoff:utc(cutoff),results,unknown,copyRegisterCount:expected,completedRecords:complete,documentsWithoutRegisteredCopies,knownCopyCoveragePercent:unknown.some(r=>r.source==='copies')?null:pct(complete,expected),reviewRequired:unknown.length>0||documentsWithoutRegisteredCopies.length>0||results.some(r=>!['recorded_replaced','recorded_withdrawn'].includes(r.route)),filesRemoved:0,allActualCopiesVerified:false});\n"
+      },
+      "id": "b0100000-0000-4000-8000-000000000043",
+      "name": "Review Superseded copy retrieval evidence audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Superseded copy retrieval evidence audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0101000-0000-4000-8000-000000000004",
+  "tags": []
+}

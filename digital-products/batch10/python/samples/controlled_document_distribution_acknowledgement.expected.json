@@ -1,0 +1,46 @@
+{
+  "all_aligned": false,
+  "assignments": [
+    {
+      "doc_id": "D1",
+      "recipient_id": "P1",
+      "status": "exact_revision_ack_recorded"
+    },
+    {
+      "doc_id": "D1",
+      "recipient_id": "P2",
+      "status": "wrong_revision"
+    },
+    {
+      "doc_id": "D1",
+      "recipient_id": "P3",
+      "status": "missing_acknowledgement"
+    },
+    {
+      "doc_id": "D2",
+      "recipient_id": "P4",
+      "status": "hold_invalid"
+    },
+    {
+      "doc_id": "D2",
+      "recipient_id": "P5",
+      "status": "hold_duplicate_or_missing_master"
+    },
+    {
+      "doc_id": "D2",
+      "recipient_id": "P6",
+      "status": "unexpected_acknowledgement"
+    }
+  ],
+  "counts": {
+    "exact_revision_ack_recorded": 1,
+    "hold_duplicate_or_missing_master": 1,
+    "hold_invalid": 1,
+    "missing_acknowledgement": 1,
+    "unexpected_acknowledgement": 1,
+    "wrong_revision": 1
+  },
+  "documents_without_recipients": [
+    "D3"
+  ]
+}

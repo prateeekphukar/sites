@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Missing receipt",
+    "input_change": "No R1",
+    "expected": "SRC1/P1 missing if snapshot complete",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate same receipt",
+    "input_change": "Repeat R1",
+    "expected": "SRC1/P1 hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero inventory",
+    "input_change": "Expected empty and complete",
+    "expected": "Rate null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Fresh but incomplete",
+    "input_change": "R4 recent but wrong digest",
+    "expected": "Hold; freshness does not prove coverage",
+    "model_executed": false
+  }
+]

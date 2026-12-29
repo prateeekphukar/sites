@@ -1,0 +1,7 @@
+Obligation ID,Member alias,Period ID,Currency,Effective due minor,Obligation status,Obligation ref,Receipt ID,Receipt original minor,Receipt evidence ref,Allocation ID,Allocated minor,Receipt time UTC,Outcome,Review note
+O1,M1,2027-01,USD,1000,Due,OR1,R1,1000,RR1,AL1,1000,2027-01-20T09:00Z,Exact,Matching record
+O2,M2,2027-01,USD,1200,Due,OR2,R2,500,RR2,AL2,500,2027-01-20T09:00Z,Partial,-700 compared minor units
+O3,M3,2027-01,USD,0,Exempt,OR3,,,,,,,Exempt,Explicit recorded zero exemption
+O4,M4,2027-01,USD,900,Due,OR4,R4,1000,RR4,AL4,1000,2027-01-20T09:00Z,Over,Compared +100; reconcile only
+O5,M5,2027-01,USD,800,Due,OR5,R5,600,RR5,AL5,800,2027-01-20T09:00Z,Hold,Overallocated receipt
+O6,M6,2027-01,USD,500,Due,OR6,,,,,,,No verified allocation,Complete supplied snapshot

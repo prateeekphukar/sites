@@ -1,0 +1,37 @@
+{
+  "required_count": 5,
+  "required_fresh": 1,
+  "required_gate_pass": false,
+  "sources": {
+    "S1": {
+      "age_seconds": 3600,
+      "required": true,
+      "status": "fresh"
+    },
+    "S2": {
+      "age_seconds": 5400,
+      "required": true,
+      "status": "stale"
+    },
+    "S3": {
+      "age_seconds": null,
+      "required": true,
+      "status": "latest_failed"
+    },
+    "S4": {
+      "age_seconds": null,
+      "required": true,
+      "status": "missing_refresh"
+    },
+    "S5": {
+      "age_seconds": null,
+      "required": true,
+      "status": "hold_invalid"
+    },
+    "S6": {
+      "age_seconds": 300,
+      "required": false,
+      "status": "fresh"
+    }
+  }
+}

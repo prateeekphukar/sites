@@ -1,0 +1,77 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "member_alias": "M1",
+      "derived_status": "active",
+      "recorded_status": "active",
+      "status": "match",
+      "refs": [
+        "E1",
+        "RS1"
+      ],
+      "reason": "Valid joined event."
+    },
+    {
+      "member_alias": "M2",
+      "derived_status": "paused",
+      "recorded_status": "active",
+      "status": "mismatch",
+      "refs": [
+        "E2",
+        "E3",
+        "RS2"
+      ],
+      "reason": "Pause effective before cutoff."
+    },
+    {
+      "member_alias": "M3",
+      "derived_status": null,
+      "recorded_status": "active",
+      "status": "hold",
+      "refs": [
+        "E4",
+        "RS3"
+      ],
+      "reason": "Resume without recorded pause/join."
+    },
+    {
+      "member_alias": "M4",
+      "derived_status": "not_joined",
+      "recorded_status": "not_joined",
+      "status": "match",
+      "refs": [
+        "E5",
+        "RS4"
+      ],
+      "reason": "Future event excluded from current state."
+    },
+    {
+      "member_alias": "M5",
+      "derived_status": "left",
+      "recorded_status": null,
+      "status": "missing",
+      "refs": [
+        "E6",
+        "E7"
+      ],
+      "reason": "Roster entry missing in complete snapshot."
+    }
+  ],
+  "metrics": {
+    "distinct_members": 5,
+    "match": 2,
+    "mismatch": 1,
+    "missing": 1,
+    "held": 1,
+    "future_event_refs": [
+      "E5"
+    ],
+    "match_fraction": 0.4
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Roster evidence only; no membership eligibility or actual account status determination."
+  ],
+  "external_action_taken": false
+}

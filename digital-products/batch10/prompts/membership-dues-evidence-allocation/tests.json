@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Allocation exceeds receipt",
+    "input_change": "AL1 1100 but R1 1000",
+    "expected": "Hold O1, not over",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong currency",
+    "input_change": "AL2 EUR vs O2/R2 USD",
+    "expected": "Hold O2; no conversion",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero due explicit",
+    "input_change": "O3 exempt and documented",
+    "expected": "Exempt, excluded from due denominator",
+    "model_executed": false
+  },
+  {
+    "scenario": "Incomplete snapshot",
+    "input_change": "Receipts completeness false",
+    "expected": "Hold affected absent/ambiguous records; no zero inference",
+    "model_executed": false
+  }
+]

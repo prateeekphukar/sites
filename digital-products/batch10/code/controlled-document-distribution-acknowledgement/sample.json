@@ -1,0 +1,91 @@
+{
+  "cutoff": "2027-01-02T12:00:00Z",
+  "documents": [
+    {
+      "documentId": "DOC",
+      "revision": "v2",
+      "issuedAt": "2027-01-02T08:00Z",
+      "issueEvidence": "ISS-DOC"
+    },
+    {
+      "documentId": "DOC2",
+      "revision": "v2",
+      "issuedAt": "2027-01-02T08:00Z",
+      "issueEvidence": "ISS-DOC2"
+    }
+  ],
+  "recipients": [
+    {
+      "documentId": "DOC",
+      "recipientId": "A"
+    },
+    {
+      "documentId": "DOC",
+      "recipientId": "B"
+    },
+    {
+      "documentId": "DOC",
+      "recipientId": "C"
+    },
+    {
+      "documentId": "DOC",
+      "recipientId": "D"
+    },
+    {
+      "documentId": "DOC",
+      "recipientId": "E"
+    }
+  ],
+  "acknowledgements": [
+    {
+      "recordId": "A1",
+      "documentId": "DOC",
+      "recipientId": "A",
+      "revision": "v2",
+      "receivedAt": "2027-01-02T09:00Z",
+      "ackAt": "2027-01-02T10:00Z",
+      "state": "acknowledged",
+      "evidence": "ACK-A1"
+    },
+    {
+      "recordId": "A2",
+      "documentId": "DOC",
+      "recipientId": "B",
+      "revision": "v1",
+      "receivedAt": "2027-01-02T09:00Z",
+      "ackAt": "2027-01-02T10:00Z",
+      "state": "acknowledged",
+      "evidence": "ACK-A2"
+    },
+    {
+      "recordId": "A3",
+      "documentId": "DOC",
+      "recipientId": "C",
+      "revision": "v2",
+      "receivedAt": "2027-01-02T07:00Z",
+      "ackAt": "2027-01-02T10:00Z",
+      "state": "acknowledged",
+      "evidence": "ACK-A3"
+    },
+    {
+      "recordId": "A4",
+      "documentId": "DOC",
+      "recipientId": "D",
+      "revision": "v2",
+      "receivedAt": "2027-01-02T09:00Z",
+      "ackAt": "2027-01-02T10:00Z",
+      "state": "acknowledged",
+      "evidence": null
+    },
+    {
+      "recordId": "A5",
+      "documentId": "DOC",
+      "recipientId": "OTHER",
+      "revision": "v2",
+      "receivedAt": "2027-01-02T09:00Z",
+      "ackAt": "2027-01-02T10:00Z",
+      "state": "acknowledged",
+      "evidence": "ACK-A5"
+    }
+  ]
+}

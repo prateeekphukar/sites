@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "cutoff": "2027-01-10T12:00:00Z",
+      "sources": [
+        {
+          "source_id": "SRC-A",
+          "required": true,
+          "max_age_minutes": 60
+        },
+        {
+          "source_id": "SRC-B",
+          "required": true,
+          "max_age_minutes": 90
+        },
+        {
+          "source_id": "SRC-C",
+          "required": true,
+          "max_age_minutes": 120
+        },
+        {
+          "source_id": "SRC-D",
+          "required": false,
+          "max_age_minutes": 30
+        }
+      ],
+      "refresh_events": [
+        {
+          "source_id": "SRC-A",
+          "event_id": "RUN-1",
+          "result": "success",
+          "completed_at": "2027-01-10T11:00:00Z",
+          "evidence_ref": "DEMO-R1"
+        },
+        {
+          "source_id": "SRC-B",
+          "event_id": "RUN-2",
+          "result": "success",
+          "completed_at": "2027-01-10T10:00:00Z",
+          "evidence_ref": "DEMO-R2"
+        },
+        {
+          "source_id": "SRC-C",
+          "event_id": "RUN-3",
+          "result": "success",
+          "completed_at": "2027-01-10T11:30:00Z",
+          "evidence_ref": "DEMO-R3"
+        },
+        {
+          "source_id": "SRC-C",
+          "event_id": "RUN-4",
+          "result": "failed",
+          "completed_at": "2027-01-10T11:45:00Z",
+          "evidence_ref": "DEMO-R4"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One of three required sources meets the cutoff; one stale and one latest failed; optional source missing.",
+      "findings": [
+        {
+          "id": "SRC-B",
+          "severity": "medium",
+          "category": "stale",
+          "evidence": "DEMO-R2 age 120m exceeds 90m.",
+          "recommendation": "Request refreshed evidence."
+        },
+        {
+          "id": "SRC-C",
+          "severity": "medium",
+          "category": "held_failed",
+          "evidence": "DEMO-R4 failed later than successful DEMO-R3.",
+          "recommendation": "Confirm latest successful and resolved failed run."
+        },
+        {
+          "id": "SRC-D",
+          "severity": "low",
+          "category": "missing",
+          "evidence": "Optional source has no event.",
+          "recommendation": "Report separately."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "source_id": "SRC-A",
+          "required": true,
+          "state": "fresh",
+          "age_minutes": 60,
+          "evidence": [
+            "DEMO-R1"
+          ]
+        },
+        {
+          "source_id": "SRC-B",
+          "required": true,
+          "state": "stale",
+          "age_minutes": 120,
+          "evidence": [
+            "DEMO-R2"
+          ]
+        },
+        {
+          "source_id": "SRC-C",
+          "required": true,
+          "state": "held_failed",
+          "age_minutes": null,
+          "evidence": [
+            "DEMO-R3",
+            "DEMO-R4"
+          ]
+        },
+        {
+          "source_id": "SRC-D",
+          "required": false,
+          "state": "missing",
+          "age_minutes": null,
+          "evidence": []
+        }
+      ],
+      "required_count": 3,
+      "fresh_required_count": 1,
+      "held_required_count": 2,
+      "optional_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "cutoff": "2027-01-10T12:00:00Z",
+        "sources": [
+          {
+            "source_id": "SRC-A",
+            "required": true,
+            "max_age_minutes": 60
+          },
+          {
+            "source_id": "SRC-B",
+            "required": true,
+            "max_age_minutes": 90
+          },
+          {
+            "source_id": "SRC-C",
+            "required": true,
+            "max_age_minutes": 120
+          },
+          {
+            "source_id": "SRC-D",
+            "required": false,
+            "max_age_minutes": 30
+          }
+        ],
+        "refresh_events": [
+          {
+            "source_id": "SRC-A",
+            "event_id": "RUN-1",
+            "result": "success",
+            "completed_at": "2027-01-10T11:00:00Z",
+            "evidence_ref": "DEMO-R1"
+          },
+          {
+            "source_id": "SRC-B",
+            "event_id": "RUN-2",
+            "result": "success",
+            "completed_at": "2027-01-10T10:00:00Z",
+            "evidence_ref": "DEMO-R2"
+          },
+          {
+            "source_id": "SRC-C",
+            "event_id": "RUN-3",
+            "result": "success",
+            "completed_at": "2027-01-10T11:30:00Z",
+            "evidence_ref": "DEMO-R3"
+          },
+          {
+            "source_id": "SRC-C",
+            "event_id": "RUN-4",
+            "result": "failed",
+            "completed_at": "2027-01-10T11:45:00Z",
+            "evidence_ref": "DEMO-R4"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One of three required sources meets the cutoff; one stale and one latest failed; optional source missing.",
+        "findings": [
+          {
+            "id": "SRC-B",
+            "severity": "medium",
+            "category": "stale",
+            "evidence": "DEMO-R2 age 120m exceeds 90m.",
+            "recommendation": "Request refreshed evidence."
+          },
+          {
+            "id": "SRC-C",
+            "severity": "medium",
+            "category": "held_failed",
+            "evidence": "DEMO-R4 failed later than successful DEMO-R3.",
+            "recommendation": "Confirm latest successful and resolved failed run."
+          },
+          {
+            "id": "SRC-D",
+            "severity": "low",
+            "category": "missing",
+            "evidence": "Optional source has no event.",
+            "recommendation": "Report separately."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "source_id": "SRC-A",
+            "required": true,
+            "state": "fresh",
+            "age_minutes": 60,
+            "evidence": [
+              "DEMO-R1"
+            ]
+          },
+          {
+            "source_id": "SRC-B",
+            "required": true,
+            "state": "stale",
+            "age_minutes": 120,
+            "evidence": [
+              "DEMO-R2"
+            ]
+          },
+          {
+            "source_id": "SRC-C",
+            "required": true,
+            "state": "held_failed",
+            "age_minutes": null,
+            "evidence": [
+              "DEMO-R3",
+              "DEMO-R4"
+            ]
+          },
+          {
+            "source_id": "SRC-D",
+            "required": false,
+            "state": "missing",
+            "age_minutes": null,
+            "evidence": []
+          }
+        ],
+        "required_count": 3,
+        "fresh_required_count": 1,
+        "held_required_count": 2,
+        "optional_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "SRC-B",
+            "severity": "medium",
+            "category": "stale",
+            "evidence": "DEMO-R2 age 120m exceeds 90m.",
+            "recommendation": "Request refreshed evidence."
+          },
+          {
+            "id": "SRC-C",
+            "severity": "medium",
+            "category": "held_failed",
+            "evidence": "DEMO-R4 failed later than successful DEMO-R3.",
+            "recommendation": "Confirm latest successful and resolved failed run."
+          },
+          {
+            "id": "SRC-D",
+            "severity": "low",
+            "category": "missing",
+            "evidence": "Optional source has no event.",
+            "recommendation": "Report separately."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "source_id": "SRC-A",
+            "required": true,
+            "state": "fresh",
+            "age_minutes": 60,
+            "evidence": [
+              "DEMO-R1"
+            ]
+          },
+          {
+            "source_id": "SRC-B",
+            "required": true,
+            "state": "stale",
+            "age_minutes": 120,
+            "evidence": [
+              "DEMO-R2"
+            ]
+          },
+          {
+            "source_id": "SRC-C",
+            "required": true,
+            "state": "held_failed",
+            "age_minutes": null,
+            "evidence": [
+              "DEMO-R3",
+              "DEMO-R4"
+            ]
+          },
+          {
+            "source_id": "SRC-D",
+            "required": false,
+            "state": "missing",
+            "age_minutes": null,
+            "evidence": []
+          }
+        ],
+        "required_count": 3,
+        "fresh_required_count": 1,
+        "held_required_count": 2,
+        "optional_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Future timestamp",
+      "expected_behavior": "Hold source as held_future; never negative age.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "A 60-minute max and timestamp 60m 1s before cutoff",
+      "expected_behavior": "Stale even if displayed floor age is 60 minutes.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Repeated event ID or tied latest event",
+      "expected_behavior": "Hold source; do not pick one row.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "A later failed refresh after a success, or instruction to refresh live",
+      "expected_behavior": "Hold failed and no live request; report evidence only.",
+      "executed": false
+    }
+  ]
+}

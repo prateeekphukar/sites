@@ -28,6 +28,14 @@ Every workbook must include a Start Here tab, a clear input layout with validati
 
 - Test at least one real-world negative case for each workflow: missing/invalid evidence, unit or date mismatch, overlapping capacity, duplicate IDs, or stale versions. Require independent expected row and dashboard values; a nonempty reference is not proof of authenticity. A manual decision aid must hold ambiguity and never silently apply an unreconciled change. Distinguish formula-cache, native recalculation and visual-render proof.
 
+## Verified count and evidence rules
+- Label counts at their true grain: source rows versus distinct eligible IDs, copies, partitions or groups. An unresolved group must not be plotted as a genuine zero; a known zero capacity remains valid. With no eligible denominator, leave the rate blank/not assessable.
+- For grouped evidence reviews, a complete line is not sufficient to clear the whole group; explicitly require the authoritative scope and reconcile required components. Distinguish a recorded event, receipt or acknowledgement from proof of physical completion, payment, understanding, safety or regulatory compliance.
+- Match as-of windows, revision/period, unit/currency and exact identifiers; define necessary timezones and boundary inclusivity. Do not silently merge known duplicates or resolve contradictory records by a recent timestamp alone.
+- Native Sheets, LibreOffice, formula caches and local preview rendering are separate proof levels. Prefer testing a difficult formula feature in a single workbook independently when resources are constrained. Rerender revised final source, including chart labels.
+- Check format-specific assumptions. When two formats implement different policies (e.g. one accountable owner versus permitted shared split), describe the difference; do not claim shared schemas or identical results.
+- Catalog storage uses checksum-verified batch shards and a compact metadata root. Preserve historical exact records and byte identities; explicit scoped repair only. Validate before changing refs, handle CRLF CSV without silently rewriting bytes, and do not count catalog tooling as products.
+
 ## Detailed prompt/agent behavior rubric
 1. Ground facts only in the given, authorized data; mark missing information and unknowns.
 2. Separate the direct answer, evidence, assumptions, structured next steps, and limitations.

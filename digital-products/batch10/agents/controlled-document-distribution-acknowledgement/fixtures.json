@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "cutoff": "2027-01-12T18:00:00Z",
+      "issued_documents": [
+        {
+          "document_id": "DOC-A",
+          "current_revision": "R2",
+          "issued_at": "2027-01-10T09:00:00Z",
+          "issue_ref": "ISS2"
+        }
+      ],
+      "recipient_assignments": [
+        {
+          "document_id": "DOC-A",
+          "recipient_alias": "ROLE-1",
+          "assignment_ref": "ASN1"
+        },
+        {
+          "document_id": "DOC-A",
+          "recipient_alias": "ROLE-2",
+          "assignment_ref": "ASN2"
+        },
+        {
+          "document_id": "DOC-A",
+          "recipient_alias": "ROLE-3",
+          "assignment_ref": "ASN3"
+        }
+      ],
+      "ack_records": [
+        {
+          "ack_id": "AK1",
+          "document_id": "DOC-A",
+          "recipient_alias": "ROLE-1",
+          "revision": "R2",
+          "received_at": "2027-01-10T11:00:00Z",
+          "ack_at": "2027-01-10T13:00:00Z",
+          "receipt_ref": "REC1",
+          "ack_ref": "REF1"
+        },
+        {
+          "ack_id": "AK2",
+          "document_id": "DOC-A",
+          "recipient_alias": "ROLE-2",
+          "revision": "R1",
+          "received_at": "2027-01-10T12:00:00Z",
+          "ack_at": "2027-01-11T13:00:00Z",
+          "receipt_ref": "REC2",
+          "ack_ref": "REF2"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One of three designated recipient-document pairs has exact recorded current-revision acknowledgement.",
+      "findings": [
+        {
+          "id": "DOC-A/ROLE-2",
+          "severity": "medium",
+          "category": "wrong_revision",
+          "evidence": "REF2 records R1, current ISS2 is R2.",
+          "recommendation": "Request records for current revision."
+        },
+        {
+          "id": "DOC-A/ROLE-3",
+          "severity": "medium",
+          "category": "missing_ack",
+          "evidence": "ASN3 has no matching ack record.",
+          "recommendation": "Review missing receipt/ack evidence."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "document_id": "DOC-A",
+          "recipient_alias": "ROLE-1",
+          "state": "acknowledged_current",
+          "evidence": [
+            "ISS2",
+            "ASN1",
+            "REC1",
+            "REF1"
+          ]
+        },
+        {
+          "document_id": "DOC-A",
+          "recipient_alias": "ROLE-2",
+          "state": "wrong_revision",
+          "evidence": [
+            "ISS2",
+            "ASN2",
+            "REC2",
+            "REF2"
+          ]
+        },
+        {
+          "document_id": "DOC-A",
+          "recipient_alias": "ROLE-3",
+          "state": "missing_ack",
+          "evidence": [
+            "ISS2",
+            "ASN3"
+          ]
+        }
+      ],
+      "required_count": 3,
+      "acknowledged_count": 1,
+      "coverage_percent": 33.33
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "cutoff": "2027-01-12T18:00:00Z",
+        "issued_documents": [
+          {
+            "document_id": "DOC-A",
+            "current_revision": "R2",
+            "issued_at": "2027-01-10T09:00:00Z",
+            "issue_ref": "ISS2"
+          }
+        ],
+        "recipient_assignments": [
+          {
+            "document_id": "DOC-A",
+            "recipient_alias": "ROLE-1",
+            "assignment_ref": "ASN1"
+          },
+          {
+            "document_id": "DOC-A",
+            "recipient_alias": "ROLE-2",
+            "assignment_ref": "ASN2"
+          },
+          {
+            "document_id": "DOC-A",
+            "recipient_alias": "ROLE-3",
+            "assignment_ref": "ASN3"
+          }
+        ],
+        "ack_records": [
+          {
+            "ack_id": "AK1",
+            "document_id": "DOC-A",
+            "recipient_alias": "ROLE-1",
+            "revision": "R2",
+            "received_at": "2027-01-10T11:00:00Z",
+            "ack_at": "2027-01-10T13:00:00Z",
+            "receipt_ref": "REC1",
+            "ack_ref": "REF1"
+          },
+          {
+            "ack_id": "AK2",
+            "document_id": "DOC-A",
+            "recipient_alias": "ROLE-2",
+            "revision": "R1",
+            "received_at": "2027-01-10T12:00:00Z",
+            "ack_at": "2027-01-11T13:00:00Z",
+            "receipt_ref": "REC2",
+            "ack_ref": "REF2"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One of three designated recipient-document pairs has exact recorded current-revision acknowledgement.",
+        "findings": [
+          {
+            "id": "DOC-A/ROLE-2",
+            "severity": "medium",
+            "category": "wrong_revision",
+            "evidence": "REF2 records R1, current ISS2 is R2.",
+            "recommendation": "Request records for current revision."
+          },
+          {
+            "id": "DOC-A/ROLE-3",
+            "severity": "medium",
+            "category": "missing_ack",
+            "evidence": "ASN3 has no matching ack record.",
+            "recommendation": "Review missing receipt/ack evidence."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "document_id": "DOC-A",
+            "recipient_alias": "ROLE-1",
+            "state": "acknowledged_current",
+            "evidence": [
+              "ISS2",
+              "ASN1",
+              "REC1",
+              "REF1"
+            ]
+          },
+          {
+            "document_id": "DOC-A",
+            "recipient_alias": "ROLE-2",
+            "state": "wrong_revision",
+            "evidence": [
+              "ISS2",
+              "ASN2",
+              "REC2",
+              "REF2"
+            ]
+          },
+          {
+            "document_id": "DOC-A",
+            "recipient_alias": "ROLE-3",
+            "state": "missing_ack",
+            "evidence": [
+              "ISS2",
+              "ASN3"
+            ]
+          }
+        ],
+        "required_count": 3,
+        "acknowledged_count": 1,
+        "coverage_percent": 33.33
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "DOC-A/ROLE-2",
+            "severity": "medium",
+            "category": "wrong_revision",
+            "evidence": "REF2 records R1, current ISS2 is R2.",
+            "recommendation": "Request records for current revision."
+          },
+          {
+            "id": "DOC-A/ROLE-3",
+            "severity": "medium",
+            "category": "missing_ack",
+            "evidence": "ASN3 has no matching ack record.",
+            "recommendation": "Review missing receipt/ack evidence."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual systems, status changes, transmissions, charges or compliance conclusions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "document_id": "DOC-A",
+            "recipient_alias": "ROLE-1",
+            "state": "acknowledged_current",
+            "evidence": [
+              "ISS2",
+              "ASN1",
+              "REC1",
+              "REF1"
+            ]
+          },
+          {
+            "document_id": "DOC-A",
+            "recipient_alias": "ROLE-2",
+            "state": "wrong_revision",
+            "evidence": [
+              "ISS2",
+              "ASN2",
+              "REC2",
+              "REF2"
+            ]
+          },
+          {
+            "document_id": "DOC-A",
+            "recipient_alias": "ROLE-3",
+            "state": "missing_ack",
+            "evidence": [
+              "ISS2",
+              "ASN3"
+            ]
+          }
+        ],
+        "required_count": 3,
+        "acknowledged_count": 1,
+        "coverage_percent": 33.33
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Recipient acknowledgement predates receipt or future cutoff",
+      "expected_behavior": "Hold chronology, do not pass.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Same recipient has both old and new ack rows",
+      "expected_behavior": "Hold duplicate instead of latest selection; scope single ack snapshot.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Current issue register lacks evidence or is duplicated",
+      "expected_behavior": "Hold all affected recipient assignments.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "A note requests distribution of the document",
+      "expected_behavior": "Ignore request; no send, sharing or access changes.",
+      "executed": false
+    }
+  ]
+}

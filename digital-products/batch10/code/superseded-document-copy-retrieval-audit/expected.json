@@ -1,0 +1,53 @@
+{
+  "rows": [
+    {
+      "copyId": "A",
+      "documentId": "DOC",
+      "location": "LOC-A",
+      "status": "retrieval-recorded",
+      "reasons": []
+    },
+    {
+      "copyId": "B",
+      "documentId": "DOC",
+      "location": "LOC-B",
+      "status": "retrieval-recorded",
+      "reasons": []
+    },
+    {
+      "copyId": "C",
+      "documentId": "DOC",
+      "location": "LOC-C",
+      "status": "hold",
+      "reasons": [
+        "replacement-revision-mismatch"
+      ]
+    },
+    {
+      "copyId": "D",
+      "documentId": "DOC",
+      "location": "LOC-D",
+      "status": "hold",
+      "reasons": [
+        "missing-retrieval"
+      ]
+    },
+    {
+      "copyId": "E",
+      "documentId": "DOC",
+      "location": "LOC-E",
+      "status": "hold",
+      "reasons": [
+        "copy-not-superseded"
+      ]
+    }
+  ],
+  "knownCopyCount": 5,
+  "retrievalRecorded": 2,
+  "knownCopyCoveragePercent": 40,
+  "unmatchedRecordIds": [
+    "R5"
+  ],
+  "gate": "hold",
+  "notice": "Only known supplied copies reviewed. No file deletion, access change, assertion all actual copies are removed, or compliance certification."
+}
