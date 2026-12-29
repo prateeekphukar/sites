@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old attempted/earned conflation counterexample",
+    "input_change": "G1 2 attempts 3 credits each, both quality included and earned YES",
+    "expected": "Attempted6, quality18/6, claimed6>cap3 hold excess3",
+    "model_executed": false
+  },
+  {
+    "scenario": "Separate decisions",
+    "input_change": "G2 second earned NO but quality YES",
+    "expected": "Earned3; quality denominators still6",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "G3 second ID blank",
+    "expected": "Hold totals",
+    "model_executed": false
+  },
+  {
+    "scenario": "Withdrawn earned",
+    "input_change": "Set G1 A2 withdrawn/earned YES",
+    "expected": "Hold invalid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero quality points",
+    "input_change": "Set G2 A1 quality0",
+    "expected": "Valid included zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported type with evidence",
+    "expected": "Unclassified held, known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Remove admin ID while retaining known key",
+    "expected": "Hold known required key, no denominator drop",
+    "model_executed": false
+  }
+]

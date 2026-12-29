@@ -1,0 +1,108 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "point_bound": 100000
+  },
+  "expected": [
+    {
+      "key": "S1",
+      "revision": "V2",
+      "due": 100,
+      "submitted": 111,
+      "original": 8,
+      "max": 10,
+      "grace": 10,
+      "step": 60,
+      "deduction": 2,
+      "floor": 0,
+      "policy_ref": "SIM-S1",
+      "complete": true
+    },
+    {
+      "key": "S2",
+      "revision": "V2",
+      "due": 100,
+      "submitted": 110,
+      "original": 8,
+      "max": 10,
+      "grace": 10,
+      "step": 60,
+      "deduction": 2,
+      "floor": 0,
+      "policy_ref": "SIM-S2",
+      "complete": true
+    },
+    {
+      "key": "S3",
+      "revision": "V2",
+      "due": 100,
+      "submitted": 111,
+      "original": 3,
+      "max": 10,
+      "grace": 10,
+      "step": 60,
+      "deduction": 2,
+      "floor": 5,
+      "policy_ref": "SIM-S3",
+      "complete": true
+    },
+    {
+      "key": "S4",
+      "revision": "V2",
+      "due": 100,
+      "submitted": 171,
+      "original": 8,
+      "max": 10,
+      "grace": 10,
+      "step": 60,
+      "deduction": 2,
+      "floor": 0,
+      "policy_ref": "SIM-S4",
+      "complete": true
+    }
+  ],
+  "observations": [
+    {
+      "type": "reported_adjustment",
+      "key": "S1",
+      "revision": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "adjusted": 6,
+      "policy_ref": "SIM-S1"
+    },
+    {
+      "type": "reported_adjustment",
+      "key": "S2",
+      "revision": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "adjusted": 8,
+      "policy_ref": "SIM-S2"
+    },
+    {
+      "type": "reported_adjustment",
+      "key": "S3",
+      "revision": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "adjusted": 5,
+      "policy_ref": "SIM-S3"
+    },
+    {
+      "type": "reported_adjustment",
+      "key": "S4",
+      "revision": "V2",
+      "id": "",
+      "ref": "E4",
+      "adjusted": 4,
+      "policy_ref": "SIM-S4"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

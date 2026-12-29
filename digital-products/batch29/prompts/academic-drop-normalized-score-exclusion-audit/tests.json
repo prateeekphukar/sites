@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old raw point counterexample",
+    "input_change": "G1 3/5 vs 40/100",
+    "expected": "Drop A2, not A1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Protected lowest",
+    "input_change": "G2 A1 1/10 protected",
+    "expected": "Cannot drop",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact tie",
+    "input_change": "G2 A2 2/4 and A3 5/10",
+    "expected": "Drop A3 priority2",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate priority",
+    "input_change": "G2 A2 priority2",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "G3 A2 ID blank",
+    "expected": "No drop or total",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported type with evidence",
+    "expected": "Unclassified held, known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Remove admin ID while retaining known key",
+    "expected": "Hold known required key, no denominator drop",
+    "model_executed": false
+  }
+]

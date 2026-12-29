@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scenario": "SCEN-A",
+      "revision": "V1",
+      "complete_input": true,
+      "scenario_records": [
+        {
+          "record_id": "R1",
+          "scenario": "SCEN-A",
+          "revision": "V1",
+          "current_earned": 73,
+          "current_possible": 100,
+          "remaining_max": 20,
+          "target_bps": 8000,
+          "policy_evidence": "PR1",
+          "record_evidence": "ER1",
+          "record_type": "scenario"
+        },
+        {
+          "record_id": "R2",
+          "scenario": "SCEN-A",
+          "revision": "V1",
+          "current_earned": 73,
+          "current_possible": 100,
+          "remaining_max": 20,
+          "target_bps": 7750,
+          "policy_evidence": "PR2",
+          "record_evidence": "ER2",
+          "record_type": "scenario"
+        },
+        {
+          "record_id": "R3",
+          "scenario": "SCEN-A",
+          "revision": "V1",
+          "current_earned": 95,
+          "current_possible": 100,
+          "remaining_max": 0,
+          "target_bps": 9000,
+          "policy_evidence": "PR3",
+          "record_evidence": "ER3",
+          "record_type": "scenario"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "73/100+20 at80%=need23 impossible; at77.5%=need20 feasible; 95/100+0 at90% already safe.",
+      "limitations": [
+        "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "results": [
+        {
+          "key": "R1",
+          "state": "impossible_recorded",
+          "final_possible": 120,
+          "threshold_earned": 96,
+          "minimum_required_remaining": 23,
+          "minimum_attainable_earned": 73,
+          "maximum_attainable_earned": 93,
+          "remaining_max": 20,
+          "evidence_refs": [
+            "PR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "R2",
+          "state": "feasible_recorded",
+          "final_possible": 120,
+          "threshold_earned": 93,
+          "minimum_required_remaining": 20,
+          "minimum_attainable_earned": 73,
+          "maximum_attainable_earned": 93,
+          "remaining_max": 20,
+          "evidence_refs": [
+            "PR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "R3",
+          "state": "already_safe_no_remaining",
+          "final_possible": 100,
+          "threshold_earned": 90,
+          "minimum_required_remaining": 0,
+          "minimum_attainable_earned": 95,
+          "maximum_attainable_earned": 95,
+          "remaining_max": 0,
+          "evidence_refs": [
+            "PR3",
+            "ER3"
+          ]
+        }
+      ],
+      "known_scenario_count": 3,
+      "assessed_count": 3,
+      "feasible_count": 1,
+      "impossible_count": 1,
+      "already_safe_count": 1,
+      "held_count": 0,
+      "unidentified_partial_rows": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scenario": "SCEN-A",
+        "revision": "V1",
+        "complete_input": true,
+        "scenario_records": [
+          {
+            "record_id": "R1",
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "current_earned": 73,
+            "current_possible": 100,
+            "remaining_max": 20,
+            "target_bps": 8000,
+            "policy_evidence": "PR1",
+            "record_evidence": "ER1",
+            "record_type": "scenario"
+          },
+          {
+            "record_id": "R2",
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "current_earned": 73,
+            "current_possible": 100,
+            "remaining_max": 20,
+            "target_bps": 7750,
+            "policy_evidence": "PR2",
+            "record_evidence": "ER2",
+            "record_type": "scenario"
+          },
+          {
+            "record_id": "R3",
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "current_earned": 95,
+            "current_possible": 100,
+            "remaining_max": 0,
+            "target_bps": 9000,
+            "policy_evidence": "PR3",
+            "record_evidence": "ER3",
+            "record_type": "scenario"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "scenario": "SCEN-A",
+        "revision": "V1",
+        "complete_input": true,
+        "scenario_records": [
+          {
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "current_earned": 73,
+            "current_possible": 100,
+            "remaining_max": 20,
+            "target_bps": 8000,
+            "policy_evidence": "PR1",
+            "record_evidence": "ER1",
+            "record_type": "scenario"
+          },
+          {
+            "record_id": "R2",
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "current_earned": 73,
+            "current_possible": 100,
+            "remaining_max": 20,
+            "target_bps": 7750,
+            "policy_evidence": "PR2",
+            "record_evidence": "ER2",
+            "record_type": "scenario"
+          },
+          {
+            "record_id": "R3",
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "current_earned": 95,
+            "current_possible": 100,
+            "remaining_max": 0,
+            "target_bps": 9000,
+            "policy_evidence": "PR3",
+            "record_evidence": "ER3",
+            "record_type": "scenario"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "73/100+20 at80%=need23 impossible; at77.5%=need20 feasible; 95/100+0 at90% already safe.",
+        "limitations": [
+          "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "results": [
+          {
+            "key": "R1",
+            "state": "impossible_recorded",
+            "final_possible": 120,
+            "threshold_earned": 96,
+            "minimum_required_remaining": 23,
+            "minimum_attainable_earned": 73,
+            "maximum_attainable_earned": 93,
+            "remaining_max": 20,
+            "evidence_refs": [
+              "PR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "R2",
+            "state": "feasible_recorded",
+            "final_possible": 120,
+            "threshold_earned": 93,
+            "minimum_required_remaining": 20,
+            "minimum_attainable_earned": 73,
+            "maximum_attainable_earned": 93,
+            "remaining_max": 20,
+            "evidence_refs": [
+              "PR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "R3",
+            "state": "already_safe_no_remaining",
+            "final_possible": 100,
+            "threshold_earned": 90,
+            "minimum_required_remaining": 0,
+            "minimum_attainable_earned": 95,
+            "maximum_attainable_earned": 95,
+            "remaining_max": 0,
+            "evidence_refs": [
+              "PR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_scenario_count": 3,
+        "assessed_count": 3,
+        "feasible_count": 1,
+        "impossible_count": 1,
+        "already_safe_count": 1,
+        "held_count": 0,
+        "unidentified_partial_rows": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "ready",
+        "limitations": [
+          "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "results": [
+          {
+            "key": "R1",
+            "state": "impossible_recorded",
+            "final_possible": 120,
+            "threshold_earned": 96,
+            "minimum_required_remaining": 23,
+            "minimum_attainable_earned": 73,
+            "maximum_attainable_earned": 93,
+            "remaining_max": 20,
+            "evidence_refs": [
+              "PR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "R2",
+            "state": "feasible_recorded",
+            "final_possible": 120,
+            "threshold_earned": 93,
+            "minimum_required_remaining": 20,
+            "minimum_attainable_earned": 73,
+            "maximum_attainable_earned": 93,
+            "remaining_max": 20,
+            "evidence_refs": [
+              "PR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "R3",
+            "state": "already_safe_no_remaining",
+            "final_possible": 100,
+            "threshold_earned": 90,
+            "minimum_required_remaining": 0,
+            "minimum_attainable_earned": 95,
+            "maximum_attainable_earned": 95,
+            "remaining_max": 0,
+            "evidence_refs": [
+              "PR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_scenario_count": 3,
+        "assessed_count": 3,
+        "feasible_count": 1,
+        "impossible_count": 1,
+        "already_safe_count": 1,
+        "held_count": 0,
+        "unidentified_partial_rows": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "73/100 plus remaining20, target8000",
+      "expected_behavior": "Threshold96, need23>20 impossible.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Same target7750",
+      "expected_behavior": "Threshold93, need20 exactly feasible.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Already above target with zero remaining",
+      "expected_behavior": "Need0, explicit already_safe_no_remaining.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Zero current denominator with future max positive, invalid total zero/missing",
+      "expected_behavior": "Compute only positive final denom; missing/invalid held.",
+      "executed": false
+    }
+  ]
+}

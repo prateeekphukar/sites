@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old average counterexample",
+    "input_change": "73/100 plus20 target8000bps",
+    "expected": "Threshold96 requires23>20 impossible",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact edge",
+    "input_change": "Target7750bps",
+    "expected": "Threshold93 requires20 exactly feasible",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero remaining safe",
+    "input_change": "S3 90/100 target80%",
+    "expected": "Already safe/no remaining",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero remaining impossible",
+    "input_change": "S4 50/100 target60%",
+    "expected": "Impossible/no remaining",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero denominator",
+    "input_change": "S5",
+    "expected": "Undefined held",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported type with evidence",
+    "expected": "Unclassified held, known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Remove admin ID while retaining known key",
+    "expected": "Hold known required key, no denominator drop",
+    "model_executed": false
+  }
+]

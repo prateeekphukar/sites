@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Academic Repeat Credit Quality Point Reconcile Input",
+  "type": "object",
+  "properties": {
+    "repeat_group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorized_earned_cap": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "complete_inventory": {
+      "type": "boolean"
+    },
+    "policy_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "attempt_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "course_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "group": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "credits": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "attempt_evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "attempt_id",
+          "course_alias",
+          "group",
+          "revision",
+          "state",
+          "credits",
+          "attempt_evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "inclusion_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "observation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "attempt_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "group": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "include_quality": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "earned_credit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "quality_points_per_credit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "quality_receipt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "earned_receipt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "observation_id",
+          "attempt_id",
+          "group",
+          "revision",
+          "include_quality",
+          "earned_credit",
+          "quality_points_per_credit",
+          "quality_receipt",
+          "earned_receipt",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "repeat_group",
+    "revision",
+    "authorized_earned_cap",
+    "complete_inventory",
+    "policy_evidence",
+    "attempts",
+    "inclusion_records"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,187 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "point_bound": 100000
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "revision": "V2",
+      "items": [
+        {
+          "id": "A1",
+          "max": 10
+        },
+        {
+          "id": "A2",
+          "max": 10
+        },
+        {
+          "id": "A3",
+          "max": 10
+        },
+        {
+          "id": "A4",
+          "max": 10
+        }
+      ],
+      "complete": true
+    },
+    {
+      "key": "G2",
+      "revision": "V2",
+      "items": [
+        {
+          "id": "A1",
+          "max": 10
+        },
+        {
+          "id": "A2",
+          "max": 10
+        },
+        {
+          "id": "A3",
+          "max": 10
+        },
+        {
+          "id": "A4",
+          "max": 10
+        }
+      ],
+      "complete": true
+    },
+    {
+      "key": "G3",
+      "revision": "V2",
+      "items": [
+        {
+          "id": "A1",
+          "max": 10
+        },
+        {
+          "id": "A2",
+          "max": 10
+        }
+      ],
+      "complete": true
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "G1",
+      "revision": "V2",
+      "assessment": "A1",
+      "max": 10,
+      "id": "O-G1-1",
+      "ref": "E-G1-1",
+      "state": "GRADED",
+      "earned": 8
+    },
+    {
+      "type": "observation",
+      "key": "G1",
+      "revision": "V2",
+      "assessment": "A2",
+      "max": 10,
+      "id": "O-G1-2",
+      "ref": "E-G1-2",
+      "state": "MISSING_ZERO",
+      "earned": 0
+    },
+    {
+      "type": "observation",
+      "key": "G1",
+      "revision": "V2",
+      "assessment": "A3",
+      "max": 10,
+      "id": "O-G1-3",
+      "ref": "E-G1-3",
+      "state": "EXCUSED",
+      "earned": null
+    },
+    {
+      "type": "observation",
+      "key": "G1",
+      "revision": "V2",
+      "assessment": "A4",
+      "max": 10,
+      "id": "O-G1-4",
+      "ref": "E-G1-4",
+      "state": "NOT_GRADED",
+      "earned": null
+    },
+    {
+      "type": "observation",
+      "key": "G2",
+      "revision": "V2",
+      "assessment": "A1",
+      "max": 10,
+      "id": "O-G2-1",
+      "ref": "E-G2-1",
+      "state": "GRADED",
+      "earned": 8
+    },
+    {
+      "type": "observation",
+      "key": "G2",
+      "revision": "V2",
+      "assessment": "A2",
+      "max": 10,
+      "id": "O-G2-2",
+      "ref": "E-G2-2",
+      "state": "EXCUSED",
+      "earned": null
+    },
+    {
+      "type": "observation",
+      "key": "G2",
+      "revision": "V2",
+      "assessment": "A3",
+      "max": 10,
+      "id": "O-G2-3",
+      "ref": "E-G2-3",
+      "state": "EXCUSED",
+      "earned": null
+    },
+    {
+      "type": "observation",
+      "key": "G2",
+      "revision": "V2",
+      "assessment": "A4",
+      "max": 10,
+      "id": "O-G2-4",
+      "ref": "E-G2-4",
+      "state": "NOT_GRADED",
+      "earned": null
+    },
+    {
+      "type": "observation",
+      "key": "G3",
+      "revision": "V2",
+      "assessment": "A1",
+      "max": 10,
+      "id": "O-G3-1",
+      "ref": "E-G3-1",
+      "state": "GRADED",
+      "earned": 8
+    },
+    {
+      "type": "observation",
+      "key": "G3",
+      "revision": "V2",
+      "assessment": "A2",
+      "max": 10,
+      "id": "",
+      "ref": "E-G3-2",
+      "state": "MISSING_ZERO",
+      "earned": 0
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

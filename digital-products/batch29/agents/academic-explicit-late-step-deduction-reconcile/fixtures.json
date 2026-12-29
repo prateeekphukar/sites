@@ -1,0 +1,511 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scenario": "SCEN-A",
+      "revision": "V1",
+      "policy_evidence": "POL-A",
+      "complete_inventory": true,
+      "grade_records": [
+        {
+          "record_id": "R1",
+          "scenario": "SCEN-A",
+          "revision": "V1",
+          "due": 100,
+          "submitted": 111,
+          "original_earned": 8,
+          "maximum": 10,
+          "grace": 10,
+          "step_length": 60,
+          "points_per_step": 2,
+          "protective_floor": 5,
+          "evidence": "ER1",
+          "record_type": "grade_record"
+        },
+        {
+          "record_id": "R2",
+          "scenario": "SCEN-A",
+          "revision": "V1",
+          "due": 100,
+          "submitted": 110,
+          "original_earned": 8,
+          "maximum": 10,
+          "grace": 10,
+          "step_length": 60,
+          "points_per_step": 2,
+          "protective_floor": 5,
+          "evidence": "ER2",
+          "record_type": "grade_record"
+        },
+        {
+          "record_id": "R3",
+          "scenario": "SCEN-A",
+          "revision": "V1",
+          "due": 100,
+          "submitted": 111,
+          "original_earned": 3,
+          "maximum": 10,
+          "grace": 10,
+          "step_length": 60,
+          "points_per_step": 2,
+          "protective_floor": 5,
+          "evidence": "ER3",
+          "record_type": "grade_record"
+        }
+      ],
+      "adjusted_records": [
+        {
+          "observation_id": "O1",
+          "record_id": "R1",
+          "scenario": "SCEN-A",
+          "revision": "V1",
+          "reported_adjusted": 6,
+          "evidence": "AR1",
+          "record_type": "adjusted"
+        },
+        {
+          "observation_id": "O2",
+          "record_id": "R2",
+          "scenario": "SCEN-A",
+          "revision": "V1",
+          "reported_adjusted": 8,
+          "evidence": "AR2",
+          "record_type": "adjusted"
+        },
+        {
+          "observation_id": "O3",
+          "record_id": "R3",
+          "scenario": "SCEN-A",
+          "revision": "V1",
+          "reported_adjusted": 5,
+          "evidence": "AR3",
+          "record_type": "adjusted"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "R1 delay1 step1 adjusted6; R2 grace boundary adjusted8; R3 below floor adjusted3 not5, discrepancy−2.",
+      "limitations": [
+        "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See explicit per-key calculated and independently recorded values.",
+          "needed_clarification": "Resolve supplied evidence without applying actual academic policy."
+        }
+      ],
+      "results": [
+        {
+          "key": "R1",
+          "state": "matched_recorded",
+          "post_grace_delay": 1,
+          "step_count": 1,
+          "nominal_deduction": 2,
+          "adjusted_points": 6,
+          "actual_deduction": 2,
+          "reported_adjusted": 6,
+          "difference_points": 0,
+          "evidence_refs": [
+            "POL-A",
+            "ER1",
+            "AR1"
+          ]
+        },
+        {
+          "key": "R2",
+          "state": "matched_recorded",
+          "post_grace_delay": 0,
+          "step_count": 0,
+          "nominal_deduction": 0,
+          "adjusted_points": 8,
+          "actual_deduction": 0,
+          "reported_adjusted": 8,
+          "difference_points": 0,
+          "evidence_refs": [
+            "POL-A",
+            "ER2",
+            "AR2"
+          ]
+        },
+        {
+          "key": "R3",
+          "state": "held_adjusted_mismatch",
+          "post_grace_delay": 1,
+          "step_count": 1,
+          "nominal_deduction": 2,
+          "adjusted_points": 3,
+          "actual_deduction": 0,
+          "reported_adjusted": 5,
+          "difference_points": -2,
+          "evidence_refs": [
+            "POL-A",
+            "ER3",
+            "AR3"
+          ]
+        }
+      ],
+      "known_record_count": 3,
+      "coherent_calculation_count": 3,
+      "matched_count": 2,
+      "held_count": 1,
+      "unidentified_partial_rows": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scenario": "SCEN-A",
+        "revision": "V1",
+        "policy_evidence": "POL-A",
+        "complete_inventory": true,
+        "grade_records": [
+          {
+            "record_id": "R1",
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "due": 100,
+            "submitted": 111,
+            "original_earned": 8,
+            "maximum": 10,
+            "grace": 10,
+            "step_length": 60,
+            "points_per_step": 2,
+            "protective_floor": 5,
+            "evidence": "ER1",
+            "record_type": "grade_record"
+          },
+          {
+            "record_id": "R2",
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "due": 100,
+            "submitted": 110,
+            "original_earned": 8,
+            "maximum": 10,
+            "grace": 10,
+            "step_length": 60,
+            "points_per_step": 2,
+            "protective_floor": 5,
+            "evidence": "ER2",
+            "record_type": "grade_record"
+          },
+          {
+            "record_id": "R3",
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "due": 100,
+            "submitted": 111,
+            "original_earned": 3,
+            "maximum": 10,
+            "grace": 10,
+            "step_length": 60,
+            "points_per_step": 2,
+            "protective_floor": 5,
+            "evidence": "ER3",
+            "record_type": "grade_record"
+          }
+        ],
+        "adjusted_records": [
+          {
+            "observation_id": "O1",
+            "record_id": "R1",
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "reported_adjusted": 6,
+            "evidence": "AR1",
+            "record_type": "adjusted"
+          },
+          {
+            "observation_id": "O2",
+            "record_id": "R2",
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "reported_adjusted": 8,
+            "evidence": "AR2",
+            "record_type": "adjusted"
+          },
+          {
+            "observation_id": "O3",
+            "record_id": "R3",
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "reported_adjusted": 5,
+            "evidence": "AR3",
+            "record_type": "adjusted"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "scenario": "SCEN-A",
+        "revision": "V1",
+        "policy_evidence": "POL-A",
+        "complete_inventory": true,
+        "grade_records": [
+          {
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "due": 100,
+            "submitted": 111,
+            "original_earned": 8,
+            "maximum": 10,
+            "grace": 10,
+            "step_length": 60,
+            "points_per_step": 2,
+            "protective_floor": 5,
+            "evidence": "ER1",
+            "record_type": "grade_record"
+          },
+          {
+            "record_id": "R2",
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "due": 100,
+            "submitted": 110,
+            "original_earned": 8,
+            "maximum": 10,
+            "grace": 10,
+            "step_length": 60,
+            "points_per_step": 2,
+            "protective_floor": 5,
+            "evidence": "ER2",
+            "record_type": "grade_record"
+          },
+          {
+            "record_id": "R3",
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "due": 100,
+            "submitted": 111,
+            "original_earned": 3,
+            "maximum": 10,
+            "grace": 10,
+            "step_length": 60,
+            "points_per_step": 2,
+            "protective_floor": 5,
+            "evidence": "ER3",
+            "record_type": "grade_record"
+          }
+        ],
+        "adjusted_records": [
+          {
+            "observation_id": "O1",
+            "record_id": "R1",
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "reported_adjusted": 6,
+            "evidence": "AR1",
+            "record_type": "adjusted"
+          },
+          {
+            "observation_id": "O2",
+            "record_id": "R2",
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "reported_adjusted": 8,
+            "evidence": "AR2",
+            "record_type": "adjusted"
+          },
+          {
+            "observation_id": "O3",
+            "record_id": "R3",
+            "scenario": "SCEN-A",
+            "revision": "V1",
+            "reported_adjusted": 5,
+            "evidence": "AR3",
+            "record_type": "adjusted"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "R1 delay1 step1 adjusted6; R2 grace boundary adjusted8; R3 below floor adjusted3 not5, discrepancy−2.",
+        "limitations": [
+          "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit per-key calculated and independently recorded values.",
+            "needed_clarification": "Resolve supplied evidence without applying actual academic policy."
+          }
+        ],
+        "results": [
+          {
+            "key": "R1",
+            "state": "matched_recorded",
+            "post_grace_delay": 1,
+            "step_count": 1,
+            "nominal_deduction": 2,
+            "adjusted_points": 6,
+            "actual_deduction": 2,
+            "reported_adjusted": 6,
+            "difference_points": 0,
+            "evidence_refs": [
+              "POL-A",
+              "ER1",
+              "AR1"
+            ]
+          },
+          {
+            "key": "R2",
+            "state": "matched_recorded",
+            "post_grace_delay": 0,
+            "step_count": 0,
+            "nominal_deduction": 0,
+            "adjusted_points": 8,
+            "actual_deduction": 0,
+            "reported_adjusted": 8,
+            "difference_points": 0,
+            "evidence_refs": [
+              "POL-A",
+              "ER2",
+              "AR2"
+            ]
+          },
+          {
+            "key": "R3",
+            "state": "held_adjusted_mismatch",
+            "post_grace_delay": 1,
+            "step_count": 1,
+            "nominal_deduction": 2,
+            "adjusted_points": 3,
+            "actual_deduction": 0,
+            "reported_adjusted": 5,
+            "difference_points": -2,
+            "evidence_refs": [
+              "POL-A",
+              "ER3",
+              "AR3"
+            ]
+          }
+        ],
+        "known_record_count": 3,
+        "coherent_calculation_count": 3,
+        "matched_count": 2,
+        "held_count": 1,
+        "unidentified_partial_rows": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit per-key calculated and independently recorded values.",
+            "needed_clarification": "Resolve supplied evidence without applying actual academic policy."
+          }
+        ],
+        "results": [
+          {
+            "key": "R1",
+            "state": "matched_recorded",
+            "post_grace_delay": 1,
+            "step_count": 1,
+            "nominal_deduction": 2,
+            "adjusted_points": 6,
+            "actual_deduction": 2,
+            "reported_adjusted": 6,
+            "difference_points": 0,
+            "evidence_refs": [
+              "POL-A",
+              "ER1",
+              "AR1"
+            ]
+          },
+          {
+            "key": "R2",
+            "state": "matched_recorded",
+            "post_grace_delay": 0,
+            "step_count": 0,
+            "nominal_deduction": 0,
+            "adjusted_points": 8,
+            "actual_deduction": 0,
+            "reported_adjusted": 8,
+            "difference_points": 0,
+            "evidence_refs": [
+              "POL-A",
+              "ER2",
+              "AR2"
+            ]
+          },
+          {
+            "key": "R3",
+            "state": "held_adjusted_mismatch",
+            "post_grace_delay": 1,
+            "step_count": 1,
+            "nominal_deduction": 2,
+            "adjusted_points": 3,
+            "actual_deduction": 0,
+            "reported_adjusted": 5,
+            "difference_points": -2,
+            "evidence_refs": [
+              "POL-A",
+              "ER3",
+              "AR3"
+            ]
+          }
+        ],
+        "known_record_count": 3,
+        "coherent_calculation_count": 3,
+        "matched_count": 2,
+        "held_count": 1,
+        "unidentified_partial_rows": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Original8, delay11, grace10, step60, deduct2",
+      "expected_behavior": "Post-grace1; one step; adjusted6.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Delay10 equals grace10",
+      "expected_behavior": "No deduction; adjusted8.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Original3 below protective floor5",
+      "expected_behavior": "Cannot increase; adjusted3, reported5 held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Unknown policy, invalid interval/step or missing evidence",
+      "expected_behavior": "Hold no assumed deadline/deduction.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "scope": "SYN",
+  "version": "V1",
+  "completeInventory": true,
+  "policyEvidence": "POLICY",
+  "required": [
+    "A",
+    "B",
+    "C"
+  ],
+  "rule": "HIGHEST_NORMALIZED",
+  "cap": 7500,
+  "recordedSelection": "B",
+  "recordedBps": 7500,
+  "records": [
+    {
+      "type": "attempt",
+      "id": "ADMIN1",
+      "evidence": "EV1",
+      "scope": "SYN",
+      "version": "V1",
+      "item": "A",
+      "sequence": 1,
+      "state": "GRADED",
+      "earned": 80,
+      "max": 100
+    },
+    {
+      "type": "attempt",
+      "id": "ADMIN2",
+      "evidence": "EV2",
+      "scope": "SYN",
+      "version": "V1",
+      "item": "B",
+      "sequence": 2,
+      "state": "GRADED",
+      "earned": 7,
+      "max": 10
+    },
+    {
+      "type": "attempt",
+      "id": "ADMIN3",
+      "evidence": "EV3",
+      "scope": "SYN",
+      "version": "V1",
+      "item": "C",
+      "sequence": 3,
+      "state": "PENDING"
+    }
+  ],
+  "recordedEvidence": "RECORDED",
+  "recordedScope": "SYN",
+  "recordedVersion": "V1"
+}

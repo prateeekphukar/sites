@@ -1,0 +1,92 @@
+{
+  "scope": "Supplied fictional practice arithmetic only",
+  "results": [
+    {
+      "key": "S1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Threshold 96, required 23 > remaining20: impossible arithmetic bound.",
+      "final_denominator": 120,
+      "min_numerator": 73,
+      "max_numerator": 93,
+      "threshold_numerator": 96,
+      "minimum_required": 23,
+      "outcome": "impossible"
+    },
+    {
+      "key": "S2",
+      "status": "verified",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Threshold 93, required20 exactly remaining20.",
+      "final_denominator": 120,
+      "min_numerator": 73,
+      "max_numerator": 93,
+      "threshold_numerator": 93,
+      "minimum_required": 20,
+      "outcome": "feasible"
+    },
+    {
+      "key": "S3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "No remaining points and threshold met; required0.",
+      "final_denominator": 100,
+      "min_numerator": 90,
+      "max_numerator": 90,
+      "threshold_numerator": 80,
+      "minimum_required": 0,
+      "outcome": "already_safe_no_remaining"
+    },
+    {
+      "key": "S4",
+      "status": "verified",
+      "refs": [
+        "E4"
+      ],
+      "reason": "No remaining points and short threshold by10.",
+      "final_denominator": 100,
+      "min_numerator": 50,
+      "max_numerator": 50,
+      "threshold_numerator": 60,
+      "minimum_required": 10,
+      "outcome": "impossible_no_remaining"
+    },
+    {
+      "key": "S5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Final denominator zero, undefined ratio/threshold.",
+      "final_denominator": 0,
+      "min_numerator": 0,
+      "max_numerator": 0,
+      "threshold_numerator": null,
+      "minimum_required": null,
+      "outcome": "undefined"
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 5,
+    "verified": 4,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "valid_positive_denominator": 4,
+    "feasible_groups": 1,
+    "impossible_groups": 2,
+    "already_safe_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Record arithmetic for fictional examples only; no actual grading, eligibility, policy or prediction."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,202 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "point_bound": 100000
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "assessment": "ASSESS-SYN",
+      "revision": "V2",
+      "rule": "HIGHEST_NORMALIZED",
+      "cap_bps": 7500,
+      "attempt_keys": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "complete": true
+    },
+    {
+      "key": "G2",
+      "assessment": "ASSESS-SYN",
+      "revision": "V2",
+      "rule": "LATEST_GRADED",
+      "cap_bps": 7500,
+      "attempt_keys": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "complete": true
+    },
+    {
+      "key": "G3",
+      "assessment": "ASSESS-SYN",
+      "revision": "V2",
+      "rule": "HIGHEST_NORMALIZED",
+      "cap_bps": 6000,
+      "attempt_keys": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "complete": true
+    }
+  ],
+  "observations": [
+    {
+      "type": "attempt",
+      "key": "G1",
+      "assessment": "ASSESS-SYN",
+      "revision": "V2",
+      "attempt": "A1",
+      "id": "O-G1-1",
+      "ref": "E-G1-1",
+      "sequence": 1,
+      "state": "GRADED",
+      "earned": 80,
+      "max": 100
+    },
+    {
+      "type": "attempt",
+      "key": "G1",
+      "assessment": "ASSESS-SYN",
+      "revision": "V2",
+      "attempt": "A2",
+      "id": "O-G1-2",
+      "ref": "E-G1-2",
+      "sequence": 2,
+      "state": "GRADED",
+      "earned": 7,
+      "max": 10
+    },
+    {
+      "type": "attempt",
+      "key": "G1",
+      "assessment": "ASSESS-SYN",
+      "revision": "V2",
+      "attempt": "A3",
+      "id": "O-G1-3",
+      "ref": "E-G1-3",
+      "sequence": 3,
+      "state": "PENDING",
+      "earned": null,
+      "max": null
+    },
+    {
+      "type": "recorded_selection",
+      "key": "G1",
+      "assessment": "ASSESS-SYN",
+      "revision": "V2",
+      "id": "RS-G1",
+      "ref": "R-G1",
+      "selected": "A1",
+      "capped_bps": 7500
+    },
+    {
+      "type": "attempt",
+      "key": "G2",
+      "assessment": "ASSESS-SYN",
+      "revision": "V2",
+      "attempt": "A1",
+      "id": "O-G2-1",
+      "ref": "E-G2-1",
+      "sequence": 1,
+      "state": "GRADED",
+      "earned": 80,
+      "max": 100
+    },
+    {
+      "type": "attempt",
+      "key": "G2",
+      "assessment": "ASSESS-SYN",
+      "revision": "V2",
+      "attempt": "A2",
+      "id": "O-G2-2",
+      "ref": "E-G2-2",
+      "sequence": 2,
+      "state": "GRADED",
+      "earned": 7,
+      "max": 10
+    },
+    {
+      "type": "attempt",
+      "key": "G2",
+      "assessment": "ASSESS-SYN",
+      "revision": "V2",
+      "attempt": "A3",
+      "id": "O-G2-3",
+      "ref": "E-G2-3",
+      "sequence": 3,
+      "state": "PENDING",
+      "earned": null,
+      "max": null
+    },
+    {
+      "type": "recorded_selection",
+      "key": "G2",
+      "assessment": "ASSESS-SYN",
+      "revision": "V2",
+      "id": "RS-G2",
+      "ref": "R-G2",
+      "selected": "A2",
+      "capped_bps": 7000
+    },
+    {
+      "type": "attempt",
+      "key": "G3",
+      "assessment": "ASSESS-SYN",
+      "revision": "V2",
+      "attempt": "A1",
+      "id": "O-G3-1",
+      "ref": "E-G3-1",
+      "sequence": 1,
+      "state": "GRADED",
+      "earned": 80,
+      "max": 100
+    },
+    {
+      "type": "attempt",
+      "key": "G3",
+      "assessment": "ASSESS-SYN",
+      "revision": "V2",
+      "attempt": "A2",
+      "id": "O-G3-2",
+      "ref": "E-G3-2",
+      "sequence": 2,
+      "state": "GRADED",
+      "earned": 7,
+      "max": 10
+    },
+    {
+      "type": "attempt",
+      "key": "G3",
+      "assessment": "ASSESS-SYN",
+      "revision": "V2",
+      "attempt": "A3",
+      "id": "O-G3-3",
+      "ref": "E-G3-3",
+      "sequence": 3,
+      "state": "PENDING",
+      "earned": null,
+      "max": null
+    },
+    {
+      "type": "recorded_selection",
+      "key": "G3",
+      "assessment": "ASSESS-SYN",
+      "revision": "V2",
+      "id": "RS-G3",
+      "ref": "R-G3",
+      "selected": "A2",
+      "capped_bps": 6000
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

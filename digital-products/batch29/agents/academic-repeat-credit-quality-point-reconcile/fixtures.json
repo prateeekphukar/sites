@@ -1,0 +1,343 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "repeat_group": "GROUP-A",
+      "revision": "V1",
+      "authorized_earned_cap": 3,
+      "complete_inventory": true,
+      "policy_evidence": "POL-A",
+      "attempts": [
+        {
+          "attempt_id": "ATT-A",
+          "course_alias": "COURSE-A",
+          "group": "GROUP-A",
+          "revision": "V1",
+          "state": "completed",
+          "credits": 3,
+          "attempt_evidence": "ER1"
+        },
+        {
+          "attempt_id": "ATT-B",
+          "course_alias": "COURSE-B",
+          "group": "GROUP-A",
+          "revision": "V1",
+          "state": "completed",
+          "credits": 3,
+          "attempt_evidence": "ER2"
+        }
+      ],
+      "inclusion_records": [
+        {
+          "observation_id": "O1",
+          "attempt_id": "ATT-A",
+          "group": "GROUP-A",
+          "revision": "V1",
+          "include_quality": "YES",
+          "earned_credit": "YES",
+          "quality_points_per_credit": 2,
+          "quality_receipt": "QR1",
+          "earned_receipt": "CR1",
+          "record_type": "inclusion"
+        },
+        {
+          "observation_id": "O2",
+          "attempt_id": "ATT-B",
+          "group": "GROUP-A",
+          "revision": "V1",
+          "include_quality": "YES",
+          "earned_credit": "YES",
+          "quality_points_per_credit": 4,
+          "quality_receipt": "QR2",
+          "earned_receipt": "CR2",
+          "record_type": "inclusion"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Attempted6, included quality 3×2+3×4=18 /6; claimed earned6 cap3 excess3, verified earned null. Turn second earned NO =>3 verified with quality unchanged.",
+      "limitations": [
+        "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See explicit per-key calculated and independently recorded values.",
+          "needed_clarification": "Resolve supplied evidence without applying actual academic policy."
+        }
+      ],
+      "results": [
+        {
+          "key": "GROUP-A/V1",
+          "state": "held_credit_cap_excess",
+          "raw_attempted_credits": 6,
+          "quality_numerator": 18,
+          "quality_denominator": 6,
+          "claimed_earned_credits": 6,
+          "authorized_cap": 3,
+          "earned_excess": 3,
+          "verified_earned_credits": null,
+          "evidence_refs": [
+            "POL-A",
+            "ER1",
+            "ER2",
+            "QR1",
+            "CR1",
+            "QR2",
+            "CR2"
+          ]
+        }
+      ],
+      "known_attempt_count": 2,
+      "assessed_count": 2,
+      "quality_included_count": 2,
+      "earned_claim_count": 2,
+      "held_count": 1,
+      "unidentified_partial_rows": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "repeat_group": "GROUP-A",
+        "revision": "V1",
+        "authorized_earned_cap": 3,
+        "complete_inventory": true,
+        "policy_evidence": "POL-A",
+        "attempts": [
+          {
+            "attempt_id": "ATT-A",
+            "course_alias": "COURSE-A",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "state": "completed",
+            "credits": 3,
+            "attempt_evidence": "ER1"
+          },
+          {
+            "attempt_id": "ATT-B",
+            "course_alias": "COURSE-B",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "state": "completed",
+            "credits": 3,
+            "attempt_evidence": "ER2"
+          }
+        ],
+        "inclusion_records": [
+          {
+            "observation_id": "O1",
+            "attempt_id": "ATT-A",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "include_quality": "YES",
+            "earned_credit": "YES",
+            "quality_points_per_credit": 2,
+            "quality_receipt": "QR1",
+            "earned_receipt": "CR1",
+            "record_type": "inclusion"
+          },
+          {
+            "observation_id": "O2",
+            "attempt_id": "ATT-B",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "include_quality": "YES",
+            "earned_credit": "YES",
+            "quality_points_per_credit": 4,
+            "quality_receipt": "QR2",
+            "earned_receipt": "CR2",
+            "record_type": "inclusion"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "repeat_group": "GROUP-A",
+        "revision": "V1",
+        "authorized_earned_cap": 3,
+        "complete_inventory": true,
+        "policy_evidence": "POL-A",
+        "attempts": [
+          {
+            "course_alias": "COURSE-A",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "state": "completed",
+            "credits": 3,
+            "attempt_evidence": "ER1"
+          },
+          {
+            "attempt_id": "ATT-B",
+            "course_alias": "COURSE-B",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "state": "completed",
+            "credits": 3,
+            "attempt_evidence": "ER2"
+          }
+        ],
+        "inclusion_records": [
+          {
+            "observation_id": "O1",
+            "attempt_id": "ATT-A",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "include_quality": "YES",
+            "earned_credit": "YES",
+            "quality_points_per_credit": 2,
+            "quality_receipt": "QR1",
+            "earned_receipt": "CR1",
+            "record_type": "inclusion"
+          },
+          {
+            "observation_id": "O2",
+            "attempt_id": "ATT-B",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "include_quality": "YES",
+            "earned_credit": "YES",
+            "quality_points_per_credit": 4,
+            "quality_receipt": "QR2",
+            "earned_receipt": "CR2",
+            "record_type": "inclusion"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Attempted6, included quality 3×2+3×4=18 /6; claimed earned6 cap3 excess3, verified earned null. Turn second earned NO =>3 verified with quality unchanged.",
+        "limitations": [
+          "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit per-key calculated and independently recorded values.",
+            "needed_clarification": "Resolve supplied evidence without applying actual academic policy."
+          }
+        ],
+        "results": [
+          {
+            "key": "GROUP-A/V1",
+            "state": "held_credit_cap_excess",
+            "raw_attempted_credits": 6,
+            "quality_numerator": 18,
+            "quality_denominator": 6,
+            "claimed_earned_credits": 6,
+            "authorized_cap": 3,
+            "earned_excess": 3,
+            "verified_earned_credits": null,
+            "evidence_refs": [
+              "POL-A",
+              "ER1",
+              "ER2",
+              "QR1",
+              "CR1",
+              "QR2",
+              "CR2"
+            ]
+          }
+        ],
+        "known_attempt_count": 2,
+        "assessed_count": 2,
+        "quality_included_count": 2,
+        "earned_claim_count": 2,
+        "held_count": 1,
+        "unidentified_partial_rows": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit per-key calculated and independently recorded values.",
+            "needed_clarification": "Resolve supplied evidence without applying actual academic policy."
+          }
+        ],
+        "results": [
+          {
+            "key": "GROUP-A/V1",
+            "state": "held_credit_cap_excess",
+            "raw_attempted_credits": 6,
+            "quality_numerator": 18,
+            "quality_denominator": 6,
+            "claimed_earned_credits": 6,
+            "authorized_cap": 3,
+            "earned_excess": 3,
+            "verified_earned_credits": null,
+            "evidence_refs": [
+              "POL-A",
+              "ER1",
+              "ER2",
+              "QR1",
+              "CR1",
+              "QR2",
+              "CR2"
+            ]
+          }
+        ],
+        "known_attempt_count": 2,
+        "assessed_count": 2,
+        "quality_included_count": 2,
+        "earned_claim_count": 2,
+        "held_count": 1,
+        "unidentified_partial_rows": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Both 3 credits included quality2/4, both earn YES cap3",
+      "expected_behavior": "Raw6, numerator18 denominator6, claimed6 excess3, verified earned null.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Turn second earned flag NO",
+      "expected_behavior": "Claimed3 and verified3, quality numerator18 denom6 unchanged.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Withdrawn earned YES or included missing points",
+      "expected_behavior": "Hold complete totals; no threshold inference.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Zero credits/points and denominator0",
+      "expected_behavior": "Explicit zero valid; ratio undefined; blank/unknown held.",
+      "executed": false
+    }
+  ]
+}

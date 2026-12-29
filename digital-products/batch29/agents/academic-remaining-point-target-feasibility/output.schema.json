@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Academic Remaining Point Target Feasibility Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "impossible_recorded",
+              "feasible_recorded",
+              "already_safe_no_remaining",
+              "held_duplicate",
+              "held_scope",
+              "held_invalid",
+              "held_missing_admin",
+              "held_evidence",
+              "held_unknown_type",
+              "held_incomplete",
+              "held_recorded_mismatch",
+              "matched_recorded",
+              "impossible_no_remaining",
+              "already_safe_recorded",
+              "held_recorded_selection_mismatch",
+              "population_recorded",
+              "held_adjusted_mismatch",
+              "held_credit_cap_excess",
+              "reconciled_recorded"
+            ]
+          },
+          "final_possible": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "threshold_earned": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "minimum_required_remaining": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "minimum_attainable_earned": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "maximum_attainable_earned": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "remaining_max": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "key",
+          "state",
+          "final_possible",
+          "threshold_earned",
+          "minimum_required_remaining",
+          "minimum_attainable_earned",
+          "maximum_attainable_earned",
+          "remaining_max",
+          "evidence_refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "known_scenario_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "assessed_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "feasible_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "impossible_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "already_safe_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "held_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unidentified_partial_rows": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "results",
+    "known_scenario_count",
+    "assessed_count",
+    "feasible_count",
+    "impossible_count",
+    "already_safe_count",
+    "held_count",
+    "unidentified_partial_rows"
+  ],
+  "additionalProperties": false
+}

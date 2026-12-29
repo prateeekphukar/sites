@@ -1,0 +1,80 @@
+{
+  "scope": "Supplied fictional practice arithmetic only",
+  "results": [
+    {
+      "key": "S1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "SIM-S1"
+      ],
+      "reason": "Delay11 minus grace10 =>1, one ceil step, adjusted6.",
+      "post_grace_delay": 1,
+      "steps": 1,
+      "nominal_deduction": 2,
+      "adjusted": 6,
+      "actual_deduction": 2,
+      "recorded_adjusted": 6
+    },
+    {
+      "key": "S2",
+      "status": "verified",
+      "refs": [
+        "E2",
+        "SIM-S2"
+      ],
+      "reason": "Delay equals grace, zero deduction.",
+      "post_grace_delay": 0,
+      "steps": 0,
+      "nominal_deduction": 0,
+      "adjusted": 8,
+      "actual_deduction": 0,
+      "recorded_adjusted": 8
+    },
+    {
+      "key": "S3",
+      "status": "mismatch",
+      "refs": [
+        "E3",
+        "SIM-S3"
+      ],
+      "reason": "Protective floor5 exceeds original3; never increase; adjusted3 not recorded5.",
+      "post_grace_delay": 1,
+      "steps": 1,
+      "nominal_deduction": 2,
+      "adjusted": 3,
+      "actual_deduction": 0,
+      "recorded_adjusted": 5
+    },
+    {
+      "key": "S4",
+      "status": "hold",
+      "refs": [
+        "E4",
+        "SIM-S4"
+      ],
+      "reason": "Post-grace61 => two steps, adjusted4, but independent record missing admin.",
+      "post_grace_delay": 61,
+      "steps": 2,
+      "nominal_deduction": 4,
+      "adjusted": 4,
+      "actual_deduction": 4,
+      "recorded_adjusted": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 2,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "calculated_groups": 4,
+    "exact_reports": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Record arithmetic for fictional examples only; no actual grading, eligibility, policy or prediction."
+  ],
+  "external_action_taken": false
+}

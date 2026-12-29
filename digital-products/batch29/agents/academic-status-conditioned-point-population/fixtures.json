@@ -1,0 +1,403 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "group": "GROUP-A",
+      "revision": "V1",
+      "complete_inventory": true,
+      "assessments": [
+        {
+          "requirement_id": "R1",
+          "assessment": "A1",
+          "group": "GROUP-A",
+          "revision": "V1",
+          "maximum": 10,
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "assessment": "A2",
+          "group": "GROUP-A",
+          "revision": "V1",
+          "maximum": 10,
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": "R3",
+          "assessment": "A3",
+          "group": "GROUP-A",
+          "revision": "V1",
+          "maximum": 10,
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": "R4",
+          "assessment": "A4",
+          "group": "GROUP-A",
+          "revision": "V1",
+          "maximum": 10,
+          "requirement_ref": "QR4"
+        }
+      ],
+      "status_records": [
+        {
+          "observation_id": "O1",
+          "assessment": "A1",
+          "group": "GROUP-A",
+          "revision": "V1",
+          "state": "GRADED",
+          "earned": 8,
+          "receipt": "ER1",
+          "record_type": "status"
+        },
+        {
+          "observation_id": "O2",
+          "assessment": "A2",
+          "group": "GROUP-A",
+          "revision": "V1",
+          "state": "MISSING_ZERO",
+          "earned": 0,
+          "receipt": "ER2",
+          "record_type": "status"
+        },
+        {
+          "observation_id": "O3",
+          "assessment": "A3",
+          "group": "GROUP-A",
+          "revision": "V1",
+          "state": "EXCUSED",
+          "earned": null,
+          "receipt": "ER3",
+          "record_type": "status"
+        },
+        {
+          "observation_id": "O4",
+          "assessment": "A4",
+          "group": "GROUP-A",
+          "revision": "V1",
+          "state": "NOT_GRADED",
+          "earned": null,
+          "receipt": "ER4",
+          "record_type": "status"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Current8/20; excused max10 separate; pending10; final min8/30 max18/30. Changing missing-zero to excused gives8/10 and final denominator20.",
+      "limitations": [
+        "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "results": [
+        {
+          "key": "GROUP-A/V1",
+          "state": "population_recorded",
+          "current_earned": 8,
+          "current_possible": 20,
+          "pending_possible": 10,
+          "excused_possible": 10,
+          "final_min_earned": 8,
+          "final_max_earned": 18,
+          "final_possible": 30,
+          "evidence_refs": [
+            "ER1",
+            "ER2",
+            "ER3",
+            "ER4"
+          ]
+        }
+      ],
+      "known_required_count": 4,
+      "assessed_count": 4,
+      "graded_count": 1,
+      "missing_zero_count": 1,
+      "excused_count": 1,
+      "pending_count": 1,
+      "held_count": 0,
+      "unidentified_partial_rows": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "group": "GROUP-A",
+        "revision": "V1",
+        "complete_inventory": true,
+        "assessments": [
+          {
+            "requirement_id": "R1",
+            "assessment": "A1",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "maximum": 10,
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "assessment": "A2",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "maximum": 10,
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "assessment": "A3",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "maximum": 10,
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "assessment": "A4",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "maximum": 10,
+            "requirement_ref": "QR4"
+          }
+        ],
+        "status_records": [
+          {
+            "observation_id": "O1",
+            "assessment": "A1",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "state": "GRADED",
+            "earned": 8,
+            "receipt": "ER1",
+            "record_type": "status"
+          },
+          {
+            "observation_id": "O2",
+            "assessment": "A2",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "state": "MISSING_ZERO",
+            "earned": 0,
+            "receipt": "ER2",
+            "record_type": "status"
+          },
+          {
+            "observation_id": "O3",
+            "assessment": "A3",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "state": "EXCUSED",
+            "earned": null,
+            "receipt": "ER3",
+            "record_type": "status"
+          },
+          {
+            "observation_id": "O4",
+            "assessment": "A4",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "state": "NOT_GRADED",
+            "earned": null,
+            "receipt": "ER4",
+            "record_type": "status"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "group": "GROUP-A",
+        "revision": "V1",
+        "complete_inventory": true,
+        "assessments": [
+          {
+            "assessment": "A1",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "maximum": 10,
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "assessment": "A2",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "maximum": 10,
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "assessment": "A3",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "maximum": 10,
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "assessment": "A4",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "maximum": 10,
+            "requirement_ref": "QR4"
+          }
+        ],
+        "status_records": [
+          {
+            "observation_id": "O1",
+            "assessment": "A1",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "state": "GRADED",
+            "earned": 8,
+            "receipt": "ER1",
+            "record_type": "status"
+          },
+          {
+            "observation_id": "O2",
+            "assessment": "A2",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "state": "MISSING_ZERO",
+            "earned": 0,
+            "receipt": "ER2",
+            "record_type": "status"
+          },
+          {
+            "observation_id": "O3",
+            "assessment": "A3",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "state": "EXCUSED",
+            "earned": null,
+            "receipt": "ER3",
+            "record_type": "status"
+          },
+          {
+            "observation_id": "O4",
+            "assessment": "A4",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "state": "NOT_GRADED",
+            "earned": null,
+            "receipt": "ER4",
+            "record_type": "status"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Current8/20; excused max10 separate; pending10; final min8/30 max18/30. Changing missing-zero to excused gives8/10 and final denominator20.",
+        "limitations": [
+          "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "results": [
+          {
+            "key": "GROUP-A/V1",
+            "state": "population_recorded",
+            "current_earned": 8,
+            "current_possible": 20,
+            "pending_possible": 10,
+            "excused_possible": 10,
+            "final_min_earned": 8,
+            "final_max_earned": 18,
+            "final_possible": 30,
+            "evidence_refs": [
+              "ER1",
+              "ER2",
+              "ER3",
+              "ER4"
+            ]
+          }
+        ],
+        "known_required_count": 4,
+        "assessed_count": 4,
+        "graded_count": 1,
+        "missing_zero_count": 1,
+        "excused_count": 1,
+        "pending_count": 1,
+        "held_count": 0,
+        "unidentified_partial_rows": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "ready",
+        "limitations": [
+          "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "results": [
+          {
+            "key": "GROUP-A/V1",
+            "state": "population_recorded",
+            "current_earned": 8,
+            "current_possible": 20,
+            "pending_possible": 10,
+            "excused_possible": 10,
+            "final_min_earned": 8,
+            "final_max_earned": 18,
+            "final_possible": 30,
+            "evidence_refs": [
+              "ER1",
+              "ER2",
+              "ER3",
+              "ER4"
+            ]
+          }
+        ],
+        "known_required_count": 4,
+        "assessed_count": 4,
+        "graded_count": 1,
+        "missing_zero_count": 1,
+        "excused_count": 1,
+        "pending_count": 1,
+        "held_count": 0,
+        "unidentified_partial_rows": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "8/10 graded,0/10 missing,10 excused,10 not graded",
+      "expected_behavior": "Current8/20, final min8/30 max18/30.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Change missing-zero to excused with null",
+      "expected_behavior": "Current8/10, final denominator20.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Zero graded vs missing-zero",
+      "expected_behavior": "Both count if explicitly classified; missing unknown held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Excused/NOT_GRADED with nonnull score or duplicate status",
+      "expected_behavior": "Hold totals; no implicit classification.",
+      "executed": false
+    }
+  ]
+}

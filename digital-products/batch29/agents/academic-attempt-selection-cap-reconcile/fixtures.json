@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "assessment": "ASSESS-A",
+      "revision": "V1",
+      "selection_rule": "HIGHEST_NORMALIZED",
+      "cap_bps": 7500,
+      "complete_attempts": true,
+      "attempts": [
+        {
+          "attempt_id": "ATT-A",
+          "assessment": "ASSESS-A",
+          "revision": "V1",
+          "sequence": 1,
+          "state": "GRADED",
+          "earned": 80,
+          "maximum": 100,
+          "evidence": "ER1",
+          "record_type": "attempt"
+        },
+        {
+          "attempt_id": "ATT-B",
+          "assessment": "ASSESS-A",
+          "revision": "V1",
+          "sequence": 2,
+          "state": "GRADED",
+          "earned": 7,
+          "maximum": 10,
+          "evidence": "ER2",
+          "record_type": "attempt"
+        },
+        {
+          "attempt_id": "ATT-C",
+          "assessment": "ASSESS-A",
+          "revision": "V1",
+          "sequence": 3,
+          "state": "PENDING",
+          "earned": null,
+          "maximum": null,
+          "evidence": "ER3",
+          "record_type": "attempt"
+        }
+      ],
+      "recorded_selection": [
+        {
+          "record_id": "R1",
+          "assessment": "ASSESS-A",
+          "revision": "V1",
+          "selected_attempt": "ATT-B",
+          "reported_capped_bps": 7500,
+          "receipt": "RE1",
+          "record_type": "selection"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Highest exact ATT-A 80/100 ->8000 floor, cap7500. Recorded ATT-B but cap7500 mismatch alias despite difference0.",
+      "limitations": [
+        "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See explicit per-key calculated and independently recorded values.",
+          "needed_clarification": "Resolve supplied evidence without applying actual academic policy."
+        }
+      ],
+      "results": [
+        {
+          "key": "ASSESS-A/V1",
+          "state": "held_recorded_selection_mismatch",
+          "selected_attempt": "ATT-A",
+          "selected_earned": 80,
+          "selected_maximum": 100,
+          "raw_normalized_bps": 8000,
+          "capped_bps": 7500,
+          "recorded_attempt": "ATT-B",
+          "recorded_capped_bps": 7500,
+          "difference_bps": 0,
+          "evidence_refs": [
+            "ER1",
+            "ER2",
+            "ER3",
+            "RE1"
+          ]
+        }
+      ],
+      "known_assessment_count": 1,
+      "graded_attempt_count": 2,
+      "pending_attempt_count": 1,
+      "coherent_calculation_count": 1,
+      "matched_count": 0,
+      "held_count": 1,
+      "unidentified_partial_rows": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "assessment": "ASSESS-A",
+        "revision": "V1",
+        "selection_rule": "HIGHEST_NORMALIZED",
+        "cap_bps": 7500,
+        "complete_attempts": true,
+        "attempts": [
+          {
+            "attempt_id": "ATT-A",
+            "assessment": "ASSESS-A",
+            "revision": "V1",
+            "sequence": 1,
+            "state": "GRADED",
+            "earned": 80,
+            "maximum": 100,
+            "evidence": "ER1",
+            "record_type": "attempt"
+          },
+          {
+            "attempt_id": "ATT-B",
+            "assessment": "ASSESS-A",
+            "revision": "V1",
+            "sequence": 2,
+            "state": "GRADED",
+            "earned": 7,
+            "maximum": 10,
+            "evidence": "ER2",
+            "record_type": "attempt"
+          },
+          {
+            "attempt_id": "ATT-C",
+            "assessment": "ASSESS-A",
+            "revision": "V1",
+            "sequence": 3,
+            "state": "PENDING",
+            "earned": null,
+            "maximum": null,
+            "evidence": "ER3",
+            "record_type": "attempt"
+          }
+        ],
+        "recorded_selection": [
+          {
+            "record_id": "R1",
+            "assessment": "ASSESS-A",
+            "revision": "V1",
+            "selected_attempt": "ATT-B",
+            "reported_capped_bps": 7500,
+            "receipt": "RE1",
+            "record_type": "selection"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "assessment": "ASSESS-A",
+        "revision": "V1",
+        "selection_rule": "HIGHEST_NORMALIZED",
+        "cap_bps": 7500,
+        "complete_attempts": true,
+        "attempts": [
+          {
+            "assessment": "ASSESS-A",
+            "revision": "V1",
+            "sequence": 1,
+            "state": "GRADED",
+            "earned": 80,
+            "maximum": 100,
+            "evidence": "ER1",
+            "record_type": "attempt"
+          },
+          {
+            "attempt_id": "ATT-B",
+            "assessment": "ASSESS-A",
+            "revision": "V1",
+            "sequence": 2,
+            "state": "GRADED",
+            "earned": 7,
+            "maximum": 10,
+            "evidence": "ER2",
+            "record_type": "attempt"
+          },
+          {
+            "attempt_id": "ATT-C",
+            "assessment": "ASSESS-A",
+            "revision": "V1",
+            "sequence": 3,
+            "state": "PENDING",
+            "earned": null,
+            "maximum": null,
+            "evidence": "ER3",
+            "record_type": "attempt"
+          }
+        ],
+        "recorded_selection": [
+          {
+            "record_id": "R1",
+            "assessment": "ASSESS-A",
+            "revision": "V1",
+            "selected_attempt": "ATT-B",
+            "reported_capped_bps": 7500,
+            "receipt": "RE1",
+            "record_type": "selection"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Highest exact ATT-A 80/100 ->8000 floor, cap7500. Recorded ATT-B but cap7500 mismatch alias despite difference0.",
+        "limitations": [
+          "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit per-key calculated and independently recorded values.",
+            "needed_clarification": "Resolve supplied evidence without applying actual academic policy."
+          }
+        ],
+        "results": [
+          {
+            "key": "ASSESS-A/V1",
+            "state": "held_recorded_selection_mismatch",
+            "selected_attempt": "ATT-A",
+            "selected_earned": 80,
+            "selected_maximum": 100,
+            "raw_normalized_bps": 8000,
+            "capped_bps": 7500,
+            "recorded_attempt": "ATT-B",
+            "recorded_capped_bps": 7500,
+            "difference_bps": 0,
+            "evidence_refs": [
+              "ER1",
+              "ER2",
+              "ER3",
+              "RE1"
+            ]
+          }
+        ],
+        "known_assessment_count": 1,
+        "graded_attempt_count": 2,
+        "pending_attempt_count": 1,
+        "coherent_calculation_count": 1,
+        "matched_count": 0,
+        "held_count": 1,
+        "unidentified_partial_rows": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit per-key calculated and independently recorded values.",
+            "needed_clarification": "Resolve supplied evidence without applying actual academic policy."
+          }
+        ],
+        "results": [
+          {
+            "key": "ASSESS-A/V1",
+            "state": "held_recorded_selection_mismatch",
+            "selected_attempt": "ATT-A",
+            "selected_earned": 80,
+            "selected_maximum": 100,
+            "raw_normalized_bps": 8000,
+            "capped_bps": 7500,
+            "recorded_attempt": "ATT-B",
+            "recorded_capped_bps": 7500,
+            "difference_bps": 0,
+            "evidence_refs": [
+              "ER1",
+              "ER2",
+              "ER3",
+              "RE1"
+            ]
+          }
+        ],
+        "known_assessment_count": 1,
+        "graded_attempt_count": 2,
+        "pending_attempt_count": 1,
+        "coherent_calculation_count": 1,
+        "matched_count": 0,
+        "held_count": 1,
+        "unidentified_partial_rows": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Older80/100, newer7/10, pending3, cap7500",
+      "expected_behavior": "Highest selects older, cap7500.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Same attempts latest rule",
+      "expected_behavior": "Latest graded selects newer,7000, pending ignored.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Wrong recorded alias with equal cap",
+      "expected_behavior": "Hold even difference0.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Duplicate sequence or pending with score",
+      "expected_behavior": "Hold; no inferred attempt.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "scope": "Supplied fictional practice arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "mismatch",
+      "refs": [
+        "E1",
+        "E2",
+        "ER1"
+      ],
+      "reason": "3/5=60%, 40/100=40%; drop A2 despite raw 40>3. Recorded A1 mismatch.",
+      "selected_drop": "A2",
+      "recorded_drop": "A1",
+      "before_earned": 43,
+      "before_possible": 105,
+      "after_earned": 3,
+      "after_possible": 5
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E3",
+        "E4",
+        "E5",
+        "ER2"
+      ],
+      "reason": "A1 protected despite lowest; A2=2/4 and A3=5/10 tie, priority2 A3 wins.",
+      "selected_drop": "A3",
+      "recorded_drop": "A3",
+      "before_earned": 8,
+      "before_possible": 24,
+      "after_earned": 3,
+      "after_possible": 14
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E6",
+        "E7",
+        "ER3"
+      ],
+      "reason": "Missing required assessment admin prevents exact score inventory.",
+      "selected_drop": null,
+      "recorded_drop": "A2",
+      "before_earned": null,
+      "before_possible": null,
+      "after_earned": null,
+      "after_possible": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "complete_groups": 2,
+    "exact_exclusions": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Record arithmetic for fictional examples only; no actual grading, eligibility, policy or prediction."
+  ],
+  "external_action_taken": false
+}

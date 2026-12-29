@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "group": "GROUP-A",
+      "revision": "V1",
+      "rule": "DROP_ONE_LOWEST_NORMALIZED",
+      "complete_inventory": true,
+      "assessed_records": [
+        {
+          "record_id": "REC-A",
+          "group": "GROUP-A",
+          "revision": "V1",
+          "priority": 1,
+          "earned": 3,
+          "maximum": 5,
+          "protected": false,
+          "evidence": "ER1",
+          "record_type": "assessment"
+        },
+        {
+          "record_id": "REC-B",
+          "group": "GROUP-A",
+          "revision": "V1",
+          "priority": 2,
+          "earned": 40,
+          "maximum": 100,
+          "protected": false,
+          "evidence": "ER2",
+          "record_type": "assessment"
+        }
+      ],
+      "recorded_exclusion": [
+        {
+          "observation_id": "O1",
+          "group": "GROUP-A",
+          "revision": "V1",
+          "excluded_record": "REC-A",
+          "receipt": "RE1",
+          "record_type": "exclusion"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "3/5=60% vs 40/100=40%, drop REC-B; before43/105 retained3/5, recorded REC-A mismatch.",
+      "limitations": [
+        "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See explicit per-key calculated and independently recorded values.",
+          "needed_clarification": "Resolve supplied evidence without applying actual academic policy."
+        }
+      ],
+      "results": [
+        {
+          "key": "GROUP-A/V1",
+          "state": "held_recorded_mismatch",
+          "selected_drop": "REC-B",
+          "recorded_drop": "REC-A",
+          "before_earned": 43,
+          "before_possible": 105,
+          "retained_earned": 3,
+          "retained_possible": 5,
+          "evidence_refs": [
+            "ER1",
+            "ER2",
+            "RE1"
+          ]
+        }
+      ],
+      "known_group_count": 1,
+      "coherent_calculation_count": 1,
+      "matched_count": 0,
+      "held_count": 1,
+      "unidentified_partial_rows": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "group": "GROUP-A",
+        "revision": "V1",
+        "rule": "DROP_ONE_LOWEST_NORMALIZED",
+        "complete_inventory": true,
+        "assessed_records": [
+          {
+            "record_id": "REC-A",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "priority": 1,
+            "earned": 3,
+            "maximum": 5,
+            "protected": false,
+            "evidence": "ER1",
+            "record_type": "assessment"
+          },
+          {
+            "record_id": "REC-B",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "priority": 2,
+            "earned": 40,
+            "maximum": 100,
+            "protected": false,
+            "evidence": "ER2",
+            "record_type": "assessment"
+          }
+        ],
+        "recorded_exclusion": [
+          {
+            "observation_id": "O1",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "excluded_record": "REC-A",
+            "receipt": "RE1",
+            "record_type": "exclusion"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "group": "GROUP-A",
+        "revision": "V1",
+        "rule": "DROP_ONE_LOWEST_NORMALIZED",
+        "complete_inventory": true,
+        "assessed_records": [
+          {
+            "group": "GROUP-A",
+            "revision": "V1",
+            "priority": 1,
+            "earned": 3,
+            "maximum": 5,
+            "protected": false,
+            "evidence": "ER1",
+            "record_type": "assessment"
+          },
+          {
+            "record_id": "REC-B",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "priority": 2,
+            "earned": 40,
+            "maximum": 100,
+            "protected": false,
+            "evidence": "ER2",
+            "record_type": "assessment"
+          }
+        ],
+        "recorded_exclusion": [
+          {
+            "observation_id": "O1",
+            "group": "GROUP-A",
+            "revision": "V1",
+            "excluded_record": "REC-A",
+            "receipt": "RE1",
+            "record_type": "exclusion"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "3/5=60% vs 40/100=40%, drop REC-B; before43/105 retained3/5, recorded REC-A mismatch.",
+        "limitations": [
+          "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit per-key calculated and independently recorded values.",
+            "needed_clarification": "Resolve supplied evidence without applying actual academic policy."
+          }
+        ],
+        "results": [
+          {
+            "key": "GROUP-A/V1",
+            "state": "held_recorded_mismatch",
+            "selected_drop": "REC-B",
+            "recorded_drop": "REC-A",
+            "before_earned": 43,
+            "before_possible": 105,
+            "retained_earned": 3,
+            "retained_possible": 5,
+            "evidence_refs": [
+              "ER1",
+              "ER2",
+              "RE1"
+            ]
+          }
+        ],
+        "known_group_count": 1,
+        "coherent_calculation_count": 1,
+        "matched_count": 0,
+        "held_count": 1,
+        "unidentified_partial_rows": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Invented practice records and explicit simulated rules only. No real students, grades, school policies, recommendations, academic decisions, content, enrollments or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit per-key calculated and independently recorded values.",
+            "needed_clarification": "Resolve supplied evidence without applying actual academic policy."
+          }
+        ],
+        "results": [
+          {
+            "key": "GROUP-A/V1",
+            "state": "held_recorded_mismatch",
+            "selected_drop": "REC-B",
+            "recorded_drop": "REC-A",
+            "before_earned": 43,
+            "before_possible": 105,
+            "retained_earned": 3,
+            "retained_possible": 5,
+            "evidence_refs": [
+              "ER1",
+              "ER2",
+              "RE1"
+            ]
+          }
+        ],
+        "known_group_count": 1,
+        "coherent_calculation_count": 1,
+        "matched_count": 0,
+        "held_count": 1,
+        "unidentified_partial_rows": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "3/5 vs 40/100",
+      "expected_behavior": "40/100 lower normalized, drop REC-B; raw min would incorrectly drop 3.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Lowest protected",
+      "expected_behavior": "Select lowest eligible instead; protected never removed.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Equal ratio tie",
+      "expected_behavior": "Lower unique priority wins; duplicate priority held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Recorded wrong alias or unknown/missing evidence",
+      "expected_behavior": "Held; no grade decision.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old raw/latest counterexample",
+    "input_change": "Older80/100 vs newer7/10",
+    "expected": "Highest A1, latest A2",
+    "model_executed": false
+  },
+  {
+    "scenario": "Pending newer",
+    "input_change": "A3 PENDING",
+    "expected": "Not selected",
+    "model_executed": false
+  },
+  {
+    "scenario": "Equal cap different selection",
+    "input_change": "G3 recorded A2 with same cap6000",
+    "expected": "Mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact tie",
+    "input_change": "A1 80/100, A2 8/10",
+    "expected": "Highest latest sequence A2",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear G1 O1 ID",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported type with evidence",
+    "expected": "Unclassified held, known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Remove admin ID while retaining known key",
+    "expected": "Hold known required key, no denominator drop",
+    "model_executed": false
+  }
+]

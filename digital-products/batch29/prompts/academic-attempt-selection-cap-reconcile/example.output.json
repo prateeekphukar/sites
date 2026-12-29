@@ -1,0 +1,74 @@
+{
+  "scope": "Supplied fictional practice arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E-G1-1",
+        "E-G1-2",
+        "E-G1-3",
+        "R-G1"
+      ],
+      "reason": "Older A1 80/100 beats newer A2 7/10; cap7500.",
+      "selected": "A1",
+      "earned": 80,
+      "possible": 100,
+      "normalized_bps": 8000,
+      "capped_bps": 7500,
+      "recorded_selected": "A1",
+      "recorded_capped_bps": 7500
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E-G2-1",
+        "E-G2-2",
+        "E-G2-3",
+        "R-G2"
+      ],
+      "reason": "Latest graded A2, pending A3 not zero or replacement, cap no change.",
+      "selected": "A2",
+      "earned": 7,
+      "possible": 10,
+      "normalized_bps": 7000,
+      "capped_bps": 7000,
+      "recorded_selected": "A2",
+      "recorded_capped_bps": 7000
+    },
+    {
+      "key": "G3",
+      "status": "mismatch",
+      "refs": [
+        "E-G3-1",
+        "E-G3-2",
+        "E-G3-3",
+        "R-G3"
+      ],
+      "reason": "Both graded attempts cap at 6000 but wrong recorded selection A2.",
+      "selected": "A1",
+      "earned": 80,
+      "possible": 100,
+      "normalized_bps": 8000,
+      "capped_bps": 6000,
+      "recorded_selected": "A2",
+      "recorded_capped_bps": 6000
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "complete_groups": 3,
+    "exact_selection_cap": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Record arithmetic for fictional examples only; no actual grading, eligibility, policy or prediction."
+  ],
+  "external_action_taken": false
+}

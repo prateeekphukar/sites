@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old denominator counterexample",
+    "input_change": "G1 8/10 graded, missing0/10, excused10, pending10",
+    "expected": "Current8/20, final8..18/30 not raw40 denom",
+    "model_executed": false
+  },
+  {
+    "scenario": "Excused instead",
+    "input_change": "G2 A2 excused",
+    "expected": "Current8/10, final denominator20",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit pending",
+    "input_change": "NOT_GRADED null",
+    "expected": "Pending max only",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "G3 A2 blank ID",
+    "expected": "Hold full totals",
+    "model_executed": false
+  },
+  {
+    "scenario": "Invalid missing zero",
+    "input_change": "MISSING_ZERO score1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported type with evidence",
+    "expected": "Unclassified held, known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Remove admin ID while retaining known key",
+    "expected": "Hold known required key, no denominator drop",
+    "model_executed": false
+  }
+]

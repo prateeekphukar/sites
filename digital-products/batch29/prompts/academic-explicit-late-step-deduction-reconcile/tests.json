@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old threshold flag counterexample",
+    "input_change": "Delay11 grace10 step60 deduct2",
+    "expected": "One step adjusted6",
+    "model_executed": false
+  },
+  {
+    "scenario": "Grace edge",
+    "input_change": "Delay10 grace10",
+    "expected": "Zero deduction",
+    "model_executed": false
+  },
+  {
+    "scenario": "Floor above original",
+    "input_change": "Original3 floor5",
+    "expected": "Adjusted3, not 5",
+    "model_executed": false
+  },
+  {
+    "scenario": "Step edge",
+    "input_change": "Post-grace61 step60",
+    "expected": "Two steps",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "S4 record ID blank",
+    "expected": "Hold comparison",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported type with evidence",
+    "expected": "Unclassified held, known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Remove admin ID while retaining known key",
+    "expected": "Hold known required key, no denominator drop",
+    "model_executed": false
+  }
+]

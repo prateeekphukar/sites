@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Fictional remaining point target feasibility",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0290000-0000-4000-8000-000000000021",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"scenarioAlias\": \"SCENARIO-A\",\n    \"ruleRevision\": \"R1\"\n  },\n  \"scenarios\": [\n    {\n      \"scenarioAlias\": \"SCENARIO-A\",\n      \"ruleRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"scenarioRowId\": \"S-A\",\n      \"pointEvidence\": \"P-PTS\",\n      \"remainingEvidence\": \"P-REM\",\n      \"targetEvidence\": \"P-TGT\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"inventoryComplete\": true,\n      \"currentEarned\": 73,\n      \"currentPossible\": 100,\n      \"remainingMaximum\": 20,\n      \"targetBps\": 8000\n    }\n  ]\n}}];"
+      },
+      "id": "b0290000-0000-4000-8000-000000000022",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const inputs=$input.all();if(inputs.length!==1||!inputs[0]?.json||typeof inputs[0].json!=='object'||Array.isArray(inputs[0].json))throw Error('one JSON envelope required');\nconst cfg=inputs[0].json,scope=cfg.scope;\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst obj=v=>v&&typeof v==='object'&&!Array.isArray(v);\nconst key=(...a)=>JSON.stringify(a);\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw Error(k+' must be bounded array');return cfg[k]};\nconst group=(rows,get)=>{let m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1})}}return m};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst unique=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n)};\nconst cutoff=stamp(cfg.cutoff),effective=stamp(scope?.effectiveAt);if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef)||cutoff===null||effective===null||effective>cutoff)throw Error('invalid scope or cutoff');\nconst fresh=v=>{const n=stamp(v);return n!==null&&n>=effective&&n<=cutoff};\nconst exact=(r,s,fields)=>fields.every(k=>id(r[k])&&r[k]===s[k]);\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst classify=(e,o,logical)=>{const em=group(e,logical),om=group(o,logical),unclassified=unlinked([['expected',e,logical],['observed',o,logical]]);for(const [k,rs] of om)if(!em.has(k))unclassified.push({source:'observed',logicalKey:k,rowCount:rs.length,reason:'unknown_key'});return {em,om,unclassified}};\nconst pct=(n,d)=>d===0?null:100*n/d;\nconst finish=(results,unclassified,extra={})=>[{json:{cutoff:new Date(cutoff*60000).toISOString().slice(0,16)+'Z',results,unclassified,unclassifiedHeld:unclassified.length,reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','exact','complete','optional_absent'].includes(r.route)),...extra}}];\nconst reqState=ls=>{const st=new Set(ls.map(({r})=>r.requirement));const v=ls[0].r.requirement;return st.size===1&&['required','optional'].includes(v)?v:'unknown'};\nconst coverage=(rows,unclassified,pred)=>{const req=rows.filter(r=>r.requirement==='required');return rows.some(r=>r.requirement==='unknown')||unclassified.some(r=>r.source==='expected')?null:pct(req.filter(pred).length,req.length)};\nif(!id(scope.scenarioAlias)||!id(scope.ruleRevision))throw Error('declared fictional scenario required');\nconst declarations=list('scenarios'),scoped=r=>exact(r,scope,['scenarioAlias','ruleRevision','version']),d=declarations[0],point=x=>integer(x,0,100000);\nlet reason=null,minNumerator=null,maxNumerator=null,finalPossible=null,targetNumerator=null,requiredAdditional=null,outcome=null;\nif(declarations.length!==1||!obj(d)||!scoped(d)||!id(d.scenarioRowId)||!id(d.pointEvidence)||!id(d.remainingEvidence)||!id(d.targetEvidence)||new Set([d.pointEvidence,d.remainingEvidence,d.targetEvidence]).size!==3||!fresh(d.observedAt)||d.inventoryComplete!==true||!point(d.currentEarned)||!point(d.currentPossible)||d.currentEarned>d.currentPossible||!point(d.remainingMaximum)||!integer(d.targetBps,0,10000)||d.currentPossible+d.remainingMaximum===0)reason='invalid_scenario_or_undefined_denominator';\nelse{finalPossible=d.currentPossible+d.remainingMaximum;minNumerator=d.currentEarned;maxNumerator=d.currentEarned+d.remainingMaximum;targetNumerator=Math.ceil(d.targetBps*finalPossible/10000);requiredAdditional=Math.max(0,targetNumerator-d.currentEarned);outcome=requiredAdditional===0?(d.remainingMaximum===0?'already_safe_no_remaining':'already_safe'):requiredAdditional<=d.remainingMaximum?'feasible':d.remainingMaximum===0?'impossible_no_remaining':'impossible';}\nreturn finish([{scenarioAlias:scope.scenarioAlias,finalPossible,targetNumerator,requiredAdditional,minimumNumerator:minNumerator,maximumNumerator:maxNumerator,attainableMinimum:minNumerator===null?null:{earned:minNumerator,maximum:finalPossible},attainableMaximum:maxNumerator===null?null:{earned:maxNumerator,maximum:finalPossible},outcome,route:reason?'held':'complete',reason}],[],{requiredScenarios:1});"
+      },
+      "id": "b0290000-0000-4000-8000-000000000023",
+      "name": "Review Fictional remaining point target feasibility",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Fictional remaining point target feasibility",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0291000-0000-4000-8000-000000000002",
+  "tags": []
+}

@@ -1,0 +1,41 @@
+{
+  "scope": "SYN",
+  "version": "V1",
+  "completeInventory": true,
+  "policyEvidence": "POLICY",
+  "rule": "DROP_ONE_LOWEST_NORMALIZED",
+  "required": [
+    "P",
+    "Q"
+  ],
+  "records": [
+    {
+      "type": "score",
+      "id": "ADMIN1",
+      "evidence": "EV1",
+      "scope": "SYN",
+      "version": "V1",
+      "item": "P",
+      "earned": 3,
+      "max": 5,
+      "protected": false,
+      "priority": 1
+    },
+    {
+      "type": "score",
+      "id": "ADMIN2",
+      "evidence": "EV2",
+      "scope": "SYN",
+      "version": "V1",
+      "item": "Q",
+      "earned": 40,
+      "max": 100,
+      "protected": false,
+      "priority": 2
+    }
+  ],
+  "recordedDrop": "P",
+  "recordedEvidence": "RECORDED",
+  "recordedScope": "SYN",
+  "recordedVersion": "V1"
+}

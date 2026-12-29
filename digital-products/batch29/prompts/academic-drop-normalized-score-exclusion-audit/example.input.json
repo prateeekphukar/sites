@@ -1,0 +1,155 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "point_bound": 100000
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "revision": "V2",
+      "rule": "DROP_ONE_LOWEST_NORMALIZED",
+      "required": [
+        "A1",
+        "A2"
+      ],
+      "complete": true
+    },
+    {
+      "key": "G2",
+      "revision": "V2",
+      "rule": "DROP_ONE_LOWEST_NORMALIZED",
+      "required": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "complete": true
+    },
+    {
+      "key": "G3",
+      "revision": "V2",
+      "rule": "DROP_ONE_LOWEST_NORMALIZED",
+      "required": [
+        "A1",
+        "A2"
+      ],
+      "complete": true
+    }
+  ],
+  "observations": [
+    {
+      "type": "assessment",
+      "key": "G1",
+      "assessment": "A1",
+      "id": "O1",
+      "ref": "E1",
+      "earned": 3,
+      "max": 5,
+      "priority": 1,
+      "protected": false,
+      "revision": "V2"
+    },
+    {
+      "type": "assessment",
+      "key": "G1",
+      "assessment": "A2",
+      "id": "O2",
+      "ref": "E2",
+      "earned": 40,
+      "max": 100,
+      "priority": 2,
+      "protected": false,
+      "revision": "V2"
+    },
+    {
+      "type": "assessment",
+      "key": "G2",
+      "assessment": "A1",
+      "id": "O3",
+      "ref": "E3",
+      "earned": 1,
+      "max": 10,
+      "priority": 1,
+      "protected": true,
+      "revision": "V2"
+    },
+    {
+      "type": "assessment",
+      "key": "G2",
+      "assessment": "A2",
+      "id": "O4",
+      "ref": "E4",
+      "earned": 2,
+      "max": 4,
+      "priority": 3,
+      "protected": false,
+      "revision": "V2"
+    },
+    {
+      "type": "assessment",
+      "key": "G2",
+      "assessment": "A3",
+      "id": "O5",
+      "ref": "E5",
+      "earned": 5,
+      "max": 10,
+      "priority": 2,
+      "protected": false,
+      "revision": "V2"
+    },
+    {
+      "type": "assessment",
+      "key": "G3",
+      "assessment": "A1",
+      "id": "O6",
+      "ref": "E6",
+      "earned": 3,
+      "max": 5,
+      "priority": 1,
+      "protected": false,
+      "revision": "V2"
+    },
+    {
+      "type": "assessment",
+      "key": "G3",
+      "assessment": "A2",
+      "id": "",
+      "ref": "E7",
+      "earned": 40,
+      "max": 100,
+      "priority": 2,
+      "protected": false,
+      "revision": "V2"
+    },
+    {
+      "type": "recorded_exclusion",
+      "key": "G1",
+      "id": "R1",
+      "ref": "ER1",
+      "revision": "V2",
+      "excluded": "A1"
+    },
+    {
+      "type": "recorded_exclusion",
+      "key": "G2",
+      "id": "R2",
+      "ref": "ER2",
+      "revision": "V2",
+      "excluded": "A3"
+    },
+    {
+      "type": "recorded_exclusion",
+      "key": "G3",
+      "id": "R3",
+      "ref": "ER3",
+      "revision": "V2",
+      "excluded": "A2"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}
