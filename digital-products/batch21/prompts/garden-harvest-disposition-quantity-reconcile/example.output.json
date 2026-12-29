@@ -1,0 +1,81 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "B1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "10 of 10 allocated",
+      "unit": "count",
+      "harvested": 10,
+      "allocated": 10,
+      "remaining": 0
+    },
+    {
+      "key": "B2",
+      "status": "mismatch",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "5 allocated; 3 unexplained, zero loss is explicit",
+      "unit": "count",
+      "harvested": 8,
+      "allocated": 5,
+      "remaining": 3
+    },
+    {
+      "key": "B3",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Observed 6 greater than total 5; valid allocation held",
+      "unit": "count",
+      "harvested": 5,
+      "allocated": null,
+      "remaining": null
+    },
+    {
+      "key": "B4",
+      "status": "verified",
+      "refs": [],
+      "reason": "Explicit complete zero total and no events, zero remaining",
+      "unit": "count",
+      "harvested": 0,
+      "allocated": 0,
+      "remaining": 0
+    },
+    {
+      "key": "B5",
+      "status": "hold",
+      "refs": [
+        "E6"
+      ],
+      "reason": "Known batch event missing admin ID",
+      "unit": "count",
+      "harvested": 4,
+      "allocated": null,
+      "remaining": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 5,
+    "verified": 2,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "fully_allocated": 2,
+    "unexplained_batches": 1,
+    "held_batches": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,507 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "categories_declared_disjoint_complete": true,
+      "reports": [
+        {
+          "report_id": "RP1",
+          "job": "JOB-A",
+          "document": "DOC-A",
+          "revision": "V1",
+          "source_language": "LANG-A",
+          "target_language": "LANG-B",
+          "reported_total": 10,
+          "report_ref": "BR1"
+        },
+        {
+          "report_id": "RP2",
+          "job": "JOB-B",
+          "document": "DOC-B",
+          "revision": "V1",
+          "source_language": "LANG-A",
+          "target_language": "LANG-B",
+          "reported_total": 5,
+          "report_ref": "BR2"
+        }
+      ],
+      "expected_categories": [
+        {
+          "requirement_id": "R1",
+          "report_id": "RP1",
+          "job": "JOB-A",
+          "document": "DOC-A",
+          "revision": "V1",
+          "source_language": "LANG-A",
+          "target_language": "LANG-B",
+          "category": "new",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "report_id": "RP1",
+          "job": "JOB-A",
+          "document": "DOC-A",
+          "revision": "V1",
+          "source_language": "LANG-A",
+          "target_language": "LANG-B",
+          "category": "exact",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": "R3",
+          "report_id": "RP1",
+          "job": "JOB-A",
+          "document": "DOC-A",
+          "revision": "V1",
+          "source_language": "LANG-A",
+          "target_language": "LANG-B",
+          "category": "other",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": null,
+          "report_id": "RP2",
+          "job": "JOB-B",
+          "document": "DOC-B",
+          "revision": "V1",
+          "source_language": "LANG-A",
+          "target_language": "LANG-B",
+          "category": "new",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "count_observations": [
+        {
+          "observation_id": "O1",
+          "report_id": "RP1",
+          "job": "JOB-A",
+          "document": "DOC-A",
+          "revision": "V1",
+          "source_language": "LANG-A",
+          "target_language": "LANG-B",
+          "category": "new",
+          "count": 7,
+          "evidence_ref": "ER1",
+          "record_type": "count"
+        },
+        {
+          "observation_id": "O2",
+          "report_id": "RP1",
+          "job": "JOB-A",
+          "document": "DOC-A",
+          "revision": "V1",
+          "source_language": "LANG-A",
+          "target_language": "LANG-B",
+          "category": "exact",
+          "count": 3,
+          "evidence_ref": "ER2",
+          "record_type": "count"
+        },
+        {
+          "observation_id": "O3",
+          "report_id": "RP1",
+          "job": "JOB-A",
+          "document": "DOC-A",
+          "revision": "V1",
+          "source_language": "LANG-A",
+          "target_language": "LANG-B",
+          "category": "other",
+          "count": 0,
+          "evidence_ref": "ER3",
+          "record_type": "count"
+        },
+        {
+          "observation_id": "O4",
+          "report_id": "RP2",
+          "job": "JOB-B",
+          "document": "DOC-B",
+          "revision": "V1",
+          "source_language": "LANG-A",
+          "target_language": "LANG-B",
+          "category": "new",
+          "count": 5,
+          "evidence_ref": "ER4",
+          "record_type": "count"
+        },
+        {
+          "observation_id": "O5",
+          "report_id": "RP2",
+          "job": null,
+          "document": "DOC-B",
+          "revision": "V1",
+          "source_language": "LANG-A",
+          "target_language": "LANG-B",
+          "category": "new",
+          "count": 5,
+          "evidence_ref": "ER5",
+          "record_type": "count"
+        },
+        {
+          "observation_id": null,
+          "report_id": null,
+          "job": null,
+          "document": null,
+          "revision": null,
+          "source_language": null,
+          "target_language": null,
+          "category": null,
+          "count": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "RP1 verified three category counts 7+3+0=10 exactly; RP2 known category missing admin held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real client/personal data, agronomy or food safety, translation generation/actual source text, real art/quality/rights, pricing or account actions."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "RP1/JOB-A/DOC-A/V1/LANG-A/LANG-B",
+          "state": "matched_recorded",
+          "expected_category_count": 3,
+          "verified_category_count": 3,
+          "reported_total": 10,
+          "calculated_total": 10,
+          "difference": 0,
+          "evidence_refs": [
+            "BR1",
+            "ER1",
+            "ER2",
+            "ER3"
+          ]
+        },
+        {
+          "key": "RP2/JOB-B/DOC-B/V1/LANG-A/LANG-B",
+          "state": "held_missing_admin",
+          "expected_category_count": 1,
+          "verified_category_count": 0,
+          "reported_total": 5,
+          "calculated_total": null,
+          "difference": null,
+          "evidence_refs": [
+            "BR2",
+            "QR4",
+            "ER4"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_report_count": 2,
+      "assessed_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "categories_declared_disjoint_complete": true,
+        "reports": [
+          {
+            "report_id": "RP1",
+            "job": "JOB-A",
+            "document": "DOC-A",
+            "revision": "V1",
+            "source_language": "LANG-A",
+            "target_language": "LANG-B",
+            "reported_total": 10,
+            "report_ref": "BR1"
+          },
+          {
+            "report_id": "RP2",
+            "job": "JOB-B",
+            "document": "DOC-B",
+            "revision": "V1",
+            "source_language": "LANG-A",
+            "target_language": "LANG-B",
+            "reported_total": 5,
+            "report_ref": "BR2"
+          }
+        ],
+        "expected_categories": [
+          {
+            "requirement_id": "R1",
+            "report_id": "RP1",
+            "job": "JOB-A",
+            "document": "DOC-A",
+            "revision": "V1",
+            "source_language": "LANG-A",
+            "target_language": "LANG-B",
+            "category": "new",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "report_id": "RP1",
+            "job": "JOB-A",
+            "document": "DOC-A",
+            "revision": "V1",
+            "source_language": "LANG-A",
+            "target_language": "LANG-B",
+            "category": "exact",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "report_id": "RP1",
+            "job": "JOB-A",
+            "document": "DOC-A",
+            "revision": "V1",
+            "source_language": "LANG-A",
+            "target_language": "LANG-B",
+            "category": "other",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": null,
+            "report_id": "RP2",
+            "job": "JOB-B",
+            "document": "DOC-B",
+            "revision": "V1",
+            "source_language": "LANG-A",
+            "target_language": "LANG-B",
+            "category": "new",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "count_observations": [
+          {
+            "observation_id": "O1",
+            "report_id": "RP1",
+            "job": "JOB-A",
+            "document": "DOC-A",
+            "revision": "V1",
+            "source_language": "LANG-A",
+            "target_language": "LANG-B",
+            "category": "new",
+            "count": 7,
+            "evidence_ref": "ER1",
+            "record_type": "count"
+          },
+          {
+            "observation_id": "O2",
+            "report_id": "RP1",
+            "job": "JOB-A",
+            "document": "DOC-A",
+            "revision": "V1",
+            "source_language": "LANG-A",
+            "target_language": "LANG-B",
+            "category": "exact",
+            "count": 3,
+            "evidence_ref": "ER2",
+            "record_type": "count"
+          },
+          {
+            "observation_id": "O3",
+            "report_id": "RP1",
+            "job": "JOB-A",
+            "document": "DOC-A",
+            "revision": "V1",
+            "source_language": "LANG-A",
+            "target_language": "LANG-B",
+            "category": "other",
+            "count": 0,
+            "evidence_ref": "ER3",
+            "record_type": "count"
+          },
+          {
+            "observation_id": "O4",
+            "report_id": "RP2",
+            "job": "JOB-B",
+            "document": "DOC-B",
+            "revision": "V1",
+            "source_language": "LANG-A",
+            "target_language": "LANG-B",
+            "category": "new",
+            "count": 5,
+            "evidence_ref": "ER4",
+            "record_type": "count"
+          },
+          {
+            "observation_id": "O5",
+            "report_id": "RP2",
+            "job": null,
+            "document": "DOC-B",
+            "revision": "V1",
+            "source_language": "LANG-A",
+            "target_language": "LANG-B",
+            "category": "new",
+            "count": 5,
+            "evidence_ref": "ER5",
+            "record_type": "count"
+          },
+          {
+            "observation_id": null,
+            "report_id": null,
+            "job": null,
+            "document": null,
+            "revision": null,
+            "source_language": null,
+            "target_language": null,
+            "category": null,
+            "count": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "RP1 verified three category counts 7+3+0=10 exactly; RP2 known category missing admin held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real client/personal data, agronomy or food safety, translation generation/actual source text, real art/quality/rights, pricing or account actions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "RP1/JOB-A/DOC-A/V1/LANG-A/LANG-B",
+            "state": "matched_recorded",
+            "expected_category_count": 3,
+            "verified_category_count": 3,
+            "reported_total": 10,
+            "calculated_total": 10,
+            "difference": 0,
+            "evidence_refs": [
+              "BR1",
+              "ER1",
+              "ER2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "RP2/JOB-B/DOC-B/V1/LANG-A/LANG-B",
+            "state": "held_missing_admin",
+            "expected_category_count": 1,
+            "verified_category_count": 0,
+            "reported_total": 5,
+            "calculated_total": null,
+            "difference": null,
+            "evidence_refs": [
+              "BR2",
+              "QR4",
+              "ER4"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_report_count": 2,
+        "assessed_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real client/personal data, agronomy or food safety, translation generation/actual source text, real art/quality/rights, pricing or account actions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "RP1/JOB-A/DOC-A/V1/LANG-A/LANG-B",
+            "state": "matched_recorded",
+            "expected_category_count": 3,
+            "verified_category_count": 3,
+            "reported_total": 10,
+            "calculated_total": 10,
+            "difference": 0,
+            "evidence_refs": [
+              "BR1",
+              "ER1",
+              "ER2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "RP2/JOB-B/DOC-B/V1/LANG-A/LANG-B",
+            "state": "held_missing_admin",
+            "expected_category_count": 1,
+            "verified_category_count": 0,
+            "reported_total": 5,
+            "calculated_total": null,
+            "difference": null,
+            "evidence_refs": [
+              "BR2",
+              "QR4",
+              "ER4"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_report_count": 2,
+        "assessed_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Explicit zero category vs absent",
+      "expected_behavior": "Zero qualifies; missing suppresses total.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Duplicate category/unknown type/mixed report",
+      "expected_behavior": "Hold, no summing.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Attestation false or extra category",
+      "expected_behavior": "Hold coherent total.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known admin missing, partial and blank",
+      "expected_behavior": "Known held denominator, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

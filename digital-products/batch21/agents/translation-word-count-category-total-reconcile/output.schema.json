@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Translation Word Count Category Total Reconcile Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "evidence",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "matched_recorded",
+              "difference_recorded",
+              "held_missing_admin",
+              "held_duplicate",
+              "held_wrong_scope",
+              "held_evidence",
+              "held_unknown_type",
+              "held_missing_category",
+              "held_extra_category",
+              "held_incomplete"
+            ]
+          },
+          "expected_category_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "verified_category_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reported_total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "calculated_total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "difference": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "key",
+          "state",
+          "expected_category_count",
+          "verified_category_count",
+          "reported_total",
+          "calculated_total",
+          "difference",
+          "evidence_refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "known_report_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "assessed_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "held_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unidentified_partial_rows": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "findings",
+    "limitations",
+    "needs_user_approval",
+    "results",
+    "known_report_count",
+    "assessed_count",
+    "held_count",
+    "unidentified_partial_rows"
+  ],
+  "additionalProperties": false
+}

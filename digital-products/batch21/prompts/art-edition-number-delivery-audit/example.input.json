@@ -1,0 +1,108 @@
+{
+  "scope": {
+    "edition": "ED-SYN",
+    "revision": "V2",
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "K1",
+      "edition": "ED-SYN",
+      "revision": "V2",
+      "number": 1,
+      "edition_size": 8,
+      "intended_state": "delivered"
+    },
+    {
+      "key": "K2",
+      "edition": "ED-SYN",
+      "revision": "V2",
+      "number": 2,
+      "edition_size": 8,
+      "intended_state": "reserved"
+    },
+    {
+      "key": "K3",
+      "edition": "ED-SYN",
+      "revision": "V2",
+      "number": 3,
+      "edition_size": 8,
+      "intended_state": "delivered"
+    },
+    {
+      "key": "K4",
+      "edition": "ED-SYN",
+      "revision": "V2",
+      "number": 4,
+      "edition_size": 8,
+      "intended_state": "reserved"
+    },
+    {
+      "key": "K5",
+      "edition": "ED-SYN",
+      "revision": "V2",
+      "number": 5,
+      "edition_size": 8,
+      "intended_state": "delivered"
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "K1",
+      "id": "O1",
+      "ref": "E1",
+      "edition": "ED-SYN",
+      "revision": "V2",
+      "number": 1,
+      "state": "delivered"
+    },
+    {
+      "type": "observation",
+      "key": "K2",
+      "id": "O2",
+      "ref": "E2",
+      "edition": "ED-SYN",
+      "revision": "V2",
+      "number": 2,
+      "state": "void"
+    },
+    {
+      "type": "observation",
+      "key": "K3",
+      "id": "O3",
+      "ref": "E3",
+      "edition": "ED-SYN",
+      "revision": "V2",
+      "number": 3,
+      "state": "delivered"
+    },
+    {
+      "type": "observation",
+      "key": "K3",
+      "id": "O4",
+      "ref": "E4",
+      "edition": "ED-SYN",
+      "revision": "V2",
+      "number": 3,
+      "state": "reserved"
+    },
+    {
+      "type": "observation",
+      "key": "K4",
+      "id": "",
+      "ref": "E5",
+      "edition": "ED-SYN",
+      "revision": "V2",
+      "number": 4,
+      "state": "reserved"
+    },
+    {
+      "type": "unknown",
+      "key": "",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

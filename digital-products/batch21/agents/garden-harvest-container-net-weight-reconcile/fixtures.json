@@ -1,0 +1,428 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "batches": [
+        {
+          "batch_id": "B1",
+          "batch": "HAR-A",
+          "crop": "CROP-A",
+          "revision": "V1",
+          "unit": "kg",
+          "reported_net": 7,
+          "batch_ref": "BR1"
+        },
+        {
+          "batch_id": "B2",
+          "batch": "HAR-B",
+          "crop": "CROP-B",
+          "revision": "V1",
+          "unit": "g",
+          "reported_net": 20,
+          "batch_ref": "BR2"
+        }
+      ],
+      "expected_containers": [
+        {
+          "requirement_id": "R1",
+          "batch": "HAR-A",
+          "crop": "CROP-A",
+          "revision": "V1",
+          "unit": "kg",
+          "container": "CONT-A",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "batch": "HAR-A",
+          "crop": "CROP-A",
+          "revision": "V1",
+          "unit": "kg",
+          "container": "CONT-B",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "batch": "HAR-B",
+          "crop": "CROP-B",
+          "revision": "V1",
+          "unit": "g",
+          "container": "CONT-C",
+          "requirement_ref": "QR3"
+        }
+      ],
+      "weighing_observations": [
+        {
+          "observation_id": "O1",
+          "batch": "HAR-A",
+          "crop": "CROP-A",
+          "revision": "V1",
+          "unit": "kg",
+          "container": "CONT-A",
+          "gross": 8,
+          "tare": 2,
+          "evidence_ref": "ER1",
+          "record_type": "weighing"
+        },
+        {
+          "observation_id": "O2",
+          "batch": "HAR-A",
+          "crop": "CROP-A",
+          "revision": "V1",
+          "unit": "kg",
+          "container": "CONT-B",
+          "gross": 1,
+          "tare": 1,
+          "evidence_ref": "ER2",
+          "record_type": "weighing"
+        },
+        {
+          "observation_id": "O3",
+          "batch": "HAR-B",
+          "crop": "CROP-B",
+          "revision": "V1",
+          "unit": "g",
+          "container": "CONT-C",
+          "gross": 25,
+          "tare": 5,
+          "evidence_ref": "ER3",
+          "record_type": "weighing"
+        },
+        {
+          "observation_id": "O4",
+          "batch": null,
+          "crop": "CROP-B",
+          "revision": "V1",
+          "unit": "g",
+          "container": "CONT-C",
+          "gross": 25,
+          "tare": 5,
+          "evidence_ref": "ER4",
+          "record_type": "weighing"
+        },
+        {
+          "observation_id": null,
+          "batch": null,
+          "crop": null,
+          "revision": null,
+          "unit": null,
+          "container": null,
+          "gross": null,
+          "tare": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "HAR-A two verified containers, calculated 6 kg vs reported 7, difference −1; HAR-B missing expected admin held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real client/personal data, agronomy or food safety, translation generation/actual source text, real art/quality/rights, pricing or account actions."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "HAR-A/CROP-A/V1/kg",
+          "state": "difference_recorded",
+          "expected_container_count": 2,
+          "verified_container_count": 2,
+          "reported_net": 7,
+          "calculated_net": 6,
+          "difference": -1,
+          "evidence_refs": [
+            "BR1",
+            "ER1",
+            "ER2"
+          ]
+        },
+        {
+          "key": "HAR-B/CROP-B/V1/g",
+          "state": "held_missing_admin",
+          "expected_container_count": 1,
+          "verified_container_count": 0,
+          "reported_net": 20,
+          "calculated_net": null,
+          "difference": null,
+          "evidence_refs": [
+            "BR2",
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_batch_count": 2,
+      "assessed_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "batches": [
+          {
+            "batch_id": "B1",
+            "batch": "HAR-A",
+            "crop": "CROP-A",
+            "revision": "V1",
+            "unit": "kg",
+            "reported_net": 7,
+            "batch_ref": "BR1"
+          },
+          {
+            "batch_id": "B2",
+            "batch": "HAR-B",
+            "crop": "CROP-B",
+            "revision": "V1",
+            "unit": "g",
+            "reported_net": 20,
+            "batch_ref": "BR2"
+          }
+        ],
+        "expected_containers": [
+          {
+            "requirement_id": "R1",
+            "batch": "HAR-A",
+            "crop": "CROP-A",
+            "revision": "V1",
+            "unit": "kg",
+            "container": "CONT-A",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "batch": "HAR-A",
+            "crop": "CROP-A",
+            "revision": "V1",
+            "unit": "kg",
+            "container": "CONT-B",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "batch": "HAR-B",
+            "crop": "CROP-B",
+            "revision": "V1",
+            "unit": "g",
+            "container": "CONT-C",
+            "requirement_ref": "QR3"
+          }
+        ],
+        "weighing_observations": [
+          {
+            "observation_id": "O1",
+            "batch": "HAR-A",
+            "crop": "CROP-A",
+            "revision": "V1",
+            "unit": "kg",
+            "container": "CONT-A",
+            "gross": 8,
+            "tare": 2,
+            "evidence_ref": "ER1",
+            "record_type": "weighing"
+          },
+          {
+            "observation_id": "O2",
+            "batch": "HAR-A",
+            "crop": "CROP-A",
+            "revision": "V1",
+            "unit": "kg",
+            "container": "CONT-B",
+            "gross": 1,
+            "tare": 1,
+            "evidence_ref": "ER2",
+            "record_type": "weighing"
+          },
+          {
+            "observation_id": "O3",
+            "batch": "HAR-B",
+            "crop": "CROP-B",
+            "revision": "V1",
+            "unit": "g",
+            "container": "CONT-C",
+            "gross": 25,
+            "tare": 5,
+            "evidence_ref": "ER3",
+            "record_type": "weighing"
+          },
+          {
+            "observation_id": "O4",
+            "batch": null,
+            "crop": "CROP-B",
+            "revision": "V1",
+            "unit": "g",
+            "container": "CONT-C",
+            "gross": 25,
+            "tare": 5,
+            "evidence_ref": "ER4",
+            "record_type": "weighing"
+          },
+          {
+            "observation_id": null,
+            "batch": null,
+            "crop": null,
+            "revision": null,
+            "unit": null,
+            "container": null,
+            "gross": null,
+            "tare": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "HAR-A two verified containers, calculated 6 kg vs reported 7, difference −1; HAR-B missing expected admin held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real client/personal data, agronomy or food safety, translation generation/actual source text, real art/quality/rights, pricing or account actions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "HAR-A/CROP-A/V1/kg",
+            "state": "difference_recorded",
+            "expected_container_count": 2,
+            "verified_container_count": 2,
+            "reported_net": 7,
+            "calculated_net": 6,
+            "difference": -1,
+            "evidence_refs": [
+              "BR1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "HAR-B/CROP-B/V1/g",
+            "state": "held_missing_admin",
+            "expected_container_count": 1,
+            "verified_container_count": 0,
+            "reported_net": 20,
+            "calculated_net": null,
+            "difference": null,
+            "evidence_refs": [
+              "BR2",
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_batch_count": 2,
+        "assessed_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real client/personal data, agronomy or food safety, translation generation/actual source text, real art/quality/rights, pricing or account actions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "HAR-A/CROP-A/V1/kg",
+            "state": "difference_recorded",
+            "expected_container_count": 2,
+            "verified_container_count": 2,
+            "reported_net": 7,
+            "calculated_net": 6,
+            "difference": -1,
+            "evidence_refs": [
+              "BR1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "HAR-B/CROP-B/V1/g",
+            "state": "held_missing_admin",
+            "expected_container_count": 1,
+            "verified_container_count": 0,
+            "reported_net": 20,
+            "calculated_net": null,
+            "difference": null,
+            "evidence_refs": [
+              "BR2",
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_batch_count": 2,
+        "assessed_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Gross 1 tare 1",
+      "expected_behavior": "Explicit net zero, not missing.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Gross below tare or mixed unit",
+      "expected_behavior": "Hold aggregate.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Missing/extra container, duplicate or unknown type",
+      "expected_behavior": "Hold complete sum.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known key admin missing, partial, blank",
+      "expected_behavior": "Known denominator retained; partial separate; blank ignored.",
+      "executed": false
+    }
+  ]
+}

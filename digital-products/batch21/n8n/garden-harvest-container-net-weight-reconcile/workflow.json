@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Garden harvest container net weight reconcile",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0210000-0000-4000-8000-000000000011",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\"\n  },\n  \"batches\": [\n    {\n      \"batchKey\": \"A\",\n      \"batchRowId\": \"B-A\",\n      \"cropAlias\": \"CROP-A\",\n      \"unit\": \"kg\",\n      \"version\": \"V1\",\n      \"reportedNet\": 4.5,\n      \"expectedContainerKeys\": [\n        \"C1\",\n        \"C2\"\n      ],\n      \"reportRef\": \"REF-A\",\n      \"recordedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"batchKey\": \"B\",\n      \"batchRowId\": \"B-B\",\n      \"cropAlias\": \"CROP-B\",\n      \"unit\": \"g\",\n      \"version\": \"V1\",\n      \"reportedNet\": 3,\n      \"expectedContainerKeys\": [\n        \"C1\"\n      ],\n      \"reportRef\": \"REF-B\",\n      \"recordedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"batchKey\": \"C\",\n      \"batchRowId\": \"B-C\",\n      \"cropAlias\": \"CROP-C\",\n      \"unit\": \"kg\",\n      \"version\": \"V1\",\n      \"reportedNet\": 0,\n      \"expectedContainerKeys\": [\n        \"C1\"\n      ],\n      \"reportRef\": \"REF-C\",\n      \"recordedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"batchKey\": \"D\",\n      \"batchRowId\": null,\n      \"cropAlias\": \"CROP-D\",\n      \"unit\": \"kg\",\n      \"version\": \"V1\",\n      \"reportedNet\": 2,\n      \"expectedContainerKeys\": [\n        \"C1\"\n      ],\n      \"reportRef\": \"REF-D\",\n      \"recordedAt\": \"2027-01-25T09:00Z\"\n    }\n  ],\n  \"containerRecords\": [\n    {\n      \"batchKey\": \"A\",\n      \"containerKey\": \"C1\",\n      \"recordId\": \"1\",\n      \"cropAlias\": \"CROP-A\",\n      \"unit\": \"kg\",\n      \"version\": \"V1\",\n      \"gross\": 3.5,\n      \"tare\": 1,\n      \"evidenceRef\": \"E-1\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"batchKey\": \"A\",\n      \"containerKey\": \"C2\",\n      \"recordId\": \"2\",\n      \"cropAlias\": \"CROP-A\",\n      \"unit\": \"kg\",\n      \"version\": \"V1\",\n      \"gross\": 2.5,\n      \"tare\": 0.5,\n      \"evidenceRef\": \"E-2\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"batchKey\": \"B\",\n      \"containerKey\": \"C1\",\n      \"recordId\": \"3\",\n      \"cropAlias\": \"CROP-B\",\n      \"unit\": \"g\",\n      \"version\": \"V1\",\n      \"gross\": 5,\n      \"tare\": 1,\n      \"evidenceRef\": \"E-3\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"batchKey\": \"C\",\n      \"containerKey\": \"C1\",\n      \"recordId\": \"4\",\n      \"cropAlias\": \"CROP-C\",\n      \"unit\": \"kg\",\n      \"version\": \"V1\",\n      \"gross\": 0,\n      \"tare\": 0,\n      \"evidenceRef\": \"E-4\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"batchKey\": \"D\",\n      \"containerKey\": \"C1\",\n      \"recordId\": \"5\",\n      \"cropAlias\": \"CROP-D\",\n      \"unit\": \"kg\",\n      \"version\": \"V1\",\n      \"gross\": 3,\n      \"tare\": 1,\n      \"evidenceRef\": \"E-5\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0210000-0000-4000-8000-000000000012",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst scope=cfg.scope;if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef))throw new Error('Declared version and scope reference required');\nconst stampOK=v=>{const t=stamp(v);return t!==null&&t<=cutoff;};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst exact=(r,ref,fields)=>fields.every(f=>id(r[f])&&r[f]===ref[f]);\nconst uniqueness=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst routes=(results,unclassified,extra={})=>({cutoff:utc(cutoff),results,unclassified,unclassifiedHeld:unclassified.length,counts:tally(results),reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','complete','exact'].includes(r.route)),...extra});\nconst start=stamp(scope.effectiveAt);if(start===null||start>cutoff)throw new Error('scope.effectiveAt must be explicit and no later than cutoff');\nconst fresh=v=>stampOK(v)&&stamp(v)>=start;\nconst micro=v=>{if(!amount(v))return null;const n=Math.round(v*1000000);return Math.abs(v-n/1000000)<=Math.max(1e-12,Number.EPSILON*v)?BigInt(n):null;};\nconst toNum=n=>n>=-1000000000000000n&&n<=1000000000000000n?Number(n)/1000000:null;\nconst batches=list('batches'),containers=list('containerRecords'),logical=r=>id(r.batchKey)?r.batchKey:null;\nconst bm=group(batches,logical),cm=group(containers,logical),bi=ix(batches,'batchRowId'),ci=ix(containers,'recordId'),ce=ix(containers,'evidenceRef');\nconst unclassified=unlinked([['batch',batches,logical],['container',containers,logical]]);\nfor(const [k,rs] of cm)if(!bm.has(k))unclassified.push({source:'container',batchKey:k,rowCount:rs.length,reason:'unknown_batch'});\nconst results=[];\nfor(const [k,ls] of bm){const b=ls[0].r,rs=cm.get(k)||[];let reason=null,required=null,verified=0,sum=0n;const missing=[];\nconst reported=micro(b.reportedNet);\nif(ls.length!==1||b.version!==scope.version||!id(b.cropAlias)||!['kg','g','lb'].includes(b.unit)||reported===null||!Array.isArray(b.expectedContainerKeys)||b.expectedContainerKeys.length<1||b.expectedContainerKeys.length>10000||!b.expectedContainerKeys.every(id)||new Set(b.expectedContainerKeys).size!==b.expectedContainerKeys.length)reason='invalid_batch';\nelse{required=b.expectedContainerKeys.length;if(!uniqueness(bi,b,'batchRowId')||!id(b.reportRef)||!fresh(b.recordedAt))reason='invalid_batch_admin';\nconst gm=group(rs.map(x=>x.r),r=>id(r.containerKey)?r.containerKey:null),allowed=new Set(b.expectedContainerKeys);\nfor(const {r} of rs)if(!id(r.containerKey)||!allowed.has(r.containerKey))reason='unknown_container';\nfor(const k of b.expectedContainerKeys){const rows=gm.get(k)||[];if(rows.length!==1){reason=rows.length?'duplicate_container':'missing_container';missing.push(k);continue;}const r=rows[0].r,g=micro(r.gross),t=micro(r.tare);\nif(!exact(r,b,['batchKey','cropAlias','unit','version'])||!uniqueness(ci,r,'recordId')||!uniqueness(ce,r,'evidenceRef')||!fresh(r.observedAt)||g===null||t===null||g<t){reason='invalid_container';missing.push(k);continue;}verified++;sum+=g-t;}}\nif(!reason&&unclassified.some(r=>r.source==='container'&&r.reason==='unlinked_record'))reason='unlinked_container_scope';\nconst net=toNum(sum),difference=reported===null?null:toNum(sum-reported);if(!reason&&(net===null||difference===null))reason='numeric_limit';\nresults.push({batchKey:k,cropAlias:b.cropAlias??null,unit:b.unit??null,requiredContainers:required,verifiedContainers:verified,missingOrInvalidKeys:missing,reportedNet:reported===null?null:b.reportedNet,calculatedNet:reason?null:net,difference:reason?null:difference,route:reason?'held':difference===0?'exact':'mismatch',reason});}\nreturn out(routes(results,unclassified));\n"
+      },
+      "id": "b0210000-0000-4000-8000-000000000013",
+      "name": "Review Garden harvest container net weight reconcile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Garden harvest container net weight reconcile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0211000-0000-4000-8000-000000000001",
+  "tags": []
+}

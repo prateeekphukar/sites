@@ -1,0 +1,411 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "edition_alias": "ED-A",
+      "revision": "V1",
+      "edition_size": 5,
+      "expected_numbers": [
+        {
+          "requirement_id": "R1",
+          "number": 1,
+          "intended_state": "reserved",
+          "version": "V1",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "number": 2,
+          "intended_state": "delivered",
+          "version": "V1",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "number": 3,
+          "intended_state": "delivered",
+          "version": "V1",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": "R4",
+          "number": 4,
+          "intended_state": "delivered",
+          "version": "V1",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "issue_records": [
+        {
+          "issue_id": "O1",
+          "number": 1,
+          "observed_state": "reserved",
+          "version": "V1",
+          "evidence_ref": "ER1",
+          "record_type": "issue"
+        },
+        {
+          "issue_id": "O2",
+          "number": 2,
+          "observed_state": "void",
+          "version": "V1",
+          "evidence_ref": "ER2",
+          "record_type": "issue"
+        },
+        {
+          "issue_id": "O3",
+          "number": 3,
+          "observed_state": "delivered",
+          "version": "V1",
+          "evidence_ref": "ER3",
+          "record_type": "issue"
+        },
+        {
+          "issue_id": "O4",
+          "number": null,
+          "observed_state": "reserved",
+          "version": "V1",
+          "evidence_ref": "ER4",
+          "record_type": "issue"
+        },
+        {
+          "issue_id": "O5",
+          "number": 9,
+          "observed_state": "reserved",
+          "version": "V1",
+          "evidence_ref": "ER5",
+          "record_type": "issue"
+        },
+        {
+          "issue_id": null,
+          "number": null,
+          "observed_state": null,
+          "version": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two of four known required numbers assessed, one match and one explicit void difference; one missing admin, one missing issue; one out-of-range extra.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real client/personal data, agronomy or food safety, translation generation/actual source text, real art/quality/rights, pricing or account actions."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "1/V1",
+          "state": "matched_recorded",
+          "intended_state": "reserved",
+          "observed_state": "reserved",
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "2/V1",
+          "state": "state_difference",
+          "intended_state": "delivered",
+          "observed_state": "void",
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "3/V1",
+          "state": "held_missing_admin",
+          "intended_state": "delivered",
+          "observed_state": null,
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        },
+        {
+          "key": "4/V1",
+          "state": "missing_issue",
+          "intended_state": "delivered",
+          "observed_state": null,
+          "evidence_refs": [
+            "QR4"
+          ]
+        }
+      ],
+      "held_count": 2,
+      "unidentified_partial_rows": 1,
+      "known_required_count": 4,
+      "assessed_count": 2,
+      "matched_count": 1,
+      "out_of_range_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "edition_alias": "ED-A",
+        "revision": "V1",
+        "edition_size": 5,
+        "expected_numbers": [
+          {
+            "requirement_id": "R1",
+            "number": 1,
+            "intended_state": "reserved",
+            "version": "V1",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "number": 2,
+            "intended_state": "delivered",
+            "version": "V1",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "number": 3,
+            "intended_state": "delivered",
+            "version": "V1",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "number": 4,
+            "intended_state": "delivered",
+            "version": "V1",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "issue_records": [
+          {
+            "issue_id": "O1",
+            "number": 1,
+            "observed_state": "reserved",
+            "version": "V1",
+            "evidence_ref": "ER1",
+            "record_type": "issue"
+          },
+          {
+            "issue_id": "O2",
+            "number": 2,
+            "observed_state": "void",
+            "version": "V1",
+            "evidence_ref": "ER2",
+            "record_type": "issue"
+          },
+          {
+            "issue_id": "O3",
+            "number": 3,
+            "observed_state": "delivered",
+            "version": "V1",
+            "evidence_ref": "ER3",
+            "record_type": "issue"
+          },
+          {
+            "issue_id": "O4",
+            "number": null,
+            "observed_state": "reserved",
+            "version": "V1",
+            "evidence_ref": "ER4",
+            "record_type": "issue"
+          },
+          {
+            "issue_id": "O5",
+            "number": 9,
+            "observed_state": "reserved",
+            "version": "V1",
+            "evidence_ref": "ER5",
+            "record_type": "issue"
+          },
+          {
+            "issue_id": null,
+            "number": null,
+            "observed_state": null,
+            "version": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two of four known required numbers assessed, one match and one explicit void difference; one missing admin, one missing issue; one out-of-range extra.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real client/personal data, agronomy or food safety, translation generation/actual source text, real art/quality/rights, pricing or account actions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "1/V1",
+            "state": "matched_recorded",
+            "intended_state": "reserved",
+            "observed_state": "reserved",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "2/V1",
+            "state": "state_difference",
+            "intended_state": "delivered",
+            "observed_state": "void",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "3/V1",
+            "state": "held_missing_admin",
+            "intended_state": "delivered",
+            "observed_state": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "4/V1",
+            "state": "missing_issue",
+            "intended_state": "delivered",
+            "observed_state": null,
+            "evidence_refs": [
+              "QR4"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 4,
+        "assessed_count": 2,
+        "matched_count": 1,
+        "out_of_range_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real client/personal data, agronomy or food safety, translation generation/actual source text, real art/quality/rights, pricing or account actions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "1/V1",
+            "state": "matched_recorded",
+            "intended_state": "reserved",
+            "observed_state": "reserved",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "2/V1",
+            "state": "state_difference",
+            "intended_state": "delivered",
+            "observed_state": "void",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "3/V1",
+            "state": "held_missing_admin",
+            "intended_state": "delivered",
+            "observed_state": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "4/V1",
+            "state": "missing_issue",
+            "intended_state": "delivered",
+            "observed_state": null,
+            "evidence_refs": [
+              "QR4"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 4,
+        "assessed_count": 2,
+        "matched_count": 1,
+        "out_of_range_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Void vs missing issue",
+      "expected_behavior": "Explicit void comparable difference; missing held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Repeated number or conflicting state",
+      "expected_behavior": "Hold, never latest selector.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Out-of-range/unknown type/wrong revision",
+      "expected_behavior": "Hold and separate unexpected; no invented issue.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known admin missing, partial and blank",
+      "expected_behavior": "Known held denominator, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

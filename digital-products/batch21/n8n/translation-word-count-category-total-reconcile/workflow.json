@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Translation word count category total reconcile",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0210000-0000-4000-8000-000000000031",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"jobAlias\": \"JOB-A\",\n    \"documentRevision\": \"D1\",\n    \"sourceLanguageAlias\": \"LANG-A\",\n    \"targetLanguageAlias\": \"LANG-B\"\n  },\n  \"reports\": [\n    {\n      \"reportKey\": \"A\",\n      \"reportRowId\": \"R-A\",\n      \"reportedTotal\": 120,\n      \"expectedCategories\": [\n        \"new\",\n        \"exact\",\n        \"fuzzy\",\n        \"repetition\",\n        \"other\"\n      ],\n      \"categoriesExclusiveComplete\": true,\n      \"reportRef\": \"REF-A\",\n      \"recordedAt\": \"2027-01-25T09:00Z\",\n      \"jobAlias\": \"JOB-A\",\n      \"documentRevision\": \"D1\",\n      \"sourceLanguageAlias\": \"LANG-A\",\n      \"targetLanguageAlias\": \"LANG-B\",\n      \"version\": \"V1\"\n    },\n    {\n      \"reportKey\": \"B\",\n      \"reportRowId\": \"R-B\",\n      \"reportedTotal\": 10,\n      \"expectedCategories\": [\n        \"new\",\n        \"exact\"\n      ],\n      \"categoriesExclusiveComplete\": true,\n      \"reportRef\": \"REF-B\",\n      \"recordedAt\": \"2027-01-25T09:00Z\",\n      \"jobAlias\": \"JOB-A\",\n      \"documentRevision\": \"D1\",\n      \"sourceLanguageAlias\": \"LANG-A\",\n      \"targetLanguageAlias\": \"LANG-B\",\n      \"version\": \"V1\"\n    },\n    {\n      \"reportKey\": \"C\",\n      \"reportRowId\": \"R-C\",\n      \"reportedTotal\": 0,\n      \"expectedCategories\": [\n        \"new\",\n        \"exact\"\n      ],\n      \"categoriesExclusiveComplete\": true,\n      \"reportRef\": \"REF-C\",\n      \"recordedAt\": \"2027-01-25T09:00Z\",\n      \"jobAlias\": \"JOB-A\",\n      \"documentRevision\": \"D1\",\n      \"sourceLanguageAlias\": \"LANG-A\",\n      \"targetLanguageAlias\": \"LANG-B\",\n      \"version\": \"V1\"\n    },\n    {\n      \"reportKey\": \"D\",\n      \"reportRowId\": null,\n      \"reportedTotal\": 2,\n      \"expectedCategories\": [\n        \"new\"\n      ],\n      \"categoriesExclusiveComplete\": true,\n      \"reportRef\": \"REF-D\",\n      \"recordedAt\": \"2027-01-25T09:00Z\",\n      \"jobAlias\": \"JOB-A\",\n      \"documentRevision\": \"D1\",\n      \"sourceLanguageAlias\": \"LANG-A\",\n      \"targetLanguageAlias\": \"LANG-B\",\n      \"version\": \"V1\"\n    }\n  ],\n  \"categoryRecords\": [\n    {\n      \"reportKey\": \"A\",\n      \"recordId\": \"1\",\n      \"category\": \"new\",\n      \"wordCount\": 50,\n      \"evidenceRef\": \"E-1\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"jobAlias\": \"JOB-A\",\n      \"documentRevision\": \"D1\",\n      \"sourceLanguageAlias\": \"LANG-A\",\n      \"targetLanguageAlias\": \"LANG-B\",\n      \"version\": \"V1\"\n    },\n    {\n      \"reportKey\": \"A\",\n      \"recordId\": \"2\",\n      \"category\": \"exact\",\n      \"wordCount\": 30,\n      \"evidenceRef\": \"E-2\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"jobAlias\": \"JOB-A\",\n      \"documentRevision\": \"D1\",\n      \"sourceLanguageAlias\": \"LANG-A\",\n      \"targetLanguageAlias\": \"LANG-B\",\n      \"version\": \"V1\"\n    },\n    {\n      \"reportKey\": \"A\",\n      \"recordId\": \"3\",\n      \"category\": \"fuzzy\",\n      \"wordCount\": 20,\n      \"evidenceRef\": \"E-3\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"jobAlias\": \"JOB-A\",\n      \"documentRevision\": \"D1\",\n      \"sourceLanguageAlias\": \"LANG-A\",\n      \"targetLanguageAlias\": \"LANG-B\",\n      \"version\": \"V1\"\n    },\n    {\n      \"reportKey\": \"A\",\n      \"recordId\": \"4\",\n      \"category\": \"repetition\",\n      \"wordCount\": 20,\n      \"evidenceRef\": \"E-4\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"jobAlias\": \"JOB-A\",\n      \"documentRevision\": \"D1\",\n      \"sourceLanguageAlias\": \"LANG-A\",\n      \"targetLanguageAlias\": \"LANG-B\",\n      \"version\": \"V1\"\n    },\n    {\n      \"reportKey\": \"A\",\n      \"recordId\": \"5\",\n      \"category\": \"other\",\n      \"wordCount\": 0,\n      \"evidenceRef\": \"E-5\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"jobAlias\": \"JOB-A\",\n      \"documentRevision\": \"D1\",\n      \"sourceLanguageAlias\": \"LANG-A\",\n      \"targetLanguageAlias\": \"LANG-B\",\n      \"version\": \"V1\"\n    },\n    {\n      \"reportKey\": \"B\",\n      \"recordId\": \"6\",\n      \"category\": \"new\",\n      \"wordCount\": 9,\n      \"evidenceRef\": \"E-6\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"jobAlias\": \"JOB-A\",\n      \"documentRevision\": \"D1\",\n      \"sourceLanguageAlias\": \"LANG-A\",\n      \"targetLanguageAlias\": \"LANG-B\",\n      \"version\": \"V1\"\n    },\n    {\n      \"reportKey\": \"B\",\n      \"recordId\": \"7\",\n      \"category\": \"exact\",\n      \"wordCount\": 2,\n      \"evidenceRef\": \"E-7\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"jobAlias\": \"JOB-A\",\n      \"documentRevision\": \"D1\",\n      \"sourceLanguageAlias\": \"LANG-A\",\n      \"targetLanguageAlias\": \"LANG-B\",\n      \"version\": \"V1\"\n    },\n    {\n      \"reportKey\": \"C\",\n      \"recordId\": \"8\",\n      \"category\": \"new\",\n      \"wordCount\": 0,\n      \"evidenceRef\": \"E-8\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"jobAlias\": \"JOB-A\",\n      \"documentRevision\": \"D1\",\n      \"sourceLanguageAlias\": \"LANG-A\",\n      \"targetLanguageAlias\": \"LANG-B\",\n      \"version\": \"V1\"\n    },\n    {\n      \"reportKey\": \"D\",\n      \"recordId\": \"9\",\n      \"category\": \"new\",\n      \"wordCount\": 2,\n      \"evidenceRef\": \"E-9\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"jobAlias\": \"JOB-A\",\n      \"documentRevision\": \"D1\",\n      \"sourceLanguageAlias\": \"LANG-A\",\n      \"targetLanguageAlias\": \"LANG-B\",\n      \"version\": \"V1\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0210000-0000-4000-8000-000000000032",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst scope=cfg.scope;if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef))throw new Error('Declared version and scope reference required');\nconst stampOK=v=>{const t=stamp(v);return t!==null&&t<=cutoff;};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst exact=(r,ref,fields)=>fields.every(f=>id(r[f])&&r[f]===ref[f]);\nconst uniqueness=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst routes=(results,unclassified,extra={})=>({cutoff:utc(cutoff),results,unclassified,unclassifiedHeld:unclassified.length,counts:tally(results),reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','complete','exact'].includes(r.route)),...extra});\nconst start=stamp(scope.effectiveAt);if(start===null||start>cutoff)throw new Error('scope.effectiveAt must be explicit and no later than cutoff');\nconst fresh=v=>stampOK(v)&&stamp(v)>=start;\nconst micro=v=>{if(!amount(v))return null;const n=Math.round(v*1000000);return Math.abs(v-n/1000000)<=Math.max(1e-12,Number.EPSILON*v)?BigInt(n):null;};\nconst toNum=n=>n>=-1000000000000000n&&n<=1000000000000000n?Number(n)/1000000:null;\nif(!id(scope.jobAlias)||!id(scope.documentRevision)||!id(scope.sourceLanguageAlias)||!id(scope.targetLanguageAlias)||scope.sourceLanguageAlias===scope.targetLanguageAlias)throw new Error('Declared job, revision and distinct language aliases required');\nconst reports=list('reports'),observed=list('categoryRecords'),logical=r=>id(r.reportKey)?r.reportKey:null;\nconst rm=group(reports,logical),om=group(observed,logical),ri=ix(reports,'reportRowId'),oi=ix(observed,'recordId'),oe=ix(observed,'evidenceRef');\nconst unclassified=unlinked([['report',reports,logical],['category',observed,logical]]);\nfor(const [k,rs] of om)if(!rm.has(k))unclassified.push({source:'category',reportKey:k,rowCount:rs.length,reason:'unknown_report'});\nconst scoped=r=>exact(r,scope,['jobAlias','documentRevision','sourceLanguageAlias','targetLanguageAlias','version']);\nconst allowedKinds=['new','exact','fuzzy','repetition','other'],results=[];\nfor(const [k,ls] of rm){const r=ls[0].r,rs=om.get(k)||[];let reason=null,required=null,verified=0,sum=0;const missing=[];\nif(ls.length!==1||!scoped(r)||!integer(r.reportedTotal)||r.categoriesExclusiveComplete!==true||!Array.isArray(r.expectedCategories)||r.expectedCategories.length<1||!r.expectedCategories.every(x=>allowedKinds.includes(x))||new Set(r.expectedCategories).size!==r.expectedCategories.length)reason='invalid_report';\nelse{required=r.expectedCategories.length;if(!uniqueness(ri,r,'reportRowId')||!id(r.reportRef)||!fresh(r.recordedAt))reason='invalid_report_admin';\nconst gm=group(rs.map(x=>x.r),r=>id(r.category)?r.category:null),allowed=new Set(r.expectedCategories);\nfor(const {r} of rs)if(!allowed.has(r.category))reason='unknown_category';\nfor(const k of r.expectedCategories){const rows=gm.get(k)||[];if(rows.length!==1){reason=rows.length?'duplicate_category':'missing_category';missing.push(k);continue;}const o=rows[0].r;\nif(!scoped(o)||!uniqueness(oi,o,'recordId')||!uniqueness(oe,o,'evidenceRef')||!fresh(o.observedAt)||!integer(o.wordCount)){reason='invalid_category';missing.push(k);continue;}verified++;sum+=o.wordCount;}}\nif(!reason&&unclassified.some(r=>r.source==='category'&&r.reason==='unlinked_record'))reason='unlinked_category_scope';\nresults.push({reportKey:k,requiredCategories:required,verifiedCategories:verified,missingOrInvalid:missing,reportedTotal:integer(r.reportedTotal)?r.reportedTotal:null,calculatedTotal:reason?null:sum,difference:reason?null:sum-r.reportedTotal,route:reason?'held':sum===r.reportedTotal?'exact':'mismatch',reason});}\nreturn out(routes(results,unclassified));\n"
+      },
+      "id": "b0210000-0000-4000-8000-000000000033",
+      "name": "Review Translation word count category total reconcile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Translation word count category total reconcile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0211000-0000-4000-8000-000000000003",
+  "tags": []
+}

@@ -1,0 +1,48 @@
+{
+  "all_aligned": false,
+  "commissions": [
+    {
+      "accepted_in_sequence": 2,
+      "commission": "COM1",
+      "coverage": "0.500000",
+      "item": "ITEM1",
+      "required_stages": 4,
+      "stages": [
+        {
+          "position": 1,
+          "required": true,
+          "stage": "S1",
+          "status": "accepted_in_sequence"
+        },
+        {
+          "position": 2,
+          "required": true,
+          "stage": "S2",
+          "status": "accepted_in_sequence"
+        },
+        {
+          "position": 3,
+          "required": true,
+          "stage": "S3",
+          "status": "hold_invalid"
+        },
+        {
+          "position": 4,
+          "required": true,
+          "stage": "S4",
+          "status": "hold_predecessor"
+        },
+        {
+          "position": 5,
+          "required": false,
+          "stage": "S5",
+          "status": "optional_not_recorded"
+        }
+      ],
+      "status": "hold_incomplete_or_order"
+    }
+  ],
+  "counts": {
+    "hold_incomplete_or_order": 1
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Explicit zero",
+    "input_change": "B3 gross=tare or both 0",
+    "expected": "Valid zero net",
+    "model_executed": false
+  },
+  {
+    "scenario": "Gross below tare",
+    "input_change": "B1 gross 0.5 tare 1",
+    "expected": "Hold B1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Mixed unit",
+    "input_change": "B2 C2 lb",
+    "expected": "Hold B2",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing required container",
+    "input_change": "B4 C2 absent",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No effect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append type unsupported, key known or unknown, ref present",
+    "expected": "Separate unclassified; known subject held until resolved, no new eligible key",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Remove ID but retain known subject",
+    "expected": "Logical key remains held, not omitted",
+    "model_executed": false
+  }
+]

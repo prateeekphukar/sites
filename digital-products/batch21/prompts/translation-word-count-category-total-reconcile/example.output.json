@@ -1,0 +1,79 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "J1",
+      "status": "verified",
+      "refs": [
+        "E-J1-0",
+        "E-J1-1",
+        "E-J1-2",
+        "E-J1-3",
+        "E-J1-4"
+      ],
+      "reason": "Complete disjoint category sum 100; explicit other zero",
+      "reported_total": 100,
+      "calculated_total": 100,
+      "difference": 0
+    },
+    {
+      "key": "J2",
+      "status": "mismatch",
+      "refs": [
+        "E-J2-0",
+        "E-J2-1",
+        "E-J2-2",
+        "E-J2-3",
+        "E-J2-4"
+      ],
+      "reason": "Category sum 80 vs declared 90",
+      "reported_total": 90,
+      "calculated_total": 80,
+      "difference": -10
+    },
+    {
+      "key": "J3",
+      "status": "hold",
+      "refs": [
+        "E-J3-0",
+        "E-J3-1",
+        "E-J3-2",
+        "E-J3-3"
+      ],
+      "reason": "Other category absent, not zero",
+      "reported_total": 30,
+      "calculated_total": null,
+      "difference": null
+    },
+    {
+      "key": "J4",
+      "status": "hold",
+      "refs": [
+        "E-J4-0",
+        "E-J4-1",
+        "E-J4-2",
+        "E-J4-3",
+        "E-J4-4"
+      ],
+      "reason": "Known other category admin ID absent",
+      "reported_total": 20,
+      "calculated_total": null,
+      "difference": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "complete_reports": 2,
+    "exact_matches": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}

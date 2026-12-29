@@ -1,0 +1,385 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "job_alias": "JOB-A",
+      "source_language": "LANG-A",
+      "target_language": "LANG-B",
+      "earliest_review": "2027-01-05",
+      "cutoff": "2027-01-06",
+      "required_terms": [
+        {
+          "requirement_id": "R1",
+          "term": "TERM-A",
+          "doc_revision": "D1",
+          "glossary_revision": "G1",
+          "status": "required",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "term": "TERM-B",
+          "doc_revision": "D1",
+          "glossary_revision": "G1",
+          "status": "required",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "term": "TERM-C",
+          "doc_revision": "D1",
+          "glossary_revision": "G1",
+          "status": "required",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": "R4",
+          "term": "TERM-D",
+          "doc_revision": "D1",
+          "glossary_revision": "G1",
+          "status": "optional",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "reviews": [
+        {
+          "review_id": "O1",
+          "term": "TERM-A",
+          "doc_revision": "D1",
+          "glossary_revision": "G1",
+          "outcome": "approved_match",
+          "review_date": "2027-01-06",
+          "evidence_ref": "ER1",
+          "record_type": "review"
+        },
+        {
+          "review_id": "O2",
+          "term": "TERM-B",
+          "doc_revision": "D1",
+          "glossary_revision": "G1",
+          "outcome": "mismatch",
+          "review_date": "2027-01-06",
+          "evidence_ref": "ER2",
+          "record_type": "review"
+        },
+        {
+          "review_id": "O3",
+          "term": "TERM-C",
+          "doc_revision": "D1",
+          "glossary_revision": "G1",
+          "outcome": "not_reviewed",
+          "review_date": "2027-01-06",
+          "evidence_ref": "ER3",
+          "record_type": "review"
+        },
+        {
+          "review_id": "O4",
+          "term": null,
+          "doc_revision": "D1",
+          "glossary_revision": "G1",
+          "outcome": "unknown",
+          "review_date": "2027-01-06",
+          "evidence_ref": "ER4",
+          "record_type": "review"
+        },
+        {
+          "review_id": null,
+          "term": null,
+          "doc_revision": null,
+          "glossary_revision": null,
+          "outcome": null,
+          "review_date": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two of three known required term keys reviewed, one recorded approved and one mismatch; known missing admin held; optional separate.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real client/personal data, agronomy or food safety, translation generation/actual source text, real art/quality/rights, pricing or account actions."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "TERM-A/D1/G1",
+          "state": "approved_match_recorded",
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "TERM-B/D1/G1",
+          "state": "mismatch_recorded",
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "TERM-C/D1/G1",
+          "state": "held_missing_admin",
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "known_required_count": 3,
+      "reviewed_count": 2,
+      "approved_match_count": 1,
+      "not_reviewed_count": 0,
+      "optional_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "job_alias": "JOB-A",
+        "source_language": "LANG-A",
+        "target_language": "LANG-B",
+        "earliest_review": "2027-01-05",
+        "cutoff": "2027-01-06",
+        "required_terms": [
+          {
+            "requirement_id": "R1",
+            "term": "TERM-A",
+            "doc_revision": "D1",
+            "glossary_revision": "G1",
+            "status": "required",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "term": "TERM-B",
+            "doc_revision": "D1",
+            "glossary_revision": "G1",
+            "status": "required",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "term": "TERM-C",
+            "doc_revision": "D1",
+            "glossary_revision": "G1",
+            "status": "required",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "term": "TERM-D",
+            "doc_revision": "D1",
+            "glossary_revision": "G1",
+            "status": "optional",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "reviews": [
+          {
+            "review_id": "O1",
+            "term": "TERM-A",
+            "doc_revision": "D1",
+            "glossary_revision": "G1",
+            "outcome": "approved_match",
+            "review_date": "2027-01-06",
+            "evidence_ref": "ER1",
+            "record_type": "review"
+          },
+          {
+            "review_id": "O2",
+            "term": "TERM-B",
+            "doc_revision": "D1",
+            "glossary_revision": "G1",
+            "outcome": "mismatch",
+            "review_date": "2027-01-06",
+            "evidence_ref": "ER2",
+            "record_type": "review"
+          },
+          {
+            "review_id": "O3",
+            "term": "TERM-C",
+            "doc_revision": "D1",
+            "glossary_revision": "G1",
+            "outcome": "not_reviewed",
+            "review_date": "2027-01-06",
+            "evidence_ref": "ER3",
+            "record_type": "review"
+          },
+          {
+            "review_id": "O4",
+            "term": null,
+            "doc_revision": "D1",
+            "glossary_revision": "G1",
+            "outcome": "unknown",
+            "review_date": "2027-01-06",
+            "evidence_ref": "ER4",
+            "record_type": "review"
+          },
+          {
+            "review_id": null,
+            "term": null,
+            "doc_revision": null,
+            "glossary_revision": null,
+            "outcome": null,
+            "review_date": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two of three known required term keys reviewed, one recorded approved and one mismatch; known missing admin held; optional separate.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real client/personal data, agronomy or food safety, translation generation/actual source text, real art/quality/rights, pricing or account actions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "TERM-A/D1/G1",
+            "state": "approved_match_recorded",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "TERM-B/D1/G1",
+            "state": "mismatch_recorded",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "TERM-C/D1/G1",
+            "state": "held_missing_admin",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 3,
+        "reviewed_count": 2,
+        "approved_match_count": 1,
+        "not_reviewed_count": 0,
+        "optional_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real client/personal data, agronomy or food safety, translation generation/actual source text, real art/quality/rights, pricing or account actions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "TERM-A/D1/G1",
+            "state": "approved_match_recorded",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "TERM-B/D1/G1",
+            "state": "mismatch_recorded",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "TERM-C/D1/G1",
+            "state": "held_missing_admin",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "known_required_count": 3,
+        "reviewed_count": 2,
+        "approved_match_count": 1,
+        "not_reviewed_count": 0,
+        "optional_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Mismatch vs not reviewed vs missing",
+      "expected_behavior": "Mismatch reviewed, explicit not reviewed separate, missing held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Wrong glossary or doc version/stale",
+      "expected_behavior": "Hold.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate/conflict or unknown type",
+      "expected_behavior": "Hold.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin/partial/blank/optional",
+      "expected_behavior": "Known required held, partial separate, blank ignored; optional separate.",
+      "executed": false
+    }
+  ]
+}

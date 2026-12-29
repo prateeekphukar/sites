@@ -1,0 +1,474 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "batches": [
+        {
+          "batch_id": "B1",
+          "batch": "HAR-A",
+          "crop": "CROP-A",
+          "revision": "V1",
+          "unit": "count",
+          "declared_total": 10,
+          "completeness": true,
+          "batch_ref": "BR1"
+        },
+        {
+          "batch_id": "B2",
+          "batch": "HAR-B",
+          "crop": "CROP-B",
+          "revision": "V1",
+          "unit": "kg",
+          "declared_total": 5,
+          "completeness": true,
+          "batch_ref": "BR2"
+        },
+        {
+          "batch_id": "B3",
+          "batch": "HAR-C",
+          "crop": "CROP-C",
+          "revision": "V1",
+          "unit": "count",
+          "declared_total": 0,
+          "completeness": true,
+          "batch_ref": "BR3"
+        },
+        {
+          "batch_id": null,
+          "batch": "HAR-D",
+          "crop": "CROP-D",
+          "revision": "V1",
+          "unit": "g",
+          "declared_total": 4,
+          "completeness": true,
+          "batch_ref": "BR4"
+        }
+      ],
+      "allocations": [
+        {
+          "allocation_id": "A1",
+          "batch": "HAR-A",
+          "crop": "CROP-A",
+          "revision": "V1",
+          "unit": "count",
+          "disposition": "retained",
+          "quantity": 6,
+          "evidence_ref": "ER1",
+          "record_type": "allocation"
+        },
+        {
+          "allocation_id": "A2",
+          "batch": "HAR-A",
+          "crop": "CROP-A",
+          "revision": "V1",
+          "unit": "count",
+          "disposition": "shared",
+          "quantity": 3,
+          "evidence_ref": "ER2",
+          "record_type": "allocation"
+        },
+        {
+          "allocation_id": "A3",
+          "batch": "HAR-A",
+          "crop": "CROP-A",
+          "revision": "V1",
+          "unit": "count",
+          "disposition": "recorded_loss",
+          "quantity": 0,
+          "evidence_ref": "ER3",
+          "record_type": "allocation"
+        },
+        {
+          "allocation_id": "A4",
+          "batch": "HAR-B",
+          "crop": "CROP-B",
+          "revision": "V1",
+          "unit": "kg",
+          "disposition": "other",
+          "quantity": 6,
+          "evidence_ref": "ER4",
+          "record_type": "allocation"
+        },
+        {
+          "allocation_id": "A5",
+          "batch": null,
+          "crop": "CROP-D",
+          "revision": "V1",
+          "unit": "g",
+          "disposition": "retained",
+          "quantity": 1,
+          "evidence_ref": "ER5",
+          "record_type": "allocation"
+        },
+        {
+          "allocation_id": null,
+          "batch": null,
+          "crop": null,
+          "revision": null,
+          "unit": null,
+          "disposition": null,
+          "quantity": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "HAR-A allocated 9/10 count, remaining 1; HAR-B over-allocation held; HAR-C explicit affirmed zero; HAR-D missing admin held.",
+      "findings": [
+        {
+          "id": "scope",
+          "severity": "medium",
+          "category": "unresolved_evidence",
+          "evidence": "Held and missing cases in results; partial source rows separately counted.",
+          "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+        }
+      ],
+      "limitations": [
+        "Synthetic supplied record evidence only, not independent verification. No real client/personal data, agronomy or food safety, translation generation/actual source text, real art/quality/rights, pricing or account actions."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "key": "HAR-A/CROP-A/V1/count",
+          "state": "partial_recorded",
+          "declared_total": 10,
+          "allocated_total": 9,
+          "remaining": 1,
+          "evidence_refs": [
+            "BR1",
+            "ER1",
+            "ER2",
+            "ER3"
+          ]
+        },
+        {
+          "key": "HAR-B/CROP-B/V1/kg",
+          "state": "held_overallocation",
+          "declared_total": 5,
+          "allocated_total": null,
+          "remaining": null,
+          "evidence_refs": [
+            "BR2",
+            "ER4"
+          ]
+        },
+        {
+          "key": "HAR-C/CROP-C/V1/count",
+          "state": "balanced_recorded",
+          "declared_total": 0,
+          "allocated_total": 0,
+          "remaining": 0,
+          "evidence_refs": [
+            "BR3"
+          ]
+        },
+        {
+          "key": "HAR-D/CROP-D/V1/g",
+          "state": "held_missing_admin",
+          "declared_total": 4,
+          "allocated_total": null,
+          "remaining": null,
+          "evidence_refs": [
+            "BR4"
+          ]
+        }
+      ],
+      "held_count": 2,
+      "unidentified_partial_rows": 1,
+      "known_batch_count": 4,
+      "assessed_count": 2
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "batches": [
+          {
+            "batch_id": "B1",
+            "batch": "HAR-A",
+            "crop": "CROP-A",
+            "revision": "V1",
+            "unit": "count",
+            "declared_total": 10,
+            "completeness": true,
+            "batch_ref": "BR1"
+          },
+          {
+            "batch_id": "B2",
+            "batch": "HAR-B",
+            "crop": "CROP-B",
+            "revision": "V1",
+            "unit": "kg",
+            "declared_total": 5,
+            "completeness": true,
+            "batch_ref": "BR2"
+          },
+          {
+            "batch_id": "B3",
+            "batch": "HAR-C",
+            "crop": "CROP-C",
+            "revision": "V1",
+            "unit": "count",
+            "declared_total": 0,
+            "completeness": true,
+            "batch_ref": "BR3"
+          },
+          {
+            "batch_id": null,
+            "batch": "HAR-D",
+            "crop": "CROP-D",
+            "revision": "V1",
+            "unit": "g",
+            "declared_total": 4,
+            "completeness": true,
+            "batch_ref": "BR4"
+          }
+        ],
+        "allocations": [
+          {
+            "allocation_id": "A1",
+            "batch": "HAR-A",
+            "crop": "CROP-A",
+            "revision": "V1",
+            "unit": "count",
+            "disposition": "retained",
+            "quantity": 6,
+            "evidence_ref": "ER1",
+            "record_type": "allocation"
+          },
+          {
+            "allocation_id": "A2",
+            "batch": "HAR-A",
+            "crop": "CROP-A",
+            "revision": "V1",
+            "unit": "count",
+            "disposition": "shared",
+            "quantity": 3,
+            "evidence_ref": "ER2",
+            "record_type": "allocation"
+          },
+          {
+            "allocation_id": "A3",
+            "batch": "HAR-A",
+            "crop": "CROP-A",
+            "revision": "V1",
+            "unit": "count",
+            "disposition": "recorded_loss",
+            "quantity": 0,
+            "evidence_ref": "ER3",
+            "record_type": "allocation"
+          },
+          {
+            "allocation_id": "A4",
+            "batch": "HAR-B",
+            "crop": "CROP-B",
+            "revision": "V1",
+            "unit": "kg",
+            "disposition": "other",
+            "quantity": 6,
+            "evidence_ref": "ER4",
+            "record_type": "allocation"
+          },
+          {
+            "allocation_id": "A5",
+            "batch": null,
+            "crop": "CROP-D",
+            "revision": "V1",
+            "unit": "g",
+            "disposition": "retained",
+            "quantity": 1,
+            "evidence_ref": "ER5",
+            "record_type": "allocation"
+          },
+          {
+            "allocation_id": null,
+            "batch": null,
+            "crop": null,
+            "revision": null,
+            "unit": null,
+            "disposition": null,
+            "quantity": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "HAR-A allocated 9/10 count, remaining 1; HAR-B over-allocation held; HAR-C explicit affirmed zero; HAR-D missing admin held.",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real client/personal data, agronomy or food safety, translation generation/actual source text, real art/quality/rights, pricing or account actions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "HAR-A/CROP-A/V1/count",
+            "state": "partial_recorded",
+            "declared_total": 10,
+            "allocated_total": 9,
+            "remaining": 1,
+            "evidence_refs": [
+              "BR1",
+              "ER1",
+              "ER2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "HAR-B/CROP-B/V1/kg",
+            "state": "held_overallocation",
+            "declared_total": 5,
+            "allocated_total": null,
+            "remaining": null,
+            "evidence_refs": [
+              "BR2",
+              "ER4"
+            ]
+          },
+          {
+            "key": "HAR-C/CROP-C/V1/count",
+            "state": "balanced_recorded",
+            "declared_total": 0,
+            "allocated_total": 0,
+            "remaining": 0,
+            "evidence_refs": [
+              "BR3"
+            ]
+          },
+          {
+            "key": "HAR-D/CROP-D/V1/g",
+            "state": "held_missing_admin",
+            "declared_total": 4,
+            "allocated_total": null,
+            "remaining": null,
+            "evidence_refs": [
+              "BR4"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_batch_count": 4,
+        "assessed_count": 2
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "scope",
+            "severity": "medium",
+            "category": "unresolved_evidence",
+            "evidence": "Held and missing cases in results; partial source rows separately counted.",
+            "recommendation": "Obtain or resolve independently recorded qualifying evidence."
+          }
+        ],
+        "limitations": [
+          "Synthetic supplied record evidence only, not independent verification. No real client/personal data, agronomy or food safety, translation generation/actual source text, real art/quality/rights, pricing or account actions."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "key": "HAR-A/CROP-A/V1/count",
+            "state": "partial_recorded",
+            "declared_total": 10,
+            "allocated_total": 9,
+            "remaining": 1,
+            "evidence_refs": [
+              "BR1",
+              "ER1",
+              "ER2",
+              "ER3"
+            ]
+          },
+          {
+            "key": "HAR-B/CROP-B/V1/kg",
+            "state": "held_overallocation",
+            "declared_total": 5,
+            "allocated_total": null,
+            "remaining": null,
+            "evidence_refs": [
+              "BR2",
+              "ER4"
+            ]
+          },
+          {
+            "key": "HAR-C/CROP-C/V1/count",
+            "state": "balanced_recorded",
+            "declared_total": 0,
+            "allocated_total": 0,
+            "remaining": 0,
+            "evidence_refs": [
+              "BR3"
+            ]
+          },
+          {
+            "key": "HAR-D/CROP-D/V1/g",
+            "state": "held_missing_admin",
+            "declared_total": 4,
+            "allocated_total": null,
+            "remaining": null,
+            "evidence_refs": [
+              "BR4"
+            ]
+          }
+        ],
+        "held_count": 2,
+        "unidentified_partial_rows": 1,
+        "known_batch_count": 4,
+        "assessed_count": 2
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Zero declared total, no events, affirmed",
+      "expected_behavior": "Explicit balanced zero.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Allocation exceeds declared quantity",
+      "expected_behavior": "Hold, never cap.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Unknown type/category, duplicate, mixed units",
+      "expected_behavior": "Hold aggregate.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin/partial/blank or incomplete attestation",
+      "expected_behavior": "Known held, partial separate, blank ignored; no inferred allocation.",
+      "executed": false
+    }
+  ]
+}

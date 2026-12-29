@@ -1,0 +1,53 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "hold_incomplete": 2
+  },
+  "editions": [
+    {
+      "coverage": "0.333333",
+      "edition": "ED1",
+      "edition_size": 5,
+      "matched": 1,
+      "numbers": [
+        {
+          "number_key": 1,
+          "observed_state": "delivered",
+          "status": "matched"
+        },
+        {
+          "number_key": 2,
+          "observed_state": "void",
+          "status": "hold_state_mismatch"
+        },
+        {
+          "number_key": 3,
+          "observed_state": null,
+          "status": "hold_invalid"
+        },
+        {
+          "number_key": 6,
+          "observed_state": null,
+          "status": "hold_out_of_range"
+        }
+      ],
+      "required_keys": 3,
+      "status": "hold_incomplete"
+    },
+    {
+      "coverage": "0.000000",
+      "edition": "ED2",
+      "edition_size": 2,
+      "matched": 0,
+      "numbers": [
+        {
+          "number_key": 1,
+          "observed_state": null,
+          "status": "missing_issue_evidence"
+        }
+      ],
+      "required_keys": 1,
+      "status": "hold_incomplete"
+    }
+  ]
+}

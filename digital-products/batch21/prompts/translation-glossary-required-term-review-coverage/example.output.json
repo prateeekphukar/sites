@@ -1,0 +1,59 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "key": "T1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Explicit approved_match recorded",
+      "review_state": "approved_match"
+    },
+    {
+      "key": "T2",
+      "status": "mismatch",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Explicit mismatch, reviewed but unresolved",
+      "review_state": "mismatch"
+    },
+    {
+      "key": "T3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Explicit not_reviewed, not missing",
+      "review_state": "not_reviewed"
+    },
+    {
+      "key": "T4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Missing admin ID; no verified review",
+      "review_state": null
+    }
+  ],
+  "metrics": {
+    "logical_keys": 4,
+    "verified": 1,
+    "held_or_exception": 3,
+    "unclassified": 1,
+    "reviewed_required": 2,
+    "approved_required": 1,
+    "recorded_mismatch": 1,
+    "recorded_not_reviewed": 1,
+    "excluded_optional_valid": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic evidence only; independent source verification and real-world outcome unverified."
+  ],
+  "external_action_taken": false
+}
