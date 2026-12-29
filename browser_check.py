@@ -21,7 +21,7 @@ def check(root):
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         shutil.copytree(root/'assets/work', folder/'work')
-        for pattern in ('*.woff2','*.css','request.js','editions.js','*.svg'):
+        for pattern in ('*.woff2','*.css','request.js','editions.js','elite.js','*.webp','*.svg'):
             for path in (root/'assets').glob(pattern):
                 shutil.copy(path, folder/path.name)
 

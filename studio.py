@@ -43,6 +43,9 @@ def profiles(row, key, t):
 
 
 def render(row, config=None):
+    if row["slug"] == "elite-barbershop-brownsville-tx-34":
+        from elite import render_elite
+        return render_elite(row, config)
     t = translator(row)
     name, city, state, address = (e(row[k]) for k in ('name','city','state','address'))
     category = t(*CATEGORIES[row['category']])
