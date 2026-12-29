@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Print Page Trim Bleed Margin Reconcile Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "evidence",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "page_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "matches_recorded_requirements",
+              "deficits_recorded",
+              "missing_observation",
+              "held_duplicate",
+              "held_wrong_version_unit",
+              "held_missing_evidence",
+              "held_invalid_boxes",
+              "held_noncontainment",
+              "unexpected_page"
+            ]
+          },
+          "trim_width": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "trim_height": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "trim_width_deviation": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "trim_height_deviation": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "bleed_left": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "bleed_right": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "bleed_top": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "bleed_bottom": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "deficit_left": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "deficit_right": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "deficit_top": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "deficit_bottom": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "page_id",
+          "state",
+          "trim_width",
+          "trim_height",
+          "trim_width_deviation",
+          "trim_height_deviation",
+          "bleed_left",
+          "bleed_right",
+          "bleed_top",
+          "bleed_bottom",
+          "deficit_left",
+          "deficit_right",
+          "deficit_top",
+          "deficit_bottom",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "assessed_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "matched_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "held_or_missing_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "findings",
+    "limitations",
+    "needs_user_approval",
+    "results",
+    "required_count",
+    "assessed_count",
+    "matched_count",
+    "held_or_missing_count"
+  ],
+  "additionalProperties": false
+}

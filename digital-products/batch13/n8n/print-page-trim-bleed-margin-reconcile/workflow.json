@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Print page trim and bleed geometry reconciliation",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0130000-0000-4000-8000-000000000061",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"targets\": [\n    {\n      \"pageId\": \"P1\",\n      \"version\": \"V1\",\n      \"unit\": \"mm\",\n      \"trimWidth\": \"100\",\n      \"trimHeight\": \"150\",\n      \"trimTolerance\": \"0.1\",\n      \"minBleed\": {\n        \"left\": \"3\",\n        \"right\": \"3\",\n        \"top\": \"3\",\n        \"bottom\": \"3\"\n      },\n      \"targetRef\": \"REQ-P1\"\n    },\n    {\n      \"pageId\": \"P2\",\n      \"version\": \"V1\",\n      \"unit\": \"mm\",\n      \"trimWidth\": \"100\",\n      \"trimHeight\": \"150\",\n      \"trimTolerance\": \"0.1\",\n      \"minBleed\": {\n        \"left\": \"3\",\n        \"right\": \"3\",\n        \"top\": \"3\",\n        \"bottom\": \"3\"\n      },\n      \"targetRef\": \"REQ-P2\"\n    },\n    {\n      \"pageId\": \"P3\",\n      \"version\": \"V1\",\n      \"unit\": \"mm\",\n      \"trimWidth\": \"100\",\n      \"trimHeight\": \"150\",\n      \"trimTolerance\": \"0.1\",\n      \"minBleed\": {\n        \"left\": \"3\",\n        \"right\": \"3\",\n        \"top\": \"3\",\n        \"bottom\": \"3\"\n      },\n      \"targetRef\": \"REQ-P3\"\n    },\n    {\n      \"pageId\": \"P4\",\n      \"version\": \"V1\",\n      \"unit\": \"mm\",\n      \"trimWidth\": \"100\",\n      \"trimHeight\": \"150\",\n      \"trimTolerance\": \"0.1\",\n      \"minBleed\": {\n        \"left\": \"3\",\n        \"right\": \"3\",\n        \"top\": \"3\",\n        \"bottom\": \"3\"\n      },\n      \"targetRef\": \"REQ-P4\"\n    },\n    {\n      \"pageId\": \"P5\",\n      \"version\": \"V1\",\n      \"unit\": \"mm\",\n      \"trimWidth\": \"100\",\n      \"trimHeight\": \"150\",\n      \"trimTolerance\": \"0.1\",\n      \"minBleed\": {\n        \"left\": \"3\",\n        \"right\": \"3\",\n        \"top\": \"3\",\n        \"bottom\": \"3\"\n      },\n      \"targetRef\": \"REQ-P5\"\n    }\n  ],\n  \"observedPages\": [\n    {\n      \"pageId\": \"P1\",\n      \"version\": \"V1\",\n      \"unit\": \"mm\",\n      \"trimBox\": {\n        \"left\": \"0\",\n        \"top\": \"0\",\n        \"right\": \"100\",\n        \"bottom\": \"150\"\n      },\n      \"bleedBox\": {\n        \"left\": \"-3\",\n        \"top\": \"-3\",\n        \"right\": \"103\",\n        \"bottom\": \"153\"\n      },\n      \"recordId\": \"REC-P1\",\n      \"evidenceRef\": \"REF-P1\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"pageId\": \"P2\",\n      \"version\": \"V1\",\n      \"unit\": \"mm\",\n      \"trimBox\": {\n        \"left\": \"0\",\n        \"top\": \"0\",\n        \"right\": \"100\",\n        \"bottom\": \"150\"\n      },\n      \"bleedBox\": {\n        \"left\": \"-2\",\n        \"top\": \"-3\",\n        \"right\": \"103\",\n        \"bottom\": \"152\"\n      },\n      \"recordId\": \"REC-P2\",\n      \"evidenceRef\": \"REF-P2\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"pageId\": \"P3\",\n      \"version\": \"V1\",\n      \"unit\": \"mm\",\n      \"trimBox\": {\n        \"left\": \"0\",\n        \"top\": \"0\",\n        \"right\": \"100.2\",\n        \"bottom\": \"150\"\n      },\n      \"bleedBox\": {\n        \"left\": \"-3\",\n        \"top\": \"-3\",\n        \"right\": \"103.2\",\n        \"bottom\": \"153\"\n      },\n      \"recordId\": \"REC-P3\",\n      \"evidenceRef\": \"REF-P3\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"pageId\": \"P4\",\n      \"version\": \"V1\",\n      \"unit\": \"mm\",\n      \"trimBox\": {\n        \"left\": \"0\",\n        \"top\": \"0\",\n        \"right\": \"100\",\n        \"bottom\": \"150\"\n      },\n      \"bleedBox\": {\n        \"left\": \"1\",\n        \"top\": \"-3\",\n        \"right\": \"103\",\n        \"bottom\": \"153\"\n      },\n      \"recordId\": \"REC-P4\",\n      \"evidenceRef\": \"REF-P4\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"pageId\": \"P5\",\n      \"version\": \"V0\",\n      \"unit\": \"mm\",\n      \"trimBox\": {\n        \"left\": \"0\",\n        \"top\": \"0\",\n        \"right\": \"100\",\n        \"bottom\": \"150\"\n      },\n      \"bleedBox\": {\n        \"left\": \"-3\",\n        \"top\": \"-3\",\n        \"right\": \"103\",\n        \"bottom\": \"153\"\n      },\n      \"recordId\": \"REC-P5\",\n      \"evidenceRef\": \"REF-P5\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0130000-0000-4000-8000-000000000062",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst targets=list('targets'),observed=list('observedPages'),pk=r=>id(r.pageId)?r.pageId:null;\nconst tm=group(targets,pk),om=group(observed,pk),ri=group(observed,r=>id(r.recordId)?r.recordId:null),rf=group(observed,r=>id(r.evidenceRef)?r.evidenceRef:null),unknown=unlinked([['targets',targets,pk],['observedPages',observed,pk]]);\nconst dec=x=>{if(typeof x!=='string'||!/^[-+]?\\d{1,9}(?:\\.\\d{1,6})?$/.test(x))return null;const neg=x.startsWith('-'),[a,b='']=x.replace(/^[-+]/,'').split('.');const q=BigInt(a)*1000000n+BigInt(b.padEnd(6,'0'));return neg?-q:q;};\nconst box=x=>{if(!obj(x))return null;const l=dec(x.left),t=dec(x.top),r=dec(x.right),b=dec(x.bottom);return [l,t,r,b].some(n=>n===null)||r<=l||b<=t?null:{l,t,r,b};};\nconst sides=['left','right','top','bottom'],readMin=x=>obj(x)&&sides.every(k=>dec(x[k])!==null&&dec(x[k])>=0n)?Object.fromEntries(sides.map(k=>[k,dec(x[k])])):null;\nconst abs=x=>x<0n?-x:x,number=x=>Number(x)/1e6;\nconst results=[];\nfor(const pageId of new Set([...tm.keys(),...om.keys()])){\n const ts=tm.get(pageId)||[],os=om.get(pageId)||[],t=ts.length===1?ts[0].r:null,o=os.length===1?os[0].r:null,reasons=[];\n const w=t?dec(t.trimWidth):null,h=t?dec(t.trimHeight):null,tol=t?dec(t.trimTolerance):null,min=t?readMin(t.minBleed):null,trim=o?box(o.trimBox):null,bleed=o?box(o.bleedBox):null;\n if(!t||!id(t.version)||!['mm','in'].includes(t.unit)||w===null||h===null||tol===null||w<=0n||h<=0n||tol<0n||!min||!id(t.targetRef))reasons.push('invalid_duplicate_or_missing_target');\n if(!o||!t||o.version!==t.version||o.unit!==t.unit||!trim||!bleed||!id(o.recordId)||dup(ri,o.recordId)||!id(o.evidenceRef)||dup(rf,o.evidenceRef)||stamp(o.observedAt)===null||stamp(o.observedAt)>cutoff)reasons.push('invalid_duplicate_or_wrong_version_page');\n let route='held',observedTrimWidth=null,observedTrimHeight=null,margins=null,deficits=null,trimMatches=null,containsTrim=null;\n if(!reasons.length){const width=trim.r-trim.l,height=trim.b-trim.t,actual={left:trim.l-bleed.l,right:bleed.r-trim.r,top:trim.t-bleed.t,bottom:bleed.b-trim.b};observedTrimWidth=number(width);observedTrimHeight=number(height);margins=Object.fromEntries(sides.map(k=>[k,number(actual[k])]));deficits=Object.fromEntries(sides.map(k=>[k,number(min[k]>actual[k]?min[k]-actual[k]:0n)]));trimMatches=abs(width-w)<=tol&&abs(height-h)<=tol;containsTrim=sides.every(k=>actual[k]>=0n);route=!containsTrim?'bleed_does_not_contain_trim':!trimMatches?'trim_dimension_mismatch':sides.some(k=>actual[k]<min[k])?'bleed_margin_deficit':'recorded_within_supplied_geometry';}\n results.push({pageId,unit:t&&id(t.unit)?t.unit:null,observedTrimWidth,observedTrimHeight,trimMatches,containsTrim,margins,deficits,route,reasons});\n}\nreturn out({cutoff:utc(cutoff),results,unknown,totals:tally(results),reviewRequired:unknown.length>0||results.some(r=>r.route!=='recorded_within_supplied_geometry'),printComplianceCertified:false,filesModified:0});\n"
+      },
+      "id": "b0130000-0000-4000-8000-000000000063",
+      "name": "Review Print page trim and bleed geometry reconciliation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Print page trim and bleed geometry reconciliation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0131000-0000-4000-8000-000000000006",
+  "tags": []
+}

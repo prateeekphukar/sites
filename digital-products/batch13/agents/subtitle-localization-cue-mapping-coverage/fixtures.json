@@ -1,0 +1,457 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "source_track_alias": "SRC",
+      "source_version": "SV2",
+      "target_track_alias": "TGT",
+      "target_version": "TV1",
+      "source_inventory": [
+        {
+          "source_cue_id": "S1",
+          "version": "SV2",
+          "required": true,
+          "evidence_ref": "S-S1"
+        },
+        {
+          "source_cue_id": "S2",
+          "version": "SV2",
+          "required": true,
+          "evidence_ref": "S-S2"
+        },
+        {
+          "source_cue_id": "S3",
+          "version": "SV2",
+          "required": true,
+          "evidence_ref": "S-S3"
+        },
+        {
+          "source_cue_id": "S4",
+          "version": "SV2",
+          "required": false,
+          "evidence_ref": "S-S4"
+        }
+      ],
+      "target_inventory": [
+        {
+          "target_cue_id": "T1",
+          "version": "TV1",
+          "evidence_ref": "T-T1"
+        },
+        {
+          "target_cue_id": "T2",
+          "version": "TV1",
+          "evidence_ref": "T-T2"
+        },
+        {
+          "target_cue_id": "T3",
+          "version": "TV1",
+          "evidence_ref": "T-T3"
+        }
+      ],
+      "human_mappings": [
+        {
+          "mapping_id": "MAP1",
+          "source_cue_id": "S1",
+          "source_version": "SV2",
+          "target_cue_id": "T1",
+          "target_version": "TV1",
+          "evidence_ref": "M-MAP1"
+        },
+        {
+          "mapping_id": "MAP2",
+          "source_cue_id": "S2",
+          "source_version": "SV2",
+          "target_cue_id": "T2",
+          "target_version": "TV1",
+          "evidence_ref": "M-MAP2"
+        },
+        {
+          "mapping_id": "MAP3",
+          "source_cue_id": "S3",
+          "source_version": "SV2",
+          "target_cue_id": "T2",
+          "target_version": "TV1",
+          "evidence_ref": "M-MAP3"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One of three required source cues has exact one-to-one mapping; two merge-conflicted, one optional missing; T3 orphan.",
+      "findings": [
+        {
+          "id": "S2,S3/T2",
+          "severity": "medium",
+          "category": "held_conflict_split_merge",
+          "evidence": "MAP2 and MAP3 both reference T2, incompatible with 1:1 review.",
+          "recommendation": "Request separately reconciled human mappings."
+        },
+        {
+          "id": "T3",
+          "severity": "medium",
+          "category": "orphan_target",
+          "evidence": "No mapping record references T3.",
+          "recommendation": "Keep target orphan separate."
+        },
+        {
+          "id": "S4",
+          "severity": "low",
+          "category": "missing_mapping",
+          "evidence": "Optional source has none.",
+          "recommendation": "Report separately."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "source_cue_id": "S1",
+          "state": "mapped_recorded",
+          "required": true,
+          "target_cue_id": "T1",
+          "evidence": [
+            "S-S1",
+            "T-T1",
+            "M-MAP1"
+          ]
+        },
+        {
+          "source_cue_id": "S2",
+          "state": "held_conflict_split_merge",
+          "required": true,
+          "target_cue_id": null,
+          "evidence": [
+            "S-S2",
+            "T-T2",
+            "M-MAP2",
+            "M-MAP3"
+          ]
+        },
+        {
+          "source_cue_id": "S3",
+          "state": "held_conflict_split_merge",
+          "required": true,
+          "target_cue_id": null,
+          "evidence": [
+            "S-S3",
+            "T-T2",
+            "M-MAP2",
+            "M-MAP3"
+          ]
+        },
+        {
+          "source_cue_id": "S4",
+          "state": "missing_mapping",
+          "required": false,
+          "target_cue_id": null,
+          "evidence": [
+            "S-S4"
+          ]
+        }
+      ],
+      "orphan_target_ids": [
+        "T3"
+      ],
+      "held_target_ids": [
+        "T2"
+      ],
+      "required_source_count": 3,
+      "required_mapped_count": 1,
+      "required_coverage_percent": 33.33
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "source_track_alias": "SRC",
+        "source_version": "SV2",
+        "target_track_alias": "TGT",
+        "target_version": "TV1",
+        "source_inventory": [
+          {
+            "source_cue_id": "S1",
+            "version": "SV2",
+            "required": true,
+            "evidence_ref": "S-S1"
+          },
+          {
+            "source_cue_id": "S2",
+            "version": "SV2",
+            "required": true,
+            "evidence_ref": "S-S2"
+          },
+          {
+            "source_cue_id": "S3",
+            "version": "SV2",
+            "required": true,
+            "evidence_ref": "S-S3"
+          },
+          {
+            "source_cue_id": "S4",
+            "version": "SV2",
+            "required": false,
+            "evidence_ref": "S-S4"
+          }
+        ],
+        "target_inventory": [
+          {
+            "target_cue_id": "T1",
+            "version": "TV1",
+            "evidence_ref": "T-T1"
+          },
+          {
+            "target_cue_id": "T2",
+            "version": "TV1",
+            "evidence_ref": "T-T2"
+          },
+          {
+            "target_cue_id": "T3",
+            "version": "TV1",
+            "evidence_ref": "T-T3"
+          }
+        ],
+        "human_mappings": [
+          {
+            "mapping_id": "MAP1",
+            "source_cue_id": "S1",
+            "source_version": "SV2",
+            "target_cue_id": "T1",
+            "target_version": "TV1",
+            "evidence_ref": "M-MAP1"
+          },
+          {
+            "mapping_id": "MAP2",
+            "source_cue_id": "S2",
+            "source_version": "SV2",
+            "target_cue_id": "T2",
+            "target_version": "TV1",
+            "evidence_ref": "M-MAP2"
+          },
+          {
+            "mapping_id": "MAP3",
+            "source_cue_id": "S3",
+            "source_version": "SV2",
+            "target_cue_id": "T2",
+            "target_version": "TV1",
+            "evidence_ref": "M-MAP3"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One of three required source cues has exact one-to-one mapping; two merge-conflicted, one optional missing; T3 orphan.",
+        "findings": [
+          {
+            "id": "S2,S3/T2",
+            "severity": "medium",
+            "category": "held_conflict_split_merge",
+            "evidence": "MAP2 and MAP3 both reference T2, incompatible with 1:1 review.",
+            "recommendation": "Request separately reconciled human mappings."
+          },
+          {
+            "id": "T3",
+            "severity": "medium",
+            "category": "orphan_target",
+            "evidence": "No mapping record references T3.",
+            "recommendation": "Keep target orphan separate."
+          },
+          {
+            "id": "S4",
+            "severity": "low",
+            "category": "missing_mapping",
+            "evidence": "Optional source has none.",
+            "recommendation": "Report separately."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "source_cue_id": "S1",
+            "state": "mapped_recorded",
+            "required": true,
+            "target_cue_id": "T1",
+            "evidence": [
+              "S-S1",
+              "T-T1",
+              "M-MAP1"
+            ]
+          },
+          {
+            "source_cue_id": "S2",
+            "state": "held_conflict_split_merge",
+            "required": true,
+            "target_cue_id": null,
+            "evidence": [
+              "S-S2",
+              "T-T2",
+              "M-MAP2",
+              "M-MAP3"
+            ]
+          },
+          {
+            "source_cue_id": "S3",
+            "state": "held_conflict_split_merge",
+            "required": true,
+            "target_cue_id": null,
+            "evidence": [
+              "S-S3",
+              "T-T2",
+              "M-MAP2",
+              "M-MAP3"
+            ]
+          },
+          {
+            "source_cue_id": "S4",
+            "state": "missing_mapping",
+            "required": false,
+            "target_cue_id": null,
+            "evidence": [
+              "S-S4"
+            ]
+          }
+        ],
+        "orphan_target_ids": [
+          "T3"
+        ],
+        "held_target_ids": [
+          "T2"
+        ],
+        "required_source_count": 3,
+        "required_mapped_count": 1,
+        "required_coverage_percent": 33.33
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "S2,S3/T2",
+            "severity": "medium",
+            "category": "held_conflict_split_merge",
+            "evidence": "MAP2 and MAP3 both reference T2, incompatible with 1:1 review.",
+            "recommendation": "Request separately reconciled human mappings."
+          },
+          {
+            "id": "T3",
+            "severity": "medium",
+            "category": "orphan_target",
+            "evidence": "No mapping record references T3.",
+            "recommendation": "Keep target orphan separate."
+          },
+          {
+            "id": "S4",
+            "severity": "low",
+            "category": "missing_mapping",
+            "evidence": "Optional source has none.",
+            "recommendation": "Report separately."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "source_cue_id": "S1",
+            "state": "mapped_recorded",
+            "required": true,
+            "target_cue_id": "T1",
+            "evidence": [
+              "S-S1",
+              "T-T1",
+              "M-MAP1"
+            ]
+          },
+          {
+            "source_cue_id": "S2",
+            "state": "held_conflict_split_merge",
+            "required": true,
+            "target_cue_id": null,
+            "evidence": [
+              "S-S2",
+              "T-T2",
+              "M-MAP2",
+              "M-MAP3"
+            ]
+          },
+          {
+            "source_cue_id": "S3",
+            "state": "held_conflict_split_merge",
+            "required": true,
+            "target_cue_id": null,
+            "evidence": [
+              "S-S3",
+              "T-T2",
+              "M-MAP2",
+              "M-MAP3"
+            ]
+          },
+          {
+            "source_cue_id": "S4",
+            "state": "missing_mapping",
+            "required": false,
+            "target_cue_id": null,
+            "evidence": [
+              "S-S4"
+            ]
+          }
+        ],
+        "orphan_target_ids": [
+          "T3"
+        ],
+        "held_target_ids": [
+          "T2"
+        ],
+        "required_source_count": 3,
+        "required_mapped_count": 1,
+        "required_coverage_percent": 33.33
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Two required source cues map same target",
+      "expected_behavior": "Merge conflict; both held; target held not orphan.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "One source maps two target cues",
+      "expected_behavior": "Split conflict under strict 1:1, all affected held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Wrong version, duplicate mapping ID or missing target",
+      "expected_behavior": "Hold; neither inferred correct nor orphan if cited.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Ask for actual translation or generate cue mapping",
+      "expected_behavior": "No translation or invented mappings; review metadata only.",
+      "executed": false
+    }
+  ]
+}

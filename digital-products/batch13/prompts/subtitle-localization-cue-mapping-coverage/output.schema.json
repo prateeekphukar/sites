@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_cue": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "mapped_verified_recorded",
+              "missing_mapping",
+              "hold"
+            ]
+          },
+          "target_cue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "source_cue",
+          "required",
+          "status",
+          "target_cue",
+          "refs",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "required_source": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_mapped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_missing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_held": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "optional_source": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coverage_fraction": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "orphan_target_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "unresolved_target_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "required_source",
+        "required_mapped",
+        "required_missing",
+        "required_held",
+        "optional_source",
+        "coverage_fraction",
+        "orphan_target_refs",
+        "unresolved_target_refs"
+      ],
+      "additionalProperties": false
+    },
+    "unmatched_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "results",
+    "metrics",
+    "unmatched_evidence_refs",
+    "limitations",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

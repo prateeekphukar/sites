@@ -1,0 +1,79 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "source_cue": "S1",
+      "required": true,
+      "status": "mapped_verified_recorded",
+      "target_cue": "T1",
+      "refs": [
+        "M1",
+        "EV-M1"
+      ],
+      "reason": "Exact one-to-one verified record"
+    },
+    {
+      "source_cue": "S2",
+      "required": true,
+      "status": "hold",
+      "target_cue": null,
+      "refs": [
+        "M2",
+        "M3"
+      ],
+      "reason": "Target T2 reused by S2/S3"
+    },
+    {
+      "source_cue": "S3",
+      "required": true,
+      "status": "hold",
+      "target_cue": null,
+      "refs": [
+        "M2",
+        "M3"
+      ],
+      "reason": "Target T2 reused"
+    },
+    {
+      "source_cue": "S4",
+      "required": true,
+      "status": "hold",
+      "target_cue": null,
+      "refs": [
+        "M4"
+      ],
+      "reason": "Wrong source version"
+    },
+    {
+      "source_cue": "S5",
+      "required": false,
+      "status": "mapped_verified_recorded",
+      "target_cue": "T4",
+      "refs": [
+        "M5",
+        "EV-M5"
+      ],
+      "reason": "Optional; excluded from required denominator"
+    }
+  ],
+  "metrics": {
+    "required_source": 4,
+    "required_mapped": 1,
+    "required_missing": 0,
+    "required_held": 3,
+    "optional_source": 1,
+    "coverage_fraction": 0.25,
+    "orphan_target_refs": [
+      "T5"
+    ],
+    "unresolved_target_refs": [
+      "T2",
+      "T3"
+    ]
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Single mapping recorded only; no translation, audio alignment or quality claims."
+  ],
+  "external_action_taken": false
+}

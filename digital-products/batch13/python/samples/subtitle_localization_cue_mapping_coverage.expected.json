@@ -1,0 +1,85 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "aligned_recorded": 1,
+    "review_incomplete": 2
+  },
+  "jobs": {
+    "J1": {
+      "covered_required_cues": 2,
+      "required_coverage": "1.000000",
+      "required_source_cues": 2,
+      "source_cues": [
+        {
+          "required": true,
+          "source_cue": "S1",
+          "status": "mapped_recorded",
+          "target_cue": "T1"
+        },
+        {
+          "required": true,
+          "source_cue": "S2",
+          "status": "mapped_recorded",
+          "target_cue": "T2"
+        },
+        {
+          "required": false,
+          "source_cue": "S3",
+          "status": "optional_unmapped",
+          "target_cue": null
+        }
+      ],
+      "status": "aligned_recorded",
+      "target_without_valid_mapping": [],
+      "unexpected_source_mapping_ids": []
+    },
+    "J2": {
+      "covered_required_cues": 0,
+      "required_coverage": "0.000000",
+      "required_source_cues": 3,
+      "source_cues": [
+        {
+          "required": true,
+          "source_cue": "S1",
+          "status": "hold_source_split_or_duplicate",
+          "target_cue": null
+        },
+        {
+          "required": true,
+          "source_cue": "S2",
+          "status": "hold_target_merge_or_duplicate",
+          "target_cue": null
+        },
+        {
+          "required": true,
+          "source_cue": "S3",
+          "status": "hold_mapping_version",
+          "target_cue": null
+        }
+      ],
+      "status": "review_incomplete",
+      "target_without_valid_mapping": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "unexpected_source_mapping_ids": []
+    },
+    "J3": {
+      "covered_required_cues": 0,
+      "required_coverage": null,
+      "required_source_cues": 0,
+      "source_cues": [
+        {
+          "required": false,
+          "source_cue": "S4",
+          "status": "optional_unmapped",
+          "target_cue": null
+        }
+      ],
+      "status": "review_incomplete",
+      "target_without_valid_mapping": [],
+      "unexpected_source_mapping_ids": []
+    }
+  }
+}

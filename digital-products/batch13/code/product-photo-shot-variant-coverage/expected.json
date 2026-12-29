@@ -1,0 +1,77 @@
+{
+  "rows": [
+    {
+      "sku": "SKU1",
+      "variant": "RED",
+      "angle": "front",
+      "role": "listing",
+      "version": "V1",
+      "required": true,
+      "status": "capture-recorded",
+      "assetId": "AS1",
+      "reasons": []
+    },
+    {
+      "sku": "SKU1",
+      "variant": "RED",
+      "angle": "back",
+      "role": "listing",
+      "version": "V1",
+      "required": true,
+      "status": "hold",
+      "assetId": null,
+      "reasons": [
+        "missing-shot-evidence"
+      ]
+    },
+    {
+      "sku": "SKU1",
+      "variant": "BLUE",
+      "angle": "front",
+      "role": "listing",
+      "version": "V1",
+      "required": true,
+      "status": "hold",
+      "assetId": null,
+      "reasons": [
+        "missing-shot-evidence",
+        "unexpected-shot-version"
+      ]
+    },
+    {
+      "sku": "SKU1",
+      "variant": "BLUE",
+      "angle": "side",
+      "role": "listing",
+      "version": "V1",
+      "required": false,
+      "status": "hold",
+      "assetId": null,
+      "reasons": [
+        "missing-shot-evidence"
+      ]
+    },
+    {
+      "sku": "SKU1",
+      "variant": "GREEN",
+      "angle": "front",
+      "role": "listing",
+      "version": "V1",
+      "required": true,
+      "status": "hold",
+      "assetId": null,
+      "reasons": [
+        "ambiguous-shot-evidence"
+      ]
+    }
+  ],
+  "requiredShotCount": 4,
+  "recordedRequiredShots": 1,
+  "requiredCoveragePercent": 25,
+  "optionalShotCount": 1,
+  "unexpectedCaptureIds": [
+    "C2",
+    "C5"
+  ],
+  "notice": "Supplied capture metadata only; no image, visual quality, rights, approval or publication verification."
+}

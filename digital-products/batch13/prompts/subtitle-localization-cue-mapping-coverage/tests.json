@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Merge conflict",
+    "input_change": "M2/M3 both T2",
+    "expected": "Hold S2/S3; T2 unresolved",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong version",
+    "input_change": "M4 source V1 vs V2",
+    "expected": "Hold S4, T3 unresolved",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unmapped target",
+    "input_change": "T5 no submitted mapping",
+    "expected": "Orphan T5",
+    "model_executed": false
+  },
+  {
+    "scenario": "Optional source",
+    "input_change": "S5 mapped",
+    "expected": "Exclude from required denominator",
+    "model_executed": false
+  }
+]

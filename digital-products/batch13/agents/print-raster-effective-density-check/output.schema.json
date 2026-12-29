@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Print Raster Effective Density Check Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "evidence",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "placement_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "meets_recorded_threshold",
+              "below_recorded_threshold",
+              "missing_placement",
+              "held_duplicate",
+              "held_identity_version",
+              "held_missing_evidence",
+              "held_invalid_dimension",
+              "held_unit",
+              "unexpected_placement"
+            ]
+          },
+          "horizontal_ppi": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "vertical_ppi": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "threshold_ppi": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "placement_id",
+          "state",
+          "horizontal_ppi",
+          "vertical_ppi",
+          "threshold_ppi",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "assessed_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "meets_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "held_or_missing_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "findings",
+    "limitations",
+    "needs_user_approval",
+    "results",
+    "required_count",
+    "assessed_count",
+    "meets_count",
+    "held_or_missing_count"
+  ],
+  "additionalProperties": false
+}

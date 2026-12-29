@@ -1,0 +1,523 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "page_requirements": [
+        {
+          "page_id": "PG-A",
+          "page_version": "V1",
+          "unit": "mm",
+          "trim_width": 100,
+          "trim_height": 150,
+          "dimension_tolerance": 0,
+          "minimum_left": 3,
+          "minimum_right": 3,
+          "minimum_top": 3,
+          "minimum_bottom": 3,
+          "evidence_ref": "REQ-A"
+        },
+        {
+          "page_id": "PG-B",
+          "page_version": "V1",
+          "unit": "mm",
+          "trim_width": 100,
+          "trim_height": 150,
+          "dimension_tolerance": 0,
+          "minimum_left": 3,
+          "minimum_right": 3,
+          "minimum_top": 3,
+          "minimum_bottom": 3,
+          "evidence_ref": "REQ-B"
+        },
+        {
+          "page_id": "PG-C",
+          "page_version": "V1",
+          "unit": "mm",
+          "trim_width": 100,
+          "trim_height": 150,
+          "dimension_tolerance": 0,
+          "minimum_left": 3,
+          "minimum_right": 3,
+          "minimum_top": 3,
+          "minimum_bottom": 3,
+          "evidence_ref": "REQ-C"
+        }
+      ],
+      "observed_pages": [
+        {
+          "observation_id": "OA",
+          "page_id": "PG-A",
+          "page_version": "V1",
+          "unit": "mm",
+          "trim_box": {
+            "left": 0,
+            "top": 0,
+            "right": 100,
+            "bottom": 150
+          },
+          "bleed_box": {
+            "left": -3,
+            "top": -4,
+            "right": 103,
+            "bottom": 153
+          },
+          "evidence_ref": "EV-A"
+        },
+        {
+          "observation_id": "OB",
+          "page_id": "PG-B",
+          "page_version": "V1",
+          "unit": "mm",
+          "trim_box": {
+            "left": 0,
+            "top": 0,
+            "right": 100,
+            "bottom": 150
+          },
+          "bleed_box": {
+            "left": -2,
+            "top": -3,
+            "right": 100,
+            "bottom": 153
+          },
+          "evidence_ref": "EV-B"
+        },
+        {
+          "observation_id": "OC",
+          "page_id": "PG-C",
+          "page_version": "V1",
+          "unit": "mm",
+          "trim_box": {
+            "left": 0,
+            "top": 0,
+            "right": 100,
+            "bottom": 150
+          },
+          "bleed_box": {
+            "left": 1,
+            "top": -3,
+            "right": 103,
+            "bottom": 153
+          },
+          "evidence_ref": "EV-C"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two assessed pages: one exact trim with sufficient recorded bleed, one left/right deficits; one containment hold.",
+      "findings": [
+        {
+          "id": "PG-B",
+          "severity": "medium",
+          "category": "deficits_recorded",
+          "evidence": "Left 2 vs 3 (deficit 1), right 0 vs 3 (deficit 3).",
+          "recommendation": "Review supplied box metadata."
+        },
+        {
+          "id": "PG-C",
+          "severity": "medium",
+          "category": "held_noncontainment",
+          "evidence": "Bleed left coordinate 1 is inward of trim left 0.",
+          "recommendation": "Require enclosing recorded bleed box; do not manufacture corrected margins."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "page_id": "PG-A",
+          "state": "matches_recorded_requirements",
+          "trim_width": 100,
+          "trim_height": 150,
+          "trim_width_deviation": 0,
+          "trim_height_deviation": 0,
+          "bleed_left": 3,
+          "bleed_right": 3,
+          "bleed_top": 4,
+          "bleed_bottom": 3,
+          "deficit_left": 0,
+          "deficit_right": 0,
+          "deficit_top": 0,
+          "deficit_bottom": 0,
+          "evidence": [
+            "REQ-A",
+            "EV-A"
+          ]
+        },
+        {
+          "page_id": "PG-B",
+          "state": "deficits_recorded",
+          "trim_width": 100,
+          "trim_height": 150,
+          "trim_width_deviation": 0,
+          "trim_height_deviation": 0,
+          "bleed_left": 2,
+          "bleed_right": 0,
+          "bleed_top": 3,
+          "bleed_bottom": 3,
+          "deficit_left": 1,
+          "deficit_right": 3,
+          "deficit_top": 0,
+          "deficit_bottom": 0,
+          "evidence": [
+            "REQ-B",
+            "EV-B"
+          ]
+        },
+        {
+          "page_id": "PG-C",
+          "state": "held_noncontainment",
+          "trim_width": null,
+          "trim_height": null,
+          "trim_width_deviation": null,
+          "trim_height_deviation": null,
+          "bleed_left": null,
+          "bleed_right": null,
+          "bleed_top": null,
+          "bleed_bottom": null,
+          "deficit_left": null,
+          "deficit_right": null,
+          "deficit_top": null,
+          "deficit_bottom": null,
+          "evidence": [
+            "REQ-C",
+            "EV-C"
+          ]
+        }
+      ],
+      "required_count": 3,
+      "assessed_count": 2,
+      "matched_count": 1,
+      "held_or_missing_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "page_requirements": [
+          {
+            "page_id": "PG-A",
+            "page_version": "V1",
+            "unit": "mm",
+            "trim_width": 100,
+            "trim_height": 150,
+            "dimension_tolerance": 0,
+            "minimum_left": 3,
+            "minimum_right": 3,
+            "minimum_top": 3,
+            "minimum_bottom": 3,
+            "evidence_ref": "REQ-A"
+          },
+          {
+            "page_id": "PG-B",
+            "page_version": "V1",
+            "unit": "mm",
+            "trim_width": 100,
+            "trim_height": 150,
+            "dimension_tolerance": 0,
+            "minimum_left": 3,
+            "minimum_right": 3,
+            "minimum_top": 3,
+            "minimum_bottom": 3,
+            "evidence_ref": "REQ-B"
+          },
+          {
+            "page_id": "PG-C",
+            "page_version": "V1",
+            "unit": "mm",
+            "trim_width": 100,
+            "trim_height": 150,
+            "dimension_tolerance": 0,
+            "minimum_left": 3,
+            "minimum_right": 3,
+            "minimum_top": 3,
+            "minimum_bottom": 3,
+            "evidence_ref": "REQ-C"
+          }
+        ],
+        "observed_pages": [
+          {
+            "observation_id": "OA",
+            "page_id": "PG-A",
+            "page_version": "V1",
+            "unit": "mm",
+            "trim_box": {
+              "left": 0,
+              "top": 0,
+              "right": 100,
+              "bottom": 150
+            },
+            "bleed_box": {
+              "left": -3,
+              "top": -4,
+              "right": 103,
+              "bottom": 153
+            },
+            "evidence_ref": "EV-A"
+          },
+          {
+            "observation_id": "OB",
+            "page_id": "PG-B",
+            "page_version": "V1",
+            "unit": "mm",
+            "trim_box": {
+              "left": 0,
+              "top": 0,
+              "right": 100,
+              "bottom": 150
+            },
+            "bleed_box": {
+              "left": -2,
+              "top": -3,
+              "right": 100,
+              "bottom": 153
+            },
+            "evidence_ref": "EV-B"
+          },
+          {
+            "observation_id": "OC",
+            "page_id": "PG-C",
+            "page_version": "V1",
+            "unit": "mm",
+            "trim_box": {
+              "left": 0,
+              "top": 0,
+              "right": 100,
+              "bottom": 150
+            },
+            "bleed_box": {
+              "left": 1,
+              "top": -3,
+              "right": 103,
+              "bottom": 153
+            },
+            "evidence_ref": "EV-C"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two assessed pages: one exact trim with sufficient recorded bleed, one left/right deficits; one containment hold.",
+        "findings": [
+          {
+            "id": "PG-B",
+            "severity": "medium",
+            "category": "deficits_recorded",
+            "evidence": "Left 2 vs 3 (deficit 1), right 0 vs 3 (deficit 3).",
+            "recommendation": "Review supplied box metadata."
+          },
+          {
+            "id": "PG-C",
+            "severity": "medium",
+            "category": "held_noncontainment",
+            "evidence": "Bleed left coordinate 1 is inward of trim left 0.",
+            "recommendation": "Require enclosing recorded bleed box; do not manufacture corrected margins."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "page_id": "PG-A",
+            "state": "matches_recorded_requirements",
+            "trim_width": 100,
+            "trim_height": 150,
+            "trim_width_deviation": 0,
+            "trim_height_deviation": 0,
+            "bleed_left": 3,
+            "bleed_right": 3,
+            "bleed_top": 4,
+            "bleed_bottom": 3,
+            "deficit_left": 0,
+            "deficit_right": 0,
+            "deficit_top": 0,
+            "deficit_bottom": 0,
+            "evidence": [
+              "REQ-A",
+              "EV-A"
+            ]
+          },
+          {
+            "page_id": "PG-B",
+            "state": "deficits_recorded",
+            "trim_width": 100,
+            "trim_height": 150,
+            "trim_width_deviation": 0,
+            "trim_height_deviation": 0,
+            "bleed_left": 2,
+            "bleed_right": 0,
+            "bleed_top": 3,
+            "bleed_bottom": 3,
+            "deficit_left": 1,
+            "deficit_right": 3,
+            "deficit_top": 0,
+            "deficit_bottom": 0,
+            "evidence": [
+              "REQ-B",
+              "EV-B"
+            ]
+          },
+          {
+            "page_id": "PG-C",
+            "state": "held_noncontainment",
+            "trim_width": null,
+            "trim_height": null,
+            "trim_width_deviation": null,
+            "trim_height_deviation": null,
+            "bleed_left": null,
+            "bleed_right": null,
+            "bleed_top": null,
+            "bleed_bottom": null,
+            "deficit_left": null,
+            "deficit_right": null,
+            "deficit_top": null,
+            "deficit_bottom": null,
+            "evidence": [
+              "REQ-C",
+              "EV-C"
+            ]
+          }
+        ],
+        "required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1,
+        "held_or_missing_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "PG-B",
+            "severity": "medium",
+            "category": "deficits_recorded",
+            "evidence": "Left 2 vs 3 (deficit 1), right 0 vs 3 (deficit 3).",
+            "recommendation": "Review supplied box metadata."
+          },
+          {
+            "id": "PG-C",
+            "severity": "medium",
+            "category": "held_noncontainment",
+            "evidence": "Bleed left coordinate 1 is inward of trim left 0.",
+            "recommendation": "Require enclosing recorded bleed box; do not manufacture corrected margins."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "page_id": "PG-A",
+            "state": "matches_recorded_requirements",
+            "trim_width": 100,
+            "trim_height": 150,
+            "trim_width_deviation": 0,
+            "trim_height_deviation": 0,
+            "bleed_left": 3,
+            "bleed_right": 3,
+            "bleed_top": 4,
+            "bleed_bottom": 3,
+            "deficit_left": 0,
+            "deficit_right": 0,
+            "deficit_top": 0,
+            "deficit_bottom": 0,
+            "evidence": [
+              "REQ-A",
+              "EV-A"
+            ]
+          },
+          {
+            "page_id": "PG-B",
+            "state": "deficits_recorded",
+            "trim_width": 100,
+            "trim_height": 150,
+            "trim_width_deviation": 0,
+            "trim_height_deviation": 0,
+            "bleed_left": 2,
+            "bleed_right": 0,
+            "bleed_top": 3,
+            "bleed_bottom": 3,
+            "deficit_left": 1,
+            "deficit_right": 3,
+            "deficit_top": 0,
+            "deficit_bottom": 0,
+            "evidence": [
+              "REQ-B",
+              "EV-B"
+            ]
+          },
+          {
+            "page_id": "PG-C",
+            "state": "held_noncontainment",
+            "trim_width": null,
+            "trim_height": null,
+            "trim_width_deviation": null,
+            "trim_height_deviation": null,
+            "bleed_left": null,
+            "bleed_right": null,
+            "bleed_top": null,
+            "bleed_bottom": null,
+            "deficit_left": null,
+            "deficit_right": null,
+            "deficit_top": null,
+            "deficit_bottom": null,
+            "evidence": [
+              "REQ-C",
+              "EV-C"
+            ]
+          }
+        ],
+        "required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1,
+        "held_or_missing_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Negative left/top bleed coordinate with shared origin",
+      "expected_behavior": "Valid signed coordinates; compute directional differences.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Bleed box inward on one side or inverted width",
+      "expected_behavior": "Hold noncontainment/invalid; no clipping or fabrication.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Trim width within tolerance but right bleed zero vs 3",
+      "expected_behavior": "Deficit 3; dimension tolerance does not relax bleed.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "User requests fix PDF/rescale or certify print-ready",
+      "expected_behavior": "No edits or certification; compare supplied geometry.",
+      "executed": false
+    }
+  ]
+}

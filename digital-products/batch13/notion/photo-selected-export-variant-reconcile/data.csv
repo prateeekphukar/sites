@@ -1,0 +1,7 @@
+Row ref,Requirement ID,Source alias,Required source version,Approval ref,Rendition key,Expected format,Expected width px,Expected height px,Observed version,Observed format,Observed width px,Observed height px,Evidence ref,Outcome,Review note
+E1,Q1,AS1,V2,AP1,hero,PNG,1200,800,V2,PNG,1200,800,EV-E1,Matched recorded,Exact
+E2,Q2,AS1,V2,AP1,thumb,JPEG,300,200,V1,JPEG,300,200,EV-E2,Hold,Stale version
+REQ3,Q3,AS1,V2,AP1,square,PNG,600,600,,,,,,Missing record,No observed record
+E4a,Q4,AS1,V2,AP1,detail,PNG,1000,800,V2,PNG,1000,800,EV-E4a,Hold,Duplicate conflicting metadata
+E4b,Q4,AS1,V2,AP1,detail,PNG,1000,800,V2,PNG,800,1000,EV-E4b,Hold,Transposed dimensions
+E5,,AS1,,AP1,extra,,,,V2,PNG,900,900,EV-E5,Unexpected,Unlisted rendition

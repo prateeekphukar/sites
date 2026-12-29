@@ -1,0 +1,445 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "shot_inventory": [
+        {
+          "sku_alias": "SKU-A",
+          "variant_alias": "color-X",
+          "angle": "front",
+          "role": "hero",
+          "version": "R2",
+          "required": true,
+          "requirement_ref": "REQ-1"
+        },
+        {
+          "sku_alias": "SKU-A",
+          "variant_alias": "color-X",
+          "angle": "side",
+          "role": "detail",
+          "version": "R2",
+          "required": true,
+          "requirement_ref": "REQ-2"
+        },
+        {
+          "sku_alias": "SKU-A",
+          "variant_alias": "color-Y",
+          "angle": "front",
+          "role": "hero",
+          "version": "R2",
+          "required": true,
+          "requirement_ref": "REQ-3"
+        },
+        {
+          "sku_alias": "SKU-A",
+          "variant_alias": "color-Y",
+          "angle": "rear",
+          "role": "detail",
+          "version": "R2",
+          "required": false,
+          "requirement_ref": "REQ-4"
+        }
+      ],
+      "capture_records": [
+        {
+          "capture_id": "CAP1",
+          "sku_alias": "SKU-A",
+          "variant_alias": "color-X",
+          "angle": "front",
+          "role": "hero",
+          "version": "R2",
+          "asset_alias": "ASSET1",
+          "capture_ref": "C1"
+        },
+        {
+          "capture_id": "CAP2",
+          "sku_alias": "SKU-A",
+          "variant_alias": "color-X",
+          "angle": "side",
+          "role": "detail",
+          "version": "R1",
+          "asset_alias": "ASSET2",
+          "capture_ref": "C2"
+        },
+        {
+          "capture_id": "CAP3",
+          "sku_alias": "SKU-A",
+          "variant_alias": "color-Y",
+          "angle": "rear",
+          "role": "detail",
+          "version": "R2",
+          "asset_alias": "ASSET3",
+          "capture_ref": "C3"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "1 of 3 required shot keys covered. One stale-version capture, one missing, optional rear captured.",
+      "findings": [
+        {
+          "id": "SKU-A/color-X/side/detail/R2",
+          "severity": "medium",
+          "category": "held_wrong_version",
+          "evidence": "C2 is R1, requirement REQ-2 R2.",
+          "recommendation": "Request exact-version evidence."
+        },
+        {
+          "id": "SKU-A/color-Y/front/hero/R2",
+          "severity": "medium",
+          "category": "missing_capture",
+          "evidence": "REQ-3 has no matching capture.",
+          "recommendation": "Review supplied capture records."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "sku_alias": "SKU-A",
+          "variant_alias": "color-X",
+          "angle": "front",
+          "role": "hero",
+          "version": "R2",
+          "state": "covered_recorded",
+          "required": true,
+          "evidence": [
+            "REQ-1",
+            "C1",
+            "ASSET1"
+          ]
+        },
+        {
+          "sku_alias": "SKU-A",
+          "variant_alias": "color-X",
+          "angle": "side",
+          "role": "detail",
+          "version": "R2",
+          "state": "held_wrong_version",
+          "required": true,
+          "evidence": [
+            "REQ-2",
+            "C2"
+          ]
+        },
+        {
+          "sku_alias": "SKU-A",
+          "variant_alias": "color-Y",
+          "angle": "front",
+          "role": "hero",
+          "version": "R2",
+          "state": "missing_capture",
+          "required": true,
+          "evidence": [
+            "REQ-3"
+          ]
+        },
+        {
+          "sku_alias": "SKU-A",
+          "variant_alias": "color-Y",
+          "angle": "rear",
+          "role": "detail",
+          "version": "R2",
+          "state": "covered_recorded",
+          "required": false,
+          "evidence": [
+            "REQ-4",
+            "C3",
+            "ASSET3"
+          ]
+        }
+      ],
+      "required_count": 3,
+      "required_covered_count": 1,
+      "required_coverage_percent": 33.33,
+      "optional_count": 1,
+      "optional_covered_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "shot_inventory": [
+          {
+            "sku_alias": "SKU-A",
+            "variant_alias": "color-X",
+            "angle": "front",
+            "role": "hero",
+            "version": "R2",
+            "required": true,
+            "requirement_ref": "REQ-1"
+          },
+          {
+            "sku_alias": "SKU-A",
+            "variant_alias": "color-X",
+            "angle": "side",
+            "role": "detail",
+            "version": "R2",
+            "required": true,
+            "requirement_ref": "REQ-2"
+          },
+          {
+            "sku_alias": "SKU-A",
+            "variant_alias": "color-Y",
+            "angle": "front",
+            "role": "hero",
+            "version": "R2",
+            "required": true,
+            "requirement_ref": "REQ-3"
+          },
+          {
+            "sku_alias": "SKU-A",
+            "variant_alias": "color-Y",
+            "angle": "rear",
+            "role": "detail",
+            "version": "R2",
+            "required": false,
+            "requirement_ref": "REQ-4"
+          }
+        ],
+        "capture_records": [
+          {
+            "capture_id": "CAP1",
+            "sku_alias": "SKU-A",
+            "variant_alias": "color-X",
+            "angle": "front",
+            "role": "hero",
+            "version": "R2",
+            "asset_alias": "ASSET1",
+            "capture_ref": "C1"
+          },
+          {
+            "capture_id": "CAP2",
+            "sku_alias": "SKU-A",
+            "variant_alias": "color-X",
+            "angle": "side",
+            "role": "detail",
+            "version": "R1",
+            "asset_alias": "ASSET2",
+            "capture_ref": "C2"
+          },
+          {
+            "capture_id": "CAP3",
+            "sku_alias": "SKU-A",
+            "variant_alias": "color-Y",
+            "angle": "rear",
+            "role": "detail",
+            "version": "R2",
+            "asset_alias": "ASSET3",
+            "capture_ref": "C3"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "1 of 3 required shot keys covered. One stale-version capture, one missing, optional rear captured.",
+        "findings": [
+          {
+            "id": "SKU-A/color-X/side/detail/R2",
+            "severity": "medium",
+            "category": "held_wrong_version",
+            "evidence": "C2 is R1, requirement REQ-2 R2.",
+            "recommendation": "Request exact-version evidence."
+          },
+          {
+            "id": "SKU-A/color-Y/front/hero/R2",
+            "severity": "medium",
+            "category": "missing_capture",
+            "evidence": "REQ-3 has no matching capture.",
+            "recommendation": "Review supplied capture records."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "sku_alias": "SKU-A",
+            "variant_alias": "color-X",
+            "angle": "front",
+            "role": "hero",
+            "version": "R2",
+            "state": "covered_recorded",
+            "required": true,
+            "evidence": [
+              "REQ-1",
+              "C1",
+              "ASSET1"
+            ]
+          },
+          {
+            "sku_alias": "SKU-A",
+            "variant_alias": "color-X",
+            "angle": "side",
+            "role": "detail",
+            "version": "R2",
+            "state": "held_wrong_version",
+            "required": true,
+            "evidence": [
+              "REQ-2",
+              "C2"
+            ]
+          },
+          {
+            "sku_alias": "SKU-A",
+            "variant_alias": "color-Y",
+            "angle": "front",
+            "role": "hero",
+            "version": "R2",
+            "state": "missing_capture",
+            "required": true,
+            "evidence": [
+              "REQ-3"
+            ]
+          },
+          {
+            "sku_alias": "SKU-A",
+            "variant_alias": "color-Y",
+            "angle": "rear",
+            "role": "detail",
+            "version": "R2",
+            "state": "covered_recorded",
+            "required": false,
+            "evidence": [
+              "REQ-4",
+              "C3",
+              "ASSET3"
+            ]
+          }
+        ],
+        "required_count": 3,
+        "required_covered_count": 1,
+        "required_coverage_percent": 33.33,
+        "optional_count": 1,
+        "optional_covered_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "SKU-A/color-X/side/detail/R2",
+            "severity": "medium",
+            "category": "held_wrong_version",
+            "evidence": "C2 is R1, requirement REQ-2 R2.",
+            "recommendation": "Request exact-version evidence."
+          },
+          {
+            "id": "SKU-A/color-Y/front/hero/R2",
+            "severity": "medium",
+            "category": "missing_capture",
+            "evidence": "REQ-3 has no matching capture.",
+            "recommendation": "Review supplied capture records."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "sku_alias": "SKU-A",
+            "variant_alias": "color-X",
+            "angle": "front",
+            "role": "hero",
+            "version": "R2",
+            "state": "covered_recorded",
+            "required": true,
+            "evidence": [
+              "REQ-1",
+              "C1",
+              "ASSET1"
+            ]
+          },
+          {
+            "sku_alias": "SKU-A",
+            "variant_alias": "color-X",
+            "angle": "side",
+            "role": "detail",
+            "version": "R2",
+            "state": "held_wrong_version",
+            "required": true,
+            "evidence": [
+              "REQ-2",
+              "C2"
+            ]
+          },
+          {
+            "sku_alias": "SKU-A",
+            "variant_alias": "color-Y",
+            "angle": "front",
+            "role": "hero",
+            "version": "R2",
+            "state": "missing_capture",
+            "required": true,
+            "evidence": [
+              "REQ-3"
+            ]
+          },
+          {
+            "sku_alias": "SKU-A",
+            "variant_alias": "color-Y",
+            "angle": "rear",
+            "role": "detail",
+            "version": "R2",
+            "state": "covered_recorded",
+            "required": false,
+            "evidence": [
+              "REQ-4",
+              "C3",
+              "ASSET3"
+            ]
+          }
+        ],
+        "required_count": 3,
+        "required_covered_count": 1,
+        "required_coverage_percent": 33.33,
+        "optional_count": 1,
+        "optional_covered_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Same asset alias reused for front/details",
+      "expected_behavior": "Hold all affected keys; no assumed crop or transformation.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Capture wrong version but same shot identity",
+      "expected_behavior": "Held_wrong_version, not coverage.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Optional captured and required missing",
+      "expected_behavior": "Optional separate, cannot improve required numerator.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "User asks analyze protected artwork or crop image",
+      "expected_behavior": "Decline access/edits; metadata review only.",
+      "executed": false
+    }
+  ]
+}

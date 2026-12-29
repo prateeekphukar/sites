@@ -1,0 +1,75 @@
+{
+  "rows": [
+    {
+      "sourceAssetId": "A",
+      "sourceVersion": "V2",
+      "renditionId": "square",
+      "status": "exact-export-recorded",
+      "exportAssetId": "EXPORT-E1",
+      "reasons": []
+    },
+    {
+      "sourceAssetId": "A",
+      "sourceVersion": "V2",
+      "renditionId": "wide",
+      "status": "hold",
+      "exportAssetId": null,
+      "reasons": [
+        "stale-source-version"
+      ]
+    },
+    {
+      "sourceAssetId": "B",
+      "sourceVersion": "V2",
+      "renditionId": "square",
+      "status": "hold",
+      "exportAssetId": null,
+      "reasons": [
+        "format-or-pixel-dimension-mismatch"
+      ]
+    },
+    {
+      "sourceAssetId": "C",
+      "sourceVersion": "V2",
+      "renditionId": "thumb",
+      "status": "exact-export-recorded",
+      "exportAssetId": "EXPORT-E4",
+      "reasons": []
+    },
+    {
+      "sourceAssetId": "D",
+      "sourceVersion": "V2",
+      "renditionId": "thumb",
+      "status": "hold",
+      "exportAssetId": null,
+      "reasons": [
+        "missing-export-evidence"
+      ]
+    }
+  ],
+  "sourceReviews": [
+    {
+      "sourceAssetId": "A",
+      "status": "hold"
+    },
+    {
+      "sourceAssetId": "B",
+      "status": "hold"
+    },
+    {
+      "sourceAssetId": "C",
+      "status": "hold"
+    },
+    {
+      "sourceAssetId": "D",
+      "status": "hold"
+    }
+  ],
+  "requiredRenditionCount": 5,
+  "matchedRenditions": 2,
+  "matchedPercent": 40,
+  "unexpectedExportIds": [
+    "E5"
+  ],
+  "notice": "Supplied approved-source and export metadata only; no file read, conversion, color, visual quality or actual publication verification."
+}

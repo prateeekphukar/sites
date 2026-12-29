@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Reused asset",
+    "input_change": "C2 and C6 A2",
+    "expected": "Hold Q2/Q6",
+    "model_executed": false
+  },
+  {
+    "scenario": "Optional",
+    "input_change": "Q5 captured",
+    "expected": "Exclude from required coverage",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong version",
+    "input_change": "C4 V1",
+    "expected": "Hold Q4",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero mandatory inventory",
+    "input_change": "All optional",
+    "expected": "Rate null",
+    "model_executed": false
+  }
+]

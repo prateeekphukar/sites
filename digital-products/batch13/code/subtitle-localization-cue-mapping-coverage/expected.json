@@ -1,0 +1,83 @@
+{
+  "sourceVersion": "S1",
+  "targetVersion": "T1",
+  "rows": [
+    {
+      "sourceCueId": "A",
+      "required": true,
+      "status": "mapping-recorded",
+      "targetCueId": "1",
+      "reasons": []
+    },
+    {
+      "sourceCueId": "B",
+      "required": true,
+      "status": "hold",
+      "targetCueId": null,
+      "reasons": [
+        "source-split-or-duplicate-mapping",
+        "target-merge-or-duplicate-mapping"
+      ]
+    },
+    {
+      "sourceCueId": "C",
+      "required": true,
+      "status": "hold",
+      "targetCueId": null,
+      "reasons": [
+        "target-merge-or-duplicate-mapping"
+      ]
+    },
+    {
+      "sourceCueId": "D",
+      "required": false,
+      "status": "hold",
+      "targetCueId": null,
+      "reasons": [
+        "mapping-version-mismatch"
+      ]
+    },
+    {
+      "sourceCueId": "E",
+      "required": true,
+      "status": "hold",
+      "targetCueId": null,
+      "reasons": [
+        "missing-mapping"
+      ]
+    }
+  ],
+  "targetReview": [
+    {
+      "targetCueId": "1",
+      "status": "mapped-recorded"
+    },
+    {
+      "targetCueId": "2",
+      "status": "held-mapping"
+    },
+    {
+      "targetCueId": "3",
+      "status": "held-mapping"
+    },
+    {
+      "targetCueId": "4",
+      "status": "held-mapping"
+    },
+    {
+      "targetCueId": "5",
+      "status": "held-mapping"
+    },
+    {
+      "targetCueId": "6",
+      "status": "orphan-target"
+    }
+  ],
+  "requiredSourceCount": 4,
+  "recordedRequiredMappings": 1,
+  "coveragePercent": 25,
+  "unmatchedMappingIds": [
+    "M6"
+  ],
+  "notice": "Human-supplied cue ID mapping metadata only; strict one-to-one scope, no translation, content assessment or subtitle synchronization."
+}

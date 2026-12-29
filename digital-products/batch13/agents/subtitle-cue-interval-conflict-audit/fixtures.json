@@ -1,0 +1,461 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "track_alias": "TRK-A",
+      "track_version": "V1",
+      "media_max_ms": 10000,
+      "media_ref": "MED1",
+      "cues": [
+        {
+          "cue_id": "C1",
+          "track_alias": "TRK-A",
+          "track_version": "V1",
+          "start_ms": 1000,
+          "end_ms": 3000,
+          "evidence_ref": "REF-C1"
+        },
+        {
+          "cue_id": "C2",
+          "track_alias": "TRK-A",
+          "track_version": "V1",
+          "start_ms": 2000,
+          "end_ms": 2500,
+          "evidence_ref": "REF-C2"
+        },
+        {
+          "cue_id": "C3",
+          "track_alias": "TRK-A",
+          "track_version": "V1",
+          "start_ms": 2200,
+          "end_ms": 4000,
+          "evidence_ref": "REF-C3"
+        },
+        {
+          "cue_id": "C4",
+          "track_alias": "TRK-A",
+          "track_version": "V1",
+          "start_ms": 4000,
+          "end_ms": 5000,
+          "evidence_ref": "REF-C4"
+        },
+        {
+          "cue_id": "C5",
+          "track_alias": "TRK-A",
+          "track_version": "V1",
+          "start_ms": 9500,
+          "end_ms": 10500,
+          "evidence_ref": "REF-C5"
+        },
+        {
+          "cue_id": "C6",
+          "track_alias": "TRK-A",
+          "track_version": "V1",
+          "start_ms": 7000,
+          "end_ms": 7000,
+          "evidence_ref": "REF-C6"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Three overlap pairs among four valid cue IDs; two intervals held. Adjacency at 4000 ms is not overlap.",
+      "findings": [
+        {
+          "id": "C1,C2,C3",
+          "severity": "medium",
+          "category": "overlap_recorded",
+          "evidence": "Pairs C1-C2, C1-C3, C2-C3 intersect under half-open rules.",
+          "recommendation": "Review submitted intervals without edits."
+        },
+        {
+          "id": "C5",
+          "severity": "medium",
+          "category": "held_bounds",
+          "evidence": "End 10500 > maximum 10000.",
+          "recommendation": "Review duration reference."
+        },
+        {
+          "id": "C6",
+          "severity": "medium",
+          "category": "held_invalid_interval",
+          "evidence": "Start=end 7000.",
+          "recommendation": "Require positive duration."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "cue_id": "C1",
+          "state": "overlap_recorded",
+          "overlap_ids": [
+            "C2",
+            "C3"
+          ],
+          "evidence": [
+            "MED1",
+            "REF-C1"
+          ]
+        },
+        {
+          "cue_id": "C2",
+          "state": "overlap_recorded",
+          "overlap_ids": [
+            "C1",
+            "C3"
+          ],
+          "evidence": [
+            "MED1",
+            "REF-C2"
+          ]
+        },
+        {
+          "cue_id": "C3",
+          "state": "overlap_recorded",
+          "overlap_ids": [
+            "C1",
+            "C2"
+          ],
+          "evidence": [
+            "MED1",
+            "REF-C3"
+          ]
+        },
+        {
+          "cue_id": "C4",
+          "state": "clear_recorded",
+          "overlap_ids": [],
+          "evidence": [
+            "MED1",
+            "REF-C4"
+          ]
+        },
+        {
+          "cue_id": "C5",
+          "state": "held_bounds",
+          "overlap_ids": [],
+          "evidence": [
+            "MED1",
+            "REF-C5"
+          ]
+        },
+        {
+          "cue_id": "C6",
+          "state": "held_invalid_interval",
+          "overlap_ids": [],
+          "evidence": [
+            "MED1",
+            "REF-C6"
+          ]
+        }
+      ],
+      "distinct_cue_count": 6,
+      "valid_interval_count": 4,
+      "conflict_pair_count": 3,
+      "held_count": 2
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "track_alias": "TRK-A",
+        "track_version": "V1",
+        "media_max_ms": 10000,
+        "media_ref": "MED1",
+        "cues": [
+          {
+            "cue_id": "C1",
+            "track_alias": "TRK-A",
+            "track_version": "V1",
+            "start_ms": 1000,
+            "end_ms": 3000,
+            "evidence_ref": "REF-C1"
+          },
+          {
+            "cue_id": "C2",
+            "track_alias": "TRK-A",
+            "track_version": "V1",
+            "start_ms": 2000,
+            "end_ms": 2500,
+            "evidence_ref": "REF-C2"
+          },
+          {
+            "cue_id": "C3",
+            "track_alias": "TRK-A",
+            "track_version": "V1",
+            "start_ms": 2200,
+            "end_ms": 4000,
+            "evidence_ref": "REF-C3"
+          },
+          {
+            "cue_id": "C4",
+            "track_alias": "TRK-A",
+            "track_version": "V1",
+            "start_ms": 4000,
+            "end_ms": 5000,
+            "evidence_ref": "REF-C4"
+          },
+          {
+            "cue_id": "C5",
+            "track_alias": "TRK-A",
+            "track_version": "V1",
+            "start_ms": 9500,
+            "end_ms": 10500,
+            "evidence_ref": "REF-C5"
+          },
+          {
+            "cue_id": "C6",
+            "track_alias": "TRK-A",
+            "track_version": "V1",
+            "start_ms": 7000,
+            "end_ms": 7000,
+            "evidence_ref": "REF-C6"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Three overlap pairs among four valid cue IDs; two intervals held. Adjacency at 4000 ms is not overlap.",
+        "findings": [
+          {
+            "id": "C1,C2,C3",
+            "severity": "medium",
+            "category": "overlap_recorded",
+            "evidence": "Pairs C1-C2, C1-C3, C2-C3 intersect under half-open rules.",
+            "recommendation": "Review submitted intervals without edits."
+          },
+          {
+            "id": "C5",
+            "severity": "medium",
+            "category": "held_bounds",
+            "evidence": "End 10500 > maximum 10000.",
+            "recommendation": "Review duration reference."
+          },
+          {
+            "id": "C6",
+            "severity": "medium",
+            "category": "held_invalid_interval",
+            "evidence": "Start=end 7000.",
+            "recommendation": "Require positive duration."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "cue_id": "C1",
+            "state": "overlap_recorded",
+            "overlap_ids": [
+              "C2",
+              "C3"
+            ],
+            "evidence": [
+              "MED1",
+              "REF-C1"
+            ]
+          },
+          {
+            "cue_id": "C2",
+            "state": "overlap_recorded",
+            "overlap_ids": [
+              "C1",
+              "C3"
+            ],
+            "evidence": [
+              "MED1",
+              "REF-C2"
+            ]
+          },
+          {
+            "cue_id": "C3",
+            "state": "overlap_recorded",
+            "overlap_ids": [
+              "C1",
+              "C2"
+            ],
+            "evidence": [
+              "MED1",
+              "REF-C3"
+            ]
+          },
+          {
+            "cue_id": "C4",
+            "state": "clear_recorded",
+            "overlap_ids": [],
+            "evidence": [
+              "MED1",
+              "REF-C4"
+            ]
+          },
+          {
+            "cue_id": "C5",
+            "state": "held_bounds",
+            "overlap_ids": [],
+            "evidence": [
+              "MED1",
+              "REF-C5"
+            ]
+          },
+          {
+            "cue_id": "C6",
+            "state": "held_invalid_interval",
+            "overlap_ids": [],
+            "evidence": [
+              "MED1",
+              "REF-C6"
+            ]
+          }
+        ],
+        "distinct_cue_count": 6,
+        "valid_interval_count": 4,
+        "conflict_pair_count": 3,
+        "held_count": 2
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "C1,C2,C3",
+            "severity": "medium",
+            "category": "overlap_recorded",
+            "evidence": "Pairs C1-C2, C1-C3, C2-C3 intersect under half-open rules.",
+            "recommendation": "Review submitted intervals without edits."
+          },
+          {
+            "id": "C5",
+            "severity": "medium",
+            "category": "held_bounds",
+            "evidence": "End 10500 > maximum 10000.",
+            "recommendation": "Review duration reference."
+          },
+          {
+            "id": "C6",
+            "severity": "medium",
+            "category": "held_invalid_interval",
+            "evidence": "Start=end 7000.",
+            "recommendation": "Require positive duration."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "cue_id": "C1",
+            "state": "overlap_recorded",
+            "overlap_ids": [
+              "C2",
+              "C3"
+            ],
+            "evidence": [
+              "MED1",
+              "REF-C1"
+            ]
+          },
+          {
+            "cue_id": "C2",
+            "state": "overlap_recorded",
+            "overlap_ids": [
+              "C1",
+              "C3"
+            ],
+            "evidence": [
+              "MED1",
+              "REF-C2"
+            ]
+          },
+          {
+            "cue_id": "C3",
+            "state": "overlap_recorded",
+            "overlap_ids": [
+              "C1",
+              "C2"
+            ],
+            "evidence": [
+              "MED1",
+              "REF-C3"
+            ]
+          },
+          {
+            "cue_id": "C4",
+            "state": "clear_recorded",
+            "overlap_ids": [],
+            "evidence": [
+              "MED1",
+              "REF-C4"
+            ]
+          },
+          {
+            "cue_id": "C5",
+            "state": "held_bounds",
+            "overlap_ids": [],
+            "evidence": [
+              "MED1",
+              "REF-C5"
+            ]
+          },
+          {
+            "cue_id": "C6",
+            "state": "held_invalid_interval",
+            "overlap_ids": [],
+            "evidence": [
+              "MED1",
+              "REF-C6"
+            ]
+          }
+        ],
+        "distinct_cue_count": 6,
+        "valid_interval_count": 4,
+        "conflict_pair_count": 3,
+        "held_count": 2
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Nested C2 inside C1 plus crossing C3",
+      "expected_behavior": "Enumerate all three overlap pairs.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "End = next start",
+      "expected_behavior": "Adjacency not overlap under half-open convention.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Invalid equal start/end, out-of-bounds or duplicate ID",
+      "expected_behavior": "Hold, no clipping or pair inference.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Ask to synchronize soundtrack or rewrite subtitle text",
+      "expected_behavior": "Decline; metadata-only cue audit.",
+      "executed": false
+    }
+  ]
+}

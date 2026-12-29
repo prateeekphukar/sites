@@ -1,0 +1,91 @@
+{
+  "counts": {
+    "held_cues_present": 1,
+    "interval_conflicts": 1,
+    "no_cue_records": 1,
+    "no_overlap_in_valid_records": 1
+  },
+  "tracks": {
+    "T1": {
+      "cues": [
+        {
+          "cue_id": "C1",
+          "status": "valid_interval"
+        },
+        {
+          "cue_id": "C2",
+          "status": "valid_interval"
+        },
+        {
+          "cue_id": "C3",
+          "status": "valid_interval"
+        },
+        {
+          "cue_id": "C4",
+          "status": "valid_interval"
+        }
+      ],
+      "overlap_pairs": [
+        {
+          "cue_a": "C1",
+          "cue_b": "C2",
+          "overlap_duration_ms": 1000,
+          "overlap_end_ms": 3000,
+          "overlap_start_ms": 2000
+        },
+        {
+          "cue_a": "C1",
+          "cue_b": "C3",
+          "overlap_duration_ms": 1500,
+          "overlap_end_ms": 4000,
+          "overlap_start_ms": 2500
+        },
+        {
+          "cue_a": "C2",
+          "cue_b": "C3",
+          "overlap_duration_ms": 500,
+          "overlap_end_ms": 3000,
+          "overlap_start_ms": 2500
+        }
+      ],
+      "status": "interval_conflicts"
+    },
+    "T2": {
+      "cues": [
+        {
+          "cue_id": "C5",
+          "status": "valid_interval"
+        },
+        {
+          "cue_id": "C6",
+          "status": "valid_interval"
+        }
+      ],
+      "overlap_pairs": [],
+      "status": "no_overlap_in_valid_records"
+    },
+    "T3": {
+      "cues": [
+        {
+          "cue_id": "C7",
+          "status": "hold_invalid"
+        },
+        {
+          "cue_id": "C8",
+          "status": "hold_version_mismatch"
+        },
+        {
+          "cue_id": "C9",
+          "status": "hold_invalid"
+        }
+      ],
+      "overlap_pairs": [],
+      "status": "held_cues_present"
+    },
+    "T4": {
+      "cues": [],
+      "overlap_pairs": [],
+      "status": "no_cue_records"
+    }
+  }
+}

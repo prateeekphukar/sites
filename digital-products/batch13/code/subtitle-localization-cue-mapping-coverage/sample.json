@@ -1,0 +1,118 @@
+{
+  "sourceVersion": "S1",
+  "targetVersion": "T1",
+  "source": [
+    {
+      "cueId": "A",
+      "version": "S1",
+      "required": true,
+      "reference": "SRC-A"
+    },
+    {
+      "cueId": "B",
+      "version": "S1",
+      "required": true,
+      "reference": "SRC-B"
+    },
+    {
+      "cueId": "C",
+      "version": "S1",
+      "required": true,
+      "reference": "SRC-C"
+    },
+    {
+      "cueId": "D",
+      "version": "S1",
+      "required": false,
+      "reference": "SRC-D"
+    },
+    {
+      "cueId": "E",
+      "version": "S1",
+      "required": true,
+      "reference": "SRC-E"
+    }
+  ],
+  "target": [
+    {
+      "cueId": "1",
+      "version": "T1",
+      "reference": "TGT-1"
+    },
+    {
+      "cueId": "2",
+      "version": "T1",
+      "reference": "TGT-2"
+    },
+    {
+      "cueId": "3",
+      "version": "T1",
+      "reference": "TGT-3"
+    },
+    {
+      "cueId": "4",
+      "version": "T1",
+      "reference": "TGT-4"
+    },
+    {
+      "cueId": "5",
+      "version": "T1",
+      "reference": "TGT-5"
+    },
+    {
+      "cueId": "6",
+      "version": "T1",
+      "reference": "TGT-6"
+    }
+  ],
+  "mappings": [
+    {
+      "mappingId": "M1",
+      "sourceCueId": "A",
+      "targetCueId": "1",
+      "sourceVersion": "S1",
+      "targetVersion": "T1",
+      "reference": "MAP-M1"
+    },
+    {
+      "mappingId": "M2",
+      "sourceCueId": "B",
+      "targetCueId": "2",
+      "sourceVersion": "S1",
+      "targetVersion": "T1",
+      "reference": "MAP-M2"
+    },
+    {
+      "mappingId": "M3",
+      "sourceCueId": "B",
+      "targetCueId": "3",
+      "sourceVersion": "S1",
+      "targetVersion": "T1",
+      "reference": "MAP-M3"
+    },
+    {
+      "mappingId": "M4",
+      "sourceCueId": "C",
+      "targetCueId": "3",
+      "sourceVersion": "S1",
+      "targetVersion": "T1",
+      "reference": "MAP-M4"
+    },
+    {
+      "mappingId": "M5",
+      "sourceCueId": "D",
+      "targetCueId": "4",
+      "sourceVersion": "OLD",
+      "targetVersion": "T1",
+      "reference": "MAP-M5"
+    },
+    {
+      "mappingId": "M6",
+      "sourceCueId": "OTHER",
+      "targetCueId": "5",
+      "sourceVersion": "S1",
+      "targetVersion": "T1",
+      "reference": "MAP-M6"
+    }
+  ]
+}

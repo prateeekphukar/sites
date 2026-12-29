@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Inclusive threshold",
+    "input_change": "P1 exactly300 both",
+    "expected": "Meets recorded threshold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact mm conversion",
+    "input_change": "P2 101.6×127mm",
+    "expected": "4×5in; PPI 300×240, below",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero dimension",
+    "input_change": "P3 height0",
+    "expected": "Hold paired metrics",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown crop/orientation",
+    "input_change": "P6 not confirmed",
+    "expected": "Hold without transform",
+    "model_executed": false
+  }
+]

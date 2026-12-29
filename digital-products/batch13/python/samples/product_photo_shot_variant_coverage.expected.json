@@ -1,0 +1,72 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "capture_recorded": 1,
+    "hold_reused_capture_evidence": 2,
+    "hold_version_mismatch": 1,
+    "missing_required": 1,
+    "optional_not_recorded": 1,
+    "unexpected_capture": 1
+  },
+  "coverage_fraction": "0.200000",
+  "required_capture_records": 1,
+  "required_distinct_keys": 5,
+  "shots": [
+    {
+      "angle": "back",
+      "required": false,
+      "role": "detail",
+      "sku": "SKU1",
+      "status": "optional_not_recorded",
+      "variant": "V-A"
+    },
+    {
+      "angle": "front",
+      "required": true,
+      "role": "hero",
+      "sku": "SKU1",
+      "status": "capture_recorded",
+      "variant": "V-A"
+    },
+    {
+      "angle": "side",
+      "required": true,
+      "role": "detail",
+      "sku": "SKU1",
+      "status": "missing_required",
+      "variant": "V-A"
+    },
+    {
+      "angle": "front",
+      "required": true,
+      "role": "hero",
+      "sku": "SKU2",
+      "status": "hold_version_mismatch",
+      "variant": "V-B"
+    },
+    {
+      "angle": "side",
+      "required": true,
+      "role": "detail",
+      "sku": "SKU2",
+      "status": "hold_reused_capture_evidence",
+      "variant": "V-B"
+    },
+    {
+      "angle": "front",
+      "required": true,
+      "role": "hero",
+      "sku": "SKU3",
+      "status": "hold_reused_capture_evidence",
+      "variant": "V-C"
+    },
+    {
+      "angle": "front",
+      "required": null,
+      "role": "hero",
+      "sku": "SKU9",
+      "status": "unexpected_capture",
+      "variant": "V-X"
+    }
+  ]
+}

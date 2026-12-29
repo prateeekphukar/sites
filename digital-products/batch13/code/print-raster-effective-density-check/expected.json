@@ -1,0 +1,87 @@
+{
+  "rows": [
+    {
+      "placementId": "P1",
+      "assetId": "A",
+      "version": "V1",
+      "status": "meets-user-threshold",
+      "horizontalPpi": 300,
+      "verticalPpi": 300,
+      "threshold": 300,
+      "belowDirections": [],
+      "reasons": []
+    },
+    {
+      "placementId": "P2",
+      "assetId": "A",
+      "version": "V1",
+      "status": "below-user-threshold",
+      "horizontalPpi": 300,
+      "verticalPpi": 200,
+      "threshold": 300,
+      "belowDirections": [
+        "vertical"
+      ],
+      "reasons": []
+    },
+    {
+      "placementId": "P3",
+      "assetId": "B",
+      "version": "V1",
+      "status": "hold",
+      "horizontalPpi": null,
+      "verticalPpi": null,
+      "threshold": 300,
+      "belowDirections": null,
+      "reasons": [
+        "placement-or-threshold-not-evidenced"
+      ]
+    },
+    {
+      "placementId": "P4",
+      "assetId": "B",
+      "version": "OLD",
+      "status": "hold",
+      "horizontalPpi": null,
+      "verticalPpi": null,
+      "threshold": 300,
+      "belowDirections": null,
+      "reasons": [
+        "asset-version-not-unique"
+      ]
+    },
+    {
+      "placementId": "P5",
+      "assetId": "C",
+      "version": "V1",
+      "status": "hold",
+      "horizontalPpi": null,
+      "verticalPpi": null,
+      "threshold": 300,
+      "belowDirections": null,
+      "reasons": [
+        "pixel-dimensions-not-evidenced"
+      ]
+    },
+    {
+      "placementId": "P6",
+      "assetId": "A",
+      "version": "V1",
+      "status": "hold",
+      "horizontalPpi": null,
+      "verticalPpi": null,
+      "threshold": 300,
+      "belowDirections": null,
+      "reasons": [
+        "unsupported-physical-unit"
+      ]
+    }
+  ],
+  "unusedAssetVersions": [
+    {
+      "assetId": "D",
+      "version": "V1"
+    }
+  ],
+  "notice": "Calculates directional effective pixels per inch from supplied metadata and user threshold only; no image access, resizing, print quality or compliance claim."
+}

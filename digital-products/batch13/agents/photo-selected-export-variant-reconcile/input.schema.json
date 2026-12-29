@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Selected Photo Export Variant Reconcile Input",
+  "type": "object",
+  "properties": {
+    "approved_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approved_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approval_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "source_alias",
+          "approved_version",
+          "approval_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required_renditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rendition_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_format": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_width_px": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "required_height_px": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "requirement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "source_alias",
+          "version",
+          "rendition_key",
+          "required_format",
+          "required_width_px",
+          "required_height_px",
+          "requirement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "observed_exports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "export_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rendition_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observed_format": {
+            "type": "string",
+            "minLength": 1
+          },
+          "width_px": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "height_px": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "export_asset_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "export_id",
+          "source_alias",
+          "version",
+          "rendition_key",
+          "observed_format",
+          "width_px",
+          "height_px",
+          "export_asset_alias",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "approved_sources",
+    "required_renditions",
+    "observed_exports"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Subtitle Localization Cue Mapping Coverage Input",
+  "type": "object",
+  "properties": {
+    "source_track_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_track_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_cue_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "source_cue_id",
+          "version",
+          "required",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "target_inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target_cue_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "target_cue_id",
+          "version",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "human_mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "mapping_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_cue_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_cue_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "mapping_id",
+          "source_cue_id",
+          "source_version",
+          "target_cue_id",
+          "target_version",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "source_track_alias",
+    "source_version",
+    "target_track_alias",
+    "target_version",
+    "source_inventory",
+    "target_inventory",
+    "human_mappings"
+  ],
+  "additionalProperties": false
+}

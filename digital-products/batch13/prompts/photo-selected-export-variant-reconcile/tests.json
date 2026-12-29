@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Stale source",
+    "input_change": "E2 V1 vs V2",
+    "expected": "Hold Q2",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unexpected rendition",
+    "input_change": "E5 extra",
+    "expected": "Review separately; denominator unchanged",
+    "model_executed": false
+  },
+  {
+    "scenario": "Transposed dimensions",
+    "input_change": "E4b 800×1000 vs1000×800",
+    "expected": "Hold Q4, no transpose",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate exact export",
+    "input_change": "Repeat E1",
+    "expected": "Hold Q1",
+    "model_executed": false
+  }
+]

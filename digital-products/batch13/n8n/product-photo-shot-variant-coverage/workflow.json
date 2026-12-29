@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Product shot metadata variant coverage",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0130000-0000-4000-8000-000000000011",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"requiredShots\": [\n    {\n      \"shotId\": \"S1\",\n      \"skuAlias\": \"SKU-A\",\n      \"variantAlias\": \"VAR-A\",\n      \"angleKey\": \"FRONT\",\n      \"roleKey\": \"ROLE-A\",\n      \"version\": \"V1\",\n      \"required\": true,\n      \"requirementRef\": \"REQ-S1\"\n    },\n    {\n      \"shotId\": \"S2\",\n      \"skuAlias\": \"SKU-A\",\n      \"variantAlias\": \"VAR-A\",\n      \"angleKey\": \"SIDE\",\n      \"roleKey\": \"ROLE-A\",\n      \"version\": \"V1\",\n      \"required\": true,\n      \"requirementRef\": \"REQ-S2\"\n    },\n    {\n      \"shotId\": \"S3\",\n      \"skuAlias\": \"SKU-A\",\n      \"variantAlias\": \"VAR-A\",\n      \"angleKey\": \"BACK\",\n      \"roleKey\": \"ROLE-A\",\n      \"version\": \"V1\",\n      \"required\": true,\n      \"requirementRef\": \"REQ-S3\"\n    },\n    {\n      \"shotId\": \"S4\",\n      \"skuAlias\": \"SKU-A\",\n      \"variantAlias\": \"VAR-A\",\n      \"angleKey\": \"DETAIL\",\n      \"roleKey\": \"ROLE-A\",\n      \"version\": \"V1\",\n      \"required\": false,\n      \"requirementRef\": \"REQ-S4\"\n    },\n    {\n      \"shotId\": \"S5\",\n      \"skuAlias\": \"SKU-A\",\n      \"variantAlias\": \"VAR-A\",\n      \"angleKey\": \"TOP\",\n      \"roleKey\": \"ROLE-A\",\n      \"version\": \"V1\",\n      \"required\": true,\n      \"requirementRef\": \"REQ-S5\"\n    }\n  ],\n  \"captures\": [\n    {\n      \"shotId\": \"S1\",\n      \"skuAlias\": \"SKU-A\",\n      \"variantAlias\": \"VAR-A\",\n      \"angleKey\": \"FRONT\",\n      \"roleKey\": \"ROLE-A\",\n      \"version\": \"V1\",\n      \"captureId\": \"C1\",\n      \"assetAlias\": \"ASSET-C1\",\n      \"status\": \"recorded_capture\",\n      \"capturedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-C1\"\n    },\n    {\n      \"shotId\": \"S2\",\n      \"skuAlias\": \"SKU-A\",\n      \"variantAlias\": \"VAR-A\",\n      \"angleKey\": \"SIDE\",\n      \"roleKey\": \"ROLE-A\",\n      \"version\": \"V0\",\n      \"captureId\": \"C2\",\n      \"assetAlias\": \"ASSET-C2\",\n      \"status\": \"recorded_capture\",\n      \"capturedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-C2\"\n    },\n    {\n      \"shotId\": \"S5\",\n      \"skuAlias\": \"SKU-A\",\n      \"variantAlias\": \"VAR-A\",\n      \"angleKey\": \"TOP\",\n      \"roleKey\": \"ROLE-A\",\n      \"version\": \"V1\",\n      \"captureId\": \"C5\",\n      \"assetAlias\": \"ASSET-C1\",\n      \"status\": \"recorded_capture\",\n      \"capturedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-C5\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0130000-0000-4000-8000-000000000012",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst required=list('requiredShots'),captures=list('captures'),sk=r=>id(r.shotId)?r.shotId:null;\nconst keys=r=>['skuAlias','variantAlias','angleKey','roleKey','version'].every(k=>id(r[k]))?key(r.skuAlias,r.variantAlias,r.angleKey,r.roleKey,r.version):null;\nconst rm=group(required,sk),cm=group(captures,sk),rk=group(required,keys),ci=group(captures,r=>id(r.captureId)?r.captureId:null),rf=group(captures,r=>id(r.evidenceRef)?r.evidenceRef:null),asset=group(captures,r=>id(r.assetAlias)?r.assetAlias:null),unknown=unlinked([['requiredShots',required,sk],['captures',captures,sk]]);\nconst results=[];\nfor(const shotId of new Set([...rm.keys(),...cm.keys()])){\n const rs=rm.get(shotId)||[],cs=cm.get(shotId)||[],r=rs.length===1?rs[0].r:null,c=cs.length===1?cs[0].r:null,reasons=[];\n const requiredState=rs.length&&rs.every(({r:x})=>typeof x.required==='boolean'&&x.required===rs[0].r.required)?rs[0].r.required:null;\n if(!r||!keys(r)||dup(rk,keys(r))||requiredState===null||!id(r.requirementRef))reasons.push('invalid_duplicate_or_unexpected_shot');\n if(cs.length>1)reasons.push('duplicate_capture_record');\n if(c&&(!r||keys(c)!==keys(r)||!id(c.captureId)||dup(ci,c.captureId)||!id(c.evidenceRef)||dup(rf,c.evidenceRef)||!id(c.assetAlias)||dup(asset,c.assetAlias)||c.status!=='recorded_capture'||stamp(c.capturedAt)===null||stamp(c.capturedAt)>cutoff))reasons.push('invalid_reused_or_wrong_scope_capture');\n const route=reasons.length?'held':!c?(requiredState?'missing_required_capture':'optional_not_captured'):'recorded_capture_match';\n results.push({shotId,required:requiredState,route,reasons});\n}\nconst requiredCount=[...rk.values()].filter(a=>a.every(({r})=>r.required===true)).length,matched=results.filter(r=>r.required===true&&r.route==='recorded_capture_match').length,unknownReq=unknown.some(r=>r.source==='requiredShots')||required.some(r=>!obj(r)||keys(r)===null)||[...rk.values()].some(a=>a.some(({r})=>typeof r.required!=='boolean'||r.required!==a[0].r.required))||[...rm.values()].some(a=>new Set(a.map(({r})=>keys(r))).size>1)||results.some(r=>r.required===null&&rm.has(r.shotId));\nreturn out({cutoff:utc(cutoff),results,unknown,requiredDistinct:requiredCount,requiredMatched:matched,requiredCoveragePercent:unknownReq?null:pct(matched,requiredCount),reviewRequired:unknown.length>0||results.some(r=>!['recorded_capture_match','optional_not_captured'].includes(r.route)),imagesInspected:false,assetsModified:0});\n"
+      },
+      "id": "b0130000-0000-4000-8000-000000000013",
+      "name": "Review Product shot metadata variant coverage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Product shot metadata variant coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0131000-0000-4000-8000-000000000001",
+  "tags": []
+}

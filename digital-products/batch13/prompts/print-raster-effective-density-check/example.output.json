@@ -1,0 +1,89 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "placement_id": "P1",
+      "horizontal_ppi": 300,
+      "vertical_ppi": 300,
+      "limiting_ppi": 300,
+      "min_ppi": 300,
+      "status": "meets_recorded_threshold",
+      "refs": [
+        "EV1"
+      ],
+      "reason": "Both exact threshold"
+    },
+    {
+      "placement_id": "P2",
+      "horizontal_ppi": 300,
+      "vertical_ppi": 240,
+      "limiting_ppi": 240,
+      "min_ppi": 300,
+      "status": "below_recorded_threshold",
+      "refs": [
+        "EV2"
+      ],
+      "reason": "101.6mm=4in, 127mm=5in; vertical limiting"
+    },
+    {
+      "placement_id": "P3",
+      "horizontal_ppi": null,
+      "vertical_ppi": null,
+      "limiting_ppi": null,
+      "min_ppi": 300,
+      "status": "hold",
+      "refs": [
+        "EV3"
+      ],
+      "reason": "Zero placed height; invalid geometry"
+    },
+    {
+      "placement_id": "P4",
+      "horizontal_ppi": null,
+      "vertical_ppi": null,
+      "limiting_ppi": null,
+      "min_ppi": 300,
+      "status": "hold",
+      "refs": [
+        "EV4"
+      ],
+      "reason": "Wrong version"
+    },
+    {
+      "placement_id": "P5",
+      "horizontal_ppi": null,
+      "vertical_ppi": null,
+      "limiting_ppi": null,
+      "min_ppi": 300,
+      "status": "hold",
+      "refs": [
+        "EV5"
+      ],
+      "reason": "Unsupported unit cm"
+    },
+    {
+      "placement_id": "P6",
+      "horizontal_ppi": null,
+      "vertical_ppi": null,
+      "limiting_ppi": null,
+      "min_ppi": 300,
+      "status": "hold",
+      "refs": [
+        "EV6"
+      ],
+      "reason": "Effective orientation/crop not confirmed"
+    }
+  ],
+  "metrics": {
+    "distinct_placements": 6,
+    "assessed": 2,
+    "meets_recorded_threshold": 1,
+    "below_recorded_threshold": 1,
+    "held": 4
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Effective density only, no actual image/print quality or print readiness."
+  ],
+  "external_action_taken": false
+}

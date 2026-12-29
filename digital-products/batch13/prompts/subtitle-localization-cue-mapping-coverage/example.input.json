@@ -1,0 +1,113 @@
+{
+  "review": {
+    "source_track": "SRC",
+    "source_version": "V2",
+    "target_track": "TGT",
+    "target_version": "V3",
+    "source_complete": true,
+    "target_complete": true,
+    "mappings_complete": true
+  },
+  "source_cues": [
+    {
+      "cue_id": "S1",
+      "track": "SRC",
+      "version": "V2",
+      "required": true
+    },
+    {
+      "cue_id": "S2",
+      "track": "SRC",
+      "version": "V2",
+      "required": true
+    },
+    {
+      "cue_id": "S3",
+      "track": "SRC",
+      "version": "V2",
+      "required": true
+    },
+    {
+      "cue_id": "S4",
+      "track": "SRC",
+      "version": "V2",
+      "required": true
+    },
+    {
+      "cue_id": "S5",
+      "track": "SRC",
+      "version": "V2",
+      "required": false
+    }
+  ],
+  "target_cues": [
+    {
+      "cue_id": "T1",
+      "track": "TGT",
+      "version": "V3"
+    },
+    {
+      "cue_id": "T2",
+      "track": "TGT",
+      "version": "V3"
+    },
+    {
+      "cue_id": "T3",
+      "track": "TGT",
+      "version": "V3"
+    },
+    {
+      "cue_id": "T4",
+      "track": "TGT",
+      "version": "V3"
+    },
+    {
+      "cue_id": "T5",
+      "track": "TGT",
+      "version": "V3"
+    }
+  ],
+  "mappings": [
+    {
+      "mapping_id": "M1",
+      "source_cue": "S1",
+      "source_version": "V2",
+      "target_cue": "T1",
+      "target_version": "V3",
+      "evidence_ref": "EV-M1"
+    },
+    {
+      "mapping_id": "M2",
+      "source_cue": "S2",
+      "source_version": "V2",
+      "target_cue": "T2",
+      "target_version": "V3",
+      "evidence_ref": "EV-M2"
+    },
+    {
+      "mapping_id": "M3",
+      "source_cue": "S3",
+      "source_version": "V2",
+      "target_cue": "T2",
+      "target_version": "V3",
+      "evidence_ref": "EV-M3"
+    },
+    {
+      "mapping_id": "M4",
+      "source_cue": "S4",
+      "source_version": "V1",
+      "target_cue": "T3",
+      "target_version": "V3",
+      "evidence_ref": "EV-M4"
+    },
+    {
+      "mapping_id": "M5",
+      "source_cue": "S5",
+      "source_version": "V2",
+      "target_cue": "T4",
+      "target_version": "V3",
+      "evidence_ref": "EV-M5"
+    }
+  ],
+  "review_scope": "supplied human mapping records"
+}

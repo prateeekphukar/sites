@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Print Raster Effective Density Check Input",
+  "type": "object",
+  "properties": {
+    "placement_requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "placement_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asset_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asset_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minimum_ppi": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "requirement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "placement_id",
+          "asset_alias",
+          "asset_version",
+          "minimum_ppi",
+          "requirement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "observed_placements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "observation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "placement_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asset_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asset_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pixel_width": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "pixel_height": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "placed_width": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "placed_height": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "placed_unit": {
+            "enum": [
+              "in",
+              "mm",
+              "unknown"
+            ]
+          },
+          "metadata_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "observation_id",
+          "placement_id",
+          "asset_alias",
+          "asset_version",
+          "pixel_width",
+          "pixel_height",
+          "placed_width",
+          "placed_height",
+          "placed_unit",
+          "metadata_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "placement_requirements",
+    "observed_placements"
+  ],
+  "additionalProperties": false
+}

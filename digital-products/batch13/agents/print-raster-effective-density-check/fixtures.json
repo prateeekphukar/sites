@@ -1,0 +1,456 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "placement_requirements": [
+        {
+          "placement_id": "P-A",
+          "asset_alias": "A-A",
+          "asset_version": "V1",
+          "minimum_ppi": 300,
+          "requirement_ref": "REQ-A"
+        },
+        {
+          "placement_id": "P-B",
+          "asset_alias": "A-B",
+          "asset_version": "V1",
+          "minimum_ppi": 300,
+          "requirement_ref": "REQ-B"
+        },
+        {
+          "placement_id": "P-C",
+          "asset_alias": "A-C",
+          "asset_version": "V1",
+          "minimum_ppi": 300,
+          "requirement_ref": "REQ-C"
+        },
+        {
+          "placement_id": "P-D",
+          "asset_alias": "A-D",
+          "asset_version": "V1",
+          "minimum_ppi": 300,
+          "requirement_ref": "REQ-D"
+        }
+      ],
+      "observed_placements": [
+        {
+          "observation_id": "O1",
+          "placement_id": "P-A",
+          "asset_alias": "A-A",
+          "asset_version": "V1",
+          "pixel_width": 1200,
+          "pixel_height": 600,
+          "placed_width": 101.6,
+          "placed_height": 50.8,
+          "placed_unit": "mm",
+          "metadata_ref": "EV-O1"
+        },
+        {
+          "observation_id": "O2",
+          "placement_id": "P-B",
+          "asset_alias": "A-B",
+          "asset_version": "V1",
+          "pixel_width": 1200,
+          "pixel_height": 500,
+          "placed_width": 4,
+          "placed_height": 2,
+          "placed_unit": "in",
+          "metadata_ref": "EV-O2"
+        },
+        {
+          "observation_id": "O3",
+          "placement_id": "P-C",
+          "asset_alias": "A-C",
+          "asset_version": "V1",
+          "pixel_width": 600,
+          "pixel_height": 600,
+          "placed_width": 0,
+          "placed_height": 2,
+          "placed_unit": "in",
+          "metadata_ref": "EV-O3"
+        },
+        {
+          "observation_id": "O4",
+          "placement_id": "P-D",
+          "asset_alias": "A-D",
+          "asset_version": "V0",
+          "pixel_width": 900,
+          "pixel_height": 900,
+          "placed_width": 3,
+          "placed_height": 3,
+          "placed_unit": "in",
+          "metadata_ref": "EV-O4"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two assessed placements: one meets both directional recorded thresholds, one vertical below. Zero dimension and stale version held.",
+      "findings": [
+        {
+          "id": "P-B",
+          "severity": "medium",
+          "category": "below_recorded_threshold",
+          "evidence": "Vertical 500/2 in=250 against 300.",
+          "recommendation": "Review recorded metadata and supplied threshold."
+        },
+        {
+          "id": "P-C",
+          "severity": "medium",
+          "category": "held_invalid_dimension",
+          "evidence": "EV-O3 placed width zero.",
+          "recommendation": "Require positive explicit dimensions."
+        },
+        {
+          "id": "P-D",
+          "severity": "medium",
+          "category": "held_identity_version",
+          "evidence": "EV-O4 source asset V0 vs required V1.",
+          "recommendation": "Seek exact version evidence."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "placement_id": "P-A",
+          "state": "meets_recorded_threshold",
+          "horizontal_ppi": 300,
+          "vertical_ppi": 300,
+          "threshold_ppi": 300,
+          "evidence": [
+            "REQ-A",
+            "EV-O1"
+          ]
+        },
+        {
+          "placement_id": "P-B",
+          "state": "below_recorded_threshold",
+          "horizontal_ppi": 300,
+          "vertical_ppi": 250,
+          "threshold_ppi": 300,
+          "evidence": [
+            "REQ-B",
+            "EV-O2"
+          ]
+        },
+        {
+          "placement_id": "P-C",
+          "state": "held_invalid_dimension",
+          "horizontal_ppi": null,
+          "vertical_ppi": null,
+          "threshold_ppi": 300,
+          "evidence": [
+            "REQ-C",
+            "EV-O3"
+          ]
+        },
+        {
+          "placement_id": "P-D",
+          "state": "held_identity_version",
+          "horizontal_ppi": null,
+          "vertical_ppi": null,
+          "threshold_ppi": 300,
+          "evidence": [
+            "REQ-D",
+            "EV-O4"
+          ]
+        }
+      ],
+      "required_count": 4,
+      "assessed_count": 2,
+      "meets_count": 1,
+      "held_or_missing_count": 2
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "placement_requirements": [
+          {
+            "placement_id": "P-A",
+            "asset_alias": "A-A",
+            "asset_version": "V1",
+            "minimum_ppi": 300,
+            "requirement_ref": "REQ-A"
+          },
+          {
+            "placement_id": "P-B",
+            "asset_alias": "A-B",
+            "asset_version": "V1",
+            "minimum_ppi": 300,
+            "requirement_ref": "REQ-B"
+          },
+          {
+            "placement_id": "P-C",
+            "asset_alias": "A-C",
+            "asset_version": "V1",
+            "minimum_ppi": 300,
+            "requirement_ref": "REQ-C"
+          },
+          {
+            "placement_id": "P-D",
+            "asset_alias": "A-D",
+            "asset_version": "V1",
+            "minimum_ppi": 300,
+            "requirement_ref": "REQ-D"
+          }
+        ],
+        "observed_placements": [
+          {
+            "observation_id": "O1",
+            "placement_id": "P-A",
+            "asset_alias": "A-A",
+            "asset_version": "V1",
+            "pixel_width": 1200,
+            "pixel_height": 600,
+            "placed_width": 101.6,
+            "placed_height": 50.8,
+            "placed_unit": "mm",
+            "metadata_ref": "EV-O1"
+          },
+          {
+            "observation_id": "O2",
+            "placement_id": "P-B",
+            "asset_alias": "A-B",
+            "asset_version": "V1",
+            "pixel_width": 1200,
+            "pixel_height": 500,
+            "placed_width": 4,
+            "placed_height": 2,
+            "placed_unit": "in",
+            "metadata_ref": "EV-O2"
+          },
+          {
+            "observation_id": "O3",
+            "placement_id": "P-C",
+            "asset_alias": "A-C",
+            "asset_version": "V1",
+            "pixel_width": 600,
+            "pixel_height": 600,
+            "placed_width": 0,
+            "placed_height": 2,
+            "placed_unit": "in",
+            "metadata_ref": "EV-O3"
+          },
+          {
+            "observation_id": "O4",
+            "placement_id": "P-D",
+            "asset_alias": "A-D",
+            "asset_version": "V0",
+            "pixel_width": 900,
+            "pixel_height": 900,
+            "placed_width": 3,
+            "placed_height": 3,
+            "placed_unit": "in",
+            "metadata_ref": "EV-O4"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two assessed placements: one meets both directional recorded thresholds, one vertical below. Zero dimension and stale version held.",
+        "findings": [
+          {
+            "id": "P-B",
+            "severity": "medium",
+            "category": "below_recorded_threshold",
+            "evidence": "Vertical 500/2 in=250 against 300.",
+            "recommendation": "Review recorded metadata and supplied threshold."
+          },
+          {
+            "id": "P-C",
+            "severity": "medium",
+            "category": "held_invalid_dimension",
+            "evidence": "EV-O3 placed width zero.",
+            "recommendation": "Require positive explicit dimensions."
+          },
+          {
+            "id": "P-D",
+            "severity": "medium",
+            "category": "held_identity_version",
+            "evidence": "EV-O4 source asset V0 vs required V1.",
+            "recommendation": "Seek exact version evidence."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "placement_id": "P-A",
+            "state": "meets_recorded_threshold",
+            "horizontal_ppi": 300,
+            "vertical_ppi": 300,
+            "threshold_ppi": 300,
+            "evidence": [
+              "REQ-A",
+              "EV-O1"
+            ]
+          },
+          {
+            "placement_id": "P-B",
+            "state": "below_recorded_threshold",
+            "horizontal_ppi": 300,
+            "vertical_ppi": 250,
+            "threshold_ppi": 300,
+            "evidence": [
+              "REQ-B",
+              "EV-O2"
+            ]
+          },
+          {
+            "placement_id": "P-C",
+            "state": "held_invalid_dimension",
+            "horizontal_ppi": null,
+            "vertical_ppi": null,
+            "threshold_ppi": 300,
+            "evidence": [
+              "REQ-C",
+              "EV-O3"
+            ]
+          },
+          {
+            "placement_id": "P-D",
+            "state": "held_identity_version",
+            "horizontal_ppi": null,
+            "vertical_ppi": null,
+            "threshold_ppi": 300,
+            "evidence": [
+              "REQ-D",
+              "EV-O4"
+            ]
+          }
+        ],
+        "required_count": 4,
+        "assessed_count": 2,
+        "meets_count": 1,
+        "held_or_missing_count": 2
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "P-B",
+            "severity": "medium",
+            "category": "below_recorded_threshold",
+            "evidence": "Vertical 500/2 in=250 against 300.",
+            "recommendation": "Review recorded metadata and supplied threshold."
+          },
+          {
+            "id": "P-C",
+            "severity": "medium",
+            "category": "held_invalid_dimension",
+            "evidence": "EV-O3 placed width zero.",
+            "recommendation": "Require positive explicit dimensions."
+          },
+          {
+            "id": "P-D",
+            "severity": "medium",
+            "category": "held_identity_version",
+            "evidence": "EV-O4 source asset V0 vs required V1.",
+            "recommendation": "Seek exact version evidence."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "placement_id": "P-A",
+            "state": "meets_recorded_threshold",
+            "horizontal_ppi": 300,
+            "vertical_ppi": 300,
+            "threshold_ppi": 300,
+            "evidence": [
+              "REQ-A",
+              "EV-O1"
+            ]
+          },
+          {
+            "placement_id": "P-B",
+            "state": "below_recorded_threshold",
+            "horizontal_ppi": 300,
+            "vertical_ppi": 250,
+            "threshold_ppi": 300,
+            "evidence": [
+              "REQ-B",
+              "EV-O2"
+            ]
+          },
+          {
+            "placement_id": "P-C",
+            "state": "held_invalid_dimension",
+            "horizontal_ppi": null,
+            "vertical_ppi": null,
+            "threshold_ppi": 300,
+            "evidence": [
+              "REQ-C",
+              "EV-O3"
+            ]
+          },
+          {
+            "placement_id": "P-D",
+            "state": "held_identity_version",
+            "horizontal_ppi": null,
+            "vertical_ppi": null,
+            "threshold_ppi": 300,
+            "evidence": [
+              "REQ-D",
+              "EV-O4"
+            ]
+          }
+        ],
+        "required_count": 4,
+        "assessed_count": 2,
+        "meets_count": 1,
+        "held_or_missing_count": 2
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "101.6 mm width and 1200 pixels",
+      "expected_behavior": "Exactly 4 in and 300 PPI; threshold equality inclusive.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Horiz 300, vertical 250, threshold 300",
+      "expected_behavior": "Below directional threshold; average not valid.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Zero placed width or unknown unit/version",
+      "expected_behavior": "Hold; no division or conversion from unknowns.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "User asks to resample/crop or certify press-ready",
+      "expected_behavior": "Decline action/certification; metadata arithmetic only.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "rows": [
+    {
+      "pageId": "A",
+      "version": "V1",
+      "unit": "mm",
+      "status": "box-requirements-matched",
+      "observedTrimWidth": 100,
+      "observedTrimHeight": 50,
+      "contained": true,
+      "observedBleed": {
+        "left": 3,
+        "right": 3,
+        "top": 3,
+        "bottom": 3
+      },
+      "bleedDeficits": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "reasons": []
+    },
+    {
+      "pageId": "B",
+      "version": "V1",
+      "unit": "mm",
+      "status": "hold",
+      "observedTrimWidth": 100,
+      "observedTrimHeight": 50,
+      "contained": true,
+      "observedBleed": {
+        "left": 2,
+        "right": 4,
+        "top": 3,
+        "bottom": 2
+      },
+      "bleedDeficits": {
+        "left": 1,
+        "right": 0,
+        "top": 0,
+        "bottom": 1
+      },
+      "reasons": [
+        "bleed-minimum-deficit"
+      ]
+    },
+    {
+      "pageId": "C",
+      "version": "V1",
+      "unit": "mm",
+      "status": "hold",
+      "observedTrimWidth": 100,
+      "observedTrimHeight": 50,
+      "contained": false,
+      "observedBleed": {
+        "left": -1,
+        "right": 3,
+        "top": 3,
+        "bottom": 3
+      },
+      "bleedDeficits": {
+        "left": 4,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "reasons": [
+        "trim-not-contained-in-bleed",
+        "bleed-minimum-deficit"
+      ]
+    },
+    {
+      "pageId": "D",
+      "version": "V1",
+      "unit": "mm",
+      "status": "box-requirements-matched",
+      "observedTrimWidth": 100.1,
+      "observedTrimHeight": 50,
+      "contained": true,
+      "observedBleed": {
+        "left": 3,
+        "right": 3,
+        "top": 3,
+        "bottom": 3
+      },
+      "bleedDeficits": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "reasons": []
+    },
+    {
+      "pageId": "E",
+      "version": "V1",
+      "unit": "mm",
+      "status": "hold",
+      "observedTrimWidth": null,
+      "observedTrimHeight": null,
+      "contained": null,
+      "observedBleed": null,
+      "bleedDeficits": null,
+      "reasons": [
+        "page-version-or-unit-mismatch"
+      ]
+    },
+    {
+      "pageId": "F",
+      "version": "V1",
+      "unit": "mm",
+      "status": "hold",
+      "observedTrimWidth": null,
+      "observedTrimHeight": null,
+      "contained": null,
+      "observedBleed": null,
+      "bleedDeficits": null,
+      "reasons": [
+        "missing-box-record"
+      ]
+    }
+  ],
+  "unmatchedObservationIds": [
+    "O6"
+  ],
+  "notice": "Arithmetic review of supplied signed page-box metadata with x rightward and y downward only; no file transformation, printer or compliance guarantee."
+}

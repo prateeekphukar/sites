@@ -1,0 +1,70 @@
+{
+  "rows": [
+    {
+      "trackId": "T1",
+      "version": "V1",
+      "status": "hold",
+      "eligibleCueCount": 4,
+      "held": [
+        {
+          "cueId": "E",
+          "reasons": [
+            "invalid-duration-or-out-of-bounds"
+          ]
+        },
+        {
+          "cueId": "F",
+          "reasons": [
+            "invalid-duration-or-out-of-bounds"
+          ]
+        },
+        {
+          "cueId": "G",
+          "reasons": [
+            "track-version-mismatch"
+          ]
+        }
+      ],
+      "overlaps": [
+        {
+          "cueA": "A",
+          "cueB": "B",
+          "overlapStartMs": 500,
+          "overlapEndMs": 1500,
+          "durationMs": 1000
+        },
+        {
+          "cueA": "A",
+          "cueB": "C",
+          "overlapStartMs": 1000,
+          "overlapEndMs": 2000,
+          "durationMs": 1000
+        },
+        {
+          "cueA": "B",
+          "cueB": "C",
+          "overlapStartMs": 1000,
+          "overlapEndMs": 1500,
+          "durationMs": 500
+        }
+      ],
+      "reasons": [
+        "cue-records-held",
+        "interval-overlaps"
+      ]
+    },
+    {
+      "trackId": "T2",
+      "version": "V1",
+      "status": "no-overlap-in-supplied-cues",
+      "eligibleCueCount": 2,
+      "held": [],
+      "overlaps": [],
+      "reasons": []
+    }
+  ],
+  "unmatchedCueIds": [
+    "J"
+  ],
+  "notice": "Timing metadata only on half-open millisecond intervals; no audio playback, dialogue content, subtitles, synchronization or accessibility compliance claim."
+}

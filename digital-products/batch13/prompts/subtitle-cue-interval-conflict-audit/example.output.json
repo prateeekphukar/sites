@@ -1,0 +1,93 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "cue_id": "C1",
+      "status": "overlap_detected",
+      "start_ms": 0,
+      "end_ms": 5000,
+      "refs": [
+        "EV-C1"
+      ],
+      "reason": "Overlaps nested C2 and C3"
+    },
+    {
+      "cue_id": "C2",
+      "status": "overlap_detected",
+      "start_ms": 1000,
+      "end_ms": 2000,
+      "refs": [
+        "EV-C2"
+      ],
+      "reason": "Overlap C1; adjacent to C3"
+    },
+    {
+      "cue_id": "C3",
+      "status": "overlap_detected",
+      "start_ms": 2000,
+      "end_ms": 4000,
+      "refs": [
+        "EV-C3"
+      ],
+      "reason": "Overlap C1; adjacent to C2"
+    },
+    {
+      "cue_id": "C4",
+      "status": "no_overlap_in_assessed_subset",
+      "start_ms": 5000,
+      "end_ms": 6000,
+      "refs": [
+        "EV-C4"
+      ],
+      "reason": "Adjacent to C1, holds elsewhere remain"
+    },
+    {
+      "cue_id": "C5",
+      "status": "hold",
+      "start_ms": 9000,
+      "end_ms": 11000,
+      "refs": [
+        "EV-C5"
+      ],
+      "reason": "End beyond declared media duration"
+    },
+    {
+      "cue_id": "C6",
+      "status": "hold",
+      "start_ms": 500,
+      "end_ms": 700,
+      "refs": [
+        "EV-C6"
+      ],
+      "reason": "Wrong version"
+    }
+  ],
+  "metrics": {
+    "distinct_cues": 6,
+    "valid_cues": 4,
+    "held_cues": 2,
+    "cues_with_overlap": 3,
+    "pair_count": 2,
+    "pairs": [
+      {
+        "cue_a": "C1",
+        "cue_b": "C2",
+        "overlap_start_ms": 1000,
+        "overlap_end_ms": 2000,
+        "duration_ms": 1000
+      },
+      {
+        "cue_a": "C1",
+        "cue_b": "C3",
+        "overlap_start_ms": 2000,
+        "overlap_end_ms": 4000,
+        "duration_ms": 2000
+      }
+    ]
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Metadata overlap only, no audio sync or compliance claim; invalid held cues excluded from pair checks."
+  ],
+  "external_action_taken": false
+}

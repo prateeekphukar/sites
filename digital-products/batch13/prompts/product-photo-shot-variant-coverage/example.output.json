@@ -1,0 +1,82 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "shot_id": "Q1",
+      "required": true,
+      "status": "covered_recorded",
+      "asset_alias": "A1",
+      "refs": [
+        "C1",
+        "EV1"
+      ],
+      "reason": "Exact version/shot evidence"
+    },
+    {
+      "shot_id": "Q2",
+      "required": true,
+      "status": "hold",
+      "asset_alias": null,
+      "refs": [
+        "C2",
+        "C6"
+      ],
+      "reason": "Asset A2 reused for distinct required shots"
+    },
+    {
+      "shot_id": "Q3",
+      "required": true,
+      "status": "missing_record",
+      "asset_alias": null,
+      "refs": [],
+      "reason": "Complete snapshot missing capture"
+    },
+    {
+      "shot_id": "Q4",
+      "required": true,
+      "status": "hold",
+      "asset_alias": null,
+      "refs": [
+        "C4",
+        "EV4"
+      ],
+      "reason": "Wrong version V1"
+    },
+    {
+      "shot_id": "Q5",
+      "required": false,
+      "status": "covered_recorded",
+      "asset_alias": "A5",
+      "refs": [
+        "C5",
+        "EV5"
+      ],
+      "reason": "Optional record excluded from mandatory denominator"
+    },
+    {
+      "shot_id": "Q6",
+      "required": true,
+      "status": "hold",
+      "asset_alias": null,
+      "refs": [
+        "C2",
+        "C6"
+      ],
+      "reason": "Asset reuse across required shots"
+    }
+  ],
+  "metrics": {
+    "required_shots": 5,
+    "required_covered": 1,
+    "required_not_captured": 0,
+    "required_missing": 1,
+    "required_held": 3,
+    "optional_shots": 1,
+    "coverage_fraction": 0.2
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Captured metadata does not establish physical image presence, visual quality or publish readiness."
+  ],
+  "external_action_taken": false
+}

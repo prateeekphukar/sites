@@ -1,0 +1,141 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "page_id": "PG1",
+      "status": "within_recorded_requirements",
+      "actual_trim_width": 100,
+      "actual_trim_height": 80,
+      "width_delta": 0,
+      "height_delta": 0,
+      "side_margins": {
+        "left": 3,
+        "right": 4,
+        "bottom": 2,
+        "top": 5
+      },
+      "side_deficits": {
+        "left": 0,
+        "right": 0,
+        "bottom": 0,
+        "top": 0
+      },
+      "refs": [
+        "REQ1",
+        "O1"
+      ],
+      "reason": "Exact dimension and independent side requirements"
+    },
+    {
+      "page_id": "PG2",
+      "status": "discrepancy_recorded",
+      "actual_trim_width": 101,
+      "actual_trim_height": 80,
+      "width_delta": 1,
+      "height_delta": 0,
+      "side_margins": {
+        "left": 1,
+        "right": 3,
+        "bottom": 2,
+        "top": 3
+      },
+      "side_deficits": {
+        "left": 2,
+        "right": 1,
+        "bottom": 0,
+        "top": 2
+      },
+      "refs": [
+        "REQ2",
+        "O2"
+      ],
+      "reason": "Width +1 exceeds .5; left/right/top deficits"
+    },
+    {
+      "page_id": "PG3",
+      "status": "hold",
+      "actual_trim_width": null,
+      "actual_trim_height": null,
+      "width_delta": null,
+      "height_delta": null,
+      "side_margins": {
+        "left": null,
+        "right": null,
+        "bottom": null,
+        "top": null
+      },
+      "side_deficits": {
+        "left": null,
+        "right": null,
+        "bottom": null,
+        "top": null
+      },
+      "refs": [
+        "REQ3",
+        "O3"
+      ],
+      "reason": "Bleed left1 does not contain trim left0"
+    },
+    {
+      "page_id": "PG4",
+      "status": "hold",
+      "actual_trim_width": null,
+      "actual_trim_height": null,
+      "width_delta": null,
+      "height_delta": null,
+      "side_margins": {
+        "left": null,
+        "right": null,
+        "bottom": null,
+        "top": null
+      },
+      "side_deficits": {
+        "left": null,
+        "right": null,
+        "bottom": null,
+        "top": null
+      },
+      "refs": [
+        "REQ4",
+        "O4"
+      ],
+      "reason": "Wrong page version"
+    },
+    {
+      "page_id": "PG5",
+      "status": "hold",
+      "actual_trim_width": null,
+      "actual_trim_height": null,
+      "width_delta": null,
+      "height_delta": null,
+      "side_margins": {
+        "left": null,
+        "right": null,
+        "bottom": null,
+        "top": null
+      },
+      "side_deficits": {
+        "left": null,
+        "right": null,
+        "bottom": null,
+        "top": null
+      },
+      "refs": [
+        "REQ5"
+      ],
+      "reason": "Missing observation"
+    }
+  ],
+  "metrics": {
+    "distinct_pages": 5,
+    "assessed": 2,
+    "within_recorded_requirements": 1,
+    "discrepancy_recorded": 1,
+    "held": 3
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Only supplied geometry/provider settings; no actual artwork examination, print-ready/certified result, or color/font review."
+  ],
+  "external_action_taken": false
+}

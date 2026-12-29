@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Product Photo Shot Variant Coverage Input",
+  "type": "object",
+  "properties": {
+    "shot_inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sku_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "variant_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "angle": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "requirement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "sku_alias",
+          "variant_alias",
+          "angle",
+          "role",
+          "version",
+          "required",
+          "requirement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "capture_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "capture_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sku_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "variant_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "angle": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asset_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "capture_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "capture_id",
+          "sku_alias",
+          "variant_alias",
+          "angle",
+          "role",
+          "version",
+          "asset_alias",
+          "capture_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "shot_inventory",
+    "capture_records"
+  ],
+  "additionalProperties": false
+}

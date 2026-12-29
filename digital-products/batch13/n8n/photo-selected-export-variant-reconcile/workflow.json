@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Selected export rendition metadata reconciliation",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0130000-0000-4000-8000-000000000021",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"approvedSources\": [\n    {\n      \"assetAlias\": \"SRC-A\",\n      \"version\": \"V2\",\n      \"status\": \"approved\",\n      \"approvedAt\": \"2027-01-20T09:00Z\",\n      \"approvalRef\": \"APR-A\"\n    }\n  ],\n  \"requiredRenditions\": [\n    {\n      \"assetAlias\": \"SRC-A\",\n      \"renditionKey\": \"R1\",\n      \"version\": \"V2\",\n      \"widthPx\": 1200,\n      \"heightPx\": 800,\n      \"format\": \"PNG\",\n      \"requirementRef\": \"REQ-R1\"\n    },\n    {\n      \"assetAlias\": \"SRC-A\",\n      \"renditionKey\": \"R2\",\n      \"version\": \"V2\",\n      \"widthPx\": 600,\n      \"heightPx\": 400,\n      \"format\": \"JPEG\",\n      \"requirementRef\": \"REQ-R2\"\n    },\n    {\n      \"assetAlias\": \"SRC-A\",\n      \"renditionKey\": \"R3\",\n      \"version\": \"V2\",\n      \"widthPx\": 300,\n      \"heightPx\": 200,\n      \"format\": \"PNG\",\n      \"requirementRef\": \"REQ-R3\"\n    },\n    {\n      \"assetAlias\": \"SRC-A\",\n      \"renditionKey\": \"R4\",\n      \"version\": \"V2\",\n      \"widthPx\": 900,\n      \"heightPx\": 600,\n      \"format\": \"PNG\",\n      \"requirementRef\": \"REQ-R4\"\n    }\n  ],\n  \"observedExports\": [\n    {\n      \"assetAlias\": \"SRC-A\",\n      \"renditionKey\": \"R1\",\n      \"version\": \"V2\",\n      \"widthPx\": 1200,\n      \"heightPx\": 800,\n      \"format\": \"PNG\",\n      \"exportId\": \"E1\",\n      \"exportAlias\": \"OUT-E1\",\n      \"evidenceRef\": \"REF-E1\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"assetAlias\": \"SRC-A\",\n      \"renditionKey\": \"R2\",\n      \"version\": \"V2\",\n      \"widthPx\": 601,\n      \"heightPx\": 400,\n      \"format\": \"JPEG\",\n      \"exportId\": \"E2\",\n      \"exportAlias\": \"OUT-E2\",\n      \"evidenceRef\": \"REF-E2\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"assetAlias\": \"SRC-A\",\n      \"renditionKey\": \"R4\",\n      \"version\": \"V1\",\n      \"widthPx\": 900,\n      \"heightPx\": 600,\n      \"format\": \"PNG\",\n      \"exportId\": \"E4\",\n      \"exportAlias\": \"OUT-E4\",\n      \"evidenceRef\": \"REF-E4\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    },\n    {\n      \"assetAlias\": \"SRC-A\",\n      \"renditionKey\": \"EXTRA\",\n      \"version\": \"V2\",\n      \"widthPx\": 400,\n      \"heightPx\": 400,\n      \"format\": \"PNG\",\n      \"exportId\": \"E9\",\n      \"exportAlias\": \"OUT-E9\",\n      \"evidenceRef\": \"REF-E9\",\n      \"observedAt\": \"2027-01-22T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0130000-0000-4000-8000-000000000022",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst approvals=list('approvedSources'),required=list('requiredRenditions'),observed=list('observedExports'),ak=r=>id(r.assetAlias)?r.assetAlias:null,pair=r=>id(r.assetAlias)&&id(r.renditionKey)?key(r.assetAlias,r.renditionKey):null;\nconst am=group(approvals,ak),rm=group(required,pair),om=group(observed,pair),oi=group(observed,r=>id(r.exportId)?r.exportId:null),rf=group(observed,r=>id(r.evidenceRef)?r.evidenceRef:null),ea=group(observed,r=>id(r.exportAlias)?r.exportAlias:null),formats=['JPEG','PNG','WEBP','TIFF'];\nconst dims=r=>integer(r.widthPx,1,1000000)&&integer(r.heightPx,1,1000000)&&formats.includes(r.format);\nconst unknown=unlinked([['approvedSources',approvals,ak],['requiredRenditions',required,pair],['observedExports',observed,pair]]),results=[];\nfor(const k of new Set([...rm.keys(),...om.keys()])){\n const [assetAlias,renditionKey]=JSON.parse(k),as=am.get(assetAlias)||[],rs=rm.get(k)||[],os=om.get(k)||[],a=as.length===1?as[0].r:null,r=rs.length===1?rs[0].r:null,o=os.length===1?os[0].r:null,reasons=[];\n if(!a||!id(a.version)||!id(a.approvalRef)||a.status!=='approved'||stamp(a.approvedAt)===null||stamp(a.approvedAt)>cutoff)reasons.push('missing_duplicate_or_invalid_approval');\n if(!r||!dims(r)||!id(r.requirementRef)||!a||r.version!==a.version)reasons.push('invalid_duplicate_or_unexpected_rendition');\n if(os.length>1)reasons.push('duplicate_export_record');\n if(o&&(!a||o.version!==a.version||!dims(o)||!id(o.exportAlias)||dup(ea,o.exportAlias)||!id(o.exportId)||dup(oi,o.exportId)||!id(o.evidenceRef)||dup(rf,o.evidenceRef)||stamp(o.observedAt)===null||stamp(o.observedAt)>cutoff||stamp(o.observedAt)<stamp(a.approvedAt)))reasons.push('invalid_reused_stale_or_wrong_version_export');\n const route=reasons.length?'held':!o?'missing_export':o.format===r.format&&o.widthPx===r.widthPx&&o.heightPx===r.heightPx?'recorded_exact_metadata':'rendition_metadata_mismatch';\n results.push({assetAlias,renditionKey,required:rs.length>0,route,reasons});\n}\nconst n=results.filter(r=>r.required).length,m=results.filter(r=>r.route==='recorded_exact_metadata').length,assetsWithoutRendition=[...am.keys()].filter(a=>!required.some(r=>obj(r)&&r.assetAlias===a&&pair(r)!==null));\nreturn out({cutoff:utc(cutoff),results,unknown,requiredDistinct:n,metadataMatched:m,coveragePercent:unknown.some(r=>r.source==='requiredRenditions')?null:pct(m,n),assetsWithoutRendition,reviewRequired:unknown.length>0||assetsWithoutRendition.length>0||results.some(r=>r.route!=='recorded_exact_metadata'),filesInspected:false,filesModified:0});\n"
+      },
+      "id": "b0130000-0000-4000-8000-000000000023",
+      "name": "Review Selected export rendition metadata reconciliation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Selected export rendition metadata reconciliation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0131000-0000-4000-8000-000000000002",
+  "tags": []
+}

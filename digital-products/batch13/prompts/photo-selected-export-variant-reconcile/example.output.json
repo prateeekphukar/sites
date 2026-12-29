@@ -1,0 +1,61 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "requirement_id": "Q1",
+      "rendition_key": "hero",
+      "status": "matched_recorded",
+      "refs": [
+        "AP1",
+        "E1",
+        "EV-E1"
+      ],
+      "reason": "Exact approved source/version/format/pixel dimensions"
+    },
+    {
+      "requirement_id": "Q2",
+      "rendition_key": "thumb",
+      "status": "hold",
+      "refs": [
+        "AP1",
+        "E2"
+      ],
+      "reason": "Stale source V1"
+    },
+    {
+      "requirement_id": "Q3",
+      "rendition_key": "square",
+      "status": "missing_record",
+      "refs": [
+        "AP1"
+      ],
+      "reason": "No matching export record"
+    },
+    {
+      "requirement_id": "Q4",
+      "rendition_key": "detail",
+      "status": "hold",
+      "refs": [
+        "AP1",
+        "E4a",
+        "E4b"
+      ],
+      "reason": "Conflicting duplicate records, one transposed; do not auto-select"
+    }
+  ],
+  "metrics": {
+    "expected_variants": 4,
+    "matched": 1,
+    "missing": 1,
+    "held": 2,
+    "unexpected_export_records": 1,
+    "matched_fraction": 0.25
+  },
+  "unmatched_evidence_refs": [
+    "E5"
+  ],
+  "limitations": [
+    "Actual image properties, delivery and approval authenticity not independently verified."
+  ],
+  "external_action_taken": false
+}

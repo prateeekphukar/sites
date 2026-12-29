@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Unequal side deficits",
+    "input_change": "PG2 1,3,2,3mm vs3,4,2,5",
+    "expected": "Deficits2,1,0,2; width also discrepancy",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong side",
+    "input_change": "PG3 bleed.left1 > trim.left0",
+    "expected": "Hold uncontained, not clamped",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong version",
+    "input_change": "PG4 V1",
+    "expected": "Hold all metrics",
+    "model_executed": false
+  },
+  {
+    "scenario": "Tolerance exactly",
+    "input_change": "Width 100.5 vs100 tolerance .5",
+    "expected": "Within dimensional tolerance if other facts valid",
+    "model_executed": false
+  }
+]

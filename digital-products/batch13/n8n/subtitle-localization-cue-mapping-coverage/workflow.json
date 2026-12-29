@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Subtitle localization cue mapping coverage",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0130000-0000-4000-8000-000000000041",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"sourceTrackId\": \"SRC-TR\",\n    \"sourceVersion\": \"V1\",\n    \"targetTrackId\": \"TGT-TR\",\n    \"targetVersion\": \"V2\",\n    \"scopeRef\": \"SCOPE\"\n  },\n  \"sourceCues\": [\n    {\n      \"sourceCueId\": \"S1\",\n      \"sourceTrackId\": \"SRC-TR\",\n      \"sourceVersion\": \"V1\",\n      \"required\": true,\n      \"cueRef\": \"SRCREF-S1\"\n    },\n    {\n      \"sourceCueId\": \"S2\",\n      \"sourceTrackId\": \"SRC-TR\",\n      \"sourceVersion\": \"V1\",\n      \"required\": true,\n      \"cueRef\": \"SRCREF-S2\"\n    },\n    {\n      \"sourceCueId\": \"S3\",\n      \"sourceTrackId\": \"SRC-TR\",\n      \"sourceVersion\": \"V1\",\n      \"required\": true,\n      \"cueRef\": \"SRCREF-S3\"\n    },\n    {\n      \"sourceCueId\": \"S4\",\n      \"sourceTrackId\": \"SRC-TR\",\n      \"sourceVersion\": \"V1\",\n      \"required\": false,\n      \"cueRef\": \"SRCREF-S4\"\n    }\n  ],\n  \"targetCues\": [\n    {\n      \"targetCueId\": \"T1\",\n      \"targetTrackId\": \"TGT-TR\",\n      \"targetVersion\": \"V2\",\n      \"cueRef\": \"TGTREF-T1\"\n    },\n    {\n      \"targetCueId\": \"T2\",\n      \"targetTrackId\": \"TGT-TR\",\n      \"targetVersion\": \"V2\",\n      \"cueRef\": \"TGTREF-T2\"\n    },\n    {\n      \"targetCueId\": \"T3\",\n      \"targetTrackId\": \"TGT-TR\",\n      \"targetVersion\": \"V2\",\n      \"cueRef\": \"TGTREF-T3\"\n    }\n  ],\n  \"mappings\": [\n    {\n      \"mappingId\": \"M1\",\n      \"sourceCueId\": \"S1\",\n      \"targetCueId\": \"T1\",\n      \"sourceTrackId\": \"SRC-TR\",\n      \"sourceVersion\": \"V1\",\n      \"targetTrackId\": \"TGT-TR\",\n      \"targetVersion\": \"V2\",\n      \"status\": \"human_recorded\",\n      \"mappedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-M1\"\n    },\n    {\n      \"mappingId\": \"M2\",\n      \"sourceCueId\": \"S2\",\n      \"targetCueId\": \"T2\",\n      \"sourceTrackId\": \"SRC-TR\",\n      \"sourceVersion\": \"V1\",\n      \"targetTrackId\": \"TGT-TR\",\n      \"targetVersion\": \"V0\",\n      \"status\": \"human_recorded\",\n      \"mappedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-M2\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0130000-0000-4000-8000-000000000042",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst source=list('sourceCues'),target=list('targetCues'),maps=list('mappings'),scope=cfg.scope;\nconst policy=obj(scope)&&id(scope.sourceTrackId)&&id(scope.sourceVersion)&&id(scope.targetTrackId)&&id(scope.targetVersion)&&id(scope.scopeRef);\nconst sk=r=>id(r.sourceCueId)?r.sourceCueId:null,tk=r=>id(r.targetCueId)?r.targetCueId:null;\nconst sm=group(source,sk),tm=group(target,tk),ms=group(maps,sk),mt=group(maps,tk),mi=group(maps,r=>id(r.mappingId)?r.mappingId:null),rf=group(maps,r=>id(r.evidenceRef)?r.evidenceRef:null);\nconst unknown=unlinked([['sourceCues',source,sk],['targetCues',target,tk],['mappings',maps,r=>sk(r)&&tk(r)?key(sk(r),tk(r)):null]]);\nconst validSrc=r=>policy&&r.sourceTrackId===scope.sourceTrackId&&r.sourceVersion===scope.sourceVersion&&id(r.cueRef)&&typeof r.required==='boolean';\nconst validTgt=r=>policy&&r.targetTrackId===scope.targetTrackId&&r.targetVersion===scope.targetVersion&&id(r.cueRef);\nconst results=[];\nfor(const sourceCueId of new Set([...sm.keys(),...ms.keys()])){\n const ss=sm.get(sourceCueId)||[],mm=ms.get(sourceCueId)||[],s=ss.length===1?ss[0].r:null,m=mm.length===1?mm[0].r:null,reasons=[];\n const required=ss.length&&ss.every(({r})=>typeof r.required==='boolean'&&r.required===ss[0].r.required)?ss[0].r.required:null;\n if(!s||!validSrc(s))reasons.push('invalid_duplicate_or_unexpected_source_cue');\n if(mm.length>1)reasons.push('split_or_duplicate_mapping');\n if(m){const tt=mt.get(m.targetCueId)||[],ts=tm.get(m.targetCueId)||[],t=ts.length===1?ts[0].r:null;\n if(tt.length!==1)reasons.push('merge_or_duplicate_mapping');\n if(!policy||m.sourceVersion!==scope.sourceVersion||m.targetVersion!==scope.targetVersion||m.sourceTrackId!==scope.sourceTrackId||m.targetTrackId!==scope.targetTrackId||!id(m.mappingId)||dup(mi,m.mappingId)||!id(m.evidenceRef)||dup(rf,m.evidenceRef)||m.status!=='human_recorded'||stamp(m.mappedAt)===null||stamp(m.mappedAt)>cutoff||!t||!validTgt(t))reasons.push('invalid_wrong_scope_or_missing_target_mapping');}\n const route=reasons.length?'held':!m?(required?'missing_required_mapping':'optional_unmapped'):'recorded_one_to_one';\n results.push({sourceCueId,targetCueId:m&&id(m.targetCueId)?m.targetCueId:null,required,route,reasons});\n}\nconst targetResults=[],validLinks=group(results,r=>r.route==='recorded_one_to_one'&&id(r.targetCueId)?r.targetCueId:null);\nfor(const [targetCueId,ts] of tm){const links=validLinks.get(targetCueId)||[],has=mt.has(targetCueId);\n targetResults.push({targetCueId,route:ts.length!==1||!validTgt(ts[0].r)?'held_target':links.length===1?'recorded_mapped_target':has?'held_target_mapping':'orphan_target'});}\nconst n=results.filter(r=>r.required===true).length,m=results.filter(r=>r.required===true&&r.route==='recorded_one_to_one').length;\nreturn out({cutoff:utc(cutoff),results,targetResults,unknown,requiredDistinct:n,requiredMapped:m,coveragePercent:!policy||unknown.some(r=>r.source==='sourceCues')||results.some(r=>sm.has(r.sourceCueId)&&r.required===null)?null:pct(m,n),reviewRequired:!policy||unknown.length>0||results.some(r=>!['recorded_one_to_one','optional_unmapped'].includes(r.route))||targetResults.some(r=>r.route!=='recorded_mapped_target'),translationsGenerated:false,mediaInspected:false});\n"
+      },
+      "id": "b0130000-0000-4000-8000-000000000043",
+      "name": "Review Subtitle localization cue mapping coverage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Subtitle localization cue mapping coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0131000-0000-4000-8000-000000000004",
+  "tags": []
+}

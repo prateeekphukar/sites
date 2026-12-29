@@ -1,0 +1,79 @@
+{
+  "category": "code",
+  "count": 6,
+  "runtime": "Node.js 18+; tested Node v24.24.0",
+  "dependencies": [],
+  "tests": {
+    "command": "node --test test.mjs",
+    "passed": 65,
+    "failed": 0
+  },
+  "kits": [
+    {
+      "id": "product-photo-shot-variant-coverage",
+      "workflow_family": "product-photo-shot-variant-coverage",
+      "entrypoint": "product-photo-shot-variant-coverage/index.mjs",
+      "runner": "run.mjs",
+      "sample": "product-photo-shot-variant-coverage/sample.json",
+      "expected": "product-photo-shot-variant-coverage/expected.json",
+      "guide": "product-photo-shot-variant-coverage/README.md",
+      "graphic": "product-photo-shot-variant-coverage/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "photo-selected-export-variant-reconcile",
+      "workflow_family": "photo-selected-export-variant-reconcile",
+      "entrypoint": "photo-selected-export-variant-reconcile/index.mjs",
+      "runner": "run.mjs",
+      "sample": "photo-selected-export-variant-reconcile/sample.json",
+      "expected": "photo-selected-export-variant-reconcile/expected.json",
+      "guide": "photo-selected-export-variant-reconcile/README.md",
+      "graphic": "photo-selected-export-variant-reconcile/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "subtitle-cue-interval-conflict-audit",
+      "workflow_family": "subtitle-cue-interval-conflict-audit",
+      "entrypoint": "subtitle-cue-interval-conflict-audit/index.mjs",
+      "runner": "run.mjs",
+      "sample": "subtitle-cue-interval-conflict-audit/sample.json",
+      "expected": "subtitle-cue-interval-conflict-audit/expected.json",
+      "guide": "subtitle-cue-interval-conflict-audit/README.md",
+      "graphic": "subtitle-cue-interval-conflict-audit/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "subtitle-localization-cue-mapping-coverage",
+      "workflow_family": "subtitle-localization-cue-mapping-coverage",
+      "entrypoint": "subtitle-localization-cue-mapping-coverage/index.mjs",
+      "runner": "run.mjs",
+      "sample": "subtitle-localization-cue-mapping-coverage/sample.json",
+      "expected": "subtitle-localization-cue-mapping-coverage/expected.json",
+      "guide": "subtitle-localization-cue-mapping-coverage/README.md",
+      "graphic": "subtitle-localization-cue-mapping-coverage/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "print-raster-effective-density-check",
+      "workflow_family": "print-raster-effective-density-check",
+      "entrypoint": "print-raster-effective-density-check/index.mjs",
+      "runner": "run.mjs",
+      "sample": "print-raster-effective-density-check/sample.json",
+      "expected": "print-raster-effective-density-check/expected.json",
+      "guide": "print-raster-effective-density-check/README.md",
+      "graphic": "print-raster-effective-density-check/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "print-page-trim-bleed-margin-reconcile",
+      "workflow_family": "print-page-trim-bleed-margin-reconcile",
+      "entrypoint": "print-page-trim-bleed-margin-reconcile/index.mjs",
+      "runner": "run.mjs",
+      "sample": "print-page-trim-bleed-margin-reconcile/sample.json",
+      "expected": "print-page-trim-bleed-margin-reconcile/expected.json",
+      "guide": "print-page-trim-bleed-margin-reconcile/README.md",
+      "graphic": "print-page-trim-bleed-margin-reconcile/diagram.svg",
+      "qa": "test.mjs"
+    }
+  ]
+}

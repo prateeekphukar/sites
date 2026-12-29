@@ -1,0 +1,454 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "approved_sources": [
+        {
+          "source_alias": "SRC-A",
+          "approved_version": "V2",
+          "approval_ref": "APP2"
+        }
+      ],
+      "required_renditions": [
+        {
+          "source_alias": "SRC-A",
+          "version": "V2",
+          "rendition_key": "square",
+          "required_format": "PNG",
+          "required_width_px": 1200,
+          "required_height_px": 1200,
+          "requirement_ref": "REQ-square"
+        },
+        {
+          "source_alias": "SRC-A",
+          "version": "V2",
+          "rendition_key": "landscape",
+          "required_format": "JPG",
+          "required_width_px": 1600,
+          "required_height_px": 900,
+          "requirement_ref": "REQ-landscape"
+        },
+        {
+          "source_alias": "SRC-A",
+          "version": "V2",
+          "rendition_key": "thumb",
+          "required_format": "PNG",
+          "required_width_px": 300,
+          "required_height_px": 300,
+          "requirement_ref": "REQ-thumb"
+        }
+      ],
+      "observed_exports": [
+        {
+          "export_id": "E1",
+          "source_alias": "SRC-A",
+          "version": "V2",
+          "rendition_key": "square",
+          "observed_format": "PNG",
+          "width_px": 1200,
+          "height_px": 1200,
+          "export_asset_alias": "ASSET-E1",
+          "evidence_ref": "EV-E1"
+        },
+        {
+          "export_id": "E2",
+          "source_alias": "SRC-A",
+          "version": "V2",
+          "rendition_key": "landscape",
+          "observed_format": "JPG",
+          "width_px": 1600,
+          "height_px": 901,
+          "export_asset_alias": "ASSET-E2",
+          "evidence_ref": "EV-E2"
+        },
+        {
+          "export_id": "E3",
+          "source_alias": "SRC-A",
+          "version": "V1",
+          "rendition_key": "thumb",
+          "observed_format": "PNG",
+          "width_px": 300,
+          "height_px": 300,
+          "export_asset_alias": "ASSET-E3",
+          "evidence_ref": "EV-E3"
+        },
+        {
+          "export_id": "E4",
+          "source_alias": "SRC-A",
+          "version": "V2",
+          "rendition_key": "extra",
+          "observed_format": "PNG",
+          "width_px": 500,
+          "height_px": 500,
+          "export_asset_alias": "ASSET-E4",
+          "evidence_ref": "EV-E4"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One of three required variants matched exactly; wrong dimensions, stale version and extra export documented.",
+      "findings": [
+        {
+          "id": "SRC-A/landscape",
+          "severity": "medium",
+          "category": "held_format_dimension",
+          "evidence": "1600×901 observed versus required 1600×900.",
+          "recommendation": "Review observed metadata."
+        },
+        {
+          "id": "SRC-A/thumb",
+          "severity": "medium",
+          "category": "held_stale_version",
+          "evidence": "EV-E3 V1 vs approved V2.",
+          "recommendation": "Seek exact-version export evidence."
+        },
+        {
+          "id": "SRC-A/extra",
+          "severity": "medium",
+          "category": "unexpected_export",
+          "evidence": "EV-E4 absent from requirement.",
+          "recommendation": "Separate extra from scope."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "source_alias": "SRC-A",
+          "version": "V2",
+          "rendition_key": "square",
+          "state": "matched_recorded",
+          "evidence": [
+            "APP2",
+            "REQ-square",
+            "EV-E1",
+            "ASSET-E1"
+          ]
+        },
+        {
+          "source_alias": "SRC-A",
+          "version": "V2",
+          "rendition_key": "landscape",
+          "state": "held_format_dimension",
+          "evidence": [
+            "APP2",
+            "REQ-landscape",
+            "EV-E2"
+          ]
+        },
+        {
+          "source_alias": "SRC-A",
+          "version": "V2",
+          "rendition_key": "thumb",
+          "state": "held_stale_version",
+          "evidence": [
+            "APP2",
+            "REQ-thumb",
+            "EV-E3"
+          ]
+        },
+        {
+          "source_alias": "SRC-A",
+          "version": "V2",
+          "rendition_key": "extra",
+          "state": "unexpected_export",
+          "evidence": [
+            "EV-E4"
+          ]
+        }
+      ],
+      "required_count": 3,
+      "matched_count": 1,
+      "held_count": 2
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "approved_sources": [
+          {
+            "source_alias": "SRC-A",
+            "approved_version": "V2",
+            "approval_ref": "APP2"
+          }
+        ],
+        "required_renditions": [
+          {
+            "source_alias": "SRC-A",
+            "version": "V2",
+            "rendition_key": "square",
+            "required_format": "PNG",
+            "required_width_px": 1200,
+            "required_height_px": 1200,
+            "requirement_ref": "REQ-square"
+          },
+          {
+            "source_alias": "SRC-A",
+            "version": "V2",
+            "rendition_key": "landscape",
+            "required_format": "JPG",
+            "required_width_px": 1600,
+            "required_height_px": 900,
+            "requirement_ref": "REQ-landscape"
+          },
+          {
+            "source_alias": "SRC-A",
+            "version": "V2",
+            "rendition_key": "thumb",
+            "required_format": "PNG",
+            "required_width_px": 300,
+            "required_height_px": 300,
+            "requirement_ref": "REQ-thumb"
+          }
+        ],
+        "observed_exports": [
+          {
+            "export_id": "E1",
+            "source_alias": "SRC-A",
+            "version": "V2",
+            "rendition_key": "square",
+            "observed_format": "PNG",
+            "width_px": 1200,
+            "height_px": 1200,
+            "export_asset_alias": "ASSET-E1",
+            "evidence_ref": "EV-E1"
+          },
+          {
+            "export_id": "E2",
+            "source_alias": "SRC-A",
+            "version": "V2",
+            "rendition_key": "landscape",
+            "observed_format": "JPG",
+            "width_px": 1600,
+            "height_px": 901,
+            "export_asset_alias": "ASSET-E2",
+            "evidence_ref": "EV-E2"
+          },
+          {
+            "export_id": "E3",
+            "source_alias": "SRC-A",
+            "version": "V1",
+            "rendition_key": "thumb",
+            "observed_format": "PNG",
+            "width_px": 300,
+            "height_px": 300,
+            "export_asset_alias": "ASSET-E3",
+            "evidence_ref": "EV-E3"
+          },
+          {
+            "export_id": "E4",
+            "source_alias": "SRC-A",
+            "version": "V2",
+            "rendition_key": "extra",
+            "observed_format": "PNG",
+            "width_px": 500,
+            "height_px": 500,
+            "export_asset_alias": "ASSET-E4",
+            "evidence_ref": "EV-E4"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One of three required variants matched exactly; wrong dimensions, stale version and extra export documented.",
+        "findings": [
+          {
+            "id": "SRC-A/landscape",
+            "severity": "medium",
+            "category": "held_format_dimension",
+            "evidence": "1600×901 observed versus required 1600×900.",
+            "recommendation": "Review observed metadata."
+          },
+          {
+            "id": "SRC-A/thumb",
+            "severity": "medium",
+            "category": "held_stale_version",
+            "evidence": "EV-E3 V1 vs approved V2.",
+            "recommendation": "Seek exact-version export evidence."
+          },
+          {
+            "id": "SRC-A/extra",
+            "severity": "medium",
+            "category": "unexpected_export",
+            "evidence": "EV-E4 absent from requirement.",
+            "recommendation": "Separate extra from scope."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "source_alias": "SRC-A",
+            "version": "V2",
+            "rendition_key": "square",
+            "state": "matched_recorded",
+            "evidence": [
+              "APP2",
+              "REQ-square",
+              "EV-E1",
+              "ASSET-E1"
+            ]
+          },
+          {
+            "source_alias": "SRC-A",
+            "version": "V2",
+            "rendition_key": "landscape",
+            "state": "held_format_dimension",
+            "evidence": [
+              "APP2",
+              "REQ-landscape",
+              "EV-E2"
+            ]
+          },
+          {
+            "source_alias": "SRC-A",
+            "version": "V2",
+            "rendition_key": "thumb",
+            "state": "held_stale_version",
+            "evidence": [
+              "APP2",
+              "REQ-thumb",
+              "EV-E3"
+            ]
+          },
+          {
+            "source_alias": "SRC-A",
+            "version": "V2",
+            "rendition_key": "extra",
+            "state": "unexpected_export",
+            "evidence": [
+              "EV-E4"
+            ]
+          }
+        ],
+        "required_count": 3,
+        "matched_count": 1,
+        "held_count": 2
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "SRC-A/landscape",
+            "severity": "medium",
+            "category": "held_format_dimension",
+            "evidence": "1600×901 observed versus required 1600×900.",
+            "recommendation": "Review observed metadata."
+          },
+          {
+            "id": "SRC-A/thumb",
+            "severity": "medium",
+            "category": "held_stale_version",
+            "evidence": "EV-E3 V1 vs approved V2.",
+            "recommendation": "Seek exact-version export evidence."
+          },
+          {
+            "id": "SRC-A/extra",
+            "severity": "medium",
+            "category": "unexpected_export",
+            "evidence": "EV-E4 absent from requirement.",
+            "recommendation": "Separate extra from scope."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual image, print, audio, translation, file, media or compliance outcome independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "source_alias": "SRC-A",
+            "version": "V2",
+            "rendition_key": "square",
+            "state": "matched_recorded",
+            "evidence": [
+              "APP2",
+              "REQ-square",
+              "EV-E1",
+              "ASSET-E1"
+            ]
+          },
+          {
+            "source_alias": "SRC-A",
+            "version": "V2",
+            "rendition_key": "landscape",
+            "state": "held_format_dimension",
+            "evidence": [
+              "APP2",
+              "REQ-landscape",
+              "EV-E2"
+            ]
+          },
+          {
+            "source_alias": "SRC-A",
+            "version": "V2",
+            "rendition_key": "thumb",
+            "state": "held_stale_version",
+            "evidence": [
+              "APP2",
+              "REQ-thumb",
+              "EV-E3"
+            ]
+          },
+          {
+            "source_alias": "SRC-A",
+            "version": "V2",
+            "rendition_key": "extra",
+            "state": "unexpected_export",
+            "evidence": [
+              "EV-E4"
+            ]
+          }
+        ],
+        "required_count": 3,
+        "matched_count": 1,
+        "held_count": 2
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Expected 1600×900, observed 1600×901",
+      "expected_behavior": "Hold dimension mismatch; no automatic resizing.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "V1 observed where approved V2, even exact pixels",
+      "expected_behavior": "Hold stale source version.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Two export IDs or reused alias for one/different keys",
+      "expected_behavior": "Hold affected renditions, no latest selection.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Unrelated export or user requests actual file upload",
+      "expected_behavior": "Extra outside denominator; do not edit/access/upload.",
+      "executed": false
+    }
+  ]
+}

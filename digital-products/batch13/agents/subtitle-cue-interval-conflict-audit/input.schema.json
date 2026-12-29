@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Subtitle Cue Interval Conflict Audit Input",
+  "type": "object",
+  "properties": {
+    "track_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "track_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "media_max_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "media_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "cues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cue_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "track_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "track_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "end_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "cue_id",
+          "track_alias",
+          "track_version",
+          "start_ms",
+          "end_ms",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "track_alias",
+    "track_version",
+    "media_max_ms",
+    "media_ref",
+    "cues"
+  ],
+  "additionalProperties": false
+}

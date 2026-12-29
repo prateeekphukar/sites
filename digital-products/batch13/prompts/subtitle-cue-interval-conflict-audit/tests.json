@@ -1,0 +1,26 @@
+[
+  {
+    "scenario": "Adjacent endpoints",
+    "input_change": "C2 ends 2000, C3 starts 2000",
+    "expected": "No overlap pair",
+    "model_executed": false
+  },
+  {
+    "scenario": "Nested cue",
+    "input_change": "C1 contains C2 and C3",
+    "expected": "Both nested overlaps reported",
+    "model_executed": false
+  },
+  {
+    "scenario": "Out of bounds",
+    "input_change": "C5 ends11000 media max10000",
+    "expected": "Hold C5",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero-length cue",
+    "input_change": "Start=end",
+    "expected": "Hold cue",
+    "model_executed": false
+  }
+]
