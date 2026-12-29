@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "hold",
+              "mismatch"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observed_state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "observed_poster": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "status",
+          "refs",
+          "reason",
+          "observed_state",
+          "observed_poster"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "logical_required_keys": {
+          "type": "integer"
+        },
+        "verified": {
+          "type": "integer"
+        },
+        "held_or_mismatch": {
+          "type": "integer"
+        },
+        "unclassified": {
+          "type": "integer"
+        },
+        "confirmed_exact_keys": {
+          "type": "integer"
+        },
+        "conflicting_keys": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "logical_required_keys",
+        "verified",
+        "held_or_mismatch",
+        "unclassified",
+        "confirmed_exact_keys",
+        "conflicting_keys"
+      ],
+      "additionalProperties": false
+    },
+    "unmatched_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "results",
+    "metrics",
+    "unmatched_evidence_refs",
+    "limitations",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

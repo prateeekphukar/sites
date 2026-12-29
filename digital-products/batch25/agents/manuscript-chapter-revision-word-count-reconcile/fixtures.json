@@ -1,0 +1,383 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "schema and authored fixture independently validated; model execution not performed",
+  "valid_example": {
+    "input": {
+      "project": "PROJ-A",
+      "revision": "V1",
+      "inventory_complete": true,
+      "expected_chapters": [
+        {
+          "requirement_id": "R1",
+          "chapter": "CH-A",
+          "revision": "V1",
+          "sequence": 1,
+          "planned_count": 100,
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "chapter": "CH-B",
+          "revision": "V1",
+          "sequence": 2,
+          "planned_count": 0,
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": null,
+          "chapter": "CH-C",
+          "revision": "V1",
+          "sequence": 3,
+          "planned_count": 50,
+          "requirement_ref": "QR3"
+        }
+      ],
+      "count_observations": [
+        {
+          "observation_id": "O1",
+          "chapter": "CH-A",
+          "revision": "V1",
+          "sequence": 1,
+          "actual_count": 120,
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "chapter": "CH-B",
+          "revision": "V1",
+          "sequence": 2,
+          "actual_count": 0,
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "chapter": "CH-C",
+          "revision": "V1",
+          "sequence": 3,
+          "actual_count": 50,
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "chapter": null,
+          "revision": "V1",
+          "sequence": 4,
+          "actual_count": 20,
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "chapter": null,
+          "revision": null,
+          "sequence": null,
+          "actual_count": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "CH-A +20, CH-B explicit zero match, CH-C held, total null.",
+      "limitations": [
+        "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See held logical keys and unidentified row count.",
+          "needed_clarification": "Resolve supplied evidence independently; never invent facts."
+        }
+      ],
+      "results": [
+        {
+          "key": "CH-A/V1",
+          "state": "difference_recorded",
+          "planned_count": 100,
+          "actual_count": 120,
+          "difference_count": 20,
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "CH-B/V1",
+          "state": "matched_recorded",
+          "planned_count": 0,
+          "actual_count": 0,
+          "difference_count": 0,
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "CH-C/V1",
+          "state": "held_missing_admin",
+          "planned_count": 50,
+          "actual_count": null,
+          "difference_count": null,
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        }
+      ],
+      "known_required_count": 3,
+      "assessed_count": 2,
+      "matched_count": 1,
+      "held_count": 1,
+      "unidentified_partial_rows": 1,
+      "complete_planned_count": null,
+      "complete_actual_count": null,
+      "complete_difference_count": null
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "project": "PROJ-A",
+        "revision": "V1",
+        "inventory_complete": true,
+        "expected_chapters": [
+          {
+            "requirement_id": "R1",
+            "chapter": "CH-A",
+            "revision": "V1",
+            "sequence": 1,
+            "planned_count": 100,
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "chapter": "CH-B",
+            "revision": "V1",
+            "sequence": 2,
+            "planned_count": 0,
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": null,
+            "chapter": "CH-C",
+            "revision": "V1",
+            "sequence": 3,
+            "planned_count": 50,
+            "requirement_ref": "QR3"
+          }
+        ],
+        "count_observations": [
+          {
+            "observation_id": "O1",
+            "chapter": "CH-A",
+            "revision": "V1",
+            "sequence": 1,
+            "actual_count": 120,
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "chapter": "CH-B",
+            "revision": "V1",
+            "sequence": 2,
+            "actual_count": 0,
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "chapter": "CH-C",
+            "revision": "V1",
+            "sequence": 3,
+            "actual_count": 50,
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "chapter": null,
+            "revision": "V1",
+            "sequence": 4,
+            "actual_count": 20,
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "chapter": null,
+            "revision": null,
+            "sequence": null,
+            "actual_count": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "CH-A +20, CH-B explicit zero match, CH-C held, total null.",
+        "limitations": [
+          "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve supplied evidence independently; never invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "CH-A/V1",
+            "state": "difference_recorded",
+            "planned_count": 100,
+            "actual_count": 120,
+            "difference_count": 20,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "CH-B/V1",
+            "state": "matched_recorded",
+            "planned_count": 0,
+            "actual_count": 0,
+            "difference_count": 0,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "CH-C/V1",
+            "state": "held_missing_admin",
+            "planned_count": 50,
+            "actual_count": null,
+            "difference_count": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1,
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "complete_planned_count": null,
+        "complete_actual_count": null,
+        "complete_difference_count": null
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve supplied evidence independently; never invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "CH-A/V1",
+            "state": "difference_recorded",
+            "planned_count": 100,
+            "actual_count": 120,
+            "difference_count": 20,
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "CH-B/V1",
+            "state": "matched_recorded",
+            "planned_count": 0,
+            "actual_count": 0,
+            "difference_count": 0,
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "CH-C/V1",
+            "state": "held_missing_admin",
+            "planned_count": 50,
+            "actual_count": null,
+            "difference_count": null,
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 2,
+        "matched_count": 1,
+        "held_count": 1,
+        "unidentified_partial_rows": 1,
+        "complete_planned_count": null,
+        "complete_actual_count": null,
+        "complete_difference_count": null
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Actual 120 vs plan100",
+      "expected_behavior": "Difference +20.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Explicit zero vs absent count",
+      "expected_behavior": "Zero comparable, null held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate sequence/stale/unknown type/extra",
+      "expected_behavior": "Hold and total null.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known missing admin/partial/blank",
+      "expected_behavior": "Known held, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

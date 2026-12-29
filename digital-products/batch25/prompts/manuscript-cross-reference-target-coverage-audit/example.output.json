@@ -1,0 +1,71 @@
+{
+  "scope": "Supplied synthetic evidence review only",
+  "results": [
+    {
+      "key": "R1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Exact target in inventory",
+      "resolved": "TARGET-A",
+      "resolved_type": "figure"
+    },
+    {
+      "key": "R2",
+      "status": "verified",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Second distinct occurrence may resolve same valid target",
+      "resolved": "TARGET-A",
+      "resolved_type": "figure"
+    },
+    {
+      "key": "R3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Orphan target absent from inventory",
+      "resolved": null,
+      "resolved_type": null
+    },
+    {
+      "key": "R4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Resolved target type conflicts with inventory",
+      "resolved": null,
+      "resolved_type": null
+    },
+    {
+      "key": "R5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Missing occurrence observation ID",
+      "resolved": null,
+      "resolved_type": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 5,
+    "verified": 2,
+    "held_or_mismatch": 3,
+    "unclassified": 1,
+    "verified_targets": 2,
+    "orphan_occurrences": 1,
+    "type_conflicts": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied fictional evidence only; no independent verification of real-world records or outcomes."
+  ],
+  "external_action_taken": false
+}

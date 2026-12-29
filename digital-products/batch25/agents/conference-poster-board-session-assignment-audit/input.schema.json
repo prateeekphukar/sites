@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Conference Poster Board Session Assignment Audit Input",
+  "type": "object",
+  "properties": {
+    "event": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_boards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "session": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "board": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "poster": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "requirement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "requirement_id",
+          "session",
+          "board",
+          "poster",
+          "revision",
+          "requirement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "assignment_observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "observation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "session": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "board": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "poster": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "observation_id",
+          "session",
+          "board",
+          "poster",
+          "revision",
+          "state",
+          "evidence_ref",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "event",
+    "revision",
+    "expected_boards",
+    "assignment_observations"
+  ],
+  "additionalProperties": false
+}

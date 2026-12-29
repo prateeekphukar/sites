@@ -1,0 +1,46 @@
+{
+  "project": "PR1",
+  "revision": "V1",
+  "required": 3,
+  "matched": 2,
+  "coveragePct": 66.67,
+  "targetRows": [
+    {
+      "target": "TARGET-A",
+      "status": "verified",
+      "reason": null
+    },
+    {
+      "target": "TARGET-B",
+      "status": "verified",
+      "reason": null
+    }
+  ],
+  "rows": [
+    {
+      "occurrence": "REF1",
+      "expectedTarget": "TARGET-A",
+      "resolvedTarget": "TARGET-A",
+      "status": "matched",
+      "reason": null
+    },
+    {
+      "occurrence": "REF2",
+      "expectedTarget": "TARGET-A",
+      "resolvedTarget": "TARGET-A",
+      "status": "matched",
+      "reason": null
+    },
+    {
+      "occurrence": "REF3",
+      "expectedTarget": "TARGET-B",
+      "resolvedTarget": "TARGET-A",
+      "status": "held",
+      "reason": "resolved target mismatch"
+    }
+  ],
+  "unidentified": [],
+  "extras": [],
+  "unclassifiedHeld": 0,
+  "status": "held"
+}

@@ -1,0 +1,70 @@
+{
+  "scope": "Supplied synthetic evidence review only",
+  "results": [
+    {
+      "key": "C1",
+      "status": "mismatch",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Actual minus planned +100",
+      "sequence": 1,
+      "planned": 1000,
+      "actual": 1100,
+      "difference": 100
+    },
+    {
+      "key": "C2",
+      "status": "mismatch",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Actual minus planned −100",
+      "sequence": 2,
+      "planned": 800,
+      "actual": 700,
+      "difference": -100
+    },
+    {
+      "key": "C3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Explicit recorded zero equals planned zero",
+      "sequence": 3,
+      "planned": 0,
+      "actual": 0,
+      "difference": 0
+    },
+    {
+      "key": "C4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Missing observation admin ID",
+      "sequence": 4,
+      "planned": 500,
+      "actual": null,
+      "difference": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 1,
+    "held_or_mismatch": 3,
+    "unclassified": 1,
+    "valid_chapters": 3,
+    "declared_plan_total": 2300,
+    "actual_total": null,
+    "total_difference": null
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied fictional evidence only; no independent verification of real-world records or outcomes."
+  ],
+  "external_action_taken": false
+}

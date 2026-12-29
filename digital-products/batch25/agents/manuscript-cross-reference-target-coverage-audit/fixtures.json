@@ -1,0 +1,476 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "schema and authored fixture independently validated; model execution not performed",
+  "valid_example": {
+    "input": {
+      "project": "PROJ-A",
+      "revision": "V1",
+      "required_occurrences": [
+        {
+          "requirement_id": "R1",
+          "occurrence": "REF-A",
+          "revision": "V1",
+          "expected_target": "T-A",
+          "target_type": "figure",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "occurrence": "REF-B",
+          "revision": "V1",
+          "expected_target": "T-A",
+          "target_type": "figure",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": "R3",
+          "occurrence": "REF-C",
+          "revision": "V1",
+          "expected_target": "T-B",
+          "target_type": "table",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": null,
+          "occurrence": "REF-D",
+          "revision": "V1",
+          "expected_target": "T-C",
+          "target_type": "section",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "resolution_observations": [
+        {
+          "observation_id": "O1",
+          "occurrence": "REF-A",
+          "revision": "V1",
+          "resolved_target": "T-A",
+          "target_type": "figure",
+          "target_revision": "V1",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "occurrence": "REF-B",
+          "revision": "V1",
+          "resolved_target": "T-A",
+          "target_type": "figure",
+          "target_revision": "V1",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "occurrence": "REF-C",
+          "revision": "V1",
+          "resolved_target": "T-C",
+          "target_type": "section",
+          "target_revision": "V1",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "occurrence": "REF-D",
+          "revision": "V1",
+          "resolved_target": "T-C",
+          "target_type": "section",
+          "target_revision": "V1",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O5",
+          "occurrence": null,
+          "revision": "V1",
+          "resolved_target": "T-A",
+          "target_type": "figure",
+          "target_revision": "V1",
+          "evidence_ref": "ER5",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "occurrence": null,
+          "revision": null,
+          "resolved_target": null,
+          "target_type": null,
+          "target_revision": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ],
+      "target_inventory": [
+        {
+          "target_id": "T-A",
+          "type": "figure",
+          "revision": "V1",
+          "inventory_ref": "IR1"
+        },
+        {
+          "target_id": "T-B",
+          "type": "table",
+          "revision": "V1",
+          "inventory_ref": "IR2"
+        },
+        {
+          "target_id": "T-C",
+          "type": "section",
+          "revision": "V1",
+          "inventory_ref": "IR3"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "REF-A/B both legitimately target T-A; REF-C mismatch; REF-D missing admin.",
+      "limitations": [
+        "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See held logical keys and unidentified row count.",
+          "needed_clarification": "Resolve supplied evidence independently; never invent facts."
+        }
+      ],
+      "results": [
+        {
+          "key": "REF-A/V1",
+          "state": "matched_recorded",
+          "observed_target": "T-A",
+          "evidence_refs": [
+            "QR1",
+            "IR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "REF-B/V1",
+          "state": "matched_recorded",
+          "observed_target": "T-A",
+          "evidence_refs": [
+            "QR2",
+            "IR1",
+            "ER2"
+          ]
+        },
+        {
+          "key": "REF-C/V1",
+          "state": "held_target_mismatch",
+          "observed_target": null,
+          "evidence_refs": [
+            "QR3",
+            "IR2",
+            "IR3",
+            "ER3"
+          ]
+        },
+        {
+          "key": "REF-D/V1",
+          "state": "held_missing_admin",
+          "observed_target": null,
+          "evidence_refs": [
+            "QR4",
+            "ER4"
+          ]
+        }
+      ],
+      "known_required_count": 4,
+      "matched_count": 2,
+      "held_count": 2,
+      "unidentified_partial_rows": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "project": "PROJ-A",
+        "revision": "V1",
+        "required_occurrences": [
+          {
+            "requirement_id": "R1",
+            "occurrence": "REF-A",
+            "revision": "V1",
+            "expected_target": "T-A",
+            "target_type": "figure",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "occurrence": "REF-B",
+            "revision": "V1",
+            "expected_target": "T-A",
+            "target_type": "figure",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "occurrence": "REF-C",
+            "revision": "V1",
+            "expected_target": "T-B",
+            "target_type": "table",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": null,
+            "occurrence": "REF-D",
+            "revision": "V1",
+            "expected_target": "T-C",
+            "target_type": "section",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "resolution_observations": [
+          {
+            "observation_id": "O1",
+            "occurrence": "REF-A",
+            "revision": "V1",
+            "resolved_target": "T-A",
+            "target_type": "figure",
+            "target_revision": "V1",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "occurrence": "REF-B",
+            "revision": "V1",
+            "resolved_target": "T-A",
+            "target_type": "figure",
+            "target_revision": "V1",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "occurrence": "REF-C",
+            "revision": "V1",
+            "resolved_target": "T-C",
+            "target_type": "section",
+            "target_revision": "V1",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "occurrence": "REF-D",
+            "revision": "V1",
+            "resolved_target": "T-C",
+            "target_type": "section",
+            "target_revision": "V1",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O5",
+            "occurrence": null,
+            "revision": "V1",
+            "resolved_target": "T-A",
+            "target_type": "figure",
+            "target_revision": "V1",
+            "evidence_ref": "ER5",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "occurrence": null,
+            "revision": null,
+            "resolved_target": null,
+            "target_type": null,
+            "target_revision": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "target_inventory": [
+          {
+            "target_id": "T-A",
+            "type": "figure",
+            "revision": "V1",
+            "inventory_ref": "IR1"
+          },
+          {
+            "target_id": "T-B",
+            "type": "table",
+            "revision": "V1",
+            "inventory_ref": "IR2"
+          },
+          {
+            "target_id": "T-C",
+            "type": "section",
+            "revision": "V1",
+            "inventory_ref": "IR3"
+          }
+        ],
+        "unexpected": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "REF-A/B both legitimately target T-A; REF-C mismatch; REF-D missing admin.",
+        "limitations": [
+          "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve supplied evidence independently; never invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "REF-A/V1",
+            "state": "matched_recorded",
+            "observed_target": "T-A",
+            "evidence_refs": [
+              "QR1",
+              "IR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "REF-B/V1",
+            "state": "matched_recorded",
+            "observed_target": "T-A",
+            "evidence_refs": [
+              "QR2",
+              "IR1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "REF-C/V1",
+            "state": "held_target_mismatch",
+            "observed_target": null,
+            "evidence_refs": [
+              "QR3",
+              "IR2",
+              "IR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "REF-D/V1",
+            "state": "held_missing_admin",
+            "observed_target": null,
+            "evidence_refs": [
+              "QR4",
+              "ER4"
+            ]
+          }
+        ],
+        "known_required_count": 4,
+        "matched_count": 2,
+        "held_count": 2,
+        "unidentified_partial_rows": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve supplied evidence independently; never invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "REF-A/V1",
+            "state": "matched_recorded",
+            "observed_target": "T-A",
+            "evidence_refs": [
+              "QR1",
+              "IR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "REF-B/V1",
+            "state": "matched_recorded",
+            "observed_target": "T-A",
+            "evidence_refs": [
+              "QR2",
+              "IR1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "REF-C/V1",
+            "state": "held_target_mismatch",
+            "observed_target": null,
+            "evidence_refs": [
+              "QR3",
+              "IR2",
+              "IR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "REF-D/V1",
+            "state": "held_missing_admin",
+            "observed_target": null,
+            "evidence_refs": [
+              "QR4",
+              "ER4"
+            ]
+          }
+        ],
+        "known_required_count": 4,
+        "matched_count": 2,
+        "held_count": 2,
+        "unidentified_partial_rows": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Two occurrence aliases pointing same valid target",
+      "expected_behavior": "Both allowed.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Duplicate target inventory ID/type ambiguity",
+      "expected_behavior": "Hold affected occurrences.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Orphan or target mismatch/stale/unknown",
+      "expected_behavior": "Hold.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known missing admin/partial/blank",
+      "expected_behavior": "Known denominator held, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "scope": "Supplied synthetic evidence review only",
+  "results": [
+    {
+      "key": "A1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "RECEIPT-A"
+      ],
+      "reason": "Current accepted record with receipt",
+      "recorded_state": "accepted",
+      "decision_receipt": "RECEIPT-A"
+    },
+    {
+      "key": "A2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Explicit pending; no final receipt by design",
+      "recorded_state": "pending",
+      "decision_receipt": null
+    },
+    {
+      "key": "A3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Stale observed revision",
+      "recorded_state": null,
+      "decision_receipt": null
+    },
+    {
+      "key": "A4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Missing record admin ID",
+      "recorded_state": null,
+      "decision_receipt": null
+    },
+    {
+      "key": "A5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Declined claimed without final receipt",
+      "recorded_state": null,
+      "decision_receipt": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 5,
+    "verified": 1,
+    "held_or_mismatch": 4,
+    "unclassified": 1,
+    "valid_decision_state_records": 2,
+    "final_receipt_records": 1,
+    "explicit_pending": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied fictional evidence only; no independent verification of real-world records or outcomes."
+  ],
+  "external_action_taken": false
+}

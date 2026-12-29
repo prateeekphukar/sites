@@ -1,0 +1,134 @@
+Review only supplied synthetic records. Replace each quoted placeholder with a valid JSON value. No external action.
+
+VARIABLE BLOCK (JSON):
+{
+  "scope": "{{scope}}",
+  "expected": "{{expected}}",
+  "observations": "{{observations}}"
+}
+
+OUTPUT JSON SCHEMA (required):
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "hold",
+              "mismatch"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "valid_recorded_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mean": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "key",
+          "status",
+          "refs",
+          "reason",
+          "required_count",
+          "valid_recorded_count",
+          "mean"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "logical_required_keys": {
+          "type": "integer"
+        },
+        "verified": {
+          "type": "integer"
+        },
+        "held_or_mismatch": {
+          "type": "integer"
+        },
+        "unclassified": {
+          "type": "integer"
+        },
+        "complete_samples": {
+          "type": "integer"
+        },
+        "held_samples": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "logical_required_keys",
+        "verified",
+        "held_or_mismatch",
+        "unclassified",
+        "complete_samples",
+        "held_samples"
+      ],
+      "additionalProperties": false
+    },
+    "unmatched_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "results",
+    "metrics",
+    "unmatched_evidence_refs",
+    "limitations",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,68 @@
+{
+  "scope": "Supplied synthetic evidence review only",
+  "results": [
+    {
+      "key": "K1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Complete 0 and 8: arithmetic mean 4 only",
+      "required_count": 2,
+      "valid_recorded_count": 2,
+      "mean": 4
+    },
+    {
+      "key": "K2",
+      "status": "verified",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "Complete 5 and 7: arithmetic mean 6 only",
+      "required_count": 2,
+      "valid_recorded_count": 2,
+      "mean": 6
+    },
+    {
+      "key": "K3",
+      "status": "hold",
+      "refs": [
+        "E5",
+        "E6"
+      ],
+      "reason": "Score 11 outside fictional scale; mean withheld",
+      "required_count": 2,
+      "valid_recorded_count": 1,
+      "mean": null
+    },
+    {
+      "key": "K4",
+      "status": "hold",
+      "refs": [
+        "E7",
+        "E8"
+      ],
+      "reason": "Known replicate R-B observation ID absent; mean withheld",
+      "required_count": 2,
+      "valid_recorded_count": 1,
+      "mean": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 2,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "complete_samples": 2,
+    "held_samples": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied fictional evidence only; no independent verification of real-world records or outcomes."
+  ],
+  "external_action_taken": false
+}

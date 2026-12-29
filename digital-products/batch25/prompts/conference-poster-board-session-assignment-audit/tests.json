@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Same-session collision",
+    "input_change": "K2/K3 POSTER-B AM",
+    "expected": "Hold both",
+    "model_executed": false
+  },
+  {
+    "scenario": "Different session",
+    "input_change": "K1/K4 same poster/board",
+    "expected": "Valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "K5 ID blank",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit withdrawn",
+    "input_change": "Restore K5 ID",
+    "expected": "Known not confirmed",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No change to denominator or populated counts",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown record type",
+    "input_change": "Add populated unsupported record type",
+    "expected": "Separate unclassified held, known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear record ID for known key",
+    "expected": "Hold key, never remove required denominator",
+    "model_executed": false
+  }
+]

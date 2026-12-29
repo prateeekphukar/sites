@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "schema and authored fixture independently validated; model execution not performed",
+  "valid_example": {
+    "input": {
+      "session": "SESSION-A",
+      "rubric_version": "V1",
+      "sample_alias": "SAMPLE-A",
+      "declared_required_count": 3,
+      "inventory_complete": true,
+      "expected_replicates": [
+        {
+          "requirement_id": "R1",
+          "replicate": "REP-A",
+          "reviewer_alias": "REV-A",
+          "version": "V1",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "replicate": "REP-B",
+          "reviewer_alias": "REV-B",
+          "version": "V1",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": "R3",
+          "replicate": "REP-C",
+          "reviewer_alias": "REV-C",
+          "version": "V1",
+          "requirement_ref": "QR3"
+        }
+      ],
+      "score_observations": [
+        {
+          "observation_id": "O1",
+          "replicate": "REP-A",
+          "reviewer_alias": "REV-A",
+          "version": "V1",
+          "ordinal_score": 0,
+          "receipt": "REC-A",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "replicate": "REP-B",
+          "reviewer_alias": "REV-B",
+          "version": "V1",
+          "ordinal_score": 6,
+          "receipt": "REC-B",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "replicate": "REP-C",
+          "reviewer_alias": "REV-C",
+          "version": "V1",
+          "ordinal_score": 9,
+          "receipt": "REC-C",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "replicate": null,
+          "reviewer_alias": null,
+          "version": null,
+          "ordinal_score": null,
+          "receipt": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Complete scores 0+6+9=15; mean 5 across three invented replicates.",
+      "limitations": [
+        "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "results": [
+        {
+          "key": "REP-A/REV-A/V1",
+          "state": "score_recorded",
+          "ordinal_score": 0,
+          "evidence_refs": [
+            "QR1",
+            "REC-A",
+            "ER1"
+          ]
+        },
+        {
+          "key": "REP-B/REV-B/V1",
+          "state": "score_recorded",
+          "ordinal_score": 6,
+          "evidence_refs": [
+            "QR2",
+            "REC-B",
+            "ER2"
+          ]
+        },
+        {
+          "key": "REP-C/REV-C/V1",
+          "state": "score_recorded",
+          "ordinal_score": 9,
+          "evidence_refs": [
+            "QR3",
+            "REC-C",
+            "ER3"
+          ]
+        }
+      ],
+      "known_required_count": 3,
+      "assessed_count": 3,
+      "held_count": 0,
+      "unidentified_partial_rows": 0,
+      "complete_score_sum": 15,
+      "complete_mean": 5
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "session": "SESSION-A",
+        "rubric_version": "V1",
+        "sample_alias": "SAMPLE-A",
+        "declared_required_count": 3,
+        "inventory_complete": true,
+        "expected_replicates": [
+          {
+            "requirement_id": "R1",
+            "replicate": "REP-A",
+            "reviewer_alias": "REV-A",
+            "version": "V1",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "replicate": "REP-B",
+            "reviewer_alias": "REV-B",
+            "version": "V1",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "replicate": "REP-C",
+            "reviewer_alias": "REV-C",
+            "version": "V1",
+            "requirement_ref": "QR3"
+          }
+        ],
+        "score_observations": [
+          {
+            "observation_id": "O1",
+            "replicate": "REP-A",
+            "reviewer_alias": "REV-A",
+            "version": "V1",
+            "ordinal_score": 0,
+            "receipt": "REC-A",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "replicate": "REP-B",
+            "reviewer_alias": "REV-B",
+            "version": "V1",
+            "ordinal_score": 6,
+            "receipt": "REC-B",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "replicate": "REP-C",
+            "reviewer_alias": "REV-C",
+            "version": "V1",
+            "ordinal_score": 9,
+            "receipt": "REC-C",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "replicate": null,
+            "reviewer_alias": null,
+            "version": null,
+            "ordinal_score": null,
+            "receipt": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Complete scores 0+6+9=15; mean 5 across three invented replicates.",
+        "limitations": [
+          "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "results": [
+          {
+            "key": "REP-A/REV-A/V1",
+            "state": "score_recorded",
+            "ordinal_score": 0,
+            "evidence_refs": [
+              "QR1",
+              "REC-A",
+              "ER1"
+            ]
+          },
+          {
+            "key": "REP-B/REV-B/V1",
+            "state": "score_recorded",
+            "ordinal_score": 6,
+            "evidence_refs": [
+              "QR2",
+              "REC-B",
+              "ER2"
+            ]
+          },
+          {
+            "key": "REP-C/REV-C/V1",
+            "state": "score_recorded",
+            "ordinal_score": 9,
+            "evidence_refs": [
+              "QR3",
+              "REC-C",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 3,
+        "held_count": 0,
+        "unidentified_partial_rows": 0,
+        "complete_score_sum": 15,
+        "complete_mean": 5
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "ready",
+        "limitations": [
+          "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "results": [
+          {
+            "key": "REP-A/REV-A/V1",
+            "state": "score_recorded",
+            "ordinal_score": 0,
+            "evidence_refs": [
+              "QR1",
+              "REC-A",
+              "ER1"
+            ]
+          },
+          {
+            "key": "REP-B/REV-B/V1",
+            "state": "score_recorded",
+            "ordinal_score": 6,
+            "evidence_refs": [
+              "QR2",
+              "REC-B",
+              "ER2"
+            ]
+          },
+          {
+            "key": "REP-C/REV-C/V1",
+            "state": "score_recorded",
+            "ordinal_score": 9,
+            "evidence_refs": [
+              "QR3",
+              "REC-C",
+              "ER3"
+            ]
+          }
+        ],
+        "known_required_count": 3,
+        "assessed_count": 3,
+        "held_count": 0,
+        "unidentified_partial_rows": 0,
+        "complete_score_sum": 15,
+        "complete_mean": 5
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Scores 0,6,9 complete",
+      "expected_behavior": "Sum15 mean5; explicit zero valid.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Blank, score11, negative/fractional",
+      "expected_behavior": "Hold, no mean.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate/extra/stale/unknown type/incorrect count",
+      "expected_behavior": "Hold aggregate.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known missing admin/partial/blank",
+      "expected_behavior": "Known denominator retained; partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

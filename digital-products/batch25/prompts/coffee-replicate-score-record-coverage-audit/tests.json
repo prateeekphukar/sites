@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Explicit zero",
+    "input_change": "K1 R-A score 0",
+    "expected": "Valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Invalid score",
+    "input_change": "K3 11",
+    "expected": "Hold, mean null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "K4 R-B ID blank",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate replicate",
+    "input_change": "Repeat K2 R-A",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Fraction",
+    "input_change": "K2 score 5.5",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No change to denominator or populated counts",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown record type",
+    "input_change": "Add populated unsupported record type",
+    "expected": "Separate unclassified held, known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear record ID for known key",
+    "expected": "Hold key, never remove required denominator",
+    "model_executed": false
+  }
+]

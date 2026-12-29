@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Pending",
+    "input_change": "A2 pending/no final receipt",
+    "expected": "Known pending",
+    "model_executed": false
+  },
+  {
+    "scenario": "Stale",
+    "input_change": "A3 V2 vs V3",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Receipt missing",
+    "input_change": "A5 declined no receipt",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate",
+    "input_change": "Repeat A1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No change to denominator or populated counts",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown record type",
+    "input_change": "Add populated unsupported record type",
+    "expected": "Separate unclassified held, known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear record ID for known key",
+    "expected": "Hold key, never remove required denominator",
+    "model_executed": false
+  }
+]

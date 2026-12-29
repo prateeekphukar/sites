@@ -1,0 +1,72 @@
+{
+  "scope": "Supplied synthetic evidence review only",
+  "results": [
+    {
+      "key": "K1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Exact code/sample within round",
+      "recorded_state": "revealed",
+      "observed_sample": "SAMPLE-A"
+    },
+    {
+      "key": "K2",
+      "status": "hold",
+      "refs": [
+        "E2",
+        "E3"
+      ],
+      "reason": "Two distinct codes claim same sample in R1",
+      "recorded_state": null,
+      "observed_sample": null
+    },
+    {
+      "key": "K3",
+      "status": "hold",
+      "refs": [
+        "E2",
+        "E3"
+      ],
+      "reason": "Mismatched sample and within-round conflict",
+      "recorded_state": null,
+      "observed_sample": null
+    },
+    {
+      "key": "K4",
+      "status": "verified",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Different-round reuse valid",
+      "recorded_state": "revealed",
+      "observed_sample": "SAMPLE-A"
+    },
+    {
+      "key": "K5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Missing observation ID, unrevealed not established",
+      "recorded_state": null,
+      "observed_sample": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 5,
+    "verified": 2,
+    "held_or_mismatch": 3,
+    "unclassified": 1,
+    "exact_reveal_records": 2,
+    "conflicting_keys": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied fictional evidence only; no independent verification of real-world records or outcomes."
+  ],
+  "external_action_taken": false
+}

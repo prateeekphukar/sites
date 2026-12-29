@@ -1,0 +1,72 @@
+{
+  "scope": "Supplied synthetic evidence review only",
+  "results": [
+    {
+      "key": "K1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Exact confirmed poster and board/session",
+      "observed_state": "confirmed",
+      "observed_poster": "POSTER-A"
+    },
+    {
+      "key": "K2",
+      "status": "hold",
+      "refs": [
+        "E2",
+        "E3"
+      ],
+      "reason": "Same-session competing POSTER-B occupation",
+      "observed_state": null,
+      "observed_poster": null
+    },
+    {
+      "key": "K3",
+      "status": "hold",
+      "refs": [
+        "E2",
+        "E3"
+      ],
+      "reason": "Wrong expected poster and duplicate occupancy",
+      "observed_state": null,
+      "observed_poster": null
+    },
+    {
+      "key": "K4",
+      "status": "verified",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Different-session reuse valid",
+      "observed_state": "confirmed",
+      "observed_poster": "POSTER-A"
+    },
+    {
+      "key": "K5",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Missing observation ID",
+      "observed_state": null,
+      "observed_poster": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 5,
+    "verified": 2,
+    "held_or_mismatch": 3,
+    "unclassified": 1,
+    "confirmed_exact_keys": 2,
+    "conflicting_keys": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied fictional evidence only; no independent verification of real-world records or outcomes."
+  ],
+  "external_action_taken": false
+}

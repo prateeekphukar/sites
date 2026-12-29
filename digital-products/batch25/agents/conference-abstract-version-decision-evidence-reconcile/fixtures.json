@@ -1,0 +1,401 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "schema and authored fixture independently validated; model execution not performed",
+  "valid_example": {
+    "input": {
+      "event": "EVENT-A",
+      "track": "TRACK-A",
+      "revision": "V1",
+      "expected_abstracts": [
+        {
+          "requirement_id": "R1",
+          "abstract": "ABS-A",
+          "revision": "V1",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "abstract": "ABS-B",
+          "revision": "V1",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": "R3",
+          "abstract": "ABS-C",
+          "revision": "V1",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": null,
+          "abstract": "ABS-D",
+          "revision": "V1",
+          "requirement_ref": "QR4"
+        }
+      ],
+      "decision_observations": [
+        {
+          "observation_id": "O1",
+          "abstract": "ABS-A",
+          "revision": "V1",
+          "decision": "accepted",
+          "receipt": "REC-A",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "abstract": "ABS-B",
+          "revision": "V1",
+          "decision": "declined",
+          "receipt": "REC-B",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "abstract": "ABS-C",
+          "revision": "V1",
+          "decision": "pending",
+          "receipt": null,
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "abstract": "ABS-D",
+          "revision": "V1",
+          "decision": "accepted",
+          "receipt": "REC-D",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O5",
+          "abstract": null,
+          "revision": "V1",
+          "decision": "pending",
+          "receipt": null,
+          "evidence_ref": "ER5",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "abstract": null,
+          "revision": null,
+          "decision": null,
+          "receipt": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Three distinct explicit assessed decisions accepted1 declined1 pending1; one held admin.",
+      "limitations": [
+        "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See held logical keys and unidentified row count.",
+          "needed_clarification": "Resolve supplied evidence independently; never invent facts."
+        }
+      ],
+      "results": [
+        {
+          "key": "ABS-A/V1",
+          "state": "accepted_recorded",
+          "evidence_refs": [
+            "QR1",
+            "REC-A",
+            "ER1"
+          ]
+        },
+        {
+          "key": "ABS-B/V1",
+          "state": "declined_recorded",
+          "evidence_refs": [
+            "QR2",
+            "REC-B",
+            "ER2"
+          ]
+        },
+        {
+          "key": "ABS-C/V1",
+          "state": "pending_recorded",
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        },
+        {
+          "key": "ABS-D/V1",
+          "state": "held_missing_admin",
+          "evidence_refs": [
+            "QR4",
+            "ER4"
+          ]
+        }
+      ],
+      "known_required_count": 4,
+      "assessed_count": 3,
+      "accepted_count": 1,
+      "declined_count": 1,
+      "pending_count": 1,
+      "held_count": 1,
+      "unidentified_partial_rows": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "event": "EVENT-A",
+        "track": "TRACK-A",
+        "revision": "V1",
+        "expected_abstracts": [
+          {
+            "requirement_id": "R1",
+            "abstract": "ABS-A",
+            "revision": "V1",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "abstract": "ABS-B",
+            "revision": "V1",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "abstract": "ABS-C",
+            "revision": "V1",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": null,
+            "abstract": "ABS-D",
+            "revision": "V1",
+            "requirement_ref": "QR4"
+          }
+        ],
+        "decision_observations": [
+          {
+            "observation_id": "O1",
+            "abstract": "ABS-A",
+            "revision": "V1",
+            "decision": "accepted",
+            "receipt": "REC-A",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "abstract": "ABS-B",
+            "revision": "V1",
+            "decision": "declined",
+            "receipt": "REC-B",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "abstract": "ABS-C",
+            "revision": "V1",
+            "decision": "pending",
+            "receipt": null,
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "abstract": "ABS-D",
+            "revision": "V1",
+            "decision": "accepted",
+            "receipt": "REC-D",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O5",
+            "abstract": null,
+            "revision": "V1",
+            "decision": "pending",
+            "receipt": null,
+            "evidence_ref": "ER5",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "abstract": null,
+            "revision": null,
+            "decision": null,
+            "receipt": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Three distinct explicit assessed decisions accepted1 declined1 pending1; one held admin.",
+        "limitations": [
+          "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve supplied evidence independently; never invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "ABS-A/V1",
+            "state": "accepted_recorded",
+            "evidence_refs": [
+              "QR1",
+              "REC-A",
+              "ER1"
+            ]
+          },
+          {
+            "key": "ABS-B/V1",
+            "state": "declined_recorded",
+            "evidence_refs": [
+              "QR2",
+              "REC-B",
+              "ER2"
+            ]
+          },
+          {
+            "key": "ABS-C/V1",
+            "state": "pending_recorded",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "ABS-D/V1",
+            "state": "held_missing_admin",
+            "evidence_refs": [
+              "QR4",
+              "ER4"
+            ]
+          }
+        ],
+        "known_required_count": 4,
+        "assessed_count": 3,
+        "accepted_count": 1,
+        "declined_count": 1,
+        "pending_count": 1,
+        "held_count": 1,
+        "unidentified_partial_rows": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictitious record metadata only. No manuscript/abstract text, actual identities, submissions, judging, publishing, tasting/preparation, sensory quality or external actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See held logical keys and unidentified row count.",
+            "needed_clarification": "Resolve supplied evidence independently; never invent facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "ABS-A/V1",
+            "state": "accepted_recorded",
+            "evidence_refs": [
+              "QR1",
+              "REC-A",
+              "ER1"
+            ]
+          },
+          {
+            "key": "ABS-B/V1",
+            "state": "declined_recorded",
+            "evidence_refs": [
+              "QR2",
+              "REC-B",
+              "ER2"
+            ]
+          },
+          {
+            "key": "ABS-C/V1",
+            "state": "pending_recorded",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "ABS-D/V1",
+            "state": "held_missing_admin",
+            "evidence_refs": [
+              "QR4",
+              "ER4"
+            ]
+          }
+        ],
+        "known_required_count": 4,
+        "assessed_count": 3,
+        "accepted_count": 1,
+        "declined_count": 1,
+        "pending_count": 1,
+        "held_count": 1,
+        "unidentified_partial_rows": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Pending explicit null receipt",
+      "expected_behavior": "Assessed pending, not missing.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Accepted/declined missing receipt",
+      "expected_behavior": "Hold.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate conflicting/stale/unknown type",
+      "expected_behavior": "Hold.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known missing admin/partial/blank",
+      "expected_behavior": "Known held, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

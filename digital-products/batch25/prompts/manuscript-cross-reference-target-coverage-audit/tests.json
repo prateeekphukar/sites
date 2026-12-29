@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Shared target",
+    "input_change": "R1/R2 both TARGET-A",
+    "expected": "Valid distinct occurrences",
+    "model_executed": false
+  },
+  {
+    "scenario": "Orphan",
+    "input_change": "R3 TARGET-Z",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong type",
+    "input_change": "R4 figure vs section",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate inventory target",
+    "input_change": "Repeat TARGET-A",
+    "expected": "Hold R1/R2",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No change to denominator or populated counts",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown record type",
+    "input_change": "Add populated unsupported record type",
+    "expected": "Separate unclassified held, known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear record ID for known key",
+    "expected": "Hold key, never remove required denominator",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "Explicit zero",
+    "input_change": "C3 observed 0",
+    "expected": "Valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate sequence",
+    "input_change": "C2 sequence 1",
+    "expected": "Hold affected",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "C4 ID blank",
+    "expected": "Hold and total null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Stale revision",
+    "input_change": "C1 V1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No change to denominator or populated counts",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown record type",
+    "input_change": "Add populated unsupported record type",
+    "expected": "Separate unclassified held, known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear record ID for known key",
+    "expected": "Hold key, never remove required denominator",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,102 @@
+{
+  "scope": {
+    "event": "EVENT-SYN",
+    "track": "TRACK-A",
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "A1",
+      "revision": "V2",
+      "event": "EVENT-SYN",
+      "track": "TRACK-A"
+    },
+    {
+      "key": "A2",
+      "revision": "V2",
+      "event": "EVENT-SYN",
+      "track": "TRACK-A"
+    },
+    {
+      "key": "A3",
+      "revision": "V3",
+      "event": "EVENT-SYN",
+      "track": "TRACK-A"
+    },
+    {
+      "key": "A4",
+      "revision": "V2",
+      "event": "EVENT-SYN",
+      "track": "TRACK-A"
+    },
+    {
+      "key": "A5",
+      "revision": "V2",
+      "event": "EVENT-SYN",
+      "track": "TRACK-A"
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "A1",
+      "id": "O1",
+      "ref": "E1",
+      "revision": "V2",
+      "state": "accepted",
+      "decision_receipt": "RECEIPT-A",
+      "event": "EVENT-SYN",
+      "track": "TRACK-A"
+    },
+    {
+      "type": "observation",
+      "key": "A2",
+      "id": "O2",
+      "ref": "E2",
+      "revision": "V2",
+      "state": "pending",
+      "decision_receipt": null,
+      "event": "EVENT-SYN",
+      "track": "TRACK-A"
+    },
+    {
+      "type": "observation",
+      "key": "A3",
+      "id": "O3",
+      "ref": "E3",
+      "revision": "V2",
+      "state": "declined",
+      "decision_receipt": "RECEIPT-C",
+      "event": "EVENT-SYN",
+      "track": "TRACK-A"
+    },
+    {
+      "type": "observation",
+      "key": "A4",
+      "id": "",
+      "ref": "E4",
+      "revision": "V2",
+      "state": "accepted",
+      "decision_receipt": "RECEIPT-D",
+      "event": "EVENT-SYN",
+      "track": "TRACK-A"
+    },
+    {
+      "type": "observation",
+      "key": "A5",
+      "id": "O5",
+      "ref": "E5",
+      "revision": "V2",
+      "state": "declined",
+      "decision_receipt": null,
+      "event": "EVENT-SYN",
+      "track": "TRACK-A"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}
