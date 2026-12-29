@@ -1,0 +1,77 @@
+{
+  "accession": "ACC1",
+  "version": "V1",
+  "required": 3,
+  "verified": 1,
+  "coveragePct": 33.33,
+  "completeParents": 1,
+  "rows": [
+    {
+      "parent": "PAR-A",
+      "required": 2,
+      "verified": 0,
+      "missing": [
+        2
+      ],
+      "duplicates": [
+        1
+      ],
+      "ordinals": [
+        {
+          "ordinal": 1,
+          "part": null,
+          "status": "duplicate"
+        },
+        {
+          "ordinal": 2,
+          "part": null,
+          "status": "missing"
+        }
+      ],
+      "observations": [
+        {
+          "ordinal": 1,
+          "part": "PART-A",
+          "status": "held",
+          "reason": "duplicate ordinal"
+        },
+        {
+          "ordinal": 1,
+          "part": "PART-B",
+          "status": "held",
+          "reason": "duplicate ordinal"
+        }
+      ],
+      "status": "held",
+      "reason": "part coverage incomplete"
+    },
+    {
+      "parent": "PAR-B",
+      "required": 1,
+      "verified": 1,
+      "missing": [],
+      "duplicates": [],
+      "ordinals": [
+        {
+          "ordinal": 1,
+          "part": "PART-C",
+          "status": "verified"
+        }
+      ],
+      "observations": [
+        {
+          "ordinal": 1,
+          "part": "PART-C",
+          "status": "verified",
+          "reason": null
+        }
+      ],
+      "status": "complete",
+      "reason": null
+    }
+  ],
+  "unidentified": [],
+  "extras": [],
+  "unclassifiedHeld": 0,
+  "status": "held"
+}

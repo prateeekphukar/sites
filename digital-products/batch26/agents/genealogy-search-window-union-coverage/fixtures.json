@@ -1,0 +1,499 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "question": "QUESTION-A",
+      "collection": "COL-A",
+      "query_variant": "QUERY-A",
+      "start_year": 1800,
+      "end_year": 1805,
+      "search_attempts": [
+        {
+          "attempt_id": "A1",
+          "question": "QUESTION-A",
+          "collection": "COL-A",
+          "query_variant": "QUERY-A",
+          "start_year": 1800,
+          "end_year": 1802,
+          "outcome": "FOUND",
+          "receipt": "ER1",
+          "record_type": "search_attempt"
+        },
+        {
+          "attempt_id": "A2",
+          "question": "QUESTION-A",
+          "collection": "COL-A",
+          "query_variant": "QUERY-A",
+          "start_year": 1802,
+          "end_year": 1803,
+          "outcome": "NO_RESULT",
+          "receipt": "ER2",
+          "record_type": "search_attempt"
+        },
+        {
+          "attempt_id": "A3",
+          "question": "QUESTION-A",
+          "collection": "COL-A",
+          "query_variant": "QUERY-A",
+          "start_year": 1804,
+          "end_year": 1804,
+          "outcome": "INACCESSIBLE",
+          "receipt": "ER3",
+          "record_type": "search_attempt"
+        },
+        {
+          "attempt_id": "A4",
+          "question": "QUESTION-A",
+          "collection": "COL-A",
+          "query_variant": "QUERY-B",
+          "start_year": 1805,
+          "end_year": 1805,
+          "outcome": "FOUND",
+          "receipt": "ER4",
+          "record_type": "search_attempt"
+        },
+        {
+          "attempt_id": null,
+          "question": null,
+          "collection": null,
+          "query_variant": null,
+          "start_year": null,
+          "end_year": null,
+          "outcome": null,
+          "receipt": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "1800–03 four covered, 1802 overlap counts once; 1804 inaccessible-only; 1805 wrong variant rejected/no attempt. 6 requested, 4 covered, 2 gaps.",
+      "limitations": [
+        "Fictitious synthetic metadata only. No real persons, identity/kinship, records or ownership, actual archival access, handling, retention, research or truth claims."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See explicit logical results, grouping and held/invalid/partial metrics.",
+          "needed_clarification": "Resolve supplied evidence independently; do not infer facts."
+        }
+      ],
+      "results": [
+        {
+          "key": "1800",
+          "year": 1800,
+          "completed_count": 1,
+          "inaccessible_count": 0,
+          "state": "covered_recorded",
+          "evidence_refs": [
+            "ER1"
+          ]
+        },
+        {
+          "key": "1801",
+          "year": 1801,
+          "completed_count": 1,
+          "inaccessible_count": 0,
+          "state": "covered_recorded",
+          "evidence_refs": [
+            "ER1"
+          ]
+        },
+        {
+          "key": "1802",
+          "year": 1802,
+          "completed_count": 2,
+          "inaccessible_count": 0,
+          "state": "covered_recorded",
+          "evidence_refs": [
+            "ER1",
+            "ER2"
+          ]
+        },
+        {
+          "key": "1803",
+          "year": 1803,
+          "completed_count": 1,
+          "inaccessible_count": 0,
+          "state": "covered_recorded",
+          "evidence_refs": [
+            "ER2"
+          ]
+        },
+        {
+          "key": "1804",
+          "year": 1804,
+          "completed_count": 0,
+          "inaccessible_count": 1,
+          "state": "inaccessible_only",
+          "evidence_refs": [
+            "ER3"
+          ]
+        },
+        {
+          "key": "1805",
+          "year": 1805,
+          "completed_count": 0,
+          "inaccessible_count": 0,
+          "state": "no_attempt_covered",
+          "evidence_refs": []
+        }
+      ],
+      "known_year_count": 6,
+      "covered_year_count": 4,
+      "gap_year_count": 2,
+      "inaccessible_only_count": 1,
+      "no_attempt_count": 1,
+      "invalid_attempt_count": 1,
+      "unidentified_partial_rows": 0,
+      "complete_scope": false
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "question": "QUESTION-A",
+        "collection": "COL-A",
+        "query_variant": "QUERY-A",
+        "start_year": 1800,
+        "end_year": 1805,
+        "search_attempts": [
+          {
+            "attempt_id": "A1",
+            "question": "QUESTION-A",
+            "collection": "COL-A",
+            "query_variant": "QUERY-A",
+            "start_year": 1800,
+            "end_year": 1802,
+            "outcome": "FOUND",
+            "receipt": "ER1",
+            "record_type": "search_attempt"
+          },
+          {
+            "attempt_id": "A2",
+            "question": "QUESTION-A",
+            "collection": "COL-A",
+            "query_variant": "QUERY-A",
+            "start_year": 1802,
+            "end_year": 1803,
+            "outcome": "NO_RESULT",
+            "receipt": "ER2",
+            "record_type": "search_attempt"
+          },
+          {
+            "attempt_id": "A3",
+            "question": "QUESTION-A",
+            "collection": "COL-A",
+            "query_variant": "QUERY-A",
+            "start_year": 1804,
+            "end_year": 1804,
+            "outcome": "INACCESSIBLE",
+            "receipt": "ER3",
+            "record_type": "search_attempt"
+          },
+          {
+            "attempt_id": "A4",
+            "question": "QUESTION-A",
+            "collection": "COL-A",
+            "query_variant": "QUERY-B",
+            "start_year": 1805,
+            "end_year": 1805,
+            "outcome": "FOUND",
+            "receipt": "ER4",
+            "record_type": "search_attempt"
+          },
+          {
+            "attempt_id": null,
+            "question": null,
+            "collection": null,
+            "query_variant": null,
+            "start_year": null,
+            "end_year": null,
+            "outcome": null,
+            "receipt": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "question": "QUESTION-A",
+        "collection": "COL-A",
+        "query_variant": "QUERY-A",
+        "start_year": 1800,
+        "end_year": 1805,
+        "search_attempts": [
+          {
+            "question": "QUESTION-A",
+            "collection": "COL-A",
+            "query_variant": "QUERY-A",
+            "start_year": 1800,
+            "end_year": 1802,
+            "outcome": "FOUND",
+            "receipt": "ER1",
+            "record_type": "search_attempt"
+          },
+          {
+            "attempt_id": "A2",
+            "question": "QUESTION-A",
+            "collection": "COL-A",
+            "query_variant": "QUERY-A",
+            "start_year": 1802,
+            "end_year": 1803,
+            "outcome": "NO_RESULT",
+            "receipt": "ER2",
+            "record_type": "search_attempt"
+          },
+          {
+            "attempt_id": "A3",
+            "question": "QUESTION-A",
+            "collection": "COL-A",
+            "query_variant": "QUERY-A",
+            "start_year": 1804,
+            "end_year": 1804,
+            "outcome": "INACCESSIBLE",
+            "receipt": "ER3",
+            "record_type": "search_attempt"
+          },
+          {
+            "attempt_id": "A4",
+            "question": "QUESTION-A",
+            "collection": "COL-A",
+            "query_variant": "QUERY-B",
+            "start_year": 1805,
+            "end_year": 1805,
+            "outcome": "FOUND",
+            "receipt": "ER4",
+            "record_type": "search_attempt"
+          },
+          {
+            "attempt_id": null,
+            "question": null,
+            "collection": null,
+            "query_variant": null,
+            "start_year": null,
+            "end_year": null,
+            "outcome": null,
+            "receipt": null,
+            "record_type": null
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "1800–03 four covered, 1802 overlap counts once; 1804 inaccessible-only; 1805 wrong variant rejected/no attempt. 6 requested, 4 covered, 2 gaps.",
+        "limitations": [
+          "Fictitious synthetic metadata only. No real persons, identity/kinship, records or ownership, actual archival access, handling, retention, research or truth claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit logical results, grouping and held/invalid/partial metrics.",
+            "needed_clarification": "Resolve supplied evidence independently; do not infer facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "1800",
+            "year": 1800,
+            "completed_count": 1,
+            "inaccessible_count": 0,
+            "state": "covered_recorded",
+            "evidence_refs": [
+              "ER1"
+            ]
+          },
+          {
+            "key": "1801",
+            "year": 1801,
+            "completed_count": 1,
+            "inaccessible_count": 0,
+            "state": "covered_recorded",
+            "evidence_refs": [
+              "ER1"
+            ]
+          },
+          {
+            "key": "1802",
+            "year": 1802,
+            "completed_count": 2,
+            "inaccessible_count": 0,
+            "state": "covered_recorded",
+            "evidence_refs": [
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "1803",
+            "year": 1803,
+            "completed_count": 1,
+            "inaccessible_count": 0,
+            "state": "covered_recorded",
+            "evidence_refs": [
+              "ER2"
+            ]
+          },
+          {
+            "key": "1804",
+            "year": 1804,
+            "completed_count": 0,
+            "inaccessible_count": 1,
+            "state": "inaccessible_only",
+            "evidence_refs": [
+              "ER3"
+            ]
+          },
+          {
+            "key": "1805",
+            "year": 1805,
+            "completed_count": 0,
+            "inaccessible_count": 0,
+            "state": "no_attempt_covered",
+            "evidence_refs": []
+          }
+        ],
+        "known_year_count": 6,
+        "covered_year_count": 4,
+        "gap_year_count": 2,
+        "inaccessible_only_count": 1,
+        "no_attempt_count": 1,
+        "invalid_attempt_count": 1,
+        "unidentified_partial_rows": 0,
+        "complete_scope": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictitious synthetic metadata only. No real persons, identity/kinship, records or ownership, actual archival access, handling, retention, research or truth claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit logical results, grouping and held/invalid/partial metrics.",
+            "needed_clarification": "Resolve supplied evidence independently; do not infer facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "1800",
+            "year": 1800,
+            "completed_count": 1,
+            "inaccessible_count": 0,
+            "state": "covered_recorded",
+            "evidence_refs": [
+              "ER1"
+            ]
+          },
+          {
+            "key": "1801",
+            "year": 1801,
+            "completed_count": 1,
+            "inaccessible_count": 0,
+            "state": "covered_recorded",
+            "evidence_refs": [
+              "ER1"
+            ]
+          },
+          {
+            "key": "1802",
+            "year": 1802,
+            "completed_count": 2,
+            "inaccessible_count": 0,
+            "state": "covered_recorded",
+            "evidence_refs": [
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "1803",
+            "year": 1803,
+            "completed_count": 1,
+            "inaccessible_count": 0,
+            "state": "covered_recorded",
+            "evidence_refs": [
+              "ER2"
+            ]
+          },
+          {
+            "key": "1804",
+            "year": 1804,
+            "completed_count": 0,
+            "inaccessible_count": 1,
+            "state": "inaccessible_only",
+            "evidence_refs": [
+              "ER3"
+            ]
+          },
+          {
+            "key": "1805",
+            "year": 1805,
+            "completed_count": 0,
+            "inaccessible_count": 0,
+            "state": "no_attempt_covered",
+            "evidence_refs": []
+          }
+        ],
+        "known_year_count": 6,
+        "covered_year_count": 4,
+        "gap_year_count": 2,
+        "inaccessible_only_count": 1,
+        "no_attempt_count": 1,
+        "invalid_attempt_count": 1,
+        "unidentified_partial_rows": 0,
+        "complete_scope": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "1800–1802 FOUND +1802–1803 NO_RESULT",
+      "expected_behavior": "Four unique covered years, not 5 lengths.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "1804 INACCESSIBLE",
+      "expected_behavior": "Gap inaccessible-only despite receipt.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "1805 different query variant",
+      "expected_behavior": "Invalid attempt, no attempt covered.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Duplicate receipt/outside/unknown/blank",
+      "expected_behavior": "Exclude & flag invalid, blank ignored.",
+      "executed": false
+    }
+  ]
+}

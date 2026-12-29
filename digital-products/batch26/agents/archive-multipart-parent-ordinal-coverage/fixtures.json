@@ -1,0 +1,652 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "accession": "ACC-A",
+      "revision": "V1",
+      "expected_parents": [
+        {
+          "requirement_id": "R1",
+          "parent": "P-A",
+          "revision": "V1",
+          "required_part_count": 2,
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "parent": "P-B",
+          "revision": "V1",
+          "required_part_count": 2,
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": "R3",
+          "parent": "P-C",
+          "revision": "V1",
+          "required_part_count": 1,
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": null,
+          "parent": "P-D",
+          "revision": "V1",
+          "required_part_count": 1,
+          "requirement_ref": "QR4"
+        }
+      ],
+      "part_observations": [
+        {
+          "observation_id": "O1",
+          "accession": "ACC-A",
+          "parent": "P-A",
+          "revision": "V1",
+          "ordinal": 1,
+          "part_alias": "PART-A",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "accession": "ACC-A",
+          "parent": "P-A",
+          "revision": "V1",
+          "ordinal": 1,
+          "part_alias": "PART-B",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "accession": "ACC-A",
+          "parent": "P-B",
+          "revision": "V1",
+          "ordinal": 1,
+          "part_alias": "PART-C",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "accession": "ACC-A",
+          "parent": "P-B",
+          "revision": "V1",
+          "ordinal": 2,
+          "part_alias": "PART-D",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O5",
+          "accession": "ACC-A",
+          "parent": "P-C",
+          "revision": "V1",
+          "ordinal": 1,
+          "part_alias": "PART-C",
+          "evidence_ref": "ER5",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O6",
+          "accession": "ACC-A",
+          "parent": "P-D",
+          "revision": "V1",
+          "ordinal": 1,
+          "part_alias": "PART-E",
+          "evidence_ref": "ER6",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O7",
+          "accession": "ACC-A",
+          "parent": null,
+          "revision": "V1",
+          "ordinal": 1,
+          "part_alias": "PART-X",
+          "evidence_ref": "ER7",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "accession": null,
+          "parent": null,
+          "revision": null,
+          "ordinal": null,
+          "part_alias": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "P-A has two records but ordinal1 twice, missing2; P-B/C share PART-C; P-D admin missing, all four held. Required ordinal count=2+2+1+1=6.",
+      "limitations": [
+        "Fictitious synthetic metadata only. No real persons, identity/kinship, records or ownership, actual archival access, handling, retention, research or truth claims."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See explicit logical results, grouping and held/invalid/partial metrics.",
+          "needed_clarification": "Resolve supplied evidence independently; do not infer facts."
+        }
+      ],
+      "results": [
+        {
+          "key": "P-A/V1",
+          "state": "held_ordinal_conflict",
+          "required_count": 2,
+          "missing_ordinals": [
+            2
+          ],
+          "duplicate_ordinals": [
+            1
+          ],
+          "conflicting_part_aliases": [],
+          "evidence_refs": [
+            "QR1",
+            "ER1",
+            "ER2"
+          ]
+        },
+        {
+          "key": "P-B/V1",
+          "state": "held_part_alias_conflict",
+          "required_count": 2,
+          "missing_ordinals": [],
+          "duplicate_ordinals": [],
+          "conflicting_part_aliases": [
+            "PART-C"
+          ],
+          "evidence_refs": [
+            "QR2",
+            "ER3",
+            "ER4",
+            "ER5"
+          ]
+        },
+        {
+          "key": "P-C/V1",
+          "state": "held_part_alias_conflict",
+          "required_count": 1,
+          "missing_ordinals": [],
+          "duplicate_ordinals": [],
+          "conflicting_part_aliases": [
+            "PART-C"
+          ],
+          "evidence_refs": [
+            "QR3",
+            "ER3",
+            "ER5"
+          ]
+        },
+        {
+          "key": "P-D/V1",
+          "state": "held_missing_admin",
+          "required_count": 1,
+          "missing_ordinals": [],
+          "duplicate_ordinals": [],
+          "conflicting_part_aliases": [],
+          "evidence_refs": [
+            "QR4",
+            "ER6"
+          ]
+        }
+      ],
+      "known_parent_count": 4,
+      "required_ordinal_count": 6,
+      "complete_parent_count": 0,
+      "held_count": 4,
+      "unidentified_partial_rows": 1,
+      "complete_scope": false
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "accession": "ACC-A",
+        "revision": "V1",
+        "expected_parents": [
+          {
+            "requirement_id": "R1",
+            "parent": "P-A",
+            "revision": "V1",
+            "required_part_count": 2,
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "parent": "P-B",
+            "revision": "V1",
+            "required_part_count": 2,
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "parent": "P-C",
+            "revision": "V1",
+            "required_part_count": 1,
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": null,
+            "parent": "P-D",
+            "revision": "V1",
+            "required_part_count": 1,
+            "requirement_ref": "QR4"
+          }
+        ],
+        "part_observations": [
+          {
+            "observation_id": "O1",
+            "accession": "ACC-A",
+            "parent": "P-A",
+            "revision": "V1",
+            "ordinal": 1,
+            "part_alias": "PART-A",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "accession": "ACC-A",
+            "parent": "P-A",
+            "revision": "V1",
+            "ordinal": 1,
+            "part_alias": "PART-B",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "accession": "ACC-A",
+            "parent": "P-B",
+            "revision": "V1",
+            "ordinal": 1,
+            "part_alias": "PART-C",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "accession": "ACC-A",
+            "parent": "P-B",
+            "revision": "V1",
+            "ordinal": 2,
+            "part_alias": "PART-D",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O5",
+            "accession": "ACC-A",
+            "parent": "P-C",
+            "revision": "V1",
+            "ordinal": 1,
+            "part_alias": "PART-C",
+            "evidence_ref": "ER5",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O6",
+            "accession": "ACC-A",
+            "parent": "P-D",
+            "revision": "V1",
+            "ordinal": 1,
+            "part_alias": "PART-E",
+            "evidence_ref": "ER6",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O7",
+            "accession": "ACC-A",
+            "parent": null,
+            "revision": "V1",
+            "ordinal": 1,
+            "part_alias": "PART-X",
+            "evidence_ref": "ER7",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "accession": null,
+            "parent": null,
+            "revision": null,
+            "ordinal": null,
+            "part_alias": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "accession": "ACC-A",
+        "revision": "V1",
+        "expected_parents": [
+          {
+            "parent": "P-A",
+            "revision": "V1",
+            "required_part_count": 2,
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "parent": "P-B",
+            "revision": "V1",
+            "required_part_count": 2,
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "parent": "P-C",
+            "revision": "V1",
+            "required_part_count": 1,
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": null,
+            "parent": "P-D",
+            "revision": "V1",
+            "required_part_count": 1,
+            "requirement_ref": "QR4"
+          }
+        ],
+        "part_observations": [
+          {
+            "observation_id": "O1",
+            "accession": "ACC-A",
+            "parent": "P-A",
+            "revision": "V1",
+            "ordinal": 1,
+            "part_alias": "PART-A",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "accession": "ACC-A",
+            "parent": "P-A",
+            "revision": "V1",
+            "ordinal": 1,
+            "part_alias": "PART-B",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "accession": "ACC-A",
+            "parent": "P-B",
+            "revision": "V1",
+            "ordinal": 1,
+            "part_alias": "PART-C",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "accession": "ACC-A",
+            "parent": "P-B",
+            "revision": "V1",
+            "ordinal": 2,
+            "part_alias": "PART-D",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O5",
+            "accession": "ACC-A",
+            "parent": "P-C",
+            "revision": "V1",
+            "ordinal": 1,
+            "part_alias": "PART-C",
+            "evidence_ref": "ER5",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O6",
+            "accession": "ACC-A",
+            "parent": "P-D",
+            "revision": "V1",
+            "ordinal": 1,
+            "part_alias": "PART-E",
+            "evidence_ref": "ER6",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O7",
+            "accession": "ACC-A",
+            "parent": null,
+            "revision": "V1",
+            "ordinal": 1,
+            "part_alias": "PART-X",
+            "evidence_ref": "ER7",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "accession": null,
+            "parent": null,
+            "revision": null,
+            "ordinal": null,
+            "part_alias": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "P-A has two records but ordinal1 twice, missing2; P-B/C share PART-C; P-D admin missing, all four held. Required ordinal count=2+2+1+1=6.",
+        "limitations": [
+          "Fictitious synthetic metadata only. No real persons, identity/kinship, records or ownership, actual archival access, handling, retention, research or truth claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit logical results, grouping and held/invalid/partial metrics.",
+            "needed_clarification": "Resolve supplied evidence independently; do not infer facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "P-A/V1",
+            "state": "held_ordinal_conflict",
+            "required_count": 2,
+            "missing_ordinals": [
+              2
+            ],
+            "duplicate_ordinals": [
+              1
+            ],
+            "conflicting_part_aliases": [],
+            "evidence_refs": [
+              "QR1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "P-B/V1",
+            "state": "held_part_alias_conflict",
+            "required_count": 2,
+            "missing_ordinals": [],
+            "duplicate_ordinals": [],
+            "conflicting_part_aliases": [
+              "PART-C"
+            ],
+            "evidence_refs": [
+              "QR2",
+              "ER3",
+              "ER4",
+              "ER5"
+            ]
+          },
+          {
+            "key": "P-C/V1",
+            "state": "held_part_alias_conflict",
+            "required_count": 1,
+            "missing_ordinals": [],
+            "duplicate_ordinals": [],
+            "conflicting_part_aliases": [
+              "PART-C"
+            ],
+            "evidence_refs": [
+              "QR3",
+              "ER3",
+              "ER5"
+            ]
+          },
+          {
+            "key": "P-D/V1",
+            "state": "held_missing_admin",
+            "required_count": 1,
+            "missing_ordinals": [],
+            "duplicate_ordinals": [],
+            "conflicting_part_aliases": [],
+            "evidence_refs": [
+              "QR4",
+              "ER6"
+            ]
+          }
+        ],
+        "known_parent_count": 4,
+        "required_ordinal_count": 6,
+        "complete_parent_count": 0,
+        "held_count": 4,
+        "unidentified_partial_rows": 1,
+        "complete_scope": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictitious synthetic metadata only. No real persons, identity/kinship, records or ownership, actual archival access, handling, retention, research or truth claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit logical results, grouping and held/invalid/partial metrics.",
+            "needed_clarification": "Resolve supplied evidence independently; do not infer facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "P-A/V1",
+            "state": "held_ordinal_conflict",
+            "required_count": 2,
+            "missing_ordinals": [
+              2
+            ],
+            "duplicate_ordinals": [
+              1
+            ],
+            "conflicting_part_aliases": [],
+            "evidence_refs": [
+              "QR1",
+              "ER1",
+              "ER2"
+            ]
+          },
+          {
+            "key": "P-B/V1",
+            "state": "held_part_alias_conflict",
+            "required_count": 2,
+            "missing_ordinals": [],
+            "duplicate_ordinals": [],
+            "conflicting_part_aliases": [
+              "PART-C"
+            ],
+            "evidence_refs": [
+              "QR2",
+              "ER3",
+              "ER4",
+              "ER5"
+            ]
+          },
+          {
+            "key": "P-C/V1",
+            "state": "held_part_alias_conflict",
+            "required_count": 1,
+            "missing_ordinals": [],
+            "duplicate_ordinals": [],
+            "conflicting_part_aliases": [
+              "PART-C"
+            ],
+            "evidence_refs": [
+              "QR3",
+              "ER3",
+              "ER5"
+            ]
+          },
+          {
+            "key": "P-D/V1",
+            "state": "held_missing_admin",
+            "required_count": 1,
+            "missing_ordinals": [],
+            "duplicate_ordinals": [],
+            "conflicting_part_aliases": [],
+            "evidence_refs": [
+              "QR4",
+              "ER6"
+            ]
+          }
+        ],
+        "known_parent_count": 4,
+        "required_ordinal_count": 6,
+        "complete_parent_count": 0,
+        "held_count": 4,
+        "unidentified_partial_rows": 1,
+        "complete_scope": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Two observations ordinal1 with required count2",
+      "expected_behavior": "Missing2, duplicate1, held despite correct quantity.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Same physical part alias across different parent",
+      "expected_behavior": "Both held even ordinals otherwise complete.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Out-of-range/orphan/unknown/duplicate evidence",
+      "expected_behavior": "Hold diagnostics, don't invent parent.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known admin missing and partial/blank",
+      "expected_behavior": "Known denom held, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

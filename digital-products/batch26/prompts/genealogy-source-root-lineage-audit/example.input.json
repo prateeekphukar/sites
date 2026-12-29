@@ -1,0 +1,116 @@
+{
+  "scope": {
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "Q1",
+      "question": "Q1",
+      "minimum_roots": 2,
+      "roots": [
+        {
+          "root": "ROOT-A",
+          "locator": "LOC-A",
+          "evidence": "ROOT-E-A"
+        },
+        {
+          "root": "ROOT-B",
+          "locator": "LOC-B",
+          "evidence": "ROOT-E-B"
+        }
+      ]
+    },
+    {
+      "key": "Q2",
+      "question": "Q2",
+      "minimum_roots": 2,
+      "roots": [
+        {
+          "root": "ROOT-C",
+          "locator": "LOC-C",
+          "evidence": "ROOT-E-C"
+        },
+        {
+          "root": "ROOT-D",
+          "locator": "LOC-D",
+          "evidence": "ROOT-E-D"
+        }
+      ]
+    },
+    {
+      "key": "Q3",
+      "question": "Q3",
+      "minimum_roots": 1,
+      "roots": [
+        {
+          "root": "ROOT-E",
+          "locator": "LOC-E",
+          "evidence": "ROOT-E-E"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "Q1",
+      "question": "Q1",
+      "id": "C1",
+      "ref": "E1",
+      "root": "ROOT-A",
+      "kind": "DERIVATIVE",
+      "locator": "DERIV-LOC-1",
+      "lineage_evidence": "LINEAGE-1"
+    },
+    {
+      "type": "observation",
+      "key": "Q1",
+      "question": "Q1",
+      "id": "C2",
+      "ref": "E2",
+      "root": "ROOT-A",
+      "kind": "DERIVATIVE",
+      "locator": "DERIV-LOC-2",
+      "lineage_evidence": "LINEAGE-2"
+    },
+    {
+      "type": "observation",
+      "key": "Q2",
+      "question": "Q2",
+      "id": "C3",
+      "ref": "E3",
+      "root": "ROOT-C",
+      "kind": "ROOT",
+      "locator": "LOC-C",
+      "lineage_evidence": null
+    },
+    {
+      "type": "observation",
+      "key": "Q2",
+      "question": "Q2",
+      "id": "C4",
+      "ref": "E4",
+      "root": "ROOT-D",
+      "kind": "DERIVATIVE",
+      "locator": "DERIV-LOC-4",
+      "lineage_evidence": "LINEAGE-4"
+    },
+    {
+      "type": "observation",
+      "key": "Q3",
+      "question": "Q3",
+      "id": "",
+      "ref": "E5",
+      "root": "ROOT-E",
+      "kind": "ROOT",
+      "locator": "LOC-E",
+      "lineage_evidence": null
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

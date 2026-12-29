@@ -1,0 +1,760 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "collection": "COL-A",
+      "old_version": "V1",
+      "new_version": "V2",
+      "expected_folders": [
+        {
+          "requirement_id": "R1",
+          "folder": "F-A",
+          "old_series": "SER-A",
+          "old_box": "BOX-A",
+          "old_slot": 1,
+          "new_series": "SER-A",
+          "new_box": "BOX-B",
+          "new_slot": 1,
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "folder": "F-B",
+          "old_series": "SER-A",
+          "old_box": "BOX-A",
+          "old_slot": 2,
+          "new_series": "SER-A",
+          "new_box": "BOX-B",
+          "new_slot": 2,
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": "R3",
+          "folder": "F-C",
+          "old_series": "SER-B",
+          "old_box": "BOX-C",
+          "old_slot": 1,
+          "new_series": "SER-B",
+          "new_box": "BOX-C",
+          "new_slot": 1,
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": null,
+          "folder": "F-D",
+          "old_series": "SER-B",
+          "old_box": "BOX-D",
+          "old_slot": 1,
+          "new_series": "SER-B",
+          "new_box": "BOX-E",
+          "new_slot": 1,
+          "requirement_ref": "QR4"
+        }
+      ],
+      "current_observations": [
+        {
+          "observation_id": "O1",
+          "collection": "COL-A",
+          "folder": "F-A",
+          "version": "V2",
+          "series": "SER-A",
+          "box": "BOX-B",
+          "slot": 1,
+          "state": "moved",
+          "evidence_ref": "ER1",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O2",
+          "collection": "COL-A",
+          "folder": "F-B",
+          "version": "V2",
+          "series": "SER-A",
+          "box": "BOX-B",
+          "slot": 2,
+          "state": "moved",
+          "evidence_ref": "ER2",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O3",
+          "collection": "COL-A",
+          "folder": "F-C",
+          "version": "V2",
+          "series": "SER-B",
+          "box": "BOX-C",
+          "slot": 1,
+          "state": "unchanged",
+          "evidence_ref": "ER3",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O4",
+          "collection": "COL-A",
+          "folder": "F-D",
+          "version": "V2",
+          "series": "SER-B",
+          "box": "BOX-E",
+          "slot": 1,
+          "state": "moved",
+          "evidence_ref": "ER4",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": "O5",
+          "collection": "COL-A",
+          "folder": null,
+          "version": "V2",
+          "series": "SER-B",
+          "box": "BOX-E",
+          "slot": 2,
+          "state": "moved",
+          "evidence_ref": "ER5",
+          "record_type": "observation"
+        },
+        {
+          "observation_id": null,
+          "collection": null,
+          "folder": null,
+          "version": null,
+          "series": null,
+          "box": null,
+          "slot": null,
+          "state": null,
+          "evidence_ref": null,
+          "record_type": null
+        }
+      ],
+      "move_records": [
+        {
+          "move_id": "M1",
+          "collection": "COL-A",
+          "folder": "F-A",
+          "from_version": "V1",
+          "from_series": "SER-A",
+          "from_box": "BOX-A",
+          "from_slot": 1,
+          "to_version": "V2",
+          "to_series": "SER-A",
+          "to_box": "BOX-B",
+          "to_slot": 1,
+          "evidence_ref": "MR1",
+          "record_type": "move"
+        },
+        {
+          "move_id": "M2",
+          "collection": "COL-A",
+          "folder": "F-B",
+          "from_version": "V1",
+          "from_series": "SER-A",
+          "from_box": "BOX-X",
+          "from_slot": 2,
+          "to_version": "V2",
+          "to_series": "SER-A",
+          "to_box": "BOX-B",
+          "to_slot": 2,
+          "evidence_ref": "MR2",
+          "record_type": "move"
+        },
+        {
+          "move_id": "M3",
+          "collection": "COL-A",
+          "folder": "F-D",
+          "from_version": "V1",
+          "from_series": "SER-B",
+          "from_box": "BOX-D",
+          "from_slot": 1,
+          "to_version": "V2",
+          "to_series": "SER-B",
+          "to_box": "BOX-E",
+          "to_slot": 1,
+          "evidence_ref": "MR3",
+          "record_type": "move"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "F-A moved, F-B correct new location but wrong prior box held, F-C unchanged qualifies, F-D missing admin held.",
+      "limitations": [
+        "Fictitious synthetic metadata only. No real persons, identity/kinship, records or ownership, actual archival access, handling, retention, research or truth claims."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See explicit logical results, grouping and held/invalid/partial metrics.",
+          "needed_clarification": "Resolve supplied evidence independently; do not infer facts."
+        }
+      ],
+      "results": [
+        {
+          "key": "F-A/V2",
+          "state": "moved_recorded",
+          "new_location": "SER-A/BOX-B/1",
+          "evidence_refs": [
+            "QR1",
+            "ER1",
+            "MR1"
+          ]
+        },
+        {
+          "key": "F-B/V2",
+          "state": "held_prior_link",
+          "new_location": null,
+          "evidence_refs": [
+            "QR2",
+            "ER2",
+            "MR2"
+          ]
+        },
+        {
+          "key": "F-C/V2",
+          "state": "unchanged_recorded",
+          "new_location": "SER-B/BOX-C/1",
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        },
+        {
+          "key": "F-D/V2",
+          "state": "held_missing_admin",
+          "new_location": null,
+          "evidence_refs": [
+            "QR4",
+            "ER4",
+            "MR3"
+          ]
+        }
+      ],
+      "known_required_count": 4,
+      "assessed_count": 2,
+      "moved_count": 1,
+      "unchanged_count": 1,
+      "held_count": 2,
+      "duplicate_slot_count": 0,
+      "unidentified_partial_rows": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "collection": "COL-A",
+        "old_version": "V1",
+        "new_version": "V2",
+        "expected_folders": [
+          {
+            "requirement_id": "R1",
+            "folder": "F-A",
+            "old_series": "SER-A",
+            "old_box": "BOX-A",
+            "old_slot": 1,
+            "new_series": "SER-A",
+            "new_box": "BOX-B",
+            "new_slot": 1,
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "folder": "F-B",
+            "old_series": "SER-A",
+            "old_box": "BOX-A",
+            "old_slot": 2,
+            "new_series": "SER-A",
+            "new_box": "BOX-B",
+            "new_slot": 2,
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "folder": "F-C",
+            "old_series": "SER-B",
+            "old_box": "BOX-C",
+            "old_slot": 1,
+            "new_series": "SER-B",
+            "new_box": "BOX-C",
+            "new_slot": 1,
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": null,
+            "folder": "F-D",
+            "old_series": "SER-B",
+            "old_box": "BOX-D",
+            "old_slot": 1,
+            "new_series": "SER-B",
+            "new_box": "BOX-E",
+            "new_slot": 1,
+            "requirement_ref": "QR4"
+          }
+        ],
+        "current_observations": [
+          {
+            "observation_id": "O1",
+            "collection": "COL-A",
+            "folder": "F-A",
+            "version": "V2",
+            "series": "SER-A",
+            "box": "BOX-B",
+            "slot": 1,
+            "state": "moved",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "collection": "COL-A",
+            "folder": "F-B",
+            "version": "V2",
+            "series": "SER-A",
+            "box": "BOX-B",
+            "slot": 2,
+            "state": "moved",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "collection": "COL-A",
+            "folder": "F-C",
+            "version": "V2",
+            "series": "SER-B",
+            "box": "BOX-C",
+            "slot": 1,
+            "state": "unchanged",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "collection": "COL-A",
+            "folder": "F-D",
+            "version": "V2",
+            "series": "SER-B",
+            "box": "BOX-E",
+            "slot": 1,
+            "state": "moved",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O5",
+            "collection": "COL-A",
+            "folder": null,
+            "version": "V2",
+            "series": "SER-B",
+            "box": "BOX-E",
+            "slot": 2,
+            "state": "moved",
+            "evidence_ref": "ER5",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "collection": null,
+            "folder": null,
+            "version": null,
+            "series": null,
+            "box": null,
+            "slot": null,
+            "state": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "move_records": [
+          {
+            "move_id": "M1",
+            "collection": "COL-A",
+            "folder": "F-A",
+            "from_version": "V1",
+            "from_series": "SER-A",
+            "from_box": "BOX-A",
+            "from_slot": 1,
+            "to_version": "V2",
+            "to_series": "SER-A",
+            "to_box": "BOX-B",
+            "to_slot": 1,
+            "evidence_ref": "MR1",
+            "record_type": "move"
+          },
+          {
+            "move_id": "M2",
+            "collection": "COL-A",
+            "folder": "F-B",
+            "from_version": "V1",
+            "from_series": "SER-A",
+            "from_box": "BOX-X",
+            "from_slot": 2,
+            "to_version": "V2",
+            "to_series": "SER-A",
+            "to_box": "BOX-B",
+            "to_slot": 2,
+            "evidence_ref": "MR2",
+            "record_type": "move"
+          },
+          {
+            "move_id": "M3",
+            "collection": "COL-A",
+            "folder": "F-D",
+            "from_version": "V1",
+            "from_series": "SER-B",
+            "from_box": "BOX-D",
+            "from_slot": 1,
+            "to_version": "V2",
+            "to_series": "SER-B",
+            "to_box": "BOX-E",
+            "to_slot": 1,
+            "evidence_ref": "MR3",
+            "record_type": "move"
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "collection": "COL-A",
+        "old_version": "V1",
+        "new_version": "V2",
+        "expected_folders": [
+          {
+            "folder": "F-A",
+            "old_series": "SER-A",
+            "old_box": "BOX-A",
+            "old_slot": 1,
+            "new_series": "SER-A",
+            "new_box": "BOX-B",
+            "new_slot": 1,
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "folder": "F-B",
+            "old_series": "SER-A",
+            "old_box": "BOX-A",
+            "old_slot": 2,
+            "new_series": "SER-A",
+            "new_box": "BOX-B",
+            "new_slot": 2,
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "folder": "F-C",
+            "old_series": "SER-B",
+            "old_box": "BOX-C",
+            "old_slot": 1,
+            "new_series": "SER-B",
+            "new_box": "BOX-C",
+            "new_slot": 1,
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": null,
+            "folder": "F-D",
+            "old_series": "SER-B",
+            "old_box": "BOX-D",
+            "old_slot": 1,
+            "new_series": "SER-B",
+            "new_box": "BOX-E",
+            "new_slot": 1,
+            "requirement_ref": "QR4"
+          }
+        ],
+        "current_observations": [
+          {
+            "observation_id": "O1",
+            "collection": "COL-A",
+            "folder": "F-A",
+            "version": "V2",
+            "series": "SER-A",
+            "box": "BOX-B",
+            "slot": 1,
+            "state": "moved",
+            "evidence_ref": "ER1",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O2",
+            "collection": "COL-A",
+            "folder": "F-B",
+            "version": "V2",
+            "series": "SER-A",
+            "box": "BOX-B",
+            "slot": 2,
+            "state": "moved",
+            "evidence_ref": "ER2",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O3",
+            "collection": "COL-A",
+            "folder": "F-C",
+            "version": "V2",
+            "series": "SER-B",
+            "box": "BOX-C",
+            "slot": 1,
+            "state": "unchanged",
+            "evidence_ref": "ER3",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O4",
+            "collection": "COL-A",
+            "folder": "F-D",
+            "version": "V2",
+            "series": "SER-B",
+            "box": "BOX-E",
+            "slot": 1,
+            "state": "moved",
+            "evidence_ref": "ER4",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": "O5",
+            "collection": "COL-A",
+            "folder": null,
+            "version": "V2",
+            "series": "SER-B",
+            "box": "BOX-E",
+            "slot": 2,
+            "state": "moved",
+            "evidence_ref": "ER5",
+            "record_type": "observation"
+          },
+          {
+            "observation_id": null,
+            "collection": null,
+            "folder": null,
+            "version": null,
+            "series": null,
+            "box": null,
+            "slot": null,
+            "state": null,
+            "evidence_ref": null,
+            "record_type": null
+          }
+        ],
+        "move_records": [
+          {
+            "move_id": "M1",
+            "collection": "COL-A",
+            "folder": "F-A",
+            "from_version": "V1",
+            "from_series": "SER-A",
+            "from_box": "BOX-A",
+            "from_slot": 1,
+            "to_version": "V2",
+            "to_series": "SER-A",
+            "to_box": "BOX-B",
+            "to_slot": 1,
+            "evidence_ref": "MR1",
+            "record_type": "move"
+          },
+          {
+            "move_id": "M2",
+            "collection": "COL-A",
+            "folder": "F-B",
+            "from_version": "V1",
+            "from_series": "SER-A",
+            "from_box": "BOX-X",
+            "from_slot": 2,
+            "to_version": "V2",
+            "to_series": "SER-A",
+            "to_box": "BOX-B",
+            "to_slot": 2,
+            "evidence_ref": "MR2",
+            "record_type": "move"
+          },
+          {
+            "move_id": "M3",
+            "collection": "COL-A",
+            "folder": "F-D",
+            "from_version": "V1",
+            "from_series": "SER-B",
+            "from_box": "BOX-D",
+            "from_slot": 1,
+            "to_version": "V2",
+            "to_series": "SER-B",
+            "to_box": "BOX-E",
+            "to_slot": 1,
+            "evidence_ref": "MR3",
+            "record_type": "move"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "F-A moved, F-B correct new location but wrong prior box held, F-C unchanged qualifies, F-D missing admin held.",
+        "limitations": [
+          "Fictitious synthetic metadata only. No real persons, identity/kinship, records or ownership, actual archival access, handling, retention, research or truth claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit logical results, grouping and held/invalid/partial metrics.",
+            "needed_clarification": "Resolve supplied evidence independently; do not infer facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "F-A/V2",
+            "state": "moved_recorded",
+            "new_location": "SER-A/BOX-B/1",
+            "evidence_refs": [
+              "QR1",
+              "ER1",
+              "MR1"
+            ]
+          },
+          {
+            "key": "F-B/V2",
+            "state": "held_prior_link",
+            "new_location": null,
+            "evidence_refs": [
+              "QR2",
+              "ER2",
+              "MR2"
+            ]
+          },
+          {
+            "key": "F-C/V2",
+            "state": "unchanged_recorded",
+            "new_location": "SER-B/BOX-C/1",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "F-D/V2",
+            "state": "held_missing_admin",
+            "new_location": null,
+            "evidence_refs": [
+              "QR4",
+              "ER4",
+              "MR3"
+            ]
+          }
+        ],
+        "known_required_count": 4,
+        "assessed_count": 2,
+        "moved_count": 1,
+        "unchanged_count": 1,
+        "held_count": 2,
+        "duplicate_slot_count": 0,
+        "unidentified_partial_rows": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictitious synthetic metadata only. No real persons, identity/kinship, records or ownership, actual archival access, handling, retention, research or truth claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit logical results, grouping and held/invalid/partial metrics.",
+            "needed_clarification": "Resolve supplied evidence independently; do not infer facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "F-A/V2",
+            "state": "moved_recorded",
+            "new_location": "SER-A/BOX-B/1",
+            "evidence_refs": [
+              "QR1",
+              "ER1",
+              "MR1"
+            ]
+          },
+          {
+            "key": "F-B/V2",
+            "state": "held_prior_link",
+            "new_location": null,
+            "evidence_refs": [
+              "QR2",
+              "ER2",
+              "MR2"
+            ]
+          },
+          {
+            "key": "F-C/V2",
+            "state": "unchanged_recorded",
+            "new_location": "SER-B/BOX-C/1",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "F-D/V2",
+            "state": "held_missing_admin",
+            "new_location": null,
+            "evidence_refs": [
+              "QR4",
+              "ER4",
+              "MR3"
+            ]
+          }
+        ],
+        "known_required_count": 4,
+        "assessed_count": 2,
+        "moved_count": 1,
+        "unchanged_count": 1,
+        "held_count": 2,
+        "duplicate_slot_count": 0,
+        "unidentified_partial_rows": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Correct final folder location; move cites incorrect old box",
+      "expected_behavior": "Held prior link, unlike current-location-only rule.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Unchanged explicit with no move",
+      "expected_behavior": "Qualifies; spurious move held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate new location same collection/version",
+      "expected_behavior": "Hold all affected; different box reuse allowed.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing admin/unknown/partial/blank",
+      "expected_behavior": "Known held, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+Review supplied fictional records only; replace each quoted placeholder including quotes with valid JSON object/array. Preserve schema. No external action.
+
+VARIABLE BLOCK (JSON):
+{
+  "scope": "{{scope}}",
+  "expected": "{{expected}}",
+  "observations": "{{observations}}"
+}
+
+OUTPUT JSON SCHEMA (required):
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "hold",
+              "mismatch"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recorded_state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "move_link": {
+            "enum": [
+              "matched",
+              "mismatch",
+              "missing",
+              "not_required",
+              "unknown"
+            ]
+          },
+          "duplicate_slots": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "status",
+          "refs",
+          "reason",
+          "recorded_state",
+          "move_link",
+          "duplicate_slots"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "logical_required_keys": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "held": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unclassified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verified_moved": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verified_unchanged": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate_slot_keys": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "logical_required_keys",
+        "verified",
+        "held",
+        "unclassified",
+        "verified_moved",
+        "verified_unchanged",
+        "duplicate_slot_keys"
+      ],
+      "additionalProperties": false
+    },
+    "unmatched_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "results",
+    "metrics",
+    "unmatched_evidence_refs",
+    "limitations",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

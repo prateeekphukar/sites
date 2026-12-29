@@ -1,0 +1,193 @@
+Review supplied fictional records only; replace each quoted placeholder including quotes with valid JSON object/array. Preserve schema. No external action.
+
+VARIABLE BLOCK (JSON):
+{
+  "scope": "{{scope}}",
+  "expected": "{{expected}}",
+  "observations": "{{observations}}"
+}
+
+OUTPUT JSON SCHEMA (required):
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "hold",
+              "mismatch"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_assertions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reviewed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "open": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "held_reviews": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "distinct_values": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "variant_groups": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "assertion_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "value",
+                "assertion_ids"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "conflict": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "status",
+          "refs",
+          "reason",
+          "required_assertions",
+          "reviewed",
+          "open",
+          "held_reviews",
+          "distinct_values",
+          "variant_groups",
+          "conflict"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "logical_required_keys": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "held": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unclassified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_assertions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reviewed_assertions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "open_assertions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "held_review_assertions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "conflicting_groups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fully_reviewed_conflicting_groups": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "logical_required_keys",
+        "verified",
+        "held",
+        "unclassified",
+        "required_assertions",
+        "reviewed_assertions",
+        "open_assertions",
+        "held_review_assertions",
+        "conflicting_groups",
+        "fully_reviewed_conflicting_groups"
+      ],
+      "additionalProperties": false
+    },
+    "unmatched_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "results",
+    "metrics",
+    "unmatched_evidence_refs",
+    "limitations",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

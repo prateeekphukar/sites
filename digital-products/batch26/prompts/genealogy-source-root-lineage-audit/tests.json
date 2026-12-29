@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old citation-count counterexample",
+    "input_change": "Q1 two DERIVATIVE citations same ROOT-A",
+    "expected": "One root, below minimum 2",
+    "model_executed": false
+  },
+  {
+    "scenario": "Different root",
+    "input_change": "Q2 ROOT-C/ROOT-D",
+    "expected": "Two roots, meets minimum",
+    "model_executed": false
+  },
+  {
+    "scenario": "ROOT locator wrong",
+    "input_change": "Q2 C3 locator changed",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Derivative missing lineage",
+    "input_change": "Q1 C1 lineage blank",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Q3 citation ID blank",
+    "expected": "Hold, known question denominator",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown record type",
+    "input_change": "Add populated unsupported type with evidence",
+    "expected": "Separate unclassified held; known subject blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID with required key retained",
+    "expected": "Hold known subject, never omit denominator",
+    "model_executed": false
+  }
+]

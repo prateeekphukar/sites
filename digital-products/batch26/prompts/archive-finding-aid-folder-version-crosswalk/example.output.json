@@ -1,0 +1,98 @@
+{
+  "scope": "Supplied fictional record evidence only",
+  "results": [
+    {
+      "key": "F1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "M1"
+      ],
+      "reason": "Correct new location and exact independent old-to-new link.",
+      "recorded_state": "moved",
+      "move_link": "matched",
+      "duplicate_slots": []
+    },
+    {
+      "key": "F2",
+      "status": "hold",
+      "refs": [
+        "E2",
+        "M2"
+      ],
+      "reason": "Correct new location but prior box wrong in move evidence.",
+      "recorded_state": "moved",
+      "move_link": "mismatch",
+      "duplicate_slots": []
+    },
+    {
+      "key": "F3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Explicit unchanged, same declared location, no move evidence invented.",
+      "recorded_state": "unchanged",
+      "move_link": "not_required",
+      "duplicate_slots": []
+    },
+    {
+      "key": "F4",
+      "status": "hold",
+      "refs": [
+        "E4",
+        "M4",
+        "E5"
+      ],
+      "reason": "Current slot competes with F5; both held.",
+      "recorded_state": "moved",
+      "move_link": "matched",
+      "duplicate_slots": [
+        "F5"
+      ]
+    },
+    {
+      "key": "F5",
+      "status": "hold",
+      "refs": [
+        "E5",
+        "M5",
+        "E4"
+      ],
+      "reason": "Current location wrong, competing F4 slot.",
+      "recorded_state": "moved",
+      "move_link": "mismatch",
+      "duplicate_slots": [
+        "F4"
+      ]
+    },
+    {
+      "key": "F6",
+      "status": "hold",
+      "refs": [
+        "E6",
+        "M6"
+      ],
+      "reason": "Known folder row missing admin ID.",
+      "recorded_state": null,
+      "move_link": "matched",
+      "duplicate_slots": []
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 6,
+    "verified": 2,
+    "held": 4,
+    "unclassified": 1,
+    "verified_moved": 1,
+    "verified_unchanged": 1,
+    "duplicate_slot_keys": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic metadata only; no independent source verification or real-world conclusions."
+  ],
+  "external_action_taken": false
+}

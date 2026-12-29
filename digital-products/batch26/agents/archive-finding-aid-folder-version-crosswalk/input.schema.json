@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Archive Finding Aid Folder Version Crosswalk Input",
+  "type": "object",
+  "properties": {
+    "collection": {
+      "type": "string",
+      "minLength": 1
+    },
+    "old_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "new_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_folders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "folder": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "old_series": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "old_box": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "old_slot": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "new_series": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "new_box": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "new_slot": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "requirement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "requirement_id",
+          "folder",
+          "old_series",
+          "old_box",
+          "old_slot",
+          "new_series",
+          "new_box",
+          "new_slot",
+          "requirement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "current_observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "observation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "collection": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "folder": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "series": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "box": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "slot": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "observation_id",
+          "collection",
+          "folder",
+          "version",
+          "series",
+          "box",
+          "slot",
+          "state",
+          "evidence_ref",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "move_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "move_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "collection": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "folder": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "from_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "from_series": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "from_box": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "from_slot": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "to_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "to_series": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "to_box": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "to_slot": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "move_id",
+          "collection",
+          "folder",
+          "from_version",
+          "from_series",
+          "from_box",
+          "from_slot",
+          "to_version",
+          "to_series",
+          "to_box",
+          "to_slot",
+          "evidence_ref",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "collection",
+    "old_version",
+    "new_version",
+    "expected_folders",
+    "current_observations",
+    "move_records"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,70 @@
+{
+  "scope": "Supplied fictional record evidence only",
+  "results": [
+    {
+      "key": "Q1",
+      "status": "hold",
+      "refs": [
+        "E1",
+        "E2",
+        "LINEAGE-1",
+        "LINEAGE-2",
+        "ROOT-E-A"
+      ],
+      "reason": "Two derivative citations document just one root, below minimum.",
+      "valid_citations": 2,
+      "distinct_roots": 1,
+      "minimum_roots": 2,
+      "covered_root_aliases": [
+        "ROOT-A"
+      ]
+    },
+    {
+      "key": "Q2",
+      "status": "verified",
+      "refs": [
+        "E3",
+        "E4",
+        "LINEAGE-4",
+        "ROOT-E-C",
+        "ROOT-E-D"
+      ],
+      "reason": "Two valid citations document distinct roots.",
+      "valid_citations": 2,
+      "distinct_roots": 2,
+      "minimum_roots": 2,
+      "covered_root_aliases": [
+        "ROOT-C",
+        "ROOT-D"
+      ]
+    },
+    {
+      "key": "Q3",
+      "status": "hold",
+      "refs": [
+        "E5"
+      ],
+      "reason": "Known citation row lacks admin ID; no root coverage credit.",
+      "valid_citations": 0,
+      "distinct_roots": 0,
+      "minimum_roots": 1,
+      "covered_root_aliases": []
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "valid_citations": 4,
+    "documented_unique_roots": 3,
+    "minimum_met_questions": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic metadata only; no independent source verification or real-world conclusions."
+  ],
+  "external_action_taken": false
+}

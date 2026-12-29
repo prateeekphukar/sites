@@ -1,0 +1,203 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "documented_range": 1,
+    "hold_incomplete_or_overlap": 3
+  },
+  "registers": [
+    {
+      "gap_count": 0,
+      "interval_records": [
+        {
+          "record_id": "R1",
+          "status": "valid_interval"
+        },
+        {
+          "record_id": "R2",
+          "status": "valid_interval"
+        }
+      ],
+      "numbers": [
+        {
+          "covering_count": 1,
+          "number": 1,
+          "states": [
+            "issued"
+          ],
+          "status": "issued"
+        },
+        {
+          "covering_count": 1,
+          "number": 2,
+          "states": [
+            "issued"
+          ],
+          "status": "issued"
+        },
+        {
+          "covering_count": 2,
+          "number": 3,
+          "states": [
+            "issued",
+            "voided"
+          ],
+          "status": "overlap"
+        },
+        {
+          "covering_count": 1,
+          "number": 4,
+          "states": [
+            "voided"
+          ],
+          "status": "voided"
+        },
+        {
+          "covering_count": 1,
+          "number": 5,
+          "states": [
+            "voided"
+          ],
+          "status": "voided"
+        }
+      ],
+      "overlap_count": 1,
+      "register": "REG1",
+      "required_numbers": 5,
+      "single_covered": 4,
+      "status": "hold_incomplete_or_overlap",
+      "union_covered": 5
+    },
+    {
+      "gap_count": 1,
+      "interval_records": [
+        {
+          "record_id": "R3",
+          "status": "valid_interval"
+        },
+        {
+          "record_id": "R4",
+          "status": "valid_interval"
+        }
+      ],
+      "numbers": [
+        {
+          "covering_count": 1,
+          "number": 1,
+          "states": [
+            "issued"
+          ],
+          "status": "issued"
+        },
+        {
+          "covering_count": 1,
+          "number": 2,
+          "states": [
+            "issued"
+          ],
+          "status": "issued"
+        },
+        {
+          "covering_count": 0,
+          "number": 3,
+          "states": [],
+          "status": "gap"
+        },
+        {
+          "covering_count": 1,
+          "number": 4,
+          "states": [
+            "voided"
+          ],
+          "status": "voided"
+        },
+        {
+          "covering_count": 1,
+          "number": 5,
+          "states": [
+            "voided"
+          ],
+          "status": "voided"
+        }
+      ],
+      "overlap_count": 0,
+      "register": "REG2",
+      "required_numbers": 5,
+      "single_covered": 4,
+      "status": "hold_incomplete_or_overlap",
+      "union_covered": 4
+    },
+    {
+      "gap_count": 0,
+      "interval_records": [
+        {
+          "record_id": "R5",
+          "status": "valid_interval"
+        },
+        {
+          "record_id": "R6",
+          "status": "valid_interval"
+        },
+        {
+          "record_id": "R7",
+          "status": "valid_interval"
+        }
+      ],
+      "numbers": [
+        {
+          "covering_count": 1,
+          "number": 1,
+          "states": [
+            "issued"
+          ],
+          "status": "issued"
+        },
+        {
+          "covering_count": 1,
+          "number": 2,
+          "states": [
+            "reserved"
+          ],
+          "status": "reserved"
+        },
+        {
+          "covering_count": 1,
+          "number": 3,
+          "states": [
+            "voided"
+          ],
+          "status": "voided"
+        }
+      ],
+      "overlap_count": 0,
+      "register": "REG3",
+      "required_numbers": 3,
+      "single_covered": 3,
+      "status": "documented_range",
+      "union_covered": 3
+    },
+    {
+      "gap_count": null,
+      "interval_records": [],
+      "numbers": [
+        {
+          "covering_count": null,
+          "number": 1,
+          "states": [],
+          "status": "hold_register"
+        },
+        {
+          "covering_count": null,
+          "number": 2,
+          "states": [],
+          "status": "hold_register"
+        }
+      ],
+      "overlap_count": null,
+      "register": "REG4",
+      "required_numbers": 2,
+      "single_covered": null,
+      "status": "hold_incomplete_or_overlap",
+      "union_covered": null
+    }
+  ]
+}

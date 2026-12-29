@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old rule counterexample",
+    "input_change": "F2 correct final BOX-B/2 but move prior BOX-Z/2",
+    "expected": "Hold wrong old link",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unchanged",
+    "input_change": "F3 explicit unchanged no move evidence",
+    "expected": "Verified unchanged",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate current slot",
+    "input_change": "F4/F5 both SER-B/BOX-D/1",
+    "expected": "Hold both",
+    "model_executed": false
+  },
+  {
+    "scenario": "Different box reuse",
+    "input_change": "F1 BOX-B/1 and F4 BOX-D/1",
+    "expected": "No conflict",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "F6 blank ID",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown record type",
+    "input_change": "Add populated unsupported type with evidence",
+    "expected": "Separate unclassified held; known subject blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID with required key retained",
+    "expected": "Hold known subject, never omit denominator",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,133 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "conflict_retained": 1,
+    "hold_review_incomplete": 1
+  },
+  "fields": [
+    {
+      "all_required_reviewed": true,
+      "assertions": [
+        {
+          "assertion_id": "A1",
+          "declared_value": "VALUE-A",
+          "observed_value": "VALUE-A",
+          "status": "recorded_reviewed"
+        },
+        {
+          "assertion_id": "A2",
+          "declared_value": "VALUE-A",
+          "observed_value": "VALUE-A",
+          "status": "recorded_reviewed"
+        },
+        {
+          "assertion_id": "A3",
+          "declared_value": "VALUE-B",
+          "observed_value": "VALUE-B",
+          "status": "recorded_reviewed"
+        }
+      ],
+      "conflict": true,
+      "declared_conflict": true,
+      "declared_variant_groups": [
+        {
+          "assertions": [
+            "A1",
+            "A2"
+          ],
+          "value_alias": "VALUE-A"
+        },
+        {
+          "assertions": [
+            "A3"
+          ],
+          "value_alias": "VALUE-B"
+        }
+      ],
+      "distinct_observed_values": 2,
+      "field": "FIELD1",
+      "question": "Q1",
+      "recorded": 3,
+      "required": 3,
+      "review_coverage": "1.000000",
+      "reviewed": 3,
+      "status": "conflict_retained",
+      "variant_groups": [
+        {
+          "assertions": [
+            "A1",
+            "A2"
+          ],
+          "value_alias": "VALUE-A"
+        },
+        {
+          "assertions": [
+            "A3"
+          ],
+          "value_alias": "VALUE-B"
+        }
+      ]
+    },
+    {
+      "all_required_reviewed": false,
+      "assertions": [
+        {
+          "assertion_id": "A1",
+          "declared_value": "VALUE-A",
+          "observed_value": "VALUE-A",
+          "status": "recorded_open"
+        },
+        {
+          "assertion_id": "A2",
+          "declared_value": "VALUE-B",
+          "observed_value": null,
+          "status": "hold_review_link_mismatch"
+        },
+        {
+          "assertion_id": "A3",
+          "declared_value": "VALUE-C",
+          "observed_value": null,
+          "status": "hold_invalid"
+        }
+      ],
+      "conflict": false,
+      "declared_conflict": true,
+      "declared_variant_groups": [
+        {
+          "assertions": [
+            "A1"
+          ],
+          "value_alias": "VALUE-A"
+        },
+        {
+          "assertions": [
+            "A2"
+          ],
+          "value_alias": "VALUE-B"
+        },
+        {
+          "assertions": [
+            "A3"
+          ],
+          "value_alias": "VALUE-C"
+        }
+      ],
+      "distinct_observed_values": 1,
+      "field": "FIELD1",
+      "question": "Q2",
+      "recorded": 1,
+      "required": 3,
+      "review_coverage": "0.000000",
+      "reviewed": 0,
+      "status": "hold_review_incomplete",
+      "variant_groups": [
+        {
+          "assertions": [
+            "A1"
+          ],
+          "value_alias": "VALUE-A"
+        }
+      ]
+    }
+  ]
+}

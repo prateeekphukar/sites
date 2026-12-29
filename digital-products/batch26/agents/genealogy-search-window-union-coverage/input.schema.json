@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Genealogy Search Window Union Coverage Input",
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "collection": {
+      "type": "string",
+      "minLength": 1
+    },
+    "query_variant": {
+      "type": "string",
+      "minLength": 1
+    },
+    "start_year": {
+      "type": "integer",
+      "minimum": 1800,
+      "maximum": 2100
+    },
+    "end_year": {
+      "type": "integer",
+      "minimum": 1800,
+      "maximum": 2100
+    },
+    "search_attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "attempt_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "question": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "collection": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "query_variant": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "start_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "end_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "outcome": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "receipt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "attempt_id",
+          "question",
+          "collection",
+          "query_variant",
+          "start_year",
+          "end_year",
+          "outcome",
+          "receipt",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "question",
+    "collection",
+    "query_variant",
+    "start_year",
+    "end_year",
+    "search_attempts"
+  ],
+  "additionalProperties": false
+}

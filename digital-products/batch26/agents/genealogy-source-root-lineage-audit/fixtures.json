@@ -1,0 +1,445 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "question": "QUESTION-A",
+      "minimum_distinct_roots": 2,
+      "root_inventory": [
+        {
+          "root_admin_id": "R1",
+          "root": "ROOT-A",
+          "locator": "LOC-A",
+          "evidence_ref": "RR1"
+        },
+        {
+          "root_admin_id": "R2",
+          "root": "ROOT-B",
+          "locator": "LOC-B",
+          "evidence_ref": "RR2"
+        },
+        {
+          "root_admin_id": null,
+          "root": "ROOT-C",
+          "locator": "LOC-C",
+          "evidence_ref": "RR3"
+        }
+      ],
+      "citation_records": [
+        {
+          "citation_id": "C1",
+          "question": "QUESTION-A",
+          "root": "ROOT-A",
+          "kind": "DERIVATIVE",
+          "locator": "DER-1",
+          "lineage_evidence": "LR1",
+          "citation_evidence": "ER1",
+          "record_type": "citation"
+        },
+        {
+          "citation_id": "C2",
+          "question": "QUESTION-A",
+          "root": "ROOT-A",
+          "kind": "DERIVATIVE",
+          "locator": "DER-2",
+          "lineage_evidence": "LR2",
+          "citation_evidence": "ER2",
+          "record_type": "citation"
+        },
+        {
+          "citation_id": "C3",
+          "question": "QUESTION-A",
+          "root": "ROOT-C",
+          "kind": "ROOT",
+          "locator": "LOC-C",
+          "lineage_evidence": null,
+          "citation_evidence": "ER3",
+          "record_type": "citation"
+        },
+        {
+          "citation_id": "C4",
+          "question": "QUESTION-A",
+          "root": null,
+          "kind": "DERIVATIVE",
+          "locator": "DER-4",
+          "lineage_evidence": "LR4",
+          "citation_evidence": "ER4",
+          "record_type": "citation"
+        },
+        {
+          "citation_id": null,
+          "question": null,
+          "root": null,
+          "kind": null,
+          "locator": null,
+          "lineage_evidence": null,
+          "citation_evidence": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two documented derivative citations both ROOT-A; qualifying citations2 but distinct roots1; target2 shortfall1, ROOT-C missing admin held.",
+      "limitations": [
+        "Fictitious synthetic metadata only. No real persons, identity/kinship, records or ownership, actual archival access, handling, retention, research or truth claims."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See explicit logical results, grouping and held/invalid/partial metrics.",
+          "needed_clarification": "Resolve supplied evidence independently; do not infer facts."
+        }
+      ],
+      "results": [
+        {
+          "key": "ROOT-A",
+          "state": "covered_root_recorded",
+          "qualifying_citation_count": 2,
+          "evidence_refs": [
+            "RR1",
+            "LR1",
+            "ER1",
+            "LR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "ROOT-B",
+          "state": "missing_citation",
+          "qualifying_citation_count": 0,
+          "evidence_refs": [
+            "RR2"
+          ]
+        },
+        {
+          "key": "ROOT-C",
+          "state": "held_missing_admin",
+          "qualifying_citation_count": 0,
+          "evidence_refs": [
+            "RR3",
+            "ER3"
+          ]
+        }
+      ],
+      "known_root_count": 3,
+      "qualifying_citation_count": 2,
+      "distinct_covered_root_count": 1,
+      "minimum_distinct_roots": 2,
+      "shortfall": 1,
+      "held_root_count": 1,
+      "unidentified_partial_rows": 1,
+      "minimum_met": false
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "question": "QUESTION-A",
+        "minimum_distinct_roots": 2,
+        "root_inventory": [
+          {
+            "root_admin_id": "R1",
+            "root": "ROOT-A",
+            "locator": "LOC-A",
+            "evidence_ref": "RR1"
+          },
+          {
+            "root_admin_id": "R2",
+            "root": "ROOT-B",
+            "locator": "LOC-B",
+            "evidence_ref": "RR2"
+          },
+          {
+            "root_admin_id": null,
+            "root": "ROOT-C",
+            "locator": "LOC-C",
+            "evidence_ref": "RR3"
+          }
+        ],
+        "citation_records": [
+          {
+            "citation_id": "C1",
+            "question": "QUESTION-A",
+            "root": "ROOT-A",
+            "kind": "DERIVATIVE",
+            "locator": "DER-1",
+            "lineage_evidence": "LR1",
+            "citation_evidence": "ER1",
+            "record_type": "citation"
+          },
+          {
+            "citation_id": "C2",
+            "question": "QUESTION-A",
+            "root": "ROOT-A",
+            "kind": "DERIVATIVE",
+            "locator": "DER-2",
+            "lineage_evidence": "LR2",
+            "citation_evidence": "ER2",
+            "record_type": "citation"
+          },
+          {
+            "citation_id": "C3",
+            "question": "QUESTION-A",
+            "root": "ROOT-C",
+            "kind": "ROOT",
+            "locator": "LOC-C",
+            "lineage_evidence": null,
+            "citation_evidence": "ER3",
+            "record_type": "citation"
+          },
+          {
+            "citation_id": "C4",
+            "question": "QUESTION-A",
+            "root": null,
+            "kind": "DERIVATIVE",
+            "locator": "DER-4",
+            "lineage_evidence": "LR4",
+            "citation_evidence": "ER4",
+            "record_type": "citation"
+          },
+          {
+            "citation_id": null,
+            "question": null,
+            "root": null,
+            "kind": null,
+            "locator": null,
+            "lineage_evidence": null,
+            "citation_evidence": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "question": "QUESTION-A",
+        "minimum_distinct_roots": 2,
+        "root_inventory": [
+          {
+            "root": "ROOT-A",
+            "locator": "LOC-A",
+            "evidence_ref": "RR1"
+          },
+          {
+            "root_admin_id": "R2",
+            "root": "ROOT-B",
+            "locator": "LOC-B",
+            "evidence_ref": "RR2"
+          },
+          {
+            "root_admin_id": null,
+            "root": "ROOT-C",
+            "locator": "LOC-C",
+            "evidence_ref": "RR3"
+          }
+        ],
+        "citation_records": [
+          {
+            "citation_id": "C1",
+            "question": "QUESTION-A",
+            "root": "ROOT-A",
+            "kind": "DERIVATIVE",
+            "locator": "DER-1",
+            "lineage_evidence": "LR1",
+            "citation_evidence": "ER1",
+            "record_type": "citation"
+          },
+          {
+            "citation_id": "C2",
+            "question": "QUESTION-A",
+            "root": "ROOT-A",
+            "kind": "DERIVATIVE",
+            "locator": "DER-2",
+            "lineage_evidence": "LR2",
+            "citation_evidence": "ER2",
+            "record_type": "citation"
+          },
+          {
+            "citation_id": "C3",
+            "question": "QUESTION-A",
+            "root": "ROOT-C",
+            "kind": "ROOT",
+            "locator": "LOC-C",
+            "lineage_evidence": null,
+            "citation_evidence": "ER3",
+            "record_type": "citation"
+          },
+          {
+            "citation_id": "C4",
+            "question": "QUESTION-A",
+            "root": null,
+            "kind": "DERIVATIVE",
+            "locator": "DER-4",
+            "lineage_evidence": "LR4",
+            "citation_evidence": "ER4",
+            "record_type": "citation"
+          },
+          {
+            "citation_id": null,
+            "question": null,
+            "root": null,
+            "kind": null,
+            "locator": null,
+            "lineage_evidence": null,
+            "citation_evidence": null,
+            "record_type": null
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two documented derivative citations both ROOT-A; qualifying citations2 but distinct roots1; target2 shortfall1, ROOT-C missing admin held.",
+        "limitations": [
+          "Fictitious synthetic metadata only. No real persons, identity/kinship, records or ownership, actual archival access, handling, retention, research or truth claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit logical results, grouping and held/invalid/partial metrics.",
+            "needed_clarification": "Resolve supplied evidence independently; do not infer facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "ROOT-A",
+            "state": "covered_root_recorded",
+            "qualifying_citation_count": 2,
+            "evidence_refs": [
+              "RR1",
+              "LR1",
+              "ER1",
+              "LR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "ROOT-B",
+            "state": "missing_citation",
+            "qualifying_citation_count": 0,
+            "evidence_refs": [
+              "RR2"
+            ]
+          },
+          {
+            "key": "ROOT-C",
+            "state": "held_missing_admin",
+            "qualifying_citation_count": 0,
+            "evidence_refs": [
+              "RR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_root_count": 3,
+        "qualifying_citation_count": 2,
+        "distinct_covered_root_count": 1,
+        "minimum_distinct_roots": 2,
+        "shortfall": 1,
+        "held_root_count": 1,
+        "unidentified_partial_rows": 1,
+        "minimum_met": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictitious synthetic metadata only. No real persons, identity/kinship, records or ownership, actual archival access, handling, retention, research or truth claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit logical results, grouping and held/invalid/partial metrics.",
+            "needed_clarification": "Resolve supplied evidence independently; do not infer facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "ROOT-A",
+            "state": "covered_root_recorded",
+            "qualifying_citation_count": 2,
+            "evidence_refs": [
+              "RR1",
+              "LR1",
+              "ER1",
+              "LR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "ROOT-B",
+            "state": "missing_citation",
+            "qualifying_citation_count": 0,
+            "evidence_refs": [
+              "RR2"
+            ]
+          },
+          {
+            "key": "ROOT-C",
+            "state": "held_missing_admin",
+            "qualifying_citation_count": 0,
+            "evidence_refs": [
+              "RR3",
+              "ER3"
+            ]
+          }
+        ],
+        "known_root_count": 3,
+        "qualifying_citation_count": 2,
+        "distinct_covered_root_count": 1,
+        "minimum_distinct_roots": 2,
+        "shortfall": 1,
+        "held_root_count": 1,
+        "unidentified_partial_rows": 1,
+        "minimum_met": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Two derivative citations same root, minimum2",
+      "expected_behavior": "Distinct count1, shortfall1; cite count two cannot satisfy minimum.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Add valid ROOT citation for distinct root B",
+      "expected_behavior": "Distinct count2; citation count3; only if unresolved scope cleared can minimum_met true.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "ROOT wrong locator, DERIVATIVE missing lineage evidence, orphan",
+      "expected_behavior": "Hold, no inferred independence.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Known missing admin/partial/blank",
+      "expected_behavior": "Known held, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

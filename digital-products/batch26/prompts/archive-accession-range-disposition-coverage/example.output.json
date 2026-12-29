@@ -1,0 +1,129 @@
+{
+  "scope": "Supplied fictional record evidence only",
+  "results": [
+    {
+      "key": "R1",
+      "status": "hold",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Interior number 3 receives two records; not clear.",
+      "covered": 5,
+      "gaps": 0,
+      "overlaps": 1,
+      "numbers": [
+        {
+          "number": 1,
+          "covering": 1,
+          "state": "issued"
+        },
+        {
+          "number": 2,
+          "covering": 1,
+          "state": "issued"
+        },
+        {
+          "number": 3,
+          "covering": 2,
+          "state": "overlap"
+        },
+        {
+          "number": 4,
+          "covering": 1,
+          "state": "voided"
+        },
+        {
+          "number": 5,
+          "covering": 1,
+          "state": "voided"
+        }
+      ]
+    },
+    {
+      "key": "R2",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "Number 3 has no covering record.",
+      "covered": 4,
+      "gaps": 1,
+      "overlaps": 0,
+      "numbers": [
+        {
+          "number": 1,
+          "covering": 1,
+          "state": "issued"
+        },
+        {
+          "number": 2,
+          "covering": 1,
+          "state": "issued"
+        },
+        {
+          "number": 3,
+          "covering": 0,
+          "state": "gap"
+        },
+        {
+          "number": 4,
+          "covering": 1,
+          "state": "voided"
+        },
+        {
+          "number": 5,
+          "covering": 1,
+          "state": "voided"
+        }
+      ]
+    },
+    {
+      "key": "R3",
+      "status": "hold",
+      "refs": [
+        "E5",
+        "E6",
+        "E7"
+      ],
+      "reason": "Explicit reserved valid; number 3 record missing admin, excluded from valid coverage, unresolved.",
+      "covered": 2,
+      "gaps": 1,
+      "overlaps": 0,
+      "numbers": [
+        {
+          "number": 1,
+          "covering": 1,
+          "state": "reserved"
+        },
+        {
+          "number": 2,
+          "covering": 1,
+          "state": "issued"
+        },
+        {
+          "number": 3,
+          "covering": 0,
+          "state": "gap"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 0,
+    "held": 3,
+    "unclassified": 1,
+    "covered_number_union": 11,
+    "gap_numbers": 2,
+    "overlap_numbers": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic metadata only; no independent source verification or real-world conclusions."
+  ],
+  "external_action_taken": false
+}

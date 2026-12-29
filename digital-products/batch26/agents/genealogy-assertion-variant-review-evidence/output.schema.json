@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Genealogy Assertion Variant Review Evidence Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "reviewed_recorded",
+              "held_source_mismatch",
+              "held_missing_admin",
+              "gap",
+              "held_overlap",
+              "covered_recorded",
+              "held_duplicate",
+              "held_wrong_revision",
+              "held_evidence",
+              "held_unknown_type",
+              "held_scope",
+              "held_incomplete",
+              "held_mismatch",
+              "held_invalid",
+              "held_ordinal_conflict",
+              "held_part_alias_conflict",
+              "held_prior_link",
+              "held_duplicate_slot",
+              "missing_observation",
+              "missing_citation",
+              "moved_recorded",
+              "unchanged_recorded",
+              "covered_root_recorded",
+              "inaccessible_only",
+              "no_attempt_covered",
+              "open_recorded"
+            ]
+          },
+          "value_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "source_root": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "source_locator": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "key",
+          "state",
+          "value_alias",
+          "source_root",
+          "source_locator",
+          "evidence_refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "known_required_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reviewed_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "open_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "held_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "distinct_observed_value_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "conflict_present": {
+      "type": "boolean"
+    },
+    "unidentified_partial_rows": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "results",
+    "known_required_count",
+    "reviewed_count",
+    "open_count",
+    "held_count",
+    "distinct_observed_value_count",
+    "conflict_present",
+    "unidentified_partial_rows"
+  ],
+  "additionalProperties": false
+}

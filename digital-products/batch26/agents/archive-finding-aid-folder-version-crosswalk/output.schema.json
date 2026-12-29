@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Archive Finding Aid Folder Version Crosswalk Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "moved_recorded",
+              "held_prior_link",
+              "unchanged_recorded",
+              "held_missing_admin",
+              "gap",
+              "held_overlap",
+              "covered_recorded",
+              "held_duplicate",
+              "held_wrong_revision",
+              "held_evidence",
+              "held_unknown_type",
+              "held_scope",
+              "held_incomplete",
+              "held_mismatch",
+              "held_invalid",
+              "held_ordinal_conflict",
+              "held_part_alias_conflict",
+              "held_duplicate_slot",
+              "held_source_mismatch",
+              "missing_observation",
+              "missing_citation",
+              "covered_root_recorded",
+              "inaccessible_only",
+              "no_attempt_covered",
+              "reviewed_recorded",
+              "open_recorded"
+            ]
+          },
+          "new_location": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "key",
+          "state",
+          "new_location",
+          "evidence_refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "known_required_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "assessed_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "moved_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unchanged_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "held_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "duplicate_slot_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unidentified_partial_rows": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "results",
+    "known_required_count",
+    "assessed_count",
+    "moved_count",
+    "unchanged_count",
+    "held_count",
+    "duplicate_slot_count",
+    "unidentified_partial_rows"
+  ],
+  "additionalProperties": false
+}

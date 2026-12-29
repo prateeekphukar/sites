@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old review-complete counterexample",
+    "input_change": "Q1 three valid reviews, values X/X/Y",
+    "expected": "3 reviewed yet 2 variants conflict persists",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong locator",
+    "input_change": "Q2 A4 LOC-Z vs LOC-D",
+    "expected": "Hold A4 review; retain variant",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit OPEN",
+    "input_change": "Q2 A5 OPEN/null final evidence",
+    "expected": "Known open not missing",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Q3 A7 ID blank",
+    "expected": "Hold known assertion",
+    "model_executed": false
+  },
+  {
+    "scenario": "Same variant",
+    "input_change": "Q1 A1/A2 VAL-X",
+    "expected": "One distinct variant, not two",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown record type",
+    "input_change": "Add populated unsupported type with evidence",
+    "expected": "Separate unclassified held; known subject blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID with required key retained",
+    "expected": "Hold known subject, never omit denominator",
+    "model_executed": false
+  }
+]

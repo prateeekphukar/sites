@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Archive Accession Range Disposition Coverage Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "number": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "covering_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "state": {
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              "gap",
+              "held_overlap",
+              "covered_recorded",
+              "held_duplicate",
+              "held_wrong_revision",
+              "held_evidence",
+              "held_unknown_type",
+              "held_scope",
+              "held_incomplete",
+              "held_missing_admin",
+              "held_mismatch",
+              "held_invalid",
+              "held_ordinal_conflict",
+              "held_part_alias_conflict",
+              "held_prior_link",
+              "held_duplicate_slot",
+              "held_source_mismatch",
+              "missing_observation",
+              "missing_citation",
+              "moved_recorded",
+              "unchanged_recorded",
+              "covered_root_recorded",
+              "inaccessible_only",
+              "no_attempt_covered",
+              "reviewed_recorded",
+              "open_recorded"
+            ]
+          },
+          "disposition": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "key",
+          "number",
+          "covering_count",
+          "state",
+          "disposition",
+          "evidence_refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "known_number_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "exactly_one_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "union_covered_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "gap_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "overlap_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "invalid_record_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unidentified_partial_rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "complete_scope": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "results",
+    "known_number_count",
+    "exactly_one_count",
+    "union_covered_count",
+    "gap_count",
+    "overlap_count",
+    "invalid_record_count",
+    "unidentified_partial_rows",
+    "complete_scope"
+  ],
+  "additionalProperties": false
+}

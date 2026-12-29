@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Genealogy Source Root Lineage Audit Input",
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "minimum_distinct_roots": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "root_inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "root_admin_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "root": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "locator": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "root_admin_id",
+          "root",
+          "locator",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "citation_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "citation_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "question": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "root": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "kind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "locator": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "lineage_evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "citation_evidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "record_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "citation_id",
+          "question",
+          "root",
+          "kind",
+          "locator",
+          "lineage_evidence",
+          "citation_evidence",
+          "record_type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "question",
+    "minimum_distinct_roots",
+    "root_inventory",
+    "citation_records"
+  ],
+  "additionalProperties": false
+}

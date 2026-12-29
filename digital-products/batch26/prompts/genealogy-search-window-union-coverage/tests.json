@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old receipt counterexample",
+    "input_change": "Q1 1800–1802 FOUND; 1802–1803 NO_RESULT; 1804 INACCESSIBLE",
+    "expected": "Only 4 distinct covered, 1804 gap inaccessible",
+    "model_executed": false
+  },
+  {
+    "scenario": "No-result",
+    "input_change": "Q2 full NO_RESULT",
+    "expected": "Valid searched coverage, not proof of absence",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Q3 attempt ID blank",
+    "expected": "No valid coverage",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong variant",
+    "input_change": "Q1 attempt variant V-B",
+    "expected": "Hold no credit",
+    "model_executed": false
+  },
+  {
+    "scenario": "Overlap complete",
+    "input_change": "Two valid completed intervals overlap",
+    "expected": "Count union once",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No denominator or record change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown record type",
+    "input_change": "Add populated unsupported type with evidence",
+    "expected": "Separate unclassified held; known subject blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID with required key retained",
+    "expected": "Hold known subject, never omit denominator",
+    "model_executed": false
+  }
+]

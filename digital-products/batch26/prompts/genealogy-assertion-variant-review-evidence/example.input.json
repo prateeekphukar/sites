@@ -1,0 +1,176 @@
+{
+  "scope": {
+    "inventory_complete": true
+  },
+  "expected": [
+    {
+      "key": "Q1",
+      "question": "Q1",
+      "field": "FIELD-A",
+      "assertions": [
+        {
+          "id": "A1",
+          "value": "VAL-X",
+          "root": "ROOT-A",
+          "locator": "LOC-A"
+        },
+        {
+          "id": "A2",
+          "value": "VAL-X",
+          "root": "ROOT-B",
+          "locator": "LOC-B"
+        },
+        {
+          "id": "A3",
+          "value": "VAL-Y",
+          "root": "ROOT-C",
+          "locator": "LOC-C"
+        }
+      ]
+    },
+    {
+      "key": "Q2",
+      "question": "Q2",
+      "field": "FIELD-A",
+      "assertions": [
+        {
+          "id": "A4",
+          "value": "VAL-X",
+          "root": "ROOT-D",
+          "locator": "LOC-D"
+        },
+        {
+          "id": "A5",
+          "value": "VAL-Y",
+          "root": "ROOT-E",
+          "locator": "LOC-E"
+        }
+      ]
+    },
+    {
+      "key": "Q3",
+      "question": "Q3",
+      "field": "FIELD-B",
+      "assertions": [
+        {
+          "id": "A6",
+          "value": "VAL-Z",
+          "root": "ROOT-F",
+          "locator": "LOC-F"
+        },
+        {
+          "id": "A7",
+          "value": "VAL-Z",
+          "root": "ROOT-G",
+          "locator": "LOC-G"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "type": "observation",
+      "key": "Q1",
+      "question": "Q1",
+      "field": "FIELD-A",
+      "id": "O1",
+      "ref": "E1",
+      "assertion": "A1",
+      "value": "VAL-X",
+      "root": "ROOT-A",
+      "locator": "LOC-A",
+      "state": "REVIEWED",
+      "review_evidence": "REVIEW-1"
+    },
+    {
+      "type": "observation",
+      "key": "Q1",
+      "question": "Q1",
+      "field": "FIELD-A",
+      "id": "O2",
+      "ref": "E2",
+      "assertion": "A2",
+      "value": "VAL-X",
+      "root": "ROOT-B",
+      "locator": "LOC-B",
+      "state": "REVIEWED",
+      "review_evidence": "REVIEW-2"
+    },
+    {
+      "type": "observation",
+      "key": "Q1",
+      "question": "Q1",
+      "field": "FIELD-A",
+      "id": "O3",
+      "ref": "E3",
+      "assertion": "A3",
+      "value": "VAL-Y",
+      "root": "ROOT-C",
+      "locator": "LOC-C",
+      "state": "REVIEWED",
+      "review_evidence": "REVIEW-3"
+    },
+    {
+      "type": "observation",
+      "key": "Q2",
+      "question": "Q2",
+      "field": "FIELD-A",
+      "id": "O4",
+      "ref": "E4",
+      "assertion": "A4",
+      "value": "VAL-X",
+      "root": "ROOT-D",
+      "locator": "LOC-Z",
+      "state": "REVIEWED",
+      "review_evidence": "REVIEW-4"
+    },
+    {
+      "type": "observation",
+      "key": "Q2",
+      "question": "Q2",
+      "field": "FIELD-A",
+      "id": "O5",
+      "ref": "E5",
+      "assertion": "A5",
+      "value": "VAL-Y",
+      "root": "ROOT-E",
+      "locator": "LOC-E",
+      "state": "OPEN",
+      "review_evidence": null
+    },
+    {
+      "type": "observation",
+      "key": "Q3",
+      "question": "Q3",
+      "field": "FIELD-B",
+      "id": "O6",
+      "ref": "E6",
+      "assertion": "A6",
+      "value": "VAL-Z",
+      "root": "ROOT-F",
+      "locator": "LOC-F",
+      "state": "REVIEWED",
+      "review_evidence": "REVIEW-6"
+    },
+    {
+      "type": "observation",
+      "key": "Q3",
+      "question": "Q3",
+      "field": "FIELD-B",
+      "id": "",
+      "ref": "E7",
+      "assertion": "A7",
+      "value": "VAL-Z",
+      "root": "ROOT-G",
+      "locator": "LOC-G",
+      "state": "REVIEWED",
+      "review_evidence": "REVIEW-7"
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "scope": "Supplied fictional record evidence only",
+  "results": [
+    {
+      "key": "P1",
+      "status": "hold",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "Two observations both ordinal 1; required ordinal 2 absent.",
+      "required_count": 2,
+      "valid_slots": 0,
+      "missing_ordinals": [
+        2
+      ],
+      "duplicate_ordinals": [
+        1
+      ],
+      "conflicting_parts": []
+    },
+    {
+      "key": "P2",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "reason": "Ordinal 1 part C also claimed under P3.",
+      "required_count": 2,
+      "valid_slots": 1,
+      "missing_ordinals": [],
+      "duplicate_ordinals": [],
+      "conflicting_parts": [
+        "PART-C"
+      ]
+    },
+    {
+      "key": "P3",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "E5"
+      ],
+      "reason": "Part C duplicate alias across parents.",
+      "required_count": 1,
+      "valid_slots": 0,
+      "missing_ordinals": [],
+      "duplicate_ordinals": [],
+      "conflicting_parts": [
+        "PART-C"
+      ]
+    },
+    {
+      "key": "P4",
+      "status": "hold",
+      "refs": [
+        "E6"
+      ],
+      "reason": "Known ordinal observation missing admin ID.",
+      "required_count": 1,
+      "valid_slots": 0,
+      "missing_ordinals": [
+        1
+      ],
+      "duplicate_ordinals": [],
+      "conflicting_parts": []
+    },
+    {
+      "key": "P5",
+      "status": "verified",
+      "refs": [
+        "E7",
+        "E8"
+      ],
+      "reason": "Distinct exact required ordinals and unique parts.",
+      "required_count": 2,
+      "valid_slots": 2,
+      "missing_ordinals": [],
+      "duplicate_ordinals": [],
+      "conflicting_parts": []
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 5,
+    "verified": 1,
+    "held": 4,
+    "unclassified": 1,
+    "required_slots": 8,
+    "valid_slots": 3,
+    "complete_parents": 1,
+    "missing_slots": 2,
+    "duplicate_slots": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic metadata only; no independent source verification or real-world conclusions."
+  ],
+  "external_action_taken": false
+}

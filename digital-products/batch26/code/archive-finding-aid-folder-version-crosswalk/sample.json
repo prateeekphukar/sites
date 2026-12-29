@@ -1,0 +1,83 @@
+{
+  "collection": "COL1",
+  "oldVersion": "V1",
+  "newVersion": "V2",
+  "expected": [
+    {
+      "type": "expected",
+      "id": "E1",
+      "evidence": "E1",
+      "collection": "COL1",
+      "oldVersion": "V1",
+      "newVersion": "V2",
+      "folder": "F1",
+      "oldSeries": "SER",
+      "oldBox": "BOX-A",
+      "oldSlot": 1,
+      "newSeries": "SER",
+      "newBox": "BOX-B",
+      "newSlot": 1,
+      "state": "moved"
+    },
+    {
+      "type": "expected",
+      "id": "E2",
+      "evidence": "E2",
+      "collection": "COL1",
+      "oldVersion": "V1",
+      "newVersion": "V2",
+      "folder": "F2",
+      "oldSeries": "SER",
+      "oldBox": "BOX-B",
+      "oldSlot": 2,
+      "newSeries": "SER",
+      "newBox": "BOX-B",
+      "newSlot": 2,
+      "state": "unchanged"
+    }
+  ],
+  "observed": [
+    {
+      "type": "observed",
+      "id": "O1",
+      "evidence": "O1",
+      "collection": "COL1",
+      "version": "V2",
+      "folder": "F1",
+      "series": "SER",
+      "box": "BOX-B",
+      "slot": 1,
+      "state": "moved"
+    },
+    {
+      "type": "observed",
+      "id": "O2",
+      "evidence": "O2",
+      "collection": "COL1",
+      "version": "V2",
+      "folder": "F2",
+      "series": "SER",
+      "box": "BOX-B",
+      "slot": 2,
+      "state": "unchanged"
+    }
+  ],
+  "moves": [
+    {
+      "type": "move",
+      "id": "M1",
+      "evidence": "M1",
+      "collection": "COL1",
+      "oldVersion": "V1",
+      "newVersion": "V2",
+      "folder": "F1",
+      "oldSeries": "SER",
+      "oldBox": "BOX-X",
+      "oldSlot": 1,
+      "newSeries": "SER",
+      "newBox": "BOX-B",
+      "newSlot": 1,
+      "state": "moved"
+    }
+  ]
+}

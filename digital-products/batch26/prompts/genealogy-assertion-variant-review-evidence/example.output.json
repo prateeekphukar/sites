@@ -1,0 +1,112 @@
+{
+  "scope": "Supplied fictional record evidence only",
+  "results": [
+    {
+      "key": "Q1",
+      "status": "hold",
+      "refs": [
+        "E1",
+        "E2",
+        "E3",
+        "REVIEW-1",
+        "REVIEW-2",
+        "REVIEW-3"
+      ],
+      "reason": "All three reviewed, but two distinct values remain a conflict.",
+      "required_assertions": 3,
+      "reviewed": 3,
+      "open": 0,
+      "held_reviews": 0,
+      "distinct_values": 2,
+      "variant_groups": [
+        {
+          "value": "VAL-X",
+          "assertion_ids": [
+            "A1",
+            "A2"
+          ]
+        },
+        {
+          "value": "VAL-Y",
+          "assertion_ids": [
+            "A3"
+          ]
+        }
+      ],
+      "conflict": true
+    },
+    {
+      "key": "Q2",
+      "status": "hold",
+      "refs": [
+        "E4",
+        "E5"
+      ],
+      "reason": "A4 review wrong locator held, A5 explicitly OPEN; both supplied variants retained.",
+      "required_assertions": 2,
+      "reviewed": 0,
+      "open": 1,
+      "held_reviews": 1,
+      "distinct_values": 2,
+      "variant_groups": [
+        {
+          "value": "VAL-X",
+          "assertion_ids": [
+            "A4"
+          ]
+        },
+        {
+          "value": "VAL-Y",
+          "assertion_ids": [
+            "A5"
+          ]
+        }
+      ],
+      "conflict": true
+    },
+    {
+      "key": "Q3",
+      "status": "hold",
+      "refs": [
+        "E6",
+        "E7",
+        "REVIEW-6"
+      ],
+      "reason": "One variant, but A7 review lacks admin ID.",
+      "required_assertions": 2,
+      "reviewed": 1,
+      "open": 0,
+      "held_reviews": 1,
+      "distinct_values": 1,
+      "variant_groups": [
+        {
+          "value": "VAL-Z",
+          "assertion_ids": [
+            "A6",
+            "A7"
+          ]
+        }
+      ],
+      "conflict": false
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 0,
+    "held": 3,
+    "unclassified": 1,
+    "required_assertions": 7,
+    "reviewed_assertions": 4,
+    "open_assertions": 1,
+    "held_review_assertions": 2,
+    "conflicting_groups": 2,
+    "fully_reviewed_conflicting_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Supplied synthetic metadata only; no independent source verification or real-world conclusions."
+  ],
+  "external_action_taken": false
+}

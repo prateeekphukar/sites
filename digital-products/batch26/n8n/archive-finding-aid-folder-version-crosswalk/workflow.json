@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Archive finding aid folder version crosswalk",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0260000-0000-4000-8000-000000000031",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"collectionAlias\": \"COL-A\",\n    \"oldVersion\": \"V-OLD\",\n    \"newVersion\": \"V-NEW\"\n  },\n  \"expectedFolders\": [\n    {\n      \"collectionAlias\": \"COL-A\",\n      \"version\": \"V1\",\n      \"folderAlias\": \"A\",\n      \"folderRowId\": \"F-A\",\n      \"requirementRef\": \"Q-A\",\n      \"oldVersion\": \"V-OLD\",\n      \"newVersion\": \"V-NEW\",\n      \"oldSeries\": \"SERIES-A\",\n      \"oldBox\": \"BOX-1\",\n      \"oldSlot\": 1,\n      \"newSeries\": \"SERIES-A\",\n      \"newBox\": \"BOX-2\",\n      \"newSlot\": 1\n    },\n    {\n      \"collectionAlias\": \"COL-A\",\n      \"version\": \"V1\",\n      \"folderAlias\": \"B\",\n      \"folderRowId\": \"F-B\",\n      \"requirementRef\": \"Q-B\",\n      \"oldVersion\": \"V-OLD\",\n      \"newVersion\": \"V-NEW\",\n      \"oldSeries\": \"SERIES-A\",\n      \"oldBox\": \"BOX-1\",\n      \"oldSlot\": 2,\n      \"newSeries\": \"SERIES-A\",\n      \"newBox\": \"BOX-1\",\n      \"newSlot\": 2\n    },\n    {\n      \"collectionAlias\": \"COL-A\",\n      \"version\": \"V1\",\n      \"folderAlias\": \"C\",\n      \"folderRowId\": \"F-C\",\n      \"requirementRef\": \"Q-C\",\n      \"oldVersion\": \"V-OLD\",\n      \"newVersion\": \"V-NEW\",\n      \"oldSeries\": \"SERIES-A\",\n      \"oldBox\": \"BOX-3\",\n      \"oldSlot\": 1,\n      \"newSeries\": \"SERIES-A\",\n      \"newBox\": \"BOX-4\",\n      \"newSlot\": 1\n    }\n  ],\n  \"currentRecords\": [\n    {\n      \"collectionAlias\": \"COL-A\",\n      \"version\": \"V1\",\n      \"folderAlias\": \"A\",\n      \"recordId\": \"C-A\",\n      \"evidenceRef\": \"CE-A\",\n      \"currentVersion\": \"V-NEW\",\n      \"currentSeries\": \"SERIES-A\",\n      \"currentBox\": \"BOX-2\",\n      \"currentSlot\": 1,\n      \"state\": \"moved\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"collectionAlias\": \"COL-A\",\n      \"version\": \"V1\",\n      \"folderAlias\": \"B\",\n      \"recordId\": \"C-B\",\n      \"evidenceRef\": \"CE-B\",\n      \"currentVersion\": \"V-NEW\",\n      \"currentSeries\": \"SERIES-A\",\n      \"currentBox\": \"BOX-1\",\n      \"currentSlot\": 2,\n      \"state\": \"unchanged\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"collectionAlias\": \"COL-A\",\n      \"version\": \"V1\",\n      \"folderAlias\": \"C\",\n      \"recordId\": \"C-C\",\n      \"evidenceRef\": \"CE-C\",\n      \"currentVersion\": \"V-NEW\",\n      \"currentSeries\": \"SERIES-A\",\n      \"currentBox\": \"BOX-4\",\n      \"currentSlot\": 1,\n      \"state\": \"moved\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ],\n  \"moveRecords\": [\n    {\n      \"collectionAlias\": \"COL-A\",\n      \"version\": \"V1\",\n      \"folderAlias\": \"A\",\n      \"moveId\": \"M-A\",\n      \"evidenceRef\": \"ME-A\",\n      \"oldVersion\": \"V-OLD\",\n      \"newVersion\": \"V-NEW\",\n      \"oldSeries\": \"SERIES-A\",\n      \"oldBox\": \"BOX-1\",\n      \"oldSlot\": 1,\n      \"newSeries\": \"SERIES-A\",\n      \"newBox\": \"BOX-2\",\n      \"newSlot\": 1,\n      \"observedAt\": \"2027-01-24T09:00Z\"\n    },\n    {\n      \"collectionAlias\": \"COL-A\",\n      \"version\": \"V1\",\n      \"folderAlias\": \"C\",\n      \"moveId\": \"M-C\",\n      \"evidenceRef\": \"ME-C\",\n      \"oldVersion\": \"V-OLD\",\n      \"newVersion\": \"V-NEW\",\n      \"oldSeries\": \"SERIES-A\",\n      \"oldBox\": \"WRONG-OLD\",\n      \"oldSlot\": 1,\n      \"newSeries\": \"SERIES-A\",\n      \"newBox\": \"BOX-4\",\n      \"newSlot\": 1,\n      \"observedAt\": \"2027-01-24T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0260000-0000-4000-8000-000000000032",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const inputs=$input.all();if(inputs.length!==1||!inputs[0]?.json||typeof inputs[0].json!=='object'||Array.isArray(inputs[0].json))throw Error('one JSON envelope required');\nconst cfg=inputs[0].json,scope=cfg.scope;\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst obj=v=>v&&typeof v==='object'&&!Array.isArray(v);\nconst key=(...a)=>JSON.stringify(a);\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw Error(k+' must be bounded array');return cfg[k]};\nconst group=(rows,get)=>{let m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1})}}return m};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst unique=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n)};\nconst cutoff=stamp(cfg.cutoff),effective=stamp(scope?.effectiveAt);if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef)||cutoff===null||effective===null||effective>cutoff)throw Error('invalid scope or cutoff');\nconst fresh=v=>{const n=stamp(v);return n!==null&&n>=effective&&n<=cutoff};\nconst exact=(r,s,fields)=>fields.every(k=>id(r[k])&&r[k]===s[k]);\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst classify=(e,o,logical)=>{const em=group(e,logical),om=group(o,logical),unclassified=unlinked([['expected',e,logical],['observed',o,logical]]);for(const [k,rs] of om)if(!em.has(k))unclassified.push({source:'observed',logicalKey:k,rowCount:rs.length,reason:'unknown_key'});return {em,om,unclassified}};\nconst pct=(n,d)=>d===0?null:100*n/d;\nconst finish=(results,unclassified,extra={})=>[{json:{cutoff:new Date(cutoff*60000).toISOString().slice(0,16)+'Z',results,unclassified,unclassifiedHeld:unclassified.length,reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','exact','complete','optional_absent'].includes(r.route)),...extra}}];\nconst reqState=ls=>{const st=new Set(ls.map(({r})=>r.requirement));const v=ls[0].r.requirement;return st.size===1&&['required','optional'].includes(v)?v:'unknown'};\nconst coverage=(rows,unclassified,pred)=>{const req=rows.filter(r=>r.requirement==='required');return rows.some(r=>r.requirement==='unknown')||unclassified.some(r=>r.source==='expected')?null:pct(req.filter(pred).length,req.length)};\nif(!id(scope.collectionAlias)||!id(scope.oldVersion)||!id(scope.newVersion)||scope.oldVersion===scope.newVersion)throw Error('distinct declared folder versions required');\nconst expected=list('expectedFolders'),current=list('currentRecords'),moves=list('moveRecords'),logical=r=>id(r.folderAlias)?r.folderAlias:null;\nconst {em,om,unclassified}=classify(expected,current,logical),mm=group(moves,logical),ei=ix(expected,'folderRowId'),ci=ix(current,'recordId'),ce=ix(current,'evidenceRef'),mi=ix(moves,'moveId'),me=ix(moves,'evidenceRef');\nunclassified.push(...unlinked([['move',moves,logical]]));for(const [k,rs] of mm)if(!em.has(k))unclassified.push({source:'move',folderAlias:k,rowCount:rs.length,reason:'unknown_folder'});\nconst loc=(r,prefix)=>id(r[prefix+'Series'])&&id(r[prefix+'Box'])&&integer(r[prefix+'Slot'],1,50)?key(r[prefix+'Series'],r[prefix+'Box'],r[prefix+'Slot']):null;\nconst expectedNew=group(expected,r=>loc(r,'new')),observedNew=group(current,r=>loc(r,'current'));\nconst scoped=r=>exact(r,scope,['collectionAlias','version']),results=[];\nfor(const [k,ls] of em){const e=ls[0].r,rs=om.get(k)||[],ms=mm.get(k)||[];const old=loc(e,'old'),next=loc(e,'new');let route='held',reason='invalid_expected',state=null;\nif(ls.length===1&&scoped(e)&&unique(ei,e,'folderRowId')&&id(e.requirementRef)&&e.oldVersion===scope.oldVersion&&e.newVersion===scope.newVersion&&old!==null&&next!==null&&!dup(expectedNew,next)){\n if(rs.length===0){route='missing';reason='missing_current_record';}\n else if(rs.length!==1)reason='duplicate_current_record';\n else{const r=rs[0].r,now=loc(r,'current');\n if(!scoped(r)||r.currentVersion!==scope.newVersion||now!==next||dup(observedNew,now)||!unique(ci,r,'recordId')||!unique(ce,r,'evidenceRef')||!fresh(r.observedAt)||!['moved','unchanged'].includes(r.state))reason='invalid_current_record_or_duplicate_slot';\n else{state=r.state;if(old===next){if(state!=='unchanged'||ms.length!==0)reason='contradictory_unchanged_record';else{route='unchanged';reason=null;}}\n else if(state!=='moved'||ms.length!==1)reason='missing_or_duplicate_move_evidence';\n else{const m=ms[0].r;if(!scoped(m)||m.oldVersion!==scope.oldVersion||m.newVersion!==scope.newVersion||loc(m,'old')!==old||loc(m,'new')!==next||!unique(mi,m,'moveId')||!unique(me,m,'evidenceRef')||m.evidenceRef===r.evidenceRef||!fresh(m.observedAt)||stamp(m.observedAt)>stamp(r.observedAt))reason='invalid_prior_link_or_move_evidence';\n else{route='moved';reason=null;}}}}}\nresults.push({folderAlias:k,state,route,reason});}\nconst duplicates=[...new Set([...expectedNew.entries(),...observedNew.entries()].filter(([,rs])=>rs.length>1).map(([k])=>k))];\nreturn finish(results,unclassified,{requiredFolders:results.length,movedCount:results.filter(r=>r.route==='moved').length,unchangedCount:results.filter(r=>r.route==='unchanged').length,duplicateSlots:duplicates,coherentCoverage:unclassified.some(r=>r.source==='expected')?null:pct(results.filter(r=>['moved','unchanged'].includes(r.route)).length,results.length),reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['moved','unchanged'].includes(r.route))});"
+      },
+      "id": "b0260000-0000-4000-8000-000000000033",
+      "name": "Review Archive finding aid folder version crosswalk",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Archive finding aid folder version crosswalk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0261000-0000-4000-8000-000000000003",
+  "tags": []
+}

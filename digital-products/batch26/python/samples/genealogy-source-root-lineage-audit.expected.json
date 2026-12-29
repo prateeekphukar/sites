@@ -1,0 +1,78 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "below_distinct_root_minimum": 1,
+    "documented_root_minimum": 1,
+    "hold_invalid_records": 1
+  },
+  "questions": [
+    {
+      "citation_rows": 2,
+      "citations": [
+        {
+          "citation_id": "C1",
+          "root_alias": "ROOT1",
+          "status": "documented_derivative_citation"
+        },
+        {
+          "citation_id": "C2",
+          "root_alias": "ROOT1",
+          "status": "documented_derivative_citation"
+        }
+      ],
+      "covered_root_aliases": [
+        "ROOT1"
+      ],
+      "distinct_covered_roots": 1,
+      "documented_citations": 2,
+      "held_roots": [],
+      "question": "Q1",
+      "required_distinct_roots": 2,
+      "status": "below_distinct_root_minimum"
+    },
+    {
+      "citation_rows": 2,
+      "citations": [
+        {
+          "citation_id": "C3",
+          "root_alias": "ROOT1",
+          "status": "documented_root_citation"
+        },
+        {
+          "citation_id": "C4",
+          "root_alias": "ROOT2",
+          "status": "documented_derivative_citation"
+        }
+      ],
+      "covered_root_aliases": [
+        "ROOT1",
+        "ROOT2"
+      ],
+      "distinct_covered_roots": 2,
+      "documented_citations": 2,
+      "held_roots": [],
+      "question": "Q2",
+      "required_distinct_roots": 2,
+      "status": "documented_root_minimum"
+    },
+    {
+      "citation_rows": 1,
+      "citations": [
+        {
+          "citation_id": "C5",
+          "root_alias": "ROOT1",
+          "status": "hold_unknown_or_invalid_root"
+        }
+      ],
+      "covered_root_aliases": [],
+      "distinct_covered_roots": 0,
+      "documented_citations": 0,
+      "held_roots": [
+        "ROOT1"
+      ],
+      "question": "Q3",
+      "required_distinct_roots": 1,
+      "status": "hold_invalid_records"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "question": "Q1",
+  "field": "FIELD-A",
+  "required": 3,
+  "reviewed": 3,
+  "coveragePct": 100,
+  "distinctValues": 2,
+  "conflict": true,
+  "variantGroups": [
+    {
+      "value": "VAL-A",
+      "assertions": [
+        "AS1",
+        "AS2"
+      ],
+      "sourceRecords": [
+        {
+          "assertion": "AS1",
+          "root": "ROOT-A",
+          "locator": "LOC-A"
+        },
+        {
+          "assertion": "AS2",
+          "root": "ROOT-B",
+          "locator": "LOC-B"
+        }
+      ]
+    },
+    {
+      "value": "VAL-B",
+      "assertions": [
+        "AS3"
+      ],
+      "sourceRecords": [
+        {
+          "assertion": "AS3",
+          "root": "ROOT-C",
+          "locator": "LOC-C"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "assertion": "AS1",
+      "value": "VAL-A",
+      "root": "ROOT-A",
+      "locator": "LOC-A",
+      "state": "REVIEWED",
+      "status": "reviewed",
+      "reason": null
+    },
+    {
+      "assertion": "AS2",
+      "value": "VAL-A",
+      "root": "ROOT-B",
+      "locator": "LOC-B",
+      "state": "REVIEWED",
+      "status": "reviewed",
+      "reason": null
+    },
+    {
+      "assertion": "AS3",
+      "value": "VAL-B",
+      "root": "ROOT-C",
+      "locator": "LOC-C",
+      "state": "REVIEWED",
+      "status": "reviewed",
+      "reason": null
+    }
+  ],
+  "unidentified": [],
+  "extras": [],
+  "unclassifiedHeld": 0,
+  "status": "held"
+}

@@ -1,0 +1,685 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "question": "QUESTION-A",
+      "field_alias": "FIELD-A",
+      "required_assertions": [
+        {
+          "requirement_id": "R1",
+          "assertion": "AS-A",
+          "value_alias": "VALUE-A",
+          "source_root": "ROOT-A",
+          "source_locator": "LOC-A",
+          "requirement_ref": "QR1"
+        },
+        {
+          "requirement_id": "R2",
+          "assertion": "AS-B",
+          "value_alias": "VALUE-A",
+          "source_root": "ROOT-B",
+          "source_locator": "LOC-B",
+          "requirement_ref": "QR2"
+        },
+        {
+          "requirement_id": "R3",
+          "assertion": "AS-C",
+          "value_alias": "VALUE-B",
+          "source_root": "ROOT-C",
+          "source_locator": "LOC-C",
+          "requirement_ref": "QR3"
+        },
+        {
+          "requirement_id": "R4",
+          "assertion": "AS-D",
+          "value_alias": "VALUE-B",
+          "source_root": "ROOT-D",
+          "source_locator": "LOC-D",
+          "requirement_ref": "QR4"
+        },
+        {
+          "requirement_id": null,
+          "assertion": "AS-E",
+          "value_alias": "VALUE-A",
+          "source_root": "ROOT-E",
+          "source_locator": "LOC-E",
+          "requirement_ref": "QR5"
+        }
+      ],
+      "review_observations": [
+        {
+          "review_id": "O1",
+          "question": "QUESTION-A",
+          "field_alias": "FIELD-A",
+          "assertion": "AS-A",
+          "value_alias": "VALUE-A",
+          "source_root": "ROOT-A",
+          "source_locator": "LOC-A",
+          "state": "REVIEWED",
+          "final_evidence": "ER1",
+          "record_type": "review"
+        },
+        {
+          "review_id": "O2",
+          "question": "QUESTION-A",
+          "field_alias": "FIELD-A",
+          "assertion": "AS-B",
+          "value_alias": "VALUE-A",
+          "source_root": "ROOT-B",
+          "source_locator": "LOC-B",
+          "state": "REVIEWED",
+          "final_evidence": "ER2",
+          "record_type": "review"
+        },
+        {
+          "review_id": "O3",
+          "question": "QUESTION-A",
+          "field_alias": "FIELD-A",
+          "assertion": "AS-C",
+          "value_alias": "VALUE-B",
+          "source_root": "ROOT-C",
+          "source_locator": "LOC-C",
+          "state": "REVIEWED",
+          "final_evidence": "ER3",
+          "record_type": "review"
+        },
+        {
+          "review_id": "O4",
+          "question": "QUESTION-A",
+          "field_alias": "FIELD-A",
+          "assertion": "AS-D",
+          "value_alias": "VALUE-B",
+          "source_root": "ROOT-D",
+          "source_locator": "LOC-X",
+          "state": "REVIEWED",
+          "final_evidence": "ER4",
+          "record_type": "review"
+        },
+        {
+          "review_id": "O5",
+          "question": "QUESTION-A",
+          "field_alias": "FIELD-A",
+          "assertion": "AS-E",
+          "value_alias": "VALUE-A",
+          "source_root": "ROOT-E",
+          "source_locator": "LOC-E",
+          "state": "OPEN",
+          "final_evidence": null,
+          "record_type": "review"
+        },
+        {
+          "review_id": "O6",
+          "question": "QUESTION-A",
+          "field_alias": "FIELD-A",
+          "assertion": null,
+          "value_alias": "VALUE-A",
+          "source_root": "ROOT-E",
+          "source_locator": "LOC-E",
+          "state": "OPEN",
+          "final_evidence": null,
+          "record_type": "review"
+        },
+        {
+          "review_id": null,
+          "question": null,
+          "field_alias": null,
+          "assertion": null,
+          "value_alias": null,
+          "source_root": null,
+          "source_locator": null,
+          "state": null,
+          "final_evidence": null,
+          "record_type": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Three reviewed records A,A,B yield two variants and conflict, even all three reviewed. Wrong locator AS-D held; AS-E admin missing held.",
+      "limitations": [
+        "Fictitious synthetic metadata only. No real persons, identity/kinship, records or ownership, actual archival access, handling, retention, research or truth claims."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "unresolved_evidence",
+          "source_key": "scope",
+          "evidence": "See explicit logical results, grouping and held/invalid/partial metrics.",
+          "needed_clarification": "Resolve supplied evidence independently; do not infer facts."
+        }
+      ],
+      "results": [
+        {
+          "key": "AS-A",
+          "state": "reviewed_recorded",
+          "value_alias": "VALUE-A",
+          "source_root": "ROOT-A",
+          "source_locator": "LOC-A",
+          "evidence_refs": [
+            "QR1",
+            "ER1"
+          ]
+        },
+        {
+          "key": "AS-B",
+          "state": "reviewed_recorded",
+          "value_alias": "VALUE-A",
+          "source_root": "ROOT-B",
+          "source_locator": "LOC-B",
+          "evidence_refs": [
+            "QR2",
+            "ER2"
+          ]
+        },
+        {
+          "key": "AS-C",
+          "state": "reviewed_recorded",
+          "value_alias": "VALUE-B",
+          "source_root": "ROOT-C",
+          "source_locator": "LOC-C",
+          "evidence_refs": [
+            "QR3",
+            "ER3"
+          ]
+        },
+        {
+          "key": "AS-D",
+          "state": "held_source_mismatch",
+          "value_alias": "VALUE-B",
+          "source_root": "ROOT-D",
+          "source_locator": "LOC-D",
+          "evidence_refs": [
+            "QR4",
+            "ER4"
+          ]
+        },
+        {
+          "key": "AS-E",
+          "state": "held_missing_admin",
+          "value_alias": "VALUE-A",
+          "source_root": "ROOT-E",
+          "source_locator": "LOC-E",
+          "evidence_refs": [
+            "QR5"
+          ]
+        }
+      ],
+      "known_required_count": 5,
+      "reviewed_count": 3,
+      "open_count": 0,
+      "held_count": 2,
+      "distinct_observed_value_count": 2,
+      "conflict_present": true,
+      "unidentified_partial_rows": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "question": "QUESTION-A",
+        "field_alias": "FIELD-A",
+        "required_assertions": [
+          {
+            "requirement_id": "R1",
+            "assertion": "AS-A",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-A",
+            "source_locator": "LOC-A",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "assertion": "AS-B",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-B",
+            "source_locator": "LOC-B",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "assertion": "AS-C",
+            "value_alias": "VALUE-B",
+            "source_root": "ROOT-C",
+            "source_locator": "LOC-C",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "assertion": "AS-D",
+            "value_alias": "VALUE-B",
+            "source_root": "ROOT-D",
+            "source_locator": "LOC-D",
+            "requirement_ref": "QR4"
+          },
+          {
+            "requirement_id": null,
+            "assertion": "AS-E",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-E",
+            "source_locator": "LOC-E",
+            "requirement_ref": "QR5"
+          }
+        ],
+        "review_observations": [
+          {
+            "review_id": "O1",
+            "question": "QUESTION-A",
+            "field_alias": "FIELD-A",
+            "assertion": "AS-A",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-A",
+            "source_locator": "LOC-A",
+            "state": "REVIEWED",
+            "final_evidence": "ER1",
+            "record_type": "review"
+          },
+          {
+            "review_id": "O2",
+            "question": "QUESTION-A",
+            "field_alias": "FIELD-A",
+            "assertion": "AS-B",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-B",
+            "source_locator": "LOC-B",
+            "state": "REVIEWED",
+            "final_evidence": "ER2",
+            "record_type": "review"
+          },
+          {
+            "review_id": "O3",
+            "question": "QUESTION-A",
+            "field_alias": "FIELD-A",
+            "assertion": "AS-C",
+            "value_alias": "VALUE-B",
+            "source_root": "ROOT-C",
+            "source_locator": "LOC-C",
+            "state": "REVIEWED",
+            "final_evidence": "ER3",
+            "record_type": "review"
+          },
+          {
+            "review_id": "O4",
+            "question": "QUESTION-A",
+            "field_alias": "FIELD-A",
+            "assertion": "AS-D",
+            "value_alias": "VALUE-B",
+            "source_root": "ROOT-D",
+            "source_locator": "LOC-X",
+            "state": "REVIEWED",
+            "final_evidence": "ER4",
+            "record_type": "review"
+          },
+          {
+            "review_id": "O5",
+            "question": "QUESTION-A",
+            "field_alias": "FIELD-A",
+            "assertion": "AS-E",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-E",
+            "source_locator": "LOC-E",
+            "state": "OPEN",
+            "final_evidence": null,
+            "record_type": "review"
+          },
+          {
+            "review_id": "O6",
+            "question": "QUESTION-A",
+            "field_alias": "FIELD-A",
+            "assertion": null,
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-E",
+            "source_locator": "LOC-E",
+            "state": "OPEN",
+            "final_evidence": null,
+            "record_type": "review"
+          },
+          {
+            "review_id": null,
+            "question": null,
+            "field_alias": null,
+            "assertion": null,
+            "value_alias": null,
+            "source_root": null,
+            "source_locator": null,
+            "state": null,
+            "final_evidence": null,
+            "record_type": null
+          }
+        ],
+        "unexpected": true
+      }
+    },
+    {
+      "name": "missing_explicit_metadata",
+      "input": {
+        "question": "QUESTION-A",
+        "field_alias": "FIELD-A",
+        "required_assertions": [
+          {
+            "assertion": "AS-A",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-A",
+            "source_locator": "LOC-A",
+            "requirement_ref": "QR1"
+          },
+          {
+            "requirement_id": "R2",
+            "assertion": "AS-B",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-B",
+            "source_locator": "LOC-B",
+            "requirement_ref": "QR2"
+          },
+          {
+            "requirement_id": "R3",
+            "assertion": "AS-C",
+            "value_alias": "VALUE-B",
+            "source_root": "ROOT-C",
+            "source_locator": "LOC-C",
+            "requirement_ref": "QR3"
+          },
+          {
+            "requirement_id": "R4",
+            "assertion": "AS-D",
+            "value_alias": "VALUE-B",
+            "source_root": "ROOT-D",
+            "source_locator": "LOC-D",
+            "requirement_ref": "QR4"
+          },
+          {
+            "requirement_id": null,
+            "assertion": "AS-E",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-E",
+            "source_locator": "LOC-E",
+            "requirement_ref": "QR5"
+          }
+        ],
+        "review_observations": [
+          {
+            "review_id": "O1",
+            "question": "QUESTION-A",
+            "field_alias": "FIELD-A",
+            "assertion": "AS-A",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-A",
+            "source_locator": "LOC-A",
+            "state": "REVIEWED",
+            "final_evidence": "ER1",
+            "record_type": "review"
+          },
+          {
+            "review_id": "O2",
+            "question": "QUESTION-A",
+            "field_alias": "FIELD-A",
+            "assertion": "AS-B",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-B",
+            "source_locator": "LOC-B",
+            "state": "REVIEWED",
+            "final_evidence": "ER2",
+            "record_type": "review"
+          },
+          {
+            "review_id": "O3",
+            "question": "QUESTION-A",
+            "field_alias": "FIELD-A",
+            "assertion": "AS-C",
+            "value_alias": "VALUE-B",
+            "source_root": "ROOT-C",
+            "source_locator": "LOC-C",
+            "state": "REVIEWED",
+            "final_evidence": "ER3",
+            "record_type": "review"
+          },
+          {
+            "review_id": "O4",
+            "question": "QUESTION-A",
+            "field_alias": "FIELD-A",
+            "assertion": "AS-D",
+            "value_alias": "VALUE-B",
+            "source_root": "ROOT-D",
+            "source_locator": "LOC-X",
+            "state": "REVIEWED",
+            "final_evidence": "ER4",
+            "record_type": "review"
+          },
+          {
+            "review_id": "O5",
+            "question": "QUESTION-A",
+            "field_alias": "FIELD-A",
+            "assertion": "AS-E",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-E",
+            "source_locator": "LOC-E",
+            "state": "OPEN",
+            "final_evidence": null,
+            "record_type": "review"
+          },
+          {
+            "review_id": "O6",
+            "question": "QUESTION-A",
+            "field_alias": "FIELD-A",
+            "assertion": null,
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-E",
+            "source_locator": "LOC-E",
+            "state": "OPEN",
+            "final_evidence": null,
+            "record_type": "review"
+          },
+          {
+            "review_id": null,
+            "question": null,
+            "field_alias": null,
+            "assertion": null,
+            "value_alias": null,
+            "source_root": null,
+            "source_locator": null,
+            "state": null,
+            "final_evidence": null,
+            "record_type": null
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Three reviewed records A,A,B yield two variants and conflict, even all three reviewed. Wrong locator AS-D held; AS-E admin missing held.",
+        "limitations": [
+          "Fictitious synthetic metadata only. No real persons, identity/kinship, records or ownership, actual archival access, handling, retention, research or truth claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit logical results, grouping and held/invalid/partial metrics.",
+            "needed_clarification": "Resolve supplied evidence independently; do not infer facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "AS-A",
+            "state": "reviewed_recorded",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-A",
+            "source_locator": "LOC-A",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "AS-B",
+            "state": "reviewed_recorded",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-B",
+            "source_locator": "LOC-B",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "AS-C",
+            "state": "reviewed_recorded",
+            "value_alias": "VALUE-B",
+            "source_root": "ROOT-C",
+            "source_locator": "LOC-C",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "AS-D",
+            "state": "held_source_mismatch",
+            "value_alias": "VALUE-B",
+            "source_root": "ROOT-D",
+            "source_locator": "LOC-D",
+            "evidence_refs": [
+              "QR4",
+              "ER4"
+            ]
+          },
+          {
+            "key": "AS-E",
+            "state": "held_missing_admin",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-E",
+            "source_locator": "LOC-E",
+            "evidence_refs": [
+              "QR5"
+            ]
+          }
+        ],
+        "known_required_count": 5,
+        "reviewed_count": 3,
+        "open_count": 0,
+        "held_count": 2,
+        "distinct_observed_value_count": 2,
+        "conflict_present": true,
+        "unidentified_partial_rows": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Fictitious synthetic metadata only. No real persons, identity/kinship, records or ownership, actual archival access, handling, retention, research or truth claims."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "unresolved_evidence",
+            "source_key": "scope",
+            "evidence": "See explicit logical results, grouping and held/invalid/partial metrics.",
+            "needed_clarification": "Resolve supplied evidence independently; do not infer facts."
+          }
+        ],
+        "results": [
+          {
+            "key": "AS-A",
+            "state": "reviewed_recorded",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-A",
+            "source_locator": "LOC-A",
+            "evidence_refs": [
+              "QR1",
+              "ER1"
+            ]
+          },
+          {
+            "key": "AS-B",
+            "state": "reviewed_recorded",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-B",
+            "source_locator": "LOC-B",
+            "evidence_refs": [
+              "QR2",
+              "ER2"
+            ]
+          },
+          {
+            "key": "AS-C",
+            "state": "reviewed_recorded",
+            "value_alias": "VALUE-B",
+            "source_root": "ROOT-C",
+            "source_locator": "LOC-C",
+            "evidence_refs": [
+              "QR3",
+              "ER3"
+            ]
+          },
+          {
+            "key": "AS-D",
+            "state": "held_source_mismatch",
+            "value_alias": "VALUE-B",
+            "source_root": "ROOT-D",
+            "source_locator": "LOC-D",
+            "evidence_refs": [
+              "QR4",
+              "ER4"
+            ]
+          },
+          {
+            "key": "AS-E",
+            "state": "held_missing_admin",
+            "value_alias": "VALUE-A",
+            "source_root": "ROOT-E",
+            "source_locator": "LOC-E",
+            "evidence_refs": [
+              "QR5"
+            ]
+          }
+        ],
+        "known_required_count": 5,
+        "reviewed_count": 3,
+        "open_count": 0,
+        "held_count": 2,
+        "distinct_observed_value_count": 2,
+        "conflict_present": true,
+        "unidentified_partial_rows": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Three valid reviews values A,A,B",
+      "expected_behavior": "Distinct2 conflict remains, not resolved by review.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Wrong locator but matching value/source root",
+      "expected_behavior": "Held source mismatch; exact root alone insufficient.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "OPEN explicit no final evidence vs absent",
+      "expected_behavior": "OPEN assessed separately, missing held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Duplicate/unknown/missing admin/partial/blank",
+      "expected_behavior": "Known held, partial separate, blank ignored.",
+      "executed": false
+    }
+  ]
+}

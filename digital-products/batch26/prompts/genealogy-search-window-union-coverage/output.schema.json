@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "hold",
+              "mismatch"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "covered_years": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1800,
+              "maximum": 2100
+            }
+          },
+          "gap_years": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1800,
+              "maximum": 2100
+            }
+          },
+          "inaccessible_only_years": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1800,
+              "maximum": 2100
+            }
+          },
+          "no_valid_attempt_years": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1800,
+              "maximum": 2100
+            }
+          }
+        },
+        "required": [
+          "key",
+          "status",
+          "refs",
+          "reason",
+          "covered_years",
+          "gap_years",
+          "inaccessible_only_years",
+          "no_valid_attempt_years"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "logical_required_keys": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "held": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unclassified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "covered_distinct_years": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gap_years": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inaccessible_only_years": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "no_valid_attempt_years": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "complete_windows": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "logical_required_keys",
+        "verified",
+        "held",
+        "unclassified",
+        "covered_distinct_years",
+        "gap_years",
+        "inaccessible_only_years",
+        "no_valid_attempt_years",
+        "complete_windows"
+      ],
+      "additionalProperties": false
+    },
+    "unmatched_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "results",
+    "metrics",
+    "unmatched_evidence_refs",
+    "limitations",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}
