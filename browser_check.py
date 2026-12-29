@@ -55,6 +55,7 @@ def check(root):
               }
               if(doc.body.classList.contains('edition')){
                 expect(doc.querySelector('#film video[controls]') && doc.querySelector('.portrait img'),'work film');
+                expect(doc.defaultView.getComputedStyle(doc.querySelector('#film figcaption span')).position==='static','film caption in flow');
                 if(doc.body.classList.contains('polish')){
                   const sw=doc.querySelectorAll('[data-tint]');
                   expect(sw.length===6,'six shades');
