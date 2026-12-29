@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Event confirmed menu count reconciliation",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0150000-0000-4000-8000-000000000021",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"eventId\": \"EVENT-A\",\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\"\n  },\n  \"menu\": [\n    {\n      \"menuKey\": \"OPTION-A\",\n      \"menuRowId\": \"MROW-OPTION-A\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"menuRef\": \"MREF-OPTION-A\"\n    },\n    {\n      \"menuKey\": \"OPTION-B\",\n      \"menuRowId\": \"MROW-OPTION-B\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"menuRef\": \"MREF-OPTION-B\"\n    },\n    {\n      \"menuKey\": \"OPTION-C\",\n      \"menuRowId\": \"MROW-OPTION-C\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"menuRef\": \"MREF-OPTION-C\"\n    },\n    {\n      \"menuKey\": \"OPTION-D\",\n      \"menuRowId\": null,\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"menuRef\": \"MREF-OPTION-D\"\n    }\n  ],\n  \"guests\": [\n    {\n      \"guestAlias\": \"G1\",\n      \"guestRowId\": \"GROW-G1\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"status\": \"attending\",\n      \"rosterRef\": \"GREF-G1\",\n      \"menuKey\": \"OPTION-A\",\n      \"choiceStatus\": \"confirmed\",\n      \"choiceRef\": \"CREF-G1\"\n    },\n    {\n      \"guestAlias\": \"G2\",\n      \"guestRowId\": \"GROW-G2\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"status\": \"attending\",\n      \"rosterRef\": \"GREF-G2\",\n      \"menuKey\": \"OPTION-A\",\n      \"choiceStatus\": \"confirmed\",\n      \"choiceRef\": \"CREF-G2\"\n    },\n    {\n      \"guestAlias\": \"G3\",\n      \"guestRowId\": \"GROW-G3\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"status\": \"attending\",\n      \"rosterRef\": \"GREF-G3\",\n      \"menuKey\": \"OPTION-B\",\n      \"choiceStatus\": \"confirmed\",\n      \"choiceRef\": \"CREF-G3\"\n    },\n    {\n      \"guestAlias\": \"G4\",\n      \"guestRowId\": \"GROW-G4\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"status\": \"attending\",\n      \"rosterRef\": \"GREF-G4\",\n      \"menuKey\": null,\n      \"choiceStatus\": \"none\",\n      \"choiceRef\": \"CREF-G4\"\n    },\n    {\n      \"guestAlias\": \"G5\",\n      \"guestRowId\": \"GROW-G5\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"status\": \"declined\",\n      \"rosterRef\": \"GREF-G5\",\n      \"menuKey\": \"OPTION-C\",\n      \"choiceStatus\": \"confirmed\",\n      \"choiceRef\": \"CREF-G5\"\n    },\n    {\n      \"guestAlias\": \"G6\",\n      \"guestRowId\": null,\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"status\": \"attending\",\n      \"rosterRef\": \"GREF-G6\",\n      \"menuKey\": \"OPTION-D\",\n      \"choiceStatus\": \"confirmed\",\n      \"choiceRef\": \"CREF-G6\"\n    }\n  ],\n  \"orders\": [\n    {\n      \"menuKey\": \"OPTION-A\",\n      \"orderRowId\": \"ORDER-OPTION-A\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"status\": \"final_recorded\",\n      \"orderedCount\": 2,\n      \"evidenceRef\": \"OREF-OPTION-A\"\n    },\n    {\n      \"menuKey\": \"OPTION-B\",\n      \"orderRowId\": \"ORDER-OPTION-B\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"status\": \"final_recorded\",\n      \"orderedCount\": 2,\n      \"evidenceRef\": \"OREF-OPTION-B\"\n    },\n    {\n      \"menuKey\": \"OPTION-C\",\n      \"orderRowId\": \"ORDER-OPTION-C\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"status\": \"final_recorded\",\n      \"orderedCount\": 0,\n      \"evidenceRef\": \"OREF-OPTION-C\"\n    },\n    {\n      \"menuKey\": \"OPTION-D\",\n      \"orderRowId\": \"ORDER-OPTION-D\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"status\": \"final_recorded\",\n      \"orderedCount\": 1,\n      \"evidenceRef\": \"OREF-OPTION-D\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0150000-0000-4000-8000-000000000022",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst scope=cfg.scope,menu=list('menu'),guests=list('guests'),orders=list('orders'),policy=obj(scope)&&id(scope.eventId)&&id(scope.version)&&id(scope.scopeRef);\nconst mk=r=>id(r.menuKey)?r.menuKey:null,gk=r=>id(r.guestAlias)?r.guestAlias:null;\nconst mm=group(menu,mk),gm=group(guests,gk),om=group(orders,mk),mi=group(menu,r=>id(r.menuRowId)?r.menuRowId:null),gi=group(guests,r=>id(r.guestRowId)?r.guestRowId:null),oi=group(orders,r=>id(r.orderRowId)?r.orderRowId:null),rf=group(orders,r=>id(r.evidenceRef)?r.evidenceRef:null);\nconst unknown=unlinked([['menu',menu,mk],['guests',guests,gk],['orders',orders,mk]]);\nconst counts=new Map(),unresolved=[],affected=new Set();let globalUnknown=unknown.length>0,declined=0,explicitNone=0;\nfor(const [guestAlias,rs] of gm){\n const g=rs.length===1?rs[0].r:null;\n const valid=g&&policy&&id(g.guestRowId)&&!dup(gi,g.guestRowId)&&g.eventId===scope.eventId&&g.version===scope.version&&id(g.rosterRef)&&['attending','declined','pending'].includes(g.status);\n if(valid&&g.status==='declined'){declined++;continue;}\n if(valid&&g.status==='attending'&&g.choiceStatus==='none'&&g.menuKey===null){explicitNone++;continue;}\n if(valid&&g.status==='attending'&&g.choiceStatus==='confirmed'&&mk(g)&&mm.has(mk(g))&&id(g.choiceRef)){counts.set(g.menuKey,(counts.get(g.menuKey)||0)+1);continue;}\n unresolved.push({guestAlias,reason:'invalid_duplicate_pending_or_unknown_choice'});\n const candidateKeys=rs.map(({r})=>mk(r));if(candidateKeys.some(k=>k===null||!mm.has(k)))globalUnknown=true;else for(const k of candidateKeys)affected.add(k);\n}\nconst results=[];\nfor(const menuKey of new Set([...mm.keys(),...om.keys()])){\n const ms=mm.get(menuKey)||[],os=om.get(menuKey)||[],m=ms.length===1?ms[0].r:null,o=os.length===1?os[0].r:null,reasons=[];\n if(!policy||!m||!id(m.menuRowId)||dup(mi,m.menuRowId)||m.eventId!==scope.eventId||m.version!==scope.version||!id(m.menuRef))reasons.push('invalid_duplicate_or_unexpected_menu');\n if(!o||!id(o.orderRowId)||dup(oi,o.orderRowId)||o.eventId!==scope.eventId||o.version!==scope.version||!integer(o.orderedCount)||!id(o.evidenceRef)||dup(rf,o.evidenceRef)||o.status!=='final_recorded')reasons.push('missing_duplicate_or_invalid_final_order');\n if(globalUnknown||affected.has(menuKey))reasons.push('unresolved_guest_choice');\n const knownExpected=counts.get(menuKey)||0,recordedOrder=o&&integer(o.orderedCount)&&!reasons.includes('missing_duplicate_or_invalid_final_order')?o.orderedCount:null;\n const route=reasons.length?'held':knownExpected===recordedOrder?'recorded_exact_count':'recorded_count_mismatch';\n results.push({menuKey,knownExpected,recordedOrder,signedDifference:reasons.length?null:recordedOrder-knownExpected,route,reasons});\n}\nreturn out({cutoff:utc(cutoff),results,unresolved,unknown,declinedCount:declined,explicitNoMealCount:explicitNone,reviewRequired:!policy||unknown.length>0||unresolved.length>0||results.some(r=>r.route!=='recorded_exact_count'),ordersPlaced:0,foodSafetyAssessed:false});\n"
+      },
+      "id": "b0150000-0000-4000-8000-000000000023",
+      "name": "Review Event confirmed menu count reconciliation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Event confirmed menu count reconciliation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0151000-0000-4000-8000-000000000002",
+  "tags": []
+}

@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Software Seat Release Evidence Reconcile Input",
+  "type": "object",
+  "properties": {
+    "workspace_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "release_requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "seat_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "user_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "plan_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "window_start": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "effective_cutoff": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "approval_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "requirement_id",
+          "seat_alias",
+          "user_alias",
+          "plan_alias",
+          "version",
+          "window_start",
+          "effective_cutoff",
+          "approval_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "release_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "seat_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "user_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "plan_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "requirement_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "outcome": {
+            "enum": [
+              "deassigned",
+              "requested",
+              "pending",
+              "active",
+              "unknown",
+              null
+            ]
+          },
+          "recorded_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "evidence_id",
+          "seat_alias",
+          "user_alias",
+          "plan_alias",
+          "version",
+          "requirement_id",
+          "outcome",
+          "recorded_at",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "workspace_alias",
+    "plan_version",
+    "as_of",
+    "release_requirements",
+    "release_evidence"
+  ],
+  "additionalProperties": false
+}

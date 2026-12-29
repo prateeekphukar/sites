@@ -1,0 +1,124 @@
+{
+  "review": {
+    "event_alias": "EVT1",
+    "version": "V2",
+    "guest_inventory_complete": true,
+    "pair_inventory_complete": true
+  },
+  "guests": [
+    {
+      "guest_alias": "G1",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "attendance": "confirmed",
+      "table_alias": "T1",
+      "assignment_ref": "A1"
+    },
+    {
+      "guest_alias": "G2",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "attendance": "confirmed",
+      "table_alias": "T1",
+      "assignment_ref": "A2"
+    },
+    {
+      "guest_alias": "G3",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "attendance": "confirmed",
+      "table_alias": "T2",
+      "assignment_ref": "A3"
+    },
+    {
+      "guest_alias": "G4",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "attendance": "declined",
+      "table_alias": null,
+      "assignment_ref": null
+    },
+    {
+      "guest_alias": "G5",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "attendance": "confirmed",
+      "table_alias": null,
+      "assignment_ref": null
+    },
+    {
+      "guest_alias": "G6",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "attendance": "confirmed",
+      "table_alias": "T3",
+      "assignment_ref": "A6"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "R1",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "guest_a": "G1",
+      "guest_b": "G2",
+      "rule": "Together",
+      "evidence_ref": "EV-0"
+    },
+    {
+      "rule_id": "R2",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "guest_a": "G1",
+      "guest_b": "G3",
+      "rule": "Together",
+      "evidence_ref": "EV-1"
+    },
+    {
+      "rule_id": "R3",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "guest_a": "G2",
+      "guest_b": "G4",
+      "rule": "Apart",
+      "evidence_ref": "EV-2"
+    },
+    {
+      "rule_id": "R4",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "guest_a": "G3",
+      "guest_b": "G5",
+      "rule": "Apart",
+      "evidence_ref": "EV-3"
+    },
+    {
+      "rule_id": "",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "guest_a": "G2",
+      "guest_b": "G6",
+      "rule": "Apart",
+      "evidence_ref": "EV-4"
+    },
+    {
+      "rule_id": "R6a",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "guest_a": "G1",
+      "guest_b": "G6",
+      "rule": "Apart",
+      "evidence_ref": "EV-5"
+    },
+    {
+      "rule_id": "R6b",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "guest_a": "G6",
+      "guest_b": "G1",
+      "rule": "Together",
+      "evidence_ref": "EV-6"
+    }
+  ],
+  "review_scope": "declared pair constraints only"
+}

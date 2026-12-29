@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "reviewer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pair_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "timely_recorded",
+              "late_recorded",
+              "missing_record",
+              "hold"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "reviewer",
+          "author",
+          "pair_id",
+          "status",
+          "refs",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "required_pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timely_recorded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "late_recorded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_record": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "held": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timely_fraction": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "required_pairs",
+        "timely_recorded",
+        "late_recorded",
+        "missing_record",
+        "held",
+        "timely_fraction"
+      ],
+      "additionalProperties": false
+    },
+    "unmatched_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "results",
+    "metrics",
+    "unmatched_evidence_refs",
+    "limitations",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

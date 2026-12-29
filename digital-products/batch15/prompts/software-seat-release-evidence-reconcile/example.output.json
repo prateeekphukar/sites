@@ -1,0 +1,82 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "seat_alias": "S1",
+      "user_alias": "U1",
+      "requirement_id": "Q1",
+      "status": "completed_evidence_recorded",
+      "refs": [
+        "AP1",
+        "R1"
+      ],
+      "reason": "Exact confirmed evidence within window"
+    },
+    {
+      "seat_alias": "S2",
+      "user_alias": "U2",
+      "requirement_id": "Q2",
+      "status": "hold",
+      "refs": [
+        "AP2",
+        "R2"
+      ],
+      "reason": "Requested not confirmed"
+    },
+    {
+      "seat_alias": "S3",
+      "user_alias": "U3",
+      "requirement_id": "Q3",
+      "status": "missing_record",
+      "refs": [
+        "AP3"
+      ],
+      "reason": "No matching evidence in complete snapshot"
+    },
+    {
+      "seat_alias": "S4",
+      "user_alias": "U4",
+      "requirement_id": "Q4",
+      "status": "hold",
+      "refs": [
+        "AP4",
+        "R4"
+      ],
+      "reason": "After effective cutoff even though before review as-of"
+    },
+    {
+      "seat_alias": "S5",
+      "user_alias": "U5",
+      "requirement_id": null,
+      "status": "hold",
+      "refs": [
+        "AP5",
+        "R5"
+      ],
+      "reason": "Missing requirement admin ID; logical seat/user known"
+    },
+    {
+      "seat_alias": "S6",
+      "user_alias": "U6",
+      "requirement_id": "Q6",
+      "status": "hold",
+      "refs": [
+        "AP6",
+        "R6"
+      ],
+      "reason": "Wrong user alias U9 vs U6"
+    }
+  ],
+  "metrics": {
+    "required_releases": 6,
+    "completed_evidence_recorded": 1,
+    "missing_record": 1,
+    "held": 4,
+    "completion_fraction": 0.16666666666666666
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Evidence only, no actual account deassignment, security or vendor compliance claim."
+  ],
+  "external_action_taken": false
+}

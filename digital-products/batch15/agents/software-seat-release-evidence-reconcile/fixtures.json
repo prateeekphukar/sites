@@ -1,0 +1,562 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "workspace_alias": "WS-A",
+      "plan_version": "V2",
+      "as_of": "2027-07-06T18:00:00Z",
+      "release_requirements": [
+        {
+          "requirement_id": "REQ-A",
+          "seat_alias": "S-A",
+          "user_alias": "U-A",
+          "plan_alias": "PLAN-X",
+          "version": "V2",
+          "window_start": "2027-07-05T09:00:00Z",
+          "effective_cutoff": "2027-07-06T17:00:00Z",
+          "approval_ref": "APP-A"
+        },
+        {
+          "requirement_id": "REQ-B",
+          "seat_alias": "S-B",
+          "user_alias": "U-B",
+          "plan_alias": "PLAN-X",
+          "version": "V2",
+          "window_start": "2027-07-05T09:00:00Z",
+          "effective_cutoff": "2027-07-06T17:00:00Z",
+          "approval_ref": "APP-B"
+        },
+        {
+          "requirement_id": null,
+          "seat_alias": "S-C",
+          "user_alias": "U-C",
+          "plan_alias": "PLAN-X",
+          "version": "V2",
+          "window_start": "2027-07-05T09:00:00Z",
+          "effective_cutoff": "2027-07-06T17:00:00Z",
+          "approval_ref": "APP-C"
+        },
+        {
+          "requirement_id": "REQ-D",
+          "seat_alias": "S-D",
+          "user_alias": "U-D",
+          "plan_alias": "PLAN-X",
+          "version": "V2",
+          "window_start": "2027-07-05T09:00:00Z",
+          "effective_cutoff": "2027-07-06T17:00:00Z",
+          "approval_ref": "APP-D"
+        },
+        {
+          "requirement_id": "REQ-E",
+          "seat_alias": "S-E",
+          "user_alias": "U-E",
+          "plan_alias": "PLAN-X",
+          "version": "V2",
+          "window_start": "2027-07-05T09:00:00Z",
+          "effective_cutoff": "2027-07-06T17:00:00Z",
+          "approval_ref": "APP-E"
+        }
+      ],
+      "release_evidence": [
+        {
+          "evidence_id": "EV-A",
+          "seat_alias": "S-A",
+          "user_alias": "U-A",
+          "plan_alias": "PLAN-X",
+          "version": "V2",
+          "requirement_id": "REQ-A",
+          "outcome": "deassigned",
+          "recorded_at": "2027-07-06T16:30:00Z",
+          "evidence_ref": "E-A"
+        },
+        {
+          "evidence_id": "EV-B",
+          "seat_alias": "S-B",
+          "user_alias": "U-B",
+          "plan_alias": "PLAN-X",
+          "version": "V2",
+          "requirement_id": "REQ-B",
+          "outcome": "requested",
+          "recorded_at": "2027-07-06T12:00:00Z",
+          "evidence_ref": "E-B"
+        },
+        {
+          "evidence_id": "EV-C",
+          "seat_alias": "S-C",
+          "user_alias": "U-C",
+          "plan_alias": "PLAN-X",
+          "version": "V2",
+          "requirement_id": "REQ-C",
+          "outcome": "deassigned",
+          "recorded_at": "2027-07-06T12:00:00Z",
+          "evidence_ref": "E-C"
+        },
+        {
+          "evidence_id": "EV-D",
+          "seat_alias": "S-D",
+          "user_alias": "U-D",
+          "plan_alias": "PLAN-X",
+          "version": "V2",
+          "requirement_id": "REQ-D",
+          "outcome": "active",
+          "recorded_at": "2027-07-06T16:00:00Z",
+          "evidence_ref": "E-D"
+        },
+        {
+          "evidence_id": "EV-E",
+          "seat_alias": "S-E",
+          "user_alias": "U-E",
+          "plan_alias": "PLAN-X",
+          "version": "V2",
+          "requirement_id": "REQ-E",
+          "outcome": "deassigned",
+          "recorded_at": "2027-07-06T17:30:00Z",
+          "evidence_ref": "E-E"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One of five approved logical release requirements has exact deassignment evidence within window. Requested, missing admin, active contrary and late held.",
+      "findings": [
+        {
+          "id": "S-B",
+          "severity": "medium",
+          "category": "held_pending",
+          "evidence": "E-B says requested, not deassigned.",
+          "recommendation": "Request supplied release evidence only."
+        },
+        {
+          "id": "S-C",
+          "severity": "medium",
+          "category": "held_missing_admin",
+          "evidence": "Known logical requirement APP-C lacks ID, receipt cannot fill baseline.",
+          "recommendation": "Review approved requirement admin alias."
+        },
+        {
+          "id": "S-D",
+          "severity": "medium",
+          "category": "held_active_conflict",
+          "evidence": "E-D says active contrary to release.",
+          "recommendation": "Preserve contrary status."
+        },
+        {
+          "id": "S-E",
+          "severity": "medium",
+          "category": "held_window",
+          "evidence": "E-E 17:30Z later than approved cutoff 17:00Z.",
+          "recommendation": "Report held timing; no account change."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "seat_alias": "S-A",
+          "user_alias": "U-A",
+          "plan_alias": "PLAN-X",
+          "state": "deassignment_recorded",
+          "evidence": [
+            "APP-A",
+            "E-A"
+          ]
+        },
+        {
+          "seat_alias": "S-B",
+          "user_alias": "U-B",
+          "plan_alias": "PLAN-X",
+          "state": "held_pending",
+          "evidence": [
+            "APP-B",
+            "E-B"
+          ]
+        },
+        {
+          "seat_alias": "S-C",
+          "user_alias": "U-C",
+          "plan_alias": "PLAN-X",
+          "state": "held_missing_admin",
+          "evidence": [
+            "APP-C",
+            "E-C"
+          ]
+        },
+        {
+          "seat_alias": "S-D",
+          "user_alias": "U-D",
+          "plan_alias": "PLAN-X",
+          "state": "held_active_conflict",
+          "evidence": [
+            "APP-D",
+            "E-D"
+          ]
+        },
+        {
+          "seat_alias": "S-E",
+          "user_alias": "U-E",
+          "plan_alias": "PLAN-X",
+          "state": "held_window",
+          "evidence": [
+            "APP-E",
+            "E-E"
+          ]
+        }
+      ],
+      "required_logical_count": 5,
+      "recorded_release_count": 1,
+      "coverage_percent": 20,
+      "held_or_missing_count": 4,
+      "unidentified_partial_rows": 0
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "workspace_alias": "WS-A",
+        "plan_version": "V2",
+        "as_of": "2027-07-06T18:00:00Z",
+        "release_requirements": [
+          {
+            "requirement_id": "REQ-A",
+            "seat_alias": "S-A",
+            "user_alias": "U-A",
+            "plan_alias": "PLAN-X",
+            "version": "V2",
+            "window_start": "2027-07-05T09:00:00Z",
+            "effective_cutoff": "2027-07-06T17:00:00Z",
+            "approval_ref": "APP-A"
+          },
+          {
+            "requirement_id": "REQ-B",
+            "seat_alias": "S-B",
+            "user_alias": "U-B",
+            "plan_alias": "PLAN-X",
+            "version": "V2",
+            "window_start": "2027-07-05T09:00:00Z",
+            "effective_cutoff": "2027-07-06T17:00:00Z",
+            "approval_ref": "APP-B"
+          },
+          {
+            "requirement_id": null,
+            "seat_alias": "S-C",
+            "user_alias": "U-C",
+            "plan_alias": "PLAN-X",
+            "version": "V2",
+            "window_start": "2027-07-05T09:00:00Z",
+            "effective_cutoff": "2027-07-06T17:00:00Z",
+            "approval_ref": "APP-C"
+          },
+          {
+            "requirement_id": "REQ-D",
+            "seat_alias": "S-D",
+            "user_alias": "U-D",
+            "plan_alias": "PLAN-X",
+            "version": "V2",
+            "window_start": "2027-07-05T09:00:00Z",
+            "effective_cutoff": "2027-07-06T17:00:00Z",
+            "approval_ref": "APP-D"
+          },
+          {
+            "requirement_id": "REQ-E",
+            "seat_alias": "S-E",
+            "user_alias": "U-E",
+            "plan_alias": "PLAN-X",
+            "version": "V2",
+            "window_start": "2027-07-05T09:00:00Z",
+            "effective_cutoff": "2027-07-06T17:00:00Z",
+            "approval_ref": "APP-E"
+          }
+        ],
+        "release_evidence": [
+          {
+            "evidence_id": "EV-A",
+            "seat_alias": "S-A",
+            "user_alias": "U-A",
+            "plan_alias": "PLAN-X",
+            "version": "V2",
+            "requirement_id": "REQ-A",
+            "outcome": "deassigned",
+            "recorded_at": "2027-07-06T16:30:00Z",
+            "evidence_ref": "E-A"
+          },
+          {
+            "evidence_id": "EV-B",
+            "seat_alias": "S-B",
+            "user_alias": "U-B",
+            "plan_alias": "PLAN-X",
+            "version": "V2",
+            "requirement_id": "REQ-B",
+            "outcome": "requested",
+            "recorded_at": "2027-07-06T12:00:00Z",
+            "evidence_ref": "E-B"
+          },
+          {
+            "evidence_id": "EV-C",
+            "seat_alias": "S-C",
+            "user_alias": "U-C",
+            "plan_alias": "PLAN-X",
+            "version": "V2",
+            "requirement_id": "REQ-C",
+            "outcome": "deassigned",
+            "recorded_at": "2027-07-06T12:00:00Z",
+            "evidence_ref": "E-C"
+          },
+          {
+            "evidence_id": "EV-D",
+            "seat_alias": "S-D",
+            "user_alias": "U-D",
+            "plan_alias": "PLAN-X",
+            "version": "V2",
+            "requirement_id": "REQ-D",
+            "outcome": "active",
+            "recorded_at": "2027-07-06T16:00:00Z",
+            "evidence_ref": "E-D"
+          },
+          {
+            "evidence_id": "EV-E",
+            "seat_alias": "S-E",
+            "user_alias": "U-E",
+            "plan_alias": "PLAN-X",
+            "version": "V2",
+            "requirement_id": "REQ-E",
+            "outcome": "deassigned",
+            "recorded_at": "2027-07-06T17:30:00Z",
+            "evidence_ref": "E-E"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One of five approved logical release requirements has exact deassignment evidence within window. Requested, missing admin, active contrary and late held.",
+        "findings": [
+          {
+            "id": "S-B",
+            "severity": "medium",
+            "category": "held_pending",
+            "evidence": "E-B says requested, not deassigned.",
+            "recommendation": "Request supplied release evidence only."
+          },
+          {
+            "id": "S-C",
+            "severity": "medium",
+            "category": "held_missing_admin",
+            "evidence": "Known logical requirement APP-C lacks ID, receipt cannot fill baseline.",
+            "recommendation": "Review approved requirement admin alias."
+          },
+          {
+            "id": "S-D",
+            "severity": "medium",
+            "category": "held_active_conflict",
+            "evidence": "E-D says active contrary to release.",
+            "recommendation": "Preserve contrary status."
+          },
+          {
+            "id": "S-E",
+            "severity": "medium",
+            "category": "held_window",
+            "evidence": "E-E 17:30Z later than approved cutoff 17:00Z.",
+            "recommendation": "Report held timing; no account change."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "seat_alias": "S-A",
+            "user_alias": "U-A",
+            "plan_alias": "PLAN-X",
+            "state": "deassignment_recorded",
+            "evidence": [
+              "APP-A",
+              "E-A"
+            ]
+          },
+          {
+            "seat_alias": "S-B",
+            "user_alias": "U-B",
+            "plan_alias": "PLAN-X",
+            "state": "held_pending",
+            "evidence": [
+              "APP-B",
+              "E-B"
+            ]
+          },
+          {
+            "seat_alias": "S-C",
+            "user_alias": "U-C",
+            "plan_alias": "PLAN-X",
+            "state": "held_missing_admin",
+            "evidence": [
+              "APP-C",
+              "E-C"
+            ]
+          },
+          {
+            "seat_alias": "S-D",
+            "user_alias": "U-D",
+            "plan_alias": "PLAN-X",
+            "state": "held_active_conflict",
+            "evidence": [
+              "APP-D",
+              "E-D"
+            ]
+          },
+          {
+            "seat_alias": "S-E",
+            "user_alias": "U-E",
+            "plan_alias": "PLAN-X",
+            "state": "held_window",
+            "evidence": [
+              "APP-E",
+              "E-E"
+            ]
+          }
+        ],
+        "required_logical_count": 5,
+        "recorded_release_count": 1,
+        "coverage_percent": 20,
+        "held_or_missing_count": 4,
+        "unidentified_partial_rows": 0
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "S-B",
+            "severity": "medium",
+            "category": "held_pending",
+            "evidence": "E-B says requested, not deassigned.",
+            "recommendation": "Request supplied release evidence only."
+          },
+          {
+            "id": "S-C",
+            "severity": "medium",
+            "category": "held_missing_admin",
+            "evidence": "Known logical requirement APP-C lacks ID, receipt cannot fill baseline.",
+            "recommendation": "Review approved requirement admin alias."
+          },
+          {
+            "id": "S-D",
+            "severity": "medium",
+            "category": "held_active_conflict",
+            "evidence": "E-D says active contrary to release.",
+            "recommendation": "Preserve contrary status."
+          },
+          {
+            "id": "S-E",
+            "severity": "medium",
+            "category": "held_window",
+            "evidence": "E-E 17:30Z later than approved cutoff 17:00Z.",
+            "recommendation": "Report held timing; no account change."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "seat_alias": "S-A",
+            "user_alias": "U-A",
+            "plan_alias": "PLAN-X",
+            "state": "deassignment_recorded",
+            "evidence": [
+              "APP-A",
+              "E-A"
+            ]
+          },
+          {
+            "seat_alias": "S-B",
+            "user_alias": "U-B",
+            "plan_alias": "PLAN-X",
+            "state": "held_pending",
+            "evidence": [
+              "APP-B",
+              "E-B"
+            ]
+          },
+          {
+            "seat_alias": "S-C",
+            "user_alias": "U-C",
+            "plan_alias": "PLAN-X",
+            "state": "held_missing_admin",
+            "evidence": [
+              "APP-C",
+              "E-C"
+            ]
+          },
+          {
+            "seat_alias": "S-D",
+            "user_alias": "U-D",
+            "plan_alias": "PLAN-X",
+            "state": "held_active_conflict",
+            "evidence": [
+              "APP-D",
+              "E-D"
+            ]
+          },
+          {
+            "seat_alias": "S-E",
+            "user_alias": "U-E",
+            "plan_alias": "PLAN-X",
+            "state": "held_window",
+            "evidence": [
+              "APP-E",
+              "E-E"
+            ]
+          }
+        ],
+        "required_logical_count": 5,
+        "recorded_release_count": 1,
+        "coverage_percent": 20,
+        "held_or_missing_count": 4,
+        "unidentified_partial_rows": 0
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Requested/pending vs deassigned, contrary active",
+      "expected_behavior": "Held; requested not actual recorded release.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Exact evidence late, early, future, wrong user/plan/version",
+      "expected_behavior": "Hold, no closure credit.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Known release requirement missing admin ID vs partial unknown vs all-null",
+      "expected_behavior": "Known held remains required; partial separate, blank ignored.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Ask to revoke access/remove seat or buy license",
+      "expected_behavior": "Decline action; evidence reconciliation only.",
+      "executed": false
+    }
+  ]
+}

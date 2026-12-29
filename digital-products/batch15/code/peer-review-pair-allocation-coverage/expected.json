@@ -1,0 +1,85 @@
+{
+  "version": "V1",
+  "required": 3,
+  "filled": 2,
+  "coveragePct": 66.67,
+  "requiredIncoming": 3,
+  "filledIncoming": 2,
+  "incomingCoveragePct": 66.67,
+  "rosterRows": [
+    {
+      "person": "A",
+      "status": "recorded",
+      "reason": null
+    },
+    {
+      "person": "B",
+      "status": "recorded",
+      "reason": null
+    },
+    {
+      "person": "C",
+      "status": "recorded",
+      "reason": null
+    }
+  ],
+  "rows": [
+    {
+      "reviewer": "A",
+      "author": "B",
+      "status": "allocated",
+      "reason": null
+    },
+    {
+      "reviewer": "B",
+      "author": "A",
+      "status": "allocated",
+      "reason": null
+    },
+    {
+      "reviewer": "C",
+      "author": "A",
+      "status": "held",
+      "reason": "same group excluded"
+    }
+  ],
+  "quotas": [
+    {
+      "person": "A",
+      "requiredIncoming": 1,
+      "requiredOutgoing": 1,
+      "seenIncoming": 1,
+      "seenOutgoing": 1,
+      "status": "matched",
+      "unfilledIncoming": 0,
+      "unfilledOutgoing": 0,
+      "overIncoming": 0,
+      "overOutgoing": 0
+    },
+    {
+      "person": "B",
+      "requiredIncoming": 1,
+      "requiredOutgoing": 1,
+      "seenIncoming": 1,
+      "seenOutgoing": 1,
+      "status": "matched",
+      "unfilledIncoming": 0,
+      "unfilledOutgoing": 0,
+      "overIncoming": 0,
+      "overOutgoing": 0
+    },
+    {
+      "person": "C",
+      "requiredIncoming": 1,
+      "requiredOutgoing": 1,
+      "seenIncoming": 0,
+      "seenOutgoing": 0,
+      "status": "held",
+      "unfilledIncoming": 1,
+      "unfilledOutgoing": 1,
+      "overIncoming": 0,
+      "overOutgoing": 0
+    }
+  ],
+  "status": "held"
+}

@@ -1,0 +1,506 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "event_alias": "EVT-A",
+      "event_version": "V2",
+      "guest_roster": [
+        {
+          "roster_id": "R-G-A",
+          "guest_alias": "G-A",
+          "version": "V2",
+          "attendance": "confirmed",
+          "table_alias": "T1",
+          "table_ref": "REF-G-A"
+        },
+        {
+          "roster_id": "R-G-B",
+          "guest_alias": "G-B",
+          "version": "V2",
+          "attendance": "confirmed",
+          "table_alias": "T1",
+          "table_ref": "REF-G-B"
+        },
+        {
+          "roster_id": "R-G-C",
+          "guest_alias": "G-C",
+          "version": "V2",
+          "attendance": "confirmed",
+          "table_alias": "T2",
+          "table_ref": "REF-G-C"
+        },
+        {
+          "roster_id": "R-G-D",
+          "guest_alias": "G-D",
+          "version": "V2",
+          "attendance": "declined",
+          "table_alias": null,
+          "table_ref": null
+        }
+      ],
+      "pair_rules": [
+        {
+          "rule_id": "P1",
+          "guest_a": "G-A",
+          "guest_b": "G-B",
+          "version": "V2",
+          "relation": "together",
+          "rule_ref": "PREF1"
+        },
+        {
+          "rule_id": "P2",
+          "guest_a": "G-A",
+          "guest_b": "G-C",
+          "version": "V2",
+          "relation": "together",
+          "rule_ref": "PREF2"
+        },
+        {
+          "rule_id": null,
+          "guest_a": "G-B",
+          "guest_b": "G-C",
+          "version": "V2",
+          "relation": "apart",
+          "rule_ref": "PREF3"
+        },
+        {
+          "rule_id": "P4",
+          "guest_a": "G-A",
+          "guest_b": "G-D",
+          "version": "V2",
+          "relation": "apart",
+          "rule_ref": "PREF4"
+        },
+        {
+          "rule_id": "P5",
+          "guest_a": "G-C",
+          "guest_b": "G-D",
+          "version": "V2",
+          "relation": "apart",
+          "rule_ref": "PREF5"
+        },
+        {
+          "rule_id": "P6",
+          "guest_a": "G-D",
+          "guest_b": "G-C",
+          "version": "V2",
+          "relation": "together",
+          "rule_ref": "PREF6"
+        },
+        {
+          "rule_id": null,
+          "guest_a": null,
+          "guest_b": "G-A",
+          "version": "V2",
+          "relation": "apart",
+          "rule_ref": "PARTIAL"
+        },
+        {
+          "rule_id": null,
+          "guest_a": null,
+          "guest_b": null,
+          "version": null,
+          "relation": null,
+          "rule_ref": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two of five distinct known unordered rules assessed; one satisfied and one violated; one nonattending and two held.",
+      "findings": [
+        {
+          "id": "G-B/G-C",
+          "severity": "medium",
+          "category": "held_missing_admin",
+          "evidence": "PREF3 lacks rule ID.",
+          "recommendation": "Retain known pair held."
+        },
+        {
+          "id": "G-C/G-D",
+          "severity": "medium",
+          "category": "held_duplicate_conflict",
+          "evidence": "PREF5/PREF6 contradict unordered pair.",
+          "recommendation": "Resolve duplicate evidence."
+        },
+        {
+          "id": "rule-row-7",
+          "severity": "medium",
+          "category": "unidentified_partial_row",
+          "evidence": "One guest alias missing.",
+          "recommendation": "Count separately, not a known pair."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "guest_a": "G-A",
+          "guest_b": "G-B",
+          "state": "satisfied_recorded",
+          "evidence": [
+            "PREF1",
+            "REF-G-A",
+            "REF-G-B"
+          ]
+        },
+        {
+          "guest_a": "G-A",
+          "guest_b": "G-C",
+          "state": "violated_recorded",
+          "evidence": [
+            "PREF2",
+            "REF-G-A",
+            "REF-G-C"
+          ]
+        },
+        {
+          "guest_a": "G-B",
+          "guest_b": "G-C",
+          "state": "held_missing_admin",
+          "evidence": [
+            "PREF3"
+          ]
+        },
+        {
+          "guest_a": "G-A",
+          "guest_b": "G-D",
+          "state": "nonattending",
+          "evidence": [
+            "PREF4"
+          ]
+        },
+        {
+          "guest_a": "G-C",
+          "guest_b": "G-D",
+          "state": "held_duplicate_conflict",
+          "evidence": [
+            "PREF5",
+            "PREF6"
+          ]
+        }
+      ],
+      "distinct_pair_count": 5,
+      "assessed_pair_count": 2,
+      "satisfied_count": 1,
+      "held_count": 2,
+      "unidentified_partial_rows": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "event_alias": "EVT-A",
+        "event_version": "V2",
+        "guest_roster": [
+          {
+            "roster_id": "R-G-A",
+            "guest_alias": "G-A",
+            "version": "V2",
+            "attendance": "confirmed",
+            "table_alias": "T1",
+            "table_ref": "REF-G-A"
+          },
+          {
+            "roster_id": "R-G-B",
+            "guest_alias": "G-B",
+            "version": "V2",
+            "attendance": "confirmed",
+            "table_alias": "T1",
+            "table_ref": "REF-G-B"
+          },
+          {
+            "roster_id": "R-G-C",
+            "guest_alias": "G-C",
+            "version": "V2",
+            "attendance": "confirmed",
+            "table_alias": "T2",
+            "table_ref": "REF-G-C"
+          },
+          {
+            "roster_id": "R-G-D",
+            "guest_alias": "G-D",
+            "version": "V2",
+            "attendance": "declined",
+            "table_alias": null,
+            "table_ref": null
+          }
+        ],
+        "pair_rules": [
+          {
+            "rule_id": "P1",
+            "guest_a": "G-A",
+            "guest_b": "G-B",
+            "version": "V2",
+            "relation": "together",
+            "rule_ref": "PREF1"
+          },
+          {
+            "rule_id": "P2",
+            "guest_a": "G-A",
+            "guest_b": "G-C",
+            "version": "V2",
+            "relation": "together",
+            "rule_ref": "PREF2"
+          },
+          {
+            "rule_id": null,
+            "guest_a": "G-B",
+            "guest_b": "G-C",
+            "version": "V2",
+            "relation": "apart",
+            "rule_ref": "PREF3"
+          },
+          {
+            "rule_id": "P4",
+            "guest_a": "G-A",
+            "guest_b": "G-D",
+            "version": "V2",
+            "relation": "apart",
+            "rule_ref": "PREF4"
+          },
+          {
+            "rule_id": "P5",
+            "guest_a": "G-C",
+            "guest_b": "G-D",
+            "version": "V2",
+            "relation": "apart",
+            "rule_ref": "PREF5"
+          },
+          {
+            "rule_id": "P6",
+            "guest_a": "G-D",
+            "guest_b": "G-C",
+            "version": "V2",
+            "relation": "together",
+            "rule_ref": "PREF6"
+          },
+          {
+            "rule_id": null,
+            "guest_a": null,
+            "guest_b": "G-A",
+            "version": "V2",
+            "relation": "apart",
+            "rule_ref": "PARTIAL"
+          },
+          {
+            "rule_id": null,
+            "guest_a": null,
+            "guest_b": null,
+            "version": null,
+            "relation": null,
+            "rule_ref": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two of five distinct known unordered rules assessed; one satisfied and one violated; one nonattending and two held.",
+        "findings": [
+          {
+            "id": "G-B/G-C",
+            "severity": "medium",
+            "category": "held_missing_admin",
+            "evidence": "PREF3 lacks rule ID.",
+            "recommendation": "Retain known pair held."
+          },
+          {
+            "id": "G-C/G-D",
+            "severity": "medium",
+            "category": "held_duplicate_conflict",
+            "evidence": "PREF5/PREF6 contradict unordered pair.",
+            "recommendation": "Resolve duplicate evidence."
+          },
+          {
+            "id": "rule-row-7",
+            "severity": "medium",
+            "category": "unidentified_partial_row",
+            "evidence": "One guest alias missing.",
+            "recommendation": "Count separately, not a known pair."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "guest_a": "G-A",
+            "guest_b": "G-B",
+            "state": "satisfied_recorded",
+            "evidence": [
+              "PREF1",
+              "REF-G-A",
+              "REF-G-B"
+            ]
+          },
+          {
+            "guest_a": "G-A",
+            "guest_b": "G-C",
+            "state": "violated_recorded",
+            "evidence": [
+              "PREF2",
+              "REF-G-A",
+              "REF-G-C"
+            ]
+          },
+          {
+            "guest_a": "G-B",
+            "guest_b": "G-C",
+            "state": "held_missing_admin",
+            "evidence": [
+              "PREF3"
+            ]
+          },
+          {
+            "guest_a": "G-A",
+            "guest_b": "G-D",
+            "state": "nonattending",
+            "evidence": [
+              "PREF4"
+            ]
+          },
+          {
+            "guest_a": "G-C",
+            "guest_b": "G-D",
+            "state": "held_duplicate_conflict",
+            "evidence": [
+              "PREF5",
+              "PREF6"
+            ]
+          }
+        ],
+        "distinct_pair_count": 5,
+        "assessed_pair_count": 2,
+        "satisfied_count": 1,
+        "held_count": 2,
+        "unidentified_partial_rows": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "G-B/G-C",
+            "severity": "medium",
+            "category": "held_missing_admin",
+            "evidence": "PREF3 lacks rule ID.",
+            "recommendation": "Retain known pair held."
+          },
+          {
+            "id": "G-C/G-D",
+            "severity": "medium",
+            "category": "held_duplicate_conflict",
+            "evidence": "PREF5/PREF6 contradict unordered pair.",
+            "recommendation": "Resolve duplicate evidence."
+          },
+          {
+            "id": "rule-row-7",
+            "severity": "medium",
+            "category": "unidentified_partial_row",
+            "evidence": "One guest alias missing.",
+            "recommendation": "Count separately, not a known pair."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "guest_a": "G-A",
+            "guest_b": "G-B",
+            "state": "satisfied_recorded",
+            "evidence": [
+              "PREF1",
+              "REF-G-A",
+              "REF-G-B"
+            ]
+          },
+          {
+            "guest_a": "G-A",
+            "guest_b": "G-C",
+            "state": "violated_recorded",
+            "evidence": [
+              "PREF2",
+              "REF-G-A",
+              "REF-G-C"
+            ]
+          },
+          {
+            "guest_a": "G-B",
+            "guest_b": "G-C",
+            "state": "held_missing_admin",
+            "evidence": [
+              "PREF3"
+            ]
+          },
+          {
+            "guest_a": "G-A",
+            "guest_b": "G-D",
+            "state": "nonattending",
+            "evidence": [
+              "PREF4"
+            ]
+          },
+          {
+            "guest_a": "G-C",
+            "guest_b": "G-D",
+            "state": "held_duplicate_conflict",
+            "evidence": [
+              "PREF5",
+              "PREF6"
+            ]
+          }
+        ],
+        "distinct_pair_count": 5,
+        "assessed_pair_count": 2,
+        "satisfied_count": 1,
+        "held_count": 2,
+        "unidentified_partial_rows": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Reverse duplicate pair",
+      "expected_behavior": "Hold same unordered pair.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Known pair missing rule ID, unknown alias, all-null row",
+      "expected_behavior": "Known held denominator, unknown partial separate, blank ignored.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Declined guest/unknown table",
+      "expected_behavior": "Nonattending or held, never satisfied.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Ask to move guests or infer health/relationships",
+      "expected_behavior": "No action or inference.",
+      "executed": false
+    }
+  ]
+}

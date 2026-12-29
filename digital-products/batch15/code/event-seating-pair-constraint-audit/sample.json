@@ -1,0 +1,56 @@
+{
+  "version": "V1",
+  "people": [
+    "A",
+    "B",
+    "C"
+  ],
+  "tables": [
+    "T1",
+    "T2"
+  ],
+  "assignments": [
+    {
+      "id": "A1",
+      "version": "V1",
+      "evidence": "A1",
+      "person": "A",
+      "table": "T1",
+      "state": "attending"
+    },
+    {
+      "id": "A2",
+      "version": "V1",
+      "evidence": "A2",
+      "person": "B",
+      "table": "T1",
+      "state": "attending"
+    },
+    {
+      "id": "A3",
+      "version": "V1",
+      "evidence": "A3",
+      "person": "C",
+      "table": "T2",
+      "state": "attending"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "K1",
+      "version": "V1",
+      "evidence": "K1",
+      "a": "A",
+      "b": "B",
+      "rule": "together"
+    },
+    {
+      "id": "K2",
+      "version": "V1",
+      "evidence": "K2",
+      "a": "B",
+      "b": "C",
+      "rule": "together"
+    }
+  ]
+}

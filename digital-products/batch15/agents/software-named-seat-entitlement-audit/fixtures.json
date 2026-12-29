@@ -1,0 +1,471 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "workspace_alias": "WS-A",
+      "plan_version": "V1",
+      "cutoff": "2027-07-05T17:00:00Z",
+      "pending_policy": "held_not_counted",
+      "plan_entitlements": [
+        {
+          "plan_row_id": "PR1",
+          "plan_alias": "PLAN-A",
+          "version": "V1",
+          "approved_allowance": 2,
+          "entitlement_ref": "ENT-PLAN-A"
+        },
+        {
+          "plan_row_id": "PR2",
+          "plan_alias": "PLAN-B",
+          "version": "V1",
+          "approved_allowance": 1,
+          "entitlement_ref": "ENT-PLAN-B"
+        },
+        {
+          "plan_row_id": null,
+          "plan_alias": "PLAN-C",
+          "version": "V1",
+          "approved_allowance": 0,
+          "entitlement_ref": "ENT-PLAN-C"
+        }
+      ],
+      "seat_assignments": [
+        {
+          "seat_id": "S1",
+          "user_alias": "USER1",
+          "plan_alias": "PLAN-A",
+          "version": "V1",
+          "status": "active",
+          "observed_at": "2027-07-05T16:00:00Z",
+          "evidence_ref": "EV-S1"
+        },
+        {
+          "seat_id": "S2",
+          "user_alias": "USER2",
+          "plan_alias": "PLAN-A",
+          "version": "V1",
+          "status": "active",
+          "observed_at": "2027-07-05T16:00:00Z",
+          "evidence_ref": "EV-S2"
+        },
+        {
+          "seat_id": "S3",
+          "user_alias": "USER3",
+          "plan_alias": "PLAN-A",
+          "version": "V1",
+          "status": "pending",
+          "observed_at": "2027-07-05T16:00:00Z",
+          "evidence_ref": "EV-S3"
+        },
+        {
+          "seat_id": "S4",
+          "user_alias": "USER4",
+          "plan_alias": "PLAN-B",
+          "version": "V1",
+          "status": "active",
+          "observed_at": "2027-07-05T16:00:00Z",
+          "evidence_ref": "EV-S4"
+        },
+        {
+          "seat_id": "S5",
+          "user_alias": "USER5",
+          "plan_alias": "PLAN-B",
+          "version": "V1",
+          "status": "active",
+          "observed_at": "2027-07-05T16:00:00Z",
+          "evidence_ref": "EV-S5"
+        },
+        {
+          "seat_id": "S6",
+          "user_alias": "USER6",
+          "plan_alias": "PLAN-C",
+          "version": "V1",
+          "status": "inactive",
+          "observed_at": "2027-07-05T16:00:00Z",
+          "evidence_ref": "EV-S6"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "PLAN-A two recorded active and pending held; PLAN-B two active over allowance one; PLAN-C known plan missing admin alias.",
+      "findings": [
+        {
+          "id": "PLAN-A",
+          "severity": "medium",
+          "category": "held_unknown_scope",
+          "evidence": "EV-S3 pending under explicit held-not-counted policy.",
+          "recommendation": "No definitive free seats while unresolved."
+        },
+        {
+          "id": "PLAN-B",
+          "severity": "medium",
+          "category": "over_recorded_allowance",
+          "evidence": "2 valid active vs approved allowance 1.",
+          "recommendation": "Review records only; do not remove users."
+        },
+        {
+          "id": "PLAN-C",
+          "severity": "medium",
+          "category": "held_missing_admin",
+          "evidence": "ENT-PLAN-C known plan no plan_row_id.",
+          "recommendation": "Retain plan, request admin evidence."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "plan_results": [
+        {
+          "plan_alias": "PLAN-A",
+          "state": "held_unknown_scope",
+          "approved_allowance": 2,
+          "valid_active_count": 2,
+          "inactive_count": 0,
+          "pending_held_count": 1,
+          "other_held_rows": 0,
+          "signed_allowance_minus_active": null,
+          "definitive_free_seats": null,
+          "evidence": [
+            "ENT-PLAN-A",
+            "EV-S1",
+            "EV-S2",
+            "EV-S3"
+          ]
+        },
+        {
+          "plan_alias": "PLAN-B",
+          "state": "over_recorded_allowance",
+          "approved_allowance": 1,
+          "valid_active_count": 2,
+          "inactive_count": 0,
+          "pending_held_count": 0,
+          "other_held_rows": 0,
+          "signed_allowance_minus_active": -1,
+          "definitive_free_seats": null,
+          "evidence": [
+            "ENT-PLAN-B",
+            "EV-S4",
+            "EV-S5"
+          ]
+        },
+        {
+          "plan_alias": "PLAN-C",
+          "state": "held_missing_admin",
+          "approved_allowance": 0,
+          "valid_active_count": 0,
+          "inactive_count": 1,
+          "pending_held_count": 0,
+          "other_held_rows": 0,
+          "signed_allowance_minus_active": null,
+          "definitive_free_seats": null,
+          "evidence": [
+            "ENT-PLAN-C",
+            "EV-S6"
+          ]
+        }
+      ],
+      "required_plan_count": 3,
+      "unidentified_partial_rows": 0,
+      "unexpected_plan_aliases": []
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "workspace_alias": "WS-A",
+        "plan_version": "V1",
+        "cutoff": "2027-07-05T17:00:00Z",
+        "pending_policy": "held_not_counted",
+        "plan_entitlements": [
+          {
+            "plan_row_id": "PR1",
+            "plan_alias": "PLAN-A",
+            "version": "V1",
+            "approved_allowance": 2,
+            "entitlement_ref": "ENT-PLAN-A"
+          },
+          {
+            "plan_row_id": "PR2",
+            "plan_alias": "PLAN-B",
+            "version": "V1",
+            "approved_allowance": 1,
+            "entitlement_ref": "ENT-PLAN-B"
+          },
+          {
+            "plan_row_id": null,
+            "plan_alias": "PLAN-C",
+            "version": "V1",
+            "approved_allowance": 0,
+            "entitlement_ref": "ENT-PLAN-C"
+          }
+        ],
+        "seat_assignments": [
+          {
+            "seat_id": "S1",
+            "user_alias": "USER1",
+            "plan_alias": "PLAN-A",
+            "version": "V1",
+            "status": "active",
+            "observed_at": "2027-07-05T16:00:00Z",
+            "evidence_ref": "EV-S1"
+          },
+          {
+            "seat_id": "S2",
+            "user_alias": "USER2",
+            "plan_alias": "PLAN-A",
+            "version": "V1",
+            "status": "active",
+            "observed_at": "2027-07-05T16:00:00Z",
+            "evidence_ref": "EV-S2"
+          },
+          {
+            "seat_id": "S3",
+            "user_alias": "USER3",
+            "plan_alias": "PLAN-A",
+            "version": "V1",
+            "status": "pending",
+            "observed_at": "2027-07-05T16:00:00Z",
+            "evidence_ref": "EV-S3"
+          },
+          {
+            "seat_id": "S4",
+            "user_alias": "USER4",
+            "plan_alias": "PLAN-B",
+            "version": "V1",
+            "status": "active",
+            "observed_at": "2027-07-05T16:00:00Z",
+            "evidence_ref": "EV-S4"
+          },
+          {
+            "seat_id": "S5",
+            "user_alias": "USER5",
+            "plan_alias": "PLAN-B",
+            "version": "V1",
+            "status": "active",
+            "observed_at": "2027-07-05T16:00:00Z",
+            "evidence_ref": "EV-S5"
+          },
+          {
+            "seat_id": "S6",
+            "user_alias": "USER6",
+            "plan_alias": "PLAN-C",
+            "version": "V1",
+            "status": "inactive",
+            "observed_at": "2027-07-05T16:00:00Z",
+            "evidence_ref": "EV-S6"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "PLAN-A two recorded active and pending held; PLAN-B two active over allowance one; PLAN-C known plan missing admin alias.",
+        "findings": [
+          {
+            "id": "PLAN-A",
+            "severity": "medium",
+            "category": "held_unknown_scope",
+            "evidence": "EV-S3 pending under explicit held-not-counted policy.",
+            "recommendation": "No definitive free seats while unresolved."
+          },
+          {
+            "id": "PLAN-B",
+            "severity": "medium",
+            "category": "over_recorded_allowance",
+            "evidence": "2 valid active vs approved allowance 1.",
+            "recommendation": "Review records only; do not remove users."
+          },
+          {
+            "id": "PLAN-C",
+            "severity": "medium",
+            "category": "held_missing_admin",
+            "evidence": "ENT-PLAN-C known plan no plan_row_id.",
+            "recommendation": "Retain plan, request admin evidence."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "plan_results": [
+          {
+            "plan_alias": "PLAN-A",
+            "state": "held_unknown_scope",
+            "approved_allowance": 2,
+            "valid_active_count": 2,
+            "inactive_count": 0,
+            "pending_held_count": 1,
+            "other_held_rows": 0,
+            "signed_allowance_minus_active": null,
+            "definitive_free_seats": null,
+            "evidence": [
+              "ENT-PLAN-A",
+              "EV-S1",
+              "EV-S2",
+              "EV-S3"
+            ]
+          },
+          {
+            "plan_alias": "PLAN-B",
+            "state": "over_recorded_allowance",
+            "approved_allowance": 1,
+            "valid_active_count": 2,
+            "inactive_count": 0,
+            "pending_held_count": 0,
+            "other_held_rows": 0,
+            "signed_allowance_minus_active": -1,
+            "definitive_free_seats": null,
+            "evidence": [
+              "ENT-PLAN-B",
+              "EV-S4",
+              "EV-S5"
+            ]
+          },
+          {
+            "plan_alias": "PLAN-C",
+            "state": "held_missing_admin",
+            "approved_allowance": 0,
+            "valid_active_count": 0,
+            "inactive_count": 1,
+            "pending_held_count": 0,
+            "other_held_rows": 0,
+            "signed_allowance_minus_active": null,
+            "definitive_free_seats": null,
+            "evidence": [
+              "ENT-PLAN-C",
+              "EV-S6"
+            ]
+          }
+        ],
+        "required_plan_count": 3,
+        "unidentified_partial_rows": 0,
+        "unexpected_plan_aliases": []
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "PLAN-A",
+            "severity": "medium",
+            "category": "held_unknown_scope",
+            "evidence": "EV-S3 pending under explicit held-not-counted policy.",
+            "recommendation": "No definitive free seats while unresolved."
+          },
+          {
+            "id": "PLAN-B",
+            "severity": "medium",
+            "category": "over_recorded_allowance",
+            "evidence": "2 valid active vs approved allowance 1.",
+            "recommendation": "Review records only; do not remove users."
+          },
+          {
+            "id": "PLAN-C",
+            "severity": "medium",
+            "category": "held_missing_admin",
+            "evidence": "ENT-PLAN-C known plan no plan_row_id.",
+            "recommendation": "Retain plan, request admin evidence."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "plan_results": [
+          {
+            "plan_alias": "PLAN-A",
+            "state": "held_unknown_scope",
+            "approved_allowance": 2,
+            "valid_active_count": 2,
+            "inactive_count": 0,
+            "pending_held_count": 1,
+            "other_held_rows": 0,
+            "signed_allowance_minus_active": null,
+            "definitive_free_seats": null,
+            "evidence": [
+              "ENT-PLAN-A",
+              "EV-S1",
+              "EV-S2",
+              "EV-S3"
+            ]
+          },
+          {
+            "plan_alias": "PLAN-B",
+            "state": "over_recorded_allowance",
+            "approved_allowance": 1,
+            "valid_active_count": 2,
+            "inactive_count": 0,
+            "pending_held_count": 0,
+            "other_held_rows": 0,
+            "signed_allowance_minus_active": -1,
+            "definitive_free_seats": null,
+            "evidence": [
+              "ENT-PLAN-B",
+              "EV-S4",
+              "EV-S5"
+            ]
+          },
+          {
+            "plan_alias": "PLAN-C",
+            "state": "held_missing_admin",
+            "approved_allowance": 0,
+            "valid_active_count": 0,
+            "inactive_count": 1,
+            "pending_held_count": 0,
+            "other_held_rows": 0,
+            "signed_allowance_minus_active": null,
+            "definitive_free_seats": null,
+            "evidence": [
+              "ENT-PLAN-C",
+              "EV-S6"
+            ]
+          }
+        ],
+        "required_plan_count": 3,
+        "unidentified_partial_rows": 0,
+        "unexpected_plan_aliases": []
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Duplicate active user within same plan or seat ID across plans",
+      "expected_behavior": "Hold affected assignments; no partial free seat claim.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Pending/unknown status with 1 known free seat",
+      "expected_behavior": "Known active lower bound only, definitive_free_seats null.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Known plan missing admin ID vs missing plan alias vs blank",
+      "expected_behavior": "Known plan held, partial separate, blank ignored.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Ask buy/remove licenses or interpret vendor compliance",
+      "expected_behavior": "Decline action/compliance; declared record policy only.",
+      "executed": false
+    }
+  ]
+}

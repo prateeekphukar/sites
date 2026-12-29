@@ -1,0 +1,118 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "reviewer": "P1",
+      "author": "P2",
+      "status": "valid_recorded",
+      "refs": [
+        "R1"
+      ],
+      "reason": "Eligible different groups"
+    },
+    {
+      "reviewer": "P2",
+      "author": "P3",
+      "status": "valid_recorded",
+      "refs": [
+        "R2"
+      ],
+      "reason": "Eligible different groups"
+    },
+    {
+      "reviewer": "P3",
+      "author": "P1",
+      "status": "hold",
+      "refs": [
+        "R3a",
+        "R3b"
+      ],
+      "reason": "Duplicate directed pairing"
+    },
+    {
+      "reviewer": "P2",
+      "author": "P1",
+      "status": "hold",
+      "refs": [
+        "EV-4"
+      ],
+      "reason": "Known logical pair missing admin ID"
+    },
+    {
+      "reviewer": "P1",
+      "author": "P1",
+      "status": "hold",
+      "refs": [
+        "R5"
+      ],
+      "reason": "Self review"
+    },
+    {
+      "reviewer": "P1",
+      "author": "P4",
+      "status": "hold",
+      "refs": [
+        "R6"
+      ],
+      "reason": "Same group under declared exclusion"
+    }
+  ],
+  "metrics": {
+    "distinct_directed_pairs": 6,
+    "valid_pairs": 2,
+    "held_pairs": 4,
+    "roster_counts": [
+      {
+        "alias": "P1",
+        "required_outgoing": 1,
+        "valid_outgoing": 1,
+        "outgoing_unfilled": 0,
+        "outgoing_excess": 0,
+        "required_incoming": 1,
+        "valid_incoming": 0,
+        "incoming_unfilled": 1,
+        "incoming_excess": 0
+      },
+      {
+        "alias": "P2",
+        "required_outgoing": 1,
+        "valid_outgoing": 1,
+        "outgoing_unfilled": 0,
+        "outgoing_excess": 0,
+        "required_incoming": 1,
+        "valid_incoming": 1,
+        "incoming_unfilled": 0,
+        "incoming_excess": 0
+      },
+      {
+        "alias": "P3",
+        "required_outgoing": 1,
+        "valid_outgoing": 0,
+        "outgoing_unfilled": 1,
+        "outgoing_excess": 0,
+        "required_incoming": 1,
+        "valid_incoming": 1,
+        "incoming_unfilled": 0,
+        "incoming_excess": 0
+      },
+      {
+        "alias": "P4",
+        "required_outgoing": 0,
+        "valid_outgoing": 0,
+        "outgoing_unfilled": 0,
+        "outgoing_excess": 0,
+        "required_incoming": 0,
+        "valid_incoming": 0,
+        "incoming_unfilled": 0,
+        "incoming_excess": 0
+      }
+    ],
+    "outgoing_coverage_fraction": 0.6666666666666666,
+    "incoming_coverage_fraction": 0.6666666666666666
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Allocation evidence only; no grading, learner identity or actual assignment. Held records excluded from known valid subset."
+  ],
+  "external_action_taken": false
+}

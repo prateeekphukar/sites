@@ -1,0 +1,67 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "menu_key": "A",
+      "known_confirmed_choices": 2,
+      "recorded_order_count": 2,
+      "provisional_difference": 0,
+      "status": "provisional_equal",
+      "refs": [
+        "OR-A",
+        "G-EV1",
+        "G-EV2"
+      ],
+      "reason": "Known 2 matches order2; pending G5 may alter"
+    },
+    {
+      "menu_key": "B",
+      "known_confirmed_choices": 1,
+      "recorded_order_count": 0,
+      "provisional_difference": -1,
+      "status": "provisional_difference",
+      "refs": [
+        "OR-B",
+        "G-EV3"
+      ],
+      "reason": "Known1 order0 explicit; pending G5 unresolved"
+    },
+    {
+      "menu_key": "C",
+      "known_confirmed_choices": 0,
+      "recorded_order_count": null,
+      "provisional_difference": null,
+      "status": "hold",
+      "refs": [
+        "OR-C"
+      ],
+      "reason": "Known category missing administrative order ID"
+    },
+    {
+      "menu_key": "D",
+      "known_confirmed_choices": 0,
+      "recorded_order_count": null,
+      "provisional_difference": null,
+      "status": "hold",
+      "refs": [
+        "OR-D"
+      ],
+      "reason": "Wrong order version"
+    }
+  ],
+  "metrics": {
+    "menu_categories": 4,
+    "confirmed_guests": 5,
+    "known_menu_choices": 3,
+    "confirmed_none": 1,
+    "pending_choices": 1,
+    "declined_guests": 1,
+    "held_categories": 2,
+    "overall_status": "hold"
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Known choice counts are provisional due pending choice; no food safety or actual order claim."
+  ],
+  "external_action_taken": false
+}

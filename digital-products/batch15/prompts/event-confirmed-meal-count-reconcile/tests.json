@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "Pending confirmed",
+    "input_change": "G5 pending",
+    "expected": "Do not infer option; group held/provisional",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit zero",
+    "input_change": "O2 count0, B known1",
+    "expected": "Provisional difference -1, not missing",
+    "model_executed": false
+  },
+  {
+    "scenario": "Known category blank ID",
+    "input_change": "C order ID blank",
+    "expected": "Hold C",
+    "model_executed": false
+  },
+  {
+    "scenario": "Stale order version",
+    "input_change": "D V1 vs V2",
+    "expected": "Hold D",
+    "model_executed": false
+  },
+  {
+    "scenario": "Declined roster",
+    "input_change": "G4 declined",
+    "expected": "Exclude from expected menu count",
+    "model_executed": false
+  }
+]

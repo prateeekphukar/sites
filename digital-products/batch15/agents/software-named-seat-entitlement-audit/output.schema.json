@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Software Named Seat Entitlement Audit Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "evidence",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "plan_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "plan_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "within_recorded_allowance",
+              "over_recorded_allowance",
+              "held_unknown_scope",
+              "held_missing_admin",
+              "held_plan",
+              "held_duplicate"
+            ]
+          },
+          "approved_allowance": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "valid_active_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "inactive_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pending_held_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "other_held_rows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "signed_allowance_minus_active": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "definitive_free_seats": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "plan_alias",
+          "state",
+          "approved_allowance",
+          "valid_active_count",
+          "inactive_count",
+          "pending_held_count",
+          "other_held_rows",
+          "signed_allowance_minus_active",
+          "definitive_free_seats",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required_plan_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unidentified_partial_rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unexpected_plan_aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "findings",
+    "limitations",
+    "needs_user_approval",
+    "plan_results",
+    "required_plan_count",
+    "unidentified_partial_rows",
+    "unexpected_plan_aliases"
+  ],
+  "additionalProperties": false
+}

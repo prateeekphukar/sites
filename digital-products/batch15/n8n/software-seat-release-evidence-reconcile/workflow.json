@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Named seat release evidence reconciliation",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0150000-0000-4000-8000-000000000061",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"workspaceAlias\": \"WS-A\",\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\"\n  },\n  \"requirements\": [\n    {\n      \"requirementId\": \"REQ-S1\",\n      \"seatAlias\": \"S1\",\n      \"planAlias\": \"P1\",\n      \"userAlias\": \"U1\",\n      \"workspaceAlias\": \"WS-A\",\n      \"version\": \"V1\",\n      \"status\": \"approved\",\n      \"earliestAt\": \"2027-01-20T09:00Z\",\n      \"dueAt\": \"2027-01-25T09:00Z\",\n      \"approvalRef\": \"APR-S1\"\n    },\n    {\n      \"requirementId\": \"REQ-S2\",\n      \"seatAlias\": \"S2\",\n      \"planAlias\": \"P1\",\n      \"userAlias\": \"U2\",\n      \"workspaceAlias\": \"WS-A\",\n      \"version\": \"V1\",\n      \"status\": \"approved\",\n      \"earliestAt\": \"2027-01-20T09:00Z\",\n      \"dueAt\": \"2027-01-25T09:00Z\",\n      \"approvalRef\": \"APR-S2\"\n    },\n    {\n      \"requirementId\": \"REQ-S3\",\n      \"seatAlias\": \"S3\",\n      \"planAlias\": \"P1\",\n      \"userAlias\": \"U3\",\n      \"workspaceAlias\": \"WS-A\",\n      \"version\": \"V1\",\n      \"status\": \"approved\",\n      \"earliestAt\": \"2027-01-20T09:00Z\",\n      \"dueAt\": \"2027-01-25T09:00Z\",\n      \"approvalRef\": \"APR-S3\"\n    },\n    {\n      \"requirementId\": null,\n      \"seatAlias\": \"S4\",\n      \"planAlias\": \"P2\",\n      \"userAlias\": \"U4\",\n      \"workspaceAlias\": \"WS-A\",\n      \"version\": \"V1\",\n      \"status\": \"approved\",\n      \"earliestAt\": \"2027-01-20T09:00Z\",\n      \"dueAt\": \"2027-01-25T09:00Z\",\n      \"approvalRef\": \"APR-S4\"\n    },\n    {\n      \"requirementId\": \"REQ-S5\",\n      \"seatAlias\": \"S5\",\n      \"planAlias\": \"P2\",\n      \"userAlias\": \"U5\",\n      \"workspaceAlias\": \"WS-A\",\n      \"version\": \"V1\",\n      \"status\": \"approved\",\n      \"earliestAt\": \"2027-01-20T09:00Z\",\n      \"dueAt\": \"2027-01-25T09:00Z\",\n      \"approvalRef\": \"APR-S5\"\n    },\n    {\n      \"requirementId\": \"REQ-S6\",\n      \"seatAlias\": \"S6\",\n      \"planAlias\": \"P2\",\n      \"userAlias\": \"U6\",\n      \"workspaceAlias\": \"WS-A\",\n      \"version\": \"V1\",\n      \"status\": \"approved\",\n      \"earliestAt\": \"2027-01-20T09:00Z\",\n      \"dueAt\": \"2027-01-25T09:00Z\",\n      \"approvalRef\": \"APR-S6\"\n    }\n  ],\n  \"evidence\": [\n    {\n      \"recordId\": \"R1\",\n      \"seatAlias\": \"S1\",\n      \"planAlias\": \"P1\",\n      \"userAlias\": \"U1\",\n      \"workspaceAlias\": \"WS-A\",\n      \"version\": \"V1\",\n      \"status\": \"deassigned\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-R1\"\n    },\n    {\n      \"recordId\": \"R2\",\n      \"seatAlias\": \"S2\",\n      \"planAlias\": \"P1\",\n      \"userAlias\": \"U2\",\n      \"workspaceAlias\": \"WS-A\",\n      \"version\": \"V1\",\n      \"status\": \"pending\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-R2\"\n    },\n    {\n      \"recordId\": \"R3\",\n      \"seatAlias\": \"S3\",\n      \"planAlias\": \"P1\",\n      \"userAlias\": \"U3\",\n      \"workspaceAlias\": \"WS-A\",\n      \"version\": \"V1\",\n      \"status\": \"active\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-R3\"\n    },\n    {\n      \"recordId\": \"R4\",\n      \"seatAlias\": \"S4\",\n      \"planAlias\": \"P2\",\n      \"userAlias\": \"U4\",\n      \"workspaceAlias\": \"WS-A\",\n      \"version\": \"V1\",\n      \"status\": \"deassigned\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"REF-R4\"\n    },\n    {\n      \"recordId\": \"R5\",\n      \"seatAlias\": \"S5\",\n      \"planAlias\": \"P2\",\n      \"userAlias\": \"U5\",\n      \"workspaceAlias\": \"WS-A\",\n      \"version\": \"V1\",\n      \"status\": \"deassigned\",\n      \"observedAt\": \"2027-01-26T09:00Z\",\n      \"evidenceRef\": \"REF-R5\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0150000-0000-4000-8000-000000000062",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst scope=cfg.scope,requirements=list('requirements'),evidence=list('evidence'),policy=obj(scope)&&id(scope.workspaceAlias)&&id(scope.version)&&id(scope.scopeRef);\nconst logical=r=>id(r.seatAlias)&&id(r.userAlias)&&id(r.planAlias)?key(r.seatAlias,r.userAlias,r.planAlias):null,sk=r=>id(r.seatAlias)?r.seatAlias:null,same=r=>policy&&r.workspaceAlias===scope.workspaceAlias&&r.version===scope.version;\nconst rm=group(requirements,logical),rsBySeat=group(requirements,sk),em=group(evidence,sk),ri=group(requirements,r=>id(r.requirementId)?r.requirementId:null),ei=group(evidence,r=>id(r.recordId)?r.recordId:null),rf=group(evidence,r=>id(r.evidenceRef)?r.evidenceRef:null),unknown=unlinked([['requirements',requirements,logical],['evidence',evidence,sk]]);\nconst results=[];\nfor(const [k,rs] of rm){\n const [seatAlias,userAlias,planAlias]=JSON.parse(k),r=rs.length===1?rs[0].r:null,es=em.get(seatAlias)||[],e=es.length===1?es[0].r:null,reasons=[];\n const start=r?stamp(r.earliestAt):null,end=r?stamp(r.dueAt):null,at=e?stamp(e.observedAt):null;\n if(!r||!same(r)||dup(rsBySeat,seatAlias)||!id(r.requirementId)||dup(ri,r.requirementId)||r.status!=='approved'||!id(r.approvalRef)||start===null||end===null||start>end)reasons.push('invalid_duplicate_or_unapproved_requirement');\n if(es.length>1)reasons.push('duplicate_or_conflicting_release_evidence');\n if(e&&(!same(e)||e.userAlias!==userAlias||e.planAlias!==planAlias||!id(e.recordId)||dup(ei,e.recordId)||!id(e.evidenceRef)||dup(rf,e.evidenceRef)||!['deassigned','requested','pending','active'].includes(e.status)||at===null||at>cutoff))reasons.push('invalid_wrong_scope_or_future_evidence');\n let route='held';\n if(!reasons.length){\n if(!e)route='missing_release_evidence';else if(e.status==='active')route='contrary_active_observation';else if(e.status==='requested'||e.status==='pending')route='requested_or_pending_only';else if(at<start)route='early_record_outside_window';else if(at>end)route='late_record_outside_window';else route='recorded_release_evidence_complete';}\n results.push({seatAlias,userAlias,planAlias,route,reasons});\n}\nconst orphanEvidence=[...em.keys()].filter(s=>!rsBySeat.has(s)),n=results.length,m=results.filter(r=>r.route==='recorded_release_evidence_complete').length;\nreturn out({cutoff:utc(cutoff),results,unknown,orphanEvidence,requiredDistinct:n,recordedComplete:m,completionPercent:!policy||unknown.some(r=>r.source==='requirements')?null:pct(m,n),reviewRequired:!policy||unknown.length>0||orphanEvidence.length>0||results.some(r=>r.route!=='recorded_release_evidence_complete'),accountsChanged:0,licenseChangesMade:0,complianceCertified:false});\n"
+      },
+      "id": "b0150000-0000-4000-8000-000000000063",
+      "name": "Review Named seat release evidence reconciliation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Named seat release evidence reconciliation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0151000-0000-4000-8000-000000000006",
+  "tags": []
+}

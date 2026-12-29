@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Peer Review Pair Allocation Coverage Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "evidence",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "reviewer_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "author_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "valid_recorded",
+              "held_duplicate",
+              "held_missing_admin",
+              "held_self",
+              "held_unknown_person",
+              "held_ineligible_group",
+              "held_version_evidence"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "reviewer_alias",
+          "author_alias",
+          "state",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "quota_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "person_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_incoming": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "required_outgoing": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "valid_incoming": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "valid_outgoing": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "incoming_deficit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "outgoing_deficit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "incoming_over": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "outgoing_over": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "state": {
+            "enum": [
+              "within_recorded_quota",
+              "under_or_over_recorded",
+              "held_roster",
+              "ineligible"
+            ]
+          }
+        },
+        "required": [
+          "person_alias",
+          "required_incoming",
+          "required_outgoing",
+          "valid_incoming",
+          "valid_outgoing",
+          "incoming_deficit",
+          "outgoing_deficit",
+          "incoming_over",
+          "outgoing_over",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "known_directed_pair_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "valid_pair_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unidentified_partial_rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "eligible_quota_scope_complete": {
+      "type": "boolean"
+    },
+    "incoming_coverage_percent": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "outgoing_coverage_percent": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "findings",
+    "limitations",
+    "needs_user_approval",
+    "pairs",
+    "quota_results",
+    "known_directed_pair_count",
+    "valid_pair_count",
+    "unidentified_partial_rows",
+    "eligible_quota_scope_complete",
+    "incoming_coverage_percent",
+    "outgoing_coverage_percent"
+  ],
+  "additionalProperties": false
+}

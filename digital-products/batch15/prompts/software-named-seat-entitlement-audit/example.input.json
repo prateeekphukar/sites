@@ -1,0 +1,116 @@
+{
+  "review": {
+    "workspace": "WS-A",
+    "version": "V2",
+    "cutoff": "2027-08-10T12:00Z",
+    "plan_inventory_complete": true,
+    "assignment_snapshot_complete": true,
+    "policy": "confirmed_active_named_only"
+  },
+  "plans": [
+    {
+      "plan_id": "PL1",
+      "workspace": "WS-A",
+      "version": "V2",
+      "allowance": 3,
+      "approval_ref": "AP-PL1"
+    },
+    {
+      "plan_id": "PL2",
+      "workspace": "WS-A",
+      "version": "V2",
+      "allowance": 0,
+      "approval_ref": "AP-PL2"
+    },
+    {
+      "plan_id": "PL3",
+      "workspace": "WS-A",
+      "version": "V2",
+      "allowance": 2,
+      "approval_ref": "AP-PL3"
+    }
+  ],
+  "assignments": [
+    {
+      "seat_id": "S1",
+      "plan_id": "PL1",
+      "workspace": "WS-A",
+      "version": "V2",
+      "user_alias": "U1",
+      "state": "active",
+      "recorded_at": "2027-08-10T10:00Z",
+      "evidence_ref": "EV-0"
+    },
+    {
+      "seat_id": "S2",
+      "plan_id": "PL1",
+      "workspace": "WS-A",
+      "version": "V2",
+      "user_alias": "U2",
+      "state": "active",
+      "recorded_at": "2027-08-10T10:00Z",
+      "evidence_ref": "EV-1"
+    },
+    {
+      "seat_id": "S3",
+      "plan_id": "PL1",
+      "workspace": "WS-A",
+      "version": "V2",
+      "user_alias": "U3",
+      "state": "pending",
+      "recorded_at": "2027-08-10T10:00Z",
+      "evidence_ref": "EV-2"
+    },
+    {
+      "seat_id": "S4",
+      "plan_id": "PL1",
+      "workspace": "WS-A",
+      "version": "V2",
+      "user_alias": "U4",
+      "state": "inactive",
+      "recorded_at": "2027-08-10T10:00Z",
+      "evidence_ref": "EV-3"
+    },
+    {
+      "seat_id": "S5",
+      "plan_id": "PL2",
+      "workspace": "WS-A",
+      "version": "V2",
+      "user_alias": "U5",
+      "state": "active",
+      "recorded_at": "2027-08-10T10:00Z",
+      "evidence_ref": "EV-4"
+    },
+    {
+      "seat_id": "S6",
+      "plan_id": "PL3",
+      "workspace": "WS-A",
+      "version": "V2",
+      "user_alias": "U6",
+      "state": "active",
+      "recorded_at": "2027-08-10T10:00Z",
+      "evidence_ref": "EV-5"
+    },
+    {
+      "seat_id": "S7",
+      "plan_id": "PL3",
+      "workspace": "WS-A",
+      "version": "V2",
+      "user_alias": "U6",
+      "state": "active",
+      "recorded_at": "2027-08-10T10:00Z",
+      "evidence_ref": "EV-6"
+    },
+    {
+      "seat_id": "",
+      "plan_id": "PL3",
+      "workspace": "WS-A",
+      "version": "V2",
+      "user_alias": "U7",
+      "state": "active",
+      "recorded_at": "2027-08-10T10:00Z",
+      "evidence_ref": "EV-7"
+    }
+  ],
+  "review_scope": "manually declared plan records only"
+}

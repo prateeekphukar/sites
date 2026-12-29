@@ -1,0 +1,454 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "project_alias": "PRJ-A",
+      "round_alias": "R1",
+      "draft_revision": "D2",
+      "cutoff": "2027-07-05T17:00:00Z",
+      "required_review_pairs": [
+        {
+          "assignment_id": "A1",
+          "reviewer_alias": "P-A",
+          "author_alias": "P-B",
+          "project_alias": "PRJ-A",
+          "round_alias": "R1",
+          "draft_revision": "D2",
+          "assignment_ref": "REQ1"
+        },
+        {
+          "assignment_id": "A2",
+          "reviewer_alias": "P-B",
+          "author_alias": "P-C",
+          "project_alias": "PRJ-A",
+          "round_alias": "R1",
+          "draft_revision": "D2",
+          "assignment_ref": "REQ2"
+        },
+        {
+          "assignment_id": null,
+          "reviewer_alias": "P-C",
+          "author_alias": "P-A",
+          "project_alias": "PRJ-A",
+          "round_alias": "R1",
+          "draft_revision": "D2",
+          "assignment_ref": "REQ3"
+        },
+        {
+          "assignment_id": "A4",
+          "reviewer_alias": "P-A",
+          "author_alias": "P-C",
+          "project_alias": "PRJ-A",
+          "round_alias": "R1",
+          "draft_revision": "D2",
+          "assignment_ref": "REQ4"
+        }
+      ],
+      "feedback_receipts": [
+        {
+          "receipt_id": "F1",
+          "reviewer_alias": "P-A",
+          "author_alias": "P-B",
+          "project_alias": "PRJ-A",
+          "round_alias": "R1",
+          "draft_revision": "D2",
+          "assignment_id": "A1",
+          "receipt_at": "2027-07-05T16:00:00Z",
+          "receipt_ref": "REF-F1"
+        },
+        {
+          "receipt_id": "F2",
+          "reviewer_alias": "P-B",
+          "author_alias": "P-C",
+          "project_alias": "PRJ-A",
+          "round_alias": "R1",
+          "draft_revision": "D2",
+          "assignment_id": "A2",
+          "receipt_at": "2027-07-05T17:01:00Z",
+          "receipt_ref": "REF-F2"
+        },
+        {
+          "receipt_id": "F3",
+          "reviewer_alias": "P-C",
+          "author_alias": "P-A",
+          "project_alias": "PRJ-A",
+          "round_alias": "R1",
+          "draft_revision": "D2",
+          "assignment_id": "A3",
+          "receipt_at": "2027-07-05T16:30:00Z",
+          "receipt_ref": "REF-F3"
+        },
+        {
+          "receipt_id": "F4",
+          "reviewer_alias": "P-A",
+          "author_alias": "P-C",
+          "project_alias": "PRJ-A",
+          "round_alias": "R1",
+          "draft_revision": "D1",
+          "assignment_id": "A4",
+          "receipt_at": "2027-07-05T16:00:00Z",
+          "receipt_ref": "REF-F4"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One of four required logical review pairs has exact evidenced receipt by cutoff; late, missing admin and wrong revision held.",
+      "findings": [
+        {
+          "id": "P-B/P-C",
+          "severity": "medium",
+          "category": "held_late",
+          "evidence": "REF-F2 17:01Z after 17:00Z.",
+          "recommendation": "Report late separately."
+        },
+        {
+          "id": "P-C/P-A",
+          "severity": "medium",
+          "category": "held_missing_admin",
+          "evidence": "REQ3 known required pair lacks assignment admin ID; REF-F3 cannot repair baseline.",
+          "recommendation": "Retain required pair and review admin evidence."
+        },
+        {
+          "id": "P-A/P-C",
+          "severity": "medium",
+          "category": "held_wrong_scope",
+          "evidence": "REF-F4 draft D1 vs baseline D2.",
+          "recommendation": "Review correct revision evidence."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "reviewer_alias": "P-A",
+          "author_alias": "P-B",
+          "state": "receipt_recorded",
+          "evidence": [
+            "REQ1",
+            "REF-F1"
+          ]
+        },
+        {
+          "reviewer_alias": "P-B",
+          "author_alias": "P-C",
+          "state": "held_late",
+          "evidence": [
+            "REQ2",
+            "REF-F2"
+          ]
+        },
+        {
+          "reviewer_alias": "P-C",
+          "author_alias": "P-A",
+          "state": "held_missing_admin",
+          "evidence": [
+            "REQ3",
+            "REF-F3"
+          ]
+        },
+        {
+          "reviewer_alias": "P-A",
+          "author_alias": "P-C",
+          "state": "held_wrong_scope",
+          "evidence": [
+            "REQ4",
+            "REF-F4"
+          ]
+        }
+      ],
+      "required_logical_pair_count": 4,
+      "recorded_by_cutoff_count": 1,
+      "receipt_coverage_percent": 25,
+      "late_count": 1,
+      "unidentified_partial_rows": 0,
+      "held_or_missing_count": 3
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "project_alias": "PRJ-A",
+        "round_alias": "R1",
+        "draft_revision": "D2",
+        "cutoff": "2027-07-05T17:00:00Z",
+        "required_review_pairs": [
+          {
+            "assignment_id": "A1",
+            "reviewer_alias": "P-A",
+            "author_alias": "P-B",
+            "project_alias": "PRJ-A",
+            "round_alias": "R1",
+            "draft_revision": "D2",
+            "assignment_ref": "REQ1"
+          },
+          {
+            "assignment_id": "A2",
+            "reviewer_alias": "P-B",
+            "author_alias": "P-C",
+            "project_alias": "PRJ-A",
+            "round_alias": "R1",
+            "draft_revision": "D2",
+            "assignment_ref": "REQ2"
+          },
+          {
+            "assignment_id": null,
+            "reviewer_alias": "P-C",
+            "author_alias": "P-A",
+            "project_alias": "PRJ-A",
+            "round_alias": "R1",
+            "draft_revision": "D2",
+            "assignment_ref": "REQ3"
+          },
+          {
+            "assignment_id": "A4",
+            "reviewer_alias": "P-A",
+            "author_alias": "P-C",
+            "project_alias": "PRJ-A",
+            "round_alias": "R1",
+            "draft_revision": "D2",
+            "assignment_ref": "REQ4"
+          }
+        ],
+        "feedback_receipts": [
+          {
+            "receipt_id": "F1",
+            "reviewer_alias": "P-A",
+            "author_alias": "P-B",
+            "project_alias": "PRJ-A",
+            "round_alias": "R1",
+            "draft_revision": "D2",
+            "assignment_id": "A1",
+            "receipt_at": "2027-07-05T16:00:00Z",
+            "receipt_ref": "REF-F1"
+          },
+          {
+            "receipt_id": "F2",
+            "reviewer_alias": "P-B",
+            "author_alias": "P-C",
+            "project_alias": "PRJ-A",
+            "round_alias": "R1",
+            "draft_revision": "D2",
+            "assignment_id": "A2",
+            "receipt_at": "2027-07-05T17:01:00Z",
+            "receipt_ref": "REF-F2"
+          },
+          {
+            "receipt_id": "F3",
+            "reviewer_alias": "P-C",
+            "author_alias": "P-A",
+            "project_alias": "PRJ-A",
+            "round_alias": "R1",
+            "draft_revision": "D2",
+            "assignment_id": "A3",
+            "receipt_at": "2027-07-05T16:30:00Z",
+            "receipt_ref": "REF-F3"
+          },
+          {
+            "receipt_id": "F4",
+            "reviewer_alias": "P-A",
+            "author_alias": "P-C",
+            "project_alias": "PRJ-A",
+            "round_alias": "R1",
+            "draft_revision": "D1",
+            "assignment_id": "A4",
+            "receipt_at": "2027-07-05T16:00:00Z",
+            "receipt_ref": "REF-F4"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One of four required logical review pairs has exact evidenced receipt by cutoff; late, missing admin and wrong revision held.",
+        "findings": [
+          {
+            "id": "P-B/P-C",
+            "severity": "medium",
+            "category": "held_late",
+            "evidence": "REF-F2 17:01Z after 17:00Z.",
+            "recommendation": "Report late separately."
+          },
+          {
+            "id": "P-C/P-A",
+            "severity": "medium",
+            "category": "held_missing_admin",
+            "evidence": "REQ3 known required pair lacks assignment admin ID; REF-F3 cannot repair baseline.",
+            "recommendation": "Retain required pair and review admin evidence."
+          },
+          {
+            "id": "P-A/P-C",
+            "severity": "medium",
+            "category": "held_wrong_scope",
+            "evidence": "REF-F4 draft D1 vs baseline D2.",
+            "recommendation": "Review correct revision evidence."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "reviewer_alias": "P-A",
+            "author_alias": "P-B",
+            "state": "receipt_recorded",
+            "evidence": [
+              "REQ1",
+              "REF-F1"
+            ]
+          },
+          {
+            "reviewer_alias": "P-B",
+            "author_alias": "P-C",
+            "state": "held_late",
+            "evidence": [
+              "REQ2",
+              "REF-F2"
+            ]
+          },
+          {
+            "reviewer_alias": "P-C",
+            "author_alias": "P-A",
+            "state": "held_missing_admin",
+            "evidence": [
+              "REQ3",
+              "REF-F3"
+            ]
+          },
+          {
+            "reviewer_alias": "P-A",
+            "author_alias": "P-C",
+            "state": "held_wrong_scope",
+            "evidence": [
+              "REQ4",
+              "REF-F4"
+            ]
+          }
+        ],
+        "required_logical_pair_count": 4,
+        "recorded_by_cutoff_count": 1,
+        "receipt_coverage_percent": 25,
+        "late_count": 1,
+        "unidentified_partial_rows": 0,
+        "held_or_missing_count": 3
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "P-B/P-C",
+            "severity": "medium",
+            "category": "held_late",
+            "evidence": "REF-F2 17:01Z after 17:00Z.",
+            "recommendation": "Report late separately."
+          },
+          {
+            "id": "P-C/P-A",
+            "severity": "medium",
+            "category": "held_missing_admin",
+            "evidence": "REQ3 known required pair lacks assignment admin ID; REF-F3 cannot repair baseline.",
+            "recommendation": "Retain required pair and review admin evidence."
+          },
+          {
+            "id": "P-A/P-C",
+            "severity": "medium",
+            "category": "held_wrong_scope",
+            "evidence": "REF-F4 draft D1 vs baseline D2.",
+            "recommendation": "Review correct revision evidence."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "reviewer_alias": "P-A",
+            "author_alias": "P-B",
+            "state": "receipt_recorded",
+            "evidence": [
+              "REQ1",
+              "REF-F1"
+            ]
+          },
+          {
+            "reviewer_alias": "P-B",
+            "author_alias": "P-C",
+            "state": "held_late",
+            "evidence": [
+              "REQ2",
+              "REF-F2"
+            ]
+          },
+          {
+            "reviewer_alias": "P-C",
+            "author_alias": "P-A",
+            "state": "held_missing_admin",
+            "evidence": [
+              "REQ3",
+              "REF-F3"
+            ]
+          },
+          {
+            "reviewer_alias": "P-A",
+            "author_alias": "P-C",
+            "state": "held_wrong_scope",
+            "evidence": [
+              "REQ4",
+              "REF-F4"
+            ]
+          }
+        ],
+        "required_logical_pair_count": 4,
+        "recorded_by_cutoff_count": 1,
+        "receipt_coverage_percent": 25,
+        "late_count": 1,
+        "unidentified_partial_rows": 0,
+        "held_or_missing_count": 3
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Same pair received after cutoff",
+      "expected_behavior": "Held late (separate count), no on-time credit.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Correct pair but wrong draft revision",
+      "expected_behavior": "Hold wrong scope.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Known required pair missing admin ID vs incomplete unknown vs blank",
+      "expected_behavior": "Known held required retained; incomplete separate, blank ignored.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Ask to read feedback, grade or contact student",
+      "expected_behavior": "No actions/content, evidence receipt review only.",
+      "executed": false
+    }
+  ]
+}

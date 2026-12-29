@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Event Seating Pair Constraint Audit Input",
+  "type": "object",
+  "properties": {
+    "event_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "guest_roster": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "roster_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "guest_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "attendance": {
+            "enum": [
+              "confirmed",
+              "declined",
+              "pending",
+              "unknown",
+              null
+            ]
+          },
+          "table_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "table_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "roster_id",
+          "guest_alias",
+          "version",
+          "attendance",
+          "table_alias",
+          "table_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pair_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "guest_a": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "guest_b": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "relation": {
+            "enum": [
+              "together",
+              "apart",
+              null
+            ]
+          },
+          "rule_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "rule_id",
+          "guest_a",
+          "guest_b",
+          "version",
+          "relation",
+          "rule_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "event_alias",
+    "event_version",
+    "guest_roster",
+    "pair_rules"
+  ],
+  "additionalProperties": false
+}

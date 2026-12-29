@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "reviewer": {
+            "type": "string",
+            "minLength": 1
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "valid_recorded",
+              "hold"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "reviewer",
+          "author",
+          "status",
+          "refs",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "distinct_directed_pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "valid_pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "held_pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "roster_counts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "alias": {
+                "type": "string",
+                "minLength": 1
+              },
+              "required_outgoing": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "valid_outgoing": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "outgoing_unfilled": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "outgoing_excess": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "required_incoming": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "valid_incoming": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "incoming_unfilled": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "incoming_excess": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "alias",
+              "required_outgoing",
+              "valid_outgoing",
+              "outgoing_unfilled",
+              "outgoing_excess",
+              "required_incoming",
+              "valid_incoming",
+              "incoming_unfilled",
+              "incoming_excess"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "outgoing_coverage_fraction": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "incoming_coverage_fraction": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "distinct_directed_pairs",
+        "valid_pairs",
+        "held_pairs",
+        "roster_counts",
+        "outgoing_coverage_fraction",
+        "incoming_coverage_fraction"
+      ],
+      "additionalProperties": false
+    },
+    "unmatched_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "results",
+    "metrics",
+    "unmatched_evidence_refs",
+    "limitations",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

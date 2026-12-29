@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Event Seating Pair Constraint Audit Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "evidence",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "guest_a": {
+            "type": "string",
+            "minLength": 1
+          },
+          "guest_b": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "satisfied_recorded",
+              "violated_recorded",
+              "nonattending",
+              "held_duplicate_conflict",
+              "held_missing_admin",
+              "held_unknown_guest",
+              "held_unconfirmed",
+              "held_wrong_version",
+              "held_missing_evidence",
+              "held_invalid_pair"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "guest_a",
+          "guest_b",
+          "state",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "distinct_pair_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "assessed_pair_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "satisfied_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "held_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unidentified_partial_rows": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "findings",
+    "limitations",
+    "needs_user_approval",
+    "results",
+    "distinct_pair_count",
+    "assessed_pair_count",
+    "satisfied_count",
+    "held_count",
+    "unidentified_partial_rows"
+  ],
+  "additionalProperties": false
+}

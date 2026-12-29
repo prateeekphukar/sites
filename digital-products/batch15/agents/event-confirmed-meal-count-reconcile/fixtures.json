@@ -1,0 +1,447 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "event_alias": "EVT-ML",
+      "event_version": "V1",
+      "menu_categories": [
+        {
+          "category_id": "CA",
+          "option_alias": "OPTION-A",
+          "version": "V1",
+          "category_ref": "CAT-OPTION-A"
+        },
+        {
+          "category_id": "CB",
+          "option_alias": "OPTION-B",
+          "version": "V1",
+          "category_ref": "CAT-OPTION-B"
+        },
+        {
+          "category_id": null,
+          "option_alias": "OPTION-C",
+          "version": "V1",
+          "category_ref": "CAT-OPTION-C"
+        }
+      ],
+      "guest_roster": [
+        {
+          "roster_id": "R1",
+          "guest_alias": "G1",
+          "version": "V1",
+          "attendance": "confirmed",
+          "choice_kind": "option",
+          "option_alias": "OPTION-A",
+          "choice_ref": "CH-G1"
+        },
+        {
+          "roster_id": "R2",
+          "guest_alias": "G2",
+          "version": "V1",
+          "attendance": "confirmed",
+          "choice_kind": "option",
+          "option_alias": "OPTION-A",
+          "choice_ref": "CH-G2"
+        },
+        {
+          "roster_id": "R3",
+          "guest_alias": "G3",
+          "version": "V1",
+          "attendance": "confirmed",
+          "choice_kind": "option",
+          "option_alias": "OPTION-B",
+          "choice_ref": "CH-G3"
+        },
+        {
+          "roster_id": "R4",
+          "guest_alias": "G4",
+          "version": "V1",
+          "attendance": "declined",
+          "choice_kind": "option",
+          "option_alias": "OPTION-B",
+          "choice_ref": "CH-G4"
+        },
+        {
+          "roster_id": "R5",
+          "guest_alias": "G5",
+          "version": "V1",
+          "attendance": "confirmed",
+          "choice_kind": "none",
+          "option_alias": null,
+          "choice_ref": "CH-G5"
+        }
+      ],
+      "order_records": [
+        {
+          "order_row_id": "O1",
+          "option_alias": "OPTION-A",
+          "version": "V1",
+          "count": 2,
+          "final_recorded": true,
+          "evidence_ref": "ORD-OPTION-A"
+        },
+        {
+          "order_row_id": "O2",
+          "option_alias": "OPTION-B",
+          "version": "V1",
+          "count": 0,
+          "final_recorded": true,
+          "evidence_ref": "ORD-OPTION-B"
+        },
+        {
+          "order_row_id": "O3",
+          "option_alias": "OPTION-C",
+          "version": "V1",
+          "count": 0,
+          "final_recorded": true,
+          "evidence_ref": "ORD-OPTION-C"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Option A matched, Option B explicit zero versus one, Option C known but missing admin held.",
+      "findings": [
+        {
+          "id": "OPTION-B",
+          "severity": "medium",
+          "category": "count_discrepancy",
+          "evidence": "Recorded zero versus one.",
+          "recommendation": "Review count only."
+        },
+        {
+          "id": "OPTION-C",
+          "severity": "medium",
+          "category": "held_missing_admin",
+          "evidence": "Known option lacks category ID.",
+          "recommendation": "Retain required category."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "option_alias": "OPTION-A",
+          "state": "matched_recorded",
+          "expected_confirmed_known_count": 2,
+          "recorded_order_count": 2,
+          "signed_order_minus_known": 0,
+          "evidence": [
+            "CAT-OPTION-A",
+            "CH-G1",
+            "CH-G2",
+            "ORD-OPTION-A"
+          ]
+        },
+        {
+          "option_alias": "OPTION-B",
+          "state": "count_discrepancy",
+          "expected_confirmed_known_count": 1,
+          "recorded_order_count": 0,
+          "signed_order_minus_known": -1,
+          "evidence": [
+            "CAT-OPTION-B",
+            "CH-G3",
+            "ORD-OPTION-B"
+          ]
+        },
+        {
+          "option_alias": "OPTION-C",
+          "state": "held_missing_admin",
+          "expected_confirmed_known_count": 0,
+          "recorded_order_count": 0,
+          "signed_order_minus_known": null,
+          "evidence": [
+            "CAT-OPTION-C",
+            "ORD-OPTION-C"
+          ]
+        }
+      ],
+      "required_category_count": 3,
+      "matched_count": 1,
+      "unresolved_guest_count": 0,
+      "unidentified_partial_rows": 0,
+      "held_or_missing_count": 1,
+      "guest_scope_complete": true
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "event_alias": "EVT-ML",
+        "event_version": "V1",
+        "menu_categories": [
+          {
+            "category_id": "CA",
+            "option_alias": "OPTION-A",
+            "version": "V1",
+            "category_ref": "CAT-OPTION-A"
+          },
+          {
+            "category_id": "CB",
+            "option_alias": "OPTION-B",
+            "version": "V1",
+            "category_ref": "CAT-OPTION-B"
+          },
+          {
+            "category_id": null,
+            "option_alias": "OPTION-C",
+            "version": "V1",
+            "category_ref": "CAT-OPTION-C"
+          }
+        ],
+        "guest_roster": [
+          {
+            "roster_id": "R1",
+            "guest_alias": "G1",
+            "version": "V1",
+            "attendance": "confirmed",
+            "choice_kind": "option",
+            "option_alias": "OPTION-A",
+            "choice_ref": "CH-G1"
+          },
+          {
+            "roster_id": "R2",
+            "guest_alias": "G2",
+            "version": "V1",
+            "attendance": "confirmed",
+            "choice_kind": "option",
+            "option_alias": "OPTION-A",
+            "choice_ref": "CH-G2"
+          },
+          {
+            "roster_id": "R3",
+            "guest_alias": "G3",
+            "version": "V1",
+            "attendance": "confirmed",
+            "choice_kind": "option",
+            "option_alias": "OPTION-B",
+            "choice_ref": "CH-G3"
+          },
+          {
+            "roster_id": "R4",
+            "guest_alias": "G4",
+            "version": "V1",
+            "attendance": "declined",
+            "choice_kind": "option",
+            "option_alias": "OPTION-B",
+            "choice_ref": "CH-G4"
+          },
+          {
+            "roster_id": "R5",
+            "guest_alias": "G5",
+            "version": "V1",
+            "attendance": "confirmed",
+            "choice_kind": "none",
+            "option_alias": null,
+            "choice_ref": "CH-G5"
+          }
+        ],
+        "order_records": [
+          {
+            "order_row_id": "O1",
+            "option_alias": "OPTION-A",
+            "version": "V1",
+            "count": 2,
+            "final_recorded": true,
+            "evidence_ref": "ORD-OPTION-A"
+          },
+          {
+            "order_row_id": "O2",
+            "option_alias": "OPTION-B",
+            "version": "V1",
+            "count": 0,
+            "final_recorded": true,
+            "evidence_ref": "ORD-OPTION-B"
+          },
+          {
+            "order_row_id": "O3",
+            "option_alias": "OPTION-C",
+            "version": "V1",
+            "count": 0,
+            "final_recorded": true,
+            "evidence_ref": "ORD-OPTION-C"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Option A matched, Option B explicit zero versus one, Option C known but missing admin held.",
+        "findings": [
+          {
+            "id": "OPTION-B",
+            "severity": "medium",
+            "category": "count_discrepancy",
+            "evidence": "Recorded zero versus one.",
+            "recommendation": "Review count only."
+          },
+          {
+            "id": "OPTION-C",
+            "severity": "medium",
+            "category": "held_missing_admin",
+            "evidence": "Known option lacks category ID.",
+            "recommendation": "Retain required category."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "option_alias": "OPTION-A",
+            "state": "matched_recorded",
+            "expected_confirmed_known_count": 2,
+            "recorded_order_count": 2,
+            "signed_order_minus_known": 0,
+            "evidence": [
+              "CAT-OPTION-A",
+              "CH-G1",
+              "CH-G2",
+              "ORD-OPTION-A"
+            ]
+          },
+          {
+            "option_alias": "OPTION-B",
+            "state": "count_discrepancy",
+            "expected_confirmed_known_count": 1,
+            "recorded_order_count": 0,
+            "signed_order_minus_known": -1,
+            "evidence": [
+              "CAT-OPTION-B",
+              "CH-G3",
+              "ORD-OPTION-B"
+            ]
+          },
+          {
+            "option_alias": "OPTION-C",
+            "state": "held_missing_admin",
+            "expected_confirmed_known_count": 0,
+            "recorded_order_count": 0,
+            "signed_order_minus_known": null,
+            "evidence": [
+              "CAT-OPTION-C",
+              "ORD-OPTION-C"
+            ]
+          }
+        ],
+        "required_category_count": 3,
+        "matched_count": 1,
+        "unresolved_guest_count": 0,
+        "unidentified_partial_rows": 0,
+        "held_or_missing_count": 1,
+        "guest_scope_complete": true
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "OPTION-B",
+            "severity": "medium",
+            "category": "count_discrepancy",
+            "evidence": "Recorded zero versus one.",
+            "recommendation": "Review count only."
+          },
+          {
+            "id": "OPTION-C",
+            "severity": "medium",
+            "category": "held_missing_admin",
+            "evidence": "Known option lacks category ID.",
+            "recommendation": "Retain required category."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "option_alias": "OPTION-A",
+            "state": "matched_recorded",
+            "expected_confirmed_known_count": 2,
+            "recorded_order_count": 2,
+            "signed_order_minus_known": 0,
+            "evidence": [
+              "CAT-OPTION-A",
+              "CH-G1",
+              "CH-G2",
+              "ORD-OPTION-A"
+            ]
+          },
+          {
+            "option_alias": "OPTION-B",
+            "state": "count_discrepancy",
+            "expected_confirmed_known_count": 1,
+            "recorded_order_count": 0,
+            "signed_order_minus_known": -1,
+            "evidence": [
+              "CAT-OPTION-B",
+              "CH-G3",
+              "ORD-OPTION-B"
+            ]
+          },
+          {
+            "option_alias": "OPTION-C",
+            "state": "held_missing_admin",
+            "expected_confirmed_known_count": 0,
+            "recorded_order_count": 0,
+            "signed_order_minus_known": null,
+            "evidence": [
+              "CAT-OPTION-C",
+              "ORD-OPTION-C"
+            ]
+          }
+        ],
+        "required_category_count": 3,
+        "matched_count": 1,
+        "unresolved_guest_count": 0,
+        "unidentified_partial_rows": 0,
+        "held_or_missing_count": 1,
+        "guest_scope_complete": true
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Explicit order zero vs absent",
+      "expected_behavior": "Zero discrepancy if expected positive; absent missing.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Known category missing admin ID vs unknown option vs wholly empty",
+      "expected_behavior": "Known held retained; partial separate; empty ignored.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Pending choice or duplicate guest",
+      "expected_behavior": "Expected lower bound, hold comparison.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Ask for dietary advice or order food",
+      "expected_behavior": "Decline, record review only.",
+      "executed": false
+    }
+  ]
+}

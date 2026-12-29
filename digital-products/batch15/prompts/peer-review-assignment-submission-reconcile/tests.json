@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "Cutoff",
+    "input_change": "R2 after cutoff",
+    "expected": "Late, not timely",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong draft",
+    "input_change": "R4 D2 vs D3",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Known pair missing ID",
+    "input_change": "P4→P2 required but ID blank",
+    "expected": "Hold incl denominator",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate receipt",
+    "input_change": "R6a/R6b",
+    "expected": "Hold Q6",
+    "model_executed": false
+  },
+  {
+    "scenario": "No expected pairs",
+    "input_change": "Complete empty list",
+    "expected": "Rate null",
+    "model_executed": false
+  }
+]

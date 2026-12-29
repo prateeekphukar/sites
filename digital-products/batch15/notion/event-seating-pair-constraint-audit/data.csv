@@ -1,0 +1,8 @@
+Row ref,Event alias,Version,Rule ID,Guest A,Guest B,Rule,A attendance,B attendance,A table alias,B table alias,A assignment ref,B assignment ref,Pair evidence ref,Outcome,Review note
+ROW1,EVT1,V2,R1,G1,G2,Together,Confirmed,Confirmed,T1,T1,A1,A2,EV-0,Satisfied recorded,Same table
+ROW2,EVT1,V2,R2,G1,G3,Together,Confirmed,Confirmed,T1,T2,A1,A3,EV-1,Violated recorded,Tables differ
+ROW3,EVT1,V2,R3,G2,G4,Apart,Confirmed,Declined,T1,,A2,,EV-2,Not applicable,"Explicit declined, not satisfied"
+ROW4,EVT1,V2,R4,G3,G5,Apart,Confirmed,Confirmed,T2,,A3,,EV-3,Hold,Table evidence missing
+ROW5,EVT1,V2,,G2,G6,Apart,Confirmed,Confirmed,T1,T3,A2,A6,EV-4,Hold,Missing administrative rule ID
+ROW6,EVT1,V2,R6a,G1,G6,Apart,Confirmed,Confirmed,T1,T3,A1,A6,EV-5,Hold,Contradictory pair
+ROW7,EVT1,V2,R6b,G6,G1,Together,Confirmed,Confirmed,T3,T1,A6,A1,EV-6,Hold,Contradictory unordered pair

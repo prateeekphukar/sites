@@ -1,0 +1,78 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "guest_a": "G1",
+      "guest_b": "G2",
+      "status": "satisfied_recorded",
+      "refs": [
+        "R1",
+        "A1",
+        "A2"
+      ],
+      "reason": "Together exact same T1"
+    },
+    {
+      "guest_a": "G1",
+      "guest_b": "G3",
+      "status": "violated_recorded",
+      "refs": [
+        "R2",
+        "A1",
+        "A3"
+      ],
+      "reason": "Together but T1/T2 differ"
+    },
+    {
+      "guest_a": "G2",
+      "guest_b": "G4",
+      "status": "not_applicable_recorded",
+      "refs": [
+        "R3"
+      ],
+      "reason": "Explicit declined attendee; not counted satisfied"
+    },
+    {
+      "guest_a": "G3",
+      "guest_b": "G5",
+      "status": "hold",
+      "refs": [
+        "R4",
+        "A3"
+      ],
+      "reason": "G5 confirmed but table evidence missing"
+    },
+    {
+      "guest_a": "G2",
+      "guest_b": "G6",
+      "status": "hold",
+      "refs": [
+        "EV-4"
+      ],
+      "reason": "Known logical unordered pair lacks admin rule ID"
+    },
+    {
+      "guest_a": "G1",
+      "guest_b": "G6",
+      "status": "hold",
+      "refs": [
+        "R6a",
+        "R6b"
+      ],
+      "reason": "Contradictory duplicate unordered pair"
+    }
+  ],
+  "metrics": {
+    "declared_pairs": 6,
+    "satisfied": 1,
+    "violated": 1,
+    "not_applicable": 1,
+    "held": 3,
+    "assessed_fraction": 0.5
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Recorded assignments and pair constraints only; no actual venue suitability or seating actions."
+  ],
+  "external_action_taken": false
+}

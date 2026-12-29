@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Peer Review Assignment Submission Reconcile Input",
+  "type": "object",
+  "properties": {
+    "project_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "round_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "draft_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cutoff": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "required_review_pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "assignment_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "reviewer_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "author_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "project_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "round_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "draft_revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "assignment_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "assignment_id",
+          "reviewer_alias",
+          "author_alias",
+          "project_alias",
+          "round_alias",
+          "draft_revision",
+          "assignment_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "feedback_receipts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "receipt_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "reviewer_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "author_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "project_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "round_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "draft_revision": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "assignment_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "receipt_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "receipt_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "receipt_id",
+          "reviewer_alias",
+          "author_alias",
+          "project_alias",
+          "round_alias",
+          "draft_revision",
+          "assignment_id",
+          "receipt_at",
+          "receipt_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "project_alias",
+    "round_alias",
+    "draft_revision",
+    "cutoff",
+    "required_review_pairs",
+    "feedback_receipts"
+  ],
+  "additionalProperties": false
+}

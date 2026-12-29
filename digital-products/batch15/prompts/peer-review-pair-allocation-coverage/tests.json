@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "Duplicate ordered edge",
+    "input_change": "R3a/R3b same P3→P1",
+    "expected": "One held logical pair",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing ID",
+    "input_change": "P2→P1 admin ID blank",
+    "expected": "Hold pair, not drop",
+    "model_executed": false
+  },
+  {
+    "scenario": "Self-review",
+    "input_change": "P1→P1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Same group",
+    "input_change": "P1→P4 both A",
+    "expected": "Hold under declared exclusion",
+    "model_executed": false
+  },
+  {
+    "scenario": "Quota zero",
+    "input_change": "P4 requires0",
+    "expected": "No quota fraction at individual zero, not invented coverage",
+    "model_executed": false
+  }
+]

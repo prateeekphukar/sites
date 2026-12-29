@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "Pair reversed duplicate",
+    "input_change": "R6a G1/G6 and R6b G6/G1 contradictory",
+    "expected": "Hold one logical pair",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing ID",
+    "input_change": "G2/G6 populated row with ID blank",
+    "expected": "Hold logical pair",
+    "model_executed": false
+  },
+  {
+    "scenario": "Declined guest",
+    "input_change": "G4 declined",
+    "expected": "Not applicable, not satisfied",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing table",
+    "input_change": "G5 attendance confirmed, no table",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "No assessed pair",
+    "input_change": "All held/nonattending",
+    "expected": "Fraction null",
+    "model_executed": false
+  }
+]

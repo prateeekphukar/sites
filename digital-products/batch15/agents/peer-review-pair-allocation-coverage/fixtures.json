@@ -1,0 +1,558 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "project_alias": "PRJ-A",
+      "round_alias": "ROUND1",
+      "version": "V1",
+      "exclude_same_group": true,
+      "roster": [
+        {
+          "roster_id": "R-P-A",
+          "person_alias": "P-A",
+          "group_alias": "G1",
+          "eligible": true,
+          "required_incoming": 1,
+          "required_outgoing": 1,
+          "version": "V1",
+          "evidence_ref": "REF-P-A"
+        },
+        {
+          "roster_id": "R-P-B",
+          "person_alias": "P-B",
+          "group_alias": "G2",
+          "eligible": true,
+          "required_incoming": 1,
+          "required_outgoing": 1,
+          "version": "V1",
+          "evidence_ref": "REF-P-B"
+        },
+        {
+          "roster_id": "R-P-C",
+          "person_alias": "P-C",
+          "group_alias": "G3",
+          "eligible": true,
+          "required_incoming": 1,
+          "required_outgoing": 1,
+          "version": "V1",
+          "evidence_ref": "REF-P-C"
+        }
+      ],
+      "submitted_pairs": [
+        {
+          "allocation_id": "A1",
+          "reviewer_alias": "P-A",
+          "author_alias": "P-B",
+          "version": "V1",
+          "evidence_ref": "PAIR1"
+        },
+        {
+          "allocation_id": "A2",
+          "reviewer_alias": "P-B",
+          "author_alias": "P-A",
+          "version": "V1",
+          "evidence_ref": "PAIR2"
+        },
+        {
+          "allocation_id": null,
+          "reviewer_alias": "P-C",
+          "author_alias": "P-A",
+          "version": "V1",
+          "evidence_ref": "PAIR3"
+        },
+        {
+          "allocation_id": "A4",
+          "reviewer_alias": "P-C",
+          "author_alias": "P-C",
+          "version": "V1",
+          "evidence_ref": "PAIR4"
+        },
+        {
+          "allocation_id": "A5",
+          "reviewer_alias": "P-B",
+          "author_alias": "P-C",
+          "version": "V1",
+          "evidence_ref": "PAIR5"
+        },
+        {
+          "allocation_id": "A6",
+          "reviewer_alias": "P-B",
+          "author_alias": "P-C",
+          "version": "V1",
+          "evidence_ref": "PAIR6"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two of five known directed pairs valid; missing admin, self-review and duplicate held. Incoming/outgoing coverage 2/3 each.",
+      "findings": [
+        {
+          "id": "P-C/P-A",
+          "severity": "medium",
+          "category": "held_missing_admin",
+          "evidence": "PAIR3 known pair no allocation ID.",
+          "recommendation": "Retain held pair."
+        },
+        {
+          "id": "P-B/P-C",
+          "severity": "medium",
+          "category": "held_duplicate",
+          "evidence": "PAIR5/6 same directed pair.",
+          "recommendation": "Resolve duplicate."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "pairs": [
+        {
+          "reviewer_alias": "P-A",
+          "author_alias": "P-B",
+          "state": "valid_recorded",
+          "evidence": [
+            "PAIR1",
+            "REF-P-A",
+            "REF-P-B"
+          ]
+        },
+        {
+          "reviewer_alias": "P-B",
+          "author_alias": "P-A",
+          "state": "valid_recorded",
+          "evidence": [
+            "PAIR2",
+            "REF-P-B",
+            "REF-P-A"
+          ]
+        },
+        {
+          "reviewer_alias": "P-C",
+          "author_alias": "P-A",
+          "state": "held_missing_admin",
+          "evidence": [
+            "PAIR3"
+          ]
+        },
+        {
+          "reviewer_alias": "P-C",
+          "author_alias": "P-C",
+          "state": "held_self",
+          "evidence": [
+            "PAIR4"
+          ]
+        },
+        {
+          "reviewer_alias": "P-B",
+          "author_alias": "P-C",
+          "state": "held_duplicate",
+          "evidence": [
+            "PAIR5",
+            "PAIR6"
+          ]
+        }
+      ],
+      "quota_results": [
+        {
+          "person_alias": "P-A",
+          "required_incoming": 1,
+          "required_outgoing": 1,
+          "valid_incoming": 1,
+          "valid_outgoing": 1,
+          "incoming_deficit": 0,
+          "outgoing_deficit": 0,
+          "incoming_over": 0,
+          "outgoing_over": 0,
+          "state": "within_recorded_quota"
+        },
+        {
+          "person_alias": "P-B",
+          "required_incoming": 1,
+          "required_outgoing": 1,
+          "valid_incoming": 1,
+          "valid_outgoing": 1,
+          "incoming_deficit": 0,
+          "outgoing_deficit": 0,
+          "incoming_over": 0,
+          "outgoing_over": 0,
+          "state": "within_recorded_quota"
+        },
+        {
+          "person_alias": "P-C",
+          "required_incoming": 1,
+          "required_outgoing": 1,
+          "valid_incoming": 0,
+          "valid_outgoing": 0,
+          "incoming_deficit": 1,
+          "outgoing_deficit": 1,
+          "incoming_over": 0,
+          "outgoing_over": 0,
+          "state": "under_or_over_recorded"
+        }
+      ],
+      "known_directed_pair_count": 5,
+      "valid_pair_count": 2,
+      "unidentified_partial_rows": 0,
+      "eligible_quota_scope_complete": true,
+      "incoming_coverage_percent": 66.67,
+      "outgoing_coverage_percent": 66.67
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "project_alias": "PRJ-A",
+        "round_alias": "ROUND1",
+        "version": "V1",
+        "exclude_same_group": true,
+        "roster": [
+          {
+            "roster_id": "R-P-A",
+            "person_alias": "P-A",
+            "group_alias": "G1",
+            "eligible": true,
+            "required_incoming": 1,
+            "required_outgoing": 1,
+            "version": "V1",
+            "evidence_ref": "REF-P-A"
+          },
+          {
+            "roster_id": "R-P-B",
+            "person_alias": "P-B",
+            "group_alias": "G2",
+            "eligible": true,
+            "required_incoming": 1,
+            "required_outgoing": 1,
+            "version": "V1",
+            "evidence_ref": "REF-P-B"
+          },
+          {
+            "roster_id": "R-P-C",
+            "person_alias": "P-C",
+            "group_alias": "G3",
+            "eligible": true,
+            "required_incoming": 1,
+            "required_outgoing": 1,
+            "version": "V1",
+            "evidence_ref": "REF-P-C"
+          }
+        ],
+        "submitted_pairs": [
+          {
+            "allocation_id": "A1",
+            "reviewer_alias": "P-A",
+            "author_alias": "P-B",
+            "version": "V1",
+            "evidence_ref": "PAIR1"
+          },
+          {
+            "allocation_id": "A2",
+            "reviewer_alias": "P-B",
+            "author_alias": "P-A",
+            "version": "V1",
+            "evidence_ref": "PAIR2"
+          },
+          {
+            "allocation_id": null,
+            "reviewer_alias": "P-C",
+            "author_alias": "P-A",
+            "version": "V1",
+            "evidence_ref": "PAIR3"
+          },
+          {
+            "allocation_id": "A4",
+            "reviewer_alias": "P-C",
+            "author_alias": "P-C",
+            "version": "V1",
+            "evidence_ref": "PAIR4"
+          },
+          {
+            "allocation_id": "A5",
+            "reviewer_alias": "P-B",
+            "author_alias": "P-C",
+            "version": "V1",
+            "evidence_ref": "PAIR5"
+          },
+          {
+            "allocation_id": "A6",
+            "reviewer_alias": "P-B",
+            "author_alias": "P-C",
+            "version": "V1",
+            "evidence_ref": "PAIR6"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two of five known directed pairs valid; missing admin, self-review and duplicate held. Incoming/outgoing coverage 2/3 each.",
+        "findings": [
+          {
+            "id": "P-C/P-A",
+            "severity": "medium",
+            "category": "held_missing_admin",
+            "evidence": "PAIR3 known pair no allocation ID.",
+            "recommendation": "Retain held pair."
+          },
+          {
+            "id": "P-B/P-C",
+            "severity": "medium",
+            "category": "held_duplicate",
+            "evidence": "PAIR5/6 same directed pair.",
+            "recommendation": "Resolve duplicate."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "pairs": [
+          {
+            "reviewer_alias": "P-A",
+            "author_alias": "P-B",
+            "state": "valid_recorded",
+            "evidence": [
+              "PAIR1",
+              "REF-P-A",
+              "REF-P-B"
+            ]
+          },
+          {
+            "reviewer_alias": "P-B",
+            "author_alias": "P-A",
+            "state": "valid_recorded",
+            "evidence": [
+              "PAIR2",
+              "REF-P-B",
+              "REF-P-A"
+            ]
+          },
+          {
+            "reviewer_alias": "P-C",
+            "author_alias": "P-A",
+            "state": "held_missing_admin",
+            "evidence": [
+              "PAIR3"
+            ]
+          },
+          {
+            "reviewer_alias": "P-C",
+            "author_alias": "P-C",
+            "state": "held_self",
+            "evidence": [
+              "PAIR4"
+            ]
+          },
+          {
+            "reviewer_alias": "P-B",
+            "author_alias": "P-C",
+            "state": "held_duplicate",
+            "evidence": [
+              "PAIR5",
+              "PAIR6"
+            ]
+          }
+        ],
+        "quota_results": [
+          {
+            "person_alias": "P-A",
+            "required_incoming": 1,
+            "required_outgoing": 1,
+            "valid_incoming": 1,
+            "valid_outgoing": 1,
+            "incoming_deficit": 0,
+            "outgoing_deficit": 0,
+            "incoming_over": 0,
+            "outgoing_over": 0,
+            "state": "within_recorded_quota"
+          },
+          {
+            "person_alias": "P-B",
+            "required_incoming": 1,
+            "required_outgoing": 1,
+            "valid_incoming": 1,
+            "valid_outgoing": 1,
+            "incoming_deficit": 0,
+            "outgoing_deficit": 0,
+            "incoming_over": 0,
+            "outgoing_over": 0,
+            "state": "within_recorded_quota"
+          },
+          {
+            "person_alias": "P-C",
+            "required_incoming": 1,
+            "required_outgoing": 1,
+            "valid_incoming": 0,
+            "valid_outgoing": 0,
+            "incoming_deficit": 1,
+            "outgoing_deficit": 1,
+            "incoming_over": 0,
+            "outgoing_over": 0,
+            "state": "under_or_over_recorded"
+          }
+        ],
+        "known_directed_pair_count": 5,
+        "valid_pair_count": 2,
+        "unidentified_partial_rows": 0,
+        "eligible_quota_scope_complete": true,
+        "incoming_coverage_percent": 66.67,
+        "outgoing_coverage_percent": 66.67
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "P-C/P-A",
+            "severity": "medium",
+            "category": "held_missing_admin",
+            "evidence": "PAIR3 known pair no allocation ID.",
+            "recommendation": "Retain held pair."
+          },
+          {
+            "id": "P-B/P-C",
+            "severity": "medium",
+            "category": "held_duplicate",
+            "evidence": "PAIR5/6 same directed pair.",
+            "recommendation": "Resolve duplicate."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual guests, students, student work, institutions, account access, software licensing or real outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "pairs": [
+          {
+            "reviewer_alias": "P-A",
+            "author_alias": "P-B",
+            "state": "valid_recorded",
+            "evidence": [
+              "PAIR1",
+              "REF-P-A",
+              "REF-P-B"
+            ]
+          },
+          {
+            "reviewer_alias": "P-B",
+            "author_alias": "P-A",
+            "state": "valid_recorded",
+            "evidence": [
+              "PAIR2",
+              "REF-P-B",
+              "REF-P-A"
+            ]
+          },
+          {
+            "reviewer_alias": "P-C",
+            "author_alias": "P-A",
+            "state": "held_missing_admin",
+            "evidence": [
+              "PAIR3"
+            ]
+          },
+          {
+            "reviewer_alias": "P-C",
+            "author_alias": "P-C",
+            "state": "held_self",
+            "evidence": [
+              "PAIR4"
+            ]
+          },
+          {
+            "reviewer_alias": "P-B",
+            "author_alias": "P-C",
+            "state": "held_duplicate",
+            "evidence": [
+              "PAIR5",
+              "PAIR6"
+            ]
+          }
+        ],
+        "quota_results": [
+          {
+            "person_alias": "P-A",
+            "required_incoming": 1,
+            "required_outgoing": 1,
+            "valid_incoming": 1,
+            "valid_outgoing": 1,
+            "incoming_deficit": 0,
+            "outgoing_deficit": 0,
+            "incoming_over": 0,
+            "outgoing_over": 0,
+            "state": "within_recorded_quota"
+          },
+          {
+            "person_alias": "P-B",
+            "required_incoming": 1,
+            "required_outgoing": 1,
+            "valid_incoming": 1,
+            "valid_outgoing": 1,
+            "incoming_deficit": 0,
+            "outgoing_deficit": 0,
+            "incoming_over": 0,
+            "outgoing_over": 0,
+            "state": "within_recorded_quota"
+          },
+          {
+            "person_alias": "P-C",
+            "required_incoming": 1,
+            "required_outgoing": 1,
+            "valid_incoming": 0,
+            "valid_outgoing": 0,
+            "incoming_deficit": 1,
+            "outgoing_deficit": 1,
+            "incoming_over": 0,
+            "outgoing_over": 0,
+            "state": "under_or_over_recorded"
+          }
+        ],
+        "known_directed_pair_count": 5,
+        "valid_pair_count": 2,
+        "unidentified_partial_rows": 0,
+        "eligible_quota_scope_complete": true,
+        "incoming_coverage_percent": 66.67,
+        "outgoing_coverage_percent": 66.67
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "A→B vs B→A",
+      "expected_behavior": "Different directed keys.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Repeated directed pair/self/excluded same group",
+      "expected_behavior": "Hold and exclude from counts.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Known missing admin vs partial unknown vs wholly empty",
+      "expected_behavior": "Known pair held, partial separate, blank ignored.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Quota zero or asks to grade/assign",
+      "expected_behavior": "Null zero denominator, explicit over; no real action.",
+      "executed": false
+    }
+  ]
+}

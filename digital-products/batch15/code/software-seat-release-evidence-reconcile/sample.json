@@ -1,0 +1,52 @@
+{
+  "version": "V1",
+  "cutoff": "2026-01-01T13:00Z",
+  "expected": [
+    {
+      "id": "E1",
+      "version": "V1",
+      "evidence": "E1",
+      "product": "P1",
+      "pool": "L1",
+      "person": "U1",
+      "seat": "S1",
+      "requested": "2026-01-01T12:00Z"
+    },
+    {
+      "id": "E2",
+      "version": "V1",
+      "evidence": "E2",
+      "product": "P1",
+      "pool": "L1",
+      "person": "U2",
+      "seat": "S2",
+      "requested": "2026-01-01T12:00Z"
+    }
+  ],
+  "releases": [
+    {
+      "id": "R1",
+      "version": "V1",
+      "evidence": "R1",
+      "product": "P1",
+      "pool": "L1",
+      "person": "U1",
+      "seat": "S1",
+      "expected": "E1",
+      "state": "released",
+      "time": "2026-01-01T13:00Z"
+    },
+    {
+      "id": "R2",
+      "version": "V1",
+      "evidence": "R2",
+      "product": "P1",
+      "pool": "L1",
+      "person": "U2",
+      "seat": "S2",
+      "expected": "E2",
+      "state": "pending",
+      "time": "2026-01-01T13:00Z"
+    }
+  ]
+}

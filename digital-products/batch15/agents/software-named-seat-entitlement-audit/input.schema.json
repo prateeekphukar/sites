@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Software Named Seat Entitlement Audit Input",
+  "type": "object",
+  "properties": {
+    "workspace_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cutoff": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "pending_policy": {
+      "enum": [
+        "held_not_counted"
+      ]
+    },
+    "plan_entitlements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "plan_row_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "plan_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "approved_allowance": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "entitlement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "plan_row_id",
+          "plan_alias",
+          "version",
+          "approved_allowance",
+          "entitlement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "seat_assignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "seat_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "user_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "plan_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "active",
+              "inactive",
+              "pending",
+              "unknown",
+              null
+            ]
+          },
+          "observed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "seat_id",
+          "user_alias",
+          "plan_alias",
+          "version",
+          "status",
+          "observed_at",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "workspace_alias",
+    "plan_version",
+    "cutoff",
+    "pending_policy",
+    "plan_entitlements",
+    "seat_assignments"
+  ],
+  "additionalProperties": false
+}

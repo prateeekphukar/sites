@@ -1,0 +1,68 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "plan_id": "PL1",
+      "allowance": 3,
+      "valid_active": 2,
+      "valid_inactive": 1,
+      "held_rows": 1,
+      "margin_on_known_subset": 1,
+      "definitive_remaining": null,
+      "definitive_over": null,
+      "status": "hold",
+      "refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "reason": "Two confirmed active, pending unresolved; margin1 only provisional"
+    },
+    {
+      "plan_id": "PL2",
+      "allowance": 0,
+      "valid_active": 1,
+      "valid_inactive": 0,
+      "held_rows": 0,
+      "margin_on_known_subset": -1,
+      "definitive_remaining": 0,
+      "definitive_over": 1,
+      "status": "over_recorded_allowance",
+      "refs": [
+        "S5"
+      ],
+      "reason": "Explicit zero allowance and one confirmed active; no automatic change"
+    },
+    {
+      "plan_id": "PL3",
+      "allowance": 2,
+      "valid_active": 0,
+      "valid_inactive": 0,
+      "held_rows": 3,
+      "margin_on_known_subset": 2,
+      "definitive_remaining": null,
+      "definitive_over": null,
+      "status": "hold",
+      "refs": [
+        "S6",
+        "S7",
+        "EV-7"
+      ],
+      "reason": "Duplicate active account and known plan/user missing seat ID; no definitive remaining"
+    }
+  ],
+  "metrics": {
+    "distinct_plans": 3,
+    "assessed_plans": 1,
+    "over_recorded_plans": 1,
+    "held_plans": 2,
+    "valid_active_total_records": 3,
+    "held_assignment_rows": 4
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Counts reflect supplied named-seat-only policy, not actual billing, compliance, account or availability. Totals across plans count record rows only, no seat pooling."
+  ],
+  "external_action_taken": false
+}

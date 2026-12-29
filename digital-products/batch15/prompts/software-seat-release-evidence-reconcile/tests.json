@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "Requested state",
+    "input_change": "R2 requested",
+    "expected": "Hold, not completed",
+    "model_executed": false
+  },
+  {
+    "scenario": "Late release",
+    "input_change": "R4 after cutoff though before as-of",
+    "expected": "Hold Q4",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "S5 U5 known baseline no requirement ID",
+    "expected": "Hold denominator",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong user",
+    "input_change": "R6 U9 vs U6",
+    "expected": "Hold Q6",
+    "model_executed": false
+  },
+  {
+    "scenario": "No requirements",
+    "input_change": "Complete empty inventory",
+    "expected": "Rate null, not all released",
+    "model_executed": false
+  }
+]

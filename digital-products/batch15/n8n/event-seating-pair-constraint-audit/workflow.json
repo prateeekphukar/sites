@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Event seating declared pair constraint review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0150000-0000-4000-8000-000000000011",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"eventId\": \"EVENT-A\",\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\"\n  },\n  \"guests\": [\n    {\n      \"guestAlias\": \"A\",\n      \"guestRowId\": \"GROW-A\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"status\": \"attending\",\n      \"rosterRef\": \"GREF-A\",\n      \"tableAlias\": \"T1\",\n      \"tableRef\": \"TREF-A\"\n    },\n    {\n      \"guestAlias\": \"B\",\n      \"guestRowId\": \"GROW-B\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"status\": \"attending\",\n      \"rosterRef\": \"GREF-B\",\n      \"tableAlias\": \"T1\",\n      \"tableRef\": \"TREF-B\"\n    },\n    {\n      \"guestAlias\": \"C\",\n      \"guestRowId\": \"GROW-C\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"status\": \"attending\",\n      \"rosterRef\": \"GREF-C\",\n      \"tableAlias\": \"T2\",\n      \"tableRef\": \"TREF-C\"\n    },\n    {\n      \"guestAlias\": \"D\",\n      \"guestRowId\": \"GROW-D\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"status\": \"declined\",\n      \"rosterRef\": \"GREF-D\",\n      \"tableAlias\": null,\n      \"tableRef\": null\n    },\n    {\n      \"guestAlias\": \"E\",\n      \"guestRowId\": null,\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"status\": \"attending\",\n      \"rosterRef\": \"GREF-E\",\n      \"tableAlias\": \"T2\",\n      \"tableRef\": \"TREF-E\"\n    }\n  ],\n  \"rules\": [\n    {\n      \"ruleId\": \"R1\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"guestA\": \"A\",\n      \"guestB\": \"B\",\n      \"constraint\": \"Together\",\n      \"ruleRef\": \"REF-R1\"\n    },\n    {\n      \"ruleId\": \"R2\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"guestA\": \"A\",\n      \"guestB\": \"C\",\n      \"constraint\": \"Together\",\n      \"ruleRef\": \"REF-R2\"\n    },\n    {\n      \"ruleId\": \"R3\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"guestA\": \"B\",\n      \"guestB\": \"D\",\n      \"constraint\": \"Apart\",\n      \"ruleRef\": \"REF-R3\"\n    },\n    {\n      \"ruleId\": \"R4\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"guestA\": \"C\",\n      \"guestB\": \"E\",\n      \"constraint\": \"Together\",\n      \"ruleRef\": \"REF-R4\"\n    },\n    {\n      \"ruleId\": \"R5\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"guestA\": \"B\",\n      \"guestB\": \"C\",\n      \"constraint\": \"Apart\",\n      \"ruleRef\": \"REF-R5\"\n    },\n    {\n      \"ruleId\": \"R6\",\n      \"eventId\": \"EVENT-A\",\n      \"version\": \"V1\",\n      \"guestA\": \"C\",\n      \"guestB\": \"B\",\n      \"constraint\": \"Together\",\n      \"ruleRef\": \"REF-R6\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0150000-0000-4000-8000-000000000012",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst scope=cfg.scope,guests=list('guests'),rules=list('rules'),policy=obj(scope)&&id(scope.eventId)&&id(scope.version)&&id(scope.scopeRef);\nconst gk=r=>id(r.guestAlias)?r.guestAlias:null,pk=r=>id(r.guestA)&&id(r.guestB)?key(...[r.guestA,r.guestB].sort()):null;\nconst gm=group(guests,gk),rm=group(rules,pk),gi=group(guests,r=>id(r.guestRowId)?r.guestRowId:null),ri=group(rules,r=>id(r.ruleId)?r.ruleId:null),unknown=unlinked([['guests',guests,gk],['rules',rules,pk]]);\nconst validGuest=r=>policy&&id(r.guestRowId)&&!dup(gi,r.guestRowId)&&r.eventId===scope.eventId&&r.version===scope.version&&id(r.rosterRef)&&['attending','declined','pending'].includes(r.status);\nconst results=[];\nfor(const [k,rs] of rm){\n const [guestA,guestB]=JSON.parse(k),r=rs.length===1?rs[0].r:null,as=gm.get(guestA)||[],bs=gm.get(guestB)||[],a=as.length===1?as[0].r:null,b=bs.length===1?bs[0].r:null,reasons=[];\n if(!policy||!r||!id(r.ruleId)||dup(ri,r.ruleId)||r.eventId!==scope.eventId||r.version!==scope.version||!['Together','Apart'].includes(r.constraint)||!id(r.ruleRef)||guestA===guestB)reasons.push('invalid_duplicate_or_contradictory_pair_rule');\n if(!a||!b||!validGuest(a)||!validGuest(b))reasons.push('missing_duplicate_or_invalid_guest');\n let route='held';\n if(!reasons.length){if(a.status==='declined'||b.status==='declined')route='nonattending_pair_excluded';else if(a.status!=='attending'||b.status!=='attending'||!id(a.tableAlias)||!id(b.tableAlias)||!id(a.tableRef)||!id(b.tableRef))reasons.push('attendance_or_table_unresolved');else {const same=a.tableAlias===b.tableAlias;route=(r.constraint==='Together'?same:!same)?'recorded_constraint_met':'recorded_constraint_violation';}}\n results.push({guestA,guestB,constraint:r?r.constraint:null,route,reasons});\n}\nconst judged=results.filter(r=>r.route!=='nonattending_pair_excluded').length,met=results.filter(r=>r.route==='recorded_constraint_met').length;\nreturn out({cutoff:utc(cutoff),results,unknown,distinctPairs:results.length,applicableOrHeldPairs:judged,metPairs:met,metCoveragePercent:!policy||unknown.some(r=>r.source==='rules')?null:pct(met,judged),reviewRequired:!policy||unknown.length>0||results.some(r=>!['recorded_constraint_met','nonattending_pair_excluded'].includes(r.route)),seatingAssignmentsMade:0});\n"
+      },
+      "id": "b0150000-0000-4000-8000-000000000013",
+      "name": "Review Event seating declared pair constraint review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Event seating declared pair constraint review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0151000-0000-4000-8000-000000000001",
+  "tags": []
+}

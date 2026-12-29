@@ -1,0 +1,105 @@
+{
+  "review": {
+    "event_alias": "EVT1",
+    "version": "V2",
+    "menu_keys": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "guest_inventory_complete": true,
+    "order_snapshot_complete": true
+  },
+  "guests": [
+    {
+      "guest_alias": "G1",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "guest_record_id": "GR1",
+      "attendance": "confirmed",
+      "menu_choice": "A",
+      "evidence_ref": "G-EV1"
+    },
+    {
+      "guest_alias": "G2",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "guest_record_id": "GR2",
+      "attendance": "confirmed",
+      "menu_choice": "A",
+      "evidence_ref": "G-EV2"
+    },
+    {
+      "guest_alias": "G3",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "guest_record_id": "GR3",
+      "attendance": "confirmed",
+      "menu_choice": "B",
+      "evidence_ref": "G-EV3"
+    },
+    {
+      "guest_alias": "G4",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "guest_record_id": "GR4",
+      "attendance": "declined",
+      "menu_choice": "A",
+      "evidence_ref": "G-EV4"
+    },
+    {
+      "guest_alias": "G5",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "guest_record_id": "GR5",
+      "attendance": "confirmed",
+      "menu_choice": "pending",
+      "evidence_ref": "G-EV5"
+    },
+    {
+      "guest_alias": "G6",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "guest_record_id": "GR6",
+      "attendance": "confirmed",
+      "menu_choice": "none",
+      "evidence_ref": "G-EV6"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "O1",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "menu_key": "A",
+      "count": 2,
+      "evidence_ref": "OR-A"
+    },
+    {
+      "order_id": "O2",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "menu_key": "B",
+      "count": 0,
+      "evidence_ref": "OR-B"
+    },
+    {
+      "order_id": "",
+      "event_alias": "EVT1",
+      "version": "V2",
+      "menu_key": "C",
+      "count": 0,
+      "evidence_ref": "OR-C"
+    },
+    {
+      "order_id": "O4",
+      "event_alias": "EVT1",
+      "version": "V1",
+      "menu_key": "D",
+      "count": 0,
+      "evidence_ref": "OR-D"
+    }
+  ],
+  "review_scope": "generic menu count records only"
+}

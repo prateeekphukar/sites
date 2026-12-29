@@ -1,0 +1,84 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "reviewer": "P1",
+      "author": "P2",
+      "pair_id": "Q1",
+      "status": "timely_recorded",
+      "refs": [
+        "BASE0",
+        "R1"
+      ],
+      "reason": "Exact recorded receipt before cutoff"
+    },
+    {
+      "reviewer": "P2",
+      "author": "P3",
+      "pair_id": "Q2",
+      "status": "late_recorded",
+      "refs": [
+        "BASE1",
+        "R2"
+      ],
+      "reason": "Exact but later than cutoff"
+    },
+    {
+      "reviewer": "P3",
+      "author": "P1",
+      "pair_id": "Q3",
+      "status": "missing_record",
+      "refs": [
+        "BASE2"
+      ],
+      "reason": "No receipt in complete snapshot"
+    },
+    {
+      "reviewer": "P4",
+      "author": "P1",
+      "pair_id": "Q4",
+      "status": "hold",
+      "refs": [
+        "BASE3",
+        "R4"
+      ],
+      "reason": "Wrong draft revision"
+    },
+    {
+      "reviewer": "P4",
+      "author": "P2",
+      "pair_id": null,
+      "status": "hold",
+      "refs": [
+        "BASE4",
+        "R5"
+      ],
+      "reason": "Required logical pair known but admin ID missing"
+    },
+    {
+      "reviewer": "P4",
+      "author": "P3",
+      "pair_id": "Q6",
+      "status": "hold",
+      "refs": [
+        "BASE5",
+        "R6a",
+        "R6b"
+      ],
+      "reason": "Duplicate receipts unresolved"
+    }
+  ],
+  "metrics": {
+    "required_pairs": 6,
+    "timely_recorded": 1,
+    "late_recorded": 1,
+    "missing_record": 1,
+    "held": 3,
+    "timely_fraction": 0.16666666666666666
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Recorded receipt metadata only; no feedback body, quality, completeness or actual anonymity verified."
+  ],
+  "external_action_taken": false
+}

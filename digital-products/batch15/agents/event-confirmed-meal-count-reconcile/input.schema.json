@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Event Confirmed Meal Count Reconcile Input",
+  "type": "object",
+  "properties": {
+    "event_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "menu_categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "option_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "category_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category_id",
+          "option_alias",
+          "version",
+          "category_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "guest_roster": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "roster_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "guest_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "attendance": {
+            "enum": [
+              "confirmed",
+              "declined",
+              "pending",
+              "unknown",
+              null
+            ]
+          },
+          "choice_kind": {
+            "enum": [
+              "option",
+              "none",
+              "pending",
+              "unknown",
+              null
+            ]
+          },
+          "option_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "choice_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "roster_id",
+          "guest_alias",
+          "version",
+          "attendance",
+          "choice_kind",
+          "option_alias",
+          "choice_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "order_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "order_row_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "option_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "final_recorded": {
+            "enum": [
+              true,
+              false,
+              null
+            ]
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "order_row_id",
+          "option_alias",
+          "version",
+          "count",
+          "final_recorded",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "event_alias",
+    "event_version",
+    "menu_categories",
+    "guest_roster",
+    "order_records"
+  ],
+  "additionalProperties": false
+}

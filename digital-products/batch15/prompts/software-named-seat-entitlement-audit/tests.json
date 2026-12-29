@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "Explicit zero allowance",
+    "input_change": "PL2 allowance0 active1",
+    "expected": "Recorded over1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Pending seat",
+    "input_change": "PL1 S3 pending",
+    "expected": "Hold plan, definitive remaining null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate active account",
+    "input_change": "PL3 S6/S7 same U6",
+    "expected": "Both held, not two active",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin seat ID",
+    "input_change": "PL3/U7 populated known logical row ID blank",
+    "expected": "Hold, not omit",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown plan",
+    "input_change": "Assignment plan not in snapshot",
+    "expected": "Unresolved; do not allocate to another plan",
+    "model_executed": false
+  }
+]

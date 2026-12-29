@@ -1,0 +1,78 @@
+{
+  "all_aligned": false,
+  "counts": {
+    "exact": 2,
+    "hold_group": 1,
+    "hold_self": 1,
+    "quota_variance": 1,
+    "valid": 2
+  },
+  "coverage_in": "0.666667",
+  "coverage_out": "0.666667",
+  "covered_in": 2,
+  "covered_out": 2,
+  "pairs": [
+    {
+      "author": "B",
+      "project": "P",
+      "reviewer": "A",
+      "round": "R",
+      "status": "valid"
+    },
+    {
+      "author": "A",
+      "project": "P",
+      "reviewer": "B",
+      "round": "R",
+      "status": "valid"
+    },
+    {
+      "author": "C",
+      "project": "P",
+      "reviewer": "B",
+      "round": "R",
+      "status": "hold_group"
+    },
+    {
+      "author": "C",
+      "project": "P",
+      "reviewer": "C",
+      "round": "R",
+      "status": "hold_self"
+    }
+  ],
+  "people": [
+    {
+      "person": "A",
+      "project": "P",
+      "required_in": 1,
+      "required_out": 1,
+      "round": "R",
+      "status": "exact",
+      "valid_in": 1,
+      "valid_out": 1
+    },
+    {
+      "person": "B",
+      "project": "P",
+      "required_in": 1,
+      "required_out": 1,
+      "round": "R",
+      "status": "exact",
+      "valid_in": 1,
+      "valid_out": 1
+    },
+    {
+      "person": "C",
+      "project": "P",
+      "required_in": 1,
+      "required_out": 1,
+      "round": "R",
+      "status": "quota_variance",
+      "valid_in": 0,
+      "valid_out": 0
+    }
+  ],
+  "required_in": 3,
+  "required_out": 3
+}

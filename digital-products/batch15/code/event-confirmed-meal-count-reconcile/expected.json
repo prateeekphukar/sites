@@ -1,0 +1,40 @@
+{
+  "version": "V1",
+  "rows": [
+    {
+      "guest": "A",
+      "status": "confirmed",
+      "reason": null
+    },
+    {
+      "guest": "B",
+      "status": "confirmed",
+      "reason": null
+    },
+    {
+      "guest": "C",
+      "status": "declined",
+      "reason": null
+    }
+  ],
+  "missingGuests": [],
+  "reconciliation": [
+    {
+      "option": "O1",
+      "expected": 2,
+      "recorded": 1,
+      "status": "held",
+      "reason": "count mismatch"
+    },
+    {
+      "option": "O2",
+      "expected": 0,
+      "recorded": 0,
+      "status": "matched",
+      "reason": null
+    }
+  ],
+  "extras": [],
+  "confirmed": 2,
+  "status": "held"
+}
