@@ -21,4 +21,10 @@ for item in items:
         elif p.suffix == '.xlsx':
             with zipfile.ZipFile(p) as z: assert z.testzip() is None
         elif p.suffix == '.md': assert p.read_text().strip()
+for f in catalog.get('automation_files', []):
+    p = ROOT / f['path']
+    assert ROOT in p.resolve().parents and p.is_file()
+    assert hashlib.sha256(p.read_bytes()).hexdigest() == f['sha256']
+assert len({c['name'] for c in catalog.get('automation_commands', [])}) == len(catalog.get('automation_commands', []))
+print(f"{len(catalog.get('automation_commands', []))} automation commands in manifest; run unit tests separately.")
 print(f"{len(items)} template filesets, {catalog['unique_workflow_families']} distinct workflow families verified.")

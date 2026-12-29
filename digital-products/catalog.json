@@ -344,6 +344,71 @@
   ],
   "template_filesets": 23,
   "unique_workflow_families": 16,
-  "automation_commands": [],
-  "native_marketplace_publication": false
+  "automation_commands": [
+    {
+      "name": "invoices",
+      "entrypoint": "automations/mini_automations.py",
+      "sample": "automations/samples/invoices.csv",
+      "qa": "8 shared unit tests; CLI synthetic example executed and JSON parsed"
+    },
+    {
+      "name": "renewals",
+      "entrypoint": "automations/mini_automations.py",
+      "sample": "automations/samples/renewals.csv",
+      "qa": "8 shared unit tests; CLI synthetic example executed and JSON parsed"
+    },
+    {
+      "name": "habits",
+      "entrypoint": "automations/mini_automations.py",
+      "sample": "automations/samples/habits.csv",
+      "qa": "8 shared unit tests; CLI synthetic example executed and JSON parsed"
+    },
+    {
+      "name": "tasks",
+      "entrypoint": "automations/mini_automations.py",
+      "sample": "automations/samples/tasks.csv",
+      "qa": "8 shared unit tests; CLI synthetic example executed and JSON parsed"
+    },
+    {
+      "name": "expenses",
+      "entrypoint": "automations/mini_automations.py",
+      "sample": "automations/samples/expenses.csv",
+      "qa": "8 shared unit tests; CLI synthetic example executed and JSON parsed"
+    }
+  ],
+  "native_marketplace_publication": false,
+  "automation_files": [
+    {
+      "path": "automations/README.md",
+      "sha256": "d81c210af831251adfeee095b8d4eb3d4ca92aec365983661777006b959a3c56"
+    },
+    {
+      "path": "automations/mini_automations.py",
+      "sha256": "86fc3441aa08a84c4ffa886ddaf06d39a948e0992b50ba84970230c51edcbf59"
+    },
+    {
+      "path": "automations/samples/expenses.csv",
+      "sha256": "9458882fb55fa8d9e1a7acfaea776b95708303bbb9eab5e3d5202a28bc5d52c1"
+    },
+    {
+      "path": "automations/samples/habits.csv",
+      "sha256": "07fc41ef9e58a9568ad3c9475424096a291632b61aee2e3c413aab3e9421bcf9"
+    },
+    {
+      "path": "automations/samples/invoices.csv",
+      "sha256": "0a8513c286d7bcc3e07dca74811f81733d9f3618fba7a455d3fd9b5974d8ca67"
+    },
+    {
+      "path": "automations/samples/renewals.csv",
+      "sha256": "5bc0d8e93c88d7a5dabc3264fd1ec7c4e93c5c7a28322c23a41213f682975b3c"
+    },
+    {
+      "path": "automations/samples/tasks.csv",
+      "sha256": "6d08935c11feb4541127677d556bd8ab5b3c7364adec8fcda97d6f70a233ea9c"
+    },
+    {
+      "path": "automations/test_mini_automations.py",
+      "sha256": "c5fb177f09348aee065598beec1baa9e26807f0bee87878d326926bb85060db3"
+    }
+  ]
 }
