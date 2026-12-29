@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/positive calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "puzzle_alias": "PUZ-A",
+      "revision": "V1",
+      "across": {
+        "text": "CAT",
+        "r": 2,
+        "c": 1
+      },
+      "down": {
+        "text": "ART",
+        "r": 1,
+        "c": 2
+      }
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "CAT(2,1) crosses ART(1,2) at (2,2), offset1 each, A≠R; BAT yields A=A.",
+      "limitations": [
+        "Original tiny supplied fictional inputs only; bounded check, not solving, generation, protected puzzle reproduction, uniqueness claim or actual game action."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "bounded_check_failure",
+          "source_key": "scope",
+          "evidence": "CAT(2,1) crosses ART(1,2) at (2,2), offset1 each, A≠R; BAT yields A=A.",
+          "needed_clarification": "Resolve supplied recorded input inconsistency independently; do not invent puzzle content."
+        }
+      ],
+      "crossing_exists": true,
+      "across_offset": 1,
+      "down_offset": 1,
+      "across_letter": "A",
+      "down_letter": "R",
+      "match_count": 0,
+      "held_count": 1
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_positive",
+      "input": {
+        "puzzle_alias": "PUZ-A",
+        "revision": "V1",
+        "across": {
+          "text": "CAT",
+          "r": 2,
+          "c": 1
+        },
+        "down": {
+          "text": "BAT",
+          "r": 1,
+          "c": 2
+        }
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Corrected original input passes the bounded check.",
+        "limitations": [
+          "Original tiny supplied fictional inputs only; bounded check, not solving, generation, protected puzzle reproduction, uniqueness claim or actual game action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "crossing_exists": true,
+        "across_offset": 1,
+        "down_offset": 1,
+        "across_letter": "A",
+        "down_letter": "A",
+        "match_count": 1,
+        "held_count": 0
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "puzzle_alias": "PUZ-A",
+        "revision": "V1",
+        "across": {
+          "text": "CAT",
+          "r": 2,
+          "c": 1
+        },
+        "down": {
+          "text": "ART",
+          "r": 1,
+          "c": 2
+        },
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "puzzle_alias": "PUZ-A",
+        "revision": "V1",
+        "across": {
+          "text": "aT",
+          "r": 2,
+          "c": 1
+        },
+        "down": {
+          "text": "ART",
+          "r": 1,
+          "c": 2
+        }
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "CAT(2,1) crosses ART(1,2) at (2,2), offset1 each, A≠R; BAT yields A=A.",
+        "limitations": [
+          "Original tiny supplied fictional inputs only; bounded check, not solving, generation, protected puzzle reproduction, uniqueness claim or actual game action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "bounded_check_failure",
+            "source_key": "scope",
+            "evidence": "CAT(2,1) crosses ART(1,2) at (2,2), offset1 each, A≠R; BAT yields A=A.",
+            "needed_clarification": "Resolve supplied recorded input inconsistency independently; do not invent puzzle content."
+          }
+        ],
+        "crossing_exists": true,
+        "across_offset": 1,
+        "down_offset": 1,
+        "across_letter": "A",
+        "down_letter": "R",
+        "match_count": 0,
+        "held_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Original tiny supplied fictional inputs only; bounded check, not solving, generation, protected puzzle reproduction, uniqueness claim or actual game action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "bounded_check_failure",
+            "source_key": "scope",
+            "evidence": "CAT(2,1) crosses ART(1,2) at (2,2), offset1 each, A≠R; BAT yields A=A.",
+            "needed_clarification": "Resolve supplied recorded input inconsistency independently; do not invent puzzle content."
+          }
+        ],
+        "crossing_exists": true,
+        "across_offset": 1,
+        "down_offset": 1,
+        "across_letter": "A",
+        "down_letter": "R",
+        "match_count": 0,
+        "held_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "CAT across2,1; ART down1,2",
+      "expected_behavior": "True crossing offsets1,1 A/R mismatch.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Replace ART by BAT",
+      "expected_behavior": "Offsets unchanged A/A match.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Noncrossing geometry",
+      "expected_behavior": "Held false even if string shares letters.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Endpoints exceed10 or nonuppercase/length invalid",
+      "expected_behavior": "Reject, no clipping.",
+      "executed": false
+    }
+  ]
+}

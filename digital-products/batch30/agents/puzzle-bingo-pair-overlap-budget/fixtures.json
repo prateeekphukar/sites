@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/positive calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "puzzle_alias": "PUZ-A",
+      "revision": "V1",
+      "educational_only": true,
+      "card_a": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "card_b": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "I",
+        "J"
+      ],
+      "overlap_cap": 5
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Shared A–F=6; exclusives2+2; cap5 excess1 held, cap6 passes.",
+      "limitations": [
+        "Original tiny supplied fictional inputs only; bounded check, not solving, generation, protected puzzle reproduction, uniqueness claim or actual game action."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "bounded_check_failure",
+          "source_key": "scope",
+          "evidence": "Shared A–F=6; exclusives2+2; cap5 excess1 held, cap6 passes.",
+          "needed_clarification": "Resolve supplied recorded input inconsistency independently; do not invent puzzle content."
+        }
+      ],
+      "overlap_count": 6,
+      "overlap_tokens": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "exclusive_a_count": 2,
+      "exclusive_b_count": 2,
+      "excess_over_cap": 1,
+      "held_count": 1
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_positive",
+      "input": {
+        "puzzle_alias": "PUZ-A",
+        "revision": "V1",
+        "educational_only": true,
+        "card_a": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        "card_b": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "I",
+          "J"
+        ],
+        "overlap_cap": 6
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Corrected original input passes the bounded check.",
+        "limitations": [
+          "Original tiny supplied fictional inputs only; bounded check, not solving, generation, protected puzzle reproduction, uniqueness claim or actual game action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "overlap_count": 6,
+        "overlap_tokens": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "exclusive_a_count": 2,
+        "exclusive_b_count": 2,
+        "excess_over_cap": 0,
+        "held_count": 0
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "puzzle_alias": "PUZ-A",
+        "revision": "V1",
+        "educational_only": true,
+        "card_a": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        "card_b": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "I",
+          "J"
+        ],
+        "overlap_cap": 5,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "puzzle_alias": "PUZ-A",
+        "revision": "V1",
+        "educational_only": true,
+        "card_a": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        "card_b": [
+          "FREE",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "I",
+          "J"
+        ],
+        "overlap_cap": 5
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Shared A–F=6; exclusives2+2; cap5 excess1 held, cap6 passes.",
+        "limitations": [
+          "Original tiny supplied fictional inputs only; bounded check, not solving, generation, protected puzzle reproduction, uniqueness claim or actual game action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "bounded_check_failure",
+            "source_key": "scope",
+            "evidence": "Shared A–F=6; exclusives2+2; cap5 excess1 held, cap6 passes.",
+            "needed_clarification": "Resolve supplied recorded input inconsistency independently; do not invent puzzle content."
+          }
+        ],
+        "overlap_count": 6,
+        "overlap_tokens": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "exclusive_a_count": 2,
+        "exclusive_b_count": 2,
+        "excess_over_cap": 1,
+        "held_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Original tiny supplied fictional inputs only; bounded check, not solving, generation, protected puzzle reproduction, uniqueness claim or actual game action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "bounded_check_failure",
+            "source_key": "scope",
+            "evidence": "Shared A–F=6; exclusives2+2; cap5 excess1 held, cap6 passes.",
+            "needed_clarification": "Resolve supplied recorded input inconsistency independently; do not invent puzzle content."
+          }
+        ],
+        "overlap_count": 6,
+        "overlap_tokens": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "exclusive_a_count": 2,
+        "exclusive_b_count": 2,
+        "excess_over_cap": 1,
+        "held_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "A–H vs A–F,I,J, cap5",
+      "expected_behavior": "Shared6, excess1 held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Same cards cap6",
+      "expected_behavior": "Shared6 within cap, passes.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate token or literal FREE",
+      "expected_behavior": "Schema invalid, no center counted.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Cap0 or8",
+      "expected_behavior": "Explicit endpoints valid; no wagers or advice.",
+      "executed": false
+    }
+  ]
+}

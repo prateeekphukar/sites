@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old Latin-square counterexample",
+    "input_change": "1234/2341/3412/4123",
+    "expected": "Rows/cols valid, all boxes fail",
+    "model_executed": false
+  },
+  {
+    "scenario": "Valid key",
+    "input_change": "1234/3412/2143/4321 and compatible clue",
+    "expected": "Pass",
+    "model_executed": false
+  },
+  {
+    "scenario": "Clue mismatch",
+    "input_change": "G3 clue row1,col1=2",
+    "expected": "Hold despite valid boxes",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero solution",
+    "input_change": "Replace solution digit with0",
+    "expected": "Hold input",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong shape",
+    "input_change": "3 rows",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No group or record count change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated record",
+    "input_change": "Add unsupported type with evidence",
+    "expected": "Unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known key",
+    "expected": "Hold known required group, no denominator drop",
+    "model_executed": false
+  }
+]

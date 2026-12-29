@@ -1,0 +1,392 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/positive calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "puzzle_alias": "PUZ-A",
+      "revision": "V1",
+      "source": "AABC",
+      "candidate": "ABBC"
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "AABC histogram A2 B1 C1, ABBC A1 B2 C1; same set but mismatched counts A,B. BACA passes changed order and exact counts.",
+      "limitations": [
+        "Original tiny supplied fictional inputs only; bounded check, not solving, generation, protected puzzle reproduction, uniqueness claim or actual game action."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "bounded_check_failure",
+          "source_key": "scope",
+          "evidence": "AABC histogram A2 B1 C1, ABBC A1 B2 C1; same set but mismatched counts A,B. BACA passes changed order and exact counts.",
+          "needed_clarification": "Resolve supplied recorded input inconsistency independently; do not invent puzzle content."
+        }
+      ],
+      "source_histogram": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "candidate_histogram": [
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatch_letters": [
+        "A",
+        "B"
+      ],
+      "different_order": true,
+      "length_matches": true,
+      "multiset_matches": false,
+      "held_count": 1
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_positive",
+      "input": {
+        "puzzle_alias": "PUZ-A",
+        "revision": "V1",
+        "source": "AABC",
+        "candidate": "BACA"
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Corrected original input passes the bounded check.",
+        "limitations": [
+          "Original tiny supplied fictional inputs only; bounded check, not solving, generation, protected puzzle reproduction, uniqueness claim or actual game action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "source_histogram": [
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate_histogram": [
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mismatch_letters": [],
+        "different_order": true,
+        "length_matches": true,
+        "multiset_matches": true,
+        "held_count": 0
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "puzzle_alias": "PUZ-A",
+        "revision": "V1",
+        "source": "AABC",
+        "candidate": "ABBC",
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "puzzle_alias": "PUZ-A",
+        "revision": "V1",
+        "source": "AABC",
+        "candidate": "AbBC"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "AABC histogram A2 B1 C1, ABBC A1 B2 C1; same set but mismatched counts A,B. BACA passes changed order and exact counts.",
+        "limitations": [
+          "Original tiny supplied fictional inputs only; bounded check, not solving, generation, protected puzzle reproduction, uniqueness claim or actual game action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "bounded_check_failure",
+            "source_key": "scope",
+            "evidence": "AABC histogram A2 B1 C1, ABBC A1 B2 C1; same set but mismatched counts A,B. BACA passes changed order and exact counts.",
+            "needed_clarification": "Resolve supplied recorded input inconsistency independently; do not invent puzzle content."
+          }
+        ],
+        "source_histogram": [
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate_histogram": [
+          1,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mismatch_letters": [
+          "A",
+          "B"
+        ],
+        "different_order": true,
+        "length_matches": true,
+        "multiset_matches": false,
+        "held_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Original tiny supplied fictional inputs only; bounded check, not solving, generation, protected puzzle reproduction, uniqueness claim or actual game action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "bounded_check_failure",
+            "source_key": "scope",
+            "evidence": "AABC histogram A2 B1 C1, ABBC A1 B2 C1; same set but mismatched counts A,B. BACA passes changed order and exact counts.",
+            "needed_clarification": "Resolve supplied recorded input inconsistency independently; do not invent puzzle content."
+          }
+        ],
+        "source_histogram": [
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate_histogram": [
+          1,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mismatch_letters": [
+          "A",
+          "B"
+        ],
+        "different_order": true,
+        "length_matches": true,
+        "multiset_matches": false,
+        "held_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "AABC→ABBC",
+      "expected_behavior": "Same length/set, different counts A/B, held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "AABC→BACA",
+      "expected_behavior": "Exact histogram matches, different order, pass.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "AABC→AABC",
+      "expected_behavior": "Histogram same but unchanged order, held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Lowercase, nonletter or length outside3..8",
+      "expected_behavior": "Schema invalid, blocked.",
+      "executed": false
+    }
+  ]
+}

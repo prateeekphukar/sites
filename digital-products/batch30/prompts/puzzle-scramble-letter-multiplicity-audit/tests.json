@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old set-equality counterexample",
+    "input_change": "AABC→ABBC",
+    "expected": "Same letter set but A 2 vs1, B1 vs2; hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Valid permutation",
+    "input_change": "AABC→BACA",
+    "expected": "All counts match and different order",
+    "model_executed": false
+  },
+  {
+    "scenario": "Same order",
+    "input_change": "AABC→AABC",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "G4 ID blank",
+    "expected": "No valid histogram credit",
+    "model_executed": false
+  },
+  {
+    "scenario": "Invalid alphabet",
+    "input_change": "AA-C",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No group or record count change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated record",
+    "input_change": "Add unsupported type with evidence",
+    "expected": "Unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known key",
+    "expected": "Hold known required group, no denominator drop",
+    "model_executed": false
+  }
+]

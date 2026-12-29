@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Puzzle Crossword Intersection Letter Audit Input",
+  "type": "object",
+  "properties": {
+    "puzzle_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "across": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,8}$"
+        },
+        "r": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "c": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "text",
+        "r",
+        "c"
+      ],
+      "additionalProperties": false
+    },
+    "down": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,8}$"
+        },
+        "r": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "c": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "text",
+        "r",
+        "c"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "puzzle_alias",
+    "revision",
+    "across",
+    "down"
+  ],
+  "additionalProperties": false
+}

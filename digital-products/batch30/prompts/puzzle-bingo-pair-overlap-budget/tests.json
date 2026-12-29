@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old distinct-card counterexample",
+    "input_change": "A–H vs A–F,I,J are different cards",
+    "expected": "6 shared exceeds cap5, hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact cap",
+    "input_change": "G2 cap6",
+    "expected": "Pass",
+    "model_executed": false
+  },
+  {
+    "scenario": "Reserved FREE",
+    "input_change": "G3 supplied FREE",
+    "expected": "Hold invalid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Repeated token",
+    "input_change": "Replace G2 card A H with A",
+    "expected": "Hold duplicate",
+    "model_executed": false
+  },
+  {
+    "scenario": "Invalid cap",
+    "input_change": "Cap9",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No group or record count change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated record",
+    "input_change": "Add unsupported type with evidence",
+    "expected": "Unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known key",
+    "expected": "Hold known required group, no denominator drop",
+    "model_executed": false
+  }
+]

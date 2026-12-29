@@ -1,0 +1,68 @@
+{
+  "scope": "Supplied original fictional puzzle metadata audit only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "hold",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Rows and columns Latin-valid but all 4 boxes fail.",
+      "invalid_rows": [],
+      "invalid_columns": [],
+      "invalid_boxes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "clue_conflicts": []
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E2"
+      ],
+      "reason": "All rows/columns/boxes contain exactly 1–4, every nonzero clue matched.",
+      "invalid_rows": [],
+      "invalid_columns": [],
+      "invalid_boxes": [],
+      "clue_conflicts": []
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Proposed solution valid structurally but clue row1 col1=2 differs from solution1.",
+      "invalid_rows": [],
+      "invalid_columns": [],
+      "invalid_boxes": [],
+      "clue_conflicts": [
+        {
+          "row": 1,
+          "col": 1,
+          "clue": 2,
+          "solution": 1
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "valid_rows_columns_boxes_groups": 2,
+    "verified_clue_keys": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded supplied metadata audit only, not solving, uniqueness, actual puzzle quality certification or external action."
+  ],
+  "external_action_taken": false
+}

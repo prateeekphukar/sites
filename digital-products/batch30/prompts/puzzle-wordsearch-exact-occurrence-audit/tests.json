@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old claimed-key counterexample",
+    "input_change": "CATX/XXXX/CATX/XXXX targetCAT claim1,1,E",
+    "expected": "Two exact occurrences, hold despite key match",
+    "model_executed": false
+  },
+  {
+    "scenario": "Single match",
+    "input_change": "G2 CATX/XXXX/XXXX/XXXX",
+    "expected": "One exact, key match",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong claimed key",
+    "input_change": "G3 col2",
+    "expected": "Unique occurrence but claim false, hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Palindrome",
+    "input_change": "Target ABA (first=last)",
+    "expected": "Invalid scope hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Out of bounds claim",
+    "input_change": "Claim row4 dirS",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No group or record count change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated record",
+    "input_change": "Add unsupported type with evidence",
+    "expected": "Unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known key",
+    "expected": "Hold known required group, no denominator drop",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "scope": "Supplied original fictional puzzle metadata audit only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "hold",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Six distinct shared noncenter aliases exceeds cap5.",
+      "overlap_count": 6,
+      "overlap_aliases": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "cap": 5,
+      "within_cap": false
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Six shared aliases equals explicit cap6.",
+      "overlap_count": 6,
+      "overlap_aliases": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "cap": 6,
+      "within_cap": true
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "FREE forbidden as supplied noncenter token, invalid input.",
+      "overlap_count": null,
+      "overlap_aliases": [],
+      "cap": 6,
+      "within_cap": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "valid_card_pairs": 2,
+    "within_cap_pairs": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded supplied metadata audit only, not solving, uniqueness, actual puzzle quality certification or external action."
+  ],
+  "external_action_taken": false
+}

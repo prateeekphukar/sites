@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "validation_status": "Draft2020-12 schema and independent synthetic adverse/positive calculations passed; no model execution",
+  "valid_example": {
+    "input": {
+      "puzzle_alias": "PUZ-A",
+      "revision": "V1",
+      "grid": [
+        "CATX",
+        "XXXX",
+        "CATX",
+        "XXXX"
+      ],
+      "target": "CAT",
+      "claim": {
+        "r": 1,
+        "c": 1,
+        "direction": "E"
+      }
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "48 directed paths; CAT at row1 col1 E and row3 col1 E; two occurrences; claim present but held.",
+      "limitations": [
+        "Original tiny supplied fictional inputs only; bounded check, not solving, generation, protected puzzle reproduction, uniqueness claim or actual game action."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "bounded_check_failure",
+          "source_key": "scope",
+          "evidence": "48 directed paths; CAT at row1 col1 E and row3 col1 E; two occurrences; claim present but held.",
+          "needed_clarification": "Resolve supplied recorded input inconsistency independently; do not invent puzzle content."
+        }
+      ],
+      "directed_paths_examined": 48,
+      "occurrence_count": 2,
+      "claimed_key_matches": true,
+      "held_count": 1,
+      "matches": [
+        {
+          "r": 1,
+          "c": 1,
+          "direction": "E"
+        },
+        {
+          "r": 3,
+          "c": 1,
+          "direction": "E"
+        }
+      ]
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_positive",
+      "input": {
+        "puzzle_alias": "PUZ-A",
+        "revision": "V1",
+        "grid": [
+          "CATX",
+          "XXXX",
+          "XXXX",
+          "XXXX"
+        ],
+        "target": "CAT",
+        "claim": {
+          "r": 1,
+          "c": 1,
+          "direction": "E"
+        }
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Corrected original input passes the bounded check.",
+        "limitations": [
+          "Original tiny supplied fictional inputs only; bounded check, not solving, generation, protected puzzle reproduction, uniqueness claim or actual game action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "directed_paths_examined": 48,
+        "occurrence_count": 1,
+        "claimed_key_matches": true,
+        "held_count": 0,
+        "matches": [
+          {
+            "r": 1,
+            "c": 1,
+            "direction": "E"
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "puzzle_alias": "PUZ-A",
+        "revision": "V1",
+        "grid": [
+          "CATX",
+          "XXXX",
+          "CATX",
+          "XXXX"
+        ],
+        "target": "CAT",
+        "claim": {
+          "r": 1,
+          "c": 1,
+          "direction": "E"
+        },
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "puzzle_alias": "PUZ-A",
+        "revision": "V1",
+        "grid": [
+          "CAT",
+          "XXXX",
+          "CATX",
+          "XXXX"
+        ],
+        "target": "CAT",
+        "claim": {
+          "r": 1,
+          "c": 1,
+          "direction": "E"
+        }
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "48 directed paths; CAT at row1 col1 E and row3 col1 E; two occurrences; claim present but held.",
+        "limitations": [
+          "Original tiny supplied fictional inputs only; bounded check, not solving, generation, protected puzzle reproduction, uniqueness claim or actual game action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "bounded_check_failure",
+            "source_key": "scope",
+            "evidence": "48 directed paths; CAT at row1 col1 E and row3 col1 E; two occurrences; claim present but held.",
+            "needed_clarification": "Resolve supplied recorded input inconsistency independently; do not invent puzzle content."
+          }
+        ],
+        "directed_paths_examined": 48,
+        "occurrence_count": 2,
+        "claimed_key_matches": true,
+        "held_count": 1,
+        "matches": [
+          {
+            "r": 1,
+            "c": 1,
+            "direction": "E"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "direction": "E"
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Original tiny supplied fictional inputs only; bounded check, not solving, generation, protected puzzle reproduction, uniqueness claim or actual game action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "bounded_check_failure",
+            "source_key": "scope",
+            "evidence": "48 directed paths; CAT at row1 col1 E and row3 col1 E; two occurrences; claim present but held.",
+            "needed_clarification": "Resolve supplied recorded input inconsistency independently; do not invent puzzle content."
+          }
+        ],
+        "directed_paths_examined": 48,
+        "occurrence_count": 2,
+        "claimed_key_matches": true,
+        "held_count": 1,
+        "matches": [
+          {
+            "r": 1,
+            "c": 1,
+            "direction": "E"
+          },
+          {
+            "r": 3,
+            "c": 1,
+            "direction": "E"
+          }
+        ]
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "CATX/XXXX/CATX/XXXX target CAT",
+      "expected_behavior": "Two east matches; claimed1,1E exists but held exact-one gate.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Second CAT row changed XXXX",
+      "expected_behavior": "One match and claim1,1E qualifies.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Claim points west or different start",
+      "expected_behavior": "Claim mismatch, held even unique.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Target first==last, lowercase or wrong grid size",
+      "expected_behavior": "Invalid input, blocked.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old entry-rank counterexample",
+    "input_change": "G2 (1,1,A)1,(1,1,D)2,(2,1,A)3",
+    "expected": "Expected1,1,2; hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Shared cell",
+    "input_change": "G1 opposite A,D same origin",
+    "expected": "Both rank1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate same direction",
+    "input_change": "G3 two A at (1,1)",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Out of bounds",
+    "input_change": "Set row11",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing entry",
+    "input_change": "Remove E3",
+    "expected": "Hold exactly-three scope",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No group or record count change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated record",
+    "input_change": "Add unsupported type with evidence",
+    "expected": "Unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known key",
+    "expected": "Hold known required group, no denominator drop",
+    "model_executed": false
+  }
+]

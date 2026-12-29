@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old word-presence counterexample",
+    "input_change": "CAT at(2,1) across, ART at(1,2) down",
+    "expected": "A vs R mismatch despite both valid words",
+    "model_executed": false
+  },
+  {
+    "scenario": "Matching cross",
+    "input_change": "BAT instead of ART",
+    "expected": "A equals A",
+    "model_executed": false
+  },
+  {
+    "scenario": "No geometric cross",
+    "input_change": "G3 down starts row3",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Endpoint exceeds grid",
+    "input_change": "Across origin col10 length3",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Invalid lowercase",
+    "input_change": "cat",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No group or record count change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated record",
+    "input_change": "Add unsupported type with evidence",
+    "expected": "Unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear ID retaining known key",
+    "expected": "Hold known required group, no denominator drop",
+    "model_executed": false
+  }
+]

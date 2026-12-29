@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Puzzle Crossword Shared Start Number Audit Input",
+  "type": "object",
+  "properties": {
+    "puzzle_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "r": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "c": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "direction": {
+            "enum": [
+              "A",
+              "D"
+            ]
+          },
+          "recorded_number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "id",
+          "r",
+          "c",
+          "direction",
+          "recorded_number"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "puzzle_alias",
+    "revision",
+    "entries"
+  ],
+  "additionalProperties": false
+}

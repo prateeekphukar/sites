@@ -1,0 +1,68 @@
+{
+  "scope": "Supplied original fictional puzzle metadata audit only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "hold",
+      "refs": [
+        "E1",
+        "E2"
+      ],
+      "reason": "True crossing (2,2), offsets1/1, A vs R mismatch.",
+      "crossing": true,
+      "cross_row": 2,
+      "cross_col": 2,
+      "across_offset": 1,
+      "down_offset": 1,
+      "across_letter": "A",
+      "down_letter": "R"
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E3",
+        "E4"
+      ],
+      "reason": "True crossing (2,2), offsets1/1, A equals A.",
+      "crossing": true,
+      "cross_row": 2,
+      "cross_col": 2,
+      "across_offset": 1,
+      "down_offset": 1,
+      "across_letter": "A",
+      "down_letter": "A"
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E5",
+        "E6"
+      ],
+      "reason": "Down starts row3 below across row2; no actual intersection.",
+      "crossing": false,
+      "cross_row": null,
+      "cross_col": null,
+      "across_offset": null,
+      "down_offset": null,
+      "across_letter": null,
+      "down_letter": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "true_crossings": 2,
+    "matched_crossings": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded supplied metadata audit only, not solving, uniqueness, actual puzzle quality certification or external action."
+  ],
+  "external_action_taken": false
+}

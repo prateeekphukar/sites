@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Puzzle Scramble Letter Multiplicity Audit Input",
+  "type": "object",
+  "properties": {
+    "puzzle_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[A-Z]{3,8}$"
+    },
+    "candidate": {
+      "type": "string",
+      "pattern": "^[A-Z]{3,8}$"
+    }
+  },
+  "required": [
+    "puzzle_alias",
+    "revision",
+    "source",
+    "candidate"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,86 @@
+{
+  "scope": "Supplied original fictional puzzle metadata audit only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "R-G1-1",
+        "R-G1-2",
+        "R-G1-3"
+      ],
+      "reason": "Shared (1,1) start rank1 for both directions; next distinct start rank2.",
+      "distinct_starts": 2,
+      "expected_numbers": [
+        {
+          "entry": "E1",
+          "number": 1
+        },
+        {
+          "entry": "E2",
+          "number": 1
+        },
+        {
+          "entry": "E3",
+          "number": 2
+        }
+      ],
+      "duplicate_directions": []
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "R-G2-1",
+        "R-G2-2",
+        "R-G2-3"
+      ],
+      "reason": "Numbering by entry instead of distinct starts yields 1,2,3, expected 1,1,2.",
+      "distinct_starts": 2,
+      "expected_numbers": [
+        {
+          "entry": "E1",
+          "number": 1
+        },
+        {
+          "entry": "E2",
+          "number": 1
+        },
+        {
+          "entry": "E3",
+          "number": 2
+        }
+      ],
+      "duplicate_directions": []
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "R-G3-1",
+        "R-G3-2",
+        "R-G3-3"
+      ],
+      "reason": "Duplicate same direction on same cell invalid; no certified numbering.",
+      "distinct_starts": 2,
+      "expected_numbers": [],
+      "duplicate_directions": [
+        "1,1,A"
+      ]
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "verified_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded supplied metadata audit only, not solving, uniqueness, actual puzzle quality certification or external action."
+  ],
+  "external_action_taken": false
+}

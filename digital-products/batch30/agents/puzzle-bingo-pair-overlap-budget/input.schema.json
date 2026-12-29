@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Puzzle Bingo Pair Overlap Budget Input",
+  "type": "object",
+  "properties": {
+    "puzzle_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "educational_only": {
+      "const": true
+    },
+    "card_a": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(?!FREE$)[A-Z]{1,8}$"
+      }
+    },
+    "card_b": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(?!FREE$)[A-Z]{1,8}$"
+      }
+    },
+    "overlap_cap": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+    }
+  },
+  "required": [
+    "puzzle_alias",
+    "revision",
+    "educational_only",
+    "card_a",
+    "card_b",
+    "overlap_cap"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Word search exact occurrence audit",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0300000-0000-4000-8000-000000000031",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"puzzleAlias\": \"PUZZLE-A\",\n    \"keyRevision\": \"R1\"\n  },\n  \"keyRecords\": [\n    {\n      \"puzzleAlias\": \"PUZZLE-A\",\n      \"keyRevision\": \"R1\",\n      \"version\": \"V1\",\n      \"keyRowId\": \"KEY-A\",\n      \"gridEvidenceRef\": \"E-G\",\n      \"claimEvidenceRef\": \"E-C\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"grid\": [\n        \"CATX\",\n        \"XXXX\",\n        \"CATX\",\n        \"XXXX\"\n      ],\n      \"target\": \"CAT\",\n      \"claimedRow\": 1,\n      \"claimedCol\": 1,\n      \"claimedDirection\": \"E\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0300000-0000-4000-8000-000000000032",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const inputs=$input.all();if(inputs.length!==1||!inputs[0]?.json||typeof inputs[0].json!=='object'||Array.isArray(inputs[0].json))throw Error('one JSON envelope required');\nconst cfg=inputs[0].json,scope=cfg.scope;\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst obj=v=>v&&typeof v==='object'&&!Array.isArray(v);\nconst key=(...a)=>JSON.stringify(a);\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw Error(k+' must be bounded array');return cfg[k]};\nconst group=(rows,get)=>{let m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1})}}return m};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst unique=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n)};\nconst cutoff=stamp(cfg.cutoff),effective=stamp(scope?.effectiveAt);if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef)||cutoff===null||effective===null||effective>cutoff)throw Error('invalid scope or cutoff');\nconst fresh=v=>{const n=stamp(v);return n!==null&&n>=effective&&n<=cutoff};\nconst exact=(r,s,fields)=>fields.every(k=>id(r[k])&&r[k]===s[k]);\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst classify=(e,o,logical)=>{const em=group(e,logical),om=group(o,logical),unclassified=unlinked([['expected',e,logical],['observed',o,logical]]);for(const [k,rs] of om)if(!em.has(k))unclassified.push({source:'observed',logicalKey:k,rowCount:rs.length,reason:'unknown_key'});return {em,om,unclassified}};\nconst pct=(n,d)=>d===0?null:100*n/d;\nconst finish=(results,unclassified,extra={})=>[{json:{cutoff:new Date(cutoff*60000).toISOString().slice(0,16)+'Z',results,unclassified,unclassifiedHeld:unclassified.length,reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','exact','complete','optional_absent'].includes(r.route)),...extra}}];\nconst reqState=ls=>{const st=new Set(ls.map(({r})=>r.requirement));const v=ls[0].r.requirement;return st.size===1&&['required','optional'].includes(v)?v:'unknown'};\nconst coverage=(rows,unclassified,pred)=>{const req=rows.filter(r=>r.requirement==='required');return rows.some(r=>r.requirement==='unknown')||unclassified.some(r=>r.source==='expected')?null:pct(req.filter(pred).length,req.length)};\nif(!id(scope.puzzleAlias)||!id(scope.keyRevision))throw Error('declared puzzle/revision required');\nconst cases=list('keyRecords'),p=cases[0],scoped=r=>exact(r,scope,['puzzleAlias','keyRevision','version']);\nconst vectors={N:[-1,0],NE:[-1,1],E:[0,1],SE:[1,1],S:[1,0],SW:[1,-1],W:[0,-1],NW:[-1,-1]};\nlet reason=null,enumerated=null,matches=null,keyMatches=null;\nconst row=v=>typeof v==='string'&&/^[A-Z]{4}$/.test(v),word=v=>typeof v==='string'&&/^[A-Z]{3}$/.test(v)&&v[0]!==v[2];\nif(cases.length!==1||!obj(p)||!scoped(p)||!id(p.keyRowId)||!id(p.gridEvidenceRef)||!id(p.claimEvidenceRef)||p.gridEvidenceRef===p.claimEvidenceRef||!fresh(p.observedAt)||!Array.isArray(p.grid)||p.grid.length!==4||!p.grid.every(row)||!word(p.target)||!integer(p.claimedRow,1,4)||!integer(p.claimedCol,1,4)||!Object.prototype.hasOwnProperty.call(vectors,p.claimedDirection))reason='invalid_grid_target_or_key';\nelse{enumerated=0;matches=[];for(let r=0;r<4;r++)for(let c=0;c<4;c++)for(const [direction,[dr,dc]] of Object.entries(vectors)){const rr=r+2*dr,cc=c+2*dc;if(rr<0||rr>=4||cc<0||cc>=4)continue;enumerated++;const s=p.grid[r][c]+p.grid[r+dr][c+dc]+p.grid[rr][cc];if(s===p.target)matches.push({row:r+1,col:c+1,direction});}\nkeyMatches=matches.some(m=>m.row===p.claimedRow&&m.col===p.claimedCol&&m.direction===p.claimedDirection);\nif(matches.length!==1)reason='expected_exactly_one_occurrence';else if(!keyMatches)reason='claimed_key_mismatch';}\nreturn finish([{enumeratedPaths:enumerated,occurrenceCount:matches===null?null:matches.length,matches,claimedKeyMatches:keyMatches,route:reason?'held':'matched',reason}],[],{requiredPuzzleKeys:1});"
+      },
+      "id": "b0300000-0000-4000-8000-000000000033",
+      "name": "Review Word search exact occurrence audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Word search exact occurrence audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0301000-0000-4000-8000-000000000003",
+  "tags": []
+}

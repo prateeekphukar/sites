@@ -1,0 +1,79 @@
+{
+  "scope": "Supplied original fictional puzzle metadata audit only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "hold",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Claimed location has target but there are two directed occurrences.",
+      "enumerated_paths": 48,
+      "occurrence_count": 2,
+      "matches": [
+        {
+          "row": 1,
+          "col": 1,
+          "direction": "E"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "direction": "E"
+        }
+      ],
+      "claim_matches": true
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Exactly one directed occurrence and exact claimed key.",
+      "enumerated_paths": 48,
+      "occurrence_count": 1,
+      "matches": [
+        {
+          "row": 1,
+          "col": 1,
+          "direction": "E"
+        }
+      ],
+      "claim_matches": true
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Unique occurrence exists but claim starts col2, not col1.",
+      "enumerated_paths": 48,
+      "occurrence_count": 1,
+      "matches": [
+        {
+          "row": 1,
+          "col": 1,
+          "direction": "E"
+        }
+      ],
+      "claim_matches": false
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "exact_occurrence_groups": 2,
+    "verified_claims": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Bounded supplied metadata audit only, not solving, uniqueness, actual puzzle quality certification or external action."
+  ],
+  "external_action_taken": false
+}
