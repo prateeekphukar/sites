@@ -1,0 +1,56 @@
+{
+  "scope": "Supplied fictional quilt-record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Odd 15 cells, top-left B gets ceil8; A7.",
+      "total": 15,
+      "expected_A": 7,
+      "expected_B": 8,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Total15 correct but parity phase wrong: B must8 not7.",
+      "total": 15,
+      "expected_A": 7,
+      "expected_B": 8,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Even grid gives equal counts4/4.",
+      "total": 8,
+      "expected_A": 4,
+      "expected_B": 4,
+      "claims_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held": 1,
+    "unclassified": 1,
+    "complete_groups": 3,
+    "matching_groups": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Abstract supplied integer metadata only; no actual pattern, material suitability, sewing/cutting or purchasing advice."
+  ],
+  "external_action_taken": false
+}

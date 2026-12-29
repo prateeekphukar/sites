@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Quilt sequential border dimension provenance",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0340000-0000-4000-8000-000000000031",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"projectAlias\": \"PROJECT-A\",\n    \"dimensionRevision\": \"R1\",\n    \"unit\": \"mm\"\n  },\n  \"baseRecords\": [\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"dimensionRevision\": \"R1\",\n      \"unit\": \"mm\",\n      \"version\": \"V1\",\n      \"baseRowId\": \"BASE-A\",\n      \"evidenceRef\": \"E-BASE\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"widthMm\": 1000,\n      \"heightMm\": 800\n    }\n  ],\n  \"borderTiers\": [\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"dimensionRevision\": \"R1\",\n      \"unit\": \"mm\",\n      \"version\": \"V1\",\n      \"tierAlias\": \"T1\",\n      \"tierNumber\": 1,\n      \"leftMm\": 10,\n      \"rightMm\": 20,\n      \"topMm\": 30,\n      \"bottomMm\": 40,\n      \"evidenceRef\": \"E-T1\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"dimensionRevision\": \"R1\",\n      \"unit\": \"mm\",\n      \"version\": \"V1\",\n      \"tierAlias\": \"T2\",\n      \"tierNumber\": 2,\n      \"leftMm\": 5,\n      \"rightMm\": 15,\n      \"topMm\": 25,\n      \"bottomMm\": 35,\n      \"evidenceRef\": \"E-T2\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ],\n  \"tierClaims\": [\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"dimensionRevision\": \"R1\",\n      \"unit\": \"mm\",\n      \"version\": \"V1\",\n      \"tierAlias\": \"T1\",\n      \"tierNumber\": 1,\n      \"claimedWidthMm\": 1030,\n      \"claimedHeightMm\": 870,\n      \"claimId\": \"C-T1\",\n      \"evidenceRef\": \"EC-T1\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"dimensionRevision\": \"R1\",\n      \"unit\": \"mm\",\n      \"version\": \"V1\",\n      \"tierAlias\": \"T2\",\n      \"tierNumber\": 2,\n      \"claimedWidthMm\": 1050,\n      \"claimedHeightMm\": 930,\n      \"claimId\": \"C-T2\",\n      \"evidenceRef\": \"EC-T2\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0340000-0000-4000-8000-000000000032",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const inputs=$input.all();if(inputs.length!==1||!inputs[0]?.json||typeof inputs[0].json!=='object'||Array.isArray(inputs[0].json))throw Error('one JSON envelope required');\nconst cfg=inputs[0].json,scope=cfg.scope;\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst obj=v=>v&&typeof v==='object'&&!Array.isArray(v);\nconst key=(...a)=>JSON.stringify(a);\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw Error(k+' must be bounded array');return cfg[k]};\nconst group=(rows,get)=>{let m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1})}}return m};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst unique=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n)};\nconst cutoff=stamp(cfg.cutoff),effective=stamp(scope?.effectiveAt);if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef)||cutoff===null||effective===null||effective>cutoff)throw Error('invalid scope or cutoff');\nconst fresh=v=>{const n=stamp(v);return n!==null&&n>=effective&&n<=cutoff};\nconst exact=(r,s,fields)=>fields.every(k=>id(r[k])&&r[k]===s[k]);\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst classify=(e,o,logical)=>{const em=group(e,logical),om=group(o,logical),unclassified=unlinked([['expected',e,logical],['observed',o,logical]]);for(const [k,rs] of om)if(!em.has(k))unclassified.push({source:'observed',logicalKey:k,rowCount:rs.length,reason:'unknown_key'});return {em,om,unclassified}};\nconst pct=(n,d)=>d===0?null:100*n/d;\nconst finish=(results,unclassified,extra={})=>[{json:{cutoff:new Date(cutoff*60000).toISOString().slice(0,16)+'Z',results,unclassified,unclassifiedHeld:unclassified.length,reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','exact','complete','optional_absent'].includes(r.route)),...extra}}];\nconst reqState=ls=>{const st=new Set(ls.map(({r})=>r.requirement));const v=ls[0].r.requirement;return st.size===1&&['required','optional'].includes(v)?v:'unknown'};\nconst coverage=(rows,unclassified,pred)=>{const req=rows.filter(r=>r.requirement==='required');return rows.some(r=>r.requirement==='unknown')||unclassified.some(r=>r.source==='expected')?null:pct(req.filter(pred).length,req.length)};\nif(!id(scope.projectAlias)||!id(scope.dimensionRevision)||scope.unit!=='mm')throw Error('declared fictional dimensions and unit required');\nconst bases=list('baseRecords'),tiers=list('borderTiers'),claims=list('tierClaims'),b=bases[0],scoped=r=>exact(r,scope,['projectAlias','dimensionRevision','unit','version']),ti=ix(tiers,'tierAlias'),te=ix(tiers,'evidenceRef'),ci=ix(claims,'claimId'),ce=ix(claims,'evidenceRef'),order=group(tiers,r=>integer(r.tierNumber,1,2)?r.tierNumber:null);\nconst refs=[...bases,...tiers,...claims].map(x=>obj(x)?x.evidenceRef:null);const distinctEvidence=refs.every(id)&&new Set(refs).size===refs.length;\nlet reason=null,computed=null,claimsMatch=null;\nif(!distinctEvidence||bases.length!==1||!obj(b)||!scoped(b)||!id(b.baseRowId)||!id(b.evidenceRef)||!fresh(b.observedAt)||!integer(b.widthMm,1,10000)||!integer(b.heightMm,1,10000)||tiers.length!==2||claims.length!==2)reason='invalid_base_or_tier_count';\nelse{for(const t of tiers)if(!obj(t)||!scoped(t)||!unique(ti,t,'tierAlias')||!unique(te,t,'evidenceRef')||!fresh(t.observedAt)||!integer(t.tierNumber,1,2)||dup(order,t.tierNumber)||!['leftMm','rightMm','topMm','bottomMm'].every(k=>integer(t[k],0,10000)))reason='invalid_or_duplicate_tier';\nif(!reason){let w=b.widthMm,h=b.heightMm;computed=[...tiers].sort((a,b)=>a.tierNumber-b.tierNumber).map(t=>{const beforeWidth=w,beforeHeight=h;w+=t.leftMm+t.rightMm;h+=t.topMm+t.bottomMm;return {tierAlias:t.tierAlias,tierNumber:t.tierNumber,beforeWidthMm:beforeWidth,beforeHeightMm:beforeHeight,widthMm:w,heightMm:h};});\nconst cm=group(claims,r=>id(r.tierAlias)?r.tierAlias:null);claimsMatch=computed.every(t=>{const ls=cm.get(t.tierAlias)||[];return ls.length===1&&scoped(ls[0].r)&&unique(ci,ls[0].r,'claimId')&&unique(ce,ls[0].r,'evidenceRef')&&fresh(ls[0].r.observedAt)&&ls[0].r.tierNumber===t.tierNumber&&integer(ls[0].r.claimedWidthMm,1,50000)&&integer(ls[0].r.claimedHeightMm,1,50000)&&ls[0].r.claimedWidthMm===t.widthMm&&ls[0].r.claimedHeightMm===t.heightMm;});if(!claimsMatch)reason='tier_dimension_claim_mismatch';}}\nreturn finish([{tiers:computed,finalWidthMm:computed?computed[1].widthMm:null,finalHeightMm:computed?computed[1].heightMm:null,claimsMatch,route:reason?'held':'matched',reason}],[],{requiredTiers:2});"
+      },
+      "id": "b0340000-0000-4000-8000-000000000033",
+      "name": "Review Quilt sequential border dimension provenance",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Quilt sequential border dimension provenance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0341000-0000-4000-8000-000000000003",
+  "tags": []
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old total-only counterexample",
+    "input_change": "3×5 B, claims A8 B7",
+    "expected": "Hold, expected A7 B8",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact odd phase",
+    "input_change": "G1",
+    "expected": "Pass",
+    "model_executed": false
+  },
+  {
+    "scenario": "Even grid",
+    "input_change": "2×4",
+    "expected": "4/4",
+    "model_executed": false
+  },
+  {
+    "scenario": "Invalid phase",
+    "input_change": "top-left C",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing claim",
+    "input_change": "A blank",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Separate unclassified held; known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear observation ID retaining group key",
+    "expected": "Hold known group, denominator retained",
+    "model_executed": false
+  }
+]

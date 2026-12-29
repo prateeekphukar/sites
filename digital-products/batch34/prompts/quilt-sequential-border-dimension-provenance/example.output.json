@@ -1,0 +1,62 @@
+{
+  "scope": "Supplied fictional quilt-record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Tier1=1030×870, tier2=1050×930, both claims exact.",
+      "tier1_W": 1030,
+      "tier1_H": 870,
+      "tier2_W": 1050,
+      "tier2_H": 930,
+      "tier1_match": true,
+      "tier2_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Terminal exact but tier1 claimed1040×860 differs from independently computed1030×870.",
+      "tier1_W": 1030,
+      "tier1_H": 870,
+      "tier2_W": 1050,
+      "tier2_H": 930,
+      "tier1_match": false,
+      "tier2_match": true
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Explicit zero margins preserve both axes across both tiers.",
+      "tier1_W": 1000,
+      "tier1_H": 800,
+      "tier2_W": 1000,
+      "tier2_H": 800,
+      "tier1_match": true,
+      "tier2_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held": 1,
+    "unclassified": 1,
+    "complete_groups": 3,
+    "exact_both_tiers": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Abstract supplied integer metadata only; no actual pattern, material suitability, sewing/cutting or purchasing advice."
+  ],
+  "external_action_taken": false
+}

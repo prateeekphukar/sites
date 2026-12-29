@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quilt Sequential Border Dimension Provenance Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "mm"
+    },
+    "base_width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "base_height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "tiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          },
+          "left": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "right": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "top": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "bottom": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "claim_width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000000
+          },
+          "claim_height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5000000
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "tier",
+          "sequence",
+          "left",
+          "right",
+          "top",
+          "bottom",
+          "claim_width",
+          "claim_height",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 2
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "admin_id",
+    "evidence",
+    "unit",
+    "base_width",
+    "base_height",
+    "tiers"
+  ],
+  "additionalProperties": false
+}

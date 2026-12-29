@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quilt Backing Panel Join Overlap Axis Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "mm"
+    },
+    "panels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "alias",
+          "width",
+          "height",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "overlap_1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "overlap_2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3000000
+    },
+    "claimed_height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "target_width": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3000000
+    },
+    "target_height": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "admin_id",
+    "evidence",
+    "unit",
+    "panels",
+    "overlap_1",
+    "overlap_2",
+    "claimed_width",
+    "claimed_height",
+    "target_width",
+    "target_height"
+  ],
+  "additionalProperties": false
+}

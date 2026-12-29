@@ -1,0 +1,133 @@
+{
+  "scope": "Supplied fictional quilt-record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Floors5/3/4, min3 complete bundles, leftovers5/0/5.",
+      "components": [
+        {
+          "alias": "A",
+          "floor_capacity": 5,
+          "leftover": 5
+        },
+        {
+          "alias": "B",
+          "floor_capacity": 3,
+          "leftover": 0
+        },
+        {
+          "alias": "C",
+          "floor_capacity": 4,
+          "leftover": 5
+        }
+      ],
+      "capacity": 3,
+      "claims_match": true,
+      "target_met": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Capacity3 claim correct but leftovers computed at per-component max rather than complete min.",
+      "components": [
+        {
+          "alias": "A",
+          "floor_capacity": 5,
+          "leftover": 5
+        },
+        {
+          "alias": "B",
+          "floor_capacity": 3,
+          "leftover": 0
+        },
+        {
+          "alias": "C",
+          "floor_capacity": 4,
+          "leftover": 5
+        }
+      ],
+      "capacity": 3,
+      "claims_match": false,
+      "target_met": true
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Claims exact but target4 exceeds min complete capacity3.",
+      "components": [
+        {
+          "alias": "A",
+          "floor_capacity": 5,
+          "leftover": 5
+        },
+        {
+          "alias": "B",
+          "floor_capacity": 3,
+          "leftover": 0
+        },
+        {
+          "alias": "C",
+          "floor_capacity": 4,
+          "leftover": 5
+        }
+      ],
+      "capacity": 3,
+      "claims_match": true,
+      "target_met": false
+    },
+    {
+      "key": "G4",
+      "status": "verified",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Explicit zero stock A limits capacity0, zero target valid, other leftovers unchanged.",
+      "components": [
+        {
+          "alias": "A",
+          "floor_capacity": 0,
+          "leftover": 0
+        },
+        {
+          "alias": "B",
+          "floor_capacity": 3,
+          "leftover": 9
+        },
+        {
+          "alias": "C",
+          "floor_capacity": 4,
+          "leftover": 17
+        }
+      ],
+      "capacity": 0,
+      "claims_match": true,
+      "target_met": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 2,
+    "held": 2,
+    "unclassified": 1,
+    "valid_groups": 4,
+    "exact_claim_groups": 3,
+    "target_met_groups": 3
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Abstract supplied integer metadata only; no actual pattern, material suitability, sewing/cutting or purchasing advice."
+  ],
+  "external_action_taken": false
+}

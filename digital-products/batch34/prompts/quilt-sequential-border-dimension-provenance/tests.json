@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old terminal-only counterexample",
+    "input_change": "G2 terminal1050×930 exact, tier1 1040×860",
+    "expected": "Hold intermediate wrong expected1030×870",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact sequential",
+    "input_change": "G1",
+    "expected": "Both match",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit zero margins",
+    "input_change": "G3 all0",
+    "expected": "Base unchanged",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing tier1 claim",
+    "input_change": "Clear tier1 claimW",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong order",
+    "input_change": "Tier2 before tier1",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Separate unclassified held; known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear observation ID retaining group key",
+    "expected": "Hold known group, denominator retained",
+    "model_executed": false
+  }
+]

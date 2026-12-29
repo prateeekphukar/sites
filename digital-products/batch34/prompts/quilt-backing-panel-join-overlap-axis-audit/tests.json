@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old sum/mean counterexample",
+    "input_change": "500+400+300 widths overlaps20,30 heights900/920/910",
+    "expected": "Net1150×900, not 1200×910",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong height claim",
+    "input_change": "G2 claimed910",
+    "expected": "Hold despite targets met",
+    "model_executed": false
+  },
+  {
+    "scenario": "Target width short",
+    "input_change": "G3 target1151×899",
+    "expected": "Hold width deficit despite height surplus",
+    "model_executed": false
+  },
+  {
+    "scenario": "Middle exhaustion",
+    "input_change": "Overlap200+200=400",
+    "expected": "Invalid held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing overlap",
+    "input_change": "Blank second overlap",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Separate unclassified held; known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear observation ID retaining group key",
+    "expected": "Hold known group, denominator retained",
+    "model_executed": false
+  }
+]

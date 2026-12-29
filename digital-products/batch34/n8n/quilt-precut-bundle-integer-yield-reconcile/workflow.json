@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Quilt precut bundle integer yield reconcile",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0340000-0000-4000-8000-000000000061",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"projectAlias\": \"PROJECT-A\",\n    \"bundleRevision\": \"R1\",\n    \"unit\": \"count\"\n  },\n  \"targetRecords\": [\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"bundleRevision\": \"R1\",\n      \"unit\": \"count\",\n      \"version\": \"V1\",\n      \"targetRowId\": \"TARGET-A\",\n      \"evidenceRef\": \"E-TARGET\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"targetBundles\": 3\n    }\n  ],\n  \"stockRecords\": [\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"bundleRevision\": \"R1\",\n      \"unit\": \"count\",\n      \"version\": \"V1\",\n      \"componentAlias\": \"A\",\n      \"stockCount\": 11,\n      \"requiredPerBundle\": 2,\n      \"evidenceRef\": \"E-A\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"bundleRevision\": \"R1\",\n      \"unit\": \"count\",\n      \"version\": \"V1\",\n      \"componentAlias\": \"B\",\n      \"stockCount\": 9,\n      \"requiredPerBundle\": 3,\n      \"evidenceRef\": \"E-B\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"bundleRevision\": \"R1\",\n      \"unit\": \"count\",\n      \"version\": \"V1\",\n      \"componentAlias\": \"C\",\n      \"stockCount\": 17,\n      \"requiredPerBundle\": 4,\n      \"evidenceRef\": \"E-C\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ],\n  \"capacityClaims\": [\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"bundleRevision\": \"R1\",\n      \"unit\": \"count\",\n      \"version\": \"V1\",\n      \"claimId\": \"CLAIM-A\",\n      \"evidenceRef\": \"E-CLAIM\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"claimedCapacity\": 3,\n      \"leftovers\": [\n        {\n          \"componentAlias\": \"A\",\n          \"claimedLeftover\": 5\n        },\n        {\n          \"componentAlias\": \"B\",\n          \"claimedLeftover\": 0\n        },\n        {\n          \"componentAlias\": \"C\",\n          \"claimedLeftover\": 5\n        }\n      ]\n    }\n  ]\n}}];"
+      },
+      "id": "b0340000-0000-4000-8000-000000000062",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const inputs=$input.all();if(inputs.length!==1||!inputs[0]?.json||typeof inputs[0].json!=='object'||Array.isArray(inputs[0].json))throw Error('one JSON envelope required');\nconst cfg=inputs[0].json,scope=cfg.scope;\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst obj=v=>v&&typeof v==='object'&&!Array.isArray(v);\nconst key=(...a)=>JSON.stringify(a);\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw Error(k+' must be bounded array');return cfg[k]};\nconst group=(rows,get)=>{let m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1})}}return m};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst unique=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n)};\nconst cutoff=stamp(cfg.cutoff),effective=stamp(scope?.effectiveAt);if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef)||cutoff===null||effective===null||effective>cutoff)throw Error('invalid scope or cutoff');\nconst fresh=v=>{const n=stamp(v);return n!==null&&n>=effective&&n<=cutoff};\nconst exact=(r,s,fields)=>fields.every(k=>id(r[k])&&r[k]===s[k]);\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst classify=(e,o,logical)=>{const em=group(e,logical),om=group(o,logical),unclassified=unlinked([['expected',e,logical],['observed',o,logical]]);for(const [k,rs] of om)if(!em.has(k))unclassified.push({source:'observed',logicalKey:k,rowCount:rs.length,reason:'unknown_key'});return {em,om,unclassified}};\nconst pct=(n,d)=>d===0?null:100*n/d;\nconst finish=(results,unclassified,extra={})=>[{json:{cutoff:new Date(cutoff*60000).toISOString().slice(0,16)+'Z',results,unclassified,unclassifiedHeld:unclassified.length,reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','exact','complete','optional_absent'].includes(r.route)),...extra}}];\nconst reqState=ls=>{const st=new Set(ls.map(({r})=>r.requirement));const v=ls[0].r.requirement;return st.size===1&&['required','optional'].includes(v)?v:'unknown'};\nconst coverage=(rows,unclassified,pred)=>{const req=rows.filter(r=>r.requirement==='required');return rows.some(r=>r.requirement==='unknown')||unclassified.some(r=>r.source==='expected')?null:pct(req.filter(pred).length,req.length)};\nif(!id(scope.projectAlias)||!id(scope.bundleRevision)||scope.unit!=='count')throw Error('declared fictional bundle count scope required');\nconst targets=list('targetRecords'),stock=list('stockRecords'),claims=list('capacityClaims'),t=targets[0],c=claims[0],scoped=r=>exact(r,scope,['projectAlias','bundleRevision','unit','version']),si=ix(stock,'componentAlias'),se=ix(stock,'evidenceRef');\nconst refs=[...targets,...stock,...claims].map(x=>obj(x)?x.evidenceRef:null);const distinctEvidence=refs.every(id)&&new Set(refs).size===refs.length;\nlet reason=null,computed=null,capacity=null,claimsMatch=null,targetMet=null;\nif(!distinctEvidence||targets.length!==1||!obj(t)||!scoped(t)||!id(t.targetRowId)||!id(t.evidenceRef)||!fresh(t.observedAt)||!integer(t.targetBundles,0,1000000)||stock.length!==3||claims.length!==1)reason='invalid_target_or_component_count';\nelse{for(const r of stock)if(!obj(r)||!scoped(r)||!unique(si,r,'componentAlias')||!unique(se,r,'evidenceRef')||!fresh(r.observedAt)||!integer(r.stockCount,0,1000000)||!integer(r.requiredPerBundle,1,1000000))reason='invalid_component_record';\nif(!reason){const floors=stock.map(r=>Math.floor(r.stockCount/r.requiredPerBundle));capacity=Math.min(...floors);computed=stock.map((r,i)=>({componentAlias:r.componentAlias,maxBundlesByComponent:floors[i],leftover:r.stockCount-capacity*r.requiredPerBundle}));targetMet=capacity>=t.targetBundles;\nif(!obj(c)||!scoped(c)||!id(c.claimId)||!id(c.evidenceRef)||!fresh(c.observedAt)||!integer(c.claimedCapacity,0,1000000)||!Array.isArray(c.leftovers)||c.leftovers.length!==3)reason='invalid_capacity_claim';\nelse{const cm=group(c.leftovers,r=>id(r.componentAlias)?r.componentAlias:null);claimsMatch=c.claimedCapacity===capacity&&computed.every(r=>{const ls=cm.get(r.componentAlias)||[];return ls.length===1&&integer(ls[0].r.claimedLeftover,0,1000000)&&ls[0].r.claimedLeftover===r.leftover;});if(!claimsMatch)reason='capacity_or_leftover_claim_mismatch';else if(!targetMet)reason='target_bundle_shortfall';}}}\nreturn finish([{components:computed,capacity,claimsMatch,targetMet,route:reason?'held':'matched',reason}],[],{requiredComponents:3});"
+      },
+      "id": "b0340000-0000-4000-8000-000000000063",
+      "name": "Review Quilt precut bundle integer yield reconcile",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Quilt precut bundle integer yield reconcile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0341000-0000-4000-8000-000000000006",
+  "tags": []
+}

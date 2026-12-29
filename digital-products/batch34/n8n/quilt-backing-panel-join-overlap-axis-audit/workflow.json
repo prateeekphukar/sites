@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Quilt backing panel join overlap axis audit",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0340000-0000-4000-8000-000000000041",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"projectAlias\": \"PROJECT-A\",\n    \"dimensionRevision\": \"R1\",\n    \"unit\": \"mm\"\n  },\n  \"panelRecords\": [\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"dimensionRevision\": \"R1\",\n      \"unit\": \"mm\",\n      \"version\": \"V1\",\n      \"panelAlias\": \"P1\",\n      \"ordinal\": 1,\n      \"widthMm\": 500,\n      \"heightMm\": 900,\n      \"evidenceRef\": \"E-P1\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"dimensionRevision\": \"R1\",\n      \"unit\": \"mm\",\n      \"version\": \"V1\",\n      \"panelAlias\": \"P2\",\n      \"ordinal\": 2,\n      \"widthMm\": 400,\n      \"heightMm\": 920,\n      \"evidenceRef\": \"E-P2\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"dimensionRevision\": \"R1\",\n      \"unit\": \"mm\",\n      \"version\": \"V1\",\n      \"panelAlias\": \"P3\",\n      \"ordinal\": 3,\n      \"widthMm\": 300,\n      \"heightMm\": 910,\n      \"evidenceRef\": \"E-P3\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ],\n  \"joinRecords\": [\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"dimensionRevision\": \"R1\",\n      \"unit\": \"mm\",\n      \"version\": \"V1\",\n      \"joinAlias\": \"J1\",\n      \"joinNumber\": 1,\n      \"leftPanelAlias\": \"P1\",\n      \"rightPanelAlias\": \"P2\",\n      \"overlapMm\": 20,\n      \"evidenceRef\": \"E-J1\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    },\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"dimensionRevision\": \"R1\",\n      \"unit\": \"mm\",\n      \"version\": \"V1\",\n      \"joinAlias\": \"J2\",\n      \"joinNumber\": 2,\n      \"leftPanelAlias\": \"P2\",\n      \"rightPanelAlias\": \"P3\",\n      \"overlapMm\": 30,\n      \"evidenceRef\": \"E-J2\",\n      \"observedAt\": \"2027-01-25T09:00Z\"\n    }\n  ],\n  \"targetRecords\": [\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"dimensionRevision\": \"R1\",\n      \"unit\": \"mm\",\n      \"version\": \"V1\",\n      \"targetRowId\": \"TARGET-A\",\n      \"evidenceRef\": \"E-TARGET\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"targetWidthMm\": 1150,\n      \"targetHeightMm\": 900\n    }\n  ],\n  \"dimensionClaims\": [\n    {\n      \"projectAlias\": \"PROJECT-A\",\n      \"dimensionRevision\": \"R1\",\n      \"unit\": \"mm\",\n      \"version\": \"V1\",\n      \"claimId\": \"CLAIM-A\",\n      \"evidenceRef\": \"E-CLAIM\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"claimedWidthMm\": 1150,\n      \"claimedHeightMm\": 900\n    }\n  ]\n}}];"
+      },
+      "id": "b0340000-0000-4000-8000-000000000042",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const inputs=$input.all();if(inputs.length!==1||!inputs[0]?.json||typeof inputs[0].json!=='object'||Array.isArray(inputs[0].json))throw Error('one JSON envelope required');\nconst cfg=inputs[0].json,scope=cfg.scope;\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst obj=v=>v&&typeof v==='object'&&!Array.isArray(v);\nconst key=(...a)=>JSON.stringify(a);\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw Error(k+' must be bounded array');return cfg[k]};\nconst group=(rows,get)=>{let m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1})}}return m};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst unique=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n)};\nconst cutoff=stamp(cfg.cutoff),effective=stamp(scope?.effectiveAt);if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef)||cutoff===null||effective===null||effective>cutoff)throw Error('invalid scope or cutoff');\nconst fresh=v=>{const n=stamp(v);return n!==null&&n>=effective&&n<=cutoff};\nconst exact=(r,s,fields)=>fields.every(k=>id(r[k])&&r[k]===s[k]);\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst classify=(e,o,logical)=>{const em=group(e,logical),om=group(o,logical),unclassified=unlinked([['expected',e,logical],['observed',o,logical]]);for(const [k,rs] of om)if(!em.has(k))unclassified.push({source:'observed',logicalKey:k,rowCount:rs.length,reason:'unknown_key'});return {em,om,unclassified}};\nconst pct=(n,d)=>d===0?null:100*n/d;\nconst finish=(results,unclassified,extra={})=>[{json:{cutoff:new Date(cutoff*60000).toISOString().slice(0,16)+'Z',results,unclassified,unclassifiedHeld:unclassified.length,reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','exact','complete','optional_absent'].includes(r.route)),...extra}}];\nconst reqState=ls=>{const st=new Set(ls.map(({r})=>r.requirement));const v=ls[0].r.requirement;return st.size===1&&['required','optional'].includes(v)?v:'unknown'};\nconst coverage=(rows,unclassified,pred)=>{const req=rows.filter(r=>r.requirement==='required');return rows.some(r=>r.requirement==='unknown')||unclassified.some(r=>r.source==='expected')?null:pct(req.filter(pred).length,req.length)};\nif(!id(scope.projectAlias)||!id(scope.dimensionRevision)||scope.unit!=='mm')throw Error('declared fictional backing dimensions required');\nconst panels=list('panelRecords'),joins=list('joinRecords'),targets=list('targetRecords'),claims=list('dimensionClaims'),scoped=r=>exact(r,scope,['projectAlias','dimensionRevision','unit','version']),pi=ix(panels,'panelAlias'),pe=ix(panels,'evidenceRef'),po=group(panels,r=>integer(r.ordinal,1,3)?r.ordinal:null),ji=ix(joins,'joinAlias'),je=ix(joins,'evidenceRef'),jo=group(joins,r=>integer(r.joinNumber,1,2)?r.joinNumber:null);\nconst t=targets[0],c=claims[0];const refs=[...panels,...joins,...targets,...claims].map(x=>obj(x)?x.evidenceRef:null);const distinctEvidence=refs.every(id)&&new Set(refs).size===refs.length;\nlet reason=null,netWidth=null,netHeight=null,widthHeadroom=null,heightHeadroom=null,claimsMatch=null,targetMet=null;\nif(!distinctEvidence||panels.length!==3||joins.length!==2||targets.length!==1||claims.length!==1||!obj(t)||!scoped(t)||!id(t.targetRowId)||!id(t.evidenceRef)||!fresh(t.observedAt)||!integer(t.targetWidthMm,1,30000)||!integer(t.targetHeightMm,1,10000))reason='invalid_required_record_count_or_target';\nelse{for(const p of panels)if(!obj(p)||!scoped(p)||!unique(pi,p,'panelAlias')||!unique(pe,p,'evidenceRef')||!fresh(p.observedAt)||!integer(p.ordinal,1,3)||dup(po,p.ordinal)||!integer(p.widthMm,1,10000)||!integer(p.heightMm,1,10000))reason='invalid_panel';\nif(!reason){const ps=[...panels].sort((a,b)=>a.ordinal-b.ordinal);for(const j of joins)if(!obj(j)||!scoped(j)||!unique(ji,j,'joinAlias')||!unique(je,j,'evidenceRef')||!fresh(j.observedAt)||!integer(j.joinNumber,1,2)||dup(jo,j.joinNumber)||!integer(j.overlapMm,0,9999)||j.leftPanelAlias!==ps[j.joinNumber-1].panelAlias||j.rightPanelAlias!==ps[j.joinNumber].panelAlias||j.overlapMm>=ps[j.joinNumber-1].widthMm||j.overlapMm>=ps[j.joinNumber].widthMm)reason='invalid_or_nonadjacent_join';\nif(!reason){const overlap=joins.reduce((n,j)=>n+j.overlapMm,0);if(overlap>=ps[1].widthMm)reason='middle_panel_combined_overlap_exceeds_bound';else{netWidth=ps.reduce((n,p)=>n+p.widthMm,0)-overlap;netHeight=Math.min(...ps.map(p=>p.heightMm));widthHeadroom=netWidth-t.targetWidthMm;heightHeadroom=netHeight-t.targetHeightMm;targetMet=widthHeadroom>=0&&heightHeadroom>=0;claimsMatch=obj(c)&&scoped(c)&&id(c.claimId)&&id(c.evidenceRef)&&fresh(c.observedAt)&&integer(c.claimedWidthMm,1,30000)&&integer(c.claimedHeightMm,1,10000)&&c.claimedWidthMm===netWidth&&c.claimedHeightMm===netHeight;if(!claimsMatch)reason='axis_claim_mismatch';else if(!targetMet)reason='target_axis_not_met';}}}}\nreturn finish([{netWidthMm:netWidth,netHeightMm:netHeight,widthHeadroomMm:widthHeadroom,heightHeadroomMm:heightHeadroom,claimsMatch,targetMet,route:reason?'held':'matched',reason}],[],{requiredPanels:3,requiredJoins:2});"
+      },
+      "id": "b0340000-0000-4000-8000-000000000043",
+      "name": "Review Quilt backing panel join overlap axis audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Quilt backing panel join overlap axis audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0341000-0000-4000-8000-000000000004",
+  "tags": []
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quilt Backing Panel Join Overlap Axis Audit Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "raw_width": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "total_overlap": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "net_width": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "net_height": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "width_claim_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "height_claim_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "width_target_surplus": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "height_target_surplus": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "claims_match": {
+      "type": "boolean"
+    },
+    "both_axes_meet": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "raw_width",
+    "total_overlap",
+    "net_width",
+    "net_height",
+    "width_claim_delta",
+    "height_claim_delta",
+    "width_target_surplus",
+    "height_target_surplus",
+    "claims_match",
+    "both_axes_meet"
+  ],
+  "additionalProperties": false
+}

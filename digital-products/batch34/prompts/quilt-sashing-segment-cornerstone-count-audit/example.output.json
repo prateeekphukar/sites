@@ -1,0 +1,56 @@
+{
+  "scope": "Supplied fictional quilt-record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Interior H=(3−1)×4=8; V=3×(4−1)=9; corners2×3=6.",
+      "horizontal": 8,
+      "vertical": 9,
+      "corners": 6,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "H/V swapped, combined quantity17 still correct but per-axis mismatch.",
+      "horizontal": 8,
+      "vertical": 9,
+      "corners": 6,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Singleton grid no interior segments or corners, explicit zeros valid.",
+      "horizontal": 0,
+      "vertical": 0,
+      "corners": 0,
+      "claims_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held": 1,
+    "unclassified": 1,
+    "complete_groups": 3,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Abstract supplied integer metadata only; no actual pattern, material suitability, sewing/cutting or purchasing advice."
+  ],
+  "external_action_taken": false
+}

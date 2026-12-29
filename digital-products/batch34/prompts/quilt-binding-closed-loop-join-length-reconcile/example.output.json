@@ -1,0 +1,63 @@
+{
+  "scope": "Supplied fictional quilt-record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Closed five joins: 1075−75=1000, perimeter1000, surplus0.",
+      "net_closed": 1000,
+      "net_open_diagnostic": 1015,
+      "perimeter": 1000,
+      "surplus": 0,
+      "claims_match": true,
+      "perimeter_met": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Claim1015 uses open four joins, closed net1000.",
+      "net_closed": 1000,
+      "net_open_diagnostic": 1015,
+      "perimeter": 1000,
+      "surplus": 0,
+      "claims_match": false,
+      "perimeter_met": true
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Claims exact but perimeter1002 exceeds closed net1000, deficit2.",
+      "net_closed": 1000,
+      "net_open_diagnostic": 1015,
+      "perimeter": 1002,
+      "surplus": -2,
+      "claims_match": true,
+      "perimeter_met": false
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "valid_groups": 3,
+    "exact_claim_groups": 2,
+    "perimeter_met_groups": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Abstract supplied integer metadata only; no actual pattern, material suitability, sewing/cutting or purchasing advice."
+  ],
+  "external_action_taken": false
+}

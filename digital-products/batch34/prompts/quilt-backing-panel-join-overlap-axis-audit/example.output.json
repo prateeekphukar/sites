@@ -1,0 +1,77 @@
+{
+  "scope": "Supplied fictional quilt-record arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Net width 1200−50=1150, shared height min900, exact claims and targets.",
+      "netW": 1150,
+      "netH": 900,
+      "width_delta": 0,
+      "height_delta": 0,
+      "claims_match": true,
+      "target_met": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Claimed height910 not min900, even target met.",
+      "netW": 1150,
+      "netH": 900,
+      "width_delta": 0,
+      "height_delta": 0,
+      "claims_match": false,
+      "target_met": true
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Claims exact but target width1151 exceeds actual1150; height margin cannot compensate.",
+      "netW": 1150,
+      "netH": 900,
+      "width_delta": -1,
+      "height_delta": 1,
+      "claims_match": true,
+      "target_met": false
+    },
+    {
+      "key": "G4",
+      "status": "hold",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Overlap sum400 equals middle width400; invalid scope.",
+      "netW": null,
+      "netH": null,
+      "width_delta": null,
+      "height_delta": null,
+      "claims_match": null,
+      "target_met": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 1,
+    "held": 3,
+    "unclassified": 1,
+    "valid_groups": 3,
+    "exact_claim_groups": 2,
+    "target_met_groups": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Abstract supplied integer metadata only; no actual pattern, material suitability, sewing/cutting or purchasing advice."
+  ],
+  "external_action_taken": false
+}

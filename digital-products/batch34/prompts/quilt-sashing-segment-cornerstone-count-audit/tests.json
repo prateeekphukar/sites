@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old total-only counterexample",
+    "input_change": "3×4 claims H9/V8, combined17",
+    "expected": "Expected H8/V9 hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact interior",
+    "input_change": "G1 corners6",
+    "expected": "Pass",
+    "model_executed": false
+  },
+  {
+    "scenario": "Singleton",
+    "input_change": "R=C=1",
+    "expected": "H0/V0/corners0",
+    "model_executed": false
+  },
+  {
+    "scenario": "One row",
+    "input_change": "R1 C4",
+    "expected": "H0,V3,corners0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing corner claim",
+    "input_change": "Blank corners",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Separate unclassified held; known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear observation ID retaining group key",
+    "expected": "Hold known group, denominator retained",
+    "model_executed": false
+  }
+]

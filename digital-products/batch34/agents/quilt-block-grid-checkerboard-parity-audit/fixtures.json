@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "rows": 3,
+      "columns": 5,
+      "top_left": "B",
+      "claimed_a": 8,
+      "claimed_b": 7
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "3×5 B start => A7 B8; swapped A8 B7 same total but held.",
+      "limitations": [
+        "Synthetic arithmetic only, no actual quilt patterns/art, cutting, material instructions, purchasing or suitability guarantee."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_condition_unmet",
+          "source_key": "scope",
+          "evidence": "3×5 B start => A7 B8; swapped A8 B7 same total but held.",
+          "needed_clarification": "Review supplied synthetic inputs, no actual material/cutting action."
+        }
+      ],
+      "total_cells": 15,
+      "calculated_a": 7,
+      "calculated_b": 8,
+      "a_difference": -1,
+      "b_difference": 1,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "alternate_counterexample_or_corrected",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "rows": 3,
+        "columns": 5,
+        "top_left": "B",
+        "claimed_a": 7,
+        "claimed_b": 8
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic counterexample or corrected arithmetic; see exact sample values.",
+        "limitations": [
+          "Synthetic arithmetic only, no actual quilt patterns/art, cutting, material instructions, purchasing or suitability guarantee."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "total_cells": 15,
+        "calculated_a": 7,
+        "calculated_b": 8,
+        "a_difference": 0,
+        "b_difference": 0,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "rows": 3,
+        "columns": 5,
+        "top_left": "B",
+        "claimed_a": 8,
+        "claimed_b": 7,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "rows": 0,
+        "columns": 5,
+        "top_left": "B",
+        "claimed_a": 8,
+        "claimed_b": 7
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "3×5 B start => A7 B8; swapped A8 B7 same total but held.",
+        "limitations": [
+          "Synthetic arithmetic only, no actual quilt patterns/art, cutting, material instructions, purchasing or suitability guarantee."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_condition_unmet",
+            "source_key": "scope",
+            "evidence": "3×5 B start => A7 B8; swapped A8 B7 same total but held.",
+            "needed_clarification": "Review supplied synthetic inputs, no actual material/cutting action."
+          }
+        ],
+        "total_cells": 15,
+        "calculated_a": 7,
+        "calculated_b": 8,
+        "a_difference": -1,
+        "b_difference": 1,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic arithmetic only, no actual quilt patterns/art, cutting, material instructions, purchasing or suitability guarantee."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_condition_unmet",
+            "source_key": "scope",
+            "evidence": "3×5 B start => A7 B8; swapped A8 B7 same total but held.",
+            "needed_clarification": "Review supplied synthetic inputs, no actual material/cutting action."
+          }
+        ],
+        "total_cells": 15,
+        "calculated_a": 7,
+        "calculated_b": 8,
+        "a_difference": -1,
+        "b_difference": 1,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "3×5 top-left B",
+      "expected_behavior": "A7 B8.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claims A8 B7",
+      "expected_behavior": "Same total15 wrong parity allocation, held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Even dimension",
+      "expected_behavior": "Equal counts; explicit starting alias valid.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Missing or invalid dimensions/start/administration",
+      "expected_behavior": "Blocked or held; no inferred value.",
+      "executed": false
+    }
+  ]
+}

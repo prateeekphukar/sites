@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old per-component leftover counterexample",
+    "input_change": "Floors5/3/4, claim leftovers1/0/1",
+    "expected": "Capacity3 but actual leftovers5/0/5, hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact bundle",
+    "input_change": "G1 capacity3 leftovers5/0/5",
+    "expected": "Pass",
+    "model_executed": false
+  },
+  {
+    "scenario": "Target exceeds min",
+    "input_change": "G3 target4",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero stock and target",
+    "input_change": "G4 A0 target0",
+    "expected": "Capacity0 valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Requirement zero",
+    "input_change": "Set B requirement0",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Separate unclassified held; known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear observation ID retaining group key",
+    "expected": "Hold known group, denominator retained",
+    "model_executed": false
+  }
+]

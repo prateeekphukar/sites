@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quilt Block Grid Checkerboard Parity Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "columns": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "top_left": {
+      "enum": [
+        "A",
+        "B"
+      ]
+    },
+    "claimed_a": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "claimed_b": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "admin_id",
+    "evidence",
+    "rows",
+    "columns",
+    "top_left",
+    "claimed_a",
+    "claimed_b"
+  ],
+  "additionalProperties": false
+}

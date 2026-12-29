@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old open-chain counterexample",
+    "input_change": "W300 H200 n5 len215 overlap15",
+    "expected": "Closed1000 vs open1015, claim1015 hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact perimeter",
+    "input_change": "G1 1000/1000",
+    "expected": "Pass",
+    "model_executed": false
+  },
+  {
+    "scenario": "Correct claim short",
+    "input_change": "G3 perimeter1002",
+    "expected": "Hold deficit2",
+    "model_executed": false
+  },
+  {
+    "scenario": "Overlap equals length",
+    "input_change": "overlap215",
+    "expected": "Hold invalid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero overlap",
+    "input_change": "overlap0",
+    "expected": "Both gross same valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Separate unclassified held; known linked key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear observation ID retaining group key",
+    "expected": "Hold known group, denominator retained",
+    "model_executed": false
+  }
+]
