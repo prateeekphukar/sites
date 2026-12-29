@@ -14,6 +14,23 @@ def render_elite(row, config):
     def t(en, es):
         return tr(en, es, '')
     record = FEATURES[row['slug']]
+    # Public posts listed at facebook.com/menselitebarbershop/reels/
+    clips = [('1361810929475169', 'A fresh fade', 'Un nuevo degradado'),
+             (record['reels'][0], 'Behind the camera', 'Detrás de la cámara'),
+             ('1314795400845478', 'World Cup cuts', 'Cortes del Mundial')]
+    facebook = '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M14 22V13h3l.6-3.5H14V7c0-1.2.5-1.8 2-1.8h1.8V2.2L15 2c-3.5 0-5.2 1.7-5.2 5v2.5H7V13h2.8v9Z"/></svg>'
+    def reel(i, key, en, es):
+        url = f'https://www.facebook.com/reel/{key}/'
+        src = 'https://www.facebook.com/plugins/video.php?href='+quote(url,safe='')+'&show_text=false&width=340&height=604&autoplay=false&mute=true'
+        return f"""<figure><div class="player"><iframe loading="lazy" title="Elite Barbershop · {en}" src="{escape(src)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+        <figcaption>0{i} &nbsp; {t(en,es)}</figcaption><a class="reel" target="_blank" rel="noopener noreferrer" href="{url}">{facebook}{t('Open on Facebook','Abrir en Facebook')} ↗︎</a></figure>"""
+    players = ''.join(reel(i,*item) for i,item in enumerate(clips,1))
+    # Verbatim excerpts from Google reviews shown by the linked Birdeye listing.
+    comments = [('Wayne Cunagin','en',record['quote']),
+                ('Daniela Ramirez','es','Super buenas personas, amables y con mucha experiencia 10/10 en todo!!'),
+                ('Wally Cisneros','en','Raymond is an awesome barber always on point')]
+    reviews = ''.join(f'<figure><blockquote lang="{lang}">“{escape(body)}”</blockquote><figcaption>{name} · Google</figcaption></figure>'
+                      for name,lang,body in comments)
     phone = PHONES[row['facebook'].split('/')[-1]]
     tel = 'tel:+1' + phone
     pretty = f'({phone[:3]}) {phone[3:6]}-{phone[6:]}'
@@ -50,13 +67,13 @@ def render_elite(row, config):
 <meta name="theme-color" content="#100e0c">
 <link rel="icon" href="../assets/pole.svg">
 <link rel="preload" href="../assets/cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/elite.css">
+<link rel="stylesheet" href="../assets/elite.css?v=2">
 <script type="application/ld+json">{json.dumps(schema)}</script>
-<script defer src="../assets/request.js?v=3"></script><script defer src="../assets/elite.js"></script>
+<script defer src="../assets/request.js?v=3"></script><script defer src="../assets/elite.js?v=2"></script>
 </head><body id="top">
 <a class="skip" href="#main">{t('Skip to content','Saltar al contenido')}</a>
 <header><div class="wrap bar"><a class="brand" href="#top">{crest}</a>
-<nav id="links"><a href="#services">{services}</a><a href="#story">{shop}</a><a href="#visit">{visit}</a><a href="#contact" data-mode="question">{contact}</a></nav>
+<nav id="links"><a href="#services">{services}</a><a href="#reels">Reels</a><a href="#story">{shop}</a><a href="#visit">{visit}</a><a href="#contact" data-mode="question">{contact}</a></nav>
 {switcher(row)}
 <a class="line" href="{tel}">{icon('phone')}{pretty}</a>
 <button id="menu" aria-controls="links" aria-expanded="false">{t('Menu','Menú')} ☰</button>
@@ -75,26 +92,31 @@ def render_elite(row, config):
 <a class="down" href="#services">↓ &nbsp; {services}</a></section>
 <div class="strip"><div class="wrap"><a href="{maps}"><strong>★ {row['rating']}</strong> {int(row['reviews'])} {t('Google reviews · Dec 2026','reseñas de Google · dic 2026')}</a>
 <a href="{directions}">{icon('pin')}2494 Central Blvd</a>
-<a href="#film">{icon('play')}{t('Watch the shop film','Ver el video')} · 0:09</a></div></div>
+<a href="#reels">{icon('play')}{t('Watch Reels','Ver reels')}</a></div></div>
 <section id="services" class="wrap split section">
 <div><div class="label">01 &nbsp; / &nbsp; {services}</div><h2>{t('In the chair','En la silla')}</h2>
 <p>{t('Select one or more services for your request. Ask the shop for prices and timing.','Elige uno o más servicios para tu solicitud. Consulta precios y duración con la barbería.')}</p>
 {picks}<a href="#book" class="gold next" data-mode="appointment">{t('Request a time','Solicitar hora')} <span id="count" aria-live="polite"></span> →</a></div>
-<div class="showroom" id="model" data-model="pole" data-mark="EB" data-seed="34">
+<div class="showroom" id="model" data-model="elite" data-mark="EB" data-seed="34">
 <div class="stage" aria-hidden="true"><img width="112" height="260" src="../assets/elite-pole.svg" alt=""></div>
-<div class="turn" hidden><button>{icon('rotate')}{t('Rotate pole','Girar poste')}</button></div></div></section>
+<div class="turn" hidden><button>{icon('rotate')}{t('Rotate pole','Girar poste')}</button><button id="motion" aria-pressed="true"><span class="pause">{t('Pause','Pausa')}</span><span class="resume">{t('Play','Reproducir')}</span></button></div></div></section>
+<section id="reels" class="section wrap">
+<div class="label">{facebook} Elite Barbershop · Facebook</div><h2>{t('From the shop','Desde la barbería')}</h2>
+<div class="gallery">{players}</div>
+</section>
 <section id="story" class="cream"><div class="wrap split section">
 <div><div class="label">02 &nbsp; / &nbsp; {shop}</div><h2>{t('Under the red tiles','Bajo las tejas rojas')}</h2>
 <p>{t('Look for the red tile awning on Central Boulevard. The Elite crest hangs between the two halves of the sign, with fades and beards lettered across the windows.','Busca las tejas rojas en Central Boulevard. El emblema de Elite está al centro del letrero y las ventanas anuncian degradados y arreglos de barba.')}</p>
-<div class="tools"><button id="zoom">{t('Enlarge photo','Ampliar foto')} ↗︎</button><button id="save" aria-pressed="false">♡ {t('Save photo','Guardar foto')}</button>
-<a target="_blank" rel="noreferrer" href="https://wa.me/?text={quote('https://www.facebook.com/photo.php?fbid='+record['photo'],safe='')}">{t('Share','Compartir')} · WhatsApp</a></div><output id="saved"></output></div>
-<figure id="film"><video controls playsinline muted preload="none" width="896" height="640" poster="../assets/work/34.jpg" src="../assets/films/34.mp4" aria-label="Elite Barbershop"></video>
-<figcaption>{t('Storefront photo film','Video de la fachada')} · 0:09 &nbsp; / &nbsp; <a href="https://www.facebook.com/photo.php?fbid={record['photo']}">{t('Photo source','Foto original')} ↗︎</a></figcaption>
-<a class="reel" href="https://www.facebook.com/reel/{record['reels'][0]}/">{icon('play')}{t('Watch Elite’s Reel on Facebook','Ver el reel de Elite en Facebook')} ↗︎</a></figure>
+<div class="tools"><button id="zoom">{icon('camera')}{t('Enlarge photo','Ampliar foto')} ↗︎</button><button id="save" aria-pressed="false">♡ {t('Save photo','Guardar foto')}</button>
+<a target="_blank" rel="noreferrer" href="https://wa.me/?text={quote('https://www.facebook.com/photo.php?fbid='+record['photo'],safe='')}">{icon('wa')}{t('Share','Compartir')} · WhatsApp</a></div><output id="saved"></output></div>
+<figure class="front"><img loading="lazy" width="407" height="302" src="../assets/work/34.jpg" alt="Elite Barbershop · 2494 Central Blvd">
+<figcaption><a href="https://www.facebook.com/photo.php?fbid={record['photo']}">{facebook}{t('Photo source','Foto original')} ↗︎</a></figcaption></figure>
 </div></section>
 <dialog><button id="close">{t('Close','Cerrar')} ×</button><img src="../assets/work/34.jpg" width="407" height="302" alt="Elite Barbershop · Central Boulevard"></dialog>
-<section id="reviews" class="wrap section"><div class="label">{t('From a customer','De un cliente')}</div>
-<blockquote lang="en">“{escape(record['quote'])}”</blockquote><div>Wayne Cunagin · Google</div><a href="{escape(record['review'])}">{t('Read on Birdeye','Leer en Birdeye')} ↗︎</a></section>
+<section id="reviews" class="wrap section"><div class="label">{icon('star')} {t('Google reviews','Reseñas de Google')}</div>
+<h2>{t('In their words','En sus palabras')}</h2>
+<div class="voices">{reviews}</div>
+<a href="{escape(record['review'])}">{icon('link')}{t('Read on Birdeye','Leer en Birdeye')} ↗︎</a></section>
 <div class="wrap split section booking" id="book"><section id="visit"><div class="label">03 &nbsp; / &nbsp; {visit}</div>
 <h2>{t('Find Elite','Encuentra Elite')}</h2><p>{address}</p>
 <div class="tools"><a href="{tel}">{icon('phone')}{pretty}</a><a href="{directions}">{route} ↗︎</a></div>
@@ -102,6 +124,6 @@ def render_elite(row, config):
 <details><summary>{t('When is the shop open?','¿Cuándo abren?')}</summary><p>{t('Call before visiting to confirm today’s hours and walk-in availability.','Llama antes de ir para confirmar el horario de hoy y la disponibilidad sin cita.')}</p></details>
 <details><summary>{t('Is my time reserved?','¿Mi hora está reservada?')}</summary><p>{t('Send your request and wait for a reply from Elite before you go.','Envía tu solicitud y espera la respuesta de Elite antes de ir.')}</p></details></section>
 {form}</div></main>
-<footer><div class="wrap"><a class="brand" href="#top">{crest}</a><small>{t('Independent preview','Vista previa independiente')} · Peedeefff Agency</small><a href="{escape(row['social'].split('?')[0])}">Facebook ↗︎</a><a href="https://m.me/{row['facebook'].split('/')[-1]}">Messenger ↗︎</a></div></footer>
+<footer><div class="wrap"><a class="brand" href="#top">{crest}</a><small>{t('Independent preview','Vista previa independiente')} · Peedeefff Agency</small><a href="{escape(row['social'].split('?')[0])}">{facebook}Facebook ↗︎</a><a href="https://m.me/{row['facebook'].split('/')[-1]}">{icon('message')}Messenger ↗︎</a></div></footer>
 <div class="dock"><a class="gold" href="#book" data-mode="appointment">{icon('calendar')}{t('Book now','Pedir cita')}</a><a href="{tel}">{icon('phone')}{t('Call','Llamar')}</a><a href="{directions}">{icon('route')}{t('Directions','Cómo llegar')}</a></div>
 </body></html>"""

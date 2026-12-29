@@ -62,7 +62,45 @@ async function mount(){
     mesh(new T.CircleGeometry(r,64),finish(0xffffff,.06,.44,{map:mark}),0,y,z).rotation.x=tilt;
     ring(0,y,z,r,.025,gold).rotation.x=tilt;
   }
+  let drum;
   switch(host.dataset.model){
+    case 'elite':{
+      // The striped drum turns inside a fixed glass sleeve and brass housing.
+      const brass=finish(0xd7a04e,.89,.26);
+      const lacquer=finish(0x1c100c,.52,.2);
+      const stripes=ink(ctx=>{
+        ctx.fillStyle='#f9ead1';ctx.fillRect(0,0,512,512);
+        for(let j=0;j<7;j++){
+          ctx.fillStyle=j%2?'#80121a':'#101c36';
+          ctx.beginPath();ctx.moveTo(0,128*j);ctx.lineTo(512,128*j-256);
+          ctx.lineTo(512,128*j-191);ctx.lineTo(0,128*j+65);ctx.fill();
+          ctx.fillStyle='#bd8847';
+          ctx.beginPath();ctx.moveTo(0,128*j+92);ctx.lineTo(512,128*j-164);
+          ctx.lineTo(512,128*j-158);ctx.lineTo(0,128*j+98);ctx.fill();
+        }
+      });
+      drum=cylinder(.665,3.14,0,new T.MeshPhysicalMaterial({map:stripes,roughness:.31,clearcoat:.7}));
+      cylinder(.721,3.1,0,new T.MeshPhysicalMaterial({color:0xfff9e8,metalness:.3,
+        roughness:.15,clearcoat:.95,opacity:.16,transparent:true,depthWrite:false}));
+      for(const side of [-1,1]){
+        const cap=lathe([[.76,1.77],[.83,1.87],[.79,1.96],[.65,2.08],[.52,2.19],
+          [.32,2.25],[.24,2.34],[.01,2.35]],brass);
+        if(side<0)cap.rotation.x=Math.PI;
+        cylinder(.82,.27,side*1.64,lacquer);
+        for(const [y,r,h] of [[1.48,.785,.06],[1.55,.87,.07],[1.73,.87,.07],[1.82,.91,.09],[1.92,.835,.04],[2.29,.34,.055],[2.4,.22,.08]]){
+          cylinder(r,h,y*side,gold);
+        }
+        bead(0,side*2.54,0,.157,brass);
+        for(let k=0;k<16;k++){
+          const a=k*Math.PI/8;
+          bead(.822*Math.sin(a),1.64*side,.822*Math.cos(a),.037,gold);
+        }
+      }
+      badge(0,.755,.415);
+      key.intensity=1.45;rim.color.setHex(0xffcd88);
+      scene.environmentIntensity=.64;
+      break;
+    }
     case 'pole':{
       const wrap=ink(ctx=>{
         ctx.fillStyle='#fff9ed';ctx.fillRect(0,0,512,512);
@@ -119,15 +157,23 @@ async function mount(){
     }
   }
   holder.position.y=.18;holder.rotation.z=(seed%2?1:-1)*(.17+(seed%4)*.035);
+  if(drum){holder.rotation.z=-.105;holder.position.y=0;holder.scale.setScalar(1.12)}
   const canvas=renderer.domElement;
   let frame=0,angle=0,desired=0,disposed=false;
+  let spinning=true,visible=false,previous=0;
+  const running=()=>drum && spinning && visible && !motion.matches && !document.hidden;
   function paint(){
     frame=0;if(disposed)return;
     angle=motion.matches?desired:angle+(desired-angle)*.19;
     if(Math.abs(desired-angle)<.003)angle=desired;
+    if(running()){
+      const now=performance.now();
+      drum.rotation.y+=Math.min(60,now-previous)*.00072;
+      previous=now;
+    }
     body.rotation.y=angle;
     renderer.render(scene,camera);
-    if(angle!==desired)frame=requestAnimationFrame(paint);
+    if(angle!==desired || running())frame=requestAnimationFrame(paint);
   }
   function resize(){
     const size=Math.max(1,Math.round(target.clientWidth));
@@ -143,6 +189,21 @@ async function mount(){
     if(!motion.matches)angle=desired-.82;
     if(!frame)paint();
   },{signal});
+  if(drum){
+    const button=host.querySelector('#motion');
+    const wake=()=>{if(!frame && !disposed)paint()};
+    const watch=new IntersectionObserver(entries=>{
+      visible=entries[entries.length-1].isIntersecting;wake();
+    });
+    watch.observe(target);
+    signal.addEventListener('abort',()=>watch.disconnect(),{once:true});
+    button.addEventListener('click',()=>{
+      spinning=!spinning;
+      button.setAttribute('aria-pressed',String(spinning));wake();
+    },{signal});
+    document.addEventListener('visibilitychange',wake,{signal});
+    motion.addEventListener('change',()=>{button.hidden=motion.matches;wake()},{signal});
+  }
   teardown=()=>{
     if(disposed)return;
     disposed=true;aborter.abort();cancelAnimationFrame(frame);observer.disconnect();

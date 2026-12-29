@@ -30,7 +30,7 @@ def check(root):
                 '<script type="module" src="./objects.js?v=2"></script>', '')
             page=page.replace('<script type="module" src="./objects.js?v=3"></script>', '')
             # All endpoints here are synthetic. Prevent any network use even on regressions.
-            page = page.replace('<head>', """<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">""")
+            page = page.replace('<head>', """<head><meta http-equiv="Content-Security-Policy" content="frame-src 'none'; connect-src 'none'; form-action 'none'">""")
             frames.append(f'<iframe title="{name}" width="{width}" height="960" srcdoc="{escape(page)}"></iframe>')
 
         for row in samples:

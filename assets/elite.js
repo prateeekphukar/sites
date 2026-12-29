@@ -59,33 +59,11 @@
     $('#map').replaceChildren(frame);
     frame.focus({preventScroll:true});
   };
-  const film=$('video');
-  film.addEventListener('error',()=>{
-    const poster=new Image();
-    poster.src=film.poster;
-    poster.alt='Elite Barbershop · Central Boulevard';
-    poster.style.width='100%';
-    film.replaceWith(poster);
-    $('.strip a[href="#film"]').href=$('.reel').href;
-  },{once:true});
-  let playOnArrival=false;
-  $('.strip a[href="#film"]').onclick=()=>{
-    playOnArrival=true;
-    if(!('IntersectionObserver' in window)||film.getBoundingClientRect().top<innerHeight && film.getBoundingClientRect().bottom>0){
-      playOnArrival=false;
-      film.play().catch(()=>{});
-    }
-  };
   if('IntersectionObserver' in window){
-    new IntersectionObserver(entries=>{
-      const e=entries[entries.length-1];
-      if(!e.isIntersecting)film.pause();
-      else if(playOnArrival){playOnArrival=false;film.play().catch(()=>{})}
-    }).observe(film);
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData &&
        (navigator.deviceMemory||8)>2 && window.top===window.self){
       const load=new IntersectionObserver(([e])=>{
-        if(e.intersectionRatio>=.28){load.disconnect();import('./objects.js?v=3').catch(()=>{})}
+        if(e.intersectionRatio>=.28){load.disconnect();import('./objects.js?v=4').catch(()=>{})}
       },{threshold:.28});
       load.observe($('.stage'));
     }

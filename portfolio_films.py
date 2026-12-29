@@ -1,4 +1,4 @@
-"""Create original, silent portfolio shorts from the ten existing attributed photos."""
+"""Create original, silent portfolio shorts from the nine existing attributed photos."""
 from pathlib import Path
 import math,subprocess,sys,shutil,os
 from editions import ED,SHADES,NAILS
@@ -15,9 +15,10 @@ def films(root,rows):
     from PIL import Image,ImageFont,ImageDraw,ImageOps
     out=root/'films'
     out.mkdir(exist_ok=True)
+    (out/'34.mp4').unlink(missing_ok=True)
     def make(row):
         n=int(row['slug'].split('-')[-1])
-        if n not in ED:return
+        if n not in ED or n==34:return
         layout,headline,_,paper,ink=ED[n]
         thumb=ImageOps.exif_transpose(Image.open(root/'work'/f'{n}.jpg')).convert('RGB')
         W,H=896,640
@@ -78,5 +79,5 @@ def films(root,rows):
             assert proc.wait()==0
         assert file.stat().st_size>15000
     with ThreadPoolExecutor(max_workers=2) as pool:list(pool.map(make,rows))
-    assert len(list(out.glob('*.mp4')))==10
-    print('Created 10 silent studio films')
+    assert len(list(out.glob('*.mp4')))==9
+    print('Created 9 silent studio films')

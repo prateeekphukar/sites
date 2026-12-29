@@ -12,7 +12,7 @@ with sync_playwright() as p:
     errors=[]
     pg.on('pageerror',lambda e:errors.append(str(e)))
     pg.on('console',lambda e:errors.append(e.text) if e.type=='error' else None)
-    pg.route('https://**/*',lambda r:r.fulfill(body='<p>Offline map fixture</p>',content_type='text/html'))
+    pg.route('https://**/*',lambda r:r.fulfill(body='<p>Offline map fixture</p>' if 'google.com' in r.request.url else '<p>Facebook player fixture</p>',content_type='text/html'))
     q=pg.locator
     for w in [320,375,390,430,768,1024,1440,1920]:
         pg.set_viewport_size({'width':w,'height':844})
@@ -68,18 +68,26 @@ with sync_playwright() as p:
             for detail in q('summary').all():detail.click()
             for i in [1,2]:q('.pick').nth(i).click()
         pg.click('#loadmap')
-        pg.frame_locator('iframe').get_by_text('Offline map fixture').wait_for()
-        assert 'output=embed' in q('iframe').get_attribute('src')
-        q('a[href="#film"]').scroll_into_view_if_needed()
+        pg.frame_locator('#map iframe').get_by_text('Offline map fixture').wait_for()
+        assert 'output=embed' in q('#map iframe').get_attribute('src')
+        q('.strip a[href="#reels"]').scroll_into_view_if_needed()
         pg.wait_for_timeout(250)
-        pg.click('a[href="#film"]')
-        pg.wait_for_function("document.querySelector('video').currentTime>.1")
-        assert pg.evaluate("document.querySelector('video').muted")
-        assert q('video').get_attribute('poster').endswith('34.jpg')
+        pg.click('.strip a[href="#reels"]')
+        assert pg.url.endswith('#reels')
+        assert not q('video').count()
+        assert q('.voices blockquote').count()==3
+        assert q('.gallery iframe').count()==3
+        assert q('footer .glyph').count()>=3
+        for figure in q('.gallery figure').all():
+            frame=figure.locator('iframe')
+            frame.scroll_into_view_if_needed()
+            parsed=urlsplit(frame.get_attribute('src'))
+            args=parse_qs(parsed.query)
+            assert parsed.netloc=='www.facebook.com' and parsed.path=='/plugins/video.php'
+            assert args['href']==[figure.locator('.reel').get_attribute('href')]
+            assert args['autoplay']==['false'] and args['mute']==['true']
+            assert frame.bounding_box()['width']<=min(w,341)
         print(w,'passed',flush=True)
-    pg.evaluate("document.querySelector('video').dispatchEvent(new Event('error'))")
-    pg.wait_for_selector('#film img')
-    assert 'facebook.com/reel' in q('.strip a').last.get_attribute('href')
     pg.goto(url)
     pg.keyboard.press('Tab')
     assert q('.skip').evaluate('e=>document.activeElement===e')
@@ -92,10 +100,18 @@ with sync_playwright() as p:
     pg.goto(url)
     pg.locator('#model').scroll_into_view_if_needed()
     pg.wait_for_selector('.stage.live canvas')
+    pg.click('#motion')
+    assert q('#motion').get_attribute('aria-pressed')=='false'
+    pg.wait_for_timeout(320)
     before=q('.stage').screenshot()
-    pg.click('.turn button')
+    assert before==q('.stage').screenshot()
+    pg.click('.turn button:first-child')
     pg.wait_for_timeout(550)
     assert before!=q('.stage').screenshot()
+    pg.click('#motion')
+    spinning=q('.stage').screenshot()
+    pg.wait_for_timeout(350)
+    assert spinning!=q('.stage').screenshot()
     pg.locator('canvas').evaluate("c=>c.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()")
     pg.wait_for_selector('.stage img',state='visible')
     assert not errors,errors[:3]
