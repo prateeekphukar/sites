@@ -1,0 +1,24 @@
+"""Validate every claimed template file against its manifest; no network or writes."""
+from pathlib import Path
+import csv, hashlib, json, xml.etree.ElementTree as ET, zipfile
+
+ROOT = Path(__file__).resolve().parent
+catalog = json.loads((ROOT / 'catalog.json').read_text())
+items = catalog['templates']
+assert len({i['id'] for i in items}) == len(items) == catalog['template_filesets']
+assert len({i['workflow_family'] for i in items}) == catalog['unique_workflow_families']
+for item in items:
+    for file in item['files']:
+        p = ROOT / file['path']
+        assert p.is_file() and ROOT in p.resolve().parents
+        assert hashlib.sha256(p.read_bytes()).hexdigest() == file['sha256'], p
+        if p.suffix == '.csv':
+            with p.open(encoding='utf-8', newline='') as f:
+                rows = list(csv.reader(f))
+            assert len(rows) >= 2 and all(len(r) == len(rows[0]) for r in rows)
+            assert len(set(rows[0])) == len(rows[0])
+        elif p.suffix == '.svg': ET.parse(p)
+        elif p.suffix == '.xlsx':
+            with zipfile.ZipFile(p) as z: assert z.testzip() is None
+        elif p.suffix == '.md': assert p.read_text().strip()
+print(f"{len(items)} template filesets, {catalog['unique_workflow_families']} distinct workflow families verified.")
