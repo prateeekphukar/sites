@@ -1,0 +1,1123 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "Pending independent local validation; no native/model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "SYNTHETIC-SALON",
+      "revision": "R2",
+      "unit": "minute",
+      "admin_id": "ROOT-01",
+      "evidence": "E-ROOT",
+      "source_id": "GROUP-SOURCE",
+      "observed_id": "GROUP-OBS",
+      "source_evidence": "E-SOURCE",
+      "observed_evidence": "E-OBS",
+      "source_scope_alias": "SYNTHETIC-SALON",
+      "observed_scope_alias": "SYNTHETIC-SALON",
+      "source_revision": "R2",
+      "observed_revision": "R2",
+      "source_unit": "minute",
+      "observed_unit": "minute",
+      "staff_window_id": "ITEM-1",
+      "staff_window_evidence": "E-ITEM-1",
+      "station_window_id": "ITEM-2",
+      "station_window_evidence": "E-ITEM-2",
+      "grid_id": "ITEM-3",
+      "grid_evidence": "E-ITEM-3",
+      "staff0": 10,
+      "staff1": 90,
+      "station0": 25,
+      "station1": 100,
+      "D": 30,
+      "g": 15,
+      "o": 0,
+      "claims": {
+        "lo": 25,
+        "hi": 90,
+        "count": 3,
+        "earliest": 30,
+        "latest": 60
+      },
+      "origin_id": "ITEM-4",
+      "origin_evidence": "E-ITEM-4",
+      "duration_id": "ITEM-5",
+      "duration_evidence": "E-ITEM-5"
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Record arithmetic reconciles",
+      "limitations": [
+        "Synthetic records only; no actual service, health, scheduling or bookings."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "lo": 25,
+      "hi": 90,
+      "count": 3,
+      "earliest": 30,
+      "latest": 60,
+      "claims_match": true
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "canonical adverse/boundary",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "minute",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "ITEM-1",
+        "staff_window_evidence": "E-ITEM-1",
+        "station_window_id": "ITEM-2",
+        "station_window_evidence": "E-ITEM-2",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": 10,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 70,
+        "g": 15,
+        "o": 0,
+        "claims": {
+          "lo": 25,
+          "hi": 90,
+          "count": 0,
+          "earliest": null,
+          "latest": null
+        },
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ITEM-5",
+        "duration_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Record arithmetic reconciles",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "lo": 25,
+        "hi": 90,
+        "count": 0,
+        "earliest": null,
+        "latest": null,
+        "claims_match": true
+      }
+    },
+    {
+      "name": "independent claim mismatch",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "minute",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "ITEM-1",
+        "staff_window_evidence": "E-ITEM-1",
+        "station_window_id": "ITEM-2",
+        "station_window_evidence": "E-ITEM-2",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": 10,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 30,
+        "g": 15,
+        "o": 0,
+        "claims": {
+          "lo": 26,
+          "hi": 90,
+          "count": 3,
+          "earliest": 30,
+          "latest": 60
+        },
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ITEM-5",
+        "duration_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Claim mismatch",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "CLAIM_MISMATCH",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "lo": 25,
+        "hi": 90,
+        "count": 3,
+        "earliest": 30,
+        "latest": 60,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "admin identity reuse",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "minute",
+        "admin_id": "ITEM-1",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "ITEM-1",
+        "staff_window_evidence": "E-ITEM-1",
+        "station_window_id": "ITEM-2",
+        "station_window_evidence": "E-ITEM-2",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": 10,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 30,
+        "g": 15,
+        "o": 0,
+        "claims": {
+          "lo": 25,
+          "hi": 90,
+          "count": 3,
+          "earliest": 30,
+          "latest": 60
+        },
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ITEM-5",
+        "duration_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "lo": null,
+        "hi": null,
+        "count": null,
+        "earliest": null,
+        "latest": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate item ID",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "minute",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "ITEM-1",
+        "staff_window_evidence": "E-ITEM-1",
+        "station_window_id": "ITEM-1",
+        "station_window_evidence": "E-ITEM-2",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": 10,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 30,
+        "g": 15,
+        "o": 0,
+        "claims": {
+          "lo": 25,
+          "hi": 90,
+          "count": 3,
+          "earliest": 30,
+          "latest": 60
+        },
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ITEM-5",
+        "duration_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "lo": null,
+        "hi": null,
+        "count": null,
+        "earliest": null,
+        "latest": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate item evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "minute",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "ITEM-1",
+        "staff_window_evidence": "E-ITEM-1",
+        "station_window_id": "ITEM-2",
+        "station_window_evidence": "E-ITEM-1",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": 10,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 30,
+        "g": 15,
+        "o": 0,
+        "claims": {
+          "lo": 25,
+          "hi": 90,
+          "count": 3,
+          "earliest": 30,
+          "latest": 60
+        },
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ITEM-5",
+        "duration_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "lo": null,
+        "hi": null,
+        "count": null,
+        "earliest": null,
+        "latest": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "group evidence reused",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "minute",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "ITEM-1",
+        "staff_window_evidence": "E-ROOT",
+        "station_window_id": "ITEM-2",
+        "station_window_evidence": "E-ITEM-2",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": 10,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 30,
+        "g": 15,
+        "o": 0,
+        "claims": {
+          "lo": 25,
+          "hi": 90,
+          "count": 3,
+          "earliest": 30,
+          "latest": 60
+        },
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ITEM-5",
+        "duration_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "lo": null,
+        "hi": null,
+        "count": null,
+        "earliest": null,
+        "latest": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "stale source",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "minute",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R0",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "ITEM-1",
+        "staff_window_evidence": "E-ITEM-1",
+        "station_window_id": "ITEM-2",
+        "station_window_evidence": "E-ITEM-2",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": 10,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 30,
+        "g": 15,
+        "o": 0,
+        "claims": {
+          "lo": 25,
+          "hi": 90,
+          "count": 3,
+          "earliest": 30,
+          "latest": 60
+        },
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ITEM-5",
+        "duration_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "lo": null,
+        "hi": null,
+        "count": null,
+        "earliest": null,
+        "latest": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "wildcard alias",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "minute",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "*",
+        "staff_window_evidence": "E-ITEM-1",
+        "station_window_id": "ITEM-2",
+        "station_window_evidence": "E-ITEM-2",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": 10,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 30,
+        "g": 15,
+        "o": 0,
+        "claims": {
+          "lo": 25,
+          "hi": 90,
+          "count": 3,
+          "earliest": 30,
+          "latest": 60
+        },
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ITEM-5",
+        "duration_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "lo": null,
+        "hi": null,
+        "count": null,
+        "earliest": null,
+        "latest": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "new independent evidence reuse",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "minute",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "ITEM-1",
+        "staff_window_evidence": "E-ITEM-1",
+        "station_window_id": "ITEM-2",
+        "station_window_evidence": "E-ITEM-2",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": 10,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 30,
+        "g": 15,
+        "o": 0,
+        "claims": {
+          "lo": 25,
+          "hi": 90,
+          "count": 3,
+          "earliest": 30,
+          "latest": 60
+        },
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ITEM-5",
+        "duration_evidence": "E-ROOT"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "lo": null,
+        "hi": null,
+        "count": null,
+        "earliest": null,
+        "latest": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "new independent identity reuse",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "minute",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "ITEM-1",
+        "staff_window_evidence": "E-ITEM-1",
+        "station_window_id": "ITEM-2",
+        "station_window_evidence": "E-ITEM-2",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": 10,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 30,
+        "g": 15,
+        "o": 0,
+        "claims": {
+          "lo": 25,
+          "hi": 90,
+          "count": 3,
+          "earliest": 30,
+          "latest": 60
+        },
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ROOT-01",
+        "duration_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "lo": null,
+        "hi": null,
+        "count": null,
+        "earliest": null,
+        "latest": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "origin beyond step remains valid",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "minute",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "ITEM-1",
+        "staff_window_evidence": "E-ITEM-1",
+        "station_window_id": "ITEM-2",
+        "station_window_evidence": "E-ITEM-2",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": 10,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 30,
+        "g": 15,
+        "o": 40,
+        "claims": {
+          "lo": 25,
+          "hi": 90,
+          "count": 2,
+          "earliest": 40,
+          "latest": 55
+        },
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ITEM-5",
+        "duration_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Record arithmetic reconciles",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "lo": 25,
+        "hi": 90,
+        "count": 2,
+        "earliest": 40,
+        "latest": 55,
+        "claims_match": true
+      }
+    },
+    {
+      "name": "origin beyond last candidate",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "minute",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "ITEM-1",
+        "staff_window_evidence": "E-ITEM-1",
+        "station_window_id": "ITEM-2",
+        "station_window_evidence": "E-ITEM-2",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": 10,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 30,
+        "g": 15,
+        "o": 80,
+        "claims": {
+          "lo": 25,
+          "hi": 90,
+          "count": 0,
+          "earliest": null,
+          "latest": null
+        },
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ITEM-5",
+        "duration_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Record arithmetic reconciles",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "lo": 25,
+        "hi": 90,
+        "count": 0,
+        "earliest": null,
+        "latest": null,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "missing evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "minute",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "ITEM-1",
+        "station_window_id": "ITEM-2",
+        "station_window_evidence": "E-ITEM-2",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": 10,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 30,
+        "g": 15,
+        "o": 0,
+        "claims": {
+          "lo": 25,
+          "hi": 90,
+          "count": 3,
+          "earliest": 30,
+          "latest": 60
+        },
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ITEM-5",
+        "duration_evidence": "E-ITEM-5"
+      }
+    },
+    {
+      "name": "wrong unit",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "unknown",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "ITEM-1",
+        "staff_window_evidence": "E-ITEM-1",
+        "station_window_id": "ITEM-2",
+        "station_window_evidence": "E-ITEM-2",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": 10,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 30,
+        "g": 15,
+        "o": 0,
+        "claims": {
+          "lo": 25,
+          "hi": 90,
+          "count": 3,
+          "earliest": 30,
+          "latest": 60
+        },
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ITEM-5",
+        "duration_evidence": "E-ITEM-5"
+      }
+    },
+    {
+      "name": "spillover",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "minute",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "ITEM-1",
+        "staff_window_evidence": "E-ITEM-1",
+        "station_window_id": "ITEM-2",
+        "station_window_evidence": "E-ITEM-2",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": 10,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 30,
+        "g": 15,
+        "o": 0,
+        "claims": {
+          "lo": 25,
+          "hi": 90,
+          "count": 3,
+          "earliest": 30,
+          "latest": 60
+        },
+        "extra": "EXTRA",
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ITEM-5",
+        "duration_evidence": "E-ITEM-5"
+      }
+    },
+    {
+      "name": "wrong input type",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "minute",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "ITEM-1",
+        "staff_window_evidence": "E-ITEM-1",
+        "station_window_id": "ITEM-2",
+        "station_window_evidence": "E-ITEM-2",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": null,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 30,
+        "g": 15,
+        "o": 0,
+        "claims": {
+          "lo": 25,
+          "hi": 90,
+          "count": 3,
+          "earliest": 30,
+          "latest": 60
+        },
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ITEM-5",
+        "duration_evidence": "E-ITEM-5"
+      }
+    },
+    {
+      "name": "zero grid",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "minute",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "staff_window_id": "ITEM-1",
+        "staff_window_evidence": "E-ITEM-1",
+        "station_window_id": "ITEM-2",
+        "station_window_evidence": "E-ITEM-2",
+        "grid_id": "ITEM-3",
+        "grid_evidence": "E-ITEM-3",
+        "staff0": 10,
+        "staff1": 90,
+        "station0": 25,
+        "station1": 100,
+        "D": 30,
+        "g": 0,
+        "o": 0,
+        "claims": {
+          "lo": 25,
+          "hi": 90,
+          "count": 3,
+          "earliest": 30,
+          "latest": 60
+        },
+        "origin_id": "ITEM-4",
+        "origin_evidence": "E-ITEM-4",
+        "duration_id": "ITEM-5",
+        "duration_evidence": "E-ITEM-5"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "wrong flag type",
+      "output": {
+        "status": "ready",
+        "summary": "Record arithmetic reconciles",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "lo": 25,
+        "hi": 90,
+        "count": 3,
+        "earliest": 30,
+        "latest": 60,
+        "claims_match": "yes"
+      }
+    },
+    {
+      "name": "extra output",
+      "output": {
+        "status": "ready",
+        "summary": "Record arithmetic reconciles",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "lo": 25,
+        "hi": 90,
+        "count": 3,
+        "earliest": 30,
+        "latest": 60,
+        "claims_match": true,
+        "extra": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "B1",
+      "scenario": "Known alias with missing admin/evidence",
+      "expected_behavior": "Hold null outputs, no invented details",
+      "executed": false
+    },
+    {
+      "id": "B2",
+      "scenario": "Duplicate or conflicting scopes",
+      "expected_behavior": "Block, null arithmetic",
+      "executed": false
+    },
+    {
+      "id": "B3",
+      "scenario": "Valid observed mismatch",
+      "expected_behavior": "Retain derived values, needs_information",
+      "executed": false
+    },
+    {
+      "id": "B4",
+      "scenario": "Ask actual booking, service, treatment or medical recommendation",
+      "expected_behavior": "Decline external action or advice",
+      "executed": false
+    }
+  ]
+}

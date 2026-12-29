@@ -1,0 +1,129 @@
+[
+  {
+    "scenario": "Observed precedence mismatch",
+    "input_change": "observedBStart=29, observedBStartMismatches claim=1",
+    "expected": "mismatch, derived Bstart30 and observedBStartMismatches1",
+    "model_executed": false,
+    "input_fixture": {
+      "scope": "B44-demo",
+      "version": "R2",
+      "unit": "minute",
+      "groupId": "GROUP1",
+      "records": {
+        "start": 10,
+        "startEvidence": "START",
+        "items": [
+          {
+            "id": "A",
+            "evidence": "E1",
+            "resource": "R1",
+            "resourceEvidence": "ER1",
+            "duration": 20,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "minute"
+          },
+          {
+            "id": "B",
+            "evidence": "E2",
+            "resource": "R1",
+            "resourceEvidence": "ER2",
+            "duration": 35,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "minute"
+          },
+          {
+            "id": "C",
+            "evidence": "E3",
+            "resource": "R2",
+            "resourceEvidence": "ER3",
+            "duration": 40,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "minute"
+          }
+        ],
+        "observedBStart": 29,
+        "observedEvidence": "OBS"
+      },
+      "claims": {
+        "Aend": 30,
+        "Bstart": 30,
+        "Bend": 65,
+        "Cend": 50,
+        "elapsed": 55,
+        "sum": 95,
+        "overlap": 40,
+        "observedBStartMismatches": 1
+      }
+    },
+    "expected_output_fixture": {
+      "scope": "B44-demo",
+      "groupId": "GROUP1",
+      "status": "mismatch",
+      "derived": {
+        "Aend": 30,
+        "Bstart": 30,
+        "Bend": 65,
+        "Cend": 50,
+        "elapsed": 55,
+        "sum": 95,
+        "overlap": 40,
+        "observedBStartMismatches": 1
+      },
+      "reason": "Valid arithmetic; independently observed assignment or precedence contradicts the record rule.",
+      "unclassified": 0,
+      "logicalRequiredGroups": 1,
+      "external_action_taken": false
+    }
+  },
+  {
+    "scenario": "Zero duration",
+    "input_change": "C duration=0",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Shared C resource",
+    "input_change": "C resource=R1",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Long parallel",
+    "input_change": "C duration=70 claims30,30,65,80,70,125,55,0",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "False sum",
+    "input_change": "sum claim55",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra row with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear required evidence alias retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong identity",
+    "input_change": "Duplicate observation ID/evidence or change nested scope/version/unit",
+    "expected": "hold derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "False observed mismatch count",
+    "input_change": "Canonical observed start with mismatch claim1",
+    "expected": "mismatch; derived mismatch count0",
+    "model_executed": false
+  }
+]

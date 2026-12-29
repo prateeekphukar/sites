@@ -1,0 +1,122 @@
+[
+  {
+    "scenario": "Ineligible selected",
+    "input_change": "B eligible=0 qty2",
+    "expected": "hold null",
+    "model_executed": false,
+    "input_fixture": {
+      "scope": "B44-demo",
+      "version": "R2",
+      "unit": "minute",
+      "groupId": "GROUP1",
+      "records": {
+        "base": 40,
+        "baseEvidence": "BASE",
+        "rows": [
+          {
+            "id": "A",
+            "evidence": "E1",
+            "eligible": 1,
+            "included": 1,
+            "qty": 1,
+            "unitMinutes": 10,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "minute"
+          },
+          {
+            "id": "B",
+            "evidence": "E2",
+            "eligible": 0,
+            "included": 0,
+            "qty": 2,
+            "unitMinutes": 5,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "minute"
+          },
+          {
+            "id": "C",
+            "evidence": "E3",
+            "eligible": 1,
+            "included": 0,
+            "qty": 0,
+            "unitMinutes": 8,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "minute"
+          }
+        ]
+      },
+      "claims": {
+        "extraA": 0,
+        "extraB": 10,
+        "extraC": 0,
+        "added": 10,
+        "total": 50,
+        "selected": 3,
+        "included": 1
+      }
+    },
+    "expected_output_fixture": {
+      "scope": "B44-demo",
+      "groupId": "GROUP1",
+      "status": "hold",
+      "derived": {
+        "extraA": null,
+        "extraB": null,
+        "extraC": null,
+        "added": null,
+        "total": null,
+        "selected": null,
+        "included": null
+      },
+      "reason": "Explicit malformed domain record, null arithmetic.",
+      "unclassified": 0,
+      "logicalRequiredGroups": 1,
+      "external_action_taken": false
+    }
+  },
+  {
+    "scenario": "Explicit zero qty",
+    "input_change": "C qty0",
+    "expected": "verified unchanged",
+    "model_executed": false
+  },
+  {
+    "scenario": "Extra quantity",
+    "input_change": "B qty3 claims0,15,0,15,55,4,1",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Included not extra",
+    "input_change": "extraA claim10",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Malformed flag",
+    "input_change": "A included=2",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra row with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear required evidence alias retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong identity",
+    "input_change": "Duplicate observation ID/evidence or change nested scope/version/unit",
+    "expected": "hold derived null",
+    "model_executed": false
+  }
+]

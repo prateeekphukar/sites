@@ -1,0 +1,172 @@
+Replace quoted placeholder with complete synthetic JSON envelope.
+INPUT:
+"{{input_json}}"
+Input exact keys: scope/version/groupId nonblank string, unit literal minute, records exact shape shown, claims exact named fields Aend, Bstart, Bend, Cend, elapsed, sum, overlap, observedBStartMismatches. Match types; null claims only for explicit no-slot/empty matching result where applicable, strings literal labels, booleans actual JSON booleans. Claim delta may be signed. Unknown scope/group use literal UNKNOWN, hold. Historical row version equals prior revision, distinct from envelope; currentVersion must equal envelope version. Validate cardinalities and domain constraints. Canonical example:
+{
+  "scope": "B44-demo",
+  "version": "R2",
+  "unit": "minute",
+  "groupId": "GROUP1",
+  "records": {
+    "start": 10,
+    "startEvidence": "START",
+    "items": [
+      {
+        "id": "A",
+        "evidence": "E1",
+        "resource": "R1",
+        "resourceEvidence": "ER1",
+        "duration": 20,
+        "scope": "B44-demo",
+        "version": "R2",
+        "unit": "minute"
+      },
+      {
+        "id": "B",
+        "evidence": "E2",
+        "resource": "R1",
+        "resourceEvidence": "ER2",
+        "duration": 35,
+        "scope": "B44-demo",
+        "version": "R2",
+        "unit": "minute"
+      },
+      {
+        "id": "C",
+        "evidence": "E3",
+        "resource": "R2",
+        "resourceEvidence": "ER3",
+        "duration": 40,
+        "scope": "B44-demo",
+        "version": "R2",
+        "unit": "minute"
+      }
+    ],
+    "observedBStart": 30,
+    "observedEvidence": "OBS"
+  },
+  "claims": {
+    "Aend": 30,
+    "Bstart": 30,
+    "Bend": 65,
+    "Cend": 50,
+    "elapsed": 55,
+    "sum": 95,
+    "overlap": 40,
+    "observedBStartMismatches": 0
+  }
+}
+
+OUTPUT CONTRACT:
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "groupId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "hold",
+        "mismatch"
+      ]
+    },
+    "derived": {
+      "type": "object",
+      "properties": {
+        "Aend": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "Bstart": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "Bend": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "Cend": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "elapsed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "sum": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "overlap": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "observedBStartMismatches": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "Aend",
+        "Bstart",
+        "Bend",
+        "Cend",
+        "elapsed",
+        "sum",
+        "overlap",
+        "observedBStartMismatches"
+      ],
+      "additionalProperties": false
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unclassified": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "logicalRequiredGroups": {
+      "const": 1
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "groupId",
+    "status",
+    "derived",
+    "reason",
+    "unclassified",
+    "logicalRequiredGroups",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

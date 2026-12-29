@@ -1,0 +1,265 @@
+[
+  {
+    "scenario": "Disallowed assignment",
+    "input_change": "claimedAssignment=[Y,X,Z] and position rows map A→Y B→X C→Z, eligible claim=false",
+    "expected": "mismatch; count2 and first X/Y/Z",
+    "model_executed": false,
+    "input_fixture": {
+      "scope": "B44-demo",
+      "version": "R2",
+      "unit": "match",
+      "groupId": "GROUP1",
+      "records": {
+        "requests": [
+          {
+            "id": "A",
+            "evidence": "RA",
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          },
+          {
+            "id": "B",
+            "evidence": "RB",
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          },
+          {
+            "id": "C",
+            "evidence": "RC",
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          }
+        ],
+        "stations": [
+          {
+            "id": "X",
+            "evidence": "SX",
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          },
+          {
+            "id": "Y",
+            "evidence": "SY",
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          },
+          {
+            "id": "Z",
+            "evidence": "SZ",
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          }
+        ],
+        "matrix": [
+          {
+            "id": "M1",
+            "evidence": "E1",
+            "request": "A",
+            "station": "X",
+            "flag": 1,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          },
+          {
+            "id": "M2",
+            "evidence": "E2",
+            "request": "A",
+            "station": "Y",
+            "flag": 1,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          },
+          {
+            "id": "M3",
+            "evidence": "E3",
+            "request": "A",
+            "station": "Z",
+            "flag": 0,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          },
+          {
+            "id": "M4",
+            "evidence": "E4",
+            "request": "B",
+            "station": "X",
+            "flag": 0,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          },
+          {
+            "id": "M5",
+            "evidence": "E5",
+            "request": "B",
+            "station": "Y",
+            "flag": 1,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          },
+          {
+            "id": "M6",
+            "evidence": "E6",
+            "request": "B",
+            "station": "Z",
+            "flag": 1,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          },
+          {
+            "id": "M7",
+            "evidence": "E7",
+            "request": "C",
+            "station": "X",
+            "flag": 1,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          },
+          {
+            "id": "M8",
+            "evidence": "E8",
+            "request": "C",
+            "station": "Y",
+            "flag": 0,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          },
+          {
+            "id": "M9",
+            "evidence": "E9",
+            "request": "C",
+            "station": "Z",
+            "flag": 1,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          }
+        ],
+        "claimedAssignment": [
+          "Y",
+          "X",
+          "Z"
+        ],
+        "assignmentPositions": [
+          {
+            "id": "CP1",
+            "evidence": "CE1",
+            "request": "A",
+            "station": "Y",
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          },
+          {
+            "id": "CP2",
+            "evidence": "CE2",
+            "request": "B",
+            "station": "X",
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          },
+          {
+            "id": "CP3",
+            "evidence": "CE3",
+            "request": "C",
+            "station": "Z",
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "match"
+          }
+        ]
+      },
+      "claims": {
+        "count": 2,
+        "firstA": "X",
+        "firstB": "Y",
+        "firstC": "Z",
+        "eligible": false
+      }
+    },
+    "expected_output_fixture": {
+      "scope": "B44-demo",
+      "groupId": "GROUP1",
+      "status": "mismatch",
+      "derived": {
+        "count": 2,
+        "firstA": "X",
+        "firstB": "Y",
+        "firstC": "Z",
+        "eligible": false
+      },
+      "reason": "Feasible permutations [X,Y,Z] and [Y,Z,X], count 2; claimed [Y,X,Z] mismatches B→X eligibility (flag 0).",
+      "unclassified": 0,
+      "logicalRequiredGroups": 1,
+      "external_action_taken": false
+    }
+  },
+  {
+    "scenario": "Duplicate assignment",
+    "input_change": "claimedAssignment=[X,X,Z] with matching position rows",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Malformed flag",
+    "input_change": "M1 flag=2",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing cell",
+    "input_change": "delete M9",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong count",
+    "input_change": "count claim=3",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra row with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear required evidence alias retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong identity",
+    "input_change": "Duplicate observation ID/evidence or change nested scope/version/unit",
+    "expected": "hold derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Claim position evidence duplicate",
+    "input_change": "Set CP2 evidence=CE1",
+    "expected": "hold null, independently evidenced claim positions required",
+    "model_executed": false
+  },
+  {
+    "scenario": "Claim normalization contradiction",
+    "input_change": "CP2 station differs from claimedAssignment[1]",
+    "expected": "hold null, literal request mapping and ordered array must agree",
+    "model_executed": false
+  }
+]

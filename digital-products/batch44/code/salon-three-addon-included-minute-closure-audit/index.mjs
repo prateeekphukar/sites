@@ -1,0 +1,7 @@
+import {hold,expectUnit,matchUnit,exactArray,receipt,distinctAlias,minutes,int,claimRecord} from '../common.mjs';
+export function run(x){return hold(x,()=>{
+ expectUnit(x,'minute');const B=minutes(x.B,'base'),ids=new Set,ev=new Set,input=exactArray(x.addons,3,'addons');distinctAlias(input,'addon');
+ const rows=input.map(r=>{receipt(r,x,ids,ev);matchUnit(r,x);const eligible=int(r.eligible,0,1,'eligibility'),included=int(r.included,0,1,'included'),qty=int(r.qty,0,1000,'quantity'),unit=minutes(r.minutes,'unit minutes');if(!eligible&&qty>0)throw Error('positive quantity is ineligible');const extra=included?0:qty*unit;return {addon:r.addon,eligible,included,qty,unit,extra}});
+ const extras=rows.map(r=>r.extra),added=extras.reduce((n,v)=>n+v,0),total=B+added,selected=rows.reduce((n,r)=>n+r.qty,0),included=rows.reduce((n,r)=>n+(r.included?r.qty:0),0),actual={extras,added,total,selected,included},c=claimRecord(x.claims,x,ids,ev),claims={extras:exactArray(c.extras,3,'claimed extras').map(v=>int(v,0,100000000,'claimed extra')),added:int(c.added,0,300000000,'claimed added'),total:int(c.total,0,300100000,'claimed total'),selected:int(c.selected,0,3000,'claimed selected'),included:int(c.included,0,3000,'claimed included')},mismatches=Object.keys(actual).filter(k=>JSON.stringify(actual[k])!==JSON.stringify(claims[k]));
+ return {status:mismatches.length?'held':'complete',rows,actual,claims,mismatches}
+})}

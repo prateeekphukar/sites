@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "minute"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "minute"
+    },
+    "observed_unit": {
+      "const": "minute"
+    },
+    "default_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "default_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider_override_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider_override_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "appointment_override_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "appointment_override_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "historical_snapshot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "historical_snapshot_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "default_minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "provider_present": {
+      "type": "boolean"
+    },
+    "provider_minutes": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        {
+          "const": "NONE"
+        }
+      ]
+    },
+    "appointment_present": {
+      "type": "boolean"
+    },
+    "appointment_minutes": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        {
+          "const": "NONE"
+        }
+      ]
+    },
+    "historical_minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "historical_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "selected": {
+          "type": "integer"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "history": {
+          "type": "integer"
+        },
+        "delta": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "selected",
+        "source",
+        "history",
+        "delta"
+      ],
+      "additionalProperties": false
+    },
+    "historical_version_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "historical_version_evidence": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "default_id",
+    "default_evidence",
+    "provider_override_id",
+    "provider_override_evidence",
+    "appointment_override_id",
+    "appointment_override_evidence",
+    "historical_snapshot_id",
+    "historical_snapshot_evidence",
+    "default_minutes",
+    "provider_present",
+    "provider_minutes",
+    "appointment_present",
+    "appointment_minutes",
+    "historical_minutes",
+    "historical_revision",
+    "current_revision",
+    "claims",
+    "historical_version_id",
+    "historical_version_evidence"
+  ],
+  "additionalProperties": false
+}

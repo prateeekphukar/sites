@@ -1,0 +1,119 @@
+{
+  "id": "ROOT",
+  "scope": "PRACTICE",
+  "version": "V1",
+  "evidence": "GENERAL",
+  "completeInventory": true,
+  "unit": "record",
+  "stations": [
+    {
+      "station": "X",
+      "id": "R1",
+      "scope": "PRACTICE",
+      "version": "V1",
+      "unit": "record",
+      "evidence": "EV1"
+    },
+    {
+      "station": "Y",
+      "id": "R2",
+      "scope": "PRACTICE",
+      "version": "V1",
+      "unit": "record",
+      "evidence": "EV2"
+    },
+    {
+      "station": "Z",
+      "id": "R3",
+      "scope": "PRACTICE",
+      "version": "V1",
+      "unit": "record",
+      "evidence": "EV3"
+    }
+  ],
+  "requests": [
+    {
+      "request": "A",
+      "allowed": [
+        true,
+        true,
+        false
+      ],
+      "id": "R4",
+      "scope": "PRACTICE",
+      "version": "V1",
+      "unit": "record",
+      "evidence": "EV4"
+    },
+    {
+      "request": "B",
+      "allowed": [
+        false,
+        true,
+        true
+      ],
+      "id": "R5",
+      "scope": "PRACTICE",
+      "version": "V1",
+      "unit": "record",
+      "evidence": "EV5"
+    },
+    {
+      "request": "C",
+      "allowed": [
+        true,
+        false,
+        true
+      ],
+      "id": "R6",
+      "scope": "PRACTICE",
+      "version": "V1",
+      "unit": "record",
+      "evidence": "EV6"
+    }
+  ],
+  "claim": {
+    "assignment": [
+      "Y",
+      "X",
+      "Z"
+    ],
+    "id": "R7",
+    "scope": "PRACTICE",
+    "version": "V1",
+    "unit": "record",
+    "evidence": "EV7",
+    "positions": [
+      {
+        "id": "POS1",
+        "evidence": "POS-EV1",
+        "scope": "PRACTICE",
+        "version": "V1",
+        "unit": "record",
+        "position": 1,
+        "request": "A",
+        "station": "Y"
+      },
+      {
+        "id": "POS2",
+        "evidence": "POS-EV2",
+        "scope": "PRACTICE",
+        "version": "V1",
+        "unit": "record",
+        "position": 2,
+        "request": "B",
+        "station": "X"
+      },
+      {
+        "id": "POS3",
+        "evidence": "POS-EV3",
+        "scope": "PRACTICE",
+        "version": "V1",
+        "unit": "record",
+        "position": 3,
+        "request": "C",
+        "station": "Z"
+      }
+    ]
+  }
+}

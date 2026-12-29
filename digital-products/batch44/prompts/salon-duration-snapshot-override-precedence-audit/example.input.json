@@ -1,0 +1,56 @@
+{
+  "scope": "B44-demo",
+  "version": "R2",
+  "unit": "minute",
+  "groupId": "GROUP1",
+  "records": {
+    "currentVersion": "R2",
+    "historical": {
+      "id": "H",
+      "evidence": "EH",
+      "revision": "R1",
+      "duration": 45,
+      "scope": "B44-demo",
+      "version": "R1",
+      "unit": "minute"
+    },
+    "records": [
+      {
+        "id": "D",
+        "evidence": "ED",
+        "kind": "default",
+        "present": true,
+        "value": 45,
+        "scope": "B44-demo",
+        "version": "R2",
+        "unit": "minute"
+      },
+      {
+        "id": "P",
+        "evidence": "EP",
+        "kind": "provider",
+        "present": true,
+        "value": 60,
+        "scope": "B44-demo",
+        "version": "R2",
+        "unit": "minute"
+      },
+      {
+        "id": "A",
+        "evidence": "EA",
+        "kind": "appointment",
+        "present": false,
+        "value": "NONE",
+        "scope": "B44-demo",
+        "version": "R2",
+        "unit": "minute"
+      }
+    ]
+  },
+  "claims": {
+    "effective": 60,
+    "basis": "provider",
+    "historical": 45,
+    "delta": 15
+  }
+}

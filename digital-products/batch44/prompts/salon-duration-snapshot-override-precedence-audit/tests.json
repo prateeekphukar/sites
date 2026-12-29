@@ -1,0 +1,192 @@
+[
+  {
+    "scenario": "Appointment present",
+    "input_change": "A present=true value50 claims50,appointment,45,5",
+    "expected": "verified",
+    "model_executed": false,
+    "input_fixture": {
+      "scope": "B44-demo",
+      "version": "R2",
+      "unit": "minute",
+      "groupId": "GROUP1",
+      "records": {
+        "currentVersion": "R2",
+        "historical": {
+          "id": "H",
+          "evidence": "EH",
+          "revision": "R1",
+          "duration": 45,
+          "scope": "B44-demo",
+          "version": "R1",
+          "unit": "minute"
+        },
+        "records": [
+          {
+            "id": "D",
+            "evidence": "ED",
+            "kind": "default",
+            "present": true,
+            "value": 45,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "minute"
+          },
+          {
+            "id": "P",
+            "evidence": "EP",
+            "kind": "provider",
+            "present": true,
+            "value": 60,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "minute"
+          },
+          {
+            "id": "A",
+            "evidence": "EA",
+            "kind": "appointment",
+            "present": true,
+            "value": 50,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "minute"
+          }
+        ]
+      },
+      "claims": {
+        "effective": 50,
+        "basis": "appointment",
+        "historical": 45,
+        "delta": 5
+      }
+    },
+    "expected_output_fixture": {
+      "scope": "B44-demo",
+      "groupId": "GROUP1",
+      "status": "verified",
+      "derived": {
+        "effective": 50,
+        "basis": "appointment",
+        "historical": 45,
+        "delta": 5
+      },
+      "reason": "Valid explicit alternative outcome.",
+      "unclassified": 0,
+      "logicalRequiredGroups": 1,
+      "external_action_taken": false
+    }
+  },
+  {
+    "scenario": "Contradictory absence",
+    "input_change": "A present=false value50",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Historical rewritten",
+    "input_change": "historical claim60",
+    "expected": "mismatch",
+    "model_executed": false,
+    "input_fixture": {
+      "scope": "B44-demo",
+      "version": "R2",
+      "unit": "minute",
+      "groupId": "GROUP1",
+      "records": {
+        "currentVersion": "R2",
+        "historical": {
+          "id": "H",
+          "evidence": "EH",
+          "revision": "R1",
+          "duration": 45,
+          "scope": "B44-demo",
+          "version": "R1",
+          "unit": "minute"
+        },
+        "records": [
+          {
+            "id": "D",
+            "evidence": "ED",
+            "kind": "default",
+            "present": true,
+            "value": 45,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "minute"
+          },
+          {
+            "id": "P",
+            "evidence": "EP",
+            "kind": "provider",
+            "present": true,
+            "value": 60,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "minute"
+          },
+          {
+            "id": "A",
+            "evidence": "EA",
+            "kind": "appointment",
+            "present": false,
+            "value": "NONE",
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "minute"
+          }
+        ]
+      },
+      "claims": {
+        "effective": 60,
+        "basis": "provider",
+        "historical": 60,
+        "delta": 15
+      }
+    },
+    "expected_output_fixture": {
+      "scope": "B44-demo",
+      "groupId": "GROUP1",
+      "status": "mismatch",
+      "derived": {
+        "effective": 60,
+        "basis": "provider",
+        "historical": 45,
+        "delta": 15
+      },
+      "reason": "Historical claim60 contradicts independent historical snapshot45; current effective60/provider remains, delta15.",
+      "unclassified": 0,
+      "logicalRequiredGroups": 1,
+      "external_action_taken": false
+    }
+  },
+  {
+    "scenario": "Provider absent",
+    "input_change": "P present=false valueNONE claims45,default,45,0",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Same revision",
+    "input_change": "historical revision R2",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra row with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear required evidence alias retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong identity",
+    "input_change": "Duplicate observation ID/evidence or change nested scope/version/unit",
+    "expected": "hold derived null",
+    "model_executed": false
+  }
+]

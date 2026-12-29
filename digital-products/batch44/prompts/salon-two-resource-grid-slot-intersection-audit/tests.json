@@ -1,0 +1,115 @@
+[
+  {
+    "scenario": "Zero slots",
+    "input_change": "duration=70, claims25,90,0,null,null",
+    "expected": "verified no-slot",
+    "model_executed": false,
+    "input_fixture": {
+      "scope": "B44-demo",
+      "version": "R2",
+      "unit": "minute",
+      "groupId": "GROUP1",
+      "records": {
+        "resources": [
+          {
+            "id": "STAFF",
+            "evidence": "E1",
+            "kind": "staff",
+            "start": 10,
+            "end": 90,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "minute"
+          },
+          {
+            "id": "STATION",
+            "evidence": "E2",
+            "kind": "station",
+            "start": 25,
+            "end": 100,
+            "scope": "B44-demo",
+            "version": "R2",
+            "unit": "minute"
+          }
+        ],
+        "duration": 70,
+        "grid": 15,
+        "origin": 0,
+        "durationEvidence": "E4",
+        "originEvidence": "EO",
+        "stepEvidence": "EG"
+      },
+      "claims": {
+        "lo": 25,
+        "hi": 90,
+        "count": 0,
+        "earliest": null,
+        "latest": null
+      }
+    },
+    "expected_output_fixture": {
+      "scope": "B44-demo",
+      "groupId": "GROUP1",
+      "status": "verified",
+      "derived": {
+        "lo": 25,
+        "hi": 90,
+        "count": 0,
+        "earliest": null,
+        "latest": null
+      },
+      "reason": "Valid explicit alternative outcome.",
+      "unclassified": 0,
+      "logicalRequiredGroups": 1,
+      "external_action_taken": false
+    }
+  },
+  {
+    "scenario": "Invalid grid",
+    "input_change": "grid=0",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Boundary fit",
+    "input_change": "duration=60, claims25,90,1,30,30",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Mistaken end",
+    "input_change": "latest claim75",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "No evidence",
+    "input_change": "originEvidence blank",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra row with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear required evidence alias retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong identity",
+    "input_change": "Duplicate observation ID/evidence or change nested scope/version/unit",
+    "expected": "hold derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Grid evidence duplication",
+    "input_change": "stepEvidence=originEvidence",
+    "expected": "hold null: origin/step/duration evidence independent",
+    "model_executed": false
+  }
+]

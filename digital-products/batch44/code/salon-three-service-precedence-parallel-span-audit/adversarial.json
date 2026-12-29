@@ -1,0 +1,56 @@
+{
+  "id": "ROOT",
+  "scope": "PRACTICE",
+  "version": "V1",
+  "evidence": "GENERAL",
+  "completeInventory": true,
+  "unit": "minute",
+  "s": 10,
+  "precedence": "A_BEFORE_B_C_INDEPENDENT",
+  "services": [
+    {
+      "service": "A",
+      "duration": 20,
+      "resource": "R1",
+      "id": "R1",
+      "scope": "PRACTICE",
+      "version": "V1",
+      "unit": "minute",
+      "evidence": "EV1"
+    },
+    {
+      "service": "B",
+      "duration": 35,
+      "resource": "R1",
+      "id": "R2",
+      "scope": "PRACTICE",
+      "version": "V1",
+      "unit": "minute",
+      "evidence": "EV2"
+    },
+    {
+      "service": "C",
+      "duration": 40,
+      "resource": "R2",
+      "id": "R3",
+      "scope": "PRACTICE",
+      "version": "V1",
+      "unit": "minute",
+      "evidence": "EV3"
+    }
+  ],
+  "claims": {
+    "Aend": 30,
+    "Bstart": 29,
+    "Bend": 65,
+    "Cend": 50,
+    "elapsed": 55,
+    "sum": 95,
+    "overlap": 40,
+    "id": "R4",
+    "scope": "PRACTICE",
+    "version": "V1",
+    "unit": "minute",
+    "evidence": "EV4"
+  }
+}

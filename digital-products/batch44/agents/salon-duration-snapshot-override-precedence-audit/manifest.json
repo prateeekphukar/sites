@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "salon-duration-snapshot-override-precedence-audit",
+  "category": "synthetic_salon_record",
+  "title": "Duration snapshot override precedence",
+  "description": "Require prior historical revision distinct from current declared revision; snapshot evidence separate and immutable. Explicit presence flag: true requires positive minutes, false literal NONE; contradictory absent value blocked. Select appointment if present, else provider if present, else default. history=recorded historical snapshot, delta=selected−history; compare all claims; no actual duration recommendation or editing.",
+  "version": "0.1.0",
+  "runtime_status": "portable_specification_only",
+  "system_prompt_file": "SYSTEM.md",
+  "input_schema": "input.schema.json",
+  "output_schema": "output.schema.json",
+  "fixtures": "fixtures.json",
+  "evaluation": "EVALUATION.md",
+  "workflow_graphic": "workflow.svg",
+  "default_tool_mode": "read_only",
+  "approval_required_for": [
+    "writes",
+    "external_communication",
+    "publication",
+    "spending",
+    "sharing_private_data"
+  ],
+  "side_effects": "none_by_default"
+}

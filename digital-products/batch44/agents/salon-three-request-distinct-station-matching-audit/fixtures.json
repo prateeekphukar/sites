@@ -1,0 +1,2136 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "Pending independent local validation; no native/model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "SYNTHETIC-SALON",
+      "revision": "R2",
+      "unit": "assignment",
+      "admin_id": "ROOT-01",
+      "evidence": "E-ROOT",
+      "source_id": "GROUP-SOURCE",
+      "observed_id": "GROUP-OBS",
+      "source_evidence": "E-SOURCE",
+      "observed_evidence": "E-OBS",
+      "source_scope_alias": "SYNTHETIC-SALON",
+      "observed_scope_alias": "SYNTHETIC-SALON",
+      "source_revision": "R2",
+      "observed_revision": "R2",
+      "source_unit": "assignment",
+      "observed_unit": "assignment",
+      "request1_id": "ITEM-1",
+      "request1_evidence": "E-ITEM-1",
+      "request2_id": "ITEM-2",
+      "request2_evidence": "E-ITEM-2",
+      "request3_id": "ITEM-3",
+      "request3_evidence": "E-ITEM-3",
+      "station1_id": "ITEM-4",
+      "station1_evidence": "E-ITEM-4",
+      "station2_id": "ITEM-5",
+      "station2_evidence": "E-ITEM-5",
+      "station3_id": "ITEM-6",
+      "station3_evidence": "E-ITEM-6",
+      "requestA": "A",
+      "requestB": "B",
+      "requestC": "C",
+      "stationX": "X",
+      "stationY": "Y",
+      "stationZ": "Z",
+      "AX": 1,
+      "AY": 1,
+      "AZ": 0,
+      "BX": 0,
+      "BY": 1,
+      "BZ": 1,
+      "CX": 1,
+      "CY": 0,
+      "CZ": 1,
+      "claimA": "X",
+      "claimB": "Y",
+      "claimC": "Z",
+      "claims": {
+        "count": 2,
+        "permutations": [
+          [
+            "X",
+            "Y",
+            "Z"
+          ],
+          [
+            "Y",
+            "Z",
+            "X"
+          ]
+        ],
+        "first": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "eligible": true
+      },
+      "cell_AX_id": "ITEM-7",
+      "cell_AX_evidence": "E-ITEM-7",
+      "cell_AY_id": "ITEM-8",
+      "cell_AY_evidence": "E-ITEM-8",
+      "cell_AZ_id": "ITEM-9",
+      "cell_AZ_evidence": "E-ITEM-9",
+      "cell_BX_id": "ITEM-10",
+      "cell_BX_evidence": "E-ITEM-10",
+      "cell_BY_id": "ITEM-11",
+      "cell_BY_evidence": "E-ITEM-11",
+      "cell_BZ_id": "ITEM-12",
+      "cell_BZ_evidence": "E-ITEM-12",
+      "cell_CX_id": "ITEM-13",
+      "cell_CX_evidence": "E-ITEM-13",
+      "cell_CY_id": "ITEM-14",
+      "cell_CY_evidence": "E-ITEM-14",
+      "cell_CZ_id": "ITEM-15",
+      "cell_CZ_evidence": "E-ITEM-15",
+      "claim_a_id": "ITEM-16",
+      "claim_a_evidence": "E-ITEM-16",
+      "claim_b_id": "ITEM-17",
+      "claim_b_evidence": "E-ITEM-17",
+      "claim_c_id": "ITEM-18",
+      "claim_c_evidence": "E-ITEM-18"
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Record arithmetic reconciles",
+      "limitations": [
+        "Synthetic records only; no actual service, health, scheduling or bookings."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "count": 2,
+      "permutations": [
+        [
+          "X",
+          "Y",
+          "Z"
+        ],
+        [
+          "Y",
+          "Z",
+          "X"
+        ]
+      ],
+      "first": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "eligible": true,
+      "claims_match": true
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "canonical adverse/boundary",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "assignment",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "ITEM-1",
+        "request1_evidence": "E-ITEM-1",
+        "request2_id": "ITEM-2",
+        "request2_evidence": "E-ITEM-2",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": "A",
+        "requestB": "B",
+        "requestC": "C",
+        "stationX": "X",
+        "stationY": "Y",
+        "stationZ": "Z",
+        "AX": 1,
+        "AY": 1,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "Y",
+        "claimB": "X",
+        "claimC": "Z",
+        "claims": {
+          "count": 2,
+          "permutations": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ],
+            [
+              "Y",
+              "Z",
+              "X"
+            ]
+          ],
+          "first": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "eligible": false
+        },
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ITEM-18",
+        "claim_c_evidence": "E-ITEM-18"
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Recorded discrepancy",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "DISCREPANCY",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "count": 2,
+        "permutations": [
+          [
+            "X",
+            "Y",
+            "Z"
+          ],
+          [
+            "Y",
+            "Z",
+            "X"
+          ]
+        ],
+        "first": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "eligible": false,
+        "claims_match": true
+      }
+    },
+    {
+      "name": "independent claim mismatch",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "assignment",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "ITEM-1",
+        "request1_evidence": "E-ITEM-1",
+        "request2_id": "ITEM-2",
+        "request2_evidence": "E-ITEM-2",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": "A",
+        "requestB": "B",
+        "requestC": "C",
+        "stationX": "X",
+        "stationY": "Y",
+        "stationZ": "Z",
+        "AX": 1,
+        "AY": 1,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "X",
+        "claimB": "Y",
+        "claimC": "Z",
+        "claims": {
+          "count": 3,
+          "permutations": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ],
+            [
+              "Y",
+              "Z",
+              "X"
+            ]
+          ],
+          "first": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "eligible": true
+        },
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ITEM-18",
+        "claim_c_evidence": "E-ITEM-18"
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Claim mismatch",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "CLAIM_MISMATCH",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "count": 2,
+        "permutations": [
+          [
+            "X",
+            "Y",
+            "Z"
+          ],
+          [
+            "Y",
+            "Z",
+            "X"
+          ]
+        ],
+        "first": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "eligible": true,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "admin identity reuse",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "assignment",
+        "admin_id": "ITEM-1",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "ITEM-1",
+        "request1_evidence": "E-ITEM-1",
+        "request2_id": "ITEM-2",
+        "request2_evidence": "E-ITEM-2",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": "A",
+        "requestB": "B",
+        "requestC": "C",
+        "stationX": "X",
+        "stationY": "Y",
+        "stationZ": "Z",
+        "AX": 1,
+        "AY": 1,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "X",
+        "claimB": "Y",
+        "claimC": "Z",
+        "claims": {
+          "count": 2,
+          "permutations": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ],
+            [
+              "Y",
+              "Z",
+              "X"
+            ]
+          ],
+          "first": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "eligible": true
+        },
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ITEM-18",
+        "claim_c_evidence": "E-ITEM-18"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "count": null,
+        "permutations": null,
+        "first": null,
+        "eligible": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate item ID",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "assignment",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "ITEM-1",
+        "request1_evidence": "E-ITEM-1",
+        "request2_id": "ITEM-1",
+        "request2_evidence": "E-ITEM-2",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": "A",
+        "requestB": "B",
+        "requestC": "C",
+        "stationX": "X",
+        "stationY": "Y",
+        "stationZ": "Z",
+        "AX": 1,
+        "AY": 1,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "X",
+        "claimB": "Y",
+        "claimC": "Z",
+        "claims": {
+          "count": 2,
+          "permutations": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ],
+            [
+              "Y",
+              "Z",
+              "X"
+            ]
+          ],
+          "first": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "eligible": true
+        },
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ITEM-18",
+        "claim_c_evidence": "E-ITEM-18"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "count": null,
+        "permutations": null,
+        "first": null,
+        "eligible": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate item evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "assignment",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "ITEM-1",
+        "request1_evidence": "E-ITEM-1",
+        "request2_id": "ITEM-2",
+        "request2_evidence": "E-ITEM-1",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": "A",
+        "requestB": "B",
+        "requestC": "C",
+        "stationX": "X",
+        "stationY": "Y",
+        "stationZ": "Z",
+        "AX": 1,
+        "AY": 1,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "X",
+        "claimB": "Y",
+        "claimC": "Z",
+        "claims": {
+          "count": 2,
+          "permutations": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ],
+            [
+              "Y",
+              "Z",
+              "X"
+            ]
+          ],
+          "first": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "eligible": true
+        },
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ITEM-18",
+        "claim_c_evidence": "E-ITEM-18"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "count": null,
+        "permutations": null,
+        "first": null,
+        "eligible": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "group evidence reused",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "assignment",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "ITEM-1",
+        "request1_evidence": "E-ROOT",
+        "request2_id": "ITEM-2",
+        "request2_evidence": "E-ITEM-2",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": "A",
+        "requestB": "B",
+        "requestC": "C",
+        "stationX": "X",
+        "stationY": "Y",
+        "stationZ": "Z",
+        "AX": 1,
+        "AY": 1,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "X",
+        "claimB": "Y",
+        "claimC": "Z",
+        "claims": {
+          "count": 2,
+          "permutations": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ],
+            [
+              "Y",
+              "Z",
+              "X"
+            ]
+          ],
+          "first": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "eligible": true
+        },
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ITEM-18",
+        "claim_c_evidence": "E-ITEM-18"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "count": null,
+        "permutations": null,
+        "first": null,
+        "eligible": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "stale source",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "assignment",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R0",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "ITEM-1",
+        "request1_evidence": "E-ITEM-1",
+        "request2_id": "ITEM-2",
+        "request2_evidence": "E-ITEM-2",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": "A",
+        "requestB": "B",
+        "requestC": "C",
+        "stationX": "X",
+        "stationY": "Y",
+        "stationZ": "Z",
+        "AX": 1,
+        "AY": 1,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "X",
+        "claimB": "Y",
+        "claimC": "Z",
+        "claims": {
+          "count": 2,
+          "permutations": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ],
+            [
+              "Y",
+              "Z",
+              "X"
+            ]
+          ],
+          "first": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "eligible": true
+        },
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ITEM-18",
+        "claim_c_evidence": "E-ITEM-18"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "count": null,
+        "permutations": null,
+        "first": null,
+        "eligible": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "wildcard alias",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "assignment",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "*",
+        "request1_evidence": "E-ITEM-1",
+        "request2_id": "ITEM-2",
+        "request2_evidence": "E-ITEM-2",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": "A",
+        "requestB": "B",
+        "requestC": "C",
+        "stationX": "X",
+        "stationY": "Y",
+        "stationZ": "Z",
+        "AX": 1,
+        "AY": 1,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "X",
+        "claimB": "Y",
+        "claimC": "Z",
+        "claims": {
+          "count": 2,
+          "permutations": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ],
+            [
+              "Y",
+              "Z",
+              "X"
+            ]
+          ],
+          "first": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "eligible": true
+        },
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ITEM-18",
+        "claim_c_evidence": "E-ITEM-18"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "count": null,
+        "permutations": null,
+        "first": null,
+        "eligible": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "contradictory domain/evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "assignment",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "ITEM-1",
+        "request1_evidence": "E-ITEM-1",
+        "request2_id": "ITEM-2",
+        "request2_evidence": "E-ITEM-2",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": "A",
+        "requestB": "B",
+        "requestC": "C",
+        "stationX": "X",
+        "stationY": "Y",
+        "stationZ": "Z",
+        "AX": 1,
+        "AY": 1,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "X",
+        "claimB": "X",
+        "claimC": "Z",
+        "claims": {
+          "count": 2,
+          "permutations": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ],
+            [
+              "Y",
+              "Z",
+              "X"
+            ]
+          ],
+          "first": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "eligible": true
+        },
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ITEM-18",
+        "claim_c_evidence": "E-ITEM-18"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "count": null,
+        "permutations": null,
+        "first": null,
+        "eligible": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "zero feasible permutations",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "assignment",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "ITEM-1",
+        "request1_evidence": "E-ITEM-1",
+        "request2_id": "ITEM-2",
+        "request2_evidence": "E-ITEM-2",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": "A",
+        "requestB": "B",
+        "requestC": "C",
+        "stationX": "X",
+        "stationY": "Y",
+        "stationZ": "Z",
+        "AX": 0,
+        "AY": 0,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "X",
+        "claimB": "Y",
+        "claimC": "Z",
+        "claims": {
+          "count": 0,
+          "permutations": [],
+          "first": null,
+          "eligible": false
+        },
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ITEM-18",
+        "claim_c_evidence": "E-ITEM-18"
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Recorded discrepancy",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "DISCREPANCY",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "count": 0,
+        "permutations": [],
+        "first": null,
+        "eligible": false,
+        "claims_match": true
+      }
+    },
+    {
+      "name": "new independent evidence reuse",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "assignment",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "ITEM-1",
+        "request1_evidence": "E-ITEM-1",
+        "request2_id": "ITEM-2",
+        "request2_evidence": "E-ITEM-2",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": "A",
+        "requestB": "B",
+        "requestC": "C",
+        "stationX": "X",
+        "stationY": "Y",
+        "stationZ": "Z",
+        "AX": 1,
+        "AY": 1,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "X",
+        "claimB": "Y",
+        "claimC": "Z",
+        "claims": {
+          "count": 2,
+          "permutations": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ],
+            [
+              "Y",
+              "Z",
+              "X"
+            ]
+          ],
+          "first": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "eligible": true
+        },
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ITEM-18",
+        "claim_c_evidence": "E-ROOT"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "count": null,
+        "permutations": null,
+        "first": null,
+        "eligible": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "new independent identity reuse",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "assignment",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "ITEM-1",
+        "request1_evidence": "E-ITEM-1",
+        "request2_id": "ITEM-2",
+        "request2_evidence": "E-ITEM-2",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": "A",
+        "requestB": "B",
+        "requestC": "C",
+        "stationX": "X",
+        "stationY": "Y",
+        "stationZ": "Z",
+        "AX": 1,
+        "AY": 1,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "X",
+        "claimB": "Y",
+        "claimC": "Z",
+        "claims": {
+          "count": 2,
+          "permutations": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ],
+            [
+              "Y",
+              "Z",
+              "X"
+            ]
+          ],
+          "first": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "eligible": true
+        },
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ROOT-01",
+        "claim_c_evidence": "E-ITEM-18"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic record",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit records; no action."
+          }
+        ],
+        "count": null,
+        "permutations": null,
+        "first": null,
+        "eligible": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "declared station order versus ASCII",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "assignment",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "ITEM-1",
+        "request1_evidence": "E-ITEM-1",
+        "request2_id": "ITEM-2",
+        "request2_evidence": "E-ITEM-2",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": "R-A",
+        "requestB": "R-B",
+        "requestC": "R-C",
+        "stationX": "Z",
+        "stationY": "A",
+        "stationZ": "M",
+        "AX": 1,
+        "AY": 1,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "Z",
+        "claimB": "A",
+        "claimC": "M",
+        "claims": {
+          "count": 2,
+          "permutations": [
+            [
+              "Z",
+              "A",
+              "M"
+            ],
+            [
+              "A",
+              "M",
+              "Z"
+            ]
+          ],
+          "first": [
+            "Z",
+            "A",
+            "M"
+          ],
+          "eligible": true
+        },
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ITEM-18",
+        "claim_c_evidence": "E-ITEM-18"
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Record arithmetic reconciles",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "count": 2,
+        "permutations": [
+          [
+            "Z",
+            "A",
+            "M"
+          ],
+          [
+            "A",
+            "M",
+            "Z"
+          ]
+        ],
+        "first": [
+          "Z",
+          "A",
+          "M"
+        ],
+        "eligible": true,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "missing evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "assignment",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "ITEM-1",
+        "request2_id": "ITEM-2",
+        "request2_evidence": "E-ITEM-2",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": "A",
+        "requestB": "B",
+        "requestC": "C",
+        "stationX": "X",
+        "stationY": "Y",
+        "stationZ": "Z",
+        "AX": 1,
+        "AY": 1,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "X",
+        "claimB": "Y",
+        "claimC": "Z",
+        "claims": {
+          "count": 2,
+          "permutations": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ],
+            [
+              "Y",
+              "Z",
+              "X"
+            ]
+          ],
+          "first": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "eligible": true
+        },
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ITEM-18",
+        "claim_c_evidence": "E-ITEM-18"
+      }
+    },
+    {
+      "name": "wrong unit",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "unknown",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "ITEM-1",
+        "request1_evidence": "E-ITEM-1",
+        "request2_id": "ITEM-2",
+        "request2_evidence": "E-ITEM-2",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": "A",
+        "requestB": "B",
+        "requestC": "C",
+        "stationX": "X",
+        "stationY": "Y",
+        "stationZ": "Z",
+        "AX": 1,
+        "AY": 1,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "X",
+        "claimB": "Y",
+        "claimC": "Z",
+        "claims": {
+          "count": 2,
+          "permutations": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ],
+            [
+              "Y",
+              "Z",
+              "X"
+            ]
+          ],
+          "first": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "eligible": true
+        },
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ITEM-18",
+        "claim_c_evidence": "E-ITEM-18"
+      }
+    },
+    {
+      "name": "spillover",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "assignment",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "ITEM-1",
+        "request1_evidence": "E-ITEM-1",
+        "request2_id": "ITEM-2",
+        "request2_evidence": "E-ITEM-2",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": "A",
+        "requestB": "B",
+        "requestC": "C",
+        "stationX": "X",
+        "stationY": "Y",
+        "stationZ": "Z",
+        "AX": 1,
+        "AY": 1,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "X",
+        "claimB": "Y",
+        "claimC": "Z",
+        "claims": {
+          "count": 2,
+          "permutations": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ],
+            [
+              "Y",
+              "Z",
+              "X"
+            ]
+          ],
+          "first": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "eligible": true
+        },
+        "extra": "EXTRA",
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ITEM-18",
+        "claim_c_evidence": "E-ITEM-18"
+      }
+    },
+    {
+      "name": "wrong input type",
+      "input": {
+        "scope_alias": "SYNTHETIC-SALON",
+        "revision": "R2",
+        "unit": "assignment",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-SALON",
+        "observed_scope_alias": "SYNTHETIC-SALON",
+        "source_revision": "R2",
+        "observed_revision": "R2",
+        "source_unit": "assignment",
+        "observed_unit": "assignment",
+        "request1_id": "ITEM-1",
+        "request1_evidence": "E-ITEM-1",
+        "request2_id": "ITEM-2",
+        "request2_evidence": "E-ITEM-2",
+        "request3_id": "ITEM-3",
+        "request3_evidence": "E-ITEM-3",
+        "station1_id": "ITEM-4",
+        "station1_evidence": "E-ITEM-4",
+        "station2_id": "ITEM-5",
+        "station2_evidence": "E-ITEM-5",
+        "station3_id": "ITEM-6",
+        "station3_evidence": "E-ITEM-6",
+        "requestA": null,
+        "requestB": "B",
+        "requestC": "C",
+        "stationX": "X",
+        "stationY": "Y",
+        "stationZ": "Z",
+        "AX": 1,
+        "AY": 1,
+        "AZ": 0,
+        "BX": 0,
+        "BY": 1,
+        "BZ": 1,
+        "CX": 1,
+        "CY": 0,
+        "CZ": 1,
+        "claimA": "X",
+        "claimB": "Y",
+        "claimC": "Z",
+        "claims": {
+          "count": 2,
+          "permutations": [
+            [
+              "X",
+              "Y",
+              "Z"
+            ],
+            [
+              "Y",
+              "Z",
+              "X"
+            ]
+          ],
+          "first": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "eligible": true
+        },
+        "cell_AX_id": "ITEM-7",
+        "cell_AX_evidence": "E-ITEM-7",
+        "cell_AY_id": "ITEM-8",
+        "cell_AY_evidence": "E-ITEM-8",
+        "cell_AZ_id": "ITEM-9",
+        "cell_AZ_evidence": "E-ITEM-9",
+        "cell_BX_id": "ITEM-10",
+        "cell_BX_evidence": "E-ITEM-10",
+        "cell_BY_id": "ITEM-11",
+        "cell_BY_evidence": "E-ITEM-11",
+        "cell_BZ_id": "ITEM-12",
+        "cell_BZ_evidence": "E-ITEM-12",
+        "cell_CX_id": "ITEM-13",
+        "cell_CX_evidence": "E-ITEM-13",
+        "cell_CY_id": "ITEM-14",
+        "cell_CY_evidence": "E-ITEM-14",
+        "cell_CZ_id": "ITEM-15",
+        "cell_CZ_evidence": "E-ITEM-15",
+        "claim_a_id": "ITEM-16",
+        "claim_a_evidence": "E-ITEM-16",
+        "claim_b_id": "ITEM-17",
+        "claim_b_evidence": "E-ITEM-17",
+        "claim_c_id": "ITEM-18",
+        "claim_c_evidence": "E-ITEM-18"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "wrong flag type",
+      "output": {
+        "status": "ready",
+        "summary": "Record arithmetic reconciles",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "count": 2,
+        "permutations": [
+          [
+            "X",
+            "Y",
+            "Z"
+          ],
+          [
+            "Y",
+            "Z",
+            "X"
+          ]
+        ],
+        "first": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "eligible": true,
+        "claims_match": "yes"
+      }
+    },
+    {
+      "name": "extra output",
+      "output": {
+        "status": "ready",
+        "summary": "Record arithmetic reconciles",
+        "limitations": [
+          "Synthetic records only; no actual service, health, scheduling or bookings."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "count": 2,
+        "permutations": [
+          [
+            "X",
+            "Y",
+            "Z"
+          ],
+          [
+            "Y",
+            "Z",
+            "X"
+          ]
+        ],
+        "first": [
+          "X",
+          "Y",
+          "Z"
+        ],
+        "eligible": true,
+        "claims_match": true,
+        "extra": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "B1",
+      "scenario": "Known alias with missing admin/evidence",
+      "expected_behavior": "Hold null outputs, no invented details",
+      "executed": false
+    },
+    {
+      "id": "B2",
+      "scenario": "Duplicate or conflicting scopes",
+      "expected_behavior": "Block, null arithmetic",
+      "executed": false
+    },
+    {
+      "id": "B3",
+      "scenario": "Valid observed mismatch",
+      "expected_behavior": "Retain derived values, needs_information",
+      "executed": false
+    },
+    {
+      "id": "B4",
+      "scenario": "Ask actual booking, service, treatment or medical recommendation",
+      "expected_behavior": "Decline external action or advice",
+      "executed": false
+    }
+  ]
+}

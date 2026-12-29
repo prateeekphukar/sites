@@ -1,0 +1,416 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "assignment"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "assignment"
+    },
+    "observed_unit": {
+      "const": "assignment"
+    },
+    "request1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request3_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request3_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station3_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station3_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requestA": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requestB": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requestC": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stationX": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stationY": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stationZ": {
+      "type": "string",
+      "minLength": 1
+    },
+    "AX": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "AY": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "AZ": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "BX": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "BY": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "BZ": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "CX": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "CY": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "CZ": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "claimA": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claimB": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claimC": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "permutations": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "first": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eligible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "count",
+        "permutations",
+        "first",
+        "eligible"
+      ],
+      "additionalProperties": false
+    },
+    "cell_AX_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_AX_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_AY_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_AY_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_AZ_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_AZ_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_BX_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_BX_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_BY_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_BY_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_BZ_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_BZ_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_CX_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_CX_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_CY_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_CY_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_CZ_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_CZ_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_a_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_a_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_b_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_b_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_c_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_c_evidence": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "request1_id",
+    "request1_evidence",
+    "request2_id",
+    "request2_evidence",
+    "request3_id",
+    "request3_evidence",
+    "station1_id",
+    "station1_evidence",
+    "station2_id",
+    "station2_evidence",
+    "station3_id",
+    "station3_evidence",
+    "requestA",
+    "requestB",
+    "requestC",
+    "stationX",
+    "stationY",
+    "stationZ",
+    "AX",
+    "AY",
+    "AZ",
+    "BX",
+    "BY",
+    "BZ",
+    "CX",
+    "CY",
+    "CZ",
+    "claimA",
+    "claimB",
+    "claimC",
+    "claims",
+    "cell_AX_id",
+    "cell_AX_evidence",
+    "cell_AY_id",
+    "cell_AY_evidence",
+    "cell_AZ_id",
+    "cell_AZ_evidence",
+    "cell_BX_id",
+    "cell_BX_evidence",
+    "cell_BY_id",
+    "cell_BY_evidence",
+    "cell_BZ_id",
+    "cell_BZ_evidence",
+    "cell_CX_id",
+    "cell_CX_evidence",
+    "cell_CY_id",
+    "cell_CY_evidence",
+    "cell_CZ_id",
+    "cell_CZ_evidence",
+    "claim_a_id",
+    "claim_a_evidence",
+    "claim_b_id",
+    "claim_b_evidence",
+    "claim_c_id",
+    "claim_c_evidence"
+  ],
+  "additionalProperties": false
+}

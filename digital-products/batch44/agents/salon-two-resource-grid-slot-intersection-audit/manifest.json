@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "salon-two-resource-grid-slot-intersection-audit",
+  "category": "synthetic_salon_record",
+  "title": "Two-resource grid slot intersection",
+  "description": "Require 0<=staff0<staff1 and 0<=station0<station1. lo=max starts, hi=min ends; enumerate grid starts o+k*g for integer k>=0 with unrestricted nonnegative origin o, start>=lo and start+D<=hi. Count and earliest/latest (null if none). Grid candidates not actual availability; compare independent claims. Zero grid invalid.",
+  "version": "0.1.0",
+  "runtime_status": "portable_specification_only",
+  "system_prompt_file": "SYSTEM.md",
+  "input_schema": "input.schema.json",
+  "output_schema": "output.schema.json",
+  "fixtures": "fixtures.json",
+  "evaluation": "EVALUATION.md",
+  "workflow_graphic": "workflow.svg",
+  "default_tool_mode": "read_only",
+  "approval_required_for": [
+    "writes",
+    "external_communication",
+    "publication",
+    "spending",
+    "sharing_private_data"
+  ],
+  "side_effects": "none_by_default"
+}

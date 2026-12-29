@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "minute"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "minute"
+    },
+    "observed_unit": {
+      "const": "minute"
+    },
+    "staff_window_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "staff_window_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station_window_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station_window_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "grid_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "grid_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "staff0": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "staff1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "station0": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "station1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "D": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "g": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "o": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "lo": {
+          "type": "integer"
+        },
+        "hi": {
+          "type": "integer"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "earliest": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latest": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "lo",
+        "hi",
+        "count",
+        "earliest",
+        "latest"
+      ],
+      "additionalProperties": false
+    },
+    "origin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origin_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "duration_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "duration_evidence": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "staff_window_id",
+    "staff_window_evidence",
+    "station_window_id",
+    "station_window_evidence",
+    "grid_id",
+    "grid_evidence",
+    "staff0",
+    "staff1",
+    "station0",
+    "station1",
+    "D",
+    "g",
+    "o",
+    "claims",
+    "origin_id",
+    "origin_evidence",
+    "duration_id",
+    "duration_evidence"
+  ],
+  "additionalProperties": false
+}

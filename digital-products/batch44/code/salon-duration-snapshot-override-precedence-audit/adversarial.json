@@ -1,0 +1,60 @@
+{
+  "id": "ROOT",
+  "scope": "PRACTICE",
+  "version": "V1",
+  "evidence": "GENERAL",
+  "completeInventory": true,
+  "unit": "minute",
+  "default": {
+    "role": "DEFAULT",
+    "duration": 45,
+    "id": "R1",
+    "scope": "PRACTICE",
+    "version": "V1",
+    "unit": "minute",
+    "evidence": "EV1"
+  },
+  "provider": {
+    "role": "PROVIDER",
+    "mode": "PRESENT",
+    "duration": 60,
+    "id": "R2",
+    "scope": "PRACTICE",
+    "version": "V1",
+    "unit": "minute",
+    "evidence": "EV2"
+  },
+  "appointment": {
+    "role": "APPOINTMENT",
+    "mode": "NONE",
+    "duration": "NONE",
+    "id": "R3",
+    "scope": "PRACTICE",
+    "version": "V1",
+    "unit": "minute",
+    "evidence": "EV3"
+  },
+  "historical": {
+    "role": "HISTORICAL",
+    "revision": "R1",
+    "duration": 45,
+    "id": "R4",
+    "scope": "PRACTICE",
+    "version": "V1",
+    "unit": "minute",
+    "evidence": "EV4"
+  },
+  "current": {
+    "role": "CURRENT",
+    "revision": "R2",
+    "claimedResolved": 60,
+    "claimedSource": "PROVIDER",
+    "claimedHistorical": 60,
+    "claimedDelta": 15,
+    "id": "R5",
+    "scope": "PRACTICE",
+    "version": "V1",
+    "unit": "minute",
+    "evidence": "EV5"
+  }
+}
