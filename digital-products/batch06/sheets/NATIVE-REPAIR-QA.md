@@ -18,3 +18,18 @@ Acceptance H6/H204 `Missing current evidence`, H205 blank: no passing evidence f
 Handoff chart source Documentation changed from cleared/unresolved [1,1] to [0,2], Other [0,0]→[0,1]. Support Refunds [1,0]→[0,1], Other [0,1]→[0,2]. Both charts' original source values restored. Scope raw/approved/held signed delta K6:M6 [4,4,0]→[4,0,4], K204:M204 and K205:M205 all blank; Web chart [4,7]→[0,11] and restored. Additional stale approved proposal J6 prop-v2→prop-v1 caused K6:M6 [4,0,4], `Review approval version` and [38,-2,19]; restore prop-v2 gives baseline.
 
 All original baseline stored sample values, source Dashboard/chart XML, styles, validation and all ZIP members except Tracker XML were byte-identical to prior workbooks. 2,000 revised Tracker cells; staged generator reproduces all 2,074 formulas and sample values. Original verifier checks 63 sample cells and 18 dashboard values; passed. Local Calc mutation attempt canceled without proof; native mutations above are actual independently evaluated engine evidence. Source files unchanged during native QA; no proof of every possible malformed input, native visual display or real-world authority, safety, completion or approval.
+
+## Direct local visual previews (29 Dec 2026)
+
+All six exact corrected source XLSX files above were directly rendered into local Dashboard PNGs and visually inspected. No XLSX bytes, formula values or chart definitions changed. All visible KPI and chart values matched independently checked original native baseline KPI values and stored chart source/cache values; all charts legible.
+
+| Source | Chart category sequence | First series | Second series |
+|---|---|---|---|
+| acceptance | UI/API/Export/Other | 1/1/0/0 | 1/1/2/0 |
+| dependency | IT/Data/Design/Operations/Web/Other | 1/0/0/0/0/0 | 1/2/1/1/1/0 |
+| feedback | Layout/Copy/Behavior/Other | 1/0/0/0 | 1/2/2/0 |
+| handoff | Documentation/Access/Deployment/Training/Other | 1/0/0/0/0 | 1/1/1/1/0 |
+| scope | Web/Data/Design/Other | 4/0/-2/0 | 7/4/4/0 |
+| support | Refunds/Exchanges/Accounts/Delivery/Other | 1/0/0/0/0 | 0/1/1/1/1 |
+
+Six direct previews in [previews/](previews/) are local rendering evidence, not native Google Sheets screenshots. This does not increase template or product-type totals. All exact source SHA-256 hashes above confirmed unchanged after this visual check.
