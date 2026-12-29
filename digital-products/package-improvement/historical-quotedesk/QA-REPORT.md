@@ -1,0 +1,18 @@
+# QuoteDesk v1.1 private draft — evidence and release gate
+
+2026-12-30 05:00 IST cycle. This public report is evidence only; neither original nor revised paid payload is distributed here. Existing public Gumroad listing and price ($9) unchanged. The proposed $2.99 is a hypothesis, not a sale.
+
+## Verified artifacts and source
+- Recovered original owner-saved package: 5,988 bytes, SHA-256 `1f32b7da188d91f4962fe1bd44d1b858af97dd60a69da90963b6e225f205401d`, CRC pass and unchanged; not evidence of exact current live seller download.
+- Original HTML SHA-256 `1e390dcb8e57dcfbb315cbd77bfbeb3429ddbc93f916b0ac6d3753f6a7aad7a4`.
+- Revised exact HTML SHA-256 `23d2b8c74ec9c4972a38518ecfd3f4f5a2d75160dc167d44a1177b7f5059208f`.
+- Private revised ZIP: 342,091 bytes, SHA-256 `f25e7b5edb4864df9e424ce02b862a0c863f51db88eba93626f38f9a4347c097`, all ten member paths, CRC and member bytes verified. Private saved file; not an attachment of a live listing.
+- Contents: one self-contained HTML, START-HERE, seven-page illustrated PDF, 12-point browser QA checklist, fictional sample CSV, silent 60-second actual 1280×720 H264 captioned schematic (not live screen recording; tested output), original cover, manifest, usage limits and build QA.
+
+## Functional evidence (not real browser)
+Independent reproduction of recovered source floating-point half-cent issue in Node VM: quantity 1.50 × 6.05 = 9.07, 2.25 × 4.30 = 9.67. The desired round-half-up line amounts are 9.08 and 9.68; revised code matches. Invalid/nonnumeric strings previously silently became zero and 101% clamped to 100; revised requires explicit nonnegative decimals and rejects invalid bounds. Numeric zero valid. Deterministic integer cents/quantity-hundredths/percentage basis points and explicit half-up for each line, discount, post-discount tax and deposit; balance is total less deposit. Data is local and session-only by design, no autopersistence. Currency is a label, not conversion. No rate/tax determination, invoices, actual payments or professional advice.
+
+51/51 Node VM tests against the exact embedded code, including arithmetic, validation, CSV formula prefix defenses and source structure; supplemental root 25 independently checked arithmetic/CSV assertions and 27 assertions running exact embedded script with a minimal mocked DOM, Blob and print API. Mocked UI tests: sample rows and totals 156.29 / 78.15 / 78.14; correct CSV filename/content generation and print invocation; invalid tax disables both; stale totals and percentages cleared; beforeprint sets invalid CSS; corrected row restores; add/remove, zero line and reset cancellation/confirmation. Independent synthetic input with 291.00 subtotal, 10% discount, 7.25% tax, 50% deposit yielded 280.89 total, 140.45 deposit and 140.44 balance. No browser behavior, actual file download/printed PDF, device appearance or accessibility certified. No manual human time baseline.
+
+## Release gate
+Local Chromium executable unavailable; cloud browser security policy rejects file URLs. Do not publish paid payload to obtain a test. In a user-controlled local current browser, extract ZIP, open HTML, try all 12 checks in the included checklist; confirm actual download, print and invalid shortcut print output and sample, test mobile only if advertised. Record exact browser/version and file hash, then decide if release-ready. All 12 direct browser checks remain not tested. No actual client data/contact, no marketplace transaction. 14 direct public market observations in [market-research.csv](../audit/market-research.csv); 11 and one item reviews are not unit sales. Next historical tools ClientFlow and ScopeGuard, then remaining seven.
