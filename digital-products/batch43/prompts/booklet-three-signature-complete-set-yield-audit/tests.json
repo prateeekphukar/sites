@@ -1,0 +1,123 @@
+[
+  {
+    "scenario": "Excess held",
+    "input_change": "B held=6",
+    "expected": "hold null",
+    "model_executed": false,
+    "input_fixture": {
+      "scope": "B43-demo",
+      "version": "V1",
+      "unit": "piece",
+      "groupId": "GROUP1",
+      "records": {
+        "target": 5,
+        "rows": [
+          {
+            "id": "A",
+            "evidence": "E1",
+            "total": 7,
+            "held": 1,
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "piece"
+          },
+          {
+            "id": "B",
+            "evidence": "E2",
+            "total": 5,
+            "held": 6,
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "piece"
+          },
+          {
+            "id": "C",
+            "evidence": "E3",
+            "total": 5,
+            "held": 0,
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "piece"
+          }
+        ]
+      },
+      "claims": {
+        "usableA": 6,
+        "usableB": 4,
+        "usableC": 5,
+        "complete": 4,
+        "short": 1,
+        "leftoverA": 2,
+        "leftoverB": 0,
+        "leftoverC": 1,
+        "deficitA": 0,
+        "deficitB": 1,
+        "deficitC": 0
+      }
+    },
+    "expected_output_fixture": {
+      "scope": "B43-demo",
+      "groupId": "GROUP1",
+      "status": "hold",
+      "derived": {
+        "usableA": null,
+        "usableB": null,
+        "usableC": null,
+        "complete": null,
+        "short": null,
+        "leftoverA": null,
+        "leftoverB": null,
+        "leftoverC": null,
+        "deficitA": null,
+        "deficitB": null,
+        "deficitC": null
+      },
+      "reason": "Explicit invalid domain constraint; derived values null.",
+      "unclassified": 0,
+      "logicalRequiredGroups": 1,
+      "external_action_taken": false
+    }
+  },
+  {
+    "scenario": "Pooled stock trap",
+    "input_change": "complete claim=5",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "No shortage",
+    "input_change": "target=4 claims 6,4,5,4,0,2,0,1,0,0,0",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero cohort",
+    "input_change": "B total=held=1 claims 6,0,5,0,5,6,0,5,0,5,0",
+    "expected": "hold truthful shortage",
+    "model_executed": false
+  },
+  {
+    "scenario": "False leftover",
+    "input_change": "leftoverA claim=1",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra row with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear required evidence alias retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong identity",
+    "input_change": "Duplicate observation ID/evidence or change nested scope/version/unit",
+    "expected": "hold derived null",
+    "model_executed": false
+  }
+]

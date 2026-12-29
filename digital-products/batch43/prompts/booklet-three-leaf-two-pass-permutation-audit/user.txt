@@ -1,0 +1,163 @@
+Replace quoted placeholder with complete JSON envelope, synthetic only.
+INPUT:
+"{{input_json}}"
+Input envelope exact fields: scope/version/groupId nonblank string, unit literal leaf, records exact shape shown, claims exact named fields expected1, expected2, expected3, matches, mismatches. Inputs typed exactly as example; claim integers nonnegative, alias claims literal string where shown. Enforce stated cardinality and domain rules, not just JSON types. Example:
+{
+  "scope": "B43-demo",
+  "version": "V1",
+  "unit": "leaf",
+  "groupId": "GROUP1",
+  "records": {
+    "rule": "reverse",
+    "first": [
+      {
+        "id": "F1",
+        "evidence": "E1",
+        "leaf": "A",
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "leaf"
+      },
+      {
+        "id": "F2",
+        "evidence": "E2",
+        "leaf": "B",
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "leaf"
+      },
+      {
+        "id": "F3",
+        "evidence": "E3",
+        "leaf": "C",
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "leaf"
+      }
+    ],
+    "second": [
+      {
+        "id": "S1",
+        "evidence": "E4",
+        "leaf": "C",
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "leaf"
+      },
+      {
+        "id": "S2",
+        "evidence": "E5",
+        "leaf": "B",
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "leaf"
+      },
+      {
+        "id": "S3",
+        "evidence": "E6",
+        "leaf": "A",
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "leaf"
+      }
+    ]
+  },
+  "claims": {
+    "expected1": "C",
+    "expected2": "B",
+    "expected3": "A",
+    "matches": 3,
+    "mismatches": 0
+  }
+}
+
+OUTPUT CONTRACT:
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "groupId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "hold",
+        "mismatch"
+      ]
+    },
+    "derived": {
+      "type": "object",
+      "properties": {
+        "expected1": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expected2": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expected3": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "matches": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "mismatches": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "expected1",
+        "expected2",
+        "expected3",
+        "matches",
+        "mismatches"
+      ],
+      "additionalProperties": false
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unclassified": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "logicalRequiredGroups": {
+      "const": 1
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "groupId",
+    "status",
+    "derived",
+    "reason",
+    "unclassified",
+    "logicalRequiredGroups",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "symbolic_page"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "symbolic_page"
+    },
+    "observed_unit": {
+      "const": "symbolic_page"
+    },
+    "page_count_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "page_count_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature_rule_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature_rule_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "P": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "S": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 64
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "integer"
+        },
+        "r": {
+          "type": "integer"
+        },
+        "sig": {
+          "type": "integer"
+        },
+        "minimal": {
+          "type": "integer"
+        },
+        "minimal_blanks": {
+          "type": "integer"
+        },
+        "minimal_sheets": {
+          "type": "integer"
+        },
+        "fixed": {
+          "type": "integer"
+        },
+        "fixed_blanks": {
+          "type": "integer"
+        },
+        "fixed_sheets": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "q",
+        "r",
+        "sig",
+        "minimal",
+        "minimal_blanks",
+        "minimal_sheets",
+        "fixed",
+        "fixed_blanks",
+        "fixed_sheets"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "page_count_id",
+    "page_count_evidence",
+    "signature_rule_id",
+    "signature_rule_evidence",
+    "P",
+    "S",
+    "claims"
+  ],
+  "additionalProperties": false
+}

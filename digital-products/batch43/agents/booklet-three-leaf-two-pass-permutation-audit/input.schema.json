@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "symbolic_page"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "symbolic_page"
+    },
+    "observed_unit": {
+      "const": "symbolic_page"
+    },
+    "first1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "first1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "first2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "first2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "first3_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "first3_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "second1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "second1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "second2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "second2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "second3_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "second3_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "f1": {
+      "type": "string",
+      "minLength": 1
+    },
+    "f2": {
+      "type": "string",
+      "minLength": 1
+    },
+    "f3": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "enum": [
+        "reverse",
+        "same"
+      ]
+    },
+    "s1": {
+      "type": "string",
+      "minLength": 1
+    },
+    "s2": {
+      "type": "string",
+      "minLength": 1
+    },
+    "s3": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "matches": {
+          "type": "integer"
+        },
+        "mismatch": {
+          "type": "integer"
+        },
+        "expected1": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected2": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected3": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "matches",
+        "mismatch",
+        "expected1",
+        "expected2",
+        "expected3"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "first1_id",
+    "first1_evidence",
+    "first2_id",
+    "first2_evidence",
+    "first3_id",
+    "first3_evidence",
+    "second1_id",
+    "second1_evidence",
+    "second2_id",
+    "second2_evidence",
+    "second3_id",
+    "second3_evidence",
+    "f1",
+    "f2",
+    "f3",
+    "mode",
+    "s1",
+    "s2",
+    "s3",
+    "claims"
+  ],
+  "additionalProperties": false
+}

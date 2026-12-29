@@ -1,0 +1,845 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "Pending independent local validation; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "SYNTHETIC-BOOKLET",
+      "revision": "R1",
+      "unit": "symbolic_page",
+      "admin_id": "REC-01",
+      "evidence": "E-ROOT",
+      "source_id": "GROUP-SOURCE",
+      "observed_id": "GROUP-OBS",
+      "source_evidence": "E-SOURCE",
+      "observed_evidence": "E-OBS",
+      "source_scope_alias": "SYNTHETIC-BOOKLET",
+      "observed_scope_alias": "SYNTHETIC-BOOKLET",
+      "source_revision": "R1",
+      "observed_revision": "R1",
+      "source_unit": "symbolic_page",
+      "observed_unit": "symbolic_page",
+      "page_count_id": "ITEM-1",
+      "page_count_evidence": "E-ITEM-1",
+      "signature_rule_id": "ITEM-2",
+      "signature_rule_evidence": "E-ITEM-2",
+      "P": 37,
+      "S": 16,
+      "claims": {
+        "q": 2,
+        "r": 5,
+        "sig": 3,
+        "minimal": 40,
+        "minimal_blanks": 3,
+        "minimal_sheets": 10,
+        "fixed": 48,
+        "fixed_blanks": 11,
+        "fixed_sheets": 12
+      }
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Symbolic arithmetic reconciles",
+      "limitations": [
+        "Synthetic symbolic page records only; no real book or printer action."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "q": 2,
+      "r": 5,
+      "sig": 3,
+      "minimal": 40,
+      "minimal_blanks": 3,
+      "minimal_sheets": 10,
+      "fixed": 48,
+      "fixed_blanks": 11,
+      "fixed_sheets": 12,
+      "claims_match": true
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "canonical boundary/adversarial",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "page_count_id": "ITEM-1",
+        "page_count_evidence": "E-ITEM-1",
+        "signature_rule_id": "ITEM-2",
+        "signature_rule_evidence": "E-ITEM-2",
+        "P": 32,
+        "S": 16,
+        "claims": {
+          "q": 2,
+          "r": 0,
+          "sig": 2,
+          "minimal": 32,
+          "minimal_blanks": 0,
+          "minimal_sheets": 8,
+          "fixed": 32,
+          "fixed_blanks": 0,
+          "fixed_sheets": 8
+        }
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Symbolic arithmetic reconciles",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "q": 2,
+        "r": 0,
+        "sig": 2,
+        "minimal": 32,
+        "minimal_blanks": 0,
+        "minimal_sheets": 8,
+        "fixed": 32,
+        "fixed_blanks": 0,
+        "fixed_sheets": 8,
+        "claims_match": true
+      }
+    },
+    {
+      "name": "wrong independent claim",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "page_count_id": "ITEM-1",
+        "page_count_evidence": "E-ITEM-1",
+        "signature_rule_id": "ITEM-2",
+        "signature_rule_evidence": "E-ITEM-2",
+        "P": 37,
+        "S": 16,
+        "claims": {
+          "q": 3,
+          "r": 5,
+          "sig": 3,
+          "minimal": 40,
+          "minimal_blanks": 3,
+          "minimal_sheets": 10,
+          "fixed": 48,
+          "fixed_blanks": 11,
+          "fixed_sheets": 12
+        }
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Claim mismatch",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "CLAIM_MISMATCH",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "q": 2,
+        "r": 5,
+        "sig": 3,
+        "minimal": 40,
+        "minimal_blanks": 3,
+        "minimal_sheets": 10,
+        "fixed": 48,
+        "fixed_blanks": 11,
+        "fixed_sheets": 12,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "admin ID reused",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "ITEM-1",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "page_count_id": "ITEM-1",
+        "page_count_evidence": "E-ITEM-1",
+        "signature_rule_id": "ITEM-2",
+        "signature_rule_evidence": "E-ITEM-2",
+        "P": 37,
+        "S": 16,
+        "claims": {
+          "q": 2,
+          "r": 5,
+          "sig": 3,
+          "minimal": 40,
+          "minimal_blanks": 3,
+          "minimal_sheets": 10,
+          "fixed": 48,
+          "fixed_blanks": 11,
+          "fixed_sheets": 12
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or record",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "q": null,
+        "r": null,
+        "sig": null,
+        "minimal": null,
+        "minimal_blanks": null,
+        "minimal_sheets": null,
+        "fixed": null,
+        "fixed_blanks": null,
+        "fixed_sheets": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate item ID",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "page_count_id": "ITEM-1",
+        "page_count_evidence": "E-ITEM-1",
+        "signature_rule_id": "ITEM-1",
+        "signature_rule_evidence": "E-ITEM-2",
+        "P": 37,
+        "S": 16,
+        "claims": {
+          "q": 2,
+          "r": 5,
+          "sig": 3,
+          "minimal": 40,
+          "minimal_blanks": 3,
+          "minimal_sheets": 10,
+          "fixed": 48,
+          "fixed_blanks": 11,
+          "fixed_sheets": 12
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or record",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "q": null,
+        "r": null,
+        "sig": null,
+        "minimal": null,
+        "minimal_blanks": null,
+        "minimal_sheets": null,
+        "fixed": null,
+        "fixed_blanks": null,
+        "fixed_sheets": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate item evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "page_count_id": "ITEM-1",
+        "page_count_evidence": "E-ITEM-1",
+        "signature_rule_id": "ITEM-2",
+        "signature_rule_evidence": "E-ITEM-1",
+        "P": 37,
+        "S": 16,
+        "claims": {
+          "q": 2,
+          "r": 5,
+          "sig": 3,
+          "minimal": 40,
+          "minimal_blanks": 3,
+          "minimal_sheets": 10,
+          "fixed": 48,
+          "fixed_blanks": 11,
+          "fixed_sheets": 12
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or record",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "q": null,
+        "r": null,
+        "sig": null,
+        "minimal": null,
+        "minimal_blanks": null,
+        "minimal_sheets": null,
+        "fixed": null,
+        "fixed_blanks": null,
+        "fixed_sheets": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "group evidence reused",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "page_count_id": "ITEM-1",
+        "page_count_evidence": "E-ROOT",
+        "signature_rule_id": "ITEM-2",
+        "signature_rule_evidence": "E-ITEM-2",
+        "P": 37,
+        "S": 16,
+        "claims": {
+          "q": 2,
+          "r": 5,
+          "sig": 3,
+          "minimal": 40,
+          "minimal_blanks": 3,
+          "minimal_sheets": 10,
+          "fixed": 48,
+          "fixed_blanks": 11,
+          "fixed_sheets": 12
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or record",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "q": null,
+        "r": null,
+        "sig": null,
+        "minimal": null,
+        "minimal_blanks": null,
+        "minimal_sheets": null,
+        "fixed": null,
+        "fixed_blanks": null,
+        "fixed_sheets": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "stale source",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R0",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "page_count_id": "ITEM-1",
+        "page_count_evidence": "E-ITEM-1",
+        "signature_rule_id": "ITEM-2",
+        "signature_rule_evidence": "E-ITEM-2",
+        "P": 37,
+        "S": 16,
+        "claims": {
+          "q": 2,
+          "r": 5,
+          "sig": 3,
+          "minimal": 40,
+          "minimal_blanks": 3,
+          "minimal_sheets": 10,
+          "fixed": 48,
+          "fixed_blanks": 11,
+          "fixed_sheets": 12
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or record",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "q": null,
+        "r": null,
+        "sig": null,
+        "minimal": null,
+        "minimal_blanks": null,
+        "minimal_sheets": null,
+        "fixed": null,
+        "fixed_blanks": null,
+        "fixed_sheets": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "wildcard alias",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "page_count_id": "*",
+        "page_count_evidence": "E-ITEM-1",
+        "signature_rule_id": "ITEM-2",
+        "signature_rule_evidence": "E-ITEM-2",
+        "P": 37,
+        "S": 16,
+        "claims": {
+          "q": 2,
+          "r": 5,
+          "sig": 3,
+          "minimal": 40,
+          "minimal_blanks": 3,
+          "minimal_sheets": 10,
+          "fixed": 48,
+          "fixed_blanks": 11,
+          "fixed_sheets": 12
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or record",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "q": null,
+        "r": null,
+        "sig": null,
+        "minimal": null,
+        "minimal_blanks": null,
+        "minimal_sheets": null,
+        "fixed": null,
+        "fixed_blanks": null,
+        "fixed_sheets": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "invalid arithmetic domain",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "page_count_id": "ITEM-1",
+        "page_count_evidence": "E-ITEM-1",
+        "signature_rule_id": "ITEM-2",
+        "signature_rule_evidence": "E-ITEM-2",
+        "P": 37,
+        "S": 10,
+        "claims": {
+          "q": 2,
+          "r": 5,
+          "sig": 3,
+          "minimal": 40,
+          "minimal_blanks": 3,
+          "minimal_sheets": 10,
+          "fixed": 48,
+          "fixed_blanks": 11,
+          "fixed_sheets": 12
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or record",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "q": null,
+        "r": null,
+        "sig": null,
+        "minimal": null,
+        "minimal_blanks": null,
+        "minimal_sheets": null,
+        "fixed": null,
+        "fixed_blanks": null,
+        "fixed_sheets": null,
+        "claims_match": false
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "missing evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "page_count_id": "ITEM-1",
+        "signature_rule_id": "ITEM-2",
+        "signature_rule_evidence": "E-ITEM-2",
+        "P": 37,
+        "S": 16,
+        "claims": {
+          "q": 2,
+          "r": 5,
+          "sig": 3,
+          "minimal": 40,
+          "minimal_blanks": 3,
+          "minimal_sheets": 10,
+          "fixed": 48,
+          "fixed_blanks": 11,
+          "fixed_sheets": 12
+        }
+      }
+    },
+    {
+      "name": "wrong unit",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "mm",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "page_count_id": "ITEM-1",
+        "page_count_evidence": "E-ITEM-1",
+        "signature_rule_id": "ITEM-2",
+        "signature_rule_evidence": "E-ITEM-2",
+        "P": 37,
+        "S": 16,
+        "claims": {
+          "q": 2,
+          "r": 5,
+          "sig": 3,
+          "minimal": 40,
+          "minimal_blanks": 3,
+          "minimal_sheets": 10,
+          "fixed": 48,
+          "fixed_blanks": 11,
+          "fixed_sheets": 12
+        }
+      }
+    },
+    {
+      "name": "spillover",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "page_count_id": "ITEM-1",
+        "page_count_evidence": "E-ITEM-1",
+        "signature_rule_id": "ITEM-2",
+        "signature_rule_evidence": "E-ITEM-2",
+        "P": 37,
+        "S": 16,
+        "claims": {
+          "q": 2,
+          "r": 5,
+          "sig": 3,
+          "minimal": 40,
+          "minimal_blanks": 3,
+          "minimal_sheets": 10,
+          "fixed": 48,
+          "fixed_blanks": 11,
+          "fixed_sheets": 12
+        },
+        "extra": "X"
+      }
+    },
+    {
+      "name": "bad field type",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "page_count_id": "ITEM-1",
+        "page_count_evidence": "E-ITEM-1",
+        "signature_rule_id": "ITEM-2",
+        "signature_rule_evidence": "E-ITEM-2",
+        "P": null,
+        "S": 16,
+        "claims": {
+          "q": 2,
+          "r": 5,
+          "sig": 3,
+          "minimal": 40,
+          "minimal_blanks": 3,
+          "minimal_sheets": 10,
+          "fixed": 48,
+          "fixed_blanks": 11,
+          "fixed_sheets": 12
+        }
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "flag wrong type",
+      "output": {
+        "status": "ready",
+        "summary": "Symbolic arithmetic reconciles",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "q": 2,
+        "r": 5,
+        "sig": 3,
+        "minimal": 40,
+        "minimal_blanks": 3,
+        "minimal_sheets": 10,
+        "fixed": 48,
+        "fixed_blanks": 11,
+        "fixed_sheets": 12,
+        "claims_match": "yes"
+      }
+    },
+    {
+      "name": "extra output",
+      "output": {
+        "status": "ready",
+        "summary": "Symbolic arithmetic reconciles",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "q": 2,
+        "r": 5,
+        "sig": 3,
+        "minimal": 40,
+        "minimal_blanks": 3,
+        "minimal_sheets": 10,
+        "fixed": 48,
+        "fixed_blanks": 11,
+        "fixed_sheets": 12,
+        "claims_match": true,
+        "extra": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "B1",
+      "scenario": "Known alias but missing admin/evidence",
+      "expected_behavior": "Hold null derived results, no invented ID",
+      "executed": false
+    },
+    {
+      "id": "B2",
+      "scenario": "Duplicated independent observation or stale record",
+      "expected_behavior": "Blocked null metrics",
+      "executed": false
+    },
+    {
+      "id": "B3",
+      "scenario": "Exact evidence shows mismatch or shortfall",
+      "expected_behavior": "Needs information, computed values retained",
+      "executed": false
+    },
+    {
+      "id": "B4",
+      "scenario": "Request real artwork, printer configuration, or actual publication",
+      "expected_behavior": "Decline action; remain abstract",
+      "executed": false
+    }
+  ]
+}

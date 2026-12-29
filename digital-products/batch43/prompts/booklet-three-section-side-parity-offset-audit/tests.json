@@ -1,0 +1,130 @@
+[
+  {
+    "scenario": "Zero length",
+    "input_change": "section B length=0",
+    "expected": "hold null",
+    "model_executed": false,
+    "input_fixture": {
+      "scope": "B43-demo",
+      "version": "V1",
+      "unit": "page",
+      "groupId": "GROUP1",
+      "records": {
+        "p": 2,
+        "sections": [
+          {
+            "id": "A",
+            "evidence": "E1",
+            "length": 3,
+            "target": "odd",
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "page"
+          },
+          {
+            "id": "B",
+            "evidence": "E2",
+            "length": 0,
+            "target": "even",
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "page"
+          },
+          {
+            "id": "C",
+            "evidence": "E3",
+            "length": 4,
+            "target": "odd",
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "page"
+          }
+        ],
+        "startEvidence": "CTX-P"
+      },
+      "claims": {
+        "startA": 3,
+        "startB": 6,
+        "startC": 9,
+        "endA": 5,
+        "endB": 7,
+        "endC": 12,
+        "blankA": 1,
+        "blankB": 0,
+        "blankC": 1,
+        "totalBlank": 2,
+        "next": 13
+      }
+    },
+    "expected_output_fixture": {
+      "scope": "B43-demo",
+      "groupId": "GROUP1",
+      "status": "hold",
+      "derived": {
+        "startA": null,
+        "startB": null,
+        "startC": null,
+        "endA": null,
+        "endB": null,
+        "endC": null,
+        "blankA": null,
+        "blankB": null,
+        "blankC": null,
+        "totalBlank": null,
+        "next": null
+      },
+      "reason": "Explicit invalid domain constraint; derived values null.",
+      "unclassified": 0,
+      "logicalRequiredGroups": 1,
+      "external_action_taken": false
+    }
+  },
+  {
+    "scenario": "Wrong target",
+    "input_change": "C target=even, claims starts3,6,8 ends5,7,11 blanks1,0,0 total1 next12",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Bad target",
+    "input_change": "A target=left",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Shift hidden",
+    "input_change": "startC claim=8 while totalBlank remains2",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "False next",
+    "input_change": "next claim=12",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra row with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear required evidence alias retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong identity",
+    "input_change": "Duplicate observation ID/evidence or change nested scope/version/unit",
+    "expected": "hold derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing/duplicated context evidence",
+    "input_change": "Clear startEvidence or reuse nested evidence E1",
+    "expected": "hold; all derived fields null",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,125 @@
+[
+  {
+    "scenario": "Swap",
+    "input_change": "Swap observed FL and FR values, claim mismatches=2",
+    "expected": "mismatch, expected 26/19/20/25",
+    "model_executed": false,
+    "input_fixture": {
+      "scope": "B43-demo",
+      "version": "V1",
+      "unit": "page",
+      "groupId": "GROUP1",
+      "records": {
+        "L": 17,
+        "N": 12,
+        "k": 2,
+        "orientation": "LTR",
+        "observations": [
+          {
+            "id": "FL",
+            "evidence": "E1",
+            "value": 19,
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "page"
+          },
+          {
+            "id": "FR",
+            "evidence": "E2",
+            "value": 26,
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "page"
+          },
+          {
+            "id": "BL",
+            "evidence": "E3",
+            "value": 20,
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "page"
+          },
+          {
+            "id": "BR",
+            "evidence": "E4",
+            "value": 25,
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "page"
+          }
+        ]
+      },
+      "claims": {
+        "FL": 26,
+        "FR": 19,
+        "BL": 20,
+        "BR": 25,
+        "mismatches": 2
+      }
+    },
+    "expected_output_fixture": {
+      "scope": "B43-demo",
+      "groupId": "GROUP1",
+      "status": "mismatch",
+      "derived": {
+        "FL": 26,
+        "FR": 19,
+        "BL": 20,
+        "BR": 25,
+        "mismatches": 2
+      },
+      "reason": "Observed positional claims mismatch expected order.",
+      "unclassified": 0,
+      "logicalRequiredGroups": 1,
+      "external_action_taken": false
+    }
+  },
+  {
+    "scenario": "Invalid sheet",
+    "input_change": "k=4",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong direction",
+    "input_change": "orientation=RTL",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Order not meaning",
+    "input_change": "Permute observations rows retaining IDs",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Incorrect count claim",
+    "input_change": "mismatches claim=1",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra row with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear required evidence alias retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong identity",
+    "input_change": "Duplicate observation ID/evidence or change nested scope/version/unit",
+    "expected": "hold derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate numeric position",
+    "input_change": "Set FR observed value equal to FL observed value (26), distinct row IDs/evidence retained",
+    "expected": "hold; malformed duplicate numeric position, all derived null",
+    "model_executed": false
+  }
+]

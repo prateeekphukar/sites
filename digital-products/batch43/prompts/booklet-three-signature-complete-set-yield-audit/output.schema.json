@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "groupId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "hold",
+        "mismatch"
+      ]
+    },
+    "derived": {
+      "type": "object",
+      "properties": {
+        "usableA": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "usableB": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "usableC": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "complete": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "short": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "leftoverA": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "leftoverB": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "leftoverC": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "deficitA": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "deficitB": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "deficitC": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "usableA",
+        "usableB",
+        "usableC",
+        "complete",
+        "short",
+        "leftoverA",
+        "leftoverB",
+        "leftoverC",
+        "deficitA",
+        "deficitB",
+        "deficitC"
+      ],
+      "additionalProperties": false
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unclassified": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "logicalRequiredGroups": {
+      "const": 1
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "groupId",
+    "status",
+    "derived",
+    "reason",
+    "unclassified",
+    "logicalRequiredGroups",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

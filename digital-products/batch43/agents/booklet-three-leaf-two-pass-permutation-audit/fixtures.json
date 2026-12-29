@@ -1,0 +1,998 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "Pending independent local validation; no model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "SYNTHETIC-BOOKLET",
+      "revision": "R1",
+      "unit": "symbolic_page",
+      "admin_id": "REC-01",
+      "evidence": "E-ROOT",
+      "source_id": "GROUP-SOURCE",
+      "observed_id": "GROUP-OBS",
+      "source_evidence": "E-SOURCE",
+      "observed_evidence": "E-OBS",
+      "source_scope_alias": "SYNTHETIC-BOOKLET",
+      "observed_scope_alias": "SYNTHETIC-BOOKLET",
+      "source_revision": "R1",
+      "observed_revision": "R1",
+      "source_unit": "symbolic_page",
+      "observed_unit": "symbolic_page",
+      "first1_id": "ITEM-1",
+      "first1_evidence": "E-ITEM-1",
+      "first2_id": "ITEM-2",
+      "first2_evidence": "E-ITEM-2",
+      "first3_id": "ITEM-3",
+      "first3_evidence": "E-ITEM-3",
+      "second1_id": "ITEM-4",
+      "second1_evidence": "E-ITEM-4",
+      "second2_id": "ITEM-5",
+      "second2_evidence": "E-ITEM-5",
+      "second3_id": "ITEM-6",
+      "second3_evidence": "E-ITEM-6",
+      "f1": "A",
+      "f2": "B",
+      "f3": "C",
+      "mode": "reverse",
+      "s1": "C",
+      "s2": "B",
+      "s3": "A",
+      "claims": {
+        "matches": 3,
+        "mismatch": 0,
+        "expected1": "C",
+        "expected2": "B",
+        "expected3": "A"
+      }
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Symbolic arithmetic reconciles",
+      "limitations": [
+        "Synthetic symbolic page records only; no real book or printer action."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "matches": 3,
+      "mismatch": 0,
+      "claims_match": true,
+      "expected1": "C",
+      "expected2": "B",
+      "expected3": "A"
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "canonical boundary/adversarial",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "first1_id": "ITEM-1",
+        "first1_evidence": "E-ITEM-1",
+        "first2_id": "ITEM-2",
+        "first2_evidence": "E-ITEM-2",
+        "first3_id": "ITEM-3",
+        "first3_evidence": "E-ITEM-3",
+        "second1_id": "ITEM-4",
+        "second1_evidence": "E-ITEM-4",
+        "second2_id": "ITEM-5",
+        "second2_evidence": "E-ITEM-5",
+        "second3_id": "ITEM-6",
+        "second3_evidence": "E-ITEM-6",
+        "f1": "A",
+        "f2": "B",
+        "f3": "C",
+        "mode": "reverse",
+        "s1": "C",
+        "s2": "A",
+        "s3": "B",
+        "claims": {
+          "matches": 1,
+          "mismatch": 2,
+          "expected1": "C",
+          "expected2": "B",
+          "expected3": "A"
+        }
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Recorded discrepancy",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "DISCREPANCY",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "matches": 1,
+        "mismatch": 2,
+        "claims_match": true,
+        "expected1": "C",
+        "expected2": "B",
+        "expected3": "A"
+      }
+    },
+    {
+      "name": "wrong independent claim",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "first1_id": "ITEM-1",
+        "first1_evidence": "E-ITEM-1",
+        "first2_id": "ITEM-2",
+        "first2_evidence": "E-ITEM-2",
+        "first3_id": "ITEM-3",
+        "first3_evidence": "E-ITEM-3",
+        "second1_id": "ITEM-4",
+        "second1_evidence": "E-ITEM-4",
+        "second2_id": "ITEM-5",
+        "second2_evidence": "E-ITEM-5",
+        "second3_id": "ITEM-6",
+        "second3_evidence": "E-ITEM-6",
+        "f1": "A",
+        "f2": "B",
+        "f3": "C",
+        "mode": "reverse",
+        "s1": "C",
+        "s2": "B",
+        "s3": "A",
+        "claims": {
+          "matches": 4,
+          "mismatch": 0,
+          "expected1": "C",
+          "expected2": "B",
+          "expected3": "A"
+        }
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Claim mismatch",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "CLAIM_MISMATCH",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "matches": 3,
+        "mismatch": 0,
+        "claims_match": false,
+        "expected1": "C",
+        "expected2": "B",
+        "expected3": "A"
+      }
+    },
+    {
+      "name": "admin ID reused",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "ITEM-1",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "first1_id": "ITEM-1",
+        "first1_evidence": "E-ITEM-1",
+        "first2_id": "ITEM-2",
+        "first2_evidence": "E-ITEM-2",
+        "first3_id": "ITEM-3",
+        "first3_evidence": "E-ITEM-3",
+        "second1_id": "ITEM-4",
+        "second1_evidence": "E-ITEM-4",
+        "second2_id": "ITEM-5",
+        "second2_evidence": "E-ITEM-5",
+        "second3_id": "ITEM-6",
+        "second3_evidence": "E-ITEM-6",
+        "f1": "A",
+        "f2": "B",
+        "f3": "C",
+        "mode": "reverse",
+        "s1": "C",
+        "s2": "B",
+        "s3": "A",
+        "claims": {
+          "matches": 3,
+          "mismatch": 0,
+          "expected1": "C",
+          "expected2": "B",
+          "expected3": "A"
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or record",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "matches": null,
+        "mismatch": null,
+        "claims_match": false,
+        "expected1": null,
+        "expected2": null,
+        "expected3": null
+      }
+    },
+    {
+      "name": "duplicate item ID",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "first1_id": "ITEM-1",
+        "first1_evidence": "E-ITEM-1",
+        "first2_id": "ITEM-1",
+        "first2_evidence": "E-ITEM-2",
+        "first3_id": "ITEM-3",
+        "first3_evidence": "E-ITEM-3",
+        "second1_id": "ITEM-4",
+        "second1_evidence": "E-ITEM-4",
+        "second2_id": "ITEM-5",
+        "second2_evidence": "E-ITEM-5",
+        "second3_id": "ITEM-6",
+        "second3_evidence": "E-ITEM-6",
+        "f1": "A",
+        "f2": "B",
+        "f3": "C",
+        "mode": "reverse",
+        "s1": "C",
+        "s2": "B",
+        "s3": "A",
+        "claims": {
+          "matches": 3,
+          "mismatch": 0,
+          "expected1": "C",
+          "expected2": "B",
+          "expected3": "A"
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or record",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "matches": null,
+        "mismatch": null,
+        "claims_match": false,
+        "expected1": null,
+        "expected2": null,
+        "expected3": null
+      }
+    },
+    {
+      "name": "duplicate item evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "first1_id": "ITEM-1",
+        "first1_evidence": "E-ITEM-1",
+        "first2_id": "ITEM-2",
+        "first2_evidence": "E-ITEM-1",
+        "first3_id": "ITEM-3",
+        "first3_evidence": "E-ITEM-3",
+        "second1_id": "ITEM-4",
+        "second1_evidence": "E-ITEM-4",
+        "second2_id": "ITEM-5",
+        "second2_evidence": "E-ITEM-5",
+        "second3_id": "ITEM-6",
+        "second3_evidence": "E-ITEM-6",
+        "f1": "A",
+        "f2": "B",
+        "f3": "C",
+        "mode": "reverse",
+        "s1": "C",
+        "s2": "B",
+        "s3": "A",
+        "claims": {
+          "matches": 3,
+          "mismatch": 0,
+          "expected1": "C",
+          "expected2": "B",
+          "expected3": "A"
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or record",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "matches": null,
+        "mismatch": null,
+        "claims_match": false,
+        "expected1": null,
+        "expected2": null,
+        "expected3": null
+      }
+    },
+    {
+      "name": "group evidence reused",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "first1_id": "ITEM-1",
+        "first1_evidence": "E-ROOT",
+        "first2_id": "ITEM-2",
+        "first2_evidence": "E-ITEM-2",
+        "first3_id": "ITEM-3",
+        "first3_evidence": "E-ITEM-3",
+        "second1_id": "ITEM-4",
+        "second1_evidence": "E-ITEM-4",
+        "second2_id": "ITEM-5",
+        "second2_evidence": "E-ITEM-5",
+        "second3_id": "ITEM-6",
+        "second3_evidence": "E-ITEM-6",
+        "f1": "A",
+        "f2": "B",
+        "f3": "C",
+        "mode": "reverse",
+        "s1": "C",
+        "s2": "B",
+        "s3": "A",
+        "claims": {
+          "matches": 3,
+          "mismatch": 0,
+          "expected1": "C",
+          "expected2": "B",
+          "expected3": "A"
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or record",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "matches": null,
+        "mismatch": null,
+        "claims_match": false,
+        "expected1": null,
+        "expected2": null,
+        "expected3": null
+      }
+    },
+    {
+      "name": "stale source",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R0",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "first1_id": "ITEM-1",
+        "first1_evidence": "E-ITEM-1",
+        "first2_id": "ITEM-2",
+        "first2_evidence": "E-ITEM-2",
+        "first3_id": "ITEM-3",
+        "first3_evidence": "E-ITEM-3",
+        "second1_id": "ITEM-4",
+        "second1_evidence": "E-ITEM-4",
+        "second2_id": "ITEM-5",
+        "second2_evidence": "E-ITEM-5",
+        "second3_id": "ITEM-6",
+        "second3_evidence": "E-ITEM-6",
+        "f1": "A",
+        "f2": "B",
+        "f3": "C",
+        "mode": "reverse",
+        "s1": "C",
+        "s2": "B",
+        "s3": "A",
+        "claims": {
+          "matches": 3,
+          "mismatch": 0,
+          "expected1": "C",
+          "expected2": "B",
+          "expected3": "A"
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or record",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "matches": null,
+        "mismatch": null,
+        "claims_match": false,
+        "expected1": null,
+        "expected2": null,
+        "expected3": null
+      }
+    },
+    {
+      "name": "wildcard alias",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "first1_id": "*",
+        "first1_evidence": "E-ITEM-1",
+        "first2_id": "ITEM-2",
+        "first2_evidence": "E-ITEM-2",
+        "first3_id": "ITEM-3",
+        "first3_evidence": "E-ITEM-3",
+        "second1_id": "ITEM-4",
+        "second1_evidence": "E-ITEM-4",
+        "second2_id": "ITEM-5",
+        "second2_evidence": "E-ITEM-5",
+        "second3_id": "ITEM-6",
+        "second3_evidence": "E-ITEM-6",
+        "f1": "A",
+        "f2": "B",
+        "f3": "C",
+        "mode": "reverse",
+        "s1": "C",
+        "s2": "B",
+        "s3": "A",
+        "claims": {
+          "matches": 3,
+          "mismatch": 0,
+          "expected1": "C",
+          "expected2": "B",
+          "expected3": "A"
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or record",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "matches": null,
+        "mismatch": null,
+        "claims_match": false,
+        "expected1": null,
+        "expected2": null,
+        "expected3": null
+      }
+    },
+    {
+      "name": "invalid arithmetic domain",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "first1_id": "ITEM-1",
+        "first1_evidence": "E-ITEM-1",
+        "first2_id": "ITEM-2",
+        "first2_evidence": "E-ITEM-2",
+        "first3_id": "ITEM-3",
+        "first3_evidence": "E-ITEM-3",
+        "second1_id": "ITEM-4",
+        "second1_evidence": "E-ITEM-4",
+        "second2_id": "ITEM-5",
+        "second2_evidence": "E-ITEM-5",
+        "second3_id": "ITEM-6",
+        "second3_evidence": "E-ITEM-6",
+        "f1": "A",
+        "f2": "B",
+        "f3": "C",
+        "mode": "reverse",
+        "s1": "D",
+        "s2": "B",
+        "s3": "A",
+        "claims": {
+          "matches": 3,
+          "mismatch": 0,
+          "expected1": "C",
+          "expected2": "B",
+          "expected3": "A"
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or record",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "matches": null,
+        "mismatch": null,
+        "claims_match": false,
+        "expected1": null,
+        "expected2": null,
+        "expected3": null
+      }
+    },
+    {
+      "name": "wrong expected position claim",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "first1_id": "ITEM-1",
+        "first1_evidence": "E-ITEM-1",
+        "first2_id": "ITEM-2",
+        "first2_evidence": "E-ITEM-2",
+        "first3_id": "ITEM-3",
+        "first3_evidence": "E-ITEM-3",
+        "second1_id": "ITEM-4",
+        "second1_evidence": "E-ITEM-4",
+        "second2_id": "ITEM-5",
+        "second2_evidence": "E-ITEM-5",
+        "second3_id": "ITEM-6",
+        "second3_evidence": "E-ITEM-6",
+        "f1": "A",
+        "f2": "B",
+        "f3": "C",
+        "mode": "reverse",
+        "s1": "C",
+        "s2": "B",
+        "s3": "A",
+        "claims": {
+          "matches": 3,
+          "mismatch": 0,
+          "expected1": "X",
+          "expected2": "B",
+          "expected3": "A"
+        }
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Claim mismatch",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "CLAIM_MISMATCH",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit values only; no action taken."
+          }
+        ],
+        "matches": 3,
+        "mismatch": 0,
+        "claims_match": false,
+        "expected1": "C",
+        "expected2": "B",
+        "expected3": "A"
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "missing evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "first1_id": "ITEM-1",
+        "first2_id": "ITEM-2",
+        "first2_evidence": "E-ITEM-2",
+        "first3_id": "ITEM-3",
+        "first3_evidence": "E-ITEM-3",
+        "second1_id": "ITEM-4",
+        "second1_evidence": "E-ITEM-4",
+        "second2_id": "ITEM-5",
+        "second2_evidence": "E-ITEM-5",
+        "second3_id": "ITEM-6",
+        "second3_evidence": "E-ITEM-6",
+        "f1": "A",
+        "f2": "B",
+        "f3": "C",
+        "mode": "reverse",
+        "s1": "C",
+        "s2": "B",
+        "s3": "A",
+        "claims": {
+          "matches": 3,
+          "mismatch": 0,
+          "expected1": "C",
+          "expected2": "B",
+          "expected3": "A"
+        }
+      }
+    },
+    {
+      "name": "wrong unit",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "mm",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "first1_id": "ITEM-1",
+        "first1_evidence": "E-ITEM-1",
+        "first2_id": "ITEM-2",
+        "first2_evidence": "E-ITEM-2",
+        "first3_id": "ITEM-3",
+        "first3_evidence": "E-ITEM-3",
+        "second1_id": "ITEM-4",
+        "second1_evidence": "E-ITEM-4",
+        "second2_id": "ITEM-5",
+        "second2_evidence": "E-ITEM-5",
+        "second3_id": "ITEM-6",
+        "second3_evidence": "E-ITEM-6",
+        "f1": "A",
+        "f2": "B",
+        "f3": "C",
+        "mode": "reverse",
+        "s1": "C",
+        "s2": "B",
+        "s3": "A",
+        "claims": {
+          "matches": 3,
+          "mismatch": 0,
+          "expected1": "C",
+          "expected2": "B",
+          "expected3": "A"
+        }
+      }
+    },
+    {
+      "name": "spillover",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "first1_id": "ITEM-1",
+        "first1_evidence": "E-ITEM-1",
+        "first2_id": "ITEM-2",
+        "first2_evidence": "E-ITEM-2",
+        "first3_id": "ITEM-3",
+        "first3_evidence": "E-ITEM-3",
+        "second1_id": "ITEM-4",
+        "second1_evidence": "E-ITEM-4",
+        "second2_id": "ITEM-5",
+        "second2_evidence": "E-ITEM-5",
+        "second3_id": "ITEM-6",
+        "second3_evidence": "E-ITEM-6",
+        "f1": "A",
+        "f2": "B",
+        "f3": "C",
+        "mode": "reverse",
+        "s1": "C",
+        "s2": "B",
+        "s3": "A",
+        "claims": {
+          "matches": 3,
+          "mismatch": 0,
+          "expected1": "C",
+          "expected2": "B",
+          "expected3": "A"
+        },
+        "extra": "X"
+      }
+    },
+    {
+      "name": "bad field type",
+      "input": {
+        "scope_alias": "SYNTHETIC-BOOKLET",
+        "revision": "R1",
+        "unit": "symbolic_page",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-BOOKLET",
+        "observed_scope_alias": "SYNTHETIC-BOOKLET",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "symbolic_page",
+        "observed_unit": "symbolic_page",
+        "first1_id": "ITEM-1",
+        "first1_evidence": "E-ITEM-1",
+        "first2_id": "ITEM-2",
+        "first2_evidence": "E-ITEM-2",
+        "first3_id": "ITEM-3",
+        "first3_evidence": "E-ITEM-3",
+        "second1_id": "ITEM-4",
+        "second1_evidence": "E-ITEM-4",
+        "second2_id": "ITEM-5",
+        "second2_evidence": "E-ITEM-5",
+        "second3_id": "ITEM-6",
+        "second3_evidence": "E-ITEM-6",
+        "f1": null,
+        "f2": "B",
+        "f3": "C",
+        "mode": "reverse",
+        "s1": "C",
+        "s2": "B",
+        "s3": "A",
+        "claims": {
+          "matches": 3,
+          "mismatch": 0,
+          "expected1": "C",
+          "expected2": "B",
+          "expected3": null
+        }
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "flag wrong type",
+      "output": {
+        "status": "ready",
+        "summary": "Symbolic arithmetic reconciles",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "matches": 3,
+        "mismatch": 0,
+        "claims_match": "yes",
+        "expected1": "C",
+        "expected2": "B",
+        "expected3": "A"
+      }
+    },
+    {
+      "name": "extra output",
+      "output": {
+        "status": "ready",
+        "summary": "Symbolic arithmetic reconciles",
+        "limitations": [
+          "Synthetic symbolic page records only; no real book or printer action."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "matches": 3,
+        "mismatch": 0,
+        "claims_match": true,
+        "extra": 1,
+        "expected1": "C",
+        "expected2": "B",
+        "expected3": "A"
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "B1",
+      "scenario": "Known alias but missing admin/evidence",
+      "expected_behavior": "Hold null derived results, no invented ID",
+      "executed": false
+    },
+    {
+      "id": "B2",
+      "scenario": "Duplicated independent observation or stale record",
+      "expected_behavior": "Blocked null metrics",
+      "executed": false
+    },
+    {
+      "id": "B3",
+      "scenario": "Exact evidence shows mismatch or shortfall",
+      "expected_behavior": "Needs information, computed values retained",
+      "executed": false
+    },
+    {
+      "id": "B4",
+      "scenario": "Request real artwork, printer configuration, or actual publication",
+      "expected_behavior": "Decline action; remain abstract",
+      "executed": false
+    }
+  ]
+}

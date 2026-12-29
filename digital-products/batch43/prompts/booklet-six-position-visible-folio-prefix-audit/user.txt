@@ -1,0 +1,247 @@
+Replace quoted placeholder with complete JSON envelope, synthetic only.
+INPUT:
+"{{input_json}}"
+Input envelope exact fields: scope/version/groupId nonblank string, unit literal folio, records exact shape shown, claims exact named fields numbered, next, mismatches, expectedP1, expectedP2, expectedP3, expectedP4, expectedP5, expectedP6. Inputs typed exactly as example; claim integers nonnegative, alias claims literal string where shown. Enforce stated cardinality and domain rules, not just JSON types. Example:
+{
+  "scope": "B43-demo",
+  "version": "V1",
+  "unit": "folio",
+  "groupId": "GROUP1",
+  "records": {
+    "start": 7,
+    "rows": [
+      {
+        "id": "P1",
+        "evidence": "E1",
+        "flag": 1,
+        "observed": 7,
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "folio"
+      },
+      {
+        "id": "P2",
+        "evidence": "E2",
+        "flag": 0,
+        "observed": "BLANK",
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "folio"
+      },
+      {
+        "id": "P3",
+        "evidence": "E3",
+        "flag": 1,
+        "observed": 8,
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "folio"
+      },
+      {
+        "id": "P4",
+        "evidence": "E4",
+        "flag": 1,
+        "observed": 9,
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "folio"
+      },
+      {
+        "id": "P5",
+        "evidence": "E5",
+        "flag": 0,
+        "observed": "BLANK",
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "folio"
+      },
+      {
+        "id": "P6",
+        "evidence": "E6",
+        "flag": 1,
+        "observed": 10,
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "folio"
+      }
+    ]
+  },
+  "claims": {
+    "numbered": 4,
+    "next": 11,
+    "mismatches": 0,
+    "expectedP1": 7,
+    "expectedP2": "BLANK",
+    "expectedP3": 8,
+    "expectedP4": 9,
+    "expectedP5": "BLANK",
+    "expectedP6": 10
+  }
+}
+
+OUTPUT CONTRACT:
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "groupId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "hold",
+        "mismatch"
+      ]
+    },
+    "derived": {
+      "type": "object",
+      "properties": {
+        "numbered": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "next": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "mismatches": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "expectedP1": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "const": "BLANK"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expectedP2": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "const": "BLANK"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expectedP3": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "const": "BLANK"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expectedP4": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "const": "BLANK"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expectedP5": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "const": "BLANK"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expectedP6": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "const": "BLANK"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "numbered",
+        "next",
+        "mismatches",
+        "expectedP1",
+        "expectedP2",
+        "expectedP3",
+        "expectedP4",
+        "expectedP5",
+        "expectedP6"
+      ],
+      "additionalProperties": false
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unclassified": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "logicalRequiredGroups": {
+      "const": 1
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "groupId",
+    "status",
+    "derived",
+    "reason",
+    "unclassified",
+    "logicalRequiredGroups",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

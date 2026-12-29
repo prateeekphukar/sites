@@ -1,0 +1,152 @@
+[
+  {
+    "scenario": "Repeated folio",
+    "input_change": "P4 observed=8; claims 4,11,1",
+    "expected": "mismatch: P4 expected9 observed8, numbered4 next11 mismatches1; all six expected labels retained",
+    "model_executed": false,
+    "input_fixture": {
+      "scope": "B43-demo",
+      "version": "V1",
+      "unit": "folio",
+      "groupId": "GROUP1",
+      "records": {
+        "start": 7,
+        "rows": [
+          {
+            "id": "P1",
+            "evidence": "E1",
+            "flag": 1,
+            "observed": 7,
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "folio"
+          },
+          {
+            "id": "P2",
+            "evidence": "E2",
+            "flag": 0,
+            "observed": "BLANK",
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "folio"
+          },
+          {
+            "id": "P3",
+            "evidence": "E3",
+            "flag": 1,
+            "observed": 8,
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "folio"
+          },
+          {
+            "id": "P4",
+            "evidence": "E4",
+            "flag": 1,
+            "observed": 8,
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "folio"
+          },
+          {
+            "id": "P5",
+            "evidence": "E5",
+            "flag": 0,
+            "observed": "BLANK",
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "folio"
+          },
+          {
+            "id": "P6",
+            "evidence": "E6",
+            "flag": 1,
+            "observed": 10,
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "folio"
+          }
+        ]
+      },
+      "claims": {
+        "numbered": 4,
+        "next": 11,
+        "mismatches": 1,
+        "expectedP1": 7,
+        "expectedP2": "BLANK",
+        "expectedP3": 8,
+        "expectedP4": 9,
+        "expectedP5": "BLANK",
+        "expectedP6": 10
+      }
+    },
+    "expected_output_fixture": {
+      "scope": "B43-demo",
+      "groupId": "GROUP1",
+      "status": "mismatch",
+      "derived": {
+        "numbered": 4,
+        "next": 11,
+        "mismatches": 1,
+        "expectedP1": 7,
+        "expectedP2": "BLANK",
+        "expectedP3": 8,
+        "expectedP4": 9,
+        "expectedP5": "BLANK",
+        "expectedP6": 10
+      },
+      "reason": "Observed positional claims mismatch expected order.",
+      "unclassified": 0,
+      "logicalRequiredGroups": 1,
+      "external_action_taken": false
+    }
+  },
+  {
+    "scenario": "Malformed flag",
+    "input_change": "P3 flag=2",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing blank",
+    "input_change": "Delete P2 observed",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit zero flags",
+    "input_change": "all flags0 all observed BLANK; claims numbered0,next7,mismatches0 and all six expected labels BLANK",
+    "expected": "verified all six expected labels BLANK",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong next",
+    "input_change": "next claim=10",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra row with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear required evidence alias retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong identity",
+    "input_change": "Duplicate observation ID/evidence or change nested scope/version/unit",
+    "expected": "hold derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong label claim",
+    "input_change": "expectedP4 claim8, canonical observations unchanged",
+    "expected": "mismatch with expectedP4=9 and observation mismatches=0",
+    "model_executed": false
+  }
+]

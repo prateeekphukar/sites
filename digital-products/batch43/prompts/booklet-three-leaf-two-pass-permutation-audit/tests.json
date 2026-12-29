@@ -1,0 +1,134 @@
+[
+  {
+    "scenario": "Permutation error",
+    "input_change": "Second leaves C/A/B; claims C/B/A/1/2",
+    "expected": "mismatch",
+    "model_executed": false,
+    "input_fixture": {
+      "scope": "B43-demo",
+      "version": "V1",
+      "unit": "leaf",
+      "groupId": "GROUP1",
+      "records": {
+        "rule": "reverse",
+        "first": [
+          {
+            "id": "F1",
+            "evidence": "E1",
+            "leaf": "A",
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "leaf"
+          },
+          {
+            "id": "F2",
+            "evidence": "E2",
+            "leaf": "B",
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "leaf"
+          },
+          {
+            "id": "F3",
+            "evidence": "E3",
+            "leaf": "C",
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "leaf"
+          }
+        ],
+        "second": [
+          {
+            "id": "S1",
+            "evidence": "E4",
+            "leaf": "C",
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "leaf"
+          },
+          {
+            "id": "S2",
+            "evidence": "E5",
+            "leaf": "A",
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "leaf"
+          },
+          {
+            "id": "S3",
+            "evidence": "E6",
+            "leaf": "B",
+            "scope": "B43-demo",
+            "version": "V1",
+            "unit": "leaf"
+          }
+        ]
+      },
+      "claims": {
+        "expected1": "C",
+        "expected2": "B",
+        "expected3": "A",
+        "matches": 1,
+        "mismatches": 2
+      }
+    },
+    "expected_output_fixture": {
+      "scope": "B43-demo",
+      "groupId": "GROUP1",
+      "status": "mismatch",
+      "derived": {
+        "expected1": "C",
+        "expected2": "B",
+        "expected3": "A",
+        "matches": 1,
+        "mismatches": 2
+      },
+      "reason": "Observed positional claims mismatch expected order.",
+      "unclassified": 0,
+      "logicalRequiredGroups": 1,
+      "external_action_taken": false
+    }
+  },
+  {
+    "scenario": "Duplicate alias",
+    "input_change": "Second leaves C/C/A",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown alias",
+    "input_change": "Second leaves X/B/A",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unsupported rule",
+    "input_change": "rule=rotate",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "False counts",
+    "input_change": "matches claim=2",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra row with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear required evidence alias retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong identity",
+    "input_change": "Duplicate observation ID/evidence or change nested scope/version/unit",
+    "expected": "hold derived null",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "u1": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "u2": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "u3": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "complete": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "short": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "left1": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "left2": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "left3": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "def1": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "def2": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "def3": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "claims_match": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "u1",
+    "u2",
+    "u3",
+    "complete",
+    "short",
+    "left1",
+    "left2",
+    "left3",
+    "def1",
+    "def2",
+    "def3",
+    "claims_match"
+  ],
+  "additionalProperties": false
+}

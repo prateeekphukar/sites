@@ -1,0 +1,68 @@
+{
+  "scope": "B43-demo",
+  "version": "V1",
+  "unit": "leaf",
+  "groupId": "GROUP1",
+  "records": {
+    "rule": "reverse",
+    "first": [
+      {
+        "id": "F1",
+        "evidence": "E1",
+        "leaf": "A",
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "leaf"
+      },
+      {
+        "id": "F2",
+        "evidence": "E2",
+        "leaf": "B",
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "leaf"
+      },
+      {
+        "id": "F3",
+        "evidence": "E3",
+        "leaf": "C",
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "leaf"
+      }
+    ],
+    "second": [
+      {
+        "id": "S1",
+        "evidence": "E4",
+        "leaf": "C",
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "leaf"
+      },
+      {
+        "id": "S2",
+        "evidence": "E5",
+        "leaf": "B",
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "leaf"
+      },
+      {
+        "id": "S3",
+        "evidence": "E6",
+        "leaf": "A",
+        "scope": "B43-demo",
+        "version": "V1",
+        "unit": "leaf"
+      }
+    ]
+  },
+  "claims": {
+    "expected1": "C",
+    "expected2": "B",
+    "expected3": "A",
+    "matches": 3,
+    "mismatches": 0
+  }
+}
