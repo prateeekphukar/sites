@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "mm"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tx": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "ty": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "mx": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "my": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "t": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "xb": {
+          "type": "integer"
+        },
+        "yb": {
+          "type": "integer"
+        },
+        "cross": {
+          "type": "integer"
+        },
+        "denom": {
+          "type": "integer"
+        },
+        "within": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "xb",
+        "yb",
+        "cross",
+        "denom",
+        "within"
+      ],
+      "additionalProperties": false
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "mm"
+    },
+    "observed_unit": {
+      "const": "mm"
+    },
+    "horizontal_reference_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "vertical_reference_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "horizontal_reference_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "vertical_reference_evidence": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "tx",
+    "ty",
+    "mx",
+    "my",
+    "t",
+    "claims",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "horizontal_reference_id",
+    "vertical_reference_id",
+    "horizontal_reference_evidence",
+    "vertical_reference_evidence"
+  ],
+  "additionalProperties": false
+}

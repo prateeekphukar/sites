@@ -1,0 +1,88 @@
+{
+  "scope": "Supplied fictional label geometry evidence only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "EA1",
+        "EB1"
+      ],
+      "reason": "Displacements (5,3),(4,4), max axis difference1 exactly tolerance.",
+      "dxA": 5,
+      "dyA": 3,
+      "dxB": 4,
+      "dyB": 4,
+      "maxDifference": 1,
+      "within": true,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2",
+        "EA2",
+        "EB2"
+      ],
+      "reason": "True claims but max difference1 exceeds t0.",
+      "dxA": 5,
+      "dyA": 3,
+      "dxB": 4,
+      "dyB": 4,
+      "maxDifference": 1,
+      "within": false,
+      "claims_match": true
+    },
+    {
+      "key": "G3",
+      "status": "mismatch",
+      "refs": [
+        "E3",
+        "EA3",
+        "EB3"
+      ],
+      "reason": "Independent B displacement differs; claim copied A vector.",
+      "dxA": 5,
+      "dyA": 3,
+      "dxB": 4,
+      "dyB": 4,
+      "maxDifference": 1,
+      "within": true,
+      "claims_match": false
+    },
+    {
+      "key": "G4",
+      "status": "hold",
+      "refs": [
+        "E4",
+        "EA4",
+        "EB4"
+      ],
+      "reason": "Observed anchor points duplicate, invalid distinct-pair scope.",
+      "dxA": null,
+      "dyA": null,
+      "dxB": null,
+      "dyB": null,
+      "maxDifference": null,
+      "within": null,
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 1,
+    "held_or_mismatch": 3,
+    "unclassified": 1,
+    "valid_anchor_groups": 3,
+    "exact_within_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic bounded geometry records only; no actual printing/cutting, machine calibration, artwork, physical suitability or financial actions."
+  ],
+  "external_action_taken": false
+}

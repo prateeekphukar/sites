@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "label-mixed-orientation-row-strip-bound-audit",
+  "category": "record_geometry",
+  "title": "Mixed orientation row-strip bound",
+  "description": "Count horizontal capacity cN=floor((W+g)/(a+g)), cR=floor((W+g)/(b+g)). Homogeneous row counts are limited to six: YN=cN*min(6,floor((H+g)/(b+g))), YR=cR*min(6,floor((H+g)/(a+g))). Enumerate i from zero through min(6,floor((H+g)/(b+g))); restrict i=0 when cN=0. For each i set j=min(6,floor((H+g-i*(b+g))/(a+g))); use j=0 when cR=0. Score i*cN+j*cR. Choose greatest score, tie lowest i. This is a restricted strip bound, not arbitrary packing. Compare all five independently supplied claims; never infer claims from outputs.",
+  "version": "0.1.0",
+  "runtime_status": "portable_specification_only",
+  "system_prompt_file": "SYSTEM.md",
+  "input_schema": "input.schema.json",
+  "output_schema": "output.schema.json",
+  "fixtures": "fixtures.json",
+  "evaluation": "EVALUATION.md",
+  "workflow_graphic": "workflow.svg",
+  "default_tool_mode": "read_only",
+  "approval_required_for": [
+    "writes",
+    "external_communication",
+    "publication",
+    "spending",
+    "sharing_private_data"
+  ],
+  "side_effects": "none_by_default"
+}

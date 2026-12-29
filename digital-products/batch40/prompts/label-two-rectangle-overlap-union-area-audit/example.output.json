@@ -1,0 +1,68 @@
+{
+  "scope": "Supplied fictional label geometry evidence only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "EA1",
+        "EB1"
+      ],
+      "reason": "Intersection20×20=400; area1600+1600−400=2800; uncovered7200.",
+      "iw": 20,
+      "ih": 20,
+      "overlap": 400,
+      "union": 2800,
+      "uncovered": 7200,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "mismatch",
+      "refs": [
+        "E2",
+        "EA2",
+        "EB2"
+      ],
+      "reason": "Raw area sum3200 double-counts overlap, union2800.",
+      "iw": 20,
+      "ih": 20,
+      "overlap": 400,
+      "union": 2800,
+      "uncovered": 7200,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3",
+        "EA3",
+        "EB3"
+      ],
+      "reason": "Half-open x-touch at50 gives iw0, ih20, overlap0, union3200.",
+      "iw": 0,
+      "ih": 20,
+      "overlap": 0,
+      "union": 3200,
+      "uncovered": 6800,
+      "claims_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "valid_groups": 3,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic bounded geometry records only; no actual printing/cutting, machine calibration, artwork, physical suitability or financial actions."
+  ],
+  "external_action_taken": false
+}

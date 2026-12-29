@@ -1,0 +1,72 @@
+{
+  "scope": "Supplied fictional label geometry evidence only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Clearance: p20≥20, min offset10 squared+18²=424≥400, 2v36≥20; counts5/4/5 total23.",
+      "A": 5,
+      "B": 4,
+      "R": 5,
+      "total": 23,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "mismatch",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Offset row B has four, not five; total23 not25.",
+      "A": 5,
+      "B": 4,
+      "R": 5,
+      "total": 23,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Adjacent stagger diagonal squared10²+10²=200<400 clearance invalid.",
+      "A": null,
+      "B": null,
+      "R": null,
+      "total": null,
+      "claims_match": null
+    },
+    {
+      "key": "G4",
+      "status": "verified",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Outer bounds below diameter; no full rows/circles, zero valid.",
+      "A": 0,
+      "B": 0,
+      "R": 0,
+      "total": 0,
+      "claims_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 2,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "valid_clearance_groups": 3,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic bounded geometry records only; no actual printing/cutting, machine calibration, artwork, physical suitability or financial actions."
+  ],
+  "external_action_taken": false
+}

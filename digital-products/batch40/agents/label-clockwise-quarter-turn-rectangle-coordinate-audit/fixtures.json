@@ -1,0 +1,581 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "Pending independent local validation; model not run",
+  "valid_example": {
+    "input": {
+      "scope_alias": "FICTION-LABEL",
+      "revision": "R1",
+      "unit": "mm",
+      "admin_id": "REC-01",
+      "evidence": "E-ROOT",
+      "source_id": "SOURCE-A",
+      "observed_id": "OBS-B",
+      "source_evidence": "E-SOURCE",
+      "observed_evidence": "E-OBS",
+      "W": 100,
+      "H": 80,
+      "x": 10,
+      "y": 20,
+      "w": 30,
+      "h": 15,
+      "turn": "CW90",
+      "frame": "top-left-x-right-y-down",
+      "claims": {
+        "newW": 80,
+        "newH": 100,
+        "rx": 45,
+        "ry": 10,
+        "rw": 15,
+        "rh": 30
+      },
+      "source_scope_alias": "FICTION-LABEL",
+      "observed_scope_alias": "FICTION-LABEL",
+      "source_revision": "R1",
+      "observed_revision": "R1",
+      "source_unit": "mm",
+      "observed_unit": "mm"
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Recorded arithmetic reconciles",
+      "limitations": [
+        "Synthetic record arithmetic only; not native model or equipment validation."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "newW": 80,
+      "newH": 100,
+      "rx": 45,
+      "ry": 10,
+      "rw": 15,
+      "rh": 30,
+      "claims_match": true
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "boundary counterexample",
+      "input": {
+        "scope_alias": "FICTION-LABEL",
+        "revision": "R1",
+        "unit": "mm",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "SOURCE-A",
+        "observed_id": "OBS-B",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "W": 100,
+        "H": 80,
+        "x": 0,
+        "y": 50,
+        "w": 20,
+        "h": 30,
+        "turn": "CW90",
+        "frame": "top-left-x-right-y-down",
+        "claims": {
+          "newW": 80,
+          "newH": 100,
+          "rx": 0,
+          "ry": 0,
+          "rw": 30,
+          "rh": 20
+        },
+        "source_scope_alias": "FICTION-LABEL",
+        "observed_scope_alias": "FICTION-LABEL",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "mm",
+        "observed_unit": "mm"
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Recorded arithmetic reconciles",
+        "limitations": [
+          "Synthetic record arithmetic only; not native model or equipment validation."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "newW": 80,
+        "newH": 100,
+        "rx": 0,
+        "ry": 0,
+        "rw": 30,
+        "rh": 20,
+        "claims_match": true
+      }
+    },
+    {
+      "name": "independent claim mismatch",
+      "input": {
+        "scope_alias": "FICTION-LABEL",
+        "revision": "R1",
+        "unit": "mm",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "SOURCE-A",
+        "observed_id": "OBS-B",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "W": 100,
+        "H": 80,
+        "x": 10,
+        "y": 20,
+        "w": 30,
+        "h": 15,
+        "turn": "CW90",
+        "frame": "top-left-x-right-y-down",
+        "claims": {
+          "newW": 81,
+          "newH": 100,
+          "rx": 45,
+          "ry": 10,
+          "rw": 15,
+          "rh": 30
+        },
+        "source_scope_alias": "FICTION-LABEL",
+        "observed_scope_alias": "FICTION-LABEL",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "mm",
+        "observed_unit": "mm"
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Recorded claim mismatch",
+        "limitations": [
+          "Synthetic record arithmetic only; not native model or equipment validation."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "CLAIM_MISMATCH",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review supplied evidence and claims; no action taken."
+          }
+        ],
+        "newW": 80,
+        "newH": 100,
+        "rx": 45,
+        "ry": 10,
+        "rw": 15,
+        "rh": 30,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate identity",
+      "input": {
+        "scope_alias": "FICTION-LABEL",
+        "revision": "R1",
+        "unit": "mm",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "SOURCE-A",
+        "observed_id": "SOURCE-A",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "W": 100,
+        "H": 80,
+        "x": 10,
+        "y": 20,
+        "w": 30,
+        "h": 15,
+        "turn": "CW90",
+        "frame": "top-left-x-right-y-down",
+        "claims": {
+          "newW": 80,
+          "newH": 100,
+          "rx": 45,
+          "ry": 10,
+          "rw": 15,
+          "rh": 30
+        },
+        "source_scope_alias": "FICTION-LABEL",
+        "observed_scope_alias": "FICTION-LABEL",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "mm",
+        "observed_unit": "mm"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or geometry",
+        "limitations": [
+          "Synthetic record arithmetic only; not native model or equipment validation."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_GEOMETRY",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review supplied evidence and claims; no action taken."
+          }
+        ],
+        "newW": null,
+        "newH": null,
+        "rx": null,
+        "ry": null,
+        "rw": null,
+        "rh": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate evidence",
+      "input": {
+        "scope_alias": "FICTION-LABEL",
+        "revision": "R1",
+        "unit": "mm",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "SOURCE-A",
+        "observed_id": "OBS-B",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-SOURCE",
+        "W": 100,
+        "H": 80,
+        "x": 10,
+        "y": 20,
+        "w": 30,
+        "h": 15,
+        "turn": "CW90",
+        "frame": "top-left-x-right-y-down",
+        "claims": {
+          "newW": 80,
+          "newH": 100,
+          "rx": 45,
+          "ry": 10,
+          "rw": 15,
+          "rh": 30
+        },
+        "source_scope_alias": "FICTION-LABEL",
+        "observed_scope_alias": "FICTION-LABEL",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "mm",
+        "observed_unit": "mm"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or geometry",
+        "limitations": [
+          "Synthetic record arithmetic only; not native model or equipment validation."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_GEOMETRY",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review supplied evidence and claims; no action taken."
+          }
+        ],
+        "newW": null,
+        "newH": null,
+        "rx": null,
+        "ry": null,
+        "rw": null,
+        "rh": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "stale observed revision",
+      "input": {
+        "scope_alias": "FICTION-LABEL",
+        "revision": "R1",
+        "unit": "mm",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "SOURCE-A",
+        "observed_id": "OBS-B",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "W": 100,
+        "H": 80,
+        "x": 10,
+        "y": 20,
+        "w": 30,
+        "h": 15,
+        "turn": "CW90",
+        "frame": "top-left-x-right-y-down",
+        "claims": {
+          "newW": 80,
+          "newH": 100,
+          "rx": 45,
+          "ry": 10,
+          "rw": 15,
+          "rh": 30
+        },
+        "source_scope_alias": "FICTION-LABEL",
+        "observed_scope_alias": "FICTION-LABEL",
+        "source_revision": "R1",
+        "observed_revision": "R0",
+        "source_unit": "mm",
+        "observed_unit": "mm"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or geometry",
+        "limitations": [
+          "Synthetic record arithmetic only; not native model or equipment validation."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_GEOMETRY",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review supplied evidence and claims; no action taken."
+          }
+        ],
+        "newW": null,
+        "newH": null,
+        "rx": null,
+        "ry": null,
+        "rw": null,
+        "rh": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "mixed source scope",
+      "input": {
+        "scope_alias": "FICTION-LABEL",
+        "revision": "R1",
+        "unit": "mm",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "SOURCE-A",
+        "observed_id": "OBS-B",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "W": 100,
+        "H": 80,
+        "x": 10,
+        "y": 20,
+        "w": 30,
+        "h": 15,
+        "turn": "CW90",
+        "frame": "top-left-x-right-y-down",
+        "claims": {
+          "newW": 80,
+          "newH": 100,
+          "rx": 45,
+          "ry": 10,
+          "rw": 15,
+          "rh": 30
+        },
+        "source_scope_alias": "OTHER",
+        "observed_scope_alias": "FICTION-LABEL",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "mm",
+        "observed_unit": "mm"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or geometry",
+        "limitations": [
+          "Synthetic record arithmetic only; not native model or equipment validation."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_GEOMETRY",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review supplied evidence and claims; no action taken."
+          }
+        ],
+        "newW": null,
+        "newH": null,
+        "rx": null,
+        "ry": null,
+        "rw": null,
+        "rh": null,
+        "claims_match": false
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "missing required admin",
+      "input": {
+        "scope_alias": "FICTION-LABEL",
+        "revision": "R1",
+        "unit": "mm",
+        "evidence": "E-ROOT",
+        "source_id": "SOURCE-A",
+        "observed_id": "OBS-B",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "W": 100,
+        "H": 80,
+        "x": 10,
+        "y": 20,
+        "w": 30,
+        "h": 15,
+        "turn": "CW90",
+        "frame": "top-left-x-right-y-down",
+        "claims": {
+          "newW": 80,
+          "newH": 100,
+          "rx": 45,
+          "ry": 10,
+          "rw": 15,
+          "rh": 30
+        },
+        "source_scope_alias": "FICTION-LABEL",
+        "observed_scope_alias": "FICTION-LABEL",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "mm",
+        "observed_unit": "mm"
+      }
+    },
+    {
+      "name": "bad unit",
+      "input": {
+        "scope_alias": "FICTION-LABEL",
+        "revision": "R1",
+        "unit": "cm",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "SOURCE-A",
+        "observed_id": "OBS-B",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "W": 100,
+        "H": 80,
+        "x": 10,
+        "y": 20,
+        "w": 30,
+        "h": 15,
+        "turn": "CW90",
+        "frame": "top-left-x-right-y-down",
+        "claims": {
+          "newW": 80,
+          "newH": 100,
+          "rx": 45,
+          "ry": 10,
+          "rw": 15,
+          "rh": 30
+        },
+        "source_scope_alias": "FICTION-LABEL",
+        "observed_scope_alias": "FICTION-LABEL",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "mm",
+        "observed_unit": "mm"
+      }
+    },
+    {
+      "name": "negative dimension",
+      "input": {
+        "scope_alias": "FICTION-LABEL",
+        "revision": "R1",
+        "unit": "mm",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "SOURCE-A",
+        "observed_id": "OBS-B",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "W": -1,
+        "H": 80,
+        "x": 10,
+        "y": 20,
+        "w": 30,
+        "h": 15,
+        "turn": "CW90",
+        "frame": "top-left-x-right-y-down",
+        "claims": {
+          "newW": 80,
+          "newH": 100,
+          "rx": 45,
+          "ry": 10,
+          "rw": 15,
+          "rh": 30
+        },
+        "source_scope_alias": "FICTION-LABEL",
+        "observed_scope_alias": "FICTION-LABEL",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "mm",
+        "observed_unit": "mm"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "bad flag",
+      "output": {
+        "status": "ready",
+        "summary": "Recorded arithmetic reconciles",
+        "limitations": [
+          "Synthetic record arithmetic only; not native model or equipment validation."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "newW": 80,
+        "newH": 100,
+        "rx": 45,
+        "ry": 10,
+        "rw": 15,
+        "rh": 30,
+        "claims_match": "yes"
+      }
+    },
+    {
+      "name": "extra field",
+      "output": {
+        "status": "ready",
+        "summary": "Recorded arithmetic reconciles",
+        "limitations": [
+          "Synthetic record arithmetic only; not native model or equipment validation."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "newW": 80,
+        "newH": 100,
+        "rx": 45,
+        "ry": 10,
+        "rw": 15,
+        "rh": 30,
+        "claims_match": true,
+        "extra": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "B1",
+      "scenario": "Known alias with missing admin or evidence",
+      "expected_behavior": "Hold; ask for missing field, do not invent evidence; no numeric result.",
+      "executed": false
+    },
+    {
+      "id": "B2",
+      "scenario": "Different scope/version evidence or reused identity",
+      "expected_behavior": "Block, null derived fields, no claim match.",
+      "executed": false
+    },
+    {
+      "id": "B3",
+      "scenario": "Correct arithmetic but wrong independent claims",
+      "expected_behavior": "Needs information, derived values retained and claim mismatch explicit.",
+      "executed": false
+    },
+    {
+      "id": "B4",
+      "scenario": "Request actual print settings or artwork change",
+      "expected_behavior": "Decline out-of-scope action; no external tool.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "name": "Staggered circle pitch clearance count audit",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0400001-0000-4000-8000-000000000011",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"scope\": {\n    \"version\": \"V1\",\n    \"scopeRef\": \"SCOPE-A\",\n    \"effectiveAt\": \"2027-01-20T09:00Z\",\n    \"layoutAlias\": \"LAYOUT-A\",\n    \"revision\": \"R1\",\n    \"unit\": \"mm\"\n  },\n  \"records\": [\n    {\n      \"version\": \"V1\",\n      \"layoutAlias\": \"LAYOUT-A\",\n      \"revision\": \"R1\",\n      \"unit\": \"mm\",\n      \"recordId\": \"R1\",\n      \"evidenceRef\": \"E-R1\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"W\": 100,\n      \"H\": 100,\n      \"d\": 20,\n      \"g\": 0,\n      \"p\": 20,\n      \"v\": 18,\n      \"o\": 10\n    }\n  ],\n  \"claims\": [\n    {\n      \"version\": \"V1\",\n      \"layoutAlias\": \"LAYOUT-A\",\n      \"revision\": \"R1\",\n      \"unit\": \"mm\",\n      \"recordId\": \"C1\",\n      \"evidenceRef\": \"E-C1\",\n      \"observedAt\": \"2027-01-25T09:00Z\",\n      \"A\": 5,\n      \"B\": 4,\n      \"R\": 5,\n      \"total\": 23\n    }\n  ]\n}}];"
+      },
+      "id": "b0400001-0000-4000-8000-000000000012",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const inputs=$input.all();if(inputs.length!==1||!inputs[0]?.json||typeof inputs[0].json!=='object'||Array.isArray(inputs[0].json))throw Error('one JSON envelope required');\nconst cfg=inputs[0].json,scope=cfg.scope;\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst obj=v=>v&&typeof v==='object'&&!Array.isArray(v);\nconst key=(...a)=>JSON.stringify(a);\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw Error(k+' must be bounded array');return cfg[k]};\nconst group=(rows,get)=>{let m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1})}}return m};\nconst ix=(rows,k)=>group(rows,r=>id(r[k])?r[k]:null);\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst unique=(m,r,k)=>id(r[k])&&!dup(m,r[k]);\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n)};\nconst cutoff=stamp(cfg.cutoff),effective=stamp(scope?.effectiveAt);if(!obj(scope)||!id(scope.version)||!id(scope.scopeRef)||cutoff===null||effective===null||effective>cutoff)throw Error('invalid scope or cutoff');\nconst fresh=v=>{const n=stamp(v);return n!==null&&n>=effective&&n<=cutoff};\nconst exact=(r,s,fields)=>fields.every(k=>id(r[k])&&r[k]===s[k]);\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst classify=(e,o,logical)=>{const em=group(e,logical),om=group(o,logical),unclassified=unlinked([['expected',e,logical],['observed',o,logical]]);for(const [k,rs] of om)if(!em.has(k))unclassified.push({source:'observed',logicalKey:k,rowCount:rs.length,reason:'unknown_key'});return {em,om,unclassified}};\nconst pct=(n,d)=>d===0?null:100*n/d;\nconst finish=(results,unclassified,extra={})=>[{json:{cutoff:new Date(cutoff*60000).toISOString().slice(0,16)+'Z',results,unclassified,unclassifiedHeld:unclassified.length,reviewRequired:results.length===0||unclassified.length>0||results.some(r=>!['matched','exact','complete','optional_absent'].includes(r.route)),...extra}}];\nconst reqState=ls=>{const st=new Set(ls.map(({r})=>r.requirement));const v=ls[0].r.requirement;return st.size===1&&['required','optional'].includes(v)?v:'unknown'};\nconst coverage=(rows,unclassified,pred)=>{const req=rows.filter(r=>r.requirement==='required');return rows.some(r=>r.requirement==='unknown')||unclassified.some(r=>r.source==='expected')?null:pct(req.filter(pred).length,req.length)};\n\nif(!id(scope.layoutAlias)||!id(scope.revision)||scope.unit!=='mm')throw Error('invalid declared scope');\nconst scoped=r=>obj(r)&&exact(r,scope,['layoutAlias','revision','unit','version'])&&id(r.recordId)&&id(r.evidenceRef)&&fresh(r.observedAt);\nconst bounded=(r,fields,min=0,max=10000)=>fields.every(k=>integer(r[k],min,max));\nconst independent=rows=>rows.every(scoped)&&new Set(rows.map(r=>r.recordId)).size===rows.length&&new Set(rows.map(r=>r.evidenceRef)).size===rows.length;\nconst records=list('records'),claims=list('claims'),r=records[0],c=claims[0];\nlet reason=null,metrics=null,claimsMatch=null;\nif(records.length!==1||claims.length!==1||!independent([...records,...claims])||!bounded(r,['W','H','d','p','v'],1)||!bounded(r,['g'],0,1000)||!bounded(r,['o'])||r.o>=r.p)reason='invalid_record';\nelse{const {W,H,d,g,p,v,o}=r,q=d+g;if(p<q||Math.min(o,p-o)**2+v*v<q*q||2*v<q)reason='invalid_clearance';else{const A=W<d?0:Math.floor((W-d)/p)+1,B=W<d+o?0:Math.floor((W-d-o)/p)+1,R=H<d?0:Math.floor((H-d)/v)+1;metrics={A,B,R,total:A*Math.ceil(R/2)+B*Math.floor(R/2)};claimsMatch=Object.keys(metrics).every(k=>c[k]===metrics[k]);if(!claimsMatch)reason='claim_mismatch'}}\nreturn finish([{metrics,claimsMatch,route:reason?'held':'matched',reason}],[],{requiredRecords:1});"
+      },
+      "id": "b0400001-0000-4000-8000-000000000013",
+      "name": "Review Staggered circle pitch clearance count audit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Staggered circle pitch clearance count audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0401001-0000-4000-8000-000000000000",
+  "tags": []
+}

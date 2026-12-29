@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old uniform row counterexample",
+    "input_change": "W100 H100 d20 g0 p20 v18 o10",
+    "expected": "A5 B4 R5 total23, not25",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact clearance",
+    "input_change": "G1 diagonal squared424≥400",
+    "expected": "Valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Invalid diagonal",
+    "input_change": "G3 v10 o10",
+    "expected": "200<400 hold blank",
+    "model_executed": false
+  },
+  {
+    "scenario": "No circles fit",
+    "input_change": "G4 W/H10<d20",
+    "expected": "Zero valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Invalid offset",
+    "input_change": "o=p",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Separate unclassified held; known linked group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear record ID while retaining required key",
+    "expected": "Known group held, null arithmetic",
+    "model_executed": false
+  }
+]

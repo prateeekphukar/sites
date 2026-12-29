@@ -1,0 +1,84 @@
+{
+  "scope": "Supplied fictional label geometry evidence only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "EH1",
+        "EV1"
+      ],
+      "reason": "xb9900 yb10100; cross200, denom10000, exact cross×10000=tol×denom.",
+      "xb": 9900,
+      "yb": 10100,
+      "cross": 200,
+      "denom": 10000,
+      "within": true,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2",
+        "EH2",
+        "EV2"
+      ],
+      "reason": "Correct claims but cross ratio exceeds tolerance199 bps.",
+      "xb": 9900,
+      "yb": 10100,
+      "cross": 200,
+      "denom": 10000,
+      "within": false,
+      "claims_match": true
+    },
+    {
+      "key": "G3",
+      "status": "mismatch",
+      "refs": [
+        "E3",
+        "EH3",
+        "EV3"
+      ],
+      "reason": "Averaging dimensions hides two independent axis ratios; claims wrong.",
+      "xb": 9900,
+      "yb": 10100,
+      "cross": 200,
+      "denom": 10000,
+      "within": true,
+      "claims_match": false
+    },
+    {
+      "key": "G4",
+      "status": "hold",
+      "refs": [
+        "E4",
+        "DUP"
+      ],
+      "reason": "Duplicate independent axis evidence, invalid pair.",
+      "xb": null,
+      "yb": null,
+      "cross": null,
+      "denom": null,
+      "within": null,
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 1,
+    "held_or_mismatch": 3,
+    "unclassified": 1,
+    "valid_pairs": 3,
+    "within_tolerance_groups": 2,
+    "verified_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic bounded geometry records only; no actual printing/cutting, machine calibration, artwork, physical suitability or financial actions."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,71 @@
+{
+  "scope": "Supplied fictional label geometry evidence only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "ES1",
+        "EO1"
+      ],
+      "reason": "Rotated outer80×100, rect x=80−(20+15)=45,y=10,w=15,h=30.",
+      "newW": 80,
+      "newH": 100,
+      "rx": 45,
+      "ry": 10,
+      "rw": 15,
+      "rh": 30,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "mismatch",
+      "refs": [
+        "E2",
+        "ES2",
+        "EO2"
+      ],
+      "reason": "Claim rx59 uses pixel-point transformation, rectangle requires entire height15.",
+      "newW": 80,
+      "newH": 100,
+      "rx": 45,
+      "ry": 10,
+      "rw": 15,
+      "rh": 30,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "ES3",
+        "EO3"
+      ],
+      "reason": "Source x90+w30 exceeds W100, invalid containment.",
+      "newW": null,
+      "newH": null,
+      "rx": null,
+      "ry": null,
+      "rw": null,
+      "rh": null,
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "valid_source_records": 2,
+    "exact_claims": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic bounded geometry records only; no actual printing/cutting, machine calibration, artwork, physical suitability or financial actions."
+  ],
+  "external_action_taken": false
+}

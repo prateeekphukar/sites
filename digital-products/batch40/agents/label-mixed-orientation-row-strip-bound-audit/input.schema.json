@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "mm"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "W": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "H": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "a": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "b": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "g": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "YN": {
+          "type": "integer"
+        },
+        "YR": {
+          "type": "integer"
+        },
+        "i": {
+          "type": "integer"
+        },
+        "j": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "YN",
+        "YR",
+        "i",
+        "j",
+        "total"
+      ],
+      "additionalProperties": false
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "mm"
+    },
+    "observed_unit": {
+      "const": "mm"
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "W",
+    "H",
+    "a",
+    "b",
+    "g",
+    "claims",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit"
+  ],
+  "additionalProperties": false
+}

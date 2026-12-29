@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old single orientation counterexample",
+    "input_change": "W100 H100 a60 b35 g0",
+    "expected": "YN2/YR2 but mixed1,1 total3",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact mixed",
+    "input_change": "G1",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Neither column fits",
+    "input_change": "G3 W20",
+    "expected": "i0 j0 total0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Positive gap",
+    "input_change": "g10",
+    "expected": "Use expanded margin convention",
+    "model_executed": false
+  },
+  {
+    "scenario": "Gap invalid",
+    "input_change": "g1001",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Separate unclassified held; known linked group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear record ID while retaining required key",
+    "expected": "Known group held, null arithmetic",
+    "model_executed": false
+  }
+]

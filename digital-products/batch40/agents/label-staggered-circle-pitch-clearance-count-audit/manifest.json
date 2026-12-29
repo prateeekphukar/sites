@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "label-staggered-circle-pitch-clearance-count-audit",
+  "category": "record_geometry",
+  "title": "Staggered circle clearance count",
+  "description": "Require 0<=o<p, p>=d+g, min(o,p-o)^2+v^2>=(d+g)^2, and 2v>=d+g. Reject clearance before calculation. A=0 when W<d, else floor((W-d)/p)+1. B=0 when W<d+o, else floor((W-d-o)/p)+1. R=0 when H<d, else floor((H-d)/v)+1. Total=A*ceil(R/2)+B*floor(R/2). Compare all four recorded claims. Exact boundary equality permitted; invalid clearance has blank results, not a count extrapolated from incompatible geometry.",
+  "version": "0.1.0",
+  "runtime_status": "portable_specification_only",
+  "system_prompt_file": "SYSTEM.md",
+  "input_schema": "input.schema.json",
+  "output_schema": "output.schema.json",
+  "fixtures": "fixtures.json",
+  "evaluation": "EVALUATION.md",
+  "workflow_graphic": "workflow.svg",
+  "default_tool_mode": "read_only",
+  "approval_required_for": [
+    "writes",
+    "external_communication",
+    "publication",
+    "spending",
+    "sharing_private_data"
+  ],
+  "side_effects": "none_by_default"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old single-anchor counterexample",
+    "input_change": "A displacement5,3 B4,4",
+    "expected": "Max difference1 not copied vector0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Tolerance equality",
+    "input_change": "t1",
+    "expected": "Pass",
+    "model_executed": false
+  },
+  {
+    "scenario": "Tighter tolerance",
+    "input_change": "t0",
+    "expected": "Truthful false held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate observed point",
+    "input_change": "G4 both15,13",
+    "expected": "Invalid hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Out of bounds",
+    "input_change": "Observed x101",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Separate unclassified held; known linked group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear record ID while retaining required key",
+    "expected": "Known group held, null arithmetic",
+    "model_executed": false
+  }
+]

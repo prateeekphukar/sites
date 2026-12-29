@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old point rotation counterexample",
+    "input_change": "W100 H80 x10 y20 w30 h15",
+    "expected": "rx45 not pixel-point59",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact rectangular turn",
+    "input_change": "G1",
+    "expected": "80,100,45,10,15,30",
+    "model_executed": false
+  },
+  {
+    "scenario": "Out of source",
+    "input_change": "G3 x90+w30>100",
+    "expected": "Hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero origin",
+    "input_change": "x0 y0",
+    "expected": "Valid with contained rect",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate source/observed evidence",
+    "input_change": "Same evidence",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported record with evidence",
+    "expected": "Separate unclassified held; known linked group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "Clear record ID while retaining required key",
+    "expected": "Known group held, null arithmetic",
+    "model_executed": false
+  }
+]

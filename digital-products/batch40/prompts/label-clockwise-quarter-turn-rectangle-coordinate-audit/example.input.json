@@ -1,0 +1,119 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "mm",
+    "convention": "CW90 x-right y-down top-left origin half-open rectangle"
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2",
+      "source": "SRC",
+      "observed": "OBS"
+    },
+    {
+      "key": "G2",
+      "version": "V2",
+      "source": "SRC",
+      "observed": "OBS"
+    },
+    {
+      "key": "G3",
+      "version": "V2",
+      "source": "SRC",
+      "observed": "OBS"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "mm",
+      "source": {
+        "alias": "SRC",
+        "evidence": "ES1",
+        "W": 100,
+        "H": 80,
+        "x": 10,
+        "y": 20,
+        "w": 30,
+        "h": 15
+      },
+      "observed": {
+        "alias": "OBS",
+        "evidence": "EO1",
+        "newW": 80,
+        "newH": 100,
+        "rx": 45,
+        "ry": 10,
+        "rw": 15,
+        "rh": 30
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "mm",
+      "source": {
+        "alias": "SRC",
+        "evidence": "ES2",
+        "W": 100,
+        "H": 80,
+        "x": 10,
+        "y": 20,
+        "w": 30,
+        "h": 15
+      },
+      "observed": {
+        "alias": "OBS",
+        "evidence": "EO2",
+        "newW": 80,
+        "newH": 100,
+        "rx": 59,
+        "ry": 10,
+        "rw": 15,
+        "rh": 30
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "mm",
+      "source": {
+        "alias": "SRC",
+        "evidence": "ES3",
+        "W": 100,
+        "H": 80,
+        "x": 90,
+        "y": 20,
+        "w": 30,
+        "h": 15
+      },
+      "observed": {
+        "alias": "OBS",
+        "evidence": "EO3",
+        "newW": 80,
+        "newH": 100,
+        "rx": 45,
+        "ry": 90,
+        "rw": 15,
+        "rh": 30
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

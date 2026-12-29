@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "mm"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "W": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "H": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "ax0": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "ay0": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "ax1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "ay1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "bx0": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "by0": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "bx1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "by1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "iw": {
+          "type": "integer"
+        },
+        "ih": {
+          "type": "integer"
+        },
+        "overlap": {
+          "type": "integer"
+        },
+        "union": {
+          "type": "integer"
+        },
+        "uncovered": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "iw",
+        "ih",
+        "overlap",
+        "union",
+        "uncovered"
+      ],
+      "additionalProperties": false
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "mm"
+    },
+    "observed_unit": {
+      "const": "mm"
+    },
+    "rectangle_a_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rectangle_b_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rectangle_a_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rectangle_b_evidence": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "W",
+    "H",
+    "ax0",
+    "ay0",
+    "ax1",
+    "ay1",
+    "bx0",
+    "by0",
+    "bx1",
+    "by1",
+    "claims",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "rectangle_a_id",
+    "rectangle_b_id",
+    "rectangle_a_evidence",
+    "rectangle_b_evidence"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,68 @@
+{
+  "scope": "Supplied fictional label geometry evidence only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Normal columns1 rotated2; mono yields2/2, mixed i1,j1 total3.",
+      "cN": 1,
+      "cR": 2,
+      "YN": 2,
+      "YR": 2,
+      "i": 1,
+      "j": 1,
+      "total": 3,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "mismatch",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Mono normal2 is not specified bounded mixed maximum3.",
+      "cN": 1,
+      "cR": 2,
+      "YN": 2,
+      "YR": 2,
+      "i": 1,
+      "j": 1,
+      "total": 3,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Neither orientation fits a column, i=j=0, bound0.",
+      "cN": 0,
+      "cR": 0,
+      "YN": 0,
+      "YR": 0,
+      "i": 0,
+      "j": 0,
+      "total": 0,
+      "claims_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "valid_groups": 3,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic bounded geometry records only; no actual printing/cutting, machine calibration, artwork, physical suitability or financial actions."
+  ],
+  "external_action_taken": false
+}
