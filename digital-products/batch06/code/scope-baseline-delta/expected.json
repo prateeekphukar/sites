@@ -1,0 +1,39 @@
+{
+  "status": "scope-delta-review",
+  "baselineVersion": "v1",
+  "proposedVersion": "v2",
+  "added": [
+    {
+      "id": "C",
+      "title": "QA note",
+      "quantity": 1,
+      "unit": "note",
+      "deliverable": "Test summary"
+    }
+  ],
+  "removed": [
+    {
+      "id": "B",
+      "title": "Content block",
+      "quantity": 2,
+      "unit": "block",
+      "deliverable": "Editable copy"
+    }
+  ],
+  "modified": [
+    {
+      "id": "A",
+      "changes": [
+        {
+          "field": "quantity",
+          "before": 1,
+          "after": 2
+        }
+      ],
+      "quantityDelta": 1
+    }
+  ],
+  "unchangedIds": [],
+  "changedItemCount": 3,
+  "note": "Exact listed fields compared after trimming; quantities are whole units, and a delta is only reported within the same unit. No contract interpretation, pricing or change approval."
+}

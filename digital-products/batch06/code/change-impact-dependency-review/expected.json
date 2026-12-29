@@ -1,0 +1,32 @@
+{
+  "cycleDetected": false,
+  "cycleWitness": null,
+  "changedNodes": [
+    "pricing-table"
+  ],
+  "impactedNodes": [
+    {
+      "id": "quote-form",
+      "minimumDependencyHops": 1,
+      "impact": "direct"
+    },
+    {
+      "id": "checkout-help",
+      "minimumDependencyHops": 2,
+      "impact": "transitive"
+    }
+  ],
+  "affectedNodeCount": 3,
+  "graphOrderForReview": [
+    "contract",
+    "profile",
+    "pricing-table",
+    "quote-form",
+    "checkout-help"
+  ],
+  "unaffectedNodes": [
+    "contract",
+    "profile"
+  ],
+  "note": "Edges point from prerequisite to dependent. Reachability and graph-cycle checks only; graph order is an informational topological order, not a deployment or migration instruction."
+}

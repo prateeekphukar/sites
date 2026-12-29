@@ -1,0 +1,32 @@
+{
+  "status": "hold-for-review",
+  "requiredArtifacts": 1,
+  "requiredMetadataClear": 0,
+  "allRequiredMetadataClear": false,
+  "artifacts": [
+    {
+      "artifactId": "demo-ui",
+      "required": true,
+      "expectedVersion": "v2",
+      "receivedVersion": "v2",
+      "exceptionReview": [],
+      "flags": [
+        "retest-version-mismatch"
+      ],
+      "declaredChecksClear": false
+    },
+    {
+      "artifactId": "demo-guide",
+      "required": false,
+      "expectedVersion": "v1",
+      "receivedVersion": null,
+      "exceptionReview": [],
+      "flags": [
+        "delivery-missing"
+      ],
+      "declaredChecksClear": false
+    }
+  ],
+  "unexpectedDeliveryIds": [],
+  "note": "No evidence files opened. Flags screen declared versions, exception remediation references and retest metadata only; not actual remediation verification, release or handoff approval."
+}

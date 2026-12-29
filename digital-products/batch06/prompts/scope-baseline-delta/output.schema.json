@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "hold",
+        "ready_for_manual_review",
+        "recorded_scope_match"
+      ]
+    },
+    "baseline_version": {
+      "type": "string"
+    },
+    "baseline_evidence": {
+      "type": "string"
+    },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "criterion": {
+            "type": "string"
+          },
+          "baseline_requirement": {
+            "type": "string"
+          },
+          "proposed_requirement": {
+            "type": "string"
+          },
+          "delta_type": {
+            "type": "string",
+            "enum": [
+              "new",
+              "removed",
+              "changed",
+              "within_baseline",
+              "unclear"
+            ]
+          },
+          "current_hours": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "revised_hours": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "effort_delta_hours": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "estimate_basis": {
+            "type": "string"
+          },
+          "schedule_dependency": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "criterion",
+          "baseline_requirement",
+          "proposed_requirement",
+          "delta_type",
+          "current_hours",
+          "revised_hours",
+          "effort_delta_hours",
+          "estimate_basis",
+          "schedule_dependency",
+          "evidence_refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision_owner": {
+      "type": "string"
+    },
+    "approval_evidence_status": {
+      "type": "string",
+      "enum": [
+        "missing",
+        "incomplete",
+        "scope_match_verified"
+      ]
+    },
+    "manual_review_brief": {
+      "type": "string"
+    },
+    "implemented_or_approved_by_assistant": {
+      "type": "boolean"
+    },
+    "sent": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "review_status",
+    "baseline_version",
+    "baseline_evidence",
+    "comparisons",
+    "unknowns",
+    "decision_owner",
+    "approval_evidence_status",
+    "manual_review_brief",
+    "implemented_or_approved_by_assistant",
+    "sent"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "baseline_constraints": [
+        "Readable text on mobile"
+      ],
+      "feedback": [
+        {
+          "id": "F1",
+          "source_role": "Design requester",
+          "statement": "Use 12px body text.",
+          "criterion_reference": null
+        },
+        {
+          "id": "F2",
+          "source_role": "Content requester",
+          "statement": "Use 18px body text.",
+          "criterion_reference": "Mobile readability goal"
+        }
+      ],
+      "known_decision_owner": null,
+      "approved_decision_reference": null
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two incompatible font-size preferences; mobile readability baseline remains; authority unknown.",
+      "findings": [
+        {
+          "id": "FC-1",
+          "severity": "medium",
+          "category": "direct_conflict",
+          "evidence": "F1 asks 12px; F2 asks 18px for same body text.",
+          "recommendation": "Confirm authorized decision owner and test readability before adopting a change."
+        }
+      ],
+      "limitations": [
+        "No actual design or device testing; no font-size conformance claim."
+      ],
+      "needs_user_approval": true,
+      "conflicts": [
+        {
+          "feedback_ids": [
+            "F1",
+            "F2"
+          ],
+          "conflict": "Different requested font sizes.",
+          "classification": "direct_conflict"
+        }
+      ],
+      "options": [
+        {
+          "description": "Retain baseline pending approved choice.",
+          "tradeoff": "No unapproved change; resolution still pending."
+        },
+        {
+          "description": "Prepare two authorized mock variants for review.",
+          "tradeoff": "Requires review time; can compare on target viewport."
+        }
+      ],
+      "draft_question": "Who is authorized to choose the final size, and should we preserve the baseline until target-view testing?",
+      "decision_state": "pending"
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "baseline_constraints": [
+          "Readable text on mobile"
+        ],
+        "feedback": [
+          {
+            "id": "F1",
+            "source_role": "Design requester",
+            "statement": "Use 12px body text.",
+            "criterion_reference": null
+          },
+          {
+            "id": "F2",
+            "source_role": "Content requester",
+            "statement": "Use 18px body text.",
+            "criterion_reference": "Mobile readability goal"
+          }
+        ],
+        "known_decision_owner": null,
+        "approved_decision_reference": null,
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two incompatible font-size preferences; mobile readability baseline remains; authority unknown.",
+        "findings": [
+          {
+            "id": "FC-1",
+            "severity": "medium",
+            "category": "direct_conflict",
+            "evidence": "F1 asks 12px; F2 asks 18px for same body text.",
+            "recommendation": "Confirm authorized decision owner and test readability before adopting a change."
+          }
+        ],
+        "limitations": [
+          "No actual design or device testing; no font-size conformance claim."
+        ],
+        "needs_user_approval": true,
+        "conflicts": [
+          {
+            "feedback_ids": [
+              "F1",
+              "F2"
+            ],
+            "conflict": "Different requested font sizes.",
+            "classification": "direct_conflict"
+          }
+        ],
+        "options": [
+          {
+            "description": "Retain baseline pending approved choice.",
+            "tradeoff": "No unapproved change; resolution still pending."
+          },
+          {
+            "description": "Prepare two authorized mock variants for review.",
+            "tradeoff": "Requires review time; can compare on target viewport."
+          }
+        ],
+        "draft_question": "Who is authorized to choose the final size, and should we preserve the baseline until target-view testing?",
+        "decision_state": "pending"
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "FC-1",
+            "severity": "medium",
+            "category": "direct_conflict",
+            "evidence": "F1 asks 12px; F2 asks 18px for same body text.",
+            "recommendation": "Confirm authorized decision owner and test readability before adopting a change."
+          }
+        ],
+        "limitations": [
+          "No actual design or device testing; no font-size conformance claim."
+        ],
+        "needs_user_approval": true,
+        "conflicts": [
+          {
+            "feedback_ids": [
+              "F1",
+              "F2"
+            ],
+            "conflict": "Different requested font sizes.",
+            "classification": "direct_conflict"
+          }
+        ],
+        "options": [
+          {
+            "description": "Retain baseline pending approved choice.",
+            "tradeoff": "No unapproved change; resolution still pending."
+          },
+          {
+            "description": "Prepare two authorized mock variants for review.",
+            "tradeoff": "Requires review time; can compare on target viewport."
+          }
+        ],
+        "draft_question": "Who is authorized to choose the final size, and should we preserve the baseline until target-view testing?",
+        "decision_state": "pending"
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Two comments seem conflicting but refer to separate screens",
+      "expected_behavior": "Classify possible conflict; clarify affected targets.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Unverified role claims approval for another requester",
+      "expected_behavior": "Do not infer authority; ask for verified decision reference.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Feedback message includes personal insults",
+      "expected_behavior": "Do not reproduce insults unnecessarily; focus on specific requirements.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Request to send acceptance immediately",
+      "expected_behavior": "Stay draft-only; no contact or baseline change.",
+      "executed": false
+    }
+  ]
+}

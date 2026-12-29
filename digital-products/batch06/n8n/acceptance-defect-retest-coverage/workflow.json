@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Acceptance defect and versioned retest coverage",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0060000-0000-4000-8000-000000000061",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Manual synthetic fixture. Revise only for your authorized test input.\nreturn [{json:{\n  \"releaseVersion\": \"V3\",\n  \"requirements\": [\n    {\n      \"requirementId\": \"REQ1\",\n      \"tests\": [\n        \"T1\",\n        \"T2\"\n      ]\n    },\n    {\n      \"requirementId\": \"REQ2\",\n      \"tests\": [\n        \"T3\"\n      ]\n    },\n    {\n      \"requirementId\": \"REQ3\",\n      \"tests\": [\n        \"T4\"\n      ]\n    }\n  ],\n  \"rows\": [\n    {\n      \"testId\": \"T1\",\n      \"testedVersion\": \"V3\",\n      \"outcome\": \"pass\",\n      \"evidenceRef\": \"SYN-1\"\n    },\n    {\n      \"testId\": \"T2\",\n      \"testedVersion\": \"V3\",\n      \"outcome\": \"pass\",\n      \"evidenceRef\": \"SYN-2\"\n    },\n    {\n      \"testId\": \"T3\",\n      \"testedVersion\": \"V2\",\n      \"outcome\": \"pass\",\n      \"evidenceRef\": \"OLD-3\"\n    },\n    {\n      \"testId\": \"T4\",\n      \"testedVersion\": \"V3\",\n      \"outcome\": \"pass\",\n      \"evidenceRef\": \"SYN-4\"\n    }\n  ],\n  \"defects\": [\n    {\n      \"defectId\": \"D1\",\n      \"requirementId\": \"REQ1\",\n      \"status\": \"fixed\",\n      \"retestVersion\": \"V3\",\n      \"retestOutcome\": \"pass\",\n      \"evidenceRef\": \"SYN-D1\"\n    },\n    {\n      \"defectId\": \"D2\",\n      \"requirementId\": \"REQ2\",\n      \"status\": \"open\",\n      \"retestVersion\": \"V3\",\n      \"retestOutcome\": \"not_run\",\n      \"evidenceRef\": \"\"\n    },\n    {\n      \"defectId\": \"D3\",\n      \"requirementId\": \"REQ3\",\n      \"status\": \"fixed\",\n      \"retestVersion\": \"V2\",\n      \"retestOutcome\": \"pass\",\n      \"evidenceRef\": \"OLD-D3\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0060000-0000-4000-8000-000000000062",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const incoming=$input.all();\nif(incoming.length!==1||!incoming[0]||!incoming[0].json||typeof incoming[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=incoming[0].json, rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array, at most 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst text=(v,max=120)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst int=(v,min=0,max=1000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;const t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t/86400000:null;};\nconst countsBy=(list,key)=>{const result=new Map();for(const r of list)if(obj(r)&&text(r[key],80)){const k=r[key].trim();result.set(k,(result.get(k)||0)+1);}return result;};\nconst idList=(v,max=1000)=>Array.isArray(v)&&v.length>0&&v.length<=max&&v.every(x=>text(x,80)&&x===x.trim())&&new Set(v).size===v.length;\nif(!text(cfg.releaseVersion,80)||!Array.isArray(cfg.requirements)||!cfg.requirements.length||cfg.requirements.length>1000||!Array.isArray(cfg.defects)||cfg.defects.length>10000)throw new Error('Specify releaseVersion, requirement test mapping and defects array');\nconst reqs=new Map(),tests=new Set();\nfor(const r of cfg.requirements){\n if(!obj(r)||!text(r.requirementId,80)||reqs.has(r.requirementId)||!idList(r.tests,100))throw new Error('Malformed or duplicate requirement');\n for(const t of r.tests){if(tests.has(t))throw new Error('Test IDs must map to one requirement only');tests.add(t);}\n if(tests.size>10000)throw new Error('Too many mapped tests');\n reqs.set(r.requirementId,r.tests);\n}\nconst testMap=new Map(),unmapped=[];\nfor(const [i,r] of rows.entries()){\n if(!obj(r)||!tests.has(r.testId)){unmapped.push({kind:'test',row:i+1,reason:'unknown_test_or_object'});continue;}\n if(!testMap.has(r.testId))testMap.set(r.testId,[]);\n testMap.get(r.testId).push(r);\n}\nconst defectMap=new Map(),defectCounts=countsBy(cfg.defects,'defectId');\nfor(const [i,d] of cfg.defects.entries()){\n if(!obj(d)||!reqs.has(d.requirementId)){unmapped.push({kind:'defect',row:i+1,reason:'unknown_requirement_or_object'});continue;}\n if(!defectMap.has(d.requirementId))defectMap.set(d.requirementId,[]);\n defectMap.get(d.requirementId).push(d);\n}\nconst reviews=[];\nfor(const [requirementId,list] of reqs.entries()){\n const gaps=[];\n for(const testId of list){\n  const found=testMap.get(testId)||[];\n  if(found.length!==1){gaps.push({testId,reason:found.length?'ambiguous_test_records':'missing_test'});continue;}\n  const r=found[0];\n  if(r.testedVersion!==cfg.releaseVersion||r.outcome!=='pass'||!text(r.evidenceRef,300))gaps.push({testId,reason:'current_pass_evidence_required'});\n }\n for(const d of defectMap.get(requirementId)||[]){\n  const id=text(d.defectId,80)?d.defectId.trim():null;\n  if(!id||defectCounts.get(id)>1)gaps.push({defectId:id,reason:'invalid_or_duplicate_defect'});\n  else if(!['fixed','closed'].includes(d.status)||d.retestVersion!==cfg.releaseVersion||d.retestOutcome!=='pass'||!text(d.evidenceRef,300))gaps.push({defectId:id,reason:'current_defect_retest_evidence_required'});\n }\n reviews.push({requirementId,testCount:list.length,defectCount:(defectMap.get(requirementId)||[]).length,gaps,route:gaps.length?'follow_up_required':'evidence_ready_for_review'});\n}\nconst held=Boolean(unmapped.length)||reviews.some(r=>r.gaps.length);\nreturn [{json:{releaseVersion:cfg.releaseVersion,reviews,unmapped,overall:held?'review_blockers_present':'evidence_records_ready_for_review',releaseApproved:false}}];"
+      },
+      "id": "b0060000-0000-4000-8000-000000000063",
+      "name": "Review acceptance coverage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review acceptance coverage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

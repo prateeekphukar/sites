@@ -1,0 +1,50 @@
+{
+  "artifact_version": "Mock v3",
+  "feedback_items": [
+    {
+      "reference": "A1",
+      "version": "Mock v3",
+      "reviewer_role": "Marketing reviewer",
+      "criterion": "CTA color",
+      "requested_change": "Blue CTA"
+    },
+    {
+      "reference": "B1",
+      "version": "Mock v3",
+      "reviewer_role": "Brand reviewer",
+      "criterion": "CTA color",
+      "requested_change": "Green CTA"
+    }
+  ],
+  "comparisons": [
+    {
+      "references": [
+        "A1",
+        "B1"
+      ],
+      "classification": "same_version_incompatible",
+      "reason": "Requests apply to the identical CTA on Mock v3; the single color cannot satisfy both in the same state."
+    }
+  ],
+  "authority_status": "missing",
+  "decision_evidence": "No verified final approver or version-specific final color decision supplied.",
+  "resolution_status": "held_unresolved",
+  "options": [
+    {
+      "option": "Blue CTA",
+      "tradeoff": "Matches A1; B1 remains unaddressed and readability must be verified."
+    },
+    {
+      "option": "Green CTA",
+      "tradeoff": "Matches B1; A1 remains unaddressed and readability must be verified."
+    }
+  ],
+  "neutral_review_question": "Who has final authority for the CTA color on Mock v3, and which of the two options should we validate against the approved readability criterion?",
+  "manual_next_steps": [
+    "Confirm design decision owner and scope",
+    "Get version-specific decision before authorized changes",
+    "Retest readability once an option is selected"
+  ],
+  "resolved_or_edited_by_assistant": false,
+  "message_sent": false
+}

@@ -1,0 +1,68 @@
+{
+  "category": "code",
+  "count": 5,
+  "runtime": "Node.js 18+; tested Node v24.24.0",
+  "dependencies": [],
+  "tests": {
+    "command": "node --test test.mjs",
+    "passed": 36,
+    "failed": 0
+  },
+  "kits": [
+    {
+      "id": "scope-baseline-delta",
+      "workflow_family": "scope-baseline-delta",
+      "entrypoint": "scope-baseline-delta/index.mjs",
+      "runner": "run.mjs",
+      "sample": "scope-baseline-delta/sample.json",
+      "expected": "scope-baseline-delta/expected.json",
+      "guide": "scope-baseline-delta/README.md",
+      "graphic": "scope-baseline-delta/diagram.svg",
+      "qa": "6 behavior/negative cases plus actual CLI sample checked"
+    },
+    {
+      "id": "handoff-exception-remediation",
+      "workflow_family": "handoff-exception-remediation",
+      "entrypoint": "handoff-exception-remediation/index.mjs",
+      "runner": "run.mjs",
+      "sample": "handoff-exception-remediation/sample.json",
+      "expected": "handoff-exception-remediation/expected.json",
+      "guide": "handoff-exception-remediation/README.md",
+      "graphic": "handoff-exception-remediation/diagram.svg",
+      "qa": "6 behavior/negative cases plus actual CLI sample checked"
+    },
+    {
+      "id": "support-policy-escalation",
+      "workflow_family": "support-policy-escalation",
+      "entrypoint": "support-policy-escalation/index.mjs",
+      "runner": "run.mjs",
+      "sample": "support-policy-escalation/sample.json",
+      "expected": "support-policy-escalation/expected.json",
+      "guide": "support-policy-escalation/README.md",
+      "graphic": "support-policy-escalation/diagram.svg",
+      "qa": "6 behavior/negative cases plus actual CLI sample checked"
+    },
+    {
+      "id": "client-feedback-conflict-resolution",
+      "workflow_family": "client-feedback-conflict-resolution",
+      "entrypoint": "client-feedback-conflict-resolution/index.mjs",
+      "runner": "run.mjs",
+      "sample": "client-feedback-conflict-resolution/sample.json",
+      "expected": "client-feedback-conflict-resolution/expected.json",
+      "guide": "client-feedback-conflict-resolution/README.md",
+      "graphic": "client-feedback-conflict-resolution/diagram.svg",
+      "qa": "6 behavior/negative cases plus actual CLI sample checked"
+    },
+    {
+      "id": "change-impact-dependency-review",
+      "workflow_family": "change-impact-dependency-review",
+      "entrypoint": "change-impact-dependency-review/index.mjs",
+      "runner": "run.mjs",
+      "sample": "change-impact-dependency-review/sample.json",
+      "expected": "change-impact-dependency-review/expected.json",
+      "guide": "change-impact-dependency-review/README.md",
+      "graphic": "change-impact-dependency-review/diagram.svg",
+      "qa": "6 behavior/negative cases plus actual CLI sample checked"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Client Feedback Conflict Resolution Reviewer Input",
+  "type": "object",
+  "properties": {
+    "baseline_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "feedback": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "criterion_reference": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "source_role",
+          "statement",
+          "criterion_reference"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2
+    },
+    "known_decision_owner": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approved_decision_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "baseline_constraints",
+    "feedback",
+    "known_decision_owner",
+    "approved_decision_reference"
+  ],
+  "additionalProperties": false
+}

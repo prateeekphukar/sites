@@ -1,0 +1,24 @@
+{
+  "handoff_review_status": "blocked",
+  "exceptions": [
+    {
+      "criterion": "Exact sample-export field names",
+      "delivered_version": "v1",
+      "observed_mismatch": "Misspelled CSV header",
+      "observation_evidence": "Fictional E1",
+      "blocking": "yes",
+      "correction_proposal": "Inspect the v2 corrected header, reopen sample and compare exact field names against approved spec",
+      "corrected_version": "v2 claimed, unverified",
+      "retest_result": "not_tested",
+      "retest_evidence": "E3 relates to v1 only",
+      "recipient_acceptance_evidence": "Earlier v1 design approval does not establish v2 export acceptance",
+      "disposition": "open",
+      "next_manual_action": "Run controlled v2 export check; collect required recipient review after evidence-backed pass"
+    }
+  ],
+  "remaining_unknowns": [
+    "Actual v2 correction and v2 recipient review."
+  ],
+  "handoff_summary": "The sample-export mismatch remains blocking; no v2 retest or required acceptance is recorded.",
+  "production_changed_or_handoff_executed": false
+}

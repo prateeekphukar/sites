@@ -1,6 +1,6 @@
 """Validate every claimed template file against its manifest; no network or writes."""
 from pathlib import Path
-import csv, hashlib, json, xml.etree.ElementTree as ET, zipfile
+import csv, hashlib, json, re, xml.etree.ElementTree as ET, zipfile
 
 ROOT = Path(__file__).resolve().parent
 catalog = json.loads((ROOT / 'catalog.json').read_text())
@@ -45,6 +45,16 @@ for f in catalog.get('shared_product_files', []):
 if 'category_progress' in catalog:
     progress={k:0 for k in catalog['category_targets']}
     assert len({x['id'] for x in catalog['product_kits']})==len(catalog['product_kits'])
+    # Prevent count inflation when naming a category-local workflow twice.
+    def normalized(value):
+        return re.sub(r"[^a-z0-9]+", "-", value.casefold()).strip("-")
+    records=[(i["platform"], i["id"], i["workflow_family"]) for i in items]
+    records += [(i["category"], i["id"], i["workflow_family"]) for i in catalog["product_kits"]]
+    ids=[normalized(i[1]) for i in records]
+    pairs=[(i[0], normalized(i[2])) for i in records]
+    assert len(set(ids))==len(ids), "duplicate normalized product ID"
+    assert len(set(pairs))==len(pairs), "duplicate normalized category workflow family"
+    assert all(i[0] in progress and i[1] and i[2] for i in records)
     for i in items: progress[i['platform']]+=1
     for i in catalog['product_kits']: progress[i['category']]+=1
     progress['python']+=len(catalog['automation_commands'])

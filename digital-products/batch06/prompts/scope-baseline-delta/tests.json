@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Baseline missing",
+      "input": "New request, prior scope not supplied",
+      "expected": "Hold, unclear, no scope claim."
+    },
+    {
+      "case": "Incomparable estimates",
+      "input": "Baseline hours and revised days without basis",
+      "expected": "Effort delta null; request comparable units."
+    },
+    {
+      "case": "Unrelated approval",
+      "input": "Approval for footer; change to header",
+      "expected": "Incomplete approval; no implementation."
+    }
+  ]
+}

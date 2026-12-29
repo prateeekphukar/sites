@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Versioned dependency change impact review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0060000-0000-4000-8000-000000000051",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Manual synthetic fixture. Revise only for your authorized test input.\nreturn [{json:{\n  \"graphVersion\": \"G1\",\n  \"nodes\": [\n    \"A\",\n    \"B\",\n    \"C\",\n    \"D\",\n    \"E\"\n  ],\n  \"edges\": [\n    {\n      \"from\": \"A\",\n      \"to\": \"B\"\n    },\n    {\n      \"from\": \"A\",\n      \"to\": \"C\"\n    },\n    {\n      \"from\": \"B\",\n      \"to\": \"D\"\n    },\n    {\n      \"from\": \"C\",\n      \"to\": \"D\"\n    }\n  ],\n  \"rows\": [\n    {\n      \"changeId\": \"C1\",\n      \"nodeId\": \"A\",\n      \"graphVersion\": \"G1\"\n    },\n    {\n      \"changeId\": \"C2\",\n      \"nodeId\": \"B\",\n      \"graphVersion\": \"G1\"\n    },\n    {\n      \"changeId\": \"C3\",\n      \"nodeId\": \"E\",\n      \"graphVersion\": \"G1\"\n    },\n    {\n      \"changeId\": \"C4\",\n      \"nodeId\": \"D\",\n      \"graphVersion\": \"G0\"\n    },\n    {\n      \"changeId\": \"C5\",\n      \"nodeId\": \"Z\",\n      \"graphVersion\": \"G1\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0060000-0000-4000-8000-000000000052",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const incoming=$input.all();\nif(incoming.length!==1||!incoming[0]||!incoming[0].json||typeof incoming[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=incoming[0].json, rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array, at most 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst text=(v,max=120)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst int=(v,min=0,max=1000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;const t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t/86400000:null;};\nconst countsBy=(list,key)=>{const result=new Map();for(const r of list)if(obj(r)&&text(r[key],80)){const k=r[key].trim();result.set(k,(result.get(k)||0)+1);}return result;};\nconst idList=(v,max=1000)=>Array.isArray(v)&&v.length>0&&v.length<=max&&v.every(x=>text(x,80)&&x===x.trim())&&new Set(v).size===v.length;\nif(!text(cfg.graphVersion,80)||!idList(cfg.nodes,1000)||!Array.isArray(cfg.edges)||cfg.edges.length>5000)throw new Error('Provide graphVersion, distinct node IDs (1–1000), <=5000 edges');\nconst adj=new Map(cfg.nodes.map(n=>[n,new Set()])),indegree=new Map(cfg.nodes.map(n=>[n,0]));\nfor(const e of cfg.edges){\n if(!obj(e)||!adj.has(e.from)||!adj.has(e.to))throw new Error('Edge refers to unknown node');\n if(adj.get(e.from).has(e.to))throw new Error('Duplicate edge');\n adj.get(e.from).add(e.to);indegree.set(e.to,indegree.get(e.to)+1);\n}\nconst zero=cfg.nodes.filter(n=>indegree.get(n)===0);let visited=0;\nfor(let i=0;i<zero.length;i++){const n=zero[i];visited++;for(const child of adj.get(n)){const next=indegree.get(child)-1;indegree.set(child,next);if(!next)zero.push(child);}}\nif(visited!==cfg.nodes.length)return [{json:{graphVersion:cfg.graphVersion,graphStatus:'cycle_detected',unresolvedNodes:cfg.nodes.filter(n=>indegree.get(n)>0).sort(),results:[],changesApplied:0}}];\nconst counts=countsBy(rows,'changeId'),results=[];\nfor(const [i,r] of rows.entries()){\n if(!obj(r)){results.push({row:i+1,route:'held',reasons:['not_object']});continue;}\n const reasons=[],id=text(r.changeId,80)?r.changeId.trim():null;\n if(!id)reasons.push('invalid_change_id');else if(counts.get(id)>1)reasons.push('duplicate_change_id');\n if(r.graphVersion!==cfg.graphVersion)reasons.push('graph_version_mismatch');\n if(!adj.has(r.nodeId))reasons.push('unknown_node');\n if(reasons.length){results.push({row:i+1,changeId:id,route:'held',reasons});continue;}\n const direct=[...adj.get(r.nodeId)].sort();const downstream=new Set(direct),queue=[...direct];\n for(let j=0;j<queue.length;j++)for(const child of adj.get(queue[j]))if(!downstream.has(child)){downstream.add(child);queue.push(child);}\n results.push({row:i+1,changeId:id,nodeId:r.nodeId,direct,downstream:[...downstream].sort(),route:'review_impacts'});\n}\nreturn [{json:{graphVersion:cfg.graphVersion,graphStatus:'acyclic',results,changesApplied:0}}];"
+      },
+      "id": "b0060000-0000-4000-8000-000000000053",
+      "name": "Validate graph and impact",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Validate graph and impact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

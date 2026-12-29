@@ -1,0 +1,26 @@
+{
+  "case_alias": "Case A",
+  "policy_version": "Fictional v1",
+  "policy_matches": [
+    {
+      "clause_ref": "P-04",
+      "policy_limit": "Provide guidance only; setting modification requires account owner decision",
+      "case_fact": "Requested actual setting change",
+      "evidence_ref": "R1",
+      "fit": "outside"
+    }
+  ],
+  "frontline_authority": "outside_supplied_authority",
+  "escalation_recommendation": "manual_review",
+  "reviewer_role": "Account owner per P-04",
+  "missing_evidence": [
+    "Owner authorization for this specific setting change"
+  ],
+  "internal_review_note": "Frontline cannot execute the requested change under fictional P-04. Refer for owner review; provide only approved guidance if requested separately.",
+  "manual_next_steps": [
+    "Verify specific authorization via approved channel",
+    "Record reviewer decision before authorized workflow proceeds"
+  ],
+  "case_action_made": false,
+  "external_message_sent": false
+}

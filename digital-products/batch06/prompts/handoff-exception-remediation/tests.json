@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Stale retest",
+      "input": "v2 corrected but pass relates to v1",
+      "expected": "Not tested for v2; open."
+    },
+    {
+      "case": "Retest passed no required recipient acceptance",
+      "input": "Evidence-backed v2 pass; recipient decision absent",
+      "expected": "Open until required acceptance."
+    },
+    {
+      "case": "Unknown handoff criterion",
+      "input": "Recipient says broken without agreed expected result",
+      "expected": "Record observation; blocking unknown, request criterion."
+    }
+  ]
+}

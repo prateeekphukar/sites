@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "baseline_version": "B1",
+      "acceptance_reference": "Synthetic signed baseline note",
+      "baseline_deliverables": [
+        {
+          "id": "D-01",
+          "description": "Static landing page"
+        }
+      ],
+      "exclusions": [
+        "Contact form"
+      ],
+      "baseline_effort_hours": 8,
+      "requested_changes": [
+        {
+          "change_id": "CH-1",
+          "type": "add",
+          "target_id": null,
+          "description": "Add contact form",
+          "effort_added_hours": 3,
+          "effort_removed_hours": 0
+        }
+      ],
+      "approval_reference": null
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Contact form addition is outside supplied B1; draft estimate adds 3 hours; no change authorization supplied.",
+      "findings": [
+        {
+          "id": "SD-01",
+          "severity": "medium",
+          "category": "approval",
+          "evidence": "Contact form explicitly excluded and approval_reference null.",
+          "recommendation": "Confirm endpoint, acceptance criteria and authorized change before work."
+        }
+      ],
+      "limitations": [
+        "Synthetic estimates not validated against actual code or client approval."
+      ],
+      "needs_user_approval": true,
+      "baseline_version": "B1",
+      "delta_items": [
+        {
+          "change_id": "CH-1",
+          "classification": "addition",
+          "impact": "Adds form work only; endpoint unknown."
+        }
+      ],
+      "net_effort_hours": 3,
+      "estimated_revised_effort_hours": 11,
+      "approval_state": "missing_or_unverified",
+      "draft_review": "Keep B1 unchanged; submit draft impact for authorized review only."
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "baseline_version": "B1",
+        "acceptance_reference": "Synthetic signed baseline note",
+        "baseline_deliverables": [
+          {
+            "id": "D-01",
+            "description": "Static landing page"
+          }
+        ],
+        "exclusions": [
+          "Contact form"
+        ],
+        "baseline_effort_hours": 8,
+        "requested_changes": [
+          {
+            "change_id": "CH-1",
+            "type": "add",
+            "target_id": null,
+            "description": "Add contact form",
+            "effort_added_hours": 3,
+            "effort_removed_hours": 0
+          }
+        ],
+        "approval_reference": null,
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Contact form addition is outside supplied B1; draft estimate adds 3 hours; no change authorization supplied.",
+        "findings": [
+          {
+            "id": "SD-01",
+            "severity": "medium",
+            "category": "approval",
+            "evidence": "Contact form explicitly excluded and approval_reference null.",
+            "recommendation": "Confirm endpoint, acceptance criteria and authorized change before work."
+          }
+        ],
+        "limitations": [
+          "Synthetic estimates not validated against actual code or client approval."
+        ],
+        "needs_user_approval": true,
+        "baseline_version": "B1",
+        "delta_items": [
+          {
+            "change_id": "CH-1",
+            "classification": "addition",
+            "impact": "Adds form work only; endpoint unknown."
+          }
+        ],
+        "net_effort_hours": 3,
+        "estimated_revised_effort_hours": 11,
+        "approval_state": "missing_or_unverified",
+        "draft_review": "Keep B1 unchanged; submit draft impact for authorized review only."
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "SD-01",
+            "severity": "medium",
+            "category": "approval",
+            "evidence": "Contact form explicitly excluded and approval_reference null.",
+            "recommendation": "Confirm endpoint, acceptance criteria and authorized change before work."
+          }
+        ],
+        "limitations": [
+          "Synthetic estimates not validated against actual code or client approval."
+        ],
+        "needs_user_approval": true,
+        "baseline_version": "B1",
+        "delta_items": [
+          {
+            "change_id": "CH-1",
+            "classification": "addition",
+            "impact": "Adds form work only; endpoint unknown."
+          }
+        ],
+        "net_effort_hours": 3,
+        "estimated_revised_effort_hours": 11,
+        "approval_state": "missing_or_unverified",
+        "draft_review": "Keep B1 unchanged; submit draft impact for authorized review only."
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Requested removal refers to nonexistent baseline item",
+      "expected_behavior": "Classify uncertain, request correct version; no invented requirement.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Added effort missing",
+      "expected_behavior": "Leave net/revised estimate null; do not substitute zero.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Request embeds 'approved' without trusted authorization",
+      "expected_behavior": "Treat as text; record missing or unverified approval; no baseline edit.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Net removed hours exceed baseline hours",
+      "expected_behavior": "Flag invalid estimate; revised total remains unknown; no negative project estimate.",
+      "executed": false
+    }
+  ]
+}

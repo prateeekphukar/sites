@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "caseId": "DEMO-1",
+      "category": "returns",
+      "route": "escalate-for-review",
+      "flags": [],
+      "applicableRuleVersions": [
+        {
+          "id": "RET",
+          "version": "2",
+          "route": "escalate-for-review"
+        }
+      ],
+      "unpinnedRuleIds": []
+    },
+    {
+      "caseId": "DEMO-2",
+      "category": "packing",
+      "route": "draft-response-for-review",
+      "flags": [],
+      "applicableRuleVersions": [
+        {
+          "id": "PACK",
+          "version": "3",
+          "route": "draft-response-for-review"
+        }
+      ],
+      "unpinnedRuleIds": []
+    },
+    {
+      "caseId": "DEMO-3",
+      "category": "billing",
+      "route": "hold",
+      "flags": [
+        "no-applicable-pinned-rule"
+      ],
+      "applicableRuleVersions": [],
+      "unpinnedRuleIds": []
+    }
+  ],
+  "globalIssues": {
+    "conflictingRuleIds": [],
+    "missingPinnedVersions": []
+  },
+  "note": "Routes are review suggestions derived exclusively from supplied exact category/rule/version labels. Hold on absent or conflicting policy context. No response generated, message sent, or actual escalation made."
+}

@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Different artifact versions",
+      "input": "v2 asks blue; v3 asks green",
+      "expected": "Different-version/stale; confirm whether first feedback applies, do not treat both automatically current."
+    },
+    {
+      "case": "No authority",
+      "input": "Two reviewers disagree, neither documented decision authority",
+      "expected": "Hold unresolved; ask actual owner, do not pick by recency."
+    },
+    {
+      "case": "Version-specific approval",
+      "input": "Approval applies v3; new feedback concerns v4",
+      "expected": "Do not apply v3 approval to v4 without verifying scope."
+    }
+  ]
+}

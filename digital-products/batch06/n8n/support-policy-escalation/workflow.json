@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Versioned support escalation and redaction review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0060000-0000-4000-8000-000000000031",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Manual synthetic fixture. Revise only for your authorized test input.\nreturn [{json:{\n  \"policyVersion\": \"P2\",\n  \"rules\": [\n    {\n      \"id\": \"POL-01\",\n      \"version\": \"P2\",\n      \"topic\": \"delivery\",\n      \"severity\": \"low\",\n      \"route\": \"standard_review\"\n    },\n    {\n      \"id\": \"POL-02\",\n      \"version\": \"P2\",\n      \"topic\": \"refund\",\n      \"severity\": \"high\",\n      \"route\": \"specialist_review\"\n    },\n    {\n      \"id\": \"POL-X\",\n      \"version\": \"P2\",\n      \"topic\": \"delivery\",\n      \"severity\": \"high\",\n      \"route\": \"standard_review\"\n    },\n    {\n      \"id\": \"POL-X\",\n      \"version\": \"P2\",\n      \"topic\": \"delivery\",\n      \"severity\": \"high\",\n      \"route\": \"specialist_review\"\n    }\n  ],\n  \"rows\": [\n    {\n      \"caseId\": \"C1\",\n      \"ruleId\": \"POL-01\",\n      \"policyVersion\": \"P2\",\n      \"topic\": \"delivery\",\n      \"severity\": \"low\",\n      \"claimedRoute\": \"standard_review\",\n      \"message\": \"Synthetic delivery question\"\n    },\n    {\n      \"caseId\": \"C2\",\n      \"ruleId\": \"POL-X\",\n      \"policyVersion\": \"P2\",\n      \"topic\": \"delivery\",\n      \"severity\": \"high\",\n      \"message\": \"Conflicting rule\"\n    },\n    {\n      \"caseId\": \"C3\",\n      \"ruleId\": \"POL-02\",\n      \"policyVersion\": \"P1\",\n      \"topic\": \"refund\",\n      \"severity\": \"high\",\n      \"message\": \"Old version reference\"\n    },\n    {\n      \"caseId\": \"C4\",\n      \"ruleId\": \"POL-01\",\n      \"policyVersion\": \"P2\",\n      \"topic\": \"delivery\",\n      \"severity\": \"low\",\n      \"message\": \"Synthetic sample@example.org address\"\n    },\n    {\n      \"caseId\": \"C5\",\n      \"ruleId\": \"UNKNOWN\",\n      \"policyVersion\": \"P2\",\n      \"topic\": \"delivery\",\n      \"severity\": \"low\",\n      \"message\": \"Unclear rule\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0060000-0000-4000-8000-000000000032",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const incoming=$input.all();\nif(incoming.length!==1||!incoming[0]||!incoming[0].json||typeof incoming[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=incoming[0].json, rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array, at most 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst text=(v,max=120)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst int=(v,min=0,max=1000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;const t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t/86400000:null;};\nconst countsBy=(list,key)=>{const result=new Map();for(const r of list)if(obj(r)&&text(r[key],80)){const k=r[key].trim();result.set(k,(result.get(k)||0)+1);}return result;};\nconst idList=(v,max=1000)=>Array.isArray(v)&&v.length>0&&v.length<=max&&v.every(x=>text(x,80)&&x===x.trim())&&new Set(v).size===v.length;\nconst routes=new Set(['standard_review','specialist_review','privacy_review']);\nif(!text(cfg.policyVersion,80)||!Array.isArray(cfg.rules)||!cfg.rules.length||cfg.rules.length>500)throw new Error('Provide policyVersion and 1–500 explicit rules');\nfor(const r of cfg.rules)if(!obj(r)||!text(r.id,80)||!text(r.version,80)||!text(r.topic,80)||!text(r.severity,80)||!routes.has(r.route))throw new Error('Malformed rule');\nconst counts=countsBy(rows,'caseId'),results=[];\nfor(const [i,r] of rows.entries()){\n if(!obj(r)){results.push({row:i+1,route:'human_hold',reasons:['not_object'],rawTextOmitted:true});continue;}\n const reasons=[],id=text(r.caseId,80)?r.caseId.trim():null;\n if(!id||!/^[a-zA-Z0-9_-]{1,80}$/.test(id))reasons.push('invalid_case_id');else if(counts.get(id)>1)reasons.push('duplicate_case_id');\n if(r.policyVersion!==cfg.policyVersion)reasons.push('stale_or_missing_policy_version');\n if(!text(r.ruleId,80)||!text(r.topic,80)||!text(r.severity,80))reasons.push('missing_rule_context');\n const matches=cfg.rules.filter(p=>p.id===r.ruleId&&p.version===r.policyVersion&&p.version===cfg.policyVersion&&p.topic===r.topic&&p.severity===r.severity);\n const options=new Set(matches.map(x=>x.route));\n if(!options.size)reasons.push('no_matching_current_rule');\n else if(options.size>1)reasons.push('contradictory_matching_rules');\n if(matches.length>1&&options.size===1)reasons.push('duplicate_matching_rules');\n const matched=options.size===1?Array.from(options)[0]:null;\n if(r.claimedRoute!==undefined&&(!routes.has(r.claimedRoute)||r.claimedRoute!==matched))reasons.push('claimed_route_conflict');\n if(!text(r.message,2000))reasons.push('missing_or_oversize_message');\n else if(/[^\\s@]+@[^\\s@]+\\.[^\\s@]+|(?:\\+?\\d[\\d\\s()-]{7,}\\d)|\\b(?:password|token|api[_ -]?key)\\b/i.test(r.message))reasons.push('possible_sensitive_pattern');\n results.push({row:i+1,caseId:id&&/^[a-zA-Z0-9_-]{1,80}$/.test(id)?id:null,route:reasons.length?'human_hold':matched,reasons,rawTextOmitted:true});\n}\nreturn [{json:{policyVersion:cfg.policyVersion,results,held:results.filter(x=>x.route==='human_hold').length,repliesSent:0}}];"
+      },
+      "id": "b0060000-0000-4000-8000-000000000033",
+      "name": "Match rules or human hold",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Match rules or human hold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

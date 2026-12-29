@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Versioned scope baseline delta review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0060000-0000-4000-8000-000000000011",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Manual synthetic fixture. Revise only for your authorized test input.\nreturn [{json:{\n  \"baseline\": {\n    \"version\": \"V1\",\n    \"items\": [\n      {\n        \"itemId\": \"D1\",\n        \"hours\": 4,\n        \"description\": \"Landing page\",\n        \"criteria\": \"Responsive layout\"\n      },\n      {\n        \"itemId\": \"D2\",\n        \"hours\": 2,\n        \"description\": \"Contact form\",\n        \"criteria\": \"Validation\"\n      }\n    ]\n  },\n  \"rows\": [\n    {\n      \"changeId\": \"C1\",\n      \"baseVersion\": \"V1\",\n      \"itemId\": \"D1\",\n      \"operation\": \"modify\",\n      \"hours\": 6,\n      \"description\": \"Landing page with FAQs\",\n      \"criteria\": \"Responsive layout and FAQs\"\n    },\n    {\n      \"changeId\": \"C2\",\n      \"baseVersion\": \"V0\",\n      \"itemId\": \"D2\",\n      \"operation\": \"remove\"\n    },\n    {\n      \"changeId\": \"C3\",\n      \"baseVersion\": \"V1\",\n      \"itemId\": \"D3\",\n      \"operation\": \"add\",\n      \"hours\": 3,\n      \"description\": \"Help section\",\n      \"criteria\": \"Copy reviewed\"\n    },\n    {\n      \"changeId\": \"C4\",\n      \"baseVersion\": \"V1\",\n      \"itemId\": \"D9\",\n      \"operation\": \"remove\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0060000-0000-4000-8000-000000000012",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const incoming=$input.all();\nif(incoming.length!==1||!incoming[0]||!incoming[0].json||typeof incoming[0].json!=='object')throw new Error('Expected one fixture envelope');\nconst cfg=incoming[0].json, rows=cfg.rows;\nif(!Array.isArray(rows)||rows.length>10000)throw new Error('rows must be an array, at most 10000 records');\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst text=(v,max=120)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max;\nconst int=(v,min=0,max=1000000)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst day=v=>{if(typeof v!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(v))return null;const t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?t/86400000:null;};\nconst countsBy=(list,key)=>{const result=new Map();for(const r of list)if(obj(r)&&text(r[key],80)){const k=r[key].trim();result.set(k,(result.get(k)||0)+1);}return result;};\nconst idList=(v,max=1000)=>Array.isArray(v)&&v.length>0&&v.length<=max&&v.every(x=>text(x,80)&&x===x.trim())&&new Set(v).size===v.length;\nconst b=cfg.baseline;\nif(!obj(b)||!text(b.version,80)||!Array.isArray(b.items)||b.items.length>1000)throw new Error('Provide valid baseline snapshot/version');\nconst original=new Map();\nfor(const item of b.items){if(!obj(item)||!text(item.itemId,80)||item.itemId!==item.itemId.trim()||original.has(item.itemId)||!int(item.hours)||!text(item.description,500)||!text(item.criteria,500))throw new Error('Invalid or duplicate baseline line');original.set(item.itemId,item);}\nconst counts=countsBy(rows,'changeId'),targets=countsBy(rows,'itemId'),results=[];\nfor(const [i,r] of rows.entries()){\n if(!obj(r)){results.push({row:i+1,route:'held',reasons:['not_object']});continue;}\n const id=text(r.changeId,80)?r.changeId.trim():null,target=text(r.itemId,80)?r.itemId.trim():null, reasons=[];\n if(!id)reasons.push('invalid_change_id');else if(counts.get(id)>1)reasons.push('duplicate_change_id');\n if(r.baseVersion!==b.version)reasons.push('baseline_version_mismatch');\n if(!target)reasons.push('invalid_target');else if(targets.get(target)>1)reasons.push('multiple_proposals_same_target');\n if(!['add','modify','remove'].includes(r.operation))reasons.push('unknown_operation');\n const old=original.get(target);\n if((r.operation==='modify'||r.operation==='remove')&&!old)reasons.push('target_not_in_baseline');\n if(r.operation==='add'&&old)reasons.push('target_already_in_baseline');\n if(r.operation==='add'||r.operation==='modify'){\n  if(!int(r.hours)||!text(r.description,500)||!text(r.criteria,500))reasons.push('incomplete_proposed_scope');\n }\n const delta=reasons.length?null:(r.operation==='remove'?0:r.hours)-(old?old.hours:0);\n results.push({row:i+1,changeId:id,itemId:target,operation:r.operation,baselineHours:old?old.hours:null,deltaHours:delta,route:reasons.length?'held':'ready_for_owner_review',reasons});\n}\nreturn [{json:{baselineVersion:b.version,baselineHours:Array.from(original.values()).reduce((s,i)=>s+i.hours,0),results,appliedChanges:0,approvalsMade:0}}];"
+      },
+      "id": "b0060000-0000-4000-8000-000000000013",
+      "name": "Review proposed changes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review proposed changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
