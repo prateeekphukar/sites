@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "count",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "total": 47,
+      "n": 8,
+      "lo": 5,
+      "hi": 6,
+      "claimed_q": 5,
+      "claimed_r": 7,
+      "claimed_low": 1,
+      "claimed_high": 7,
+      "claimed_max": 6,
+      "claimed_within": true
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "47/8 q5 r7; 1 low 7 high max6 within5..6. Change hi5 truthful false still held.",
+      "limitations": [
+        "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "q": 5,
+      "r": 7,
+      "low_count": 1,
+      "high_count": 7,
+      "maximum": 6,
+      "within": true,
+      "q_delta": 0,
+      "r_delta": 0,
+      "low_delta": 0,
+      "high_delta": 0,
+      "max_delta": 0,
+      "flag_matches": true,
+      "claims_match": true
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_or_alternate",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "total": 47,
+        "n": 8,
+        "lo": 5,
+        "hi": 5,
+        "claimed_q": 5,
+        "claimed_r": 7,
+        "claimed_low": 1,
+        "claimed_high": 7,
+        "claimed_max": 6,
+        "claimed_within": false
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Alternate fictional arithmetic and independent claims.",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "condition_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Alternate fictional arithmetic and independent claims.",
+            "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+          }
+        ],
+        "q": 5,
+        "r": 7,
+        "low_count": 1,
+        "high_count": 7,
+        "maximum": 6,
+        "within": false,
+        "q_delta": 0,
+        "r_delta": 0,
+        "low_delta": 0,
+        "high_delta": 0,
+        "max_delta": 0,
+        "flag_matches": true,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "total": 47,
+        "n": 8,
+        "lo": 5,
+        "hi": 6,
+        "claimed_q": 5,
+        "claimed_r": 7,
+        "claimed_low": 1,
+        "claimed_high": 7,
+        "claimed_max": 6,
+        "claimed_within": true,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "total": 47,
+        "n": 0,
+        "lo": 5,
+        "hi": 6,
+        "claimed_q": 5,
+        "claimed_r": 7,
+        "claimed_low": 1,
+        "claimed_high": 7,
+        "claimed_max": 6,
+        "claimed_within": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "47/8 q5 r7; 1 low 7 high max6 within5..6. Change hi5 truthful false still held.",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "q": 5,
+        "r": 7,
+        "low_count": 1,
+        "high_count": 7,
+        "maximum": 6,
+        "within": true,
+        "q_delta": 0,
+        "r_delta": 0,
+        "low_delta": 0,
+        "high_delta": 0,
+        "max_delta": 0,
+        "flag_matches": true,
+        "claims_match": true
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "ready",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "q": 5,
+        "r": 7,
+        "low_count": 1,
+        "high_count": 7,
+        "maximum": 6,
+        "within": true,
+        "q_delta": 0,
+        "r_delta": 0,
+        "low_delta": 0,
+        "high_delta": 0,
+        "max_delta": 0,
+        "flag_matches": true,
+        "claims_match": true
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "T47 N8 lo5 hi6",
+      "expected_behavior": "q5 r7 low1 high7 max6 within true.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "hi5, claim outside false",
+      "expected_behavior": "Claims exact but outside held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "T divisible by N",
+      "expected_behavior": "r0; max=q, no high groups.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "N0, lo>hi, missing claim",
+      "expected_behavior": "Invalid, no guessed count.",
+      "executed": false
+    }
+  ]
+}

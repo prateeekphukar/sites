@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old any-divisible counterexample",
+    "input_change": "6/10 and4/12 claimed cycle30",
+    "expected": "Minimal15, mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact reduced cycle",
+    "input_change": "c1=5,c2=3",
+    "expected": "L15 bunch9/5",
+    "model_executed": false
+  },
+  {
+    "scenario": "Common gcd case",
+    "input_change": "4/8,3/9",
+    "expected": "L6 counts3/2",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero denominator",
+    "input_change": "b1=0",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate variety evidence",
+    "input_change": "EA1 reused",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record with evidence",
+    "expected": "Separate unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID retaining required key",
+    "expected": "Hold known group, null arithmetic",
+    "model_executed": false
+  }
+]

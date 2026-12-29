@@ -1,0 +1,127 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "count"
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2",
+      "varieties": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "key": "G2",
+      "version": "V2",
+      "varieties": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "key": "G3",
+      "version": "V2",
+      "varieties": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "count",
+      "varieties": [
+        {
+          "alias": "A",
+          "evidence": "EA1",
+          "a": 6,
+          "b": 10
+        },
+        {
+          "alias": "B",
+          "evidence": "EB1",
+          "a": 4,
+          "b": 12
+        }
+      ],
+      "claim": {
+        "c1": 5,
+        "c2": 3,
+        "L": 15,
+        "bunch1": 9,
+        "bunch2": 5
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "count",
+      "varieties": [
+        {
+          "alias": "A",
+          "evidence": "EA2",
+          "a": 6,
+          "b": 10
+        },
+        {
+          "alias": "B",
+          "evidence": "EB2",
+          "a": 4,
+          "b": 12
+        }
+      ],
+      "claim": {
+        "c1": 5,
+        "c2": 3,
+        "L": 30,
+        "bunch1": 18,
+        "bunch2": 10
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "count",
+      "varieties": [
+        {
+          "alias": "A",
+          "evidence": "EA3",
+          "a": 4,
+          "b": 8
+        },
+        {
+          "alias": "B",
+          "evidence": "EB3",
+          "a": 3,
+          "b": 9
+        }
+      ],
+      "claim": {
+        "c1": 2,
+        "c2": 3,
+        "L": 6,
+        "bunch1": 3,
+        "bunch2": 2
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "scope": "Supplied fictional count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "EA1",
+        "EB1"
+      ],
+      "reason": "Reduced denominators5 and3, minimal common cycle15, equivalent counts9 and5.",
+      "c1": 5,
+      "c2": 3,
+      "L": 15,
+      "bunch1": 9,
+      "bunch2": 5,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "mismatch",
+      "refs": [
+        "E2",
+        "EA2",
+        "EB2"
+      ],
+      "reason": "Cycle30 is divisible but not least common cycle15.",
+      "c1": 5,
+      "c2": 3,
+      "L": 15,
+      "bunch1": 9,
+      "bunch2": 5,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3",
+        "EA3",
+        "EB3"
+      ],
+      "reason": "Reduced denominators2 and3, L6, equivalent counts3/2.",
+      "c1": 2,
+      "c2": 3,
+      "L": 6,
+      "bunch1": 3,
+      "bunch2": 2,
+      "claims_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "valid_groups": 3,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic arithmetic only; no actual procurement, allocation, substitute, flower selection/design, price or action."
+  ],
+  "external_action_taken": false
+}

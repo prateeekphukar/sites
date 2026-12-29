@@ -1,0 +1,85 @@
+{
+  "scope": "Supplied fictional count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "EP1",
+        "EP2"
+      ],
+      "reason": "Enumerated best cover i1,j2 total30 excess1.",
+      "i": 1,
+      "j": 2,
+      "total": 30,
+      "excess": 1,
+      "feasible": true,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "mismatch",
+      "refs": [
+        "E2",
+        "EP3",
+        "EP4"
+      ],
+      "reason": "Feasible claimed35 is not lex-min excess cover30.",
+      "i": 1,
+      "j": 2,
+      "total": 30,
+      "excess": 1,
+      "feasible": true,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "EP5",
+        "EP6"
+      ],
+      "reason": "Maximum cover19<29; infeasible even truthful claim.",
+      "i": null,
+      "j": null,
+      "total": null,
+      "excess": null,
+      "feasible": false,
+      "claims_match": true
+    },
+    {
+      "key": "G4",
+      "status": "verified",
+      "refs": [
+        "E4",
+        "EP7",
+        "EP8"
+      ],
+      "reason": "D0 selects zero/zero under lex rule.",
+      "i": 0,
+      "j": 0,
+      "total": 0,
+      "excess": 0,
+      "feasible": true,
+      "claims_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 2,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "valid_groups": 4,
+    "feasible_groups": 3,
+    "exact_verified_groups": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic arithmetic only; no actual procurement, allocation, substitute, flower selection/design, price or action."
+  ],
+  "external_action_taken": false
+}

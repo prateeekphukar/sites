@@ -1,0 +1,112 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "count"
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2"
+    },
+    {
+      "key": "G2",
+      "version": "V2"
+    },
+    {
+      "key": "G3",
+      "version": "V2"
+    },
+    {
+      "key": "G4",
+      "version": "V2"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "count",
+      "T": 47,
+      "N": 8,
+      "lo": 5,
+      "hi": 6,
+      "claim": {
+        "q": 5,
+        "r": 7,
+        "low": 1,
+        "high": 7,
+        "max": 6,
+        "within": true
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "count",
+      "T": 47,
+      "N": 8,
+      "lo": 5,
+      "hi": 6,
+      "claim": {
+        "q": 5,
+        "r": 7,
+        "low": 7,
+        "high": 1,
+        "max": 6,
+        "within": true
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "count",
+      "T": 47,
+      "N": 8,
+      "lo": 5,
+      "hi": 5,
+      "claim": {
+        "q": 5,
+        "r": 7,
+        "low": 1,
+        "high": 7,
+        "max": 6,
+        "within": false
+      }
+    },
+    {
+      "type": "record",
+      "key": "G4",
+      "version": "V2",
+      "id": "O4",
+      "ref": "E4",
+      "unit": "count",
+      "T": 0,
+      "N": 8,
+      "lo": 0,
+      "hi": 0,
+      "claim": {
+        "q": 0,
+        "r": 0,
+        "low": 8,
+        "high": 0,
+        "max": 0,
+        "within": true
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

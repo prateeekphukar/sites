@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Floral Balanced Stem Count Quotient Remainder Audit Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "q": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "r": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "low_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "high_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "maximum": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "within": {
+      "type": "boolean"
+    },
+    "q_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "r_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "low_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "high_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "max_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "flag_matches": {
+      "type": "boolean"
+    },
+    "claims_match": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "q",
+    "r",
+    "low_count",
+    "high_count",
+    "maximum",
+    "within",
+    "q_delta",
+    "r_delta",
+    "low_delta",
+    "high_delta",
+    "max_delta",
+    "flag_matches",
+    "claims_match"
+  ],
+  "additionalProperties": false
+}

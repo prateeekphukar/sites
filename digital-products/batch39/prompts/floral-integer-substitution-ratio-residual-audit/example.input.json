@@ -1,0 +1,106 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "count"
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2",
+      "original": "ORIG",
+      "substitute": "SUB"
+    },
+    {
+      "key": "G2",
+      "version": "V2",
+      "original": "ORIG",
+      "substitute": "SUB"
+    },
+    {
+      "key": "G3",
+      "version": "V2",
+      "original": "ORIG",
+      "substitute": "SUB"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "count",
+      "original": "ORIG",
+      "original_evidence": "EO1",
+      "substitute": "SUB",
+      "substitute_evidence": "ES1",
+      "N": 17,
+      "P": 8,
+      "A": 10,
+      "r": 2,
+      "s": 3,
+      "claim": {
+        "k": 3,
+        "equivalent": 6,
+        "used": 9,
+        "unmet": 3,
+        "unused": 1
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "count",
+      "original": "ORIG",
+      "original_evidence": "EO2",
+      "substitute": "SUB",
+      "substitute_evidence": "ES2",
+      "N": 17,
+      "P": 8,
+      "A": 10,
+      "r": 2,
+      "s": 3,
+      "claim": {
+        "k": 4,
+        "equivalent": 8,
+        "used": 12,
+        "unmet": 1,
+        "unused": 0
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "count",
+      "original": "ORIG",
+      "original_evidence": "EO3",
+      "substitute": "SUB",
+      "substitute_evidence": "ES3",
+      "N": 8,
+      "P": 8,
+      "A": 10,
+      "r": 2,
+      "s": 3,
+      "claim": {
+        "k": 0,
+        "equivalent": 0,
+        "used": 0,
+        "unmet": 0,
+        "unused": 10
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

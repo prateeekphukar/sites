@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Floral Two Variety Zero Remainder Cycle Audit Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "c1": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "c2": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "cycle": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "bunch_1": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "bunch_2": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "c1_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "c2_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "cycle_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "bunch_1_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "bunch_2_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "claims_match": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "c1",
+    "c2",
+    "cycle",
+    "bunch_1",
+    "bunch_2",
+    "c1_delta",
+    "c2_delta",
+    "cycle_delta",
+    "bunch_1_delta",
+    "bunch_2_delta",
+    "claims_match"
+  ],
+  "additionalProperties": false
+}

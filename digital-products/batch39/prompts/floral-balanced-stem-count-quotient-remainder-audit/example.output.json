@@ -1,0 +1,81 @@
+{
+  "scope": "Supplied fictional count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "47=8×5+7, low count1 high7, max6 within5..6.",
+      "q": 5,
+      "r": 7,
+      "low": 1,
+      "high": 7,
+      "max": 6,
+      "within": true,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "mismatch",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Low/high counts reversed despite same N; exact quotient/remainder requires1/7.",
+      "q": 5,
+      "r": 7,
+      "low": 1,
+      "high": 7,
+      "max": 6,
+      "within": true,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Correct claims but maximum6 exceeds supplied upper5.",
+      "q": 5,
+      "r": 7,
+      "low": 1,
+      "high": 7,
+      "max": 6,
+      "within": false,
+      "claims_match": true
+    },
+    {
+      "key": "G4",
+      "status": "verified",
+      "refs": [
+        "E4"
+      ],
+      "reason": "Explicit zero total, 8 low groups size0, high0, max0.",
+      "q": 0,
+      "r": 0,
+      "low": 8,
+      "high": 0,
+      "max": 0,
+      "within": true,
+      "claims_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 2,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "valid_groups": 4,
+    "within_groups": 3,
+    "exact_verified_groups": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic arithmetic only; no actual procurement, allocation, substitute, flower selection/design, price or action."
+  ],
+  "external_action_taken": false
+}

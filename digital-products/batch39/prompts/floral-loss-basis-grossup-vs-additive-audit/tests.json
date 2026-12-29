@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old additive-as-gross counterexample",
+    "input_change": "N90 p1000, claim G99",
+    "expected": "Actual gross-up100 gap1, mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact both",
+    "input_change": "G1 99/100/1",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero target",
+    "input_change": "N0",
+    "expected": "A0 G0 gap0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero p",
+    "input_change": "p0",
+    "expected": "A=G=N",
+    "model_executed": false
+  },
+  {
+    "scenario": "Invalid denominator",
+    "input_change": "p10000",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record with evidence",
+    "expected": "Separate unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID retaining required key",
+    "expected": "Hold known group, null arithmetic",
+    "model_executed": false
+  }
+]

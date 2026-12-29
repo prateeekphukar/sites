@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old duplicated flex counterexample",
+    "input_change": "10,9 demands; 7,3 covered; pool5",
+    "expected": "Deficits3,6 total9, unmet4 not0; covered15",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact sufficient flex",
+    "input_change": "G2 pool9",
+    "expected": "Unmet0 coverage19",
+    "model_executed": false
+  },
+  {
+    "scenario": "Dedicated surplus",
+    "input_change": "G3 xA20, B3, S0",
+    "expected": "B unmet6 not covered by A surplus",
+    "model_executed": false
+  },
+  {
+    "scenario": "Pool alias equals role",
+    "input_change": "FLEX=A",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear pool evidence",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record with evidence",
+    "expected": "Separate unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID retaining required key",
+    "expected": "Hold known group, null arithmetic",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Floral Loss Basis Grossup Versus Additive Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "count"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "N": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "p_bps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+    },
+    "claimed_additive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000000
+    },
+    "claimed_grossup": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000000000
+    },
+    "claimed_gap": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "N",
+    "p_bps",
+    "claimed_additive",
+    "claimed_grossup",
+    "claimed_gap"
+  ],
+  "additionalProperties": false
+}

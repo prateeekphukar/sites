@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "count",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "varieties": [
+        {
+          "alias": "V-A",
+          "a": 6,
+          "b": 10,
+          "evidence": "VE1"
+        },
+        {
+          "alias": "V-B",
+          "a": 4,
+          "b": 12,
+          "evidence": "VE2"
+        }
+      ],
+      "claimed_c1": 5,
+      "claimed_c2": 3,
+      "claimed_cycle": 15,
+      "claimed_bunch_1": 8,
+      "claimed_bunch_2": 5
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "6/10 requires c1=5;4/12 c2=3; L15, bunch9/5. Claim8 for first held.",
+      "limitations": [
+        "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "condition_or_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "6/10 requires c1=5;4/12 c2=3; L15, bunch9/5. Claim8 for first held.",
+          "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+        }
+      ],
+      "c1": 5,
+      "c2": 3,
+      "cycle": 15,
+      "bunch_1": 9,
+      "bunch_2": 5,
+      "c1_delta": 0,
+      "c2_delta": 0,
+      "cycle_delta": 0,
+      "bunch_1_delta": 1,
+      "bunch_2_delta": 0,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_or_alternate",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "varieties": [
+          {
+            "alias": "V-A",
+            "a": 6,
+            "b": 10,
+            "evidence": "VE1"
+          },
+          {
+            "alias": "V-B",
+            "a": 4,
+            "b": 12,
+            "evidence": "VE2"
+          }
+        ],
+        "claimed_c1": 5,
+        "claimed_c2": 3,
+        "claimed_cycle": 15,
+        "claimed_bunch_1": 9,
+        "claimed_bunch_2": 5
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate fictional arithmetic and independent claims.",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "c1": 5,
+        "c2": 3,
+        "cycle": 15,
+        "bunch_1": 9,
+        "bunch_2": 5,
+        "c1_delta": 0,
+        "c2_delta": 0,
+        "cycle_delta": 0,
+        "bunch_1_delta": 0,
+        "bunch_2_delta": 0,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "varieties": [
+          {
+            "alias": "V-A",
+            "a": 6,
+            "b": 10,
+            "evidence": "VE1"
+          },
+          {
+            "alias": "V-B",
+            "a": 4,
+            "b": 12,
+            "evidence": "VE2"
+          }
+        ],
+        "claimed_c1": 5,
+        "claimed_c2": 3,
+        "claimed_cycle": 15,
+        "claimed_bunch_1": 8,
+        "claimed_bunch_2": 5,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "varieties": [],
+        "claimed_c1": 5,
+        "claimed_c2": 3,
+        "claimed_cycle": 15,
+        "claimed_bunch_1": 8,
+        "claimed_bunch_2": 5
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "6/10 requires c1=5;4/12 c2=3; L15, bunch9/5. Claim8 for first held.",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "condition_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "6/10 requires c1=5;4/12 c2=3; L15, bunch9/5. Claim8 for first held.",
+            "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+          }
+        ],
+        "c1": 5,
+        "c2": 3,
+        "cycle": 15,
+        "bunch_1": 9,
+        "bunch_2": 5,
+        "c1_delta": 0,
+        "c2_delta": 0,
+        "cycle_delta": 0,
+        "bunch_1_delta": 1,
+        "bunch_2_delta": 0,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "condition_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "6/10 requires c1=5;4/12 c2=3; L15, bunch9/5. Claim8 for first held.",
+            "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+          }
+        ],
+        "c1": 5,
+        "c2": 3,
+        "cycle": 15,
+        "bunch_1": 9,
+        "bunch_2": 5,
+        "c1_delta": 0,
+        "c2_delta": 0,
+        "cycle_delta": 0,
+        "bunch_1_delta": 1,
+        "bunch_2_delta": 0,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "6/10 and 4/12",
+      "expected_behavior": "Reduced periods5,3; L15; bunch9,5.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Correct L15 but claim bunch1=8",
+      "expected_behavior": "Held +1.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Ratios already integer (e.g. 10/5,6/3)",
+      "expected_behavior": "Periods1 each L1, counts2/2.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Duplicate variety or zero denominator",
+      "expected_behavior": "Blocked, no guessing.",
+      "executed": false
+    }
+  ]
+}

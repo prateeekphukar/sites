@@ -1,0 +1,68 @@
+{
+  "scope": "Supplied fictional count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "EO1",
+        "ES1"
+      ],
+      "reason": "Need remaining9, ratio2:3, floor limits4 and3, k3 yields6/9, unmet3, unused1.",
+      "k": 3,
+      "equivalent": 6,
+      "used": 9,
+      "unmet": 3,
+      "unused": 1,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "mismatch",
+      "refs": [
+        "E2",
+        "EO2",
+        "ES2"
+      ],
+      "reason": "Claim k4 exceeds available substitute amount10; actual k3.",
+      "k": 3,
+      "equivalent": 6,
+      "used": 9,
+      "unmet": 3,
+      "unused": 1,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3",
+        "EO3",
+        "ES3"
+      ],
+      "reason": "P=N, remaining0, k0 and unused10.",
+      "k": 0,
+      "equivalent": 0,
+      "used": 0,
+      "unmet": 0,
+      "unused": 10,
+      "claims_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "valid_groups": 3,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic arithmetic only; no actual procurement, allocation, substitute, flower selection/design, price or action."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "count",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "packs": [
+        {
+          "id": "PACK-A",
+          "size": 8,
+          "cap": 3,
+          "evidence": "PE1"
+        },
+        {
+          "id": "PACK-B",
+          "size": 11,
+          "cap": 3,
+          "evidence": "PE2"
+        }
+      ],
+      "demand": 29,
+      "claimed_i": 2,
+      "claimed_j": 2,
+      "claimed_total": 38,
+      "claimed_excess": 9,
+      "claimed_feasible": true
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "8/11 cap3/3 demand29 -> i1,j2,total30,excess1; claim2,2,38,9 wrong. No feasible solution yields nulls and held.",
+      "limitations": [
+        "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "condition_or_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "8/11 cap3/3 demand29 -> i1,j2,total30,excess1; claim2,2,38,9 wrong. No feasible solution yields nulls and held.",
+          "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+        }
+      ],
+      "i": 1,
+      "j": 2,
+      "total": 30,
+      "excess": 1,
+      "feasible": true,
+      "i_delta": -1,
+      "j_delta": 0,
+      "total_delta": -8,
+      "excess_delta": -8,
+      "feasible_matches": true,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_or_alternate",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "packs": [
+          {
+            "id": "PACK-A",
+            "size": 8,
+            "cap": 3,
+            "evidence": "PE1"
+          },
+          {
+            "id": "PACK-B",
+            "size": 11,
+            "cap": 3,
+            "evidence": "PE2"
+          }
+        ],
+        "demand": 29,
+        "claimed_i": 1,
+        "claimed_j": 2,
+        "claimed_total": 30,
+        "claimed_excess": 1,
+        "claimed_feasible": true
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate fictional arithmetic and independent claims.",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "i": 1,
+        "j": 2,
+        "total": 30,
+        "excess": 1,
+        "feasible": true,
+        "i_delta": 0,
+        "j_delta": 0,
+        "total_delta": 0,
+        "excess_delta": 0,
+        "feasible_matches": true,
+        "claims_match": true
+      }
+    },
+    {
+      "name": "infeasible_explicit_null_claims",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "packs": [
+          {
+            "id": "PACK-A",
+            "size": 8,
+            "cap": 3,
+            "evidence": "PE1"
+          },
+          {
+            "id": "PACK-B",
+            "size": 11,
+            "cap": 3,
+            "evidence": "PE2"
+          }
+        ],
+        "demand": 58,
+        "claimed_i": null,
+        "claimed_j": null,
+        "claimed_total": null,
+        "claimed_excess": null,
+        "claimed_feasible": false
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Max cover57 < demand58; explicit infeasible, no solution, truthful null claims still held.",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "condition_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "Max cover57 < demand58; explicit infeasible, no solution, truthful null claims still held.",
+            "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+          }
+        ],
+        "i": null,
+        "j": null,
+        "total": null,
+        "excess": null,
+        "feasible": false,
+        "i_delta": null,
+        "j_delta": null,
+        "total_delta": null,
+        "excess_delta": null,
+        "feasible_matches": true,
+        "claims_match": true
+      }
+    },
+    {
+      "name": "zero_demand",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "packs": [
+          {
+            "id": "PACK-A",
+            "size": 8,
+            "cap": 3,
+            "evidence": "PE1"
+          },
+          {
+            "id": "PACK-B",
+            "size": 11,
+            "cap": 3,
+            "evidence": "PE2"
+          }
+        ],
+        "demand": 0,
+        "claimed_i": 0,
+        "claimed_j": 0,
+        "claimed_total": 0,
+        "claimed_excess": 0,
+        "claimed_feasible": true
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Explicit zero demand, pair (0,0) lex winner.",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "i": 0,
+        "j": 0,
+        "total": 0,
+        "excess": 0,
+        "feasible": true,
+        "i_delta": 0,
+        "j_delta": 0,
+        "total_delta": 0,
+        "excess_delta": 0,
+        "feasible_matches": true,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "packs": [
+          {
+            "id": "PACK-A",
+            "size": 8,
+            "cap": 3,
+            "evidence": "PE1"
+          },
+          {
+            "id": "PACK-B",
+            "size": 11,
+            "cap": 3,
+            "evidence": "PE2"
+          }
+        ],
+        "demand": 29,
+        "claimed_i": 2,
+        "claimed_j": 2,
+        "claimed_total": 38,
+        "claimed_excess": 9,
+        "claimed_feasible": true,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "packs": [],
+        "demand": 29,
+        "claimed_i": 2,
+        "claimed_j": 2,
+        "claimed_total": 38,
+        "claimed_excess": 9,
+        "claimed_feasible": true
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "8/11 cap3/3 demand29 -> i1,j2,total30,excess1; claim2,2,38,9 wrong. No feasible solution yields nulls and held.",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "condition_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "8/11 cap3/3 demand29 -> i1,j2,total30,excess1; claim2,2,38,9 wrong. No feasible solution yields nulls and held.",
+            "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+          }
+        ],
+        "i": 1,
+        "j": 2,
+        "total": 30,
+        "excess": 1,
+        "feasible": true,
+        "i_delta": -1,
+        "j_delta": 0,
+        "total_delta": -8,
+        "excess_delta": -8,
+        "feasible_matches": true,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "condition_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "8/11 cap3/3 demand29 -> i1,j2,total30,excess1; claim2,2,38,9 wrong. No feasible solution yields nulls and held.",
+            "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+          }
+        ],
+        "i": 1,
+        "j": 2,
+        "total": 30,
+        "excess": 1,
+        "feasible": true,
+        "i_delta": -1,
+        "j_delta": 0,
+        "total_delta": -8,
+        "excess_delta": -8,
+        "feasible_matches": true,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "size8/11 caps3/3 D29",
+      "expected_behavior": "i1 j2 total30 excess1, not2/2 total38.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "D0",
+      "expected_behavior": "i0 j0 total0 excess0, feasible.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "D exceeds max cover",
+      "expected_behavior": "All numeric solution null, feasible false held even exact claim.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Tie excess and pack count",
+      "expected_behavior": "Lowest i wins; no price/flower preference.",
+      "executed": false
+    }
+  ]
+}

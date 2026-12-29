@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "count",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "N": 90,
+      "p_bps": 1000,
+      "claimed_additive": 99,
+      "claimed_grossup": 99,
+      "claimed_gap": 0
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "90 and1000bp yields99 additive,100 gross-up,gap1; claiming both99 holds.",
+      "limitations": [
+        "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "condition_or_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "90 and1000bp yields99 additive,100 gross-up,gap1; claiming both99 holds.",
+          "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+        }
+      ],
+      "additive": 99,
+      "grossup": 100,
+      "gap": 1,
+      "additive_delta": 0,
+      "grossup_delta": 1,
+      "gap_delta": 1,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_or_alternate",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "N": 90,
+        "p_bps": 1000,
+        "claimed_additive": 99,
+        "claimed_grossup": 100,
+        "claimed_gap": 1
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate fictional arithmetic and independent claims.",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "additive": 99,
+        "grossup": 100,
+        "gap": 1,
+        "additive_delta": 0,
+        "grossup_delta": 0,
+        "gap_delta": 0,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "N": 90,
+        "p_bps": 1000,
+        "claimed_additive": 99,
+        "claimed_grossup": 99,
+        "claimed_gap": 0,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "N": 90,
+        "p_bps": 10000,
+        "claimed_additive": 99,
+        "claimed_grossup": 99,
+        "claimed_gap": 0
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "90 and1000bp yields99 additive,100 gross-up,gap1; claiming both99 holds.",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "condition_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "90 and1000bp yields99 additive,100 gross-up,gap1; claiming both99 holds.",
+            "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+          }
+        ],
+        "additive": 99,
+        "grossup": 100,
+        "gap": 1,
+        "additive_delta": 0,
+        "grossup_delta": 1,
+        "gap_delta": 1,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "condition_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "90 and1000bp yields99 additive,100 gross-up,gap1; claiming both99 holds.",
+            "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+          }
+        ],
+        "additive": 99,
+        "grossup": 100,
+        "gap": 1,
+        "additive_delta": 0,
+        "grossup_delta": 1,
+        "gap_delta": 1,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "N90 p1000",
+      "expected_behavior": "A99 G100 gap1.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claims99/99/0",
+      "expected_behavior": "Gross-up and gap mismatch +1.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Correct99/100/1",
+      "expected_behavior": "All exact.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "p10000/blank or negative count",
+      "expected_behavior": "Invalid; no clipping or inferred assumption.",
+      "executed": false
+    }
+  ]
+}

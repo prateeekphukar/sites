@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Floral Two Role Flex Pool Coverage Bound Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "count"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role_a": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "demand": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "dedicated": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "demand",
+        "dedicated",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "role_b": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "demand": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "dedicated": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "demand",
+        "dedicated",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "flex_pool": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supply": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "supply",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "claimed_a": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_b": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_uncovered": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000000
+    },
+    "claimed_unused": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_covered": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "role_a",
+    "role_b",
+    "flex_pool",
+    "claimed_a",
+    "claimed_b",
+    "claimed_uncovered",
+    "claimed_unused",
+    "claimed_covered"
+  ],
+  "additionalProperties": false
+}

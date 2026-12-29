@@ -1,0 +1,74 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "count",
+    "ratio_unit": "basis points"
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2"
+    },
+    {
+      "key": "G2",
+      "version": "V2"
+    },
+    {
+      "key": "G3",
+      "version": "V2"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "count",
+      "N": 90,
+      "p": 1000,
+      "claim": {
+        "additive": 99,
+        "grossup": 100,
+        "gap": 1
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "count",
+      "N": 90,
+      "p": 1000,
+      "claim": {
+        "additive": 99,
+        "grossup": 99,
+        "gap": 0
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "count",
+      "N": 0,
+      "p": 1000,
+      "claim": {
+        "additive": 0,
+        "grossup": 0,
+        "gap": 0
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "count",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "role_a": {
+        "id": "ROLE-A",
+        "demand": 10,
+        "dedicated": 7,
+        "evidence": "AE1"
+      },
+      "role_b": {
+        "id": "ROLE-B",
+        "demand": 9,
+        "dedicated": 3,
+        "evidence": "BE1"
+      },
+      "flex_pool": {
+        "id": "FLEX-A",
+        "supply": 5,
+        "evidence": "FE1"
+      },
+      "claimed_a": 3,
+      "claimed_b": 6,
+      "claimed_uncovered": 0,
+      "claimed_unused": 0,
+      "claimed_covered": 19
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "10/9 dedicated7/3 flex5 => a3,b6,U4,V0,C15; claims U0/C19 wrong. Flex9 meets aggregate.",
+      "limitations": [
+        "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "condition_or_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "10/9 dedicated7/3 flex5 => a3,b6,U4,V0,C15; claims U0/C19 wrong. Flex9 meets aggregate.",
+          "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+        }
+      ],
+      "deficit_a": 3,
+      "deficit_b": 6,
+      "uncovered": 4,
+      "unused_flex": 0,
+      "covered": 15,
+      "a_delta": 0,
+      "b_delta": 0,
+      "uncovered_delta": 4,
+      "unused_delta": 0,
+      "covered_delta": -4,
+      "claims_match": false,
+      "complete_coverage": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_or_alternate",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "role_a": {
+          "id": "ROLE-A",
+          "demand": 10,
+          "dedicated": 7,
+          "evidence": "AE1"
+        },
+        "role_b": {
+          "id": "ROLE-B",
+          "demand": 9,
+          "dedicated": 3,
+          "evidence": "BE1"
+        },
+        "flex_pool": {
+          "id": "FLEX-A",
+          "supply": 9,
+          "evidence": "FE1"
+        },
+        "claimed_a": 3,
+        "claimed_b": 6,
+        "claimed_uncovered": 0,
+        "claimed_unused": 0,
+        "claimed_covered": 19
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate fictional arithmetic and independent claims.",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "deficit_a": 3,
+        "deficit_b": 6,
+        "uncovered": 0,
+        "unused_flex": 0,
+        "covered": 19,
+        "a_delta": 0,
+        "b_delta": 0,
+        "uncovered_delta": 0,
+        "unused_delta": 0,
+        "covered_delta": 0,
+        "claims_match": true,
+        "complete_coverage": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "role_a": {
+          "id": "ROLE-A",
+          "demand": 10,
+          "dedicated": 7,
+          "evidence": "AE1"
+        },
+        "role_b": {
+          "id": "ROLE-B",
+          "demand": 9,
+          "dedicated": 3,
+          "evidence": "BE1"
+        },
+        "flex_pool": {
+          "id": "FLEX-A",
+          "supply": 5,
+          "evidence": "FE1"
+        },
+        "claimed_a": 3,
+        "claimed_b": 6,
+        "claimed_uncovered": 0,
+        "claimed_unused": 0,
+        "claimed_covered": 19,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "role_a": {
+          "id": "ROLE-A",
+          "demand": 10,
+          "dedicated": 7,
+          "evidence": "AE1"
+        },
+        "role_b": {
+          "id": "ROLE-B",
+          "demand": 9,
+          "dedicated": 3,
+          "evidence": "BE1"
+        },
+        "flex_pool": {},
+        "claimed_a": 3,
+        "claimed_b": 6,
+        "claimed_uncovered": 0,
+        "claimed_unused": 0,
+        "claimed_covered": 19
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "10/9 dedicated7/3 flex5 => a3,b6,U4,V0,C15; claims U0/C19 wrong. Flex9 meets aggregate.",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "condition_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "10/9 dedicated7/3 flex5 => a3,b6,U4,V0,C15; claims U0/C19 wrong. Flex9 meets aggregate.",
+            "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+          }
+        ],
+        "deficit_a": 3,
+        "deficit_b": 6,
+        "uncovered": 4,
+        "unused_flex": 0,
+        "covered": 15,
+        "a_delta": 0,
+        "b_delta": 0,
+        "uncovered_delta": 4,
+        "unused_delta": 0,
+        "covered_delta": -4,
+        "claims_match": false,
+        "complete_coverage": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "condition_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "10/9 dedicated7/3 flex5 => a3,b6,U4,V0,C15; claims U0/C19 wrong. Flex9 meets aggregate.",
+            "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+          }
+        ],
+        "deficit_a": 3,
+        "deficit_b": 6,
+        "uncovered": 4,
+        "unused_flex": 0,
+        "covered": 15,
+        "a_delta": 0,
+        "b_delta": 0,
+        "uncovered_delta": 4,
+        "unused_delta": 0,
+        "covered_delta": -4,
+        "claims_match": false,
+        "complete_coverage": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "d10/9 dedicated7/3 flex5",
+      "expected_behavior": "Deficits3/6, uncovered4, unused0, covered15.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Flex9",
+      "expected_behavior": "Uncovered0, unused0, covered19, complete.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Dedicated surplus in role A",
+      "expected_behavior": "Do not transfer to B; deficits separately clamped.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Duplicate role/pool IDs/evidence or blank",
+      "expected_behavior": "Blocked, no inferred stock.",
+      "executed": false
+    }
+  ]
+}

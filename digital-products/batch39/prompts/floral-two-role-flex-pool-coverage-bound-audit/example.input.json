@@ -1,0 +1,121 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "count"
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2",
+      "roles": [
+        "A",
+        "B"
+      ],
+      "pool": "FLEX"
+    },
+    {
+      "key": "G2",
+      "version": "V2",
+      "roles": [
+        "A",
+        "B"
+      ],
+      "pool": "FLEX"
+    },
+    {
+      "key": "G3",
+      "version": "V2",
+      "roles": [
+        "A",
+        "B"
+      ],
+      "pool": "FLEX"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "count",
+      "roleA": "A",
+      "roleA_evidence": "EA1",
+      "roleB": "B",
+      "roleB_evidence": "EB1",
+      "pool": "FLEX",
+      "pool_evidence": "EF1",
+      "dA": 10,
+      "dB": 9,
+      "xA": 7,
+      "xB": 3,
+      "S": 5,
+      "claim": {
+        "a": 3,
+        "b": 6,
+        "U": 4,
+        "V": 0,
+        "C": 15
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "count",
+      "roleA": "A",
+      "roleA_evidence": "EA2",
+      "roleB": "B",
+      "roleB_evidence": "EB2",
+      "pool": "FLEX",
+      "pool_evidence": "EF2",
+      "dA": 10,
+      "dB": 9,
+      "xA": 7,
+      "xB": 3,
+      "S": 9,
+      "claim": {
+        "a": 3,
+        "b": 6,
+        "U": 0,
+        "V": 0,
+        "C": 19
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "count",
+      "roleA": "A",
+      "roleA_evidence": "EA3",
+      "roleB": "B",
+      "roleB_evidence": "EB3",
+      "pool": "FLEX",
+      "pool_evidence": "EF3",
+      "dA": 10,
+      "dB": 9,
+      "xA": 20,
+      "xB": 3,
+      "S": 0,
+      "claim": {
+        "a": 0,
+        "b": 6,
+        "U": 0,
+        "V": 0,
+        "C": 19
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

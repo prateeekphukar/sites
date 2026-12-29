@@ -1,0 +1,56 @@
+{
+  "scope": "Supplied fictional count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Additive ceil99, gross-up ceil100, gap1.",
+      "additive": 99,
+      "grossup": 100,
+      "gap": 1,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "mismatch",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Additive result cannot substitute gross-up denominator.",
+      "additive": 99,
+      "grossup": 100,
+      "gap": 1,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "verified",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Explicit N0 yields both0 gap0.",
+      "additive": 0,
+      "grossup": 0,
+      "gap": 0,
+      "claims_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 2,
+    "held_or_mismatch": 1,
+    "unclassified": 1,
+    "valid_groups": 3,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic arithmetic only; no actual procurement, allocation, substitute, flower selection/design, price or action."
+  ],
+  "external_action_taken": false
+}

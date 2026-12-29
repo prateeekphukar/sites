@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old average-only counterexample",
+    "input_change": "47/8 q5,r7 but claim low7 high1",
+    "expected": "Wrong distribution, mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact quotient remainder",
+    "input_change": "G1 5,7,1,7,6,true",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Outside upper",
+    "input_change": "G3 hi5 max6",
+    "expected": "Truthful outside held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero total",
+    "input_change": "G4",
+    "expected": "q0 r0 low8 high0 max0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero group count",
+    "input_change": "N0",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record with evidence",
+    "expected": "Separate unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID retaining required key",
+    "expected": "Hold known group, null arithmetic",
+    "model_executed": false
+  }
+]

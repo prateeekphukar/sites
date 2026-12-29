@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old any-cover counterexample",
+    "input_change": "8,11 caps3/3 D29, claim3,1=35",
+    "expected": "Lex best1,2=30, excess1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact lex cover",
+    "input_change": "G1",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Infeasible",
+    "input_change": "G3 max19<29",
+    "expected": "Numeric null false held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero demand",
+    "input_change": "G4 D0",
+    "expected": "0/0 valid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate pack evidence",
+    "input_change": "EP1 on both",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record with evidence",
+    "expected": "Separate unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID retaining required key",
+    "expected": "Hold known group, null arithmetic",
+    "model_executed": false
+  }
+]

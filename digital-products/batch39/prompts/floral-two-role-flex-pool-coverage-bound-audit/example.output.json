@@ -1,0 +1,71 @@
+{
+  "scope": "Supplied fictional count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "hold",
+      "refs": [
+        "E1",
+        "EA1",
+        "EB1",
+        "EF1"
+      ],
+      "reason": "Deficits3+6=9, flex5 covers bound5, unmet4, covered demand15; correct claim still short.",
+      "a": 3,
+      "b": 6,
+      "U": 4,
+      "V": 0,
+      "C": 15,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E2",
+        "EA2",
+        "EB2",
+        "EF2"
+      ],
+      "reason": "Shared flex9 equals total deficits9, unmet0, total covered19.",
+      "a": 3,
+      "b": 6,
+      "U": 0,
+      "V": 0,
+      "C": 19,
+      "claims_match": true
+    },
+    {
+      "key": "G3",
+      "status": "mismatch",
+      "refs": [
+        "E3",
+        "EA3",
+        "EB3",
+        "EF3"
+      ],
+      "reason": "A dedicated surplus not transferable under supplied role constraint; B deficit6, flex0, unmet6, covered13.",
+      "a": 0,
+      "b": 6,
+      "U": 6,
+      "V": 0,
+      "C": 13,
+      "claims_match": false
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held_or_mismatch": 2,
+    "unclassified": 1,
+    "valid_groups": 3,
+    "full_coverage_exact_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic arithmetic only; no actual procurement, allocation, substitute, flower selection/design, price or action."
+  ],
+  "external_action_taken": false
+}

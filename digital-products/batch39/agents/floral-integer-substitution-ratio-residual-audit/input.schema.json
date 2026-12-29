@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Floral Integer Substitution Ratio Residual Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "count"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "original": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_alias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "const": "count"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "scope_alias",
+        "revision",
+        "unit",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "substitute": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_alias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "const": "count"
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "scope_alias",
+        "revision",
+        "unit",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "need": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "primary": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "available_sub": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "original_per_group": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "sub_per_group": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "claimed_groups": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_equivalent": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_used": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_unmet": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claimed_unused": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "original",
+    "substitute",
+    "need",
+    "primary",
+    "available_sub",
+    "original_per_group",
+    "sub_per_group",
+    "claimed_groups",
+    "claimed_equivalent",
+    "claimed_used",
+    "claimed_unmet",
+    "claimed_unused"
+  ],
+  "additionalProperties": false
+}

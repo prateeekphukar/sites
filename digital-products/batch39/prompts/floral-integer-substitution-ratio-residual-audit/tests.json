@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old demand-only counterexample",
+    "input_change": "N17 P8 A10 ratio2:3",
+    "expected": "k=min4,3=3, not4",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact residual",
+    "input_change": "G1",
+    "expected": "3,6,9,3,1 verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero remaining",
+    "input_change": "G3 P=N",
+    "expected": "k0 unused10",
+    "model_executed": false
+  },
+  {
+    "scenario": "P>N",
+    "input_change": "P18 N17",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate alias",
+    "input_change": "Original=SUB",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record count or denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Add unsupported populated record with evidence",
+    "expected": "Separate unclassified held; linked known key blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID retaining required key",
+    "expected": "Hold known group, null arithmetic",
+    "model_executed": false
+  }
+]

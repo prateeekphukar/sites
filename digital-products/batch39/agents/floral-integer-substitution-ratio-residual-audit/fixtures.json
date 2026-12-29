@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "count",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "original": {
+        "id": "ORIG-A",
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "evidence": "OE1"
+      },
+      "substitute": {
+        "id": "SUB-A",
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "evidence": "SE1"
+      },
+      "need": 17,
+      "primary": 8,
+      "available_sub": 10,
+      "original_per_group": 2,
+      "sub_per_group": 3,
+      "claimed_groups": 3,
+      "claimed_equivalent": 6,
+      "claimed_used": 9,
+      "claimed_unmet": 0,
+      "claimed_unused": 1
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "17,8,10,2,3 => groups3 equiv6 used9 unmet3 unused1. Claim unmet0 wrong despite valid groups.",
+      "limitations": [
+        "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "condition_or_claim_mismatch",
+          "source_key": "scope",
+          "evidence": "17,8,10,2,3 => groups3 equiv6 used9 unmet3 unused1. Claim unmet0 wrong despite valid groups.",
+          "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+        }
+      ],
+      "groups": 3,
+      "equivalent": 6,
+      "used": 9,
+      "unmet": 3,
+      "unused": 1,
+      "group_delta": 0,
+      "equivalent_delta": 0,
+      "used_delta": 0,
+      "unmet_delta": 3,
+      "unused_delta": 0,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "corrected_or_alternate",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "original": {
+          "id": "ORIG-A",
+          "scope_alias": "DEMO-A",
+          "revision": "V1",
+          "unit": "count",
+          "evidence": "OE1"
+        },
+        "substitute": {
+          "id": "SUB-A",
+          "scope_alias": "DEMO-A",
+          "revision": "V1",
+          "unit": "count",
+          "evidence": "SE1"
+        },
+        "need": 17,
+        "primary": 8,
+        "available_sub": 10,
+        "original_per_group": 2,
+        "sub_per_group": 3,
+        "claimed_groups": 3,
+        "claimed_equivalent": 6,
+        "claimed_used": 9,
+        "claimed_unmet": 3,
+        "claimed_unused": 1
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate fictional arithmetic and independent claims.",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "groups": 3,
+        "equivalent": 6,
+        "used": 9,
+        "unmet": 3,
+        "unused": 1,
+        "group_delta": 0,
+        "equivalent_delta": 0,
+        "used_delta": 0,
+        "unmet_delta": 0,
+        "unused_delta": 0,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "original": {
+          "id": "ORIG-A",
+          "scope_alias": "DEMO-A",
+          "revision": "V1",
+          "unit": "count",
+          "evidence": "OE1"
+        },
+        "substitute": {
+          "id": "SUB-A",
+          "scope_alias": "DEMO-A",
+          "revision": "V1",
+          "unit": "count",
+          "evidence": "SE1"
+        },
+        "need": 17,
+        "primary": 8,
+        "available_sub": 10,
+        "original_per_group": 2,
+        "sub_per_group": 3,
+        "claimed_groups": 3,
+        "claimed_equivalent": 6,
+        "claimed_used": 9,
+        "claimed_unmet": 0,
+        "claimed_unused": 1,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "count",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "original": {
+          "id": "ORIG-A",
+          "scope_alias": "DEMO-A",
+          "revision": "V1",
+          "unit": "count",
+          "evidence": "OE1"
+        },
+        "substitute": {
+          "id": "SUB-A",
+          "scope_alias": "DEMO-A",
+          "revision": "V1",
+          "unit": "count",
+          "evidence": "SE1"
+        },
+        "need": 17,
+        "primary": 8,
+        "available_sub": 10,
+        "original_per_group": 0,
+        "sub_per_group": 3,
+        "claimed_groups": 3,
+        "claimed_equivalent": 6,
+        "claimed_used": 9,
+        "claimed_unmet": 0,
+        "claimed_unused": 1
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "17,8,10,2,3 => groups3 equiv6 used9 unmet3 unused1. Claim unmet0 wrong despite valid groups.",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "condition_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "17,8,10,2,3 => groups3 equiv6 used9 unmet3 unused1. Claim unmet0 wrong despite valid groups.",
+            "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+          }
+        ],
+        "groups": 3,
+        "equivalent": 6,
+        "used": 9,
+        "unmet": 3,
+        "unused": 1,
+        "group_delta": 0,
+        "equivalent_delta": 0,
+        "used_delta": 0,
+        "unmet_delta": 3,
+        "unused_delta": 0,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic count arithmetic only. No real floral purchase/design/substitution/stock/pricing advice, choices or actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "condition_or_claim_mismatch",
+            "source_key": "scope",
+            "evidence": "17,8,10,2,3 => groups3 equiv6 used9 unmet3 unused1. Claim unmet0 wrong despite valid groups.",
+            "needed_clarification": "Review supplied fictional counts; no actual flower, stock, purchase or design action."
+          }
+        ],
+        "groups": 3,
+        "equivalent": 6,
+        "used": 9,
+        "unmet": 3,
+        "unused": 1,
+        "group_delta": 0,
+        "equivalent_delta": 0,
+        "used_delta": 0,
+        "unmet_delta": 3,
+        "unused_delta": 0,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "N17 P8 A10 r2 s3",
+      "expected_behavior": "Remaining9, k3, equiv6, used9, unmet3, unused1.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claim unmet0 despite k3",
+      "expected_behavior": "Held delta+3; no inferred substitution.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "P=N or A0",
+      "expected_behavior": "k0 if no need/stock; residual explicit.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "P>N, ratio0, duplicate IDs/evidence",
+      "expected_behavior": "Blocked; no clipping.",
+      "executed": false
+    }
+  ]
+}

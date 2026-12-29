@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Floral Two Bunch Size Bounded Cover Claim Audit Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "i": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "j": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "total": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "excess": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "feasible": {
+      "type": "boolean"
+    },
+    "i_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "j_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "total_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "excess_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "feasible_matches": {
+      "type": "boolean"
+    },
+    "claims_match": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "i",
+    "j",
+    "total",
+    "excess",
+    "feasible",
+    "i_delta",
+    "j_delta",
+    "total_delta",
+    "excess_delta",
+    "feasible_matches",
+    "claims_match"
+  ],
+  "additionalProperties": false
+}
