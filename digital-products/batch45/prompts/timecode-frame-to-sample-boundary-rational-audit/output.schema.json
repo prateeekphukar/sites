@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "groupId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "hold",
+        "mismatch"
+      ]
+    },
+    "derived": {
+      "type": "object",
+      "properties": {
+        "denominator": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "floor": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "remainder": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "ceil": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "nearest": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "denominator",
+        "floor",
+        "remainder",
+        "ceil",
+        "nearest"
+      ],
+      "additionalProperties": false
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unclassified": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "logicalRequiredGroups": {
+      "const": 1
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "groupId",
+    "status",
+    "derived",
+    "reason",
+    "unclassified",
+    "logicalRequiredGroups",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

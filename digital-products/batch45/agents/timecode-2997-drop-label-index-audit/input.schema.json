@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "frame"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "frame"
+    },
+    "observed_unit": {
+      "const": "frame"
+    },
+    "label_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rate_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_index_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_index_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "h": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 23
+    },
+    "m": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 59
+    },
+    "s": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 59
+    },
+    "f": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 29
+    },
+    "nominal": {
+      "const": 30
+    },
+    "rate_N": {
+      "const": 30000
+    },
+    "rate_D": {
+      "const": 1001
+    },
+    "mode": {
+      "const": "DF"
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "nominal_index": {
+          "type": "integer"
+        },
+        "skip": {
+          "type": "integer"
+        },
+        "index": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "nominal_index",
+        "skip",
+        "index"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "label_id",
+    "label_evidence",
+    "rate_id",
+    "rate_evidence",
+    "observed_index_id",
+    "observed_index_evidence",
+    "h",
+    "m",
+    "s",
+    "f",
+    "nominal",
+    "rate_N",
+    "rate_D",
+    "mode",
+    "claims"
+  ],
+  "additionalProperties": false
+}

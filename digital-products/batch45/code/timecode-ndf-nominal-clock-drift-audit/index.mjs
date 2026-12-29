@@ -1,0 +1,4 @@
+import {hold,expectUnit,matchUnit,receipt,one,frame,roundHalfUp,claimRecord,int} from '../common.mjs';
+export function run(x){return hold(x,()=>{
+ expectUnit(x,'ms');const ids=new Set,ev=new Set,r0=x.rate;receipt(r0,x,ids,ev);matchUnit(r0,x);if(r0.mode!=='NDF')throw Error('explicit NDF required');const r=one(r0.r,[24,30,60],'nominal rate');if(r0.N!==r*1000||r0.D!==1001)throw Error('actual rate contradicts nominal ratio');const F=frame(x.F,'F'),nominalMs=roundHalfUp(F*1000,r),actualMs=roundHalfUp(F*1001,r),drift=actualMs-nominalMs,actual={nominalMs,actualMs,drift},c=claimRecord(x.claims,x,ids,ev),claims={};for(const k of Object.keys(actual))claims[k]=int(c[k],0,1001000000,'claimed '+k);const mismatches=Object.keys(actual).filter(k=>actual[k]!==claims[k]);return {status:mismatches.length?'held':'complete',actual,claims,mismatches}
+})}

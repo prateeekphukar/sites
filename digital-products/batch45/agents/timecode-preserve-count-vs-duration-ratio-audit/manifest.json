@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "timecode-preserve-count-vs-duration-ratio-audit",
+  "category": "symbolic_timecode_record",
+  "title": "Preserve count versus duration ratio",
+  "description": "Exact rational half-up quotient/remainder: target=round(F*src_D*dst_N/(src_N*dst_D)); src_ms=round(F*src_D*1000/src_N); unchanged_ms=round(F*dst_D*1000/dst_N); delta=unchanged_ms−src_ms. Compare four claims; no actual media conversion.",
+  "version": "0.1.0",
+  "runtime_status": "portable_specification_only",
+  "system_prompt_file": "SYSTEM.md",
+  "input_schema": "input.schema.json",
+  "output_schema": "output.schema.json",
+  "fixtures": "fixtures.json",
+  "evaluation": "EVALUATION.md",
+  "workflow_graphic": "workflow.svg",
+  "default_tool_mode": "read_only",
+  "approval_required_for": [
+    "writes",
+    "external_communication",
+    "publication",
+    "spending",
+    "sharing_private_data"
+  ],
+  "side_effects": "none_by_default"
+}

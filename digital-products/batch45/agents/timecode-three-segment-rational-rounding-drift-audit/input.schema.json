@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "frame"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "frame"
+    },
+    "observed_unit": {
+      "const": "frame"
+    },
+    "source_rate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_rate_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "destination_rate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "destination_rate_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "segment1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "segment1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "segment2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "segment2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "segment3_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "segment3_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "src_N": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60000
+    },
+    "src_D": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1001
+    },
+    "dst_N": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60000
+    },
+    "dst_D": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1001
+    },
+    "F1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "F2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "F3": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "rounded": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "sum": {
+          "type": "integer"
+        },
+        "aggregate": {
+          "type": "integer"
+        },
+        "delta": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rounded",
+        "sum",
+        "aggregate",
+        "delta"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "source_rate_id",
+    "source_rate_evidence",
+    "destination_rate_id",
+    "destination_rate_evidence",
+    "segment1_id",
+    "segment1_evidence",
+    "segment2_id",
+    "segment2_evidence",
+    "segment3_id",
+    "segment3_evidence",
+    "src_N",
+    "src_D",
+    "dst_N",
+    "dst_D",
+    "F1",
+    "F2",
+    "F3",
+    "claims"
+  ],
+  "additionalProperties": false
+}

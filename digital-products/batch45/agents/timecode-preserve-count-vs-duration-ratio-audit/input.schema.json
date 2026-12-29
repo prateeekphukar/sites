@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "frame"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "frame"
+    },
+    "observed_unit": {
+      "const": "frame"
+    },
+    "source_rate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_rate_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "destination_rate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "destination_rate_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame_count_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame_count_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "F": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "src_N": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60000
+    },
+    "src_D": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1001
+    },
+    "dst_N": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60000
+    },
+    "dst_D": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1001
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "integer"
+        },
+        "src_ms": {
+          "type": "integer"
+        },
+        "unchanged_ms": {
+          "type": "integer"
+        },
+        "delta": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "target",
+        "src_ms",
+        "unchanged_ms",
+        "delta"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "source_rate_id",
+    "source_rate_evidence",
+    "destination_rate_id",
+    "destination_rate_evidence",
+    "frame_count_id",
+    "frame_count_evidence",
+    "F",
+    "src_N",
+    "src_D",
+    "dst_N",
+    "dst_D",
+    "claims"
+  ],
+  "additionalProperties": false
+}

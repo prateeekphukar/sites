@@ -1,0 +1,106 @@
+[
+  {
+    "scenario": "Destination changed",
+    "input_change": "dst N30 D1, original claims unchanged",
+    "expected": "mismatch; 30030,1001000,800000,-201000",
+    "model_executed": false,
+    "input_fixture": {
+      "scope": "B45-demo",
+      "version": "R1",
+      "unit": "frame",
+      "groupId": "GROUP1",
+      "records": {
+        "src": {
+          "id": "SRC",
+          "evidence": "ES",
+          "N": 24000,
+          "D": 1001,
+          "scope": "B45-demo",
+          "version": "R1",
+          "unit": "frame"
+        },
+        "dst": {
+          "id": "DST",
+          "evidence": "ED",
+          "N": 30,
+          "D": 1,
+          "scope": "B45-demo",
+          "version": "R1",
+          "unit": "frame"
+        },
+        "frameRecord": {
+          "id": "F",
+          "evidence": "EF",
+          "F": 24000,
+          "scope": "B45-demo",
+          "version": "R1",
+          "unit": "frame"
+        }
+      },
+      "claims": {
+        "target": 25025,
+        "source_ms": 1001000,
+        "unchanged_ms": 960000,
+        "delta_ms": -41000
+      },
+      "claimsEvidence": "EC-CLAIMS"
+    },
+    "expected_output_fixture": {
+      "scope": "B45-demo",
+      "groupId": "GROUP1",
+      "status": "mismatch",
+      "derived": {
+        "target": 30030,
+        "source_ms": 1001000,
+        "unchanged_ms": 800000,
+        "delta_ms": -201000
+      },
+      "reason": "Valid source metadata, independent arithmetic contradicts supplied claim(s).",
+      "unclassified": 0,
+      "logicalRequiredGroups": 1,
+      "external_action_taken": false
+    }
+  },
+  {
+    "scenario": "Zero count",
+    "input_change": "F0 claims0,0,0,0",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero rate",
+    "input_change": "dst N0",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "False sign",
+    "input_change": "delta claim41000",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "frameRecord evidence removed",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra record with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear required evidence alias retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong identity",
+    "input_change": "Duplicate observation ID/evidence or change nested scope/version/unit",
+    "expected": "hold derived null",
+    "model_executed": false
+  }
+]

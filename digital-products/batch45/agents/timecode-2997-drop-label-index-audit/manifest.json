@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "timecode-2997-drop-label-index-audit",
+  "category": "symbolic_timecode_record",
+  "title": "29.97 drop-label index",
+  "description": "Explicit nominal 30, rational 30000/1001 DF. T=60h+m; N=(3600h+60m+s)*30+f; skip=2*(T-floor(T/10)); index=N-skip. Reject s=0 and m%10!=0 and f<2 (omitted label). Compare all three claims; no real media timing manipulation.",
+  "version": "0.1.0",
+  "runtime_status": "portable_specification_only",
+  "system_prompt_file": "SYSTEM.md",
+  "input_schema": "input.schema.json",
+  "output_schema": "output.schema.json",
+  "fixtures": "fixtures.json",
+  "evaluation": "EVALUATION.md",
+  "workflow_graphic": "workflow.svg",
+  "default_tool_mode": "read_only",
+  "approval_required_for": [
+    "writes",
+    "external_communication",
+    "publication",
+    "spending",
+    "sharing_private_data"
+  ],
+  "side_effects": "none_by_default"
+}

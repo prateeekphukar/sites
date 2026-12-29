@@ -1,0 +1,8 @@
+import {hold,expectUnit,matchUnit,receipt,alias,rate,exactArray,distinctAlias,frame,roundHalfUp,claimRecord,int} from '../common.mjs';
+export function run(x){return hold(x,()=>{
+ expectUnit(x,'frame');const ids=new Set,ev=new Set,s=x.source,t=x.target;receipt(s,x,ids,ev);receipt(t,x,ids,ev);matchUnit(s,x);matchUnit(t,x);if(alias(s.rateAlias,'source rate')===alias(t.rateAlias,'target rate'))throw Error('duplicate rate alias');
+ const sr=rate(s,'source'),tr=rate(t,'target'),denominator=sr.N*tr.D,factor=sr.D*tr.N,input=exactArray(x.segments,3,'segments');distinctAlias(input,'segment');
+ const rows=input.map(r=>{receipt(r,x,ids,ev);matchUnit(r,x);const F=frame(r.F,'F'),numerator=F*factor,q=Number(BigInt(numerator)/BigInt(denominator)),remainder=Number(BigInt(numerator)%BigInt(denominator)),rounded=roundHalfUp(numerator,denominator);return {segment:r.segment,F,numerator,q,remainder,rounded}});
+ const counts=rows.map(r=>r.rounded),individual=counts.reduce((n,v)=>n+v,0),aggregate=roundHalfUp(rows.reduce((n,r)=>n+r.numerator,0),denominator),delta=individual-aggregate,actual={counts,individual,aggregate,delta},c=claimRecord(x.claims,x,ids,ev),claims={counts:exactArray(c.counts,3,'claimed counts').map(v=>int(v,0,180180000000000,'claimed count')),individual:int(c.individual,0,180180000000000,'claimed individual'),aggregate:int(c.aggregate,0,180180000000000,'claimed aggregate'),delta:int(c.delta,-3,3,'claimed delta')},mismatches=Object.keys(actual).filter(k=>JSON.stringify(actual[k])!==JSON.stringify(claims[k]));
+ return {status:mismatches.length?'held':'complete',denominator,rows,actual,claims,mismatches}
+})}

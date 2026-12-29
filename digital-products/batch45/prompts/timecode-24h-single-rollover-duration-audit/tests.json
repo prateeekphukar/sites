@@ -1,0 +1,102 @@
+[
+  {
+    "scenario": "Unauthorized wrap",
+    "input_change": "wrap=false",
+    "expected": "hold null",
+    "model_executed": false,
+    "input_fixture": {
+      "scope": "B45-demo",
+      "version": "R1",
+      "unit": "frame",
+      "groupId": "GROUP1",
+      "records": {
+        "mode": "NDF24",
+        "modeEvidence": "EM",
+        "records": [
+          {
+            "id": "START",
+            "evidence": "ES",
+            "kind": "start",
+            "index": 2073599,
+            "scope": "B45-demo",
+            "version": "R1",
+            "unit": "frame"
+          },
+          {
+            "id": "END",
+            "evidence": "EE",
+            "kind": "end",
+            "index": 1,
+            "scope": "B45-demo",
+            "version": "R1",
+            "unit": "frame"
+          }
+        ],
+        "wrap": false,
+        "wrapEvidence": "EW"
+      },
+      "claims": {
+        "normalizedEnd": 2073601,
+        "exclusive": 2,
+        "inclusive": 3
+      },
+      "claimsEvidence": "EC-CLAIMS"
+    },
+    "expected_output_fixture": {
+      "scope": "B45-demo",
+      "groupId": "GROUP1",
+      "status": "hold",
+      "derived": {
+        "normalizedEnd": null,
+        "exclusive": null,
+        "inclusive": null
+      },
+      "reason": "Explicit invalid domain condition; all arithmetic null.",
+      "unclassified": 0,
+      "logicalRequiredGroups": 1,
+      "external_action_taken": false
+    }
+  },
+  {
+    "scenario": "Same index",
+    "input_change": "start=end=1 wrap=false claims1,0,1",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "False extra wrap",
+    "input_change": "start0 end1 wrap=true",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong inclusive",
+    "input_change": "inclusive claim2",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Out-of-range",
+    "input_change": "end=2073600",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra record with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear required evidence alias retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong identity",
+    "input_change": "Duplicate observation ID/evidence or change nested scope/version/unit",
+    "expected": "hold derived null",
+    "model_executed": false
+  }
+]

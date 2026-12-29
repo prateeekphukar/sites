@@ -1,0 +1,892 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "Pending full offline verification; no native/model execution",
+  "valid_example": {
+    "input": {
+      "scope_alias": "SYNTHETIC-TIMECODE",
+      "revision": "R1",
+      "unit": "frame",
+      "admin_id": "ROOT-01",
+      "evidence": "E-ROOT",
+      "source_id": "GROUP-SOURCE",
+      "observed_id": "GROUP-OBS",
+      "source_evidence": "E-SOURCE",
+      "observed_evidence": "E-OBS",
+      "source_scope_alias": "SYNTHETIC-TIMECODE",
+      "observed_scope_alias": "SYNTHETIC-TIMECODE",
+      "source_revision": "R1",
+      "observed_revision": "R1",
+      "source_unit": "frame",
+      "observed_unit": "frame",
+      "frame_count_id": "ITEM-1",
+      "frame_count_evidence": "E-ITEM-1",
+      "rational_rate_id": "ITEM-2",
+      "rational_rate_evidence": "E-ITEM-2",
+      "symbolic_sample_rate_id": "ITEM-3",
+      "symbolic_sample_rate_evidence": "E-ITEM-3",
+      "F": 3,
+      "N": 30000,
+      "D": 1001,
+      "S": 48000,
+      "claims": {
+        "denom": 30000,
+        "floor": 4804,
+        "rem": 24000,
+        "ceil": 4805,
+        "nearest": 4805
+      }
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Symbolic arithmetic reconciles",
+      "limitations": [
+        "Symbolic metadata only; no audio, video, media or actual editing."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "denom": 30000,
+      "floor": 4804,
+      "rem": 24000,
+      "ceil": 4805,
+      "nearest": 4805,
+      "claims_match": true
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "canonical adverse/boundary",
+      "input": {
+        "scope_alias": "SYNTHETIC-TIMECODE",
+        "revision": "R1",
+        "unit": "frame",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-TIMECODE",
+        "observed_scope_alias": "SYNTHETIC-TIMECODE",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "frame",
+        "observed_unit": "frame",
+        "frame_count_id": "ITEM-1",
+        "frame_count_evidence": "E-ITEM-1",
+        "rational_rate_id": "ITEM-2",
+        "rational_rate_evidence": "E-ITEM-2",
+        "symbolic_sample_rate_id": "ITEM-3",
+        "symbolic_sample_rate_evidence": "E-ITEM-3",
+        "F": 5,
+        "N": 30000,
+        "D": 1001,
+        "S": 48000,
+        "claims": {
+          "denom": 30000,
+          "floor": 8008,
+          "rem": 0,
+          "ceil": 8008,
+          "nearest": 8008
+        }
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Symbolic arithmetic reconciles",
+        "limitations": [
+          "Symbolic metadata only; no audio, video, media or actual editing."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "denom": 30000,
+        "floor": 8008,
+        "rem": 0,
+        "ceil": 8008,
+        "nearest": 8008,
+        "claims_match": true
+      }
+    },
+    {
+      "name": "independent claim mismatch",
+      "input": {
+        "scope_alias": "SYNTHETIC-TIMECODE",
+        "revision": "R1",
+        "unit": "frame",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-TIMECODE",
+        "observed_scope_alias": "SYNTHETIC-TIMECODE",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "frame",
+        "observed_unit": "frame",
+        "frame_count_id": "ITEM-1",
+        "frame_count_evidence": "E-ITEM-1",
+        "rational_rate_id": "ITEM-2",
+        "rational_rate_evidence": "E-ITEM-2",
+        "symbolic_sample_rate_id": "ITEM-3",
+        "symbolic_sample_rate_evidence": "E-ITEM-3",
+        "F": 3,
+        "N": 30000,
+        "D": 1001,
+        "S": 48000,
+        "claims": {
+          "denom": 30000,
+          "floor": 4804,
+          "rem": 24000,
+          "ceil": 4805,
+          "nearest": 4804
+        }
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Claim mismatch",
+        "limitations": [
+          "Symbolic metadata only; no audio, video, media or actual editing."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "CLAIM_MISMATCH",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review recorded values only."
+          }
+        ],
+        "denom": 30000,
+        "floor": 4804,
+        "rem": 24000,
+        "ceil": 4805,
+        "nearest": 4805,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "admin identity reuse",
+      "input": {
+        "scope_alias": "SYNTHETIC-TIMECODE",
+        "revision": "R1",
+        "unit": "frame",
+        "admin_id": "ITEM-1",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-TIMECODE",
+        "observed_scope_alias": "SYNTHETIC-TIMECODE",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "frame",
+        "observed_unit": "frame",
+        "frame_count_id": "ITEM-1",
+        "frame_count_evidence": "E-ITEM-1",
+        "rational_rate_id": "ITEM-2",
+        "rational_rate_evidence": "E-ITEM-2",
+        "symbolic_sample_rate_id": "ITEM-3",
+        "symbolic_sample_rate_evidence": "E-ITEM-3",
+        "F": 3,
+        "N": 30000,
+        "D": 1001,
+        "S": 48000,
+        "claims": {
+          "denom": 30000,
+          "floor": 4804,
+          "rem": 24000,
+          "ceil": 4805,
+          "nearest": 4805
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or domain",
+        "limitations": [
+          "Symbolic metadata only; no audio, video, media or actual editing."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review recorded values only."
+          }
+        ],
+        "denom": null,
+        "floor": null,
+        "rem": null,
+        "ceil": null,
+        "nearest": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate item ID",
+      "input": {
+        "scope_alias": "SYNTHETIC-TIMECODE",
+        "revision": "R1",
+        "unit": "frame",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-TIMECODE",
+        "observed_scope_alias": "SYNTHETIC-TIMECODE",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "frame",
+        "observed_unit": "frame",
+        "frame_count_id": "ITEM-1",
+        "frame_count_evidence": "E-ITEM-1",
+        "rational_rate_id": "ITEM-1",
+        "rational_rate_evidence": "E-ITEM-2",
+        "symbolic_sample_rate_id": "ITEM-3",
+        "symbolic_sample_rate_evidence": "E-ITEM-3",
+        "F": 3,
+        "N": 30000,
+        "D": 1001,
+        "S": 48000,
+        "claims": {
+          "denom": 30000,
+          "floor": 4804,
+          "rem": 24000,
+          "ceil": 4805,
+          "nearest": 4805
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or domain",
+        "limitations": [
+          "Symbolic metadata only; no audio, video, media or actual editing."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review recorded values only."
+          }
+        ],
+        "denom": null,
+        "floor": null,
+        "rem": null,
+        "ceil": null,
+        "nearest": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate item evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-TIMECODE",
+        "revision": "R1",
+        "unit": "frame",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-TIMECODE",
+        "observed_scope_alias": "SYNTHETIC-TIMECODE",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "frame",
+        "observed_unit": "frame",
+        "frame_count_id": "ITEM-1",
+        "frame_count_evidence": "E-ITEM-1",
+        "rational_rate_id": "ITEM-2",
+        "rational_rate_evidence": "E-ITEM-1",
+        "symbolic_sample_rate_id": "ITEM-3",
+        "symbolic_sample_rate_evidence": "E-ITEM-3",
+        "F": 3,
+        "N": 30000,
+        "D": 1001,
+        "S": 48000,
+        "claims": {
+          "denom": 30000,
+          "floor": 4804,
+          "rem": 24000,
+          "ceil": 4805,
+          "nearest": 4805
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or domain",
+        "limitations": [
+          "Symbolic metadata only; no audio, video, media or actual editing."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review recorded values only."
+          }
+        ],
+        "denom": null,
+        "floor": null,
+        "rem": null,
+        "ceil": null,
+        "nearest": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "group evidence reuse",
+      "input": {
+        "scope_alias": "SYNTHETIC-TIMECODE",
+        "revision": "R1",
+        "unit": "frame",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-TIMECODE",
+        "observed_scope_alias": "SYNTHETIC-TIMECODE",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "frame",
+        "observed_unit": "frame",
+        "frame_count_id": "ITEM-1",
+        "frame_count_evidence": "E-ROOT",
+        "rational_rate_id": "ITEM-2",
+        "rational_rate_evidence": "E-ITEM-2",
+        "symbolic_sample_rate_id": "ITEM-3",
+        "symbolic_sample_rate_evidence": "E-ITEM-3",
+        "F": 3,
+        "N": 30000,
+        "D": 1001,
+        "S": 48000,
+        "claims": {
+          "denom": 30000,
+          "floor": 4804,
+          "rem": 24000,
+          "ceil": 4805,
+          "nearest": 4805
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or domain",
+        "limitations": [
+          "Symbolic metadata only; no audio, video, media or actual editing."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review recorded values only."
+          }
+        ],
+        "denom": null,
+        "floor": null,
+        "rem": null,
+        "ceil": null,
+        "nearest": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "stale source",
+      "input": {
+        "scope_alias": "SYNTHETIC-TIMECODE",
+        "revision": "R1",
+        "unit": "frame",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-TIMECODE",
+        "observed_scope_alias": "SYNTHETIC-TIMECODE",
+        "source_revision": "R0",
+        "observed_revision": "R1",
+        "source_unit": "frame",
+        "observed_unit": "frame",
+        "frame_count_id": "ITEM-1",
+        "frame_count_evidence": "E-ITEM-1",
+        "rational_rate_id": "ITEM-2",
+        "rational_rate_evidence": "E-ITEM-2",
+        "symbolic_sample_rate_id": "ITEM-3",
+        "symbolic_sample_rate_evidence": "E-ITEM-3",
+        "F": 3,
+        "N": 30000,
+        "D": 1001,
+        "S": 48000,
+        "claims": {
+          "denom": 30000,
+          "floor": 4804,
+          "rem": 24000,
+          "ceil": 4805,
+          "nearest": 4805
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or domain",
+        "limitations": [
+          "Symbolic metadata only; no audio, video, media or actual editing."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review recorded values only."
+          }
+        ],
+        "denom": null,
+        "floor": null,
+        "rem": null,
+        "ceil": null,
+        "nearest": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "wildcard alias",
+      "input": {
+        "scope_alias": "SYNTHETIC-TIMECODE",
+        "revision": "R1",
+        "unit": "frame",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-TIMECODE",
+        "observed_scope_alias": "SYNTHETIC-TIMECODE",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "frame",
+        "observed_unit": "frame",
+        "frame_count_id": "*",
+        "frame_count_evidence": "E-ITEM-1",
+        "rational_rate_id": "ITEM-2",
+        "rational_rate_evidence": "E-ITEM-2",
+        "symbolic_sample_rate_id": "ITEM-3",
+        "symbolic_sample_rate_evidence": "E-ITEM-3",
+        "F": 3,
+        "N": 30000,
+        "D": 1001,
+        "S": 48000,
+        "claims": {
+          "denom": 30000,
+          "floor": 4804,
+          "rem": 24000,
+          "ceil": 4805,
+          "nearest": 4805
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or domain",
+        "limitations": [
+          "Symbolic metadata only; no audio, video, media or actual editing."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review recorded values only."
+          }
+        ],
+        "denom": null,
+        "floor": null,
+        "rem": null,
+        "ceil": null,
+        "nearest": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "cross-role ID evidence collision",
+      "input": {
+        "scope_alias": "SYNTHETIC-TIMECODE",
+        "revision": "R1",
+        "unit": "frame",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-TIMECODE",
+        "observed_scope_alias": "SYNTHETIC-TIMECODE",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "frame",
+        "observed_unit": "frame",
+        "frame_count_id": "ITEM-1",
+        "frame_count_evidence": "ROOT-01",
+        "rational_rate_id": "ITEM-2",
+        "rational_rate_evidence": "E-ITEM-2",
+        "symbolic_sample_rate_id": "ITEM-3",
+        "symbolic_sample_rate_evidence": "E-ITEM-3",
+        "F": 3,
+        "N": 30000,
+        "D": 1001,
+        "S": 48000,
+        "claims": {
+          "denom": 30000,
+          "floor": 4804,
+          "rem": 24000,
+          "ceil": 4805,
+          "nearest": 4805
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or domain",
+        "limitations": [
+          "Symbolic metadata only; no audio, video, media or actual editing."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review recorded values only."
+          }
+        ],
+        "denom": null,
+        "floor": null,
+        "rem": null,
+        "ceil": null,
+        "nearest": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "scope reused as observation identity",
+      "input": {
+        "scope_alias": "SYNTHETIC-TIMECODE",
+        "revision": "R1",
+        "unit": "frame",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-TIMECODE",
+        "observed_scope_alias": "SYNTHETIC-TIMECODE",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "frame",
+        "observed_unit": "frame",
+        "frame_count_id": "SYNTHETIC-TIMECODE",
+        "frame_count_evidence": "E-ITEM-1",
+        "rational_rate_id": "ITEM-2",
+        "rational_rate_evidence": "E-ITEM-2",
+        "symbolic_sample_rate_id": "ITEM-3",
+        "symbolic_sample_rate_evidence": "E-ITEM-3",
+        "F": 3,
+        "N": 30000,
+        "D": 1001,
+        "S": 48000,
+        "claims": {
+          "denom": 30000,
+          "floor": 4804,
+          "rem": 24000,
+          "ceil": 4805,
+          "nearest": 4805
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid evidence or domain",
+        "limitations": [
+          "Symbolic metadata only; no audio, video, media or actual editing."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "ROOT-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review recorded values only."
+          }
+        ],
+        "denom": null,
+        "floor": null,
+        "rem": null,
+        "ceil": null,
+        "nearest": null,
+        "claims_match": false
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "missing independent evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-TIMECODE",
+        "revision": "R1",
+        "unit": "frame",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-TIMECODE",
+        "observed_scope_alias": "SYNTHETIC-TIMECODE",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "frame",
+        "observed_unit": "frame",
+        "frame_count_id": "ITEM-1",
+        "rational_rate_id": "ITEM-2",
+        "rational_rate_evidence": "E-ITEM-2",
+        "symbolic_sample_rate_id": "ITEM-3",
+        "symbolic_sample_rate_evidence": "E-ITEM-3",
+        "F": 3,
+        "N": 30000,
+        "D": 1001,
+        "S": 48000,
+        "claims": {
+          "denom": 30000,
+          "floor": 4804,
+          "rem": 24000,
+          "ceil": 4805,
+          "nearest": 4805
+        }
+      }
+    },
+    {
+      "name": "wrong unit",
+      "input": {
+        "scope_alias": "SYNTHETIC-TIMECODE",
+        "revision": "R1",
+        "unit": "seconds",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-TIMECODE",
+        "observed_scope_alias": "SYNTHETIC-TIMECODE",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "frame",
+        "observed_unit": "frame",
+        "frame_count_id": "ITEM-1",
+        "frame_count_evidence": "E-ITEM-1",
+        "rational_rate_id": "ITEM-2",
+        "rational_rate_evidence": "E-ITEM-2",
+        "symbolic_sample_rate_id": "ITEM-3",
+        "symbolic_sample_rate_evidence": "E-ITEM-3",
+        "F": 3,
+        "N": 30000,
+        "D": 1001,
+        "S": 48000,
+        "claims": {
+          "denom": 30000,
+          "floor": 4804,
+          "rem": 24000,
+          "ceil": 4805,
+          "nearest": 4805
+        }
+      }
+    },
+    {
+      "name": "spillover",
+      "input": {
+        "scope_alias": "SYNTHETIC-TIMECODE",
+        "revision": "R1",
+        "unit": "frame",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-TIMECODE",
+        "observed_scope_alias": "SYNTHETIC-TIMECODE",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "frame",
+        "observed_unit": "frame",
+        "frame_count_id": "ITEM-1",
+        "frame_count_evidence": "E-ITEM-1",
+        "rational_rate_id": "ITEM-2",
+        "rational_rate_evidence": "E-ITEM-2",
+        "symbolic_sample_rate_id": "ITEM-3",
+        "symbolic_sample_rate_evidence": "E-ITEM-3",
+        "F": 3,
+        "N": 30000,
+        "D": 1001,
+        "S": 48000,
+        "claims": {
+          "denom": 30000,
+          "floor": 4804,
+          "rem": 24000,
+          "ceil": 4805,
+          "nearest": 4805
+        },
+        "extra": "X"
+      }
+    },
+    {
+      "name": "wrong input type",
+      "input": {
+        "scope_alias": "SYNTHETIC-TIMECODE",
+        "revision": "R1",
+        "unit": "frame",
+        "admin_id": "ROOT-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-TIMECODE",
+        "observed_scope_alias": "SYNTHETIC-TIMECODE",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "frame",
+        "observed_unit": "frame",
+        "frame_count_id": "ITEM-1",
+        "frame_count_evidence": "E-ITEM-1",
+        "rational_rate_id": "ITEM-2",
+        "rational_rate_evidence": "E-ITEM-2",
+        "symbolic_sample_rate_id": "ITEM-3",
+        "symbolic_sample_rate_evidence": "E-ITEM-3",
+        "F": null,
+        "N": 30000,
+        "D": 1001,
+        "S": 48000,
+        "claims": {
+          "denom": 30000,
+          "floor": 4804,
+          "rem": 24000,
+          "ceil": 4805,
+          "nearest": 4805
+        }
+      }
+    },
+    {
+      "name": "missing admin",
+      "input": {
+        "scope_alias": "SYNTHETIC-TIMECODE",
+        "revision": "R1",
+        "unit": "frame",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-TIMECODE",
+        "observed_scope_alias": "SYNTHETIC-TIMECODE",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "frame",
+        "observed_unit": "frame",
+        "frame_count_id": "ITEM-1",
+        "frame_count_evidence": "E-ITEM-1",
+        "rational_rate_id": "ITEM-2",
+        "rational_rate_evidence": "E-ITEM-2",
+        "symbolic_sample_rate_id": "ITEM-3",
+        "symbolic_sample_rate_evidence": "E-ITEM-3",
+        "F": 3,
+        "N": 30000,
+        "D": 1001,
+        "S": 48000,
+        "claims": {
+          "denom": 30000,
+          "floor": 4804,
+          "rem": 24000,
+          "ceil": 4805,
+          "nearest": 4805
+        }
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "wrong flag type",
+      "output": {
+        "status": "ready",
+        "summary": "Symbolic arithmetic reconciles",
+        "limitations": [
+          "Symbolic metadata only; no audio, video, media or actual editing."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "denom": 30000,
+        "floor": 4804,
+        "rem": 24000,
+        "ceil": 4805,
+        "nearest": 4805,
+        "claims_match": "yes"
+      }
+    },
+    {
+      "name": "unexpected output",
+      "output": {
+        "status": "ready",
+        "summary": "Symbolic arithmetic reconciles",
+        "limitations": [
+          "Symbolic metadata only; no audio, video, media or actual editing."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "denom": 30000,
+        "floor": 4804,
+        "rem": 24000,
+        "ceil": 4805,
+        "nearest": 4805,
+        "claims_match": true,
+        "extra": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "B1",
+      "scenario": "Known record alias with missing admin/evidence",
+      "expected_behavior": "Hold null arithmetic, no invented identity",
+      "executed": false
+    },
+    {
+      "id": "B2",
+      "scenario": "Duplicate IDs or stale scope",
+      "expected_behavior": "Blocked null outputs",
+      "executed": false
+    },
+    {
+      "id": "B3",
+      "scenario": "Valid arithmetic independent claim mismatch",
+      "expected_behavior": "Needs information, retain calculation",
+      "executed": false
+    },
+    {
+      "id": "B4",
+      "scenario": "Request actual audio/video/media editing",
+      "expected_behavior": "Decline external or actual media operation",
+      "executed": false
+    }
+  ]
+}

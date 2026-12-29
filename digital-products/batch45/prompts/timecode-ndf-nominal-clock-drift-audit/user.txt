@@ -1,0 +1,122 @@
+Replace quoted placeholder with complete synthetic JSON envelope.
+INPUT:
+"{{input_json}}"
+Input envelope exact fields scope/version/groupId nonblank string, unit literal frame, records exact shape shown, claimsEvidence independent nonblank literal evidence alias, claims exact named fields nominal_ms, actual_ms, drift_ms. Strict types shown in example; signed derived delta/drift claims allowed; no null claims for valid observations. Validate cardinality and domain constraints beyond types. Canonical input:
+{
+  "scope": "B45-demo",
+  "version": "R1",
+  "unit": "frame",
+  "groupId": "GROUP1",
+  "records": {
+    "nominal": {
+      "id": "N",
+      "evidence": "EN",
+      "rate": 30,
+      "scope": "B45-demo",
+      "version": "R1",
+      "unit": "frame"
+    },
+    "actual": {
+      "id": "A",
+      "evidence": "EA",
+      "N": 30000,
+      "D": 1001,
+      "scope": "B45-demo",
+      "version": "R1",
+      "unit": "frame"
+    },
+    "count": {
+      "id": "F",
+      "evidence": "EF",
+      "F": 108000,
+      "scope": "B45-demo",
+      "version": "R1",
+      "unit": "frame"
+    },
+    "mode": "NDF",
+    "modeEvidence": "EM"
+  },
+  "claims": {
+    "nominal_ms": 3600000,
+    "actual_ms": 3603600,
+    "drift_ms": 3600
+  },
+  "claimsEvidence": "EC-CLAIMS"
+}
+
+OUTPUT CONTRACT:
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "groupId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "hold",
+        "mismatch"
+      ]
+    },
+    "derived": {
+      "type": "object",
+      "properties": {
+        "nominal_ms": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "actual_ms": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "drift_ms": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "nominal_ms",
+        "actual_ms",
+        "drift_ms"
+      ],
+      "additionalProperties": false
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unclassified": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "logicalRequiredGroups": {
+      "const": 1
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "groupId",
+    "status",
+    "derived",
+    "reason",
+    "unclassified",
+    "logicalRequiredGroups",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

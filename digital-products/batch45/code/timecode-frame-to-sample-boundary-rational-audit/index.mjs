@@ -1,0 +1,4 @@
+import {hold,expectUnit,matchUnit,receipt,rate,frame,int,roundHalfUp,claimRecord} from '../common.mjs';
+export function run(x){return hold(x,()=>{
+ expectUnit(x,'sample');const ids=new Set,ev=new Set,r=x.frameRate,s=x.sampleRate;receipt(r,x,ids,ev);receipt(s,x,ids,ev);matchUnit(r,x);matchUnit(s,x);const {N,D}=rate(r,'frame rate'),S=int(s.S,1,96000,'S'),F=frame(x.F,'F'),numerator=F*D*S,denominator=N,floor=Number(BigInt(numerator)/BigInt(denominator)),remainder=Number(BigInt(numerator)%BigInt(denominator)),ceil=floor+(remainder?1:0),nearest=roundHalfUp(numerator,denominator),actual={denominator,floor,remainder,ceil,nearest},c=claimRecord(x.claims,x,ids,ev),claims={};for(const k of Object.keys(actual))claims[k]=int(c[k],0,96096000000000,'claimed '+k);const mismatches=Object.keys(actual).filter(k=>actual[k]!==claims[k]);return {status:mismatches.length?'held':'complete',actual,claims,mismatches}
+})}

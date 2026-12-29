@@ -1,0 +1,107 @@
+[
+  {
+    "scenario": "Floor substituted for nearest",
+    "input_change": "nearest claim4804",
+    "expected": "mismatch",
+    "model_executed": false,
+    "input_fixture": {
+      "scope": "B45-demo",
+      "version": "R1",
+      "unit": "frame",
+      "groupId": "GROUP1",
+      "records": {
+        "rate": {
+          "id": "RATE",
+          "evidence": "ER",
+          "N": 30000,
+          "D": 1001,
+          "scope": "B45-demo",
+          "version": "R1",
+          "unit": "frame"
+        },
+        "frameRecord": {
+          "id": "F",
+          "evidence": "EF",
+          "F": 3,
+          "scope": "B45-demo",
+          "version": "R1",
+          "unit": "frame"
+        },
+        "sampleRate": {
+          "id": "S",
+          "evidence": "ES",
+          "S": 48000,
+          "scope": "B45-demo",
+          "version": "R1",
+          "unit": "frame"
+        }
+      },
+      "claims": {
+        "denominator": 30000,
+        "floor": 4804,
+        "remainder": 24000,
+        "ceil": 4805,
+        "nearest": 4804
+      },
+      "claimsEvidence": "EC-CLAIMS"
+    },
+    "expected_output_fixture": {
+      "scope": "B45-demo",
+      "groupId": "GROUP1",
+      "status": "mismatch",
+      "derived": {
+        "denominator": 30000,
+        "floor": 4804,
+        "remainder": 24000,
+        "ceil": 4805,
+        "nearest": 4805
+      },
+      "reason": "Valid source metadata, independent arithmetic contradicts supplied claim(s).",
+      "unclassified": 0,
+      "logicalRequiredGroups": 1,
+      "external_action_taken": false
+    }
+  },
+  {
+    "scenario": "Integer boundary",
+    "input_change": "F5, claims30000,8008,0,8008,8008",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero boundary",
+    "input_change": "F0 claims30000,0,0,0,0",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Invalid symbolic sample rate",
+    "input_change": "S0",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong remainder",
+    "input_change": "remainder claim0",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra record with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear required evidence alias retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong identity",
+    "input_change": "Duplicate observation ID/evidence or change nested scope/version/unit",
+    "expected": "hold derived null",
+    "model_executed": false
+  }
+]
