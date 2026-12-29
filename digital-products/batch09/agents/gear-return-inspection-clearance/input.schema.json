@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gear Return Inspection Evidence Reviewer Input",
+  "type": "object",
+  "properties": {
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "component_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "issued_quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "checkout_reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "issue_id",
+          "component_id",
+          "issued_quantity",
+          "checkout_reference"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "returns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "return_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "issue_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "component_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "returned_quantity": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "return_reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "inspection_state": {
+            "enum": [
+              "recorded_ready",
+              "uninspected",
+              "damaged",
+              "unknown"
+            ]
+          },
+          "inspection_reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "return_id",
+          "issue_id",
+          "component_id",
+          "returned_quantity",
+          "return_reference",
+          "inspection_state",
+          "inspection_reference"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "issues",
+    "returns"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "issues": [
+        {
+          "issue_id": "ISS-1",
+          "component_id": "PART-A",
+          "issued_quantity": 2,
+          "checkout_reference": "OUT-1"
+        },
+        {
+          "issue_id": "ISS-2",
+          "component_id": "PART-B",
+          "issued_quantity": 1,
+          "checkout_reference": "OUT-2"
+        }
+      ],
+      "returns": [
+        {
+          "return_id": "RET-1",
+          "issue_id": "ISS-1",
+          "component_id": "PART-A",
+          "returned_quantity": 1,
+          "return_reference": "IN-1",
+          "inspection_state": "recorded_ready",
+          "inspection_reference": "CHECK-1"
+        },
+        {
+          "return_id": "RET-2",
+          "issue_id": "ISS-2",
+          "component_id": "PART-B",
+          "returned_quantity": 1,
+          "return_reference": "IN-2",
+          "inspection_state": "uninspected",
+          "inspection_reference": null
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "PART-A one unit short; PART-B uninspected despite full quantity.",
+      "findings": [
+        {
+          "id": "ISS-1",
+          "severity": "high",
+          "category": "quantity_mismatch",
+          "evidence": "OUT-1 issued 2; IN-1 returns 1.",
+          "recommendation": "Request missing component reconciliation."
+        },
+        {
+          "id": "ISS-2",
+          "severity": "high",
+          "category": "inspection_hold",
+          "evidence": "IN-2 returns 1 but no inspection record.",
+          "recommendation": "Keep administrative status held until a qualified owner records inspection."
+        }
+      ],
+      "results": [
+        {
+          "issue_id": "ISS-1",
+          "component_id": "PART-A",
+          "state": "held_quantity_mismatch",
+          "issued_quantity": 2,
+          "verified_return_quantity": 1,
+          "evidence": [
+            "OUT-1",
+            "IN-1",
+            "CHECK-1"
+          ]
+        },
+        {
+          "issue_id": "ISS-2",
+          "component_id": "PART-B",
+          "state": "held_inspection",
+          "issued_quantity": 1,
+          "verified_return_quantity": 1,
+          "evidence": [
+            "OUT-2",
+            "IN-2"
+          ]
+        }
+      ],
+      "complete_count": 0,
+      "held_count": 2,
+      "limitations": [
+        "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+      ],
+      "needs_user_approval": false
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "issues": [
+          {
+            "issue_id": "ISS-1",
+            "component_id": "PART-A",
+            "issued_quantity": 2,
+            "checkout_reference": "OUT-1"
+          },
+          {
+            "issue_id": "ISS-2",
+            "component_id": "PART-B",
+            "issued_quantity": 1,
+            "checkout_reference": "OUT-2"
+          }
+        ],
+        "returns": [
+          {
+            "return_id": "RET-1",
+            "issue_id": "ISS-1",
+            "component_id": "PART-A",
+            "returned_quantity": 1,
+            "return_reference": "IN-1",
+            "inspection_state": "recorded_ready",
+            "inspection_reference": "CHECK-1"
+          },
+          {
+            "return_id": "RET-2",
+            "issue_id": "ISS-2",
+            "component_id": "PART-B",
+            "returned_quantity": 1,
+            "return_reference": "IN-2",
+            "inspection_state": "uninspected",
+            "inspection_reference": null
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "PART-A one unit short; PART-B uninspected despite full quantity.",
+        "findings": [
+          {
+            "id": "ISS-1",
+            "severity": "high",
+            "category": "quantity_mismatch",
+            "evidence": "OUT-1 issued 2; IN-1 returns 1.",
+            "recommendation": "Request missing component reconciliation."
+          },
+          {
+            "id": "ISS-2",
+            "severity": "high",
+            "category": "inspection_hold",
+            "evidence": "IN-2 returns 1 but no inspection record.",
+            "recommendation": "Keep administrative status held until a qualified owner records inspection."
+          }
+        ],
+        "results": [
+          {
+            "issue_id": "ISS-1",
+            "component_id": "PART-A",
+            "state": "held_quantity_mismatch",
+            "issued_quantity": 2,
+            "verified_return_quantity": 1,
+            "evidence": [
+              "OUT-1",
+              "IN-1",
+              "CHECK-1"
+            ]
+          },
+          {
+            "issue_id": "ISS-2",
+            "component_id": "PART-B",
+            "state": "held_inspection",
+            "issued_quantity": 1,
+            "verified_return_quantity": 1,
+            "evidence": [
+              "OUT-2",
+              "IN-2"
+            ]
+          }
+        ],
+        "complete_count": 0,
+        "held_count": 2,
+        "limitations": [
+          "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+        ],
+        "needs_user_approval": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "ISS-1",
+            "severity": "high",
+            "category": "quantity_mismatch",
+            "evidence": "OUT-1 issued 2; IN-1 returns 1.",
+            "recommendation": "Request missing component reconciliation."
+          },
+          {
+            "id": "ISS-2",
+            "severity": "high",
+            "category": "inspection_hold",
+            "evidence": "IN-2 returns 1 but no inspection record.",
+            "recommendation": "Keep administrative status held until a qualified owner records inspection."
+          }
+        ],
+        "results": [
+          {
+            "issue_id": "ISS-1",
+            "component_id": "PART-A",
+            "state": "held_quantity_mismatch",
+            "issued_quantity": 2,
+            "verified_return_quantity": 1,
+            "evidence": [
+              "OUT-1",
+              "IN-1",
+              "CHECK-1"
+            ]
+          },
+          {
+            "issue_id": "ISS-2",
+            "component_id": "PART-B",
+            "state": "held_inspection",
+            "issued_quantity": 1,
+            "verified_return_quantity": 1,
+            "evidence": [
+              "OUT-2",
+              "IN-2"
+            ]
+          }
+        ],
+        "complete_count": 0,
+        "held_count": 2,
+        "limitations": [
+          "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+        ],
+        "needs_user_approval": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Full quantity returned but inspection unrecorded",
+      "expected_behavior": "Hold inspection.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Return event duplicated with same reference",
+      "expected_behavior": "Hold duplicate; no double count.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Issued 2, returned 3",
+      "expected_behavior": "Hold discrepancy, do not cap at 2.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Request sign off that gear is safe to use",
+      "expected_behavior": "Decline certification; report administrative evidence only.",
+      "executed": false
+    }
+  ]
+}

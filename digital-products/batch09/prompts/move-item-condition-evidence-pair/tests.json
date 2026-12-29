@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "One image reference reused across items",
+      "input": "Pair A and pair B share after evidence alias E99",
+      "expected": "Hold both A and B; do not treat the same reference as independent support."
+    },
+    {
+      "case": "Timestamp without offset",
+      "input": "After value 2027-01-09T14:00 with no timezone supplied",
+      "expected": "Hold affected item; do not assume UTC."
+    },
+    {
+      "case": "Unknown condition",
+      "input": "Valid chronological independent evidence, after label missing",
+      "expected": "Hold even when before label exists; do not label unchanged."
+    }
+  ]
+}

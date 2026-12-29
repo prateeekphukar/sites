@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Shared gear loan capacity check",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0090000-0000-4000-8000-000000000041",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"rows\": [\n    {\n      \"loanId\": \"L1\",\n      \"poolId\": \"CAM\",\n      \"start\": \"2027-01-10T09:00Z\",\n      \"end\": \"2027-01-10T11:00Z\",\n      \"units\": 2,\n      \"status\": \"confirmed\"\n    },\n    {\n      \"loanId\": \"L2\",\n      \"poolId\": \"CAM\",\n      \"start\": \"2027-01-10T10:00Z\",\n      \"end\": \"2027-01-10T12:00Z\",\n      \"units\": 2,\n      \"status\": \"confirmed\"\n    },\n    {\n      \"loanId\": \"L3\",\n      \"poolId\": \"CAM\",\n      \"start\": \"2027-01-10T12:00Z\",\n      \"end\": \"2027-01-10T13:00Z\",\n      \"units\": 3,\n      \"status\": \"confirmed\"\n    },\n    {\n      \"loanId\": \"L4\",\n      \"poolId\": \"CAM\",\n      \"start\": \"2027-01-10T09:00Z\",\n      \"end\": \"2027-01-10T13:00Z\",\n      \"units\": 3,\n      \"status\": \"pending\"\n    },\n    {\n      \"loanId\": \"L5\",\n      \"poolId\": \"AUDIO\",\n      \"start\": \"2027-01-10T09:00Z\",\n      \"end\": \"2027-01-10T10:00Z\",\n      \"units\": 1,\n      \"status\": \"confirmed\"\n    },\n    {\n      \"loanId\": \"L6\",\n      \"poolId\": \"AUDIO\",\n      \"start\": \"2027-01-10T10:00Z\",\n      \"end\": \"2027-01-10T11:00Z\",\n      \"units\": 1,\n      \"status\": \"confirmed\"\n    }\n  ],\n  \"pools\": [\n    {\n      \"poolId\": \"CAM\",\n      \"usableUnits\": 3\n    },\n    {\n      \"poolId\": \"AUDIO\",\n      \"usableUnits\": 1\n    }\n  ]\n}}];"
+      },
+      "id": "b0090000-0000-4000-8000-000000000042",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one fixture envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst qty=(v,min=0)=>Number.isSafeInteger(v)&&v>=min&&v<=1000000;\nconst num=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1e9;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be array of up to 10000 records');return cfg[k];};\nconst key=(...parts)=>JSON.stringify(parts);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst out=x=>[{json:x}];\nconst rows=list('rows'),pools=list('pools'),pm=group(pools,r=>id(r.poolId)?r.poolId:null),lm=group(rows,r=>id(r.loanId)?r.loanId:null),by=group(rows,r=>id(r.poolId)?r.poolId:null),unlinked=[],results=[];\nfor(const [source,records] of [['pool',pools],['loan',rows]])for(const [i,r] of records.entries())if(!obj(r)||!id(r.poolId))unlinked.push({source,row:i+1,reason:'missing_pool_id'});\nfor(const poolId of new Set([...pm.keys(),...by.keys()])){\n const pp=pm.get(poolId)||[],ll=by.get(poolId)||[],held=[],excluded=[],events=new Map();\n const validPool=pp.length===1&&qty(pp[0].r.usableUnits),capacity=validPool?pp[0].r.usableUnits:null;\n for(const {r,i} of ll){\n  const s=stamp(r.start),e=stamp(r.end),reasons=[];\n  if(!id(r.loanId)||dup(lm,r.loanId))reasons.push('invalid_or_duplicate_loan_id');\n  if(s===null||e===null||e<=s||!qty(r.units,1))reasons.push('invalid_interval_or_units');\n  if(!['confirmed','pending','cancelled'].includes(r.status))reasons.push('unknown_status');\n  if(reasons.length){held.push({row:i,reasons});continue;}\n  if(r.status!=='confirmed'){excluded.push({loanId:r.loanId,status:r.status});continue;}\n  events.set(s,(events.get(s)||0)+r.units);events.set(e,(events.get(e)||0)-r.units);\n }\n const times=[...events.keys()].sort((a,b)=>a-b);let current=0,peak=0;const conflicts=[];\n for(let i=0;i<times.length;i++){const t=times[i];current+=events.get(t);if(i+1<times.length){peak=Math.max(peak,current);if(validPool&&current>capacity)conflicts.push({start:utc(t),end:utc(times[i+1]),units:current,deficit:current-capacity});}}\n const route=!validPool||held.length||unlinked.length?'incomplete_hold':conflicts.length?'capacity_conflict':'recorded_confirmed_within_capacity';\n results.push({poolId,usableUnits:capacity,peakValidatedConfirmedUnits:peak,capacityDeficitLowerBound:validPool?Math.max(0,peak-capacity):null,route,conflicts,held,excluded});\n}\nreturn out({results,unlinked,reviewRequired:unlinked.length>0||results.some(r=>r.route!=='recorded_confirmed_within_capacity'||r.excluded.some(x=>x.status==='pending')),bookingsMade:0,availabilityVerified:false});\n"
+      },
+      "id": "b0090000-0000-4000-8000-000000000043",
+      "name": "Review shared gear loan capacity check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review shared gear loan capacity check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,17 @@
+{
+ "checkouts":[
+ {"loanId":"L1","componentId":"BODY","expectedUnits":1},
+ {"loanId":"L1","componentId":"CORD","expectedUnits":2},
+ {"loanId":"L2","componentId":"MIC","expectedUnits":2},
+ {"loanId":"L3","componentId":"STAND","expectedUnits":1},
+ {"loanId":"L4","componentId":"CASE","expectedUnits":1}
+ ],
+ "returns":[
+ {"returnId":"R1","loanId":"L1","componentId":"BODY","returnedUnits":1,"inspection":"ready-recorded","inspectionRef":"E1"},
+ {"returnId":"R2","loanId":"L1","componentId":"CORD","returnedUnits":1,"inspection":"ready-recorded","inspectionRef":"E2"},
+ {"returnId":"R3","loanId":"L1","componentId":"CORD","returnedUnits":1,"inspection":"ready-recorded","inspectionRef":"E3"},
+ {"returnId":"R4","loanId":"L2","componentId":"MIC","returnedUnits":1,"inspection":"ready-recorded","inspectionRef":"E4"},
+ {"returnId":"R5","loanId":"L3","componentId":"STAND","returnedUnits":1,"inspection":"damage-recorded","inspectionRef":"E5"},
+ {"returnId":"R6","loanId":"L1","componentId":"MYSTERY","returnedUnits":1,"inspection":"ready-recorded","inspectionRef":"E6"}
+ ]
+}

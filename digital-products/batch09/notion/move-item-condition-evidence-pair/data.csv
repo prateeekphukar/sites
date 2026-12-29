@@ -1,0 +1,10 @@
+Row ref,Item ID,Phase,Recorded timestamp UTC,Recorded condition,Evidence ref,Outcome,Review note
+R1,IT1,Before,2027-01-09T08:00:00Z,Intact,E1,Unchanged,Compare R2
+R2,IT1,After,2027-01-09T14:00:00Z,Intact,E2,Unchanged,Compare R1
+R3,IT2,Before,2027-01-09T08:00:00Z,Intact,E3,Changed,Compare R4
+R4,IT2,After,2027-01-09T14:00:00Z,Scratched,E4,Changed,Recorded labels differ
+R5,IT3,Before,2027-01-09T08:05:00Z,Intact,E5,Hold,After absent
+R6,IT4,Before,2027-01-09T08:05:00Z,Intact,E6,Hold,Evidence ref reused
+R7,IT4,After,2027-01-09T14:05:00Z,Intact,E6,Hold,Evidence ref reused
+R8,IT5,Before,2027-01-09T08:05:00Z,Intact,E8,Hold,After precedes before
+R9,IT5,After,2027-01-09T07:55:00Z,Intact,E9,Hold,Chronology invalid

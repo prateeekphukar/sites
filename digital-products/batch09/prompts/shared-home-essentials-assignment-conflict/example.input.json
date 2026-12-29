@@ -1,0 +1,101 @@
+{
+  "snapshot": {
+    "home_alias": "DEMO-HOME",
+    "as_of": "2027-01-10T12:00:00Z",
+    "complete": true
+  },
+  "rows": [
+    {
+      "row_ref": "R1",
+      "item_id": "KETTLE",
+      "scope": "shared",
+      "target": 1,
+      "owner": "HM-A",
+      "units": 1,
+      "status": "confirmed",
+      "evidence": "C1"
+    },
+    {
+      "row_ref": "R2",
+      "item_id": "MOP",
+      "scope": "shared",
+      "target": 1,
+      "owner": "HM-A",
+      "units": 1,
+      "status": "confirmed",
+      "evidence": "C2"
+    },
+    {
+      "row_ref": "R3",
+      "item_id": "MOP",
+      "scope": "shared",
+      "target": 1,
+      "owner": "HM-B",
+      "units": 1,
+      "status": "confirmed",
+      "evidence": "C3"
+    },
+    {
+      "row_ref": "R4",
+      "item_id": "CUPS",
+      "scope": "shared",
+      "target": 6,
+      "owner": "HM-A",
+      "units": 2,
+      "status": "confirmed",
+      "evidence": "C4"
+    },
+    {
+      "row_ref": "R5",
+      "item_id": "BIN",
+      "scope": "shared",
+      "target": 1,
+      "owner": null,
+      "units": null,
+      "status": "unassigned",
+      "evidence": null
+    },
+    {
+      "row_ref": "R6",
+      "item_id": "LAMP",
+      "scope": "shared",
+      "target": 1,
+      "owner": "HM-B",
+      "units": 1,
+      "status": "tentative",
+      "evidence": null
+    },
+    {
+      "row_ref": "R7",
+      "item_id": "MUG",
+      "scope": "personal",
+      "target": 1,
+      "owner": "HM-A",
+      "units": 1,
+      "status": "confirmed",
+      "evidence": "C7"
+    },
+    {
+      "row_ref": "R8",
+      "item_id": "MAT",
+      "scope": "shared",
+      "target": 1,
+      "owner": "HM-A",
+      "units": 1,
+      "status": "confirmed",
+      "evidence": "C8"
+    },
+    {
+      "row_ref": "R9",
+      "item_id": "MAT",
+      "scope": "shared",
+      "target": 1,
+      "owner": "HM-A",
+      "units": 1,
+      "status": "confirmed",
+      "evidence": "C9"
+    }
+  ],
+  "definitions": "Confirmed requires owner, evidence and nonnegative whole units. Personal excluded. Tentative or unassigned not committed.",
+  "review_scope": "Read-only coordination example."
+}

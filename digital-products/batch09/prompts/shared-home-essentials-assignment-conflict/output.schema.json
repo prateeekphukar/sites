@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "essentials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "covered",
+              "gap",
+              "conflict",
+              "personal_excluded",
+              "hold"
+            ]
+          },
+          "target": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "confirmed_units": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "gap": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "excess": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "row_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "item_id",
+          "status",
+          "target",
+          "confirmed_units",
+          "gap",
+          "excess",
+          "row_refs",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "distinct_shared_ids": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "covered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gap": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "conflict": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "held_shared": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "personal_excluded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scope_unknown_ids": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "identityless_rows": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "distinct_shared_ids",
+        "covered",
+        "gap",
+        "conflict",
+        "held_shared",
+        "personal_excluded",
+        "scope_unknown_ids",
+        "identityless_rows"
+      ],
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "manual_next_steps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_performed": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "essentials",
+    "metrics",
+    "limitations",
+    "manual_next_steps",
+    "external_action_performed"
+  ],
+  "additionalProperties": false
+}

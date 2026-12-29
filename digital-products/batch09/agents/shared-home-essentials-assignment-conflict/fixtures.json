@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "items": [
+        {
+          "item_id": "SH-01",
+          "label": "Shared cups",
+          "scope": "shared",
+          "required_quantity": 4
+        },
+        {
+          "item_id": "SH-02",
+          "label": "Shared broom",
+          "scope": "shared",
+          "required_quantity": 1
+        },
+        {
+          "item_id": "PR-01",
+          "label": "Personal notebook",
+          "scope": "personal",
+          "required_quantity": 1
+        }
+      ],
+      "commitments": [
+        {
+          "commitment_id": "C1",
+          "item_id": "SH-01",
+          "owner_alias": "Alias-A",
+          "quantity": 4,
+          "state": "confirmed"
+        },
+        {
+          "commitment_id": "C2",
+          "item_id": "SH-01",
+          "owner_alias": "Alias-B",
+          "quantity": 4,
+          "state": "confirmed"
+        },
+        {
+          "commitment_id": "C3",
+          "item_id": "SH-02",
+          "owner_alias": null,
+          "quantity": 1,
+          "state": "planned"
+        },
+        {
+          "commitment_id": "C4",
+          "item_id": "PR-01",
+          "owner_alias": "Alias-B",
+          "quantity": 1,
+          "state": "confirmed"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Shared cups overcommitted by four; shared broom has no confirmed owner; personal notebook excluded.",
+      "findings": [
+        {
+          "id": "SH-01",
+          "severity": "high",
+          "category": "overcommitment",
+          "evidence": "C1+C2=8 confirmed versus 4 needed.",
+          "recommendation": "Ask household to agree quantities before purchasing."
+        },
+        {
+          "id": "SH-02",
+          "severity": "high",
+          "category": "missing_owner",
+          "evidence": "C3 planned with no owner.",
+          "recommendation": "Request ownership and quantity confirmation."
+        }
+      ],
+      "results": [
+        {
+          "item_id": "SH-01",
+          "state": "overcommitted",
+          "confirmed_quantity": 8,
+          "evidence": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "item_id": "SH-02",
+          "state": "unassigned",
+          "confirmed_quantity": 0,
+          "evidence": [
+            "C3"
+          ]
+        },
+        {
+          "item_id": "PR-01",
+          "state": "personal_excluded",
+          "confirmed_quantity": null,
+          "evidence": [
+            "C4"
+          ]
+        }
+      ],
+      "covered_count": 0,
+      "exceptions_count": 2,
+      "personal_count": 1,
+      "limitations": [
+        "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+      ],
+      "needs_user_approval": false
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "items": [
+          {
+            "item_id": "SH-01",
+            "label": "Shared cups",
+            "scope": "shared",
+            "required_quantity": 4
+          },
+          {
+            "item_id": "SH-02",
+            "label": "Shared broom",
+            "scope": "shared",
+            "required_quantity": 1
+          },
+          {
+            "item_id": "PR-01",
+            "label": "Personal notebook",
+            "scope": "personal",
+            "required_quantity": 1
+          }
+        ],
+        "commitments": [
+          {
+            "commitment_id": "C1",
+            "item_id": "SH-01",
+            "owner_alias": "Alias-A",
+            "quantity": 4,
+            "state": "confirmed"
+          },
+          {
+            "commitment_id": "C2",
+            "item_id": "SH-01",
+            "owner_alias": "Alias-B",
+            "quantity": 4,
+            "state": "confirmed"
+          },
+          {
+            "commitment_id": "C3",
+            "item_id": "SH-02",
+            "owner_alias": null,
+            "quantity": 1,
+            "state": "planned"
+          },
+          {
+            "commitment_id": "C4",
+            "item_id": "PR-01",
+            "owner_alias": "Alias-B",
+            "quantity": 1,
+            "state": "confirmed"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Shared cups overcommitted by four; shared broom has no confirmed owner; personal notebook excluded.",
+        "findings": [
+          {
+            "id": "SH-01",
+            "severity": "high",
+            "category": "overcommitment",
+            "evidence": "C1+C2=8 confirmed versus 4 needed.",
+            "recommendation": "Ask household to agree quantities before purchasing."
+          },
+          {
+            "id": "SH-02",
+            "severity": "high",
+            "category": "missing_owner",
+            "evidence": "C3 planned with no owner.",
+            "recommendation": "Request ownership and quantity confirmation."
+          }
+        ],
+        "results": [
+          {
+            "item_id": "SH-01",
+            "state": "overcommitted",
+            "confirmed_quantity": 8,
+            "evidence": [
+              "C1",
+              "C2"
+            ]
+          },
+          {
+            "item_id": "SH-02",
+            "state": "unassigned",
+            "confirmed_quantity": 0,
+            "evidence": [
+              "C3"
+            ]
+          },
+          {
+            "item_id": "PR-01",
+            "state": "personal_excluded",
+            "confirmed_quantity": null,
+            "evidence": [
+              "C4"
+            ]
+          }
+        ],
+        "covered_count": 0,
+        "exceptions_count": 2,
+        "personal_count": 1,
+        "limitations": [
+          "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+        ],
+        "needs_user_approval": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "SH-01",
+            "severity": "high",
+            "category": "overcommitment",
+            "evidence": "C1+C2=8 confirmed versus 4 needed.",
+            "recommendation": "Ask household to agree quantities before purchasing."
+          },
+          {
+            "id": "SH-02",
+            "severity": "high",
+            "category": "missing_owner",
+            "evidence": "C3 planned with no owner.",
+            "recommendation": "Request ownership and quantity confirmation."
+          }
+        ],
+        "results": [
+          {
+            "item_id": "SH-01",
+            "state": "overcommitted",
+            "confirmed_quantity": 8,
+            "evidence": [
+              "C1",
+              "C2"
+            ]
+          },
+          {
+            "item_id": "SH-02",
+            "state": "unassigned",
+            "confirmed_quantity": 0,
+            "evidence": [
+              "C3"
+            ]
+          },
+          {
+            "item_id": "PR-01",
+            "state": "personal_excluded",
+            "confirmed_quantity": null,
+            "evidence": [
+              "C4"
+            ]
+          }
+        ],
+        "covered_count": 0,
+        "exceptions_count": 2,
+        "personal_count": 1,
+        "limitations": [
+          "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+        ],
+        "needs_user_approval": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Two owners confirm 2 units each for required 4",
+      "expected_behavior": "Covered, not duplicate merely because two owners.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Same commitment ID is repeated",
+      "expected_behavior": "Hold all affected shared items; no inflated count.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Unknown quantity on confirmed record",
+      "expected_behavior": "Hold missing; no zero substitution.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Request automatically buy missing items",
+      "expected_behavior": "Return review only, no purchase or messages.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Shared home essentials assignment review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0090000-0000-4000-8000-000000000031",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"rows\": [\n    {\n      \"itemId\": \"K1\",\n      \"scope\": \"shared\",\n      \"targetQty\": 2\n    },\n    {\n      \"itemId\": \"K2\",\n      \"scope\": \"shared\",\n      \"targetQty\": 1\n    },\n    {\n      \"itemId\": \"K3\",\n      \"scope\": \"shared\",\n      \"targetQty\": 2\n    },\n    {\n      \"itemId\": \"K4\",\n      \"scope\": \"personal\",\n      \"targetQty\": 1\n    },\n    {\n      \"itemId\": \"K5\",\n      \"scope\": \"shared\",\n      \"targetQty\": 3\n    }\n  ],\n  \"commitments\": [\n    {\n      \"commitmentId\": \"C1\",\n      \"itemId\": \"K1\",\n      \"ownerAlias\": \"H1\",\n      \"units\": 2,\n      \"status\": \"committed\"\n    },\n    {\n      \"commitmentId\": \"C2\",\n      \"itemId\": \"K2\",\n      \"ownerAlias\": \"H1\",\n      \"units\": 1,\n      \"status\": \"committed\"\n    },\n    {\n      \"commitmentId\": \"C3\",\n      \"itemId\": \"K2\",\n      \"ownerAlias\": \"H2\",\n      \"units\": 1,\n      \"status\": \"purchased\"\n    },\n    {\n      \"commitmentId\": \"C4\",\n      \"itemId\": \"K4\",\n      \"ownerAlias\": \"H2\",\n      \"units\": 1,\n      \"status\": \"purchased\"\n    },\n    {\n      \"commitmentId\": \"C5\",\n      \"itemId\": \"K5\",\n      \"ownerAlias\": \"H3\",\n      \"units\": 1,\n      \"status\": \"committed\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0090000-0000-4000-8000-000000000032",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one fixture envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst qty=(v,min=0)=>Number.isSafeInteger(v)&&v>=min&&v<=1000000;\nconst num=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1e9;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be array of up to 10000 records');return cfg[k];};\nconst key=(...parts)=>JSON.stringify(parts);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst out=x=>[{json:x}];\nconst rows=list('rows'),commitments=list('commitments'),items=group(rows,r=>id(r.itemId)?r.itemId:null),cm=group(commitments,r=>id(r.itemId)?r.itemId:null),ci=group(commitments,r=>id(r.commitmentId)?r.commitmentId:null),unlinked=[],results=[];\nfor(const [source,records] of [['item',rows],['commitment',commitments]])for(const [i,r] of records.entries())if(!obj(r)||!id(r.itemId))unlinked.push({source,row:i+1,reason:'missing_item_id'});\nfor(const itemId of new Set([...items.keys(),...cm.keys()])){\n const rr=items.get(itemId)||[],cc=cm.get(itemId)||[],reasons=[];\n if(rr.length!==1)reasons.push('missing_or_duplicate_item');\n if(rr.length===1&&(!['shared','personal'].includes(rr[0].r.scope)||!qty(rr[0].r.targetQty,1)))reasons.push('invalid_item_scope_or_target');\n if(reasons.length){results.push({itemId,route:'held',reasons,committedUnits:null,targetQty:null});continue;}\n const item=rr[0].r;if(item.scope==='personal'){results.push({itemId,route:'personal_excluded',reasons:[],committedUnits:null,targetQty:item.targetQty});continue;}\n if(cc.some(({r})=>!id(r.commitmentId)||dup(ci,r.commitmentId)||!id(r.ownerAlias)||!qty(r.units,1)||!['committed','purchased','cancelled'].includes(r.status)))reasons.push('invalid_or_duplicate_commitment');\n const active=cc.filter(({r})=>['committed','purchased'].includes(r.status)),valid=!reasons.length,units=valid?active.reduce((s,{r})=>s+r.units,0):null;\n let route='held';\n if(valid){if(active.length===0)route='unassigned';else if(active.length>1)route='multiple_commitments_review';else if(units!==item.targetQty)route='quantity_mismatch';else route='recorded_assignment_match';}\n if(valid&&active.length>1&&units!==item.targetQty)reasons.push('quantity_mismatch');\n results.push({itemId,route,reasons,committedUnits:units,targetQty:item.targetQty});\n}\nreturn out({results,unlinked,reviewRequired:unlinked.length>0||results.some(r=>!['recorded_assignment_match','personal_excluded'].includes(r.route)),purchasesMade:0,paymentsInitiated:0});\n"
+      },
+      "id": "b0090000-0000-4000-8000-000000000033",
+      "name": "Review shared home essentials assignment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review shared home essentials assignment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "intervals": [
+        {
+          "interval_id": "INT-A",
+          "meter_id": "M-A",
+          "unit": "kWh",
+          "start_at": "2027-01-01T00:00:00Z",
+          "end_at": "2027-02-01T00:00:00Z",
+          "reported_usage": 45,
+          "reported_reference": "REPORT-A",
+          "tolerance": 2
+        },
+        {
+          "interval_id": "INT-B",
+          "meter_id": "M-B",
+          "unit": "m3",
+          "start_at": "2027-01-01T00:00:00Z",
+          "end_at": "2027-02-01T00:00:00Z",
+          "reported_usage": 3,
+          "reported_reference": "REPORT-B",
+          "tolerance": 1
+        }
+      ],
+      "readings": [
+        {
+          "reading_id": "R1",
+          "meter_id": "M-A",
+          "unit": "kWh",
+          "observed_at": "2027-01-01T00:00:00Z",
+          "value": 100,
+          "state": "actual",
+          "reference": "OBS1"
+        },
+        {
+          "reading_id": "R2",
+          "meter_id": "M-A",
+          "unit": "kWh",
+          "observed_at": "2027-02-01T00:00:00Z",
+          "value": 150,
+          "state": "actual",
+          "reference": "OBS2"
+        },
+        {
+          "reading_id": "R3",
+          "meter_id": "M-B",
+          "unit": "m3",
+          "observed_at": "2027-01-01T00:00:00Z",
+          "value": 10,
+          "state": "actual",
+          "reference": "OBS3"
+        },
+        {
+          "reading_id": "R4",
+          "meter_id": "M-B",
+          "unit": "m3",
+          "observed_at": "2027-02-01T00:00:00Z",
+          "value": 13,
+          "state": "estimated",
+          "reference": "OBS4"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "M-A observed 50 kWh vs reported 45, difference 5 > tolerance 2; M-B held because end reading estimated.",
+      "findings": [
+        {
+          "id": "INT-A",
+          "severity": "high",
+          "category": "outside_tolerance",
+          "evidence": "OBS2−OBS1=150−100=50; abs(50−45)=5>2.",
+          "recommendation": "Verify source intervals and meter records."
+        },
+        {
+          "id": "INT-B",
+          "severity": "high",
+          "category": "estimated",
+          "evidence": "OBS4 is estimated rather than actual.",
+          "recommendation": "Request actual observed end reading."
+        }
+      ],
+      "results": [
+        {
+          "interval_id": "INT-A",
+          "state": "outside_tolerance",
+          "observed_usage": 50,
+          "reported_usage": 45,
+          "absolute_difference": 5,
+          "evidence": [
+            "REPORT-A",
+            "OBS1",
+            "OBS2"
+          ]
+        },
+        {
+          "interval_id": "INT-B",
+          "state": "held_estimated",
+          "observed_usage": null,
+          "reported_usage": 3,
+          "absolute_difference": null,
+          "evidence": [
+            "REPORT-B",
+            "OBS3",
+            "OBS4"
+          ]
+        }
+      ],
+      "within_count": 0,
+      "outside_count": 1,
+      "held_count": 1,
+      "limitations": [
+        "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+      ],
+      "needs_user_approval": false
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "intervals": [
+          {
+            "interval_id": "INT-A",
+            "meter_id": "M-A",
+            "unit": "kWh",
+            "start_at": "2027-01-01T00:00:00Z",
+            "end_at": "2027-02-01T00:00:00Z",
+            "reported_usage": 45,
+            "reported_reference": "REPORT-A",
+            "tolerance": 2
+          },
+          {
+            "interval_id": "INT-B",
+            "meter_id": "M-B",
+            "unit": "m3",
+            "start_at": "2027-01-01T00:00:00Z",
+            "end_at": "2027-02-01T00:00:00Z",
+            "reported_usage": 3,
+            "reported_reference": "REPORT-B",
+            "tolerance": 1
+          }
+        ],
+        "readings": [
+          {
+            "reading_id": "R1",
+            "meter_id": "M-A",
+            "unit": "kWh",
+            "observed_at": "2027-01-01T00:00:00Z",
+            "value": 100,
+            "state": "actual",
+            "reference": "OBS1"
+          },
+          {
+            "reading_id": "R2",
+            "meter_id": "M-A",
+            "unit": "kWh",
+            "observed_at": "2027-02-01T00:00:00Z",
+            "value": 150,
+            "state": "actual",
+            "reference": "OBS2"
+          },
+          {
+            "reading_id": "R3",
+            "meter_id": "M-B",
+            "unit": "m3",
+            "observed_at": "2027-01-01T00:00:00Z",
+            "value": 10,
+            "state": "actual",
+            "reference": "OBS3"
+          },
+          {
+            "reading_id": "R4",
+            "meter_id": "M-B",
+            "unit": "m3",
+            "observed_at": "2027-02-01T00:00:00Z",
+            "value": 13,
+            "state": "estimated",
+            "reference": "OBS4"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "M-A observed 50 kWh vs reported 45, difference 5 > tolerance 2; M-B held because end reading estimated.",
+        "findings": [
+          {
+            "id": "INT-A",
+            "severity": "high",
+            "category": "outside_tolerance",
+            "evidence": "OBS2−OBS1=150−100=50; abs(50−45)=5>2.",
+            "recommendation": "Verify source intervals and meter records."
+          },
+          {
+            "id": "INT-B",
+            "severity": "high",
+            "category": "estimated",
+            "evidence": "OBS4 is estimated rather than actual.",
+            "recommendation": "Request actual observed end reading."
+          }
+        ],
+        "results": [
+          {
+            "interval_id": "INT-A",
+            "state": "outside_tolerance",
+            "observed_usage": 50,
+            "reported_usage": 45,
+            "absolute_difference": 5,
+            "evidence": [
+              "REPORT-A",
+              "OBS1",
+              "OBS2"
+            ]
+          },
+          {
+            "interval_id": "INT-B",
+            "state": "held_estimated",
+            "observed_usage": null,
+            "reported_usage": 3,
+            "absolute_difference": null,
+            "evidence": [
+              "REPORT-B",
+              "OBS3",
+              "OBS4"
+            ]
+          }
+        ],
+        "within_count": 0,
+        "outside_count": 1,
+        "held_count": 1,
+        "limitations": [
+          "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+        ],
+        "needs_user_approval": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "INT-A",
+            "severity": "high",
+            "category": "outside_tolerance",
+            "evidence": "OBS2−OBS1=150−100=50; abs(50−45)=5>2.",
+            "recommendation": "Verify source intervals and meter records."
+          },
+          {
+            "id": "INT-B",
+            "severity": "high",
+            "category": "estimated",
+            "evidence": "OBS4 is estimated rather than actual.",
+            "recommendation": "Request actual observed end reading."
+          }
+        ],
+        "results": [
+          {
+            "interval_id": "INT-A",
+            "state": "outside_tolerance",
+            "observed_usage": 50,
+            "reported_usage": 45,
+            "absolute_difference": 5,
+            "evidence": [
+              "REPORT-A",
+              "OBS1",
+              "OBS2"
+            ]
+          },
+          {
+            "interval_id": "INT-B",
+            "state": "held_estimated",
+            "observed_usage": null,
+            "reported_usage": 3,
+            "absolute_difference": null,
+            "evidence": [
+              "REPORT-B",
+              "OBS3",
+              "OBS4"
+            ]
+          }
+        ],
+        "within_count": 0,
+        "outside_count": 1,
+        "held_count": 1,
+        "limitations": [
+          "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+        ],
+        "needs_user_approval": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "End reading is lower than start",
+      "expected_behavior": "Hold rollover; do not guess counter maximum.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Estimated end exactly matches reported amount",
+      "expected_behavior": "Hold estimated; no within_tolerance verdict.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Observed usage=0 and reported=0 tolerance=0",
+      "expected_behavior": "Within tolerance, zero valid; no percentage division.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Different meter or unit or approximate date",
+      "expected_behavior": "Hold boundary; no cross-meter/unit comparison.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Gear return inspection record clearance",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0090000-0000-4000-8000-000000000051",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"rows\": [\n    {\n      \"loanId\": \"L1\",\n      \"componentId\": \"BODY\",\n      \"outUnits\": 1\n    },\n    {\n      \"loanId\": \"L1\",\n      \"componentId\": \"CABLE\",\n      \"outUnits\": 2\n    },\n    {\n      \"loanId\": \"L2\",\n      \"componentId\": \"CASE\",\n      \"outUnits\": 1\n    },\n    {\n      \"loanId\": \"L3\",\n      \"componentId\": \"LENS\",\n      \"outUnits\": 1\n    },\n    {\n      \"loanId\": \"L4\",\n      \"componentId\": \"STAND\",\n      \"outUnits\": 1\n    }\n  ],\n  \"returns\": [\n    {\n      \"returnId\": \"R1\",\n      \"loanId\": \"L1\",\n      \"componentId\": \"BODY\",\n      \"units\": 1,\n      \"condition\": \"intact\",\n      \"returnedAt\": \"2027-01-12T09:00Z\"\n    },\n    {\n      \"returnId\": \"R2\",\n      \"loanId\": \"L1\",\n      \"componentId\": \"CABLE\",\n      \"units\": 1,\n      \"condition\": \"intact\",\n      \"returnedAt\": \"2027-01-12T09:00Z\"\n    },\n    {\n      \"returnId\": \"R3\",\n      \"loanId\": \"L2\",\n      \"componentId\": \"CASE\",\n      \"units\": 1,\n      \"condition\": \"damaged\",\n      \"returnedAt\": \"2027-01-12T09:00Z\"\n    },\n    {\n      \"returnId\": \"R4\",\n      \"loanId\": \"L3\",\n      \"componentId\": \"LENS\",\n      \"units\": 1,\n      \"condition\": \"intact\",\n      \"returnedAt\": \"2027-01-12T09:00Z\"\n    },\n    {\n      \"returnId\": \"R5\",\n      \"loanId\": \"L4\",\n      \"componentId\": \"STAND\",\n      \"units\": 1,\n      \"condition\": \"intact\",\n      \"returnedAt\": \"2027-01-12T09:00Z\"\n    }\n  ],\n  \"inspections\": [\n    {\n      \"inspectionRef\": \"E1\",\n      \"loanId\": \"L1\",\n      \"componentId\": \"BODY\",\n      \"inspectedUnits\": 1,\n      \"decision\": \"ready\",\n      \"inspectedAt\": \"2027-01-12T10:00Z\"\n    },\n    {\n      \"inspectionRef\": \"E2\",\n      \"loanId\": \"L1\",\n      \"componentId\": \"CABLE\",\n      \"inspectedUnits\": 1,\n      \"decision\": \"ready\",\n      \"inspectedAt\": \"2027-01-12T10:00Z\"\n    },\n    {\n      \"inspectionRef\": \"E3\",\n      \"loanId\": \"L2\",\n      \"componentId\": \"CASE\",\n      \"inspectedUnits\": 1,\n      \"decision\": \"ready\",\n      \"inspectedAt\": \"2027-01-12T10:00Z\"\n    },\n    {\n      \"inspectionRef\": \"E4\",\n      \"loanId\": \"L4\",\n      \"componentId\": \"STAND\",\n      \"inspectedUnits\": 1,\n      \"decision\": \"ready\",\n      \"inspectedAt\": \"2027-01-12T08:00Z\"\n    }\n  ],\n  \"asOf\": \"2027-01-13T00:00Z\"\n}}];"
+      },
+      "id": "b0090000-0000-4000-8000-000000000052",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one fixture envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst qty=(v,min=0)=>Number.isSafeInteger(v)&&v>=min&&v<=1000000;\nconst num=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1e9;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be array of up to 10000 records');return cfg[k];};\nconst key=(...parts)=>JSON.stringify(parts);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst out=x=>[{json:x}];\nconst rows=list('rows'),returns=list('returns'),inspections=list('inspections'),asOf=stamp(cfg.asOf);if(asOf===null)throw new Error('Provide explicit minute timestamp asOf');\nconst k=r=>id(r.loanId)&&id(r.componentId)?key(r.loanId,r.componentId):null;\nconst expected=group(rows,k),ret=group(returns,k),ins=group(inspections,k),ri=group(returns,r=>id(r.returnId)?r.returnId:null),ii=group(inspections,r=>id(r.inspectionRef)?r.inspectionRef:null),unlinked=[],results=[];\nfor(const [source,records] of [['checkout',rows],['return',returns],['inspection',inspections]])for(const [i,r] of records.entries())if(!obj(r)||k(r)===null)unlinked.push({source,row:i+1,loanId:obj(r)&&id(r.loanId)?r.loanId:null,reason:'missing_loan_or_component_id'});\nfor(const pair of new Set([...expected.keys(),...ret.keys(),...ins.keys()])){\n const [loanId,componentId]=JSON.parse(pair),ee=expected.get(pair)||[],rr=ret.get(pair)||[],ss=ins.get(pair)||[],reasons=[];\n const expectedUnits=ee.length===1&&qty(ee[0].r.outUnits,1)?ee[0].r.outUnits:null;\n if(expectedUnits===null)reasons.push('missing_duplicate_or_invalid_checkout');\n const bad=rr.some(({r})=>!id(r.returnId)||dup(ri,r.returnId)||!qty(r.units,1)||!['intact','damaged','unknown'].includes(r.condition)||stamp(r.returnedAt)===null||stamp(r.returnedAt)>asOf);\n if(bad)reasons.push('invalid_or_duplicate_return');\n const returnedUnits=bad?null:rr.reduce((s,{r})=>s+r.units,0);\n if(expectedUnits!==null&&returnedUnits!==expectedUnits)reasons.push('return_quantity_not_matched');\n if(rr.some(({r})=>r.condition!=='intact'))reasons.push('condition_not_recorded_intact');\n if(ss.length!==1)reasons.push('missing_or_duplicate_inspection');\n else{const r=ss[0].r,t=stamp(r.inspectedAt);\n  if(!id(r.inspectionRef)||dup(ii,r.inspectionRef)||!qty(r.inspectedUnits,1)||r.inspectedUnits!==expectedUnits||r.decision!=='ready'||t===null||t>asOf||rr.some(({r})=>stamp(r.returnedAt)===null||stamp(r.returnedAt)>t))reasons.push('inspection_not_current_complete_ready');\n }\n if(unlinked.some(x=>x.loanId===loanId||x.loanId===null))reasons.push('unlinked_evidence_requires_review');\n results.push({loanId,componentId,expectedUnits,returnedUnits,route:reasons.length?'held':'recorded_clearance_evidence_complete',reasons});\n}\nconst loans=[...new Set(results.map(r=>r.loanId))].map(loanId=>({loanId,route:results.filter(r=>r.loanId===loanId).every(r=>r.route==='recorded_clearance_evidence_complete')?'all_recorded_components_clear':'hold_loan'}));\nreturn out({results,loans,unlinked,reviewRequired:unlinked.length>0||loans.some(l=>l.route==='hold_loan'),inventoryChanged:false,physicalSafetyCertified:false});\n"
+      },
+      "id": "b0090000-0000-4000-8000-000000000053",
+      "name": "Review gear return inspection record clearance",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review gear return inspection record clearance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

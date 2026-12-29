@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Tolerance boundary",
+      "input": "Actual delta 50 kWh, reported usage 48 kWh, tolerance 2 kWh",
+      "expected": "Within tolerance; signed +2, absolute 2."
+    },
+    {
+      "case": "Reset or rollover",
+      "input": "Actual start 999, end 2, reported 3, matching unit",
+      "expected": "Hold; no inferred rollover capacity or negative usage."
+    },
+    {
+      "case": "Estimated reading or conflicting refs",
+      "input": "Start reading marked estimated or seen duplicate interval rows with different numbers",
+      "expected": "Hold whole interval; difference unknown."
+    }
+  ]
+}

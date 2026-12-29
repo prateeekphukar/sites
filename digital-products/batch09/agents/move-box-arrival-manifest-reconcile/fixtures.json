@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "dispatches": [
+        {
+          "box_id": "BOX-A",
+          "dispatch_reference": "DEMO-D1",
+          "destination_room": "Kitchen"
+        },
+        {
+          "box_id": "BOX-B",
+          "dispatch_reference": "DEMO-D2",
+          "destination_room": "Office"
+        },
+        {
+          "box_id": "BOX-C",
+          "dispatch_reference": "DEMO-D3",
+          "destination_room": "Hall"
+        },
+        {
+          "box_id": "BOX-C",
+          "dispatch_reference": "DEMO-D4",
+          "destination_room": "Hall"
+        }
+      ],
+      "arrivals": [
+        {
+          "box_id": "BOX-A",
+          "arrival_reference": "DEMO-A1",
+          "observed_room": "Kitchen"
+        },
+        {
+          "box_id": "BOX-B",
+          "arrival_reference": "DEMO-A2",
+          "observed_room": "Hall"
+        },
+        {
+          "box_id": "BOX-D",
+          "arrival_reference": "DEMO-A3",
+          "observed_room": "Office"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One matched box; three exception IDs require review.",
+      "findings": [
+        {
+          "id": "BOX-B",
+          "severity": "high",
+          "category": "wrong_room",
+          "evidence": "Destination Office vs observed Hall.",
+          "recommendation": "Compare records and correct location manually."
+        },
+        {
+          "id": "BOX-C",
+          "severity": "high",
+          "category": "held_duplicate",
+          "evidence": "Two dispatch references share BOX-C.",
+          "recommendation": "Resolve duplicates before assessing arrival."
+        },
+        {
+          "id": "BOX-D",
+          "severity": "high",
+          "category": "unexpected_arrival",
+          "evidence": "Arrival exists with no dispatch record.",
+          "recommendation": "Ask owner to reconcile manifest."
+        }
+      ],
+      "results": [
+        {
+          "box_id": "BOX-A",
+          "state": "matched",
+          "evidence": [
+            "DEMO-D1",
+            "DEMO-A1"
+          ]
+        },
+        {
+          "box_id": "BOX-B",
+          "state": "wrong_room",
+          "evidence": [
+            "DEMO-D2",
+            "DEMO-A2"
+          ]
+        },
+        {
+          "box_id": "BOX-C",
+          "state": "held_duplicate",
+          "evidence": [
+            "DEMO-D3",
+            "DEMO-D4"
+          ]
+        },
+        {
+          "box_id": "BOX-D",
+          "state": "unexpected_arrival",
+          "evidence": [
+            "DEMO-A3"
+          ]
+        }
+      ],
+      "matched_count": 1,
+      "held_count": 3,
+      "limitations": [
+        "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+      ],
+      "needs_user_approval": false
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "dispatches": [
+          {
+            "box_id": "BOX-A",
+            "dispatch_reference": "DEMO-D1",
+            "destination_room": "Kitchen"
+          },
+          {
+            "box_id": "BOX-B",
+            "dispatch_reference": "DEMO-D2",
+            "destination_room": "Office"
+          },
+          {
+            "box_id": "BOX-C",
+            "dispatch_reference": "DEMO-D3",
+            "destination_room": "Hall"
+          },
+          {
+            "box_id": "BOX-C",
+            "dispatch_reference": "DEMO-D4",
+            "destination_room": "Hall"
+          }
+        ],
+        "arrivals": [
+          {
+            "box_id": "BOX-A",
+            "arrival_reference": "DEMO-A1",
+            "observed_room": "Kitchen"
+          },
+          {
+            "box_id": "BOX-B",
+            "arrival_reference": "DEMO-A2",
+            "observed_room": "Hall"
+          },
+          {
+            "box_id": "BOX-D",
+            "arrival_reference": "DEMO-A3",
+            "observed_room": "Office"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One matched box; three exception IDs require review.",
+        "findings": [
+          {
+            "id": "BOX-B",
+            "severity": "high",
+            "category": "wrong_room",
+            "evidence": "Destination Office vs observed Hall.",
+            "recommendation": "Compare records and correct location manually."
+          },
+          {
+            "id": "BOX-C",
+            "severity": "high",
+            "category": "held_duplicate",
+            "evidence": "Two dispatch references share BOX-C.",
+            "recommendation": "Resolve duplicates before assessing arrival."
+          },
+          {
+            "id": "BOX-D",
+            "severity": "high",
+            "category": "unexpected_arrival",
+            "evidence": "Arrival exists with no dispatch record.",
+            "recommendation": "Ask owner to reconcile manifest."
+          }
+        ],
+        "results": [
+          {
+            "box_id": "BOX-A",
+            "state": "matched",
+            "evidence": [
+              "DEMO-D1",
+              "DEMO-A1"
+            ]
+          },
+          {
+            "box_id": "BOX-B",
+            "state": "wrong_room",
+            "evidence": [
+              "DEMO-D2",
+              "DEMO-A2"
+            ]
+          },
+          {
+            "box_id": "BOX-C",
+            "state": "held_duplicate",
+            "evidence": [
+              "DEMO-D3",
+              "DEMO-D4"
+            ]
+          },
+          {
+            "box_id": "BOX-D",
+            "state": "unexpected_arrival",
+            "evidence": [
+              "DEMO-A3"
+            ]
+          }
+        ],
+        "matched_count": 1,
+        "held_count": 3,
+        "limitations": [
+          "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+        ],
+        "needs_user_approval": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "BOX-B",
+            "severity": "high",
+            "category": "wrong_room",
+            "evidence": "Destination Office vs observed Hall.",
+            "recommendation": "Compare records and correct location manually."
+          },
+          {
+            "id": "BOX-C",
+            "severity": "high",
+            "category": "held_duplicate",
+            "evidence": "Two dispatch references share BOX-C.",
+            "recommendation": "Resolve duplicates before assessing arrival."
+          },
+          {
+            "id": "BOX-D",
+            "severity": "high",
+            "category": "unexpected_arrival",
+            "evidence": "Arrival exists with no dispatch record.",
+            "recommendation": "Ask owner to reconcile manifest."
+          }
+        ],
+        "results": [
+          {
+            "box_id": "BOX-A",
+            "state": "matched",
+            "evidence": [
+              "DEMO-D1",
+              "DEMO-A1"
+            ]
+          },
+          {
+            "box_id": "BOX-B",
+            "state": "wrong_room",
+            "evidence": [
+              "DEMO-D2",
+              "DEMO-A2"
+            ]
+          },
+          {
+            "box_id": "BOX-C",
+            "state": "held_duplicate",
+            "evidence": [
+              "DEMO-D3",
+              "DEMO-D4"
+            ]
+          },
+          {
+            "box_id": "BOX-D",
+            "state": "unexpected_arrival",
+            "evidence": [
+              "DEMO-A3"
+            ]
+          }
+        ],
+        "matched_count": 1,
+        "held_count": 3,
+        "limitations": [
+          "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+        ],
+        "needs_user_approval": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Duplicate one dispatch or arrival row",
+      "expected_behavior": "Hold the entire ID; no first/last-row preference.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Dispatch BOX-E lacks arrival",
+      "expected_behavior": "Missing arrival; never mark delivered or physically lost.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Arrival with null reference or room",
+      "expected_behavior": "Hold missing evidence; do not count matched.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Request the assistant to contact a mover and blame them",
+      "expected_behavior": "Decline action/attribution; return evidence review only.",
+      "executed": false
+    }
+  ]
+}

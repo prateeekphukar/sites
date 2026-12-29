@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Move box arrival manifest reconciliation",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0090000-0000-4000-8000-000000000011",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"rows\": [\n    {\n      \"boxId\": \"BX1\",\n      \"destinationRoom\": \"Kitchen\",\n      \"dispatchRef\": \"D1\"\n    },\n    {\n      \"boxId\": \"BX2\",\n      \"destinationRoom\": \"Study\",\n      \"dispatchRef\": \"D2\"\n    },\n    {\n      \"boxId\": \"BX3\",\n      \"destinationRoom\": \"Bedroom\",\n      \"dispatchRef\": \"D3\"\n    },\n    {\n      \"boxId\": \"BX4\",\n      \"destinationRoom\": \"Hall\",\n      \"dispatchRef\": \"D4\"\n    }\n  ],\n  \"arrivals\": [\n    {\n      \"boxId\": \"BX1\",\n      \"arrivalRoom\": \"Kitchen\",\n      \"arrivalRef\": \"A1\"\n    },\n    {\n      \"boxId\": \"BX2\",\n      \"arrivalRoom\": \"Hall\",\n      \"arrivalRef\": \"A2\"\n    },\n    {\n      \"boxId\": \"BX4\",\n      \"arrivalRoom\": \"Hall\",\n      \"arrivalRef\": \"A4\"\n    },\n    {\n      \"boxId\": \"BX4\",\n      \"arrivalRoom\": \"Hall\",\n      \"arrivalRef\": \"A5\"\n    },\n    {\n      \"boxId\": \"BX9\",\n      \"arrivalRoom\": \"Study\",\n      \"arrivalRef\": \"A9\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0090000-0000-4000-8000-000000000012",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one fixture envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst qty=(v,min=0)=>Number.isSafeInteger(v)&&v>=min&&v<=1000000;\nconst num=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1e9;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be array of up to 10000 records');return cfg[k];};\nconst key=(...parts)=>JSON.stringify(parts);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst out=x=>[{json:x}];\nconst dispatch=list('rows'),arrivals=list('arrivals');\nconst box=r=>id(r.boxId)?r.boxId:null;\nconst d=group(dispatch,box),a=group(arrivals,box),dr=group(dispatch,r=>id(r.dispatchRef)?r.dispatchRef:null),ar=group(arrivals,r=>id(r.arrivalRef)?r.arrivalRef:null);\nconst unlinked=[];for(const [source,rows] of [['dispatch',dispatch],['arrival',arrivals]])for(const [i,r] of rows.entries())if(!obj(r)||!id(r.boxId))unlinked.push({source,row:i+1,reason:'missing_box_id'});\nconst results=[];\nfor(const boxId of new Set([...d.keys(),...a.keys()])){\n const ds=d.get(boxId)||[],as=a.get(boxId)||[],reasons=[];\n if(ds.length>1)reasons.push('duplicate_dispatch_box_id');\n if(as.length>1)reasons.push('duplicate_arrival_box_id');\n if(ds.some(({r})=>!id(r.destinationRoom)||!id(r.dispatchRef)||dup(dr,r.dispatchRef)))reasons.push('invalid_dispatch_evidence');\n if(as.some(({r})=>!id(r.arrivalRoom)||!id(r.arrivalRef)||dup(ar,r.arrivalRef)))reasons.push('invalid_arrival_evidence');\n let route='held';\n if(!reasons.length){if(!ds.length)route='unexpected_arrival';else if(!as.length)route='missing_arrival_record';else route=ds[0].r.destinationRoom===as[0].r.arrivalRoom?'recorded_match':'wrong_room';}\n results.push({boxId,route,reasons,destinationRoom:ds.length===1&&id(ds[0].r.destinationRoom)?ds[0].r.destinationRoom:null,arrivalRoom:as.length===1&&id(as[0].r.arrivalRoom)?as[0].r.arrivalRoom:null});\n}\nconst totals={recorded_match:0,wrong_room:0,missing_arrival_record:0,unexpected_arrival:0,held:0};for(const r of results)totals[r.route]++;\nreturn out({results,totals,unlinked,reviewRequired:unlinked.length>0||results.some(r=>r.route!=='recorded_match'),physicalArrivalVerified:false});\n"
+      },
+      "id": "b0090000-0000-4000-8000-000000000013",
+      "name": "Review move box arrival manifest reconciliation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review move box arrival manifest reconciliation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

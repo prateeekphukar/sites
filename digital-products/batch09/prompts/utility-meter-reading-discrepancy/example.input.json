@@ -1,0 +1,169 @@
+{
+  "snapshot": {
+    "alias": "DEMO-UTILITY",
+    "as_of": "2027-02-01T00:00:00Z",
+    "complete": true
+  },
+  "tolerances": {
+    "kWh": 2,
+    "m3": 1
+  },
+  "rows": [
+    {
+      "ref": "U1",
+      "meter": "M1",
+      "unit": "kWh",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-02-01T00:00:00Z",
+      "start_reading": {
+        "meter": "M1",
+        "unit": "kWh",
+        "time": "2027-01-01T00:00:00Z",
+        "value": 100,
+        "status": "actual",
+        "evidence": "U1-S"
+      },
+      "end_reading": {
+        "meter": "M1",
+        "unit": "kWh",
+        "time": "2027-02-01T00:00:00Z",
+        "value": 150,
+        "status": "actual",
+        "evidence": "U1-E"
+      },
+      "reported": {
+        "meter": "M1",
+        "unit": "kWh",
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z",
+        "usage": 48,
+        "evidence": "U1-R"
+      }
+    },
+    {
+      "ref": "U2",
+      "meter": "M2",
+      "unit": "m3",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-02-01T00:00:00Z",
+      "start_reading": {
+        "meter": "M2",
+        "unit": "m3",
+        "time": "2027-01-01T00:00:00Z",
+        "value": 35,
+        "status": "actual",
+        "evidence": "U2-S"
+      },
+      "end_reading": {
+        "meter": "M2",
+        "unit": "m3",
+        "time": "2027-02-01T00:00:00Z",
+        "value": 50,
+        "status": "actual",
+        "evidence": "U2-E"
+      },
+      "reported": {
+        "meter": "M2",
+        "unit": "m3",
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z",
+        "usage": 11,
+        "evidence": "U2-R"
+      }
+    },
+    {
+      "ref": "U3",
+      "meter": "M3",
+      "unit": "kWh",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-02-01T00:00:00Z",
+      "start_reading": {
+        "meter": "M3",
+        "unit": "kWh",
+        "time": "2027-01-01T00:00:00Z",
+        "value": 900,
+        "status": "actual",
+        "evidence": "U3-S"
+      },
+      "end_reading": {
+        "meter": "M3",
+        "unit": "kWh",
+        "time": "2027-02-01T00:00:00Z",
+        "value": 2,
+        "status": "actual",
+        "evidence": "U3-E"
+      },
+      "reported": {
+        "meter": "M3",
+        "unit": "kWh",
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z",
+        "usage": 3,
+        "evidence": "U3-R"
+      }
+    },
+    {
+      "ref": "U4",
+      "meter": "M4",
+      "unit": "kWh",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-02-01T00:00:00Z",
+      "start_reading": {
+        "meter": "M4",
+        "unit": "kWh",
+        "time": "2027-01-01T00:00:00Z",
+        "value": 10,
+        "status": "estimated",
+        "evidence": "U4-S"
+      },
+      "end_reading": {
+        "meter": "M4",
+        "unit": "kWh",
+        "time": "2027-02-01T00:00:00Z",
+        "value": 15,
+        "status": "actual",
+        "evidence": "U4-E"
+      },
+      "reported": {
+        "meter": "M4",
+        "unit": "kWh",
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z",
+        "usage": 5,
+        "evidence": "U4-R"
+      }
+    },
+    {
+      "ref": "U5",
+      "meter": "M5",
+      "unit": "m3",
+      "start": "2027-01-01T00:00:00Z",
+      "end": "2027-02-01T00:00:00Z",
+      "start_reading": {
+        "meter": "M5",
+        "unit": "m3",
+        "time": "2027-01-01T00:00:00Z",
+        "value": 100,
+        "status": "actual",
+        "evidence": "U5-S"
+      },
+      "end_reading": {
+        "meter": "M5",
+        "unit": "m3",
+        "time": "2027-02-01T00:00:00Z",
+        "value": 110,
+        "status": "actual",
+        "evidence": "U5-E"
+      },
+      "reported": {
+        "meter": "M5",
+        "unit": "litre",
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-02-01T00:00:00Z",
+        "usage": 10,
+        "evidence": "U5-R"
+      }
+    }
+  ],
+  "review_scope": "Synthetic same-unit record comparison with exact arithmetic; no billing action."
+}

@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Legitimate split",
+      "input": "Shared target 6; A confirmed 2 and B confirmed 4, distinct evidence",
+      "expected": "Covered; 6 confirmed, gap/excess 0."
+    },
+    {
+      "case": "Owner duplicate",
+      "input": "Same owner twice for 1 target, both confirmed with different refs absent supersession",
+      "expected": "Hold item, confirmed_units/gap/excess null; not conflict total 2."
+    },
+    {
+      "case": "Mixed scope",
+      "input": "Same item ID one shared and one personal row",
+      "expected": "Hold with scope_unknown_ids incremented; no assumption of shared obligation."
+    }
+  ]
+}

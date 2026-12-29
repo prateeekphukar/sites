@@ -1,0 +1,108 @@
+{
+  "scope": "DEMO-HOME as-of 2027-01-10T12:00:00Z",
+  "essentials": [
+    {
+      "item_id": "KETTLE",
+      "status": "covered",
+      "target": 1,
+      "confirmed_units": 1,
+      "gap": 0,
+      "excess": 0,
+      "row_refs": [
+        "R1"
+      ],
+      "reason": "Confirmed commitment matches shared target"
+    },
+    {
+      "item_id": "MOP",
+      "status": "conflict",
+      "target": 1,
+      "confirmed_units": 2,
+      "gap": 0,
+      "excess": 1,
+      "row_refs": [
+        "R2",
+        "R3"
+      ],
+      "reason": "Distinct owners each committed 1; target 1"
+    },
+    {
+      "item_id": "CUPS",
+      "status": "gap",
+      "target": 6,
+      "confirmed_units": 2,
+      "gap": 4,
+      "excess": 0,
+      "row_refs": [
+        "R4"
+      ],
+      "reason": "2 confirmed against 6 target"
+    },
+    {
+      "item_id": "BIN",
+      "status": "gap",
+      "target": 1,
+      "confirmed_units": 0,
+      "gap": 1,
+      "excess": 0,
+      "row_refs": [
+        "R5"
+      ],
+      "reason": "Unassigned no confirmed commitment"
+    },
+    {
+      "item_id": "LAMP",
+      "status": "gap",
+      "target": 1,
+      "confirmed_units": 0,
+      "gap": 1,
+      "excess": 0,
+      "row_refs": [
+        "R6"
+      ],
+      "reason": "Tentative only"
+    },
+    {
+      "item_id": "MUG",
+      "status": "personal_excluded",
+      "target": null,
+      "confirmed_units": null,
+      "gap": null,
+      "excess": null,
+      "row_refs": [
+        "R7"
+      ],
+      "reason": "Personal, not shared"
+    },
+    {
+      "item_id": "MAT",
+      "status": "hold",
+      "target": 1,
+      "confirmed_units": null,
+      "gap": null,
+      "excess": null,
+      "row_refs": [
+        "R8",
+        "R9"
+      ],
+      "reason": "Repeated active owner/item pair"
+    }
+  ],
+  "metrics": {
+    "distinct_shared_ids": 6,
+    "covered": 1,
+    "gap": 3,
+    "conflict": 1,
+    "held_shared": 1,
+    "personal_excluded": 1,
+    "scope_unknown_ids": 0,
+    "identityless_rows": []
+  },
+  "limitations": [
+    "Commitment records do not prove actual purchases or possession."
+  ],
+  "manual_next_steps": [
+    "Ask household to reconcile MOP excess, unresolved MAT duplicate and CUPS/BIN/LAMP gaps; do not choose owners."
+  ],
+  "external_action_performed": false
+}

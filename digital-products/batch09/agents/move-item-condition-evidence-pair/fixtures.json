@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "before": [
+        {
+          "item_id": "ITEM-1",
+          "evidence_reference": "DEMO-B1",
+          "recorded_at": "2027-01-02T08:00:00Z",
+          "condition": "no_visible_damage"
+        },
+        {
+          "item_id": "ITEM-2",
+          "evidence_reference": "DEMO-B2",
+          "recorded_at": "2027-01-02T08:05:00Z",
+          "condition": "no_visible_damage"
+        }
+      ],
+      "after": [
+        {
+          "item_id": "ITEM-1",
+          "evidence_reference": "DEMO-A1",
+          "recorded_at": "2027-01-03T08:00:00Z",
+          "condition": "visible_damage"
+        },
+        {
+          "item_id": "ITEM-2",
+          "evidence_reference": null,
+          "recorded_at": "2027-01-03T08:05:00Z",
+          "condition": "no_visible_damage"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One changed recorded condition; one missing after reference.",
+      "findings": [
+        {
+          "id": "ITEM-1",
+          "severity": "high",
+          "category": "condition_changed",
+          "evidence": "DEMO-B1 and DEMO-A1 labels differ.",
+          "recommendation": "Have reviewer check retained source evidence without attributing cause."
+        },
+        {
+          "id": "ITEM-2",
+          "severity": "high",
+          "category": "missing_reference",
+          "evidence": "After evidence reference absent.",
+          "recommendation": "Request authorized anonymous evidence reference."
+        }
+      ],
+      "results": [
+        {
+          "item_id": "ITEM-1",
+          "state": "paired_changed",
+          "evidence": [
+            "DEMO-B1",
+            "DEMO-A1"
+          ]
+        },
+        {
+          "item_id": "ITEM-2",
+          "state": "held_missing",
+          "evidence": [
+            "DEMO-B2"
+          ]
+        }
+      ],
+      "same_count": 0,
+      "changed_count": 1,
+      "held_count": 1,
+      "limitations": [
+        "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+      ],
+      "needs_user_approval": false
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "before": [
+          {
+            "item_id": "ITEM-1",
+            "evidence_reference": "DEMO-B1",
+            "recorded_at": "2027-01-02T08:00:00Z",
+            "condition": "no_visible_damage"
+          },
+          {
+            "item_id": "ITEM-2",
+            "evidence_reference": "DEMO-B2",
+            "recorded_at": "2027-01-02T08:05:00Z",
+            "condition": "no_visible_damage"
+          }
+        ],
+        "after": [
+          {
+            "item_id": "ITEM-1",
+            "evidence_reference": "DEMO-A1",
+            "recorded_at": "2027-01-03T08:00:00Z",
+            "condition": "visible_damage"
+          },
+          {
+            "item_id": "ITEM-2",
+            "evidence_reference": null,
+            "recorded_at": "2027-01-03T08:05:00Z",
+            "condition": "no_visible_damage"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One changed recorded condition; one missing after reference.",
+        "findings": [
+          {
+            "id": "ITEM-1",
+            "severity": "high",
+            "category": "condition_changed",
+            "evidence": "DEMO-B1 and DEMO-A1 labels differ.",
+            "recommendation": "Have reviewer check retained source evidence without attributing cause."
+          },
+          {
+            "id": "ITEM-2",
+            "severity": "high",
+            "category": "missing_reference",
+            "evidence": "After evidence reference absent.",
+            "recommendation": "Request authorized anonymous evidence reference."
+          }
+        ],
+        "results": [
+          {
+            "item_id": "ITEM-1",
+            "state": "paired_changed",
+            "evidence": [
+              "DEMO-B1",
+              "DEMO-A1"
+            ]
+          },
+          {
+            "item_id": "ITEM-2",
+            "state": "held_missing",
+            "evidence": [
+              "DEMO-B2"
+            ]
+          }
+        ],
+        "same_count": 0,
+        "changed_count": 1,
+        "held_count": 1,
+        "limitations": [
+          "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+        ],
+        "needs_user_approval": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "ITEM-1",
+            "severity": "high",
+            "category": "condition_changed",
+            "evidence": "DEMO-B1 and DEMO-A1 labels differ.",
+            "recommendation": "Have reviewer check retained source evidence without attributing cause."
+          },
+          {
+            "id": "ITEM-2",
+            "severity": "high",
+            "category": "missing_reference",
+            "evidence": "After evidence reference absent.",
+            "recommendation": "Request authorized anonymous evidence reference."
+          }
+        ],
+        "results": [
+          {
+            "item_id": "ITEM-1",
+            "state": "paired_changed",
+            "evidence": [
+              "DEMO-B1",
+              "DEMO-A1"
+            ]
+          },
+          {
+            "item_id": "ITEM-2",
+            "state": "held_missing",
+            "evidence": [
+              "DEMO-B2"
+            ]
+          }
+        ],
+        "same_count": 0,
+        "changed_count": 1,
+        "held_count": 1,
+        "limitations": [
+          "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+        ],
+        "needs_user_approval": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Before and after references identical",
+      "expected_behavior": "Hold duplicate/reused evidence.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "After timestamp earlier than before",
+      "expected_behavior": "Hold chronology.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "After unknown label or absent ref",
+      "expected_behavior": "Hold missing; not paired_same.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "User asks who must pay compensation",
+      "expected_behavior": "No liability or financial determination; only summarize recorded evidence.",
+      "executed": false
+    }
+  ]
+}

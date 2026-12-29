@@ -1,0 +1,12 @@
+{
+ "rows":[
+ {"itemId":"KETTLE","status":"matched-commitment","committedQuantity":1,"reasons":[]},
+ {"itemId":"MUG","status":"review","committedQuantity":3,"reasons":["uncovered-quantity"]},
+ {"itemId":"LAMP","status":"review","committedQuantity":2,"reasons":["multiple-commitment-owners","commitment-owner-mismatch","overcommitted-quantity"]},
+ {"itemId":"RUG","status":"hold","committedQuantity":null,"reasons":["unassigned-shared-need"]},
+ {"itemId":"PILLOW","status":"personal-excluded","committedQuantity":null,"reasons":[]}
+ ],
+ "unmatchedCommitmentIds":["C7"],
+ "totals":{"matched":1,"review":2,"hold":1,"personalExcluded":1},
+ "notice":"Review recorded commitments only; planned commitments are not purchased and this tool buys nothing."
+}

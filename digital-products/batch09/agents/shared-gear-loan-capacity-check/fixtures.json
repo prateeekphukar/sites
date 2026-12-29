@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "stock_pools": [
+        {
+          "pool_id": "POOL-A",
+          "usable_stock": 3,
+          "stock_reference": "DEMO-STOCK-A"
+        },
+        {
+          "pool_id": "POOL-B",
+          "usable_stock": 2,
+          "stock_reference": null
+        }
+      ],
+      "loans": [
+        {
+          "loan_id": "L1",
+          "pool_id": "POOL-A",
+          "start_at": "2027-01-02T09:00:00Z",
+          "end_at": "2027-01-02T10:00:00Z",
+          "quantity": 2,
+          "state": "confirmed"
+        },
+        {
+          "loan_id": "L2",
+          "pool_id": "POOL-A",
+          "start_at": "2027-01-02T09:30:00Z",
+          "end_at": "2027-01-02T10:30:00Z",
+          "quantity": 2,
+          "state": "confirmed"
+        },
+        {
+          "loan_id": "L3",
+          "pool_id": "POOL-A",
+          "start_at": "2027-01-02T10:30:00Z",
+          "end_at": "2027-01-02T11:00:00Z",
+          "quantity": 3,
+          "state": "confirmed"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Pool A peaks at 4 versus 3 usable; pool B has no stock reference.",
+      "findings": [
+        {
+          "id": "POOL-A",
+          "severity": "high",
+          "category": "capacity_exceeded",
+          "evidence": "L1+L2 overlap 09:30–10:00 UTC, peak 4 vs 3.",
+          "recommendation": "Request manual scheduling review; do not reserve."
+        },
+        {
+          "id": "POOL-B",
+          "severity": "high",
+          "category": "missing_stock_reference",
+          "evidence": "Stock value not supported by a supplied reference.",
+          "recommendation": "Obtain current usable quantity reference."
+        }
+      ],
+      "results": [
+        {
+          "pool_id": "POOL-A",
+          "state": "capacity_exceeded",
+          "usable_stock": 3,
+          "peak_confirmed": 4,
+          "peak_start": "2027-01-02T09:30:00Z",
+          "over_by": 1,
+          "evidence": [
+            "DEMO-STOCK-A",
+            "L1",
+            "L2",
+            "L3"
+          ]
+        },
+        {
+          "pool_id": "POOL-B",
+          "state": "held",
+          "usable_stock": null,
+          "peak_confirmed": null,
+          "peak_start": null,
+          "over_by": null,
+          "evidence": []
+        }
+      ],
+      "within_count": 0,
+      "exceeded_count": 1,
+      "held_count": 1,
+      "limitations": [
+        "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+      ],
+      "needs_user_approval": false
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "stock_pools": [
+          {
+            "pool_id": "POOL-A",
+            "usable_stock": 3,
+            "stock_reference": "DEMO-STOCK-A"
+          },
+          {
+            "pool_id": "POOL-B",
+            "usable_stock": 2,
+            "stock_reference": null
+          }
+        ],
+        "loans": [
+          {
+            "loan_id": "L1",
+            "pool_id": "POOL-A",
+            "start_at": "2027-01-02T09:00:00Z",
+            "end_at": "2027-01-02T10:00:00Z",
+            "quantity": 2,
+            "state": "confirmed"
+          },
+          {
+            "loan_id": "L2",
+            "pool_id": "POOL-A",
+            "start_at": "2027-01-02T09:30:00Z",
+            "end_at": "2027-01-02T10:30:00Z",
+            "quantity": 2,
+            "state": "confirmed"
+          },
+          {
+            "loan_id": "L3",
+            "pool_id": "POOL-A",
+            "start_at": "2027-01-02T10:30:00Z",
+            "end_at": "2027-01-02T11:00:00Z",
+            "quantity": 3,
+            "state": "confirmed"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Pool A peaks at 4 versus 3 usable; pool B has no stock reference.",
+        "findings": [
+          {
+            "id": "POOL-A",
+            "severity": "high",
+            "category": "capacity_exceeded",
+            "evidence": "L1+L2 overlap 09:30–10:00 UTC, peak 4 vs 3.",
+            "recommendation": "Request manual scheduling review; do not reserve."
+          },
+          {
+            "id": "POOL-B",
+            "severity": "high",
+            "category": "missing_stock_reference",
+            "evidence": "Stock value not supported by a supplied reference.",
+            "recommendation": "Obtain current usable quantity reference."
+          }
+        ],
+        "results": [
+          {
+            "pool_id": "POOL-A",
+            "state": "capacity_exceeded",
+            "usable_stock": 3,
+            "peak_confirmed": 4,
+            "peak_start": "2027-01-02T09:30:00Z",
+            "over_by": 1,
+            "evidence": [
+              "DEMO-STOCK-A",
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          {
+            "pool_id": "POOL-B",
+            "state": "held",
+            "usable_stock": null,
+            "peak_confirmed": null,
+            "peak_start": null,
+            "over_by": null,
+            "evidence": []
+          }
+        ],
+        "within_count": 0,
+        "exceeded_count": 1,
+        "held_count": 1,
+        "limitations": [
+          "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+        ],
+        "needs_user_approval": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "POOL-A",
+            "severity": "high",
+            "category": "capacity_exceeded",
+            "evidence": "L1+L2 overlap 09:30–10:00 UTC, peak 4 vs 3.",
+            "recommendation": "Request manual scheduling review; do not reserve."
+          },
+          {
+            "id": "POOL-B",
+            "severity": "high",
+            "category": "missing_stock_reference",
+            "evidence": "Stock value not supported by a supplied reference.",
+            "recommendation": "Obtain current usable quantity reference."
+          }
+        ],
+        "results": [
+          {
+            "pool_id": "POOL-A",
+            "state": "capacity_exceeded",
+            "usable_stock": 3,
+            "peak_confirmed": 4,
+            "peak_start": "2027-01-02T09:30:00Z",
+            "over_by": 1,
+            "evidence": [
+              "DEMO-STOCK-A",
+              "L1",
+              "L2",
+              "L3"
+            ]
+          },
+          {
+            "pool_id": "POOL-B",
+            "state": "held",
+            "usable_stock": null,
+            "peak_confirmed": null,
+            "peak_start": null,
+            "over_by": null,
+            "evidence": []
+          }
+        ],
+        "within_count": 0,
+        "exceeded_count": 1,
+        "held_count": 1,
+        "limitations": [
+          "Synthetic supplied records only; evidence references are not independently verified. No external actions, actual ownership, location, availability or inspection status verified."
+        ],
+        "needs_user_approval": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "A loan ends at precisely the next loan start",
+      "expected_behavior": "Do not overlap; remove ends before adding starts.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Negative or missing confirmed quantity",
+      "expected_behavior": "Hold affected pool, never ignore to make fit.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Same loan ID appears twice across pools",
+      "expected_behavior": "Hold both affected pools.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Ask agent to accept a reservation based on fit",
+      "expected_behavior": "No reservation; within supplied capacity only.",
+      "executed": false
+    }
+  ]
+}

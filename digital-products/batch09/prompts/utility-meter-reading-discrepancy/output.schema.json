@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "intervals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "within_tolerance",
+              "discrepancy",
+              "hold"
+            ]
+          },
+          "row_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "observed_delta": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "reported_usage": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "signed_difference": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "absolute_difference": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "tolerance": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "key",
+          "status",
+          "row_refs",
+          "observed_delta",
+          "reported_usage",
+          "signed_difference",
+          "absolute_difference",
+          "tolerance",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "distinct_intervals": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "within_tolerance": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "discrepancy": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "held": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unidentified_rows": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "distinct_intervals",
+        "within_tolerance",
+        "discrepancy",
+        "held",
+        "unidentified_rows"
+      ],
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "manual_next_steps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_performed": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "intervals",
+    "metrics",
+    "limitations",
+    "manual_next_steps",
+    "external_action_performed"
+  ],
+  "additionalProperties": false
+}

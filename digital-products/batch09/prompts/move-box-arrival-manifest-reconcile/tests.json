@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Incomplete arrivals",
+      "input": "Dispatch BX7 valid, no matching arrival, arrival_complete false",
+      "expected": "Hold BX7; do not mark missing arrival."
+    },
+    {
+      "case": "Repeated dispatch",
+      "input": "Two dispatch rows BX8 and one arrival BX8, all apparently same room",
+      "expected": "Hold BX8 with all 3 refs; never auto-dedupe."
+    },
+    {
+      "case": "Missing ID",
+      "input": "Arrival row X1 lacks box ID, otherwise valid",
+      "expected": "List X1 in identityless_rows; do not create/guess ID or count as unexpected."
+    }
+  ]
+}

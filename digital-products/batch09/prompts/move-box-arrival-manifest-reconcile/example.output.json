@@ -1,0 +1,65 @@
+{
+  "scope": "DEMO-MOVE as-of 2027-01-10T16:00:00Z",
+  "boxes": [
+    {
+      "box_id": "BX1",
+      "status": "matched",
+      "row_refs": [
+        "D1",
+        "A1"
+      ],
+      "reason": "Study agrees in exact pair"
+    },
+    {
+      "box_id": "BX2",
+      "status": "missing_arrival",
+      "row_refs": [
+        "D2"
+      ],
+      "reason": "No arrival in complete supplied arrival snapshot"
+    },
+    {
+      "box_id": "BX3",
+      "status": "wrong_room",
+      "row_refs": [
+        "D3",
+        "A3"
+      ],
+      "reason": "Expected Hall, observed Study"
+    },
+    {
+      "box_id": "BX4",
+      "status": "unexpected_arrival",
+      "row_refs": [
+        "A4"
+      ],
+      "reason": "No dispatch in complete supplied dispatch snapshot"
+    },
+    {
+      "box_id": "BX5",
+      "status": "hold",
+      "row_refs": [
+        "D5",
+        "A5",
+        "A6"
+      ],
+      "reason": "Two arrival rows conflict"
+    }
+  ],
+  "metrics": {
+    "distinct_boxes": 5,
+    "matched": 1,
+    "missing_arrival": 1,
+    "wrong_room": 1,
+    "unexpected_arrival": 1,
+    "held_ids": 1,
+    "identityless_rows": []
+  },
+  "limitations": [
+    "Counts describe supplied records, not confirmed physical delivery or loss."
+  ],
+  "manual_next_steps": [
+    "Resolve BX5 duplicate arrival; confirm BX2 arrival evidence and BX4 dispatch evidence; check BX3 room discrepancy."
+  ],
+  "external_action_performed": false
+}

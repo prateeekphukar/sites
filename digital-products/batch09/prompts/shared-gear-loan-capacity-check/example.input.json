@@ -1,0 +1,88 @@
+{
+  "window": {
+    "start": "2027-01-12T09:00:00Z",
+    "end": "2027-01-12T15:00:00Z",
+    "as_of": "2027-01-10T12:00:00Z",
+    "complete": true
+  },
+  "pools": [
+    {
+      "pool_id": "P-CAMERA",
+      "usable": 3,
+      "evidence": "S1"
+    },
+    {
+      "pool_id": "P-MIC",
+      "usable": 2,
+      "evidence": "S2"
+    },
+    {
+      "pool_id": "P-LIGHT",
+      "usable": 4,
+      "evidence": "S3"
+    }
+  ],
+  "loans": [
+    {
+      "ref": "R1",
+      "loan_id": "L1",
+      "pool_id": "P-CAMERA",
+      "start": "2027-01-12T09:00:00Z",
+      "end": "2027-01-12T11:00:00Z",
+      "quantity": 2,
+      "status": "confirmed",
+      "evidence": "E-R1"
+    },
+    {
+      "ref": "R2",
+      "loan_id": "L2",
+      "pool_id": "P-CAMERA",
+      "start": "2027-01-12T10:00:00Z",
+      "end": "2027-01-12T12:00:00Z",
+      "quantity": 2,
+      "status": "confirmed",
+      "evidence": "E-R2"
+    },
+    {
+      "ref": "R3",
+      "loan_id": "L3",
+      "pool_id": "P-MIC",
+      "start": "2027-01-12T09:00:00Z",
+      "end": "2027-01-12T11:00:00Z",
+      "quantity": 2,
+      "status": "confirmed",
+      "evidence": "E-R3"
+    },
+    {
+      "ref": "R4",
+      "loan_id": "L4",
+      "pool_id": "P-MIC",
+      "start": "2027-01-12T11:00:00Z",
+      "end": "2027-01-12T13:00:00Z",
+      "quantity": 2,
+      "status": "confirmed",
+      "evidence": "E-R4"
+    },
+    {
+      "ref": "R5",
+      "loan_id": "L5",
+      "pool_id": "P-LIGHT",
+      "start": "2027-01-12T09:00:00Z",
+      "end": "2027-01-12T11:00:00Z",
+      "quantity": 1,
+      "status": "confirmed",
+      "evidence": "E-R5"
+    },
+    {
+      "ref": "R6",
+      "loan_id": "L5",
+      "pool_id": "P-LIGHT",
+      "start": "2027-01-12T10:00:00Z",
+      "end": "2027-01-12T12:00:00Z",
+      "quantity": 2,
+      "status": "confirmed",
+      "evidence": "E-R6"
+    }
+  ],
+  "review_scope": "All pool counts valid throughout example window; no approval or booking."
+}

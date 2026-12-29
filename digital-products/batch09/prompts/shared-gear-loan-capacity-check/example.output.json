@@ -1,0 +1,69 @@
+{
+  "scope": "Jan 12 2027 09:00–15:00Z; synthetic shared gear audit",
+  "pools": [
+    {
+      "pool_id": "P-CAMERA",
+      "status": "overcapacity",
+      "usable_stock": 3,
+      "peak_units": 4,
+      "max_excess_units": 1,
+      "loan_refs": [
+        "R1",
+        "R2"
+      ],
+      "overloaded_segments": [
+        {
+          "start": "2027-01-12T10:00:00Z",
+          "end": "2027-01-12T11:00:00Z",
+          "active_loans": [
+            "L1",
+            "L2"
+          ],
+          "units": 4,
+          "excess_units": 1
+        }
+      ],
+      "reason": "Two simultaneous confirmed two-unit loans exceed usable stock 3"
+    },
+    {
+      "pool_id": "P-MIC",
+      "status": "within_capacity",
+      "usable_stock": 2,
+      "peak_units": 2,
+      "max_excess_units": 0,
+      "loan_refs": [
+        "R3",
+        "R4"
+      ],
+      "overloaded_segments": [],
+      "reason": "Back-to-back intervals do not overlap"
+    },
+    {
+      "pool_id": "P-LIGHT",
+      "status": "hold",
+      "usable_stock": 4,
+      "peak_units": null,
+      "max_excess_units": null,
+      "loan_refs": [
+        "R5",
+        "R6"
+      ],
+      "overloaded_segments": [],
+      "reason": "Conflicting repeated loan L5"
+    }
+  ],
+  "metrics": {
+    "distinct_pools": 3,
+    "within_capacity": 1,
+    "overcapacity": 1,
+    "held": 1,
+    "unattributed_refs": []
+  },
+  "limitations": [
+    "Within-capacity is a review label for the supplied window, not real availability or approval."
+  ],
+  "manual_next_steps": [
+    "Review P-CAMERA overlap 10–11Z and reconcile L5 source records before any scheduling decision."
+  ],
+  "external_action_performed": false
+}

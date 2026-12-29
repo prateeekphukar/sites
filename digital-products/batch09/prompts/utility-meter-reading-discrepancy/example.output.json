@@ -1,0 +1,84 @@
+{
+  "scope": "DEMO-UTILITY Jan 2027 UTC",
+  "intervals": [
+    {
+      "key": "M1|kWh|2027-01-01T00:00:00Z|2027-02-01T00:00:00Z",
+      "status": "within_tolerance",
+      "row_refs": [
+        "U1"
+      ],
+      "observed_delta": 50,
+      "reported_usage": 48,
+      "signed_difference": 2,
+      "absolute_difference": 2,
+      "tolerance": 2,
+      "reason": "Absolute difference equals tolerance"
+    },
+    {
+      "key": "M2|m3|2027-01-01T00:00:00Z|2027-02-01T00:00:00Z",
+      "status": "discrepancy",
+      "row_refs": [
+        "U2"
+      ],
+      "observed_delta": 15,
+      "reported_usage": 11,
+      "signed_difference": 4,
+      "absolute_difference": 4,
+      "tolerance": 1,
+      "reason": "Absolute difference 4 exceeds 1"
+    },
+    {
+      "key": "M3|kWh|2027-01-01T00:00:00Z|2027-02-01T00:00:00Z",
+      "status": "hold",
+      "row_refs": [
+        "U3"
+      ],
+      "observed_delta": null,
+      "reported_usage": 3,
+      "signed_difference": null,
+      "absolute_difference": null,
+      "tolerance": 2,
+      "reason": "End reading below start; reset or data issue unknown"
+    },
+    {
+      "key": "M4|kWh|2027-01-01T00:00:00Z|2027-02-01T00:00:00Z",
+      "status": "hold",
+      "row_refs": [
+        "U4"
+      ],
+      "observed_delta": null,
+      "reported_usage": 5,
+      "signed_difference": null,
+      "absolute_difference": null,
+      "tolerance": 2,
+      "reason": "Start reading estimated"
+    },
+    {
+      "key": "M5|m3|2027-01-01T00:00:00Z|2027-02-01T00:00:00Z",
+      "status": "hold",
+      "row_refs": [
+        "U5"
+      ],
+      "observed_delta": null,
+      "reported_usage": null,
+      "signed_difference": null,
+      "absolute_difference": null,
+      "tolerance": 1,
+      "reason": "Reported usage in litre; meter observation unit m3; no comparison"
+    }
+  ],
+  "metrics": {
+    "distinct_intervals": 5,
+    "within_tolerance": 1,
+    "discrepancy": 1,
+    "held": 3,
+    "unidentified_rows": []
+  },
+  "limitations": [
+    "Only supplied readings compared; discrepancy is not proof of inaccurate billing."
+  ],
+  "manual_next_steps": [
+    "Reconcile M2 reported period/source, M3 reset evidence, M4 actual boundary record and M5 matching reported unit."
+  ],
+  "external_action_performed": false
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared Gear Loan Capacity Reviewer Input",
+  "type": "object",
+  "properties": {
+    "stock_pools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pool_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "usable_stock": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "stock_reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "pool_id",
+          "usable_stock",
+          "stock_reference"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "loans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pool_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "end_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quantity": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "state": {
+            "enum": [
+              "confirmed",
+              "tentative",
+              "cancelled"
+            ]
+          }
+        },
+        "required": [
+          "loan_id",
+          "pool_id",
+          "start_at",
+          "end_at",
+          "quantity",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "stock_pools",
+    "loans"
+  ],
+  "additionalProperties": false
+}

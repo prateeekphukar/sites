@@ -1,0 +1,2 @@
+# Shared Gear Capacity Review Room
+Open this individual folder as a separate Obsidian vault using Open folder as vault. Use [[Home]] as the index; graphical overview in Assets. Four workflow-specific manual notes, one worked synthetic example and private Records folder. No plugins required, no actual state changes or external connections. Native Obsidian UI not tested. Set the built-in Templates folder to Templates if desired; duplicate manual templates otherwise. Keep any genuine records in a privately controlled copy, not a shared or public source repository.

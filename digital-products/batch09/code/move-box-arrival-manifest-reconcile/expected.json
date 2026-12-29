@@ -1,0 +1,12 @@
+{
+ "rows":[
+ {"boxId":"B01","status":"matched-records","reasons":[]},
+ {"boxId":"B02","status":"missing","reasons":["no-arrival-record"]},
+ {"boxId":"B03","status":"wrong-room","reasons":["destination-room-mismatch"]},
+ {"boxId":"B04","status":"hold","reasons":["dispatch-not-confirmed"]},
+ {"boxId":"B05","status":"hold","reasons":["duplicate-arrival"]},
+ {"boxId":"B99","status":"unexpected","reasons":["not-in-dispatch-manifest"]}
+ ],
+ "totals":{"uniqueBoxIds":6,"matched":1,"missing":1,"unexpected":1,"wrongRoom":1,"held":2},
+ "notice":"Recorded manifest reconciliation only; matched evidence is not proof of physical delivery."
+}

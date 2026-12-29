@@ -1,0 +1,74 @@
+{
+  "name": "Peedeefff | Utility meter reading discrepancy review",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0090000-0000-4000-8000-000000000061",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"rows\": [\n    {\n      \"periodId\": \"P1\",\n      \"meterId\": \"M1\",\n      \"unit\": \"kWh\",\n      \"start\": \"2027-01-01T00:00Z\",\n      \"end\": \"2027-02-01T00:00Z\",\n      \"reportedUsage\": 90\n    },\n    {\n      \"periodId\": \"P2\",\n      \"meterId\": \"M2\",\n      \"unit\": \"m3\",\n      \"start\": \"2027-01-01T00:00Z\",\n      \"end\": \"2027-02-01T00:00Z\",\n      \"reportedUsage\": 12\n    },\n    {\n      \"periodId\": \"P3\",\n      \"meterId\": \"M3\",\n      \"unit\": \"kWh\",\n      \"start\": \"2027-01-01T00:00Z\",\n      \"end\": \"2027-02-01T00:00Z\",\n      \"reportedUsage\": 20\n    },\n    {\n      \"periodId\": \"P4\",\n      \"meterId\": \"M4\",\n      \"unit\": \"m3\",\n      \"start\": \"2027-01-01T00:00Z\",\n      \"end\": \"2027-02-01T00:00Z\",\n      \"reportedUsage\": 4\n    }\n  ],\n  \"readings\": [\n    {\n      \"readingId\": \"R1\",\n      \"meterId\": \"M1\",\n      \"unit\": \"kWh\",\n      \"recordedAt\": \"2027-01-01T00:00Z\",\n      \"value\": 200,\n      \"kind\": \"actual\"\n    },\n    {\n      \"readingId\": \"R2\",\n      \"meterId\": \"M1\",\n      \"unit\": \"kWh\",\n      \"recordedAt\": \"2027-02-01T00:00Z\",\n      \"value\": 300,\n      \"kind\": \"actual\"\n    },\n    {\n      \"readingId\": \"R3\",\n      \"meterId\": \"M2\",\n      \"unit\": \"m3\",\n      \"recordedAt\": \"2027-01-01T00:00Z\",\n      \"value\": 10,\n      \"kind\": \"actual\"\n    },\n    {\n      \"readingId\": \"R4\",\n      \"meterId\": \"M2\",\n      \"unit\": \"m3\",\n      \"recordedAt\": \"2027-02-01T00:00Z\",\n      \"value\": 22.4,\n      \"kind\": \"actual\"\n    },\n    {\n      \"readingId\": \"R5\",\n      \"meterId\": \"M3\",\n      \"unit\": \"kWh\",\n      \"recordedAt\": \"2027-01-01T00:00Z\",\n      \"value\": 980,\n      \"kind\": \"actual\"\n    },\n    {\n      \"readingId\": \"R6\",\n      \"meterId\": \"M3\",\n      \"unit\": \"kWh\",\n      \"recordedAt\": \"2027-02-01T00:00Z\",\n      \"value\": 5,\n      \"kind\": \"actual\"\n    },\n    {\n      \"readingId\": \"R7\",\n      \"meterId\": \"M4\",\n      \"unit\": \"m3\",\n      \"recordedAt\": \"2027-01-01T00:00Z\",\n      \"value\": 20,\n      \"kind\": \"actual\"\n    },\n    {\n      \"readingId\": \"R8\",\n      \"meterId\": \"M4\",\n      \"unit\": \"m3\",\n      \"recordedAt\": \"2027-02-01T00:00Z\",\n      \"value\": 24,\n      \"kind\": \"estimated\"\n    }\n  ],\n  \"tolerances\": [\n    {\n      \"unit\": \"kWh\",\n      \"tolerance\": 0.5\n    },\n    {\n      \"unit\": \"m3\",\n      \"tolerance\": 0.5\n    }\n  ]\n}}];"
+      },
+      "id": "b0090000-0000-4000-8000-000000000062",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one fixture envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst qty=(v,min=0)=>Number.isSafeInteger(v)&&v>=min&&v<=1000000;\nconst num=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1e9;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be array of up to 10000 records');return cfg[k];};\nconst key=(...parts)=>JSON.stringify(parts);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst out=x=>[{json:x}];\nconst rows=list('rows'),readings=list('readings'),tolerances=list('tolerances'),pid=group(rows,r=>id(r.periodId)?r.periodId:null),rid=group(readings,r=>id(r.readingId)?r.readingId:null);\nconst by=group(readings,r=>id(r.meterId)&&id(r.unit)&&stamp(r.recordedAt)!==null?key(r.meterId,r.unit,stamp(r.recordedAt)):null);\nconst tm=group(tolerances,r=>id(r.unit)?r.unit:null),period=group(rows,r=>id(r.meterId)&&id(r.unit)&&stamp(r.start)!==null&&stamp(r.end)!==null?key(r.meterId,r.unit,stamp(r.start),stamp(r.end)):null);\nconst issues=[],results=[];\nfor(const [i,r] of readings.entries())if(!obj(r)||!id(r.meterId)||!id(r.unit)||stamp(r.recordedAt)===null)issues.push({row:i+1,meterId:obj(r)&&id(r.meterId)?r.meterId:null,reason:'unlinked_reading'});\nfor(const [i,r] of rows.entries()){\n const reasons=[];if(!obj(r)){results.push({row:i+1,route:'held',reasons:['not_object'],observedUsage:null,delta:null});continue;}\n const s=stamp(r.start),e=stamp(r.end),t=tm.get(r.unit)||[],pk=key(r.meterId,r.unit,s,e);\n if(!id(r.periodId)||dup(pid,r.periodId)||dup(period,pk))reasons.push('invalid_duplicate_period');\n if(!id(r.meterId)||!id(r.unit)||s===null||e===null||e<=s||!num(r.reportedUsage))reasons.push('invalid_interval_or_report');\n if(t.length!==1||!num(t[0].r.tolerance))reasons.push('missing_duplicate_or_invalid_unit_tolerance');\n if(issues.some(x=>x.meterId===null||x.meterId===r.meterId))reasons.push('unlinked_reading_requires_review');\n const ss=by.get(key(r.meterId,r.unit,s))||[],ee=by.get(key(r.meterId,r.unit,e))||[];\n if(ss.length!==1||ee.length!==1)reasons.push('missing_or_duplicate_exact_boundary');\n else if([ss[0].r,ee[0].r].some(v=>!id(v.readingId)||dup(rid,v.readingId)||!num(v.value)||v.kind!=='actual'))reasons.push('invalid_duplicate_or_nonactual_boundary');\n let observedUsage=null,delta=null,route='held';\n if(!reasons.length){const raw=ee[0].r.value-ss[0].r.value;if(raw<0)reasons.push('negative_change_possible_reset_or_rollover');\n else {observedUsage=raw;delta=raw-r.reportedUsage;const eps=8*Number.EPSILON*Math.max(1,ss[0].r.value,ee[0].r.value,r.reportedUsage,t[0].r.tolerance);route=Math.abs(delta)>t[0].r.tolerance+eps?'discrepancy_review':'within_recorded_tolerance';}}\n results.push({row:i+1,periodId:id(r.periodId)?r.periodId:null,meterId:id(r.meterId)?r.meterId:null,unit:id(r.unit)?r.unit:null,route,reasons,observedUsage,delta});\n}\nreturn out({results,issues,reviewRequired:issues.length>0||results.some(r=>r.route!=='within_recorded_tolerance'),billOrTariffDetermined:false});\n"
+      },
+      "id": "b0090000-0000-4000-8000-000000000063",
+      "name": "Review utility meter reading discrepancy",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review utility meter reading discrepancy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

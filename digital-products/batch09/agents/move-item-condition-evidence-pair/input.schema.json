@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Move Item Condition Evidence Pair Reviewer Input",
+  "type": "object",
+  "properties": {
+    "before": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "recorded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "condition": {
+            "enum": [
+              "no_visible_damage",
+              "visible_damage",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "item_id",
+          "evidence_reference",
+          "recorded_at",
+          "condition"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "after": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "recorded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "condition": {
+            "enum": [
+              "no_visible_damage",
+              "visible_damage",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "item_id",
+          "evidence_reference",
+          "recorded_at",
+          "condition"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "before",
+    "after"
+  ],
+  "additionalProperties": false
+}

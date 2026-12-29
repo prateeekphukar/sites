@@ -1,0 +1,10 @@
+Row ref,Box ID,Record type,Expected room,Observed room,Evidence ref,Outcome,Review note
+D1,BX1,Dispatch,Study,,DISP-01,Matched,Arrival A1 agrees
+A1,BX1,Arrival,,Study,ARR-01,Matched,Exact box and room
+D2,BX2,Dispatch,Kitchen,,DISP-02,Missing arrival,No observed arrival
+D3,BX3,Dispatch,Hall,,DISP-03,Wrong room,Observed Study
+A3,BX3,Arrival,,Study,ARR-03,Wrong room,Destination mismatch
+A4,BX4,Arrival,,Hall,ARR-04,Unexpected arrival,No dispatch for this box
+D5,BX5,Dispatch,Bedroom,,DISP-05,Hold,Duplicate arrival
+A5,BX5,Arrival,,Bedroom,ARR-05,Hold,Competing arrival
+A6,BX5,Arrival,,Hall,ARR-06,Hold,Competing arrival

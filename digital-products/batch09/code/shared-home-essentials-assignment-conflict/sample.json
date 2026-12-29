@@ -1,0 +1,18 @@
+{
+ "needs":[
+ {"itemId":"KETTLE","scope":"shared","required":1,"owner":"P1"},
+ {"itemId":"MUG","scope":"shared","required":4,"owner":"P2"},
+ {"itemId":"LAMP","scope":"shared","required":1,"owner":"P3"},
+ {"itemId":"RUG","scope":"shared","required":1,"owner":null},
+ {"itemId":"PILLOW","scope":"personal","required":1,"owner":"P1"}
+ ],
+ "commitments":[
+ {"commitmentId":"C1","itemId":"KETTLE","owner":"P1","quantity":1,"status":"committed"},
+ {"commitmentId":"C2","itemId":"MUG","owner":"P2","quantity":3,"status":"committed"},
+ {"commitmentId":"C3","itemId":"MUG","owner":"P2","quantity":1,"status":"planned"},
+ {"commitmentId":"C4","itemId":"LAMP","owner":"P3","quantity":1,"status":"committed"},
+ {"commitmentId":"C5","itemId":"LAMP","owner":"P2","quantity":1,"status":"committed"},
+ {"commitmentId":"C6","itemId":"PILLOW","owner":"P2","quantity":1,"status":"committed"},
+ {"commitmentId":"C7","itemId":"UNKNOWN","owner":"P1","quantity":1,"status":"committed"}
+ ]
+}

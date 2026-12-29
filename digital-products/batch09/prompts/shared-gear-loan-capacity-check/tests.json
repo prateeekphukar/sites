@@ -1,0 +1,20 @@
+{
+  "status": "illustrative scenarios; not executed against a model",
+  "cases": [
+    {
+      "case": "Touching loan intervals",
+      "input": "Usable=2; one 2-unit loan 09:00–10:00Z and another 2-unit loan 10:00–11:00Z",
+      "expected": "Peak 2, within_capacity, no overlap."
+    },
+    {
+      "case": "Zero available stock",
+      "input": "Usable=0 explicitly recorded; confirmed 1 unit intersecting window",
+      "expected": "Overcapacity with peak 1 and excess 1, not unknown."
+    },
+    {
+      "case": "Duplicate ID crosses pools",
+      "input": "Two confirmed rows same loan ID one in P1 and one P2 without supersession",
+      "expected": "Hold P1/P2, no definitive peak/excess."
+    }
+  ]
+}

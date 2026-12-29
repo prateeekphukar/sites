@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Move Box Arrival Manifest Reconciler Input",
+  "type": "object",
+  "properties": {
+    "dispatches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "box_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dispatch_reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "destination_room": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "box_id",
+          "dispatch_reference",
+          "destination_room"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "arrivals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "box_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "arrival_reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "observed_room": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "box_id",
+          "arrival_reference",
+          "observed_room"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "dispatches",
+    "arrivals"
+  ],
+  "additionalProperties": false
+}

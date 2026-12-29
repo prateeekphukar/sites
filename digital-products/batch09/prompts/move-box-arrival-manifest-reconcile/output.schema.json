@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "boxes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "box_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "matched",
+              "missing_arrival",
+              "wrong_room",
+              "unexpected_arrival",
+              "hold"
+            ]
+          },
+          "row_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "box_id",
+          "status",
+          "row_refs",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "distinct_boxes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "matched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_arrival": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wrong_room": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unexpected_arrival": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "held_ids": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "identityless_rows": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "distinct_boxes",
+        "matched",
+        "missing_arrival",
+        "wrong_room",
+        "unexpected_arrival",
+        "held_ids",
+        "identityless_rows"
+      ],
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "manual_next_steps": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_performed": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "boxes",
+    "metrics",
+    "limitations",
+    "manual_next_steps",
+    "external_action_performed"
+  ],
+  "additionalProperties": false
+}
