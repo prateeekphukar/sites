@@ -1,0 +1,158 @@
+Review input record envelope. Replace placeholder including quotation marks with complete valid JSON, using the example as exact field/type reference.
+INPUT:
+"{{input_json}}"
+Input envelope: object with exact keys scope (nonblank string), version (nonblank string), unit (line), groupId (nonblank string), records (object with exact keys and nested row fields/types shown below), claims (object with exactly unchangedAccepted, changed, unmatched, nonaccepted). Counts and claims are integers unless the example contains an alias string; claim values may be signed for balances. Nested rows and arrays must match the stated cardinalities. Reject unexpected keys except entirely empty placeholder rows which are ignored; unsupported populated rows held separately. All optionality is explicit. The example is the concrete type/key reference:
+{
+  "scope": "R42-demo",
+  "version": "R2",
+  "unit": "line",
+  "groupId": "GROUP1",
+  "records": {
+    "current": [
+      {
+        "id": "A",
+        "fingerprint": "F1",
+        "evidence": "E1",
+        "scope": "R42-demo",
+        "version": "R2",
+        "unit": "line"
+      },
+      {
+        "id": "B",
+        "fingerprint": "F2-new",
+        "evidence": "E2",
+        "scope": "R42-demo",
+        "version": "R2",
+        "unit": "line"
+      },
+      {
+        "id": "C",
+        "fingerprint": "F3",
+        "evidence": "E3",
+        "scope": "R42-demo",
+        "version": "R2",
+        "unit": "line"
+      }
+    ],
+    "prior": [
+      {
+        "id": "B",
+        "fingerprint": "F2-old",
+        "decision": "accepted",
+        "evidence": "P2",
+        "scope": "R42-demo",
+        "version": "R1",
+        "unit": "line"
+      },
+      {
+        "id": "A",
+        "fingerprint": "F1",
+        "decision": "accepted",
+        "evidence": "P1",
+        "scope": "R42-demo",
+        "version": "R1",
+        "unit": "line"
+      },
+      {
+        "id": "C",
+        "fingerprint": "F3",
+        "decision": "declined",
+        "evidence": "P3",
+        "scope": "R42-demo",
+        "version": "R1",
+        "unit": "line"
+      }
+    ],
+    "priorVersion": "R1"
+  },
+  "claims": {
+    "unchangedAccepted": 1,
+    "changed": 1,
+    "unmatched": 0,
+    "nonaccepted": 1
+  }
+}
+
+OUTPUT CONTRACT:
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "groupId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "hold",
+        "mismatch"
+      ]
+    },
+    "derived": {
+      "type": "object",
+      "properties": {
+        "unchangedAccepted": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "changed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "unmatched": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "nonaccepted": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "unchangedAccepted",
+        "changed",
+        "unmatched",
+        "nonaccepted"
+      ],
+      "additionalProperties": false
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unclassified": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "logicalRequiredGroups": {
+      "const": 1
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "groupId",
+    "status",
+    "derived",
+    "reason",
+    "unclassified",
+    "logicalRequiredGroups",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

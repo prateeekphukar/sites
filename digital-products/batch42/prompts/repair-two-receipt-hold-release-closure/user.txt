@@ -1,0 +1,134 @@
+Review input record envelope. Replace placeholder including quotation marks with complete valid JSON, using the example as exact field/type reference.
+INPUT:
+"{{input_json}}"
+Input envelope: object with exact keys scope (nonblank string), version (nonblank string), unit (count), groupId (nonblank string), records (object with exact keys and nested row fields/types shown below), claims (object with exactly outstanding, acceptedPlusReleased, remainingHeld, rejected). Counts and claims are integers unless the example contains an alias string; claim values may be signed for balances. Nested rows and arrays must match the stated cardinalities. Reject unexpected keys except entirely empty placeholder rows which are ignored; unsupported populated rows held separately. All optionality is explicit. The example is the concrete type/key reference:
+{
+  "scope": "R42-demo",
+  "version": "R2",
+  "unit": "count",
+  "groupId": "GROUP1",
+  "records": {
+    "order": 20,
+    "cancel": 2,
+    "orderEvidence": "ORDER",
+    "cancelEvidence": "CANCEL",
+    "rows": [
+      {
+        "id": "R1",
+        "receiptEvidence": "G1",
+        "releaseEvidence": "L1",
+        "gross": 8,
+        "accepted": 5,
+        "held": 2,
+        "rejected": 1,
+        "release": 1,
+        "scope": "R42-demo",
+        "version": "R2",
+        "unit": "count"
+      },
+      {
+        "id": "R2",
+        "receiptEvidence": "G2",
+        "releaseEvidence": "L2",
+        "gross": 7,
+        "accepted": 3,
+        "held": 3,
+        "rejected": 1,
+        "release": 2,
+        "scope": "R42-demo",
+        "version": "R2",
+        "unit": "count"
+      }
+    ]
+  },
+  "claims": {
+    "outstanding": 3,
+    "acceptedPlusReleased": 11,
+    "remainingHeld": 2,
+    "rejected": 2
+  }
+}
+
+OUTPUT CONTRACT:
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "groupId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "verified",
+        "hold",
+        "mismatch"
+      ]
+    },
+    "derived": {
+      "type": "object",
+      "properties": {
+        "outstanding": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "acceptedPlusReleased": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "remainingHeld": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "rejected": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "outstanding",
+        "acceptedPlusReleased",
+        "remainingHeld",
+        "rejected"
+      ],
+      "additionalProperties": false
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unclassified": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "logicalRequiredGroups": {
+      "const": 1
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "groupId",
+    "status",
+    "derived",
+    "reason",
+    "unclassified",
+    "logicalRequiredGroups",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

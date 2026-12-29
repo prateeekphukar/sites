@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Permutation",
+    "input_change": "Swap prior row positions",
+    "expected": "same 1,1,0,1 verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Prior alias missing",
+    "input_change": "Replace prior C alias with X, claims 1,1,1,0",
+    "expected": "verified arithmetic; C unmatched, X prior-only",
+    "model_executed": false
+  },
+  {
+    "scenario": "Different fingerprint",
+    "input_change": "Prior A fingerprint F1-old, claims 0,2,0,1",
+    "expected": "verified arithmetic, no current approval",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate prior key",
+    "input_change": "Prior C id=A",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Position shortcut",
+    "input_change": "Claim 0,2,0,1 on original",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra row with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear a required evidence alias while retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong version",
+    "input_change": "Change an evidenced nested row scope/version/unit to conflict",
+    "expected": "hold derived null",
+    "model_executed": false
+  }
+]

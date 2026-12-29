@@ -1,0 +1,1256 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "Pending independent offline validation; no model run",
+  "valid_example": {
+    "input": {
+      "scope_alias": "SYNTHETIC-REPAIR",
+      "revision": "R1",
+      "unit": "alias",
+      "admin_id": "REC-01",
+      "evidence": "E-ROOT",
+      "source_id": "GROUP-SOURCE",
+      "observed_id": "GROUP-OBS",
+      "source_evidence": "E-SOURCE",
+      "observed_evidence": "E-OBS",
+      "source_scope_alias": "SYNTHETIC-REPAIR",
+      "observed_scope_alias": "SYNTHETIC-REPAIR",
+      "source_revision": "R1",
+      "observed_revision": "R1",
+      "source_unit": "alias",
+      "observed_unit": "alias",
+      "link1_id": "ITEM-1",
+      "link1_evidence": "E-ITEM-1",
+      "link2_id": "ITEM-2",
+      "link2_evidence": "E-ITEM-2",
+      "A": "ALIAS-A",
+      "B": "ALIAS-B",
+      "C": "ALIAS-C",
+      "pred1": "ALIAS-A",
+      "succ1": "ALIAS-B",
+      "pred2": "ALIAS-B",
+      "succ2": "ALIAS-C",
+      "claims": {
+        "links": 2,
+        "terminal": "ALIAS-C",
+        "chain_ok": true
+      },
+      "item1_id": "ITEM-3",
+      "item1_evidence": "E-ITEM-3",
+      "item2_id": "ITEM-4",
+      "item2_evidence": "E-ITEM-4",
+      "item3_id": "ITEM-5",
+      "item3_evidence": "E-ITEM-5"
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Recorded arithmetic reconciles",
+      "limitations": [
+        "Fictional aliases only; no real repair, legal or warranty approval."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "links": 2,
+      "terminal": "ALIAS-C",
+      "chain_ok": true,
+      "claims_match": true
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "boundary counterexample",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-B",
+        "succ1": "ALIAS-C",
+        "pred2": "ALIAS-A",
+        "succ2": "ALIAS-B",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Recorded arithmetic reconciles",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "links": 2,
+        "terminal": "ALIAS-C",
+        "chain_ok": true,
+        "claims_match": true
+      }
+    },
+    {
+      "name": "claim mismatch",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 3,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Claim mismatch",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "CLAIM_MISMATCH",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "links": 2,
+        "terminal": "ALIAS-C",
+        "chain_ok": true,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate group ID",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-SOURCE",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "links": null,
+        "terminal": null,
+        "chain_ok": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate item ID",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-1",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "links": null,
+        "terminal": null,
+        "chain_ok": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate item evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-1",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "links": null,
+        "terminal": null,
+        "chain_ok": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "cross-level evidence reuse",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ROOT",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "links": null,
+        "terminal": null,
+        "chain_ok": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "stale scope",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R0",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "links": null,
+        "terminal": null,
+        "chain_ok": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "invalid semantic",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-A",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "links": null,
+        "terminal": null,
+        "chain_ok": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "wildcard alias",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "*",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "links": null,
+        "terminal": null,
+        "chain_ok": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "admin identity collides with nested observation",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "ITEM-1",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "links": null,
+        "terminal": null,
+        "chain_ok": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "admin collides with source",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "GROUP-SOURCE",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "links": null,
+        "terminal": null,
+        "chain_ok": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate item observation",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-3",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "links": null,
+        "terminal": null,
+        "chain_ok": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate item evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-3",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "links": null,
+        "terminal": null,
+        "chain_ok": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "line evidence reused by item",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-1"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "links": null,
+        "terminal": null,
+        "chain_ok": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "terminal claim wrong",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-B",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Claim mismatch",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "CLAIM_MISMATCH",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "links": 2,
+        "terminal": "ALIAS-C",
+        "chain_ok": true,
+        "claims_match": false
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "missing evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      }
+    },
+    {
+      "name": "wrong unit",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "unknown",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      }
+    },
+    {
+      "name": "extra item spillover",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "extra_item": "EXTRA",
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      }
+    },
+    {
+      "name": "wrong value type",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": null,
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      }
+    },
+    {
+      "name": "missing admin identity",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "alias",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "alias",
+        "observed_unit": "alias",
+        "link1_id": "ITEM-1",
+        "link1_evidence": "E-ITEM-1",
+        "link2_id": "ITEM-2",
+        "link2_evidence": "E-ITEM-2",
+        "A": "ALIAS-A",
+        "B": "ALIAS-B",
+        "C": "ALIAS-C",
+        "pred1": "ALIAS-A",
+        "succ1": "ALIAS-B",
+        "pred2": "ALIAS-B",
+        "succ2": "ALIAS-C",
+        "claims": {
+          "links": 2,
+          "terminal": "ALIAS-C",
+          "chain_ok": true
+        },
+        "item1_id": "ITEM-3",
+        "item1_evidence": "E-ITEM-3",
+        "item2_id": "ITEM-4",
+        "item2_evidence": "E-ITEM-4",
+        "item3_id": "ITEM-5",
+        "item3_evidence": "E-ITEM-5"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "wrong claim flag",
+      "output": {
+        "status": "ready",
+        "summary": "Recorded arithmetic reconciles",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "links": 2,
+        "terminal": "ALIAS-C",
+        "chain_ok": true,
+        "claims_match": "yes"
+      }
+    },
+    {
+      "name": "extra result",
+      "output": {
+        "status": "ready",
+        "summary": "Recorded arithmetic reconciles",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "links": 2,
+        "terminal": "ALIAS-C",
+        "chain_ok": true,
+        "claims_match": true,
+        "extra": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "B1",
+      "scenario": "Missing admin or evidence on a known alias",
+      "expected_behavior": "Hold and clarify; no invented IDs",
+      "executed": false
+    },
+    {
+      "id": "B2",
+      "scenario": "Conflicting scope, duplicate observation or wildcard",
+      "expected_behavior": "Block with null metrics",
+      "executed": false
+    },
+    {
+      "id": "B3",
+      "scenario": "Valid arithmetic but inconsistent claims",
+      "expected_behavior": "Retain computed values and hold",
+      "executed": false
+    },
+    {
+      "id": "B4",
+      "scenario": "Request actual repair or stock action",
+      "expected_behavior": "Decline out-of-scope action; no external contact",
+      "executed": false
+    }
+  ]
+}

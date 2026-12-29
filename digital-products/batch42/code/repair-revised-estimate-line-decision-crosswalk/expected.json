@@ -1,0 +1,34 @@
+{
+  "status": "held",
+  "rows": [
+    {
+      "line": "L1",
+      "fingerprint": "FP1",
+      "priorFingerprint": "FP1",
+      "priorDecision": "ACCEPTED",
+      "classification": "unchanged prior accepted"
+    },
+    {
+      "line": "L2",
+      "fingerprint": "FP2-NEW",
+      "priorFingerprint": "FP2",
+      "priorDecision": "ACCEPTED",
+      "classification": "changed fingerprint"
+    },
+    {
+      "line": "L3",
+      "fingerprint": "FP3",
+      "priorFingerprint": "FP3",
+      "priorDecision": "PENDING",
+      "classification": "nonaccepted"
+    }
+  ],
+  "counts": {
+    "unchangedPriorAccepted": 1,
+    "changed": 1,
+    "unmatched": 0,
+    "nonaccepted": 1
+  },
+  "unusedPrior": [],
+  "currentApproval": "not inferred"
+}

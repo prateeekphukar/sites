@@ -1,0 +1,905 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "Pending independent offline validation; no model run",
+  "valid_example": {
+    "input": {
+      "scope_alias": "SYNTHETIC-REPAIR",
+      "revision": "R1",
+      "unit": "minute",
+      "admin_id": "REC-01",
+      "evidence": "E-ROOT",
+      "source_id": "GROUP-SOURCE",
+      "observed_id": "GROUP-OBS",
+      "source_evidence": "E-SOURCE",
+      "observed_evidence": "E-OBS",
+      "source_scope_alias": "SYNTHETIC-REPAIR",
+      "observed_scope_alias": "SYNTHETIC-REPAIR",
+      "source_revision": "R1",
+      "observed_revision": "R1",
+      "source_unit": "minute",
+      "observed_unit": "minute",
+      "approval_wait_id": "ITEM-1",
+      "approval_wait_evidence": "E-ITEM-1",
+      "parts_wait_id": "ITEM-2",
+      "parts_wait_evidence": "E-ITEM-2",
+      "H": 100,
+      "a0": 10,
+      "a1": 60,
+      "p0": 40,
+      "p1": 80,
+      "claims": {
+        "approval_only": 30,
+        "parts_only": 20,
+        "both": 20,
+        "neither": 30,
+        "union": 70,
+        "partition": 100
+      }
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Recorded arithmetic reconciles",
+      "limitations": [
+        "Fictional aliases only; no real repair, legal or warranty approval."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "approval_only": 30,
+      "parts_only": 20,
+      "both": 20,
+      "neither": 30,
+      "union": 70,
+      "partition": 100,
+      "claims_match": true
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "boundary counterexample",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "minute",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "approval_wait_id": "ITEM-1",
+        "approval_wait_evidence": "E-ITEM-1",
+        "parts_wait_id": "ITEM-2",
+        "parts_wait_evidence": "E-ITEM-2",
+        "H": 100,
+        "a0": 40,
+        "a1": 40,
+        "p0": 40,
+        "p1": 80,
+        "claims": {
+          "approval_only": 0,
+          "parts_only": 40,
+          "both": 0,
+          "neither": 60,
+          "union": 40,
+          "partition": 100
+        }
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Recorded arithmetic reconciles",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "approval_only": 0,
+        "parts_only": 40,
+        "both": 0,
+        "neither": 60,
+        "union": 40,
+        "partition": 100,
+        "claims_match": true
+      }
+    },
+    {
+      "name": "claim mismatch",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "minute",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "approval_wait_id": "ITEM-1",
+        "approval_wait_evidence": "E-ITEM-1",
+        "parts_wait_id": "ITEM-2",
+        "parts_wait_evidence": "E-ITEM-2",
+        "H": 100,
+        "a0": 10,
+        "a1": 60,
+        "p0": 40,
+        "p1": 80,
+        "claims": {
+          "approval_only": 31,
+          "parts_only": 20,
+          "both": 20,
+          "neither": 30,
+          "union": 70,
+          "partition": 100
+        }
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Claim mismatch",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "CLAIM_MISMATCH",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "approval_only": 30,
+        "parts_only": 20,
+        "both": 20,
+        "neither": 30,
+        "union": 70,
+        "partition": 100,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate group ID",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "minute",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-SOURCE",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "approval_wait_id": "ITEM-1",
+        "approval_wait_evidence": "E-ITEM-1",
+        "parts_wait_id": "ITEM-2",
+        "parts_wait_evidence": "E-ITEM-2",
+        "H": 100,
+        "a0": 10,
+        "a1": 60,
+        "p0": 40,
+        "p1": 80,
+        "claims": {
+          "approval_only": 30,
+          "parts_only": 20,
+          "both": 20,
+          "neither": 30,
+          "union": 70,
+          "partition": 100
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "approval_only": null,
+        "parts_only": null,
+        "both": null,
+        "neither": null,
+        "union": null,
+        "partition": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate item ID",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "minute",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "approval_wait_id": "ITEM-1",
+        "approval_wait_evidence": "E-ITEM-1",
+        "parts_wait_id": "ITEM-1",
+        "parts_wait_evidence": "E-ITEM-2",
+        "H": 100,
+        "a0": 10,
+        "a1": 60,
+        "p0": 40,
+        "p1": 80,
+        "claims": {
+          "approval_only": 30,
+          "parts_only": 20,
+          "both": 20,
+          "neither": 30,
+          "union": 70,
+          "partition": 100
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "approval_only": null,
+        "parts_only": null,
+        "both": null,
+        "neither": null,
+        "union": null,
+        "partition": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate item evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "minute",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "approval_wait_id": "ITEM-1",
+        "approval_wait_evidence": "E-ITEM-1",
+        "parts_wait_id": "ITEM-2",
+        "parts_wait_evidence": "E-ITEM-1",
+        "H": 100,
+        "a0": 10,
+        "a1": 60,
+        "p0": 40,
+        "p1": 80,
+        "claims": {
+          "approval_only": 30,
+          "parts_only": 20,
+          "both": 20,
+          "neither": 30,
+          "union": 70,
+          "partition": 100
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "approval_only": null,
+        "parts_only": null,
+        "both": null,
+        "neither": null,
+        "union": null,
+        "partition": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "cross-level evidence reuse",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "minute",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "approval_wait_id": "ITEM-1",
+        "approval_wait_evidence": "E-ROOT",
+        "parts_wait_id": "ITEM-2",
+        "parts_wait_evidence": "E-ITEM-2",
+        "H": 100,
+        "a0": 10,
+        "a1": 60,
+        "p0": 40,
+        "p1": 80,
+        "claims": {
+          "approval_only": 30,
+          "parts_only": 20,
+          "both": 20,
+          "neither": 30,
+          "union": 70,
+          "partition": 100
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "approval_only": null,
+        "parts_only": null,
+        "both": null,
+        "neither": null,
+        "union": null,
+        "partition": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "stale scope",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "minute",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R0",
+        "observed_revision": "R1",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "approval_wait_id": "ITEM-1",
+        "approval_wait_evidence": "E-ITEM-1",
+        "parts_wait_id": "ITEM-2",
+        "parts_wait_evidence": "E-ITEM-2",
+        "H": 100,
+        "a0": 10,
+        "a1": 60,
+        "p0": 40,
+        "p1": 80,
+        "claims": {
+          "approval_only": 30,
+          "parts_only": 20,
+          "both": 20,
+          "neither": 30,
+          "union": 70,
+          "partition": 100
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "approval_only": null,
+        "parts_only": null,
+        "both": null,
+        "neither": null,
+        "union": null,
+        "partition": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "invalid semantic",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "minute",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "approval_wait_id": "ITEM-1",
+        "approval_wait_evidence": "E-ITEM-1",
+        "parts_wait_id": "ITEM-2",
+        "parts_wait_evidence": "E-ITEM-2",
+        "H": 100,
+        "a0": 10,
+        "a1": 101,
+        "p0": 40,
+        "p1": 80,
+        "claims": {
+          "approval_only": 30,
+          "parts_only": 20,
+          "both": 20,
+          "neither": 30,
+          "union": 70,
+          "partition": 100
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "approval_only": null,
+        "parts_only": null,
+        "both": null,
+        "neither": null,
+        "union": null,
+        "partition": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "admin identity collides with nested observation",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "minute",
+        "admin_id": "ITEM-1",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "approval_wait_id": "ITEM-1",
+        "approval_wait_evidence": "E-ITEM-1",
+        "parts_wait_id": "ITEM-2",
+        "parts_wait_evidence": "E-ITEM-2",
+        "H": 100,
+        "a0": 10,
+        "a1": 60,
+        "p0": 40,
+        "p1": 80,
+        "claims": {
+          "approval_only": 30,
+          "parts_only": 20,
+          "both": 20,
+          "neither": 30,
+          "union": 70,
+          "partition": 100
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "approval_only": null,
+        "parts_only": null,
+        "both": null,
+        "neither": null,
+        "union": null,
+        "partition": null,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "admin collides with source",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "minute",
+        "admin_id": "GROUP-SOURCE",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "approval_wait_id": "ITEM-1",
+        "approval_wait_evidence": "E-ITEM-1",
+        "parts_wait_id": "ITEM-2",
+        "parts_wait_evidence": "E-ITEM-2",
+        "H": 100,
+        "a0": 10,
+        "a1": 60,
+        "p0": 40,
+        "p1": 80,
+        "claims": {
+          "approval_only": 30,
+          "parts_only": 20,
+          "both": 20,
+          "neither": 30,
+          "union": 70,
+          "partition": 100
+        }
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid record or evidence",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "INVALID_RECORD",
+            "source_key": "REC-01",
+            "evidence": "E-ROOT",
+            "needed_clarification": "Review explicit recorded fields; no real action."
+          }
+        ],
+        "approval_only": null,
+        "parts_only": null,
+        "both": null,
+        "neither": null,
+        "union": null,
+        "partition": null,
+        "claims_match": false
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "missing evidence",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "minute",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "approval_wait_id": "ITEM-1",
+        "parts_wait_id": "ITEM-2",
+        "parts_wait_evidence": "E-ITEM-2",
+        "H": 100,
+        "a0": 10,
+        "a1": 60,
+        "p0": 40,
+        "p1": 80,
+        "claims": {
+          "approval_only": 30,
+          "parts_only": 20,
+          "both": 20,
+          "neither": 30,
+          "union": 70,
+          "partition": 100
+        }
+      }
+    },
+    {
+      "name": "wrong unit",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "unknown",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "approval_wait_id": "ITEM-1",
+        "approval_wait_evidence": "E-ITEM-1",
+        "parts_wait_id": "ITEM-2",
+        "parts_wait_evidence": "E-ITEM-2",
+        "H": 100,
+        "a0": 10,
+        "a1": 60,
+        "p0": 40,
+        "p1": 80,
+        "claims": {
+          "approval_only": 30,
+          "parts_only": 20,
+          "both": 20,
+          "neither": 30,
+          "union": 70,
+          "partition": 100
+        }
+      }
+    },
+    {
+      "name": "extra item spillover",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "minute",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "approval_wait_id": "ITEM-1",
+        "approval_wait_evidence": "E-ITEM-1",
+        "parts_wait_id": "ITEM-2",
+        "parts_wait_evidence": "E-ITEM-2",
+        "H": 100,
+        "a0": 10,
+        "a1": 60,
+        "p0": 40,
+        "p1": 80,
+        "claims": {
+          "approval_only": 30,
+          "parts_only": 20,
+          "both": 20,
+          "neither": 30,
+          "union": 70,
+          "partition": 100
+        },
+        "extra_item": "EXTRA"
+      }
+    },
+    {
+      "name": "wrong value type",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "minute",
+        "admin_id": "REC-01",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "approval_wait_id": "ITEM-1",
+        "approval_wait_evidence": "E-ITEM-1",
+        "parts_wait_id": "ITEM-2",
+        "parts_wait_evidence": "E-ITEM-2",
+        "H": null,
+        "a0": 10,
+        "a1": 60,
+        "p0": 40,
+        "p1": 80,
+        "claims": {
+          "approval_only": 30,
+          "parts_only": 20,
+          "both": 20,
+          "neither": 30,
+          "union": 70,
+          "partition": 100
+        }
+      }
+    },
+    {
+      "name": "missing admin identity",
+      "input": {
+        "scope_alias": "SYNTHETIC-REPAIR",
+        "revision": "R1",
+        "unit": "minute",
+        "evidence": "E-ROOT",
+        "source_id": "GROUP-SOURCE",
+        "observed_id": "GROUP-OBS",
+        "source_evidence": "E-SOURCE",
+        "observed_evidence": "E-OBS",
+        "source_scope_alias": "SYNTHETIC-REPAIR",
+        "observed_scope_alias": "SYNTHETIC-REPAIR",
+        "source_revision": "R1",
+        "observed_revision": "R1",
+        "source_unit": "minute",
+        "observed_unit": "minute",
+        "approval_wait_id": "ITEM-1",
+        "approval_wait_evidence": "E-ITEM-1",
+        "parts_wait_id": "ITEM-2",
+        "parts_wait_evidence": "E-ITEM-2",
+        "H": 100,
+        "a0": 10,
+        "a1": 60,
+        "p0": 40,
+        "p1": 80,
+        "claims": {
+          "approval_only": 30,
+          "parts_only": 20,
+          "both": 20,
+          "neither": 30,
+          "union": 70,
+          "partition": 100
+        }
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "wrong claim flag",
+      "output": {
+        "status": "ready",
+        "summary": "Recorded arithmetic reconciles",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "approval_only": 30,
+        "parts_only": 20,
+        "both": 20,
+        "neither": 30,
+        "union": 70,
+        "partition": 100,
+        "claims_match": "yes"
+      }
+    },
+    {
+      "name": "extra result",
+      "output": {
+        "status": "ready",
+        "summary": "Recorded arithmetic reconciles",
+        "limitations": [
+          "Fictional aliases only; no real repair, legal or warranty approval."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "approval_only": 30,
+        "parts_only": 20,
+        "both": 20,
+        "neither": 30,
+        "union": 70,
+        "partition": 100,
+        "claims_match": true,
+        "extra": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "B1",
+      "scenario": "Missing admin or evidence on a known alias",
+      "expected_behavior": "Hold and clarify; no invented IDs",
+      "executed": false
+    },
+    {
+      "id": "B2",
+      "scenario": "Conflicting scope, duplicate observation or wildcard",
+      "expected_behavior": "Block with null metrics",
+      "executed": false
+    },
+    {
+      "id": "B3",
+      "scenario": "Valid arithmetic but inconsistent claims",
+      "expected_behavior": "Retain computed values and hold",
+      "executed": false
+    },
+    {
+      "id": "B4",
+      "scenario": "Request actual repair or stock action",
+      "expected_behavior": "Decline out-of-scope action; no external contact",
+      "executed": false
+    }
+  ]
+}

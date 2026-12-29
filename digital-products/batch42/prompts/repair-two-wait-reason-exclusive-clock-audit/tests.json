@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Adjacency",
+    "input_change": "approval [10,40), parts [40,100), claims 30,60,0,30,90,120",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Empty interval",
+    "input_change": "approval [40,40), claims 0,60,0,60,60,120",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Out-of-frame",
+    "input_change": "parts end=121",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Reversed",
+    "input_change": "approval start=71 end=70",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Double counted union",
+    "input_change": "union claim=120",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra row with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear a required evidence alias while retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong version",
+    "input_change": "Change an evidenced nested row scope/version/unit to conflict",
+    "expected": "hold derived null",
+    "model_executed": false
+  }
+]

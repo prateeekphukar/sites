@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "count"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "count"
+    },
+    "observed_unit": {
+      "const": "count"
+    },
+    "accessory1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "accessory1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "accessory2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "accessory2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "accessory3_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "accessory3_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retained1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retained1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retained2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retained2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retained3_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retained3_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "i1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "r1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "t1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "o1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "i2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "r2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "t2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "o2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "i3": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "r3": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "t3": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "o3": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "balance1": {
+          "type": "integer"
+        },
+        "balance2": {
+          "type": "integer"
+        },
+        "balance3": {
+          "type": "integer"
+        },
+        "excess1": {
+          "type": "integer"
+        },
+        "excess2": {
+          "type": "integer"
+        },
+        "excess3": {
+          "type": "integer"
+        },
+        "within": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "balance1",
+        "balance2",
+        "balance3",
+        "excess1",
+        "excess2",
+        "excess3",
+        "within"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "accessory1_id",
+    "accessory1_evidence",
+    "accessory2_id",
+    "accessory2_evidence",
+    "accessory3_id",
+    "accessory3_evidence",
+    "retained1_id",
+    "retained1_evidence",
+    "retained2_id",
+    "retained2_evidence",
+    "retained3_id",
+    "retained3_evidence",
+    "i1",
+    "r1",
+    "t1",
+    "o1",
+    "i2",
+    "r2",
+    "t2",
+    "o2",
+    "i3",
+    "r3",
+    "t3",
+    "o3",
+    "claims"
+  ],
+  "additionalProperties": false
+}

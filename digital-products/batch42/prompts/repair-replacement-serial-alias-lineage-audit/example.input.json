@@ -1,0 +1,59 @@
+{
+  "scope": "R42-demo",
+  "version": "R2",
+  "unit": "alias",
+  "groupId": "GROUP1",
+  "records": {
+    "items": [
+      {
+        "id": "ALPHA",
+        "evidence": "E1",
+        "scope": "R42-demo",
+        "version": "R2",
+        "unit": "alias"
+      },
+      {
+        "id": "BETA",
+        "evidence": "E2",
+        "scope": "R42-demo",
+        "version": "R2",
+        "unit": "alias"
+      },
+      {
+        "id": "GAMMA",
+        "evidence": "E3",
+        "scope": "R42-demo",
+        "version": "R2",
+        "unit": "alias"
+      }
+    ],
+    "links": [
+      {
+        "id": "L2",
+        "from": "BETA",
+        "to": "GAMMA",
+        "evidence": "E5",
+        "scope": "R42-demo",
+        "version": "R2",
+        "unit": "alias"
+      },
+      {
+        "id": "L1",
+        "from": "ALPHA",
+        "to": "BETA",
+        "evidence": "E4",
+        "scope": "R42-demo",
+        "version": "R2",
+        "unit": "alias"
+      }
+    ],
+    "declaredStart": "ALPHA",
+    "declaredTerminal": "GAMMA"
+  },
+  "claims": {
+    "first": "ALPHA",
+    "middle": "BETA",
+    "terminal": "GAMMA",
+    "linkCount": 2
+  }
+}

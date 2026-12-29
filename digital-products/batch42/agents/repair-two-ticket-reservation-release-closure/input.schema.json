@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "count"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "count"
+    },
+    "observed_unit": {
+      "const": "count"
+    },
+    "ticket1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ticket1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ticket2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ticket2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reserve1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reserve1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reserve2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reserve2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issue1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issue1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issue2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issue2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "release1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "release1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "release2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "release2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "opening": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "res1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "res2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "iss1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "iss2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "rel1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "rel2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "onhand": {
+          "type": "integer"
+        },
+        "held": {
+          "type": "integer"
+        },
+        "unreserved": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "onhand",
+        "held",
+        "unreserved"
+      ],
+      "additionalProperties": false
+    },
+    "opening_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "opening_evidence": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "ticket1_id",
+    "ticket1_evidence",
+    "ticket2_id",
+    "ticket2_evidence",
+    "reserve1_id",
+    "reserve1_evidence",
+    "reserve2_id",
+    "reserve2_evidence",
+    "issue1_id",
+    "issue1_evidence",
+    "issue2_id",
+    "issue2_evidence",
+    "release1_id",
+    "release1_evidence",
+    "release2_id",
+    "release2_evidence",
+    "opening",
+    "res1",
+    "res2",
+    "iss1",
+    "iss2",
+    "rel1",
+    "rel2",
+    "claims",
+    "opening_id",
+    "opening_evidence"
+  ],
+  "additionalProperties": false
+}

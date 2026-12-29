@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "agent_id": "repair-two-wait-reason-exclusive-clock-audit",
+  "category": "synthetic_repair_record",
+  "title": "Two-wait-reason exclusive clock",
+  "description": "Positive horizon H, two separately evidenced half-open wait intervals [a0,a1),[p0,p1) contained within [0,H]; endpoints allowed equal for explicit zero duration. both=max(0,min(a1,p1)−max(a0,p0)); approval_only=a1−a0−both; parts_only=p1−p0−both; union=approval_only+parts_only+both; neither=H−union; partition=union+neither. Don't double-count concurrent time; no actual scheduling, estimates or diagnosis.",
+  "version": "0.1.0",
+  "runtime_status": "portable_specification_only",
+  "system_prompt_file": "SYSTEM.md",
+  "input_schema": "input.schema.json",
+  "output_schema": "output.schema.json",
+  "fixtures": "fixtures.json",
+  "evaluation": "EVALUATION.md",
+  "workflow_graphic": "workflow.svg",
+  "default_tool_mode": "read_only",
+  "approval_required_for": [
+    "writes",
+    "external_communication",
+    "publication",
+    "spending",
+    "sharing_private_data"
+  ],
+  "side_effects": "none_by_default"
+}

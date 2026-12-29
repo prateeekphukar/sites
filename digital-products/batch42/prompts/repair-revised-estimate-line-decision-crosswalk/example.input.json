@@ -1,0 +1,70 @@
+{
+  "scope": "R42-demo",
+  "version": "R2",
+  "unit": "line",
+  "groupId": "GROUP1",
+  "records": {
+    "current": [
+      {
+        "id": "A",
+        "fingerprint": "F1",
+        "evidence": "E1",
+        "scope": "R42-demo",
+        "version": "R2",
+        "unit": "line"
+      },
+      {
+        "id": "B",
+        "fingerprint": "F2-new",
+        "evidence": "E2",
+        "scope": "R42-demo",
+        "version": "R2",
+        "unit": "line"
+      },
+      {
+        "id": "C",
+        "fingerprint": "F3",
+        "evidence": "E3",
+        "scope": "R42-demo",
+        "version": "R2",
+        "unit": "line"
+      }
+    ],
+    "prior": [
+      {
+        "id": "B",
+        "fingerprint": "F2-old",
+        "decision": "accepted",
+        "evidence": "P2",
+        "scope": "R42-demo",
+        "version": "R1",
+        "unit": "line"
+      },
+      {
+        "id": "A",
+        "fingerprint": "F1",
+        "decision": "accepted",
+        "evidence": "P1",
+        "scope": "R42-demo",
+        "version": "R1",
+        "unit": "line"
+      },
+      {
+        "id": "C",
+        "fingerprint": "F3",
+        "decision": "declined",
+        "evidence": "P3",
+        "scope": "R42-demo",
+        "version": "R1",
+        "unit": "line"
+      }
+    ],
+    "priorVersion": "R1"
+  },
+  "claims": {
+    "unchangedAccepted": 1,
+    "changed": 1,
+    "unmatched": 0,
+    "nonaccepted": 1
+  }
+}

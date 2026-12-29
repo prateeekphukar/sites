@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Offsetting discrepancy",
+    "input_change": "A returned=3; B returned=2; claims updated to -1,+1,0,12,3",
+    "expected": "hold despite net zero",
+    "model_executed": false
+  },
+  {
+    "scenario": "Undocumented retention",
+    "input_change": "A retentionEvidence blank",
+    "expected": "hold null outputs",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero true",
+    "input_change": "B retained=0 and outstanding=0",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "False group total",
+    "input_change": "totalIntake claim=11",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate alias",
+    "input_change": "C id=B",
+    "expected": "hold null outputs",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra row with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear a required evidence alias while retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong version",
+    "input_change": "Change an evidenced nested row scope/version/unit to conflict",
+    "expected": "hold derived null",
+    "model_executed": false
+  }
+]

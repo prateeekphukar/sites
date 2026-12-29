@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Per-ticket excess",
+    "input_change": "T1 issue=7 release=2",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Opening oversubscribed",
+    "input_change": "opening=14",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Release is not issue",
+    "input_change": "T1 release=0 claims 13,7,6",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero opening",
+    "input_change": "opening=0 and all ticket quantities=0, claims 0,0,0",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Incorrect onhand",
+    "input_change": "onhand claim=10",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra row with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear a required evidence alias while retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong version",
+    "input_change": "Change an evidenced nested row scope/version/unit to conflict",
+    "expected": "hold derived null",
+    "model_executed": false
+  }
+]

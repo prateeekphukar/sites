@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Net release deception",
+    "input_change": "R1 release=3 R2 release=0",
+    "expected": "hold null; R1 exceeds held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Receipt imbalance",
+    "input_change": "R1 gross=9, accepted/held/rejected unchanged",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Excess gross",
+    "input_change": "order=16",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero valid",
+    "input_change": "R1 release=0, claims 3,10,3,2",
+    "expected": "verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Double count",
+    "input_change": "remainingHeld claim=5",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra row with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear a required evidence alias while retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong version",
+    "input_change": "Change an evidenced nested row scope/version/unit to conflict",
+    "expected": "hold derived null",
+    "model_executed": false
+  }
+]

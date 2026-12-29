@@ -1,0 +1,40 @@
+{
+  "scope": "R42-demo",
+  "version": "R2",
+  "unit": "minute",
+  "groupId": "GROUP1",
+  "records": {
+    "horizon": 120,
+    "horizonEvidence": "H1",
+    "intervals": [
+      {
+        "id": "A",
+        "reason": "approval",
+        "start": 10,
+        "end": 70,
+        "evidence": "E1",
+        "scope": "R42-demo",
+        "version": "R2",
+        "unit": "minute"
+      },
+      {
+        "id": "B",
+        "reason": "parts",
+        "start": 40,
+        "end": 100,
+        "evidence": "E2",
+        "scope": "R42-demo",
+        "version": "R2",
+        "unit": "minute"
+      }
+    ]
+  },
+  "claims": {
+    "approvalOnly": 30,
+    "partsOnly": 30,
+    "both": 30,
+    "neither": 30,
+    "union": 90,
+    "partition": 120
+  }
+}

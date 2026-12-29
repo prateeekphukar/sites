@@ -1,0 +1,43 @@
+{
+  "scopes": [
+    {
+      "known_expected": 6,
+      "observed_count": 6,
+      "result": {
+        "counts": {
+          "changed_fingerprint": 1,
+          "unchanged_prior_accepted": 1,
+          "unmatched": 1
+        },
+        "lines": [
+          {
+            "current_approval_inferred": false,
+            "line": "A",
+            "prior_decision": "ACCEPTED",
+            "status": "unchanged_prior_accepted"
+          },
+          {
+            "current_approval_inferred": false,
+            "line": "B",
+            "prior_decision": "ACCEPTED",
+            "status": "changed_fingerprint"
+          },
+          {
+            "current_approval_inferred": false,
+            "line": "D",
+            "prior_decision": null,
+            "status": "unmatched"
+          }
+        ]
+      },
+      "scope": "S",
+      "status": "held"
+    }
+  ],
+  "summary": {
+    "all_aligned": false,
+    "counts": {
+      "held": 1
+    }
+  }
+}

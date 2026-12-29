@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "count"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "count"
+    },
+    "observed_unit": {
+      "const": "count"
+    },
+    "receipt1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "receipt1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "receipt2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "receipt2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "release1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "release1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "release2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "release2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "cancel": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "g1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "a1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "h1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "r1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "l1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "g2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "a2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "h2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "r2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "l2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "outstanding": {
+          "type": "integer"
+        },
+        "accepted": {
+          "type": "integer"
+        },
+        "held": {
+          "type": "integer"
+        },
+        "rejected": {
+          "type": "integer"
+        },
+        "received": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "outstanding",
+        "accepted",
+        "held",
+        "rejected",
+        "received"
+      ],
+      "additionalProperties": false
+    },
+    "order_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "order_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cancellation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cancellation_evidence": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "receipt1_id",
+    "receipt1_evidence",
+    "receipt2_id",
+    "receipt2_evidence",
+    "release1_id",
+    "release1_evidence",
+    "release2_id",
+    "release2_evidence",
+    "order",
+    "cancel",
+    "g1",
+    "a1",
+    "h1",
+    "r1",
+    "l1",
+    "g2",
+    "a2",
+    "h2",
+    "r2",
+    "l2",
+    "claims",
+    "order_id",
+    "order_evidence",
+    "cancellation_id",
+    "cancellation_evidence"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "line"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_unit": {
+      "const": "line"
+    },
+    "observed_unit": {
+      "const": "line"
+    },
+    "current1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current3_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current3_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prior1_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prior1_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prior2_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prior2_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prior3_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prior3_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "c1": {
+      "type": "string",
+      "minLength": 1
+    },
+    "c2": {
+      "type": "string",
+      "minLength": 1
+    },
+    "c3": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cf1": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cf2": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cf3": {
+      "type": "string",
+      "minLength": 1
+    },
+    "p1": {
+      "type": "string",
+      "minLength": 1
+    },
+    "p2": {
+      "type": "string",
+      "minLength": 1
+    },
+    "p3": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pf1": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pf2": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pf3": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision1": {
+      "enum": [
+        "accepted",
+        "declined",
+        "pending"
+      ]
+    },
+    "decision2": {
+      "enum": [
+        "accepted",
+        "declined",
+        "pending"
+      ]
+    },
+    "decision3": {
+      "enum": [
+        "accepted",
+        "declined",
+        "pending"
+      ]
+    },
+    "claims": {
+      "type": "object",
+      "properties": {
+        "class1": {
+          "type": "string"
+        },
+        "class2": {
+          "type": "string"
+        },
+        "class3": {
+          "type": "string"
+        },
+        "unchanged": {
+          "type": "integer"
+        },
+        "changed": {
+          "type": "integer"
+        },
+        "unmatched": {
+          "type": "integer"
+        },
+        "nonaccepted": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "class1",
+        "class2",
+        "class3",
+        "unchanged",
+        "changed",
+        "unmatched",
+        "nonaccepted"
+      ],
+      "additionalProperties": false
+    },
+    "prior_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prior_recorded_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current_line_version": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "source_id",
+    "observed_id",
+    "source_evidence",
+    "observed_evidence",
+    "source_scope_alias",
+    "observed_scope_alias",
+    "source_revision",
+    "observed_revision",
+    "source_unit",
+    "observed_unit",
+    "current1_id",
+    "current1_evidence",
+    "current2_id",
+    "current2_evidence",
+    "current3_id",
+    "current3_evidence",
+    "prior1_id",
+    "prior1_evidence",
+    "prior2_id",
+    "prior2_evidence",
+    "prior3_id",
+    "prior3_evidence",
+    "c1",
+    "c2",
+    "c3",
+    "cf1",
+    "cf2",
+    "cf3",
+    "p1",
+    "p2",
+    "p3",
+    "pf1",
+    "pf2",
+    "pf3",
+    "decision1",
+    "decision2",
+    "decision3",
+    "claims",
+    "prior_version",
+    "prior_recorded_version",
+    "current_line_version"
+  ],
+  "additionalProperties": false
+}

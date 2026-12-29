@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Permuted links",
+    "input_change": "Reverse link rows",
+    "expected": "verified unchanged",
+    "model_executed": false
+  },
+  {
+    "scenario": "Reused predecessor",
+    "input_change": "L2 from=ALPHA",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Cycle",
+    "input_change": "L2 to=ALPHA",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong terminal",
+    "input_change": "declaredTerminal=BETA",
+    "expected": "hold null",
+    "model_executed": false
+  },
+  {
+    "scenario": "False lineage claim",
+    "input_change": "terminal claim=BETA",
+    "expected": "mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated nested record",
+    "input_change": "Append unsupported extra row with data",
+    "expected": "hold; unclassified separately recorded, derived null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing evidence",
+    "input_change": "Clear a required evidence alias while retaining group key",
+    "expected": "hold derived null; required group stays 1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong version",
+    "input_change": "Change an evidenced nested row scope/version/unit to conflict",
+    "expected": "hold derived null",
+    "model_executed": false
+  }
+]
