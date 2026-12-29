@@ -9,3 +9,5 @@
 | Attachment byte budget | [0,0,0,0,0] | [8,5,1,2,3] (expected exact source baseline) | [0,0,0,0,0] |
 
 All 20 KPI comparisons of populated and restored snapshots passed; initial blank 10 KPI values zero; both tested input ranges confirmed cleared. Conditional formatting rule counts 84 and 28. Original source values and untouched ZIP members were independently verified, native visual appearance and Excel runtime not verified. No real customer data, buyer journey or marketplace limits checked.
+
+Additional buyer first-use verification: extracted the exact final ZIP into an empty local folder, ran its included Node suite (100/100), and reran both held JSON cases from the extracted code directory. Both returned byte-equivalent JSON data to the supplied worked-result files. Native chart metadata recovered for both blank derivatives (Canonical destinations and collision rows; Derived review quantities by group). Native visuals not checked.
