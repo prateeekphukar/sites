@@ -1,0 +1,67 @@
+"""Create styled bundle report from checked CSVs, without private account data."""
+import csv, json, pathlib, xlsxwriter
+from collections import Counter
+from xlsxwriter.utility import xl_col_to_name
+p=pathlib.Path(__file__).resolve().parent
+data=list(csv.DictReader((p/'package-inventory.csv').open(encoding='utf-8-sig')))
+market=list(csv.reader((p/'market-research.csv').open()))
+assert len(data)==47 and len(market)==11
+w=xlsxwriter.Workbook(str(p/'bundle-report.xlsx'),{'strings_to_urls':False,'strings_to_formulas':False})
+w.set_properties({'title':'Peedeefff Bundle Product & Market QA','comments':'Maintained by Shantaram; original sources; draft pricing only.'})
+head=w.add_format({'bold':True,'bg_color':'#E8EEF0','font_color':'#172934','text_wrap':True,'valign':'vcenter','bottom':2,'bottom_color':'#007C83'})
+txt=w.add_format({'text_wrap':True,'valign':'top','font_color':'#172934','bottom':1,'bottom_color':'#E8EEF0'})
+num=w.add_format({'num_format':'0.00','valign':'top','bottom':1,'bottom_color':'#E8EEF0'})
+integer=w.add_format({'num_format':'0','valign':'top','bottom':1,'bottom_color':'#E8EEF0'})
+title=w.add_format({'bold':True,'font_size':23,'font_color':'#12383D','text_wrap':True,'valign':'vcenter'})
+label=w.add_format({'bold':True,'font_color':'#12383D','text_wrap':True,'valign':'vcenter','bg_color':'#E8EEF0'})
+metric=w.add_format({'bold':True,'font_size':19,'font_color':'#007C83','valign':'vcenter','num_format':'0'})
+note=w.add_format({'text_wrap':True,'valign':'top','font_color':'#172934'})
+def table(name,headers,rows,widths,numeric=(),rowheight=82):
+ s=w.add_worksheet(name);s.hide_gridlines(2);s.set_tab_color('#007C83');s.freeze_panes(1,1);s.autofilter(0,0,len(rows),len(headers)-1);s.set_row(0,34);s.write_row(0,0,headers,head)
+ for j,wide in enumerate(widths):s.set_column(j,j,wide)
+ for i,row in enumerate(rows,1):
+  s.set_row(i,rowheight)
+  for j,v in enumerate(row):
+   if j in numeric and v not in ('',None):
+    try:s.write_number(i,j,float(v),num if '.' in str(v) else integer);continue
+    except (ValueError,TypeError):pass
+   s.write_string(i,j,str(v or ''),txt)
+ return s
+s=w.add_worksheet('Overview');s.hide_gridlines(2);s.set_tab_color('#007C83');s.set_column('A:A',31);s.set_column('B:B',19);s.set_column('C:F',19)
+s.merge_range('A1:F2','PEEDEEFF / Bundle upgrade report',title)
+s.merge_range('A3:F3','30 Dec 2026 IST • Maintained by Shantaram • Quality-first, not volume-first',note)
+s.set_row(2,29)
+items=[('Existing verified product types',1870,'Factory baseline — no sales attribution'),('Factory convenience ZIPs',37,'All CRC and catalog hashes passed'),('Historical Gumroad products',10,'Current listing/download status unverified'),('Nested charted workbook entries',74,'Chart metadata, not native visual test'),('ZIPs with guides',37,'Guide content needs first-use review'),('ZIPs with standalone visuals',6,'Original visuals; other packs have charted workbooks'),('Tutorial videos in existing ZIPs',0,'Actual tutorial creation is the top quality gap'),('Fresh comparable listing observations',10,'Asking prices and review signals only')]
+for i,(k,v,n) in enumerate(items,4):
+ s.set_row(i,30);s.write(i,0,k,label);s.write_number(i,1,v,metric);s.merge_range(i,2,i,5,n,note)
+s.merge_range('A14:F14','Priority: useful, competitive workflow bundles',label)
+s.merge_range('A15:F16','Freelancer delivery/time, digital delivery QA, salon resource + attendance, then return/repair counter. Use a tested most-valuable tool and manual, real worked example, original visual and actual tutorial. Time saved: unmeasured until benchmarked.',note)
+s.set_row(14,30);s.set_row(15,30)
+s.merge_range('A18:F18','Workflow and status',label)
+s.merge_range('A19:F20','Read Bundle Plan → Delivery Evidence → Market Research → Upgrade Queue. The 37 original source ZIPs remain intact. Draft price is not a guarantee that anyone will buy; competitor ratings are not unit sales.',note)
+s.merge_range('A22:F22','Measured proof required',label);s.merge_range('A23:F24','Compare manual and tool on matched synthetic tasks; record setup, median repeat timing and errors. Report check count separately, not as minutes saved. Native editor/runtime compatibility must be explicit.',note)
+drafts=[d for d in data if d['group']=='Factory convenience draft'];live=[d for d in data if d['group']!='Factory convenience draft']
+drafts=sorted(drafts,key=lambda d:(-int(d['priority_score']),d['product']))
+keys=['product','batch','priority','priority_score','price_usd','customer','pain','core_tool','honest_descriptor','workflow','time_reduction_hypothesis','improvement','status','url_or_path']
+h=['Package','Batch','Priority','Score /12','Draft USD','Target buyer','Recurring business problem','Most valuable tool / files','Buyer-facing description','How to use','Time-reduction hypothesis / benchmark','Required upgrade','Marketplace state','Source ZIP path']
+table('Bundle Plan',h,[[d[k] for k in keys] for d in drafts],[33,9,28,11,13,31,48,56,60,58,76,72,33,62],(3,4),114)
+keys2=['product','zip_crc','catalog_hash_match','zip_bytes','zip_members','workbooks','workbooks_charted','nested_workbook_crc','guide_in_zip','guide_beside_zip','visual_in_zip','visual_beside_zip','video_in_zip','video_beside_zip','sha256','zip_members_exact']
+table('Delivery Evidence',['Package','ZIP CRC','Catalog hashes','ZIP bytes','Members','Workbook count','Charted','Nested CRC','Guide inside','Guide beside','Visual inside','Visual beside','Tutorial inside','Tutorial beside','SHA256','Exact members'],[[d[k] for k in keys2] for d in drafts],[35,12,23,15,12,13,13,15,48,36,39,36,16,16,42,76],(3,4,5,6),95)
+table('Market Research',market[0],market[1:],[30,43,18,26,47,66,44,34,68,60],(),100)
+keys3=['product','competitor_context','competitor_source','competitor_status','breadth_score','pain_score','market_evidence_score','integrity_score','guide_score','priority_score','improvement']
+table('Upgrade Backlog',['Package','Historical comparable context','Evidence file/link','Evidence status','Breadth','Pain','Market','Integrity','Guide','Total /12','Recommended improvement'],[[d[k] for k in keys3] for d in drafts],[33,76,60,47,12,12,12,12,12,12,75],tuple(range(4,10)),115)
+kl=['product','status','url_or_path','price_usd','customer','core_tool','honest_descriptor','workflow','time_reduction_hypothesis','improvement']
+table('Historical Gumroad',['Product','Historical status','Listing URL','Historical USD','Customer','Core tool','Description','How to use','Benchmark hypothesis','Next action'],[[d[k] for k in kl] for d in live],[31,44,46,14,30,45,60,56,75,70],(3,),108)
+table('Upgrade Queue',['Bundle','Owner-value focus','Status','Next proof','Proposed price','Evidence'],[
+ ['Freelance Time & Client Delivery Preflight','Check time records and handoff evidence before billing','QA READY — listing draft','6 exact examples + 6 blank editions; 18-check sheet native tested 2 restored edits; 9-page PDF; 59s silent tutorial; verified 27-member ZIP','$3.99 proposed','SHA-256 131e0db1de121bd8dd1f401ec59904862ec681483dfd26b7cc18757fa354ddae; 9,484 blank formula/cache checks; time savings unmeasured; native blank runtime unverified'],
+ ['Digital Download Delivery QA','Catch invalid paths and delivery size issues before listing','IN PROGRESS','Practice ZIP + local tools + PDF + original video','Pending evidence','Batch 28 verified workbook/CLI source'],
+ ['Salon Appointment & Resource Review','Identify attendance and staff/station exceptions','QUEUED','Tested resource grid and attendance; blank/demo + walkthrough','Pending evidence','B8 + B44 original sources'],
+ ['Return Ledger / Repair Counter','Find incorrect return allocation or missing custody evidence','QUEUED','Separate sector-specific bundles; new market checks','Pending evidence','B33 + B42 existing sources'],
+ ['Remaining factory packs + 10 historical listings','Research, improve and verify each','QUEUED','Detailed per-package plan in Bundle Plan, historical check separately','Unvalidated','Inventory is not marketplace confirmation']
+ ],[42,64,22,70,24,58],(),80)
+# Simple metric graphic (not an implied revenue/demand forecast).
+chart=w.add_chart({'type':'column'})
+chart.add_series({'name':'Existing ZIP assets','categories':"=Overview!$A$9:$A$11",'values':"=Overview!$B$9:$B$11",'fill':{'color':'#007C83'},'border':{'none':True},'data_labels':{'value':True}})
+chart.set_title({'name':'Delivery asset coverage'});chart.set_legend({'none':True});chart.set_y_axis({'min':0,'major_unit':10});chart.set_size({'width':600,'height':300});s.insert_chart('A26',chart)
+w.close()
+print(p/'bundle-report.xlsx')

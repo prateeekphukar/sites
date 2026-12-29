@@ -1,0 +1,18 @@
+# Bundle market and improvement plan — 30 Dec 2026 IST
+Maintained by Shantaram for Peedeefff. Market observations are **listing prices, descriptions and visible review signals**, not observed units sold or demonstrated Peedeefff revenue. Discounts and prices change. We did not purchase or copy competitor files or videos.
+
+## What listings actually emphasize
+- **Freelance work:** Etsy [client/project tracker](https://www.etsy.com/listing/4538416492/freelance-client-and-project-tracker) at $5.25 sale, four displayed ratings, includes PDF and linked video; [Gumroad time tracker](https://gsheetstemplates.gumroad.com/l/freelance-time-tracker) at $19 has example data and billable-hour dashboard. [Etsy onboarding kit](https://www.etsy.com/uk/listing/4530185224/client-onboarding-project-tracker-kit) prices a broader solution at £26.62. Our differentiator should be checking ambiguous time, pauses, boundaries, rounding and proof of delivery before invoicing, not claiming an entire CRM.
+- **Salon studio operations:** [basic tracker](https://www.etsy.com/listing/4607838940/salon-beauty-appointment-tracker) observed $1.82 sale, no reviews; [larger salon kit](https://www.etsy.com/listing/4539464776/salon-spa-business-spreadsheet-google) $2.50 sale and 18 displayed ratings. Price competition is strong. Prioritize complementary attendance evidence, station availability and staff utilization checks rather than pretending to provide client bookings or payments.
+- **Digital sellers:** [Etsy audit kit](https://www.etsy.com/listing/4518847751/etsy-listing-audit-kit-digital-product) $9.99, two displayed ratings; [Gumroad QA dashboard](https://veydotech.gumroad.com/l/digital-product-launch-preflight-checklist-qa-dashboard) $19. [WAOHHARTZ packaging kit](https://waohhartz.com/products/digital-product-zip-packaging-and-delivery-qa-kit?variant=50673067098368) provides a practice ZIP and detailed instructions. Differentiate through actual reproducible local checks and hold cases, not a generic checklist.
+- Detailed record of ten listing observations: [market-research.csv](market-research.csv).
+
+## Deliverable standards
+1. State one buyer and one recurring loss of effort; lead with the most valuable tool.
+2. Provide clear download/setup, blank and completed examples where feasible, readable graphic and realistic synthetic case, step-by-step manual PDF, and an original short captioned walkthrough of the delivered product.
+3. Verify exact package paths, CRC, file hashes, open/first-use behavior, formulas and/or CLI outputs. Report tested and untested editors. No fake automation or live platform features.
+4. Listing draft should describe audience, problem, exact files, setup, expected output, limits, prerequisites, support boundaries, price and licensing (only confirmed rights). No claims of sales or guaranteed savings.
+5. Benchmark manual vs tool using the same synthetic cases, include first-use setup, compare repeat-task median elapsed time and errors. Record measured comparisons or explicitly mark time hypothesis unmeasured. Do not convert number of automated checks into invented minutes.
+
+## Next 36-minute review queue
+Priority: digital delivery QA, freelance time and delivery reviews, salon appointment/resource reviews, then return ledger and repair counter (repeat operations), manuscript, parcel, print and timecode. Validate each niche independently before listing. Other package records are cataloged and assigned a first improvement, not yet upgraded. 10 historical live Gumroad products require actual listing and download reverification. Preserve the original 37 ZIPs unchanged; upgraded bundles are convenience packaging, not new product types. Keep 1,870 types as baseline.
