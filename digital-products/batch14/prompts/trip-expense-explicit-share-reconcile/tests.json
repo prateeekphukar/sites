@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "Explicit zero",
+    "input_change": "E1 P3 share0",
+    "expected": "Valid share",
+    "model_executed": false
+  },
+  {
+    "scenario": "Group sum mismatch",
+    "input_change": "E3 800 vs900",
+    "expected": "Hold entire E3",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin ID",
+    "input_change": "E4 known P2 share but ID blank",
+    "expected": "Hold, do not drop row",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate participant",
+    "input_change": "Two E1/P2 share records",
+    "expected": "Hold E1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong currency",
+    "input_change": "E1 share EUR vs USD",
+    "expected": "Hold without FX",
+    "model_executed": false
+  }
+]

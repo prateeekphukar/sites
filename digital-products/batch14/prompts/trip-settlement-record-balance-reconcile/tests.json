@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "Self transfer",
+    "input_change": "T3 P2→P2",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown transfer",
+    "input_change": "T6 unknown",
+    "expected": "Hold, do not infer settled",
+    "model_executed": false
+  },
+  {
+    "scenario": "Opening sum not zero",
+    "input_change": "P1 opening changed to 501",
+    "expected": "Hold all adjustments",
+    "model_executed": false
+  },
+  {
+    "scenario": "Cutoff",
+    "input_change": "T5 later",
+    "expected": "Future excluded",
+    "model_executed": false
+  },
+  {
+    "scenario": "Foreign currency",
+    "input_change": "T4 EUR",
+    "expected": "Hold, no FX",
+    "model_executed": false
+  }
+]

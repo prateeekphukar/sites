@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "Multiple copies",
+    "input_change": "C1/C2 V1",
+    "expected": "2 copies one required covered volume",
+    "model_executed": false
+  },
+  {
+    "scenario": "Borrowed",
+    "input_change": "C3 V2 borrowed",
+    "expected": "Not owned recorded",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing copy admin ID",
+    "input_change": "V6 known row, ID blank",
+    "expected": "Hold V6",
+    "model_executed": false
+  },
+  {
+    "scenario": "Optional",
+    "input_change": "V5 owned optional",
+    "expected": "Exclude required denominator",
+    "model_executed": false
+  },
+  {
+    "scenario": "No required volume",
+    "input_change": "All optional",
+    "expected": "Coverage null",
+    "model_executed": false
+  }
+]

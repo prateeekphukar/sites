@@ -1,0 +1,90 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "edition_alias": "ED1",
+      "normalized_isbn": "9780000000001",
+      "status": "assessed",
+      "owned_copy_count": 2,
+      "nonowned_copy_refs": [],
+      "refs": [
+        "CP-0",
+        "CP-1"
+      ],
+      "reason": "Two distinct copy IDs; same edition legitimate"
+    },
+    {
+      "edition_alias": "ED2",
+      "normalized_isbn": null,
+      "status": "assessed",
+      "owned_copy_count": 0,
+      "nonowned_copy_refs": [
+        "C3"
+      ],
+      "refs": [
+        "CP-2"
+      ],
+      "reason": "Wishlist not confirmed owned"
+    },
+    {
+      "edition_alias": "ED3",
+      "normalized_isbn": "9781111111111",
+      "status": "hold",
+      "owned_copy_count": null,
+      "nonowned_copy_refs": [],
+      "refs": [
+        "ED-ED3",
+        "ED-ED4",
+        "CP-3"
+      ],
+      "reason": "Same normalized ISBN, different binding/language"
+    },
+    {
+      "edition_alias": "ED4",
+      "normalized_isbn": "9781111111111",
+      "status": "hold",
+      "owned_copy_count": null,
+      "nonowned_copy_refs": [],
+      "refs": [
+        "ED-ED3",
+        "ED-ED4",
+        "CP-4"
+      ],
+      "reason": "Conflicting metadata for identifier"
+    },
+    {
+      "edition_alias": "ED5",
+      "normalized_isbn": null,
+      "status": "hold",
+      "owned_copy_count": null,
+      "nonowned_copy_refs": [],
+      "refs": [
+        "CP-5",
+        "CP-6"
+      ],
+      "reason": "Same copy C6 conflicting states"
+    },
+    {
+      "edition_alias": "ED6",
+      "normalized_isbn": null,
+      "status": "hold",
+      "owned_copy_count": null,
+      "nonowned_copy_refs": [],
+      "refs": [
+        "CP-7"
+      ],
+      "reason": "Missing copy administrative ID on known edition logical row"
+    }
+  ],
+  "metrics": {
+    "distinct_editions": 6,
+    "assessed_editions": 2,
+    "held_editions": 4,
+    "assessed_owned_copies": 2
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "ISBN aliases synthetic shape examples, not represented as registered identifiers; actual ownership not verified."
+  ],
+  "external_action_taken": false
+}

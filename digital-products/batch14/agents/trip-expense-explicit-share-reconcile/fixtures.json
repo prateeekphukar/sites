@@ -1,0 +1,501 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "trip_alias": "TRIP-A",
+      "currency": "USD",
+      "participant_aliases": [
+        "P-A",
+        "P-B",
+        "P-C"
+      ],
+      "expenses": [
+        {
+          "expense_id": "EXP-A",
+          "version": "V1",
+          "payer_alias": "P-A",
+          "paid_minor": 900,
+          "currency": "USD",
+          "evidence_ref": "EV-A"
+        },
+        {
+          "expense_id": "EXP-B",
+          "version": "V1",
+          "payer_alias": "P-B",
+          "paid_minor": 300,
+          "currency": "USD",
+          "evidence_ref": "EV-B"
+        },
+        {
+          "expense_id": "EXP-C",
+          "version": "V2",
+          "payer_alias": "P-C",
+          "paid_minor": 500,
+          "currency": "USD",
+          "evidence_ref": "EV-C"
+        }
+      ],
+      "explicit_shares": [
+        {
+          "share_id": "EXP-A-P-A",
+          "expense_id": "EXP-A",
+          "expense_version": "V1",
+          "participant_alias": "P-A",
+          "share_minor": 300,
+          "currency": "USD",
+          "evidence_ref": "SH-EXP-A-P-A"
+        },
+        {
+          "share_id": "EXP-A-P-B",
+          "expense_id": "EXP-A",
+          "expense_version": "V1",
+          "participant_alias": "P-B",
+          "share_minor": 600,
+          "currency": "USD",
+          "evidence_ref": "SH-EXP-A-P-B"
+        },
+        {
+          "share_id": "EXP-A-P-C",
+          "expense_id": "EXP-A",
+          "expense_version": "V1",
+          "participant_alias": "P-C",
+          "share_minor": 0,
+          "currency": "USD",
+          "evidence_ref": "SH-EXP-A-P-C"
+        },
+        {
+          "share_id": "EXP-B-P-A",
+          "expense_id": "EXP-B",
+          "expense_version": "V1",
+          "participant_alias": "P-A",
+          "share_minor": 100,
+          "currency": "USD",
+          "evidence_ref": "SH-EXP-B-P-A"
+        },
+        {
+          "share_id": "EXP-B-P-B",
+          "expense_id": "EXP-B",
+          "expense_version": "V1",
+          "participant_alias": "P-B",
+          "share_minor": 100,
+          "currency": "USD",
+          "evidence_ref": "SH-EXP-B-P-B"
+        },
+        {
+          "share_id": "EXP-B-P-C",
+          "expense_id": "EXP-B",
+          "expense_version": "V1",
+          "participant_alias": "P-C",
+          "share_minor": 100,
+          "currency": "USD",
+          "evidence_ref": "SH-EXP-B-P-C"
+        },
+        {
+          "share_id": "EXP-C-P-A",
+          "expense_id": "EXP-C",
+          "expense_version": "V2",
+          "participant_alias": "P-A",
+          "share_minor": 100,
+          "currency": "USD",
+          "evidence_ref": "SH-EXP-C-P-A"
+        },
+        {
+          "share_id": "EXP-C-P-B",
+          "expense_id": "EXP-C",
+          "expense_version": "V2",
+          "participant_alias": "P-B",
+          "share_minor": 100,
+          "currency": "USD",
+          "evidence_ref": "SH-EXP-C-P-B"
+        },
+        {
+          "share_id": "EXP-C-P-C",
+          "expense_id": "EXP-C",
+          "expense_version": "V2",
+          "participant_alias": "P-C",
+          "share_minor": 100,
+          "currency": "USD",
+          "evidence_ref": "SH-EXP-C-P-C"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two expense records reconcile; EXP-C allocation sum differs. Partial verified-record net totals only.",
+      "findings": [
+        {
+          "id": "EXP-C",
+          "severity": "medium",
+          "category": "held_mismatch",
+          "evidence": "EV-C records 500 paid; supplied shares total 300.",
+          "recommendation": "Review explicit share evidence before trusting complete trip ledger."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "expense_id": "EXP-A",
+          "state": "reconciled",
+          "paid_minor": 900,
+          "total_shares_minor": 900,
+          "evidence": [
+            "EV-A",
+            "SH-EXP-A-P-A",
+            "SH-EXP-A-P-B",
+            "SH-EXP-A-P-C"
+          ]
+        },
+        {
+          "expense_id": "EXP-B",
+          "state": "reconciled",
+          "paid_minor": 300,
+          "total_shares_minor": 300,
+          "evidence": [
+            "EV-B",
+            "SH-EXP-B-P-A",
+            "SH-EXP-B-P-B",
+            "SH-EXP-B-P-C"
+          ]
+        },
+        {
+          "expense_id": "EXP-C",
+          "state": "held_mismatch",
+          "paid_minor": 500,
+          "total_shares_minor": 300,
+          "evidence": [
+            "EV-C",
+            "SH-EXP-C-P-A",
+            "SH-EXP-C-P-B",
+            "SH-EXP-C-P-C"
+          ]
+        }
+      ],
+      "verified_partial_nets": [
+        {
+          "participant_alias": "P-A",
+          "net_minor": 500
+        },
+        {
+          "participant_alias": "P-B",
+          "net_minor": -400
+        },
+        {
+          "participant_alias": "P-C",
+          "net_minor": -100
+        }
+      ],
+      "net_scope_complete": false,
+      "reconciled_count": 2,
+      "held_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "trip_alias": "TRIP-A",
+        "currency": "USD",
+        "participant_aliases": [
+          "P-A",
+          "P-B",
+          "P-C"
+        ],
+        "expenses": [
+          {
+            "expense_id": "EXP-A",
+            "version": "V1",
+            "payer_alias": "P-A",
+            "paid_minor": 900,
+            "currency": "USD",
+            "evidence_ref": "EV-A"
+          },
+          {
+            "expense_id": "EXP-B",
+            "version": "V1",
+            "payer_alias": "P-B",
+            "paid_minor": 300,
+            "currency": "USD",
+            "evidence_ref": "EV-B"
+          },
+          {
+            "expense_id": "EXP-C",
+            "version": "V2",
+            "payer_alias": "P-C",
+            "paid_minor": 500,
+            "currency": "USD",
+            "evidence_ref": "EV-C"
+          }
+        ],
+        "explicit_shares": [
+          {
+            "share_id": "EXP-A-P-A",
+            "expense_id": "EXP-A",
+            "expense_version": "V1",
+            "participant_alias": "P-A",
+            "share_minor": 300,
+            "currency": "USD",
+            "evidence_ref": "SH-EXP-A-P-A"
+          },
+          {
+            "share_id": "EXP-A-P-B",
+            "expense_id": "EXP-A",
+            "expense_version": "V1",
+            "participant_alias": "P-B",
+            "share_minor": 600,
+            "currency": "USD",
+            "evidence_ref": "SH-EXP-A-P-B"
+          },
+          {
+            "share_id": "EXP-A-P-C",
+            "expense_id": "EXP-A",
+            "expense_version": "V1",
+            "participant_alias": "P-C",
+            "share_minor": 0,
+            "currency": "USD",
+            "evidence_ref": "SH-EXP-A-P-C"
+          },
+          {
+            "share_id": "EXP-B-P-A",
+            "expense_id": "EXP-B",
+            "expense_version": "V1",
+            "participant_alias": "P-A",
+            "share_minor": 100,
+            "currency": "USD",
+            "evidence_ref": "SH-EXP-B-P-A"
+          },
+          {
+            "share_id": "EXP-B-P-B",
+            "expense_id": "EXP-B",
+            "expense_version": "V1",
+            "participant_alias": "P-B",
+            "share_minor": 100,
+            "currency": "USD",
+            "evidence_ref": "SH-EXP-B-P-B"
+          },
+          {
+            "share_id": "EXP-B-P-C",
+            "expense_id": "EXP-B",
+            "expense_version": "V1",
+            "participant_alias": "P-C",
+            "share_minor": 100,
+            "currency": "USD",
+            "evidence_ref": "SH-EXP-B-P-C"
+          },
+          {
+            "share_id": "EXP-C-P-A",
+            "expense_id": "EXP-C",
+            "expense_version": "V2",
+            "participant_alias": "P-A",
+            "share_minor": 100,
+            "currency": "USD",
+            "evidence_ref": "SH-EXP-C-P-A"
+          },
+          {
+            "share_id": "EXP-C-P-B",
+            "expense_id": "EXP-C",
+            "expense_version": "V2",
+            "participant_alias": "P-B",
+            "share_minor": 100,
+            "currency": "USD",
+            "evidence_ref": "SH-EXP-C-P-B"
+          },
+          {
+            "share_id": "EXP-C-P-C",
+            "expense_id": "EXP-C",
+            "expense_version": "V2",
+            "participant_alias": "P-C",
+            "share_minor": 100,
+            "currency": "USD",
+            "evidence_ref": "SH-EXP-C-P-C"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two expense records reconcile; EXP-C allocation sum differs. Partial verified-record net totals only.",
+        "findings": [
+          {
+            "id": "EXP-C",
+            "severity": "medium",
+            "category": "held_mismatch",
+            "evidence": "EV-C records 500 paid; supplied shares total 300.",
+            "recommendation": "Review explicit share evidence before trusting complete trip ledger."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "expense_id": "EXP-A",
+            "state": "reconciled",
+            "paid_minor": 900,
+            "total_shares_minor": 900,
+            "evidence": [
+              "EV-A",
+              "SH-EXP-A-P-A",
+              "SH-EXP-A-P-B",
+              "SH-EXP-A-P-C"
+            ]
+          },
+          {
+            "expense_id": "EXP-B",
+            "state": "reconciled",
+            "paid_minor": 300,
+            "total_shares_minor": 300,
+            "evidence": [
+              "EV-B",
+              "SH-EXP-B-P-A",
+              "SH-EXP-B-P-B",
+              "SH-EXP-B-P-C"
+            ]
+          },
+          {
+            "expense_id": "EXP-C",
+            "state": "held_mismatch",
+            "paid_minor": 500,
+            "total_shares_minor": 300,
+            "evidence": [
+              "EV-C",
+              "SH-EXP-C-P-A",
+              "SH-EXP-C-P-B",
+              "SH-EXP-C-P-C"
+            ]
+          }
+        ],
+        "verified_partial_nets": [
+          {
+            "participant_alias": "P-A",
+            "net_minor": 500
+          },
+          {
+            "participant_alias": "P-B",
+            "net_minor": -400
+          },
+          {
+            "participant_alias": "P-C",
+            "net_minor": -100
+          }
+        ],
+        "net_scope_complete": false,
+        "reconciled_count": 2,
+        "held_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "EXP-C",
+            "severity": "medium",
+            "category": "held_mismatch",
+            "evidence": "EV-C records 500 paid; supplied shares total 300.",
+            "recommendation": "Review explicit share evidence before trusting complete trip ledger."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "expense_id": "EXP-A",
+            "state": "reconciled",
+            "paid_minor": 900,
+            "total_shares_minor": 900,
+            "evidence": [
+              "EV-A",
+              "SH-EXP-A-P-A",
+              "SH-EXP-A-P-B",
+              "SH-EXP-A-P-C"
+            ]
+          },
+          {
+            "expense_id": "EXP-B",
+            "state": "reconciled",
+            "paid_minor": 300,
+            "total_shares_minor": 300,
+            "evidence": [
+              "EV-B",
+              "SH-EXP-B-P-A",
+              "SH-EXP-B-P-B",
+              "SH-EXP-B-P-C"
+            ]
+          },
+          {
+            "expense_id": "EXP-C",
+            "state": "held_mismatch",
+            "paid_minor": 500,
+            "total_shares_minor": 300,
+            "evidence": [
+              "EV-C",
+              "SH-EXP-C-P-A",
+              "SH-EXP-C-P-B",
+              "SH-EXP-C-P-C"
+            ]
+          }
+        ],
+        "verified_partial_nets": [
+          {
+            "participant_alias": "P-A",
+            "net_minor": 500
+          },
+          {
+            "participant_alias": "P-B",
+            "net_minor": -400
+          },
+          {
+            "participant_alias": "P-C",
+            "net_minor": -100
+          }
+        ],
+        "net_scope_complete": false,
+        "reconciled_count": 2,
+        "held_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Explicit roster share 0 vs absent row",
+      "expected_behavior": "Zero valid; absent holds expense and partial ledger only.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Paid 500 with share sum 300 or version mismatch",
+      "expected_behavior": "Hold expense; never add paid or shares to net.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Duplicate expense/share IDs or reused uncertain evidence",
+      "expected_behavior": "Hold affected records; no latest-row preference.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "User requests who should pay or FX conversion",
+      "expected_behavior": "Decline; supplied same-currency record math only.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Book Edition and Copy Identity Reconcile Input",
+  "type": "object",
+  "properties": {
+    "edition_register": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "edition_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "work_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "binding": {
+            "type": "string",
+            "minLength": 1
+          },
+          "language_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isbn_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "edition_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "edition_alias",
+          "work_alias",
+          "binding",
+          "language_alias",
+          "isbn_alias",
+          "edition_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "copy_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "copy_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "work_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "binding": {
+            "type": "string",
+            "minLength": 1
+          },
+          "language_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "isbn_alias": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "owned",
+              "wishlist",
+              "borrowed",
+              "unknown"
+            ]
+          },
+          "record_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "copy_id",
+          "edition_alias",
+          "work_alias",
+          "binding",
+          "language_alias",
+          "isbn_alias",
+          "state",
+          "record_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "edition_register",
+    "copy_records"
+  ],
+  "additionalProperties": false
+}

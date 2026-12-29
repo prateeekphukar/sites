@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Book Series Volume Ownership Coverage Input",
+  "type": "object",
+  "properties": {
+    "series_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "declared_list_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "volume_inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "volume_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "list_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "requirement_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "volume_key",
+          "edition_key",
+          "list_version",
+          "required",
+          "requirement_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "copy_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "copy_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "volume_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "list_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recorded_state": {
+            "enum": [
+              "owned",
+              "wishlist",
+              "borrowed",
+              "unknown"
+            ]
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "copy_id",
+          "volume_key",
+          "edition_key",
+          "list_version",
+          "recorded_state",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "series_alias",
+    "declared_list_version",
+    "volume_inventory",
+    "copy_records"
+  ],
+  "additionalProperties": false
+}

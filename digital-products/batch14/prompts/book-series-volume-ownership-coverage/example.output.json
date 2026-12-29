@@ -1,0 +1,78 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "volume_key": "V1",
+      "required": true,
+      "status": "owned_recorded",
+      "owned_copy_count": 2,
+      "refs": [
+        "C1",
+        "C2"
+      ],
+      "reason": "Two distinct copies cover one required volume"
+    },
+    {
+      "volume_key": "V2",
+      "required": true,
+      "status": "not_owned_recorded",
+      "owned_copy_count": 0,
+      "refs": [
+        "C3"
+      ],
+      "reason": "Borrowed not owned"
+    },
+    {
+      "volume_key": "V3",
+      "required": true,
+      "status": "missing_record",
+      "owned_copy_count": null,
+      "refs": [],
+      "reason": "No copy record in supplied complete snapshot, actual ownership unknown"
+    },
+    {
+      "volume_key": "V4",
+      "required": true,
+      "status": "hold",
+      "owned_copy_count": null,
+      "refs": [
+        "C4"
+      ],
+      "reason": "Wrong series version"
+    },
+    {
+      "volume_key": "V5",
+      "required": false,
+      "status": "owned_recorded",
+      "owned_copy_count": 1,
+      "refs": [
+        "C5"
+      ],
+      "reason": "Optional volume excluded denominator"
+    },
+    {
+      "volume_key": "V6",
+      "required": true,
+      "status": "hold",
+      "owned_copy_count": null,
+      "refs": [
+        "CP-5"
+      ],
+      "reason": "Known V6 row missing copy ID"
+    }
+  ],
+  "metrics": {
+    "required_volumes": 5,
+    "required_owned": 1,
+    "required_not_owned": 1,
+    "required_missing": 1,
+    "required_held": 2,
+    "optional_volumes": 1,
+    "coverage_fraction": 0.2
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Declared volume list and ownership states supplied only, no authoritative series inventory or actual possession claim."
+  ],
+  "external_action_taken": false
+}

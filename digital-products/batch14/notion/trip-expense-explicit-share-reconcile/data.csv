@@ -1,0 +1,13 @@
+Row ref,Expense ID,Version,Currency,Minor units per major,Payer alias,Paid minor,Receipt ref,Participant,Share ID,Share minor,Outcome,Review note
+R1,E1,V2,USD,100,P1,1000,REC1,P1,S1,200,Reconciled recorded,Exact
+R2,E1,V2,USD,100,P1,1000,REC1,P2,S2,800,Reconciled recorded,Exact
+R3,E1,V2,USD,100,P1,1000,REC1,P3,S3,0,Reconciled recorded,Explicit zero
+R4,E2,V2,USD,100,P2,600,REC2,P1,S4,300,Reconciled recorded,Exact
+R5,E2,V2,USD,100,P2,600,REC2,P2,S5,200,Reconciled recorded,Exact
+R6,E2,V2,USD,100,P2,600,REC2,P3,S6,100,Reconciled recorded,Exact
+R7,E3,V2,USD,100,P3,900,REC3,P1,S7,400,Hold,Sum 800 vs900
+R8,E3,V2,USD,100,P3,900,REC3,P2,S8,400,Hold,Group held
+R9,E3,V2,USD,100,P3,900,REC3,P3,S9,0,Hold,Group held
+R10,E4,V2,USD,100,P1,300,REC4,P1,S10,100,Hold,Missing admin ID in P2
+R11,E4,V2,USD,100,P1,300,REC4,P2,,100,Hold,Known logical share missing admin ID
+R12,E4,V2,USD,100,P1,300,REC4,P3,S12,100,Hold,Group held

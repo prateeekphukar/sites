@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "Explicit allowed empty",
+    "input_change": "KEY2 expected and captured empty",
+    "expected": "Match",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown not empty",
+    "input_change": "Replace KEY2 captured empty with null",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing expected admin ID",
+    "input_change": "KEY6 known required logical key ID blank",
+    "expected": "Hold and include denominator",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing captured admin ID",
+    "input_change": "KEY7 populated record ID blank",
+    "expected": "Hold not missing",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact case",
+    "input_change": "KEY3 BETA/beta",
+    "expected": "Mismatch",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate conflict",
+    "input_change": "KEY8 captures ZETA/OTHER",
+    "expected": "Hold",
+    "model_executed": false
+  }
+]

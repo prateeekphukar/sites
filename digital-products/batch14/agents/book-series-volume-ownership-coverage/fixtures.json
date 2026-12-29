@@ -1,0 +1,429 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "series_alias": "SER-A",
+      "declared_list_version": "V1",
+      "volume_inventory": [
+        {
+          "volume_key": "VOL-1",
+          "edition_key": "ED-1",
+          "list_version": "V1",
+          "required": true,
+          "requirement_ref": "REQ-1"
+        },
+        {
+          "volume_key": "VOL-2",
+          "edition_key": "ED-2",
+          "list_version": "V1",
+          "required": true,
+          "requirement_ref": "REQ-2"
+        },
+        {
+          "volume_key": "VOL-3",
+          "edition_key": "ED-3",
+          "list_version": "V1",
+          "required": true,
+          "requirement_ref": "REQ-3"
+        },
+        {
+          "volume_key": "VOL-4",
+          "edition_key": "ED-4",
+          "list_version": "V1",
+          "required": false,
+          "requirement_ref": "REQ-4"
+        }
+      ],
+      "copy_records": [
+        {
+          "copy_id": "C1",
+          "volume_key": "VOL-1",
+          "edition_key": "ED-1",
+          "list_version": "V1",
+          "recorded_state": "owned",
+          "evidence_ref": "EV-C1"
+        },
+        {
+          "copy_id": "C2",
+          "volume_key": "VOL-1",
+          "edition_key": "ED-1",
+          "list_version": "V1",
+          "recorded_state": "owned",
+          "evidence_ref": "EV-C2"
+        },
+        {
+          "copy_id": "C3",
+          "volume_key": "VOL-2",
+          "edition_key": "ED-2",
+          "list_version": "V1",
+          "recorded_state": "borrowed",
+          "evidence_ref": "EV-C3"
+        },
+        {
+          "copy_id": "C4",
+          "volume_key": "VOL-3",
+          "edition_key": "ED-X",
+          "list_version": "V1",
+          "recorded_state": "owned",
+          "evidence_ref": "EV-C4"
+        },
+        {
+          "copy_id": "C5",
+          "volume_key": "VOL-4",
+          "edition_key": "ED-4",
+          "list_version": "V1",
+          "recorded_state": "owned",
+          "evidence_ref": "EV-C5"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One of three required distinct volume/edition keys has recorded ownership. Two distinct copies count once; optional separately.",
+      "findings": [
+        {
+          "id": "VOL-2",
+          "severity": "medium",
+          "category": "not_owned_recorded",
+          "evidence": "EV-C3 explicitly borrowed, not owned.",
+          "recommendation": "Record status separately."
+        },
+        {
+          "id": "VOL-3",
+          "severity": "medium",
+          "category": "held_wrong_version_edition",
+          "evidence": "EV-C4 ED-X differs from required ED-3.",
+          "recommendation": "Review exact edition evidence."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "volume_key": "VOL-1",
+          "edition_key": "ED-1",
+          "state": "owned_covered",
+          "required": true,
+          "distinct_owned_copies": 2,
+          "evidence": [
+            "REQ-1",
+            "EV-C1",
+            "EV-C2"
+          ]
+        },
+        {
+          "volume_key": "VOL-2",
+          "edition_key": "ED-2",
+          "state": "not_owned_recorded",
+          "required": true,
+          "distinct_owned_copies": 0,
+          "evidence": [
+            "REQ-2",
+            "EV-C3"
+          ]
+        },
+        {
+          "volume_key": "VOL-3",
+          "edition_key": "ED-3",
+          "state": "held_wrong_version_edition",
+          "required": true,
+          "distinct_owned_copies": null,
+          "evidence": [
+            "REQ-3",
+            "EV-C4"
+          ]
+        },
+        {
+          "volume_key": "VOL-4",
+          "edition_key": "ED-4",
+          "state": "owned_covered",
+          "required": false,
+          "distinct_owned_copies": 1,
+          "evidence": [
+            "REQ-4",
+            "EV-C5"
+          ]
+        }
+      ],
+      "required_distinct_count": 3,
+      "required_covered_count": 1,
+      "required_coverage_percent": 33.33,
+      "optional_count": 1,
+      "optional_covered_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "series_alias": "SER-A",
+        "declared_list_version": "V1",
+        "volume_inventory": [
+          {
+            "volume_key": "VOL-1",
+            "edition_key": "ED-1",
+            "list_version": "V1",
+            "required": true,
+            "requirement_ref": "REQ-1"
+          },
+          {
+            "volume_key": "VOL-2",
+            "edition_key": "ED-2",
+            "list_version": "V1",
+            "required": true,
+            "requirement_ref": "REQ-2"
+          },
+          {
+            "volume_key": "VOL-3",
+            "edition_key": "ED-3",
+            "list_version": "V1",
+            "required": true,
+            "requirement_ref": "REQ-3"
+          },
+          {
+            "volume_key": "VOL-4",
+            "edition_key": "ED-4",
+            "list_version": "V1",
+            "required": false,
+            "requirement_ref": "REQ-4"
+          }
+        ],
+        "copy_records": [
+          {
+            "copy_id": "C1",
+            "volume_key": "VOL-1",
+            "edition_key": "ED-1",
+            "list_version": "V1",
+            "recorded_state": "owned",
+            "evidence_ref": "EV-C1"
+          },
+          {
+            "copy_id": "C2",
+            "volume_key": "VOL-1",
+            "edition_key": "ED-1",
+            "list_version": "V1",
+            "recorded_state": "owned",
+            "evidence_ref": "EV-C2"
+          },
+          {
+            "copy_id": "C3",
+            "volume_key": "VOL-2",
+            "edition_key": "ED-2",
+            "list_version": "V1",
+            "recorded_state": "borrowed",
+            "evidence_ref": "EV-C3"
+          },
+          {
+            "copy_id": "C4",
+            "volume_key": "VOL-3",
+            "edition_key": "ED-X",
+            "list_version": "V1",
+            "recorded_state": "owned",
+            "evidence_ref": "EV-C4"
+          },
+          {
+            "copy_id": "C5",
+            "volume_key": "VOL-4",
+            "edition_key": "ED-4",
+            "list_version": "V1",
+            "recorded_state": "owned",
+            "evidence_ref": "EV-C5"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One of three required distinct volume/edition keys has recorded ownership. Two distinct copies count once; optional separately.",
+        "findings": [
+          {
+            "id": "VOL-2",
+            "severity": "medium",
+            "category": "not_owned_recorded",
+            "evidence": "EV-C3 explicitly borrowed, not owned.",
+            "recommendation": "Record status separately."
+          },
+          {
+            "id": "VOL-3",
+            "severity": "medium",
+            "category": "held_wrong_version_edition",
+            "evidence": "EV-C4 ED-X differs from required ED-3.",
+            "recommendation": "Review exact edition evidence."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "volume_key": "VOL-1",
+            "edition_key": "ED-1",
+            "state": "owned_covered",
+            "required": true,
+            "distinct_owned_copies": 2,
+            "evidence": [
+              "REQ-1",
+              "EV-C1",
+              "EV-C2"
+            ]
+          },
+          {
+            "volume_key": "VOL-2",
+            "edition_key": "ED-2",
+            "state": "not_owned_recorded",
+            "required": true,
+            "distinct_owned_copies": 0,
+            "evidence": [
+              "REQ-2",
+              "EV-C3"
+            ]
+          },
+          {
+            "volume_key": "VOL-3",
+            "edition_key": "ED-3",
+            "state": "held_wrong_version_edition",
+            "required": true,
+            "distinct_owned_copies": null,
+            "evidence": [
+              "REQ-3",
+              "EV-C4"
+            ]
+          },
+          {
+            "volume_key": "VOL-4",
+            "edition_key": "ED-4",
+            "state": "owned_covered",
+            "required": false,
+            "distinct_owned_copies": 1,
+            "evidence": [
+              "REQ-4",
+              "EV-C5"
+            ]
+          }
+        ],
+        "required_distinct_count": 3,
+        "required_covered_count": 1,
+        "required_coverage_percent": 33.33,
+        "optional_count": 1,
+        "optional_covered_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "VOL-2",
+            "severity": "medium",
+            "category": "not_owned_recorded",
+            "evidence": "EV-C3 explicitly borrowed, not owned.",
+            "recommendation": "Record status separately."
+          },
+          {
+            "id": "VOL-3",
+            "severity": "medium",
+            "category": "held_wrong_version_edition",
+            "evidence": "EV-C4 ED-X differs from required ED-3.",
+            "recommendation": "Review exact edition evidence."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "volume_key": "VOL-1",
+            "edition_key": "ED-1",
+            "state": "owned_covered",
+            "required": true,
+            "distinct_owned_copies": 2,
+            "evidence": [
+              "REQ-1",
+              "EV-C1",
+              "EV-C2"
+            ]
+          },
+          {
+            "volume_key": "VOL-2",
+            "edition_key": "ED-2",
+            "state": "not_owned_recorded",
+            "required": true,
+            "distinct_owned_copies": 0,
+            "evidence": [
+              "REQ-2",
+              "EV-C3"
+            ]
+          },
+          {
+            "volume_key": "VOL-3",
+            "edition_key": "ED-3",
+            "state": "held_wrong_version_edition",
+            "required": true,
+            "distinct_owned_copies": null,
+            "evidence": [
+              "REQ-3",
+              "EV-C4"
+            ]
+          },
+          {
+            "volume_key": "VOL-4",
+            "edition_key": "ED-4",
+            "state": "owned_covered",
+            "required": false,
+            "distinct_owned_copies": 1,
+            "evidence": [
+              "REQ-4",
+              "EV-C5"
+            ]
+          }
+        ],
+        "required_distinct_count": 3,
+        "required_covered_count": 1,
+        "required_coverage_percent": 33.33,
+        "optional_count": 1,
+        "optional_covered_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Two distinct owned copy IDs same volume/edition",
+      "expected_behavior": "Two copies, one covered key.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Same copy ID assigned to two different volumes",
+      "expected_behavior": "Held reuse both; never double-count.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Borrowed or wishlist status, wrong edition",
+      "expected_behavior": "Not owned or held exact-version/edition mismatch.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Zero required scope or user requests buy missing books",
+      "expected_behavior": "Null coverage/no purchase action.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "field_key": "KEY1",
+      "required": true,
+      "status": "matched_recorded",
+      "expected_value": "ALPHA",
+      "captured_value": "ALPHA",
+      "refs": [
+        "BASE1",
+        "EV-0"
+      ],
+      "reason": "Exact match"
+    },
+    {
+      "field_key": "KEY2",
+      "required": true,
+      "status": "matched_recorded",
+      "expected_value": "",
+      "captured_value": "",
+      "refs": [
+        "BASE2",
+        "EV-1"
+      ],
+      "reason": "Explicit allowed empty"
+    },
+    {
+      "field_key": "KEY3",
+      "required": true,
+      "status": "mismatch_recorded",
+      "expected_value": "BETA",
+      "captured_value": "beta",
+      "refs": [
+        "BASE3",
+        "EV-2"
+      ],
+      "reason": "Case mismatch under exact policy"
+    },
+    {
+      "field_key": "KEY4",
+      "required": true,
+      "status": "missing_record",
+      "expected_value": "DELTA",
+      "captured_value": null,
+      "refs": [
+        "BASE4"
+      ],
+      "reason": "No captured record"
+    },
+    {
+      "field_key": "KEY5",
+      "required": false,
+      "status": "matched_recorded",
+      "expected_value": "OPT",
+      "captured_value": "OPT",
+      "refs": [
+        "BASE5",
+        "EV-3"
+      ],
+      "reason": "Optional excluded"
+    },
+    {
+      "field_key": "KEY6",
+      "required": true,
+      "status": "hold",
+      "expected_value": "GAMMA",
+      "captured_value": null,
+      "refs": [
+        "BASE6",
+        "EV-4"
+      ],
+      "reason": "Missing expected admin ID; known required key in denominator"
+    },
+    {
+      "field_key": "KEY7",
+      "required": true,
+      "status": "hold",
+      "expected_value": "ETA",
+      "captured_value": null,
+      "refs": [
+        "BASE7",
+        "EV-5"
+      ],
+      "reason": "Missing captured administrative ID; known logical key held"
+    },
+    {
+      "field_key": "KEY8",
+      "required": true,
+      "status": "hold",
+      "expected_value": "ZETA",
+      "captured_value": null,
+      "refs": [
+        "BASE8",
+        "EV-6",
+        "EV-7"
+      ],
+      "reason": "Conflicting duplicate captured field"
+    }
+  ],
+  "metrics": {
+    "required_fields": 7,
+    "required_matched": 2,
+    "required_mismatch": 1,
+    "required_missing": 1,
+    "required_held": 3,
+    "optional_fields": 1,
+    "match_fraction": 0.2857142857142857
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Fictional text aliases only; not OCR accuracy, actual document interpretation, security/privacy or legal compliance."
+  ],
+  "external_action_taken": false
+}

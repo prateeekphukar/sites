@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Book Series Volume Ownership Coverage Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "evidence",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "volume_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edition_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "owned_covered",
+              "not_owned_recorded",
+              "no_copy_record",
+              "held_duplicate",
+              "held_reuse",
+              "held_wrong_version_edition",
+              "held_missing_evidence",
+              "unexpected_copy"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "distinct_owned_copies": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "volume_key",
+          "edition_key",
+          "state",
+          "required",
+          "distinct_owned_copies",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required_distinct_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "required_covered_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "required_coverage_percent": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "optional_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "optional_covered_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "findings",
+    "limitations",
+    "needs_user_approval",
+    "results",
+    "required_distinct_count",
+    "required_covered_count",
+    "required_coverage_percent",
+    "optional_count",
+    "optional_covered_count"
+  ],
+  "additionalProperties": false
+}

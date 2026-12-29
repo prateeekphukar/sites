@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "matched_recorded",
+              "mismatch_recorded",
+              "missing_record",
+              "hold"
+            ]
+          },
+          "expected_value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "captured_value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "field_key",
+          "required",
+          "status",
+          "expected_value",
+          "captured_value",
+          "refs",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "required_fields": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_matched": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_mismatch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_missing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_held": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "optional_fields": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "match_fraction": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "required_fields",
+        "required_matched",
+        "required_mismatch",
+        "required_missing",
+        "required_held",
+        "optional_fields",
+        "match_fraction"
+      ],
+      "additionalProperties": false
+    },
+    "unmatched_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "results",
+    "metrics",
+    "unmatched_evidence_refs",
+    "limitations",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,77 @@
+{
+  "name": "Peedeefff | Scan index field evidence comparison",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b0140000-0000-4000-8000-000000000061",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Synthetic input only. Replace with private aliases in an authorized test instance.\nreturn [{json:{\n  \"cutoff\": \"2027-01-31T12:00Z\",\n  \"documents\": [\n    {\n      \"documentId\": \"DOC-A\",\n      \"version\": \"V1\",\n      \"documentRef\": \"DOC-REF\"\n    }\n  ],\n  \"expectedFields\": [\n    {\n      \"documentId\": \"DOC-A\",\n      \"version\": \"V1\",\n      \"fieldKey\": \"ADMIN\",\n      \"expectedValue\": \"ALIAS-001\",\n      \"required\": true,\n      \"expectedRef\": \"REF-ADMIN\"\n    },\n    {\n      \"documentId\": \"DOC-A\",\n      \"version\": \"V1\",\n      \"fieldKey\": \"NOTE\",\n      \"expectedValue\": \"\",\n      \"required\": true,\n      \"expectedRef\": \"REF-NOTE\"\n    },\n    {\n      \"documentId\": \"DOC-A\",\n      \"version\": \"V1\",\n      \"fieldKey\": \"CODE\",\n      \"expectedValue\": \"TAG-A\",\n      \"required\": true,\n      \"expectedRef\": \"REF-CODE\"\n    },\n    {\n      \"documentId\": \"DOC-A\",\n      \"version\": \"V1\",\n      \"fieldKey\": \"TYPE\",\n      \"expectedValue\": \"FORM-A\",\n      \"required\": true,\n      \"expectedRef\": \"REF-TYPE\"\n    },\n    {\n      \"documentId\": \"DOC-A\",\n      \"version\": \"V1\",\n      \"fieldKey\": \"FLAG\",\n      \"expectedValue\": \"Y\",\n      \"required\": true,\n      \"expectedRef\": \"REF-FLAG\"\n    },\n    {\n      \"documentId\": \"DOC-A\",\n      \"version\": \"V1\",\n      \"fieldKey\": \"EXTRA\",\n      \"expectedValue\": \"\",\n      \"required\": false,\n      \"expectedRef\": \"REF-EXTRA\"\n    }\n  ],\n  \"capturedFields\": [\n    {\n      \"captureId\": \"C1\",\n      \"documentId\": \"DOC-A\",\n      \"version\": \"V1\",\n      \"fieldKey\": \"ADMIN\",\n      \"capturedValue\": \"ALIAS-001\",\n      \"status\": \"recorded\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"CAP-C1\"\n    },\n    {\n      \"captureId\": \"C2\",\n      \"documentId\": \"DOC-A\",\n      \"version\": \"V1\",\n      \"fieldKey\": \"NOTE\",\n      \"capturedValue\": \"\",\n      \"status\": \"recorded\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"CAP-C2\"\n    },\n    {\n      \"captureId\": \"C3\",\n      \"documentId\": \"DOC-A\",\n      \"version\": \"V1\",\n      \"fieldKey\": \"CODE\",\n      \"capturedValue\": \"TAG-B\",\n      \"status\": \"recorded\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"CAP-C3\"\n    },\n    {\n      \"captureId\": \"C4\",\n      \"documentId\": \"DOC-A\",\n      \"version\": \"V1\",\n      \"fieldKey\": \"TYPE\",\n      \"capturedValue\": null,\n      \"status\": \"unknown\",\n      \"observedAt\": \"2027-01-22T09:00Z\",\n      \"evidenceRef\": \"CAP-C4\"\n    }\n  ]\n}}];"
+      },
+      "id": "b0140000-0000-4000-8000-000000000062",
+      "name": "Synthetic fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input=$input.all();\nif(input.length!==1||!input[0]||!input[0].json||typeof input[0].json!=='object'||Array.isArray(input[0].json))throw new Error('Expected one JSON envelope');\nconst cfg=input[0].json;\nconst obj=v=>Boolean(v&&typeof v==='object'&&!Array.isArray(v));\nconst id=v=>typeof v==='string'&&v.length>0&&v.length<=80&&v.trim()===v;\nconst integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;\nconst list=k=>{if(!Array.isArray(cfg[k])||cfg[k].length>10000)throw new Error(k+' must be an array of up to 10000 records');return cfg[k];};\nconst key=(...p)=>JSON.stringify(p);\nconst group=(rows,get)=>{const m=new Map();for(const [i,r] of rows.entries()){if(!obj(r))continue;const k=get(r);if(k!==null){if(!m.has(k))m.set(k,[]);m.get(k).push({r,i:i+1});}}return m;};\nconst dup=(m,k)=>(m.get(k)||[]).length>1;\nconst stamp=v=>{if(typeof v!=='string')return null;const m=/^(\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})$/.exec(v);if(!m)return null;const t=Date.parse(m[1]+'Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,16)!==m[1])return null;if(m[2]==='Z')return t/60000;const h=Number(m[2].slice(1,3)),n=Number(m[2].slice(4));if(h>14||n>59||(h===14&&n!==0))return null;return t/60000-(m[2][0]==='+'?1:-1)*(h*60+n);};\nconst utc=n=>new Date(n*60000).toISOString().slice(0,16)+'Z';\nconst cutoff=stamp(cfg.cutoff);if(cutoff===null)throw new Error('cutoff requires valid ISO minute with explicit offset');\nconst out=x=>[{json:x}];\nconst tally=(rows)=>{const t={};for(const r of rows)t[r.route]=(t[r.route]||0)+1;return t;};\nconst pct=(a,b)=>b===0?null:100*a/b;\nconst unlinked=(sets)=>sets.flatMap(([source,rows,fn])=>rows.flatMap((r,i)=>!obj(r)||fn(r)===null?[{source,row:i+1,reason:'unlinked_record'}]:[]));\nconst amount=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e9;\nconst positive=x=>amount(x)&&x>0;\nconst rounded=x=>Number.isFinite(x)&&Math.abs(x)<=1e9?Math.round(x*1e6)/1e6:null;\nconst documents=list('documents'),baseline=list('expectedFields'),captured=list('capturedFields'),dk=r=>id(r.documentId)?r.documentId:null,fk=r=>id(r.documentId)&&id(r.fieldKey)?key(r.documentId,r.fieldKey):null;\nconst dm=group(documents,dk),bm=group(baseline,fk),cm=group(captured,fk),ci=group(captured,r=>id(r.captureId)?r.captureId:null),rf=group(captured,r=>id(r.evidenceRef)?r.evidenceRef:null),unknown=unlinked([['documents',documents,dk],['expectedFields',baseline,fk],['capturedFields',captured,fk]]);\nconst val=x=>typeof x==='string'&&x.length<=500;\nconst results=[];\nfor(const k of new Set([...bm.keys(),...cm.keys()])){\n const [documentId,fieldKey]=JSON.parse(k),ds=dm.get(documentId)||[],bs=bm.get(k)||[],cs=cm.get(k)||[],d=ds.length===1?ds[0].r:null,b=bs.length===1?bs[0].r:null,c=cs.length===1?cs[0].r:null,reasons=[];\n const required=bs.length&&bs.every(({r})=>typeof r.required==='boolean'&&r.required===bs[0].r.required)?bs[0].r.required:null;\n if(!d||!id(d.version)||!id(d.documentRef)||!b||b.version!==d.version||required===null||!val(b.expectedValue)||!id(b.expectedRef))reasons.push('invalid_duplicate_or_unexpected_baseline_field');\n if(cs.length>1)reasons.push('duplicate_capture_record');\n if(c&&(!d||c.version!==d.version||!id(c.captureId)||dup(ci,c.captureId)||!id(c.evidenceRef)||dup(rf,c.evidenceRef)||!['recorded','unknown'].includes(c.status)||(c.status==='recorded'?!val(c.capturedValue):c.capturedValue!==null)||stamp(c.observedAt)===null||stamp(c.observedAt)>cutoff))reasons.push('invalid_duplicate_or_wrong_version_capture');\n const route=reasons.length?'held':!c?(required?'missing_required_field':'optional_not_captured'):c.status==='unknown'?'captured_value_unknown':c.capturedValue===b.expectedValue?'recorded_exact_match':'value_mismatch';\n results.push({documentId,fieldKey,required,expectedValue:b&&val(b.expectedValue)?b.expectedValue:null,capturedValue:c&&c.status==='recorded'&&val(c.capturedValue)?c.capturedValue:null,route,reasons});\n}\nconst n=results.filter(r=>r.required===true).length,m=results.filter(r=>r.required===true&&r.route==='recorded_exact_match').length;\nconst docsWithoutFields=[...dm.keys()].filter(d=>!baseline.some(r=>obj(r)&&r.documentId===d&&fk(r)!==null));\nreturn out({cutoff:utc(cutoff),results,unknown,docsWithoutFields,requiredDistinct:n,matchedDistinct:m,coveragePercent:unknown.some(r=>r.source==='expectedFields')||results.some(r=>bm.has(key(r.documentId,r.fieldKey))&&r.required===null)?null:pct(m,n),reviewRequired:unknown.length>0||docsWithoutFields.length>0||results.some(r=>!['recorded_exact_match','optional_not_captured'].includes(r.route)),ocrPerformed:false,filesRead:0,filesModified:0});\n"
+      },
+      "id": "b0140000-0000-4000-8000-000000000063",
+      "name": "Review Scan index field evidence comparison",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic fixture": {
+      "main": [
+        [
+          {
+            "node": "Review Scan index field evidence comparison",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b0141000-0000-4000-8000-000000000006",
+  "tags": []
+}

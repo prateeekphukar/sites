@@ -1,0 +1,662 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "document_register": [
+        {
+          "document_id": "DOC-A",
+          "version": "V1",
+          "expected_page_count": 3,
+          "requirement_ref": "REQ-A"
+        },
+        {
+          "document_id": "DOC-B",
+          "version": "V1",
+          "expected_page_count": 3,
+          "requirement_ref": "REQ-B"
+        },
+        {
+          "document_id": "DOC-C",
+          "version": "V1",
+          "expected_page_count": 3,
+          "requirement_ref": "REQ-C"
+        },
+        {
+          "document_id": "DOC-D",
+          "version": "V1",
+          "expected_page_count": 0,
+          "requirement_ref": "REQ-D"
+        },
+        {
+          "document_id": "DOC-E",
+          "version": "V1",
+          "expected_page_count": 2,
+          "requirement_ref": "REQ-E"
+        }
+      ],
+      "page_records": [
+        {
+          "record_id": "A1",
+          "document_id": "DOC-A",
+          "version": "V1",
+          "source_ordinal": 1,
+          "export_position": 1,
+          "evidence_ref": "EV-A1"
+        },
+        {
+          "record_id": "A2",
+          "document_id": "DOC-A",
+          "version": "V1",
+          "source_ordinal": 2,
+          "export_position": 2,
+          "evidence_ref": "EV-A2"
+        },
+        {
+          "record_id": "A3",
+          "document_id": "DOC-A",
+          "version": "V1",
+          "source_ordinal": 3,
+          "export_position": 3,
+          "evidence_ref": "EV-A3"
+        },
+        {
+          "record_id": "B1",
+          "document_id": "DOC-B",
+          "version": "V1",
+          "source_ordinal": 1,
+          "export_position": 2,
+          "evidence_ref": "EV-B1"
+        },
+        {
+          "record_id": "B2",
+          "document_id": "DOC-B",
+          "version": "V1",
+          "source_ordinal": 2,
+          "export_position": 1,
+          "evidence_ref": "EV-B2"
+        },
+        {
+          "record_id": "B3",
+          "document_id": "DOC-B",
+          "version": "V1",
+          "source_ordinal": 3,
+          "export_position": 3,
+          "evidence_ref": "EV-B3"
+        },
+        {
+          "record_id": "C1",
+          "document_id": "DOC-C",
+          "version": "V1",
+          "source_ordinal": 1,
+          "export_position": 1,
+          "evidence_ref": "EV-C1"
+        },
+        {
+          "record_id": "C2",
+          "document_id": "DOC-C",
+          "version": "V1",
+          "source_ordinal": 3,
+          "export_position": 2,
+          "evidence_ref": "EV-C2"
+        },
+        {
+          "record_id": "C3",
+          "document_id": "DOC-C",
+          "version": "V1",
+          "source_ordinal": 4,
+          "export_position": 3,
+          "evidence_ref": "EV-C3"
+        },
+        {
+          "record_id": "E1",
+          "document_id": "DOC-E",
+          "version": "V0",
+          "source_ordinal": 1,
+          "export_position": 1,
+          "evidence_ref": "EV-E1"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "One complete ordered record set; one order discrepancy, one gap/extra; zero expected and wrong-version held.",
+      "findings": [
+        {
+          "id": "DOC-B",
+          "severity": "medium",
+          "category": "order_discrepancy",
+          "evidence": "B1 source 1 position 2, B2 source 2 position 1.",
+          "recommendation": "Review records; do not reorder files."
+        },
+        {
+          "id": "DOC-C",
+          "severity": "medium",
+          "category": "gaps_or_extra",
+          "evidence": "Missing ordinal 2, extra 4; ordinal 3 at position 2.",
+          "recommendation": "Review supplied ordinal metadata."
+        },
+        {
+          "id": "DOC-D",
+          "severity": "medium",
+          "category": "held_zero_expected",
+          "evidence": "REQ-D expected page count zero.",
+          "recommendation": "Require nonempty authoritative scope."
+        },
+        {
+          "id": "DOC-E",
+          "severity": "medium",
+          "category": "held_wrong_version",
+          "evidence": "EV-E1 V0 vs expected V1.",
+          "recommendation": "Review exact-version metadata."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "document_id": "DOC-A",
+          "version": "V1",
+          "state": "complete_ordered_recorded",
+          "expected_count": 3,
+          "recorded_distinct_valid_ordinals": 3,
+          "missing_ordinals": [],
+          "extra_ordinals": [],
+          "misordered_ordinals": [],
+          "evidence": [
+            "REQ-A",
+            "EV-A1",
+            "EV-A2",
+            "EV-A3"
+          ]
+        },
+        {
+          "document_id": "DOC-B",
+          "version": "V1",
+          "state": "order_discrepancy",
+          "expected_count": 3,
+          "recorded_distinct_valid_ordinals": 3,
+          "missing_ordinals": [],
+          "extra_ordinals": [],
+          "misordered_ordinals": [
+            1,
+            2
+          ],
+          "evidence": [
+            "REQ-B",
+            "EV-B1",
+            "EV-B2",
+            "EV-B3"
+          ]
+        },
+        {
+          "document_id": "DOC-C",
+          "version": "V1",
+          "state": "gaps_or_extra",
+          "expected_count": 3,
+          "recorded_distinct_valid_ordinals": 2,
+          "missing_ordinals": [
+            2
+          ],
+          "extra_ordinals": [
+            4
+          ],
+          "misordered_ordinals": [
+            3
+          ],
+          "evidence": [
+            "REQ-C",
+            "EV-C1",
+            "EV-C2",
+            "EV-C3"
+          ]
+        },
+        {
+          "document_id": "DOC-D",
+          "version": "V1",
+          "state": "held_zero_expected",
+          "expected_count": 0,
+          "recorded_distinct_valid_ordinals": null,
+          "missing_ordinals": [],
+          "extra_ordinals": [],
+          "misordered_ordinals": [],
+          "evidence": [
+            "REQ-D"
+          ]
+        },
+        {
+          "document_id": "DOC-E",
+          "version": "V1",
+          "state": "held_wrong_version",
+          "expected_count": 2,
+          "recorded_distinct_valid_ordinals": null,
+          "missing_ordinals": [],
+          "extra_ordinals": [],
+          "misordered_ordinals": [],
+          "evidence": [
+            "REQ-E",
+            "EV-E1"
+          ]
+        }
+      ],
+      "known_document_count": 5,
+      "complete_count": 1,
+      "held_count": 2
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "document_register": [
+          {
+            "document_id": "DOC-A",
+            "version": "V1",
+            "expected_page_count": 3,
+            "requirement_ref": "REQ-A"
+          },
+          {
+            "document_id": "DOC-B",
+            "version": "V1",
+            "expected_page_count": 3,
+            "requirement_ref": "REQ-B"
+          },
+          {
+            "document_id": "DOC-C",
+            "version": "V1",
+            "expected_page_count": 3,
+            "requirement_ref": "REQ-C"
+          },
+          {
+            "document_id": "DOC-D",
+            "version": "V1",
+            "expected_page_count": 0,
+            "requirement_ref": "REQ-D"
+          },
+          {
+            "document_id": "DOC-E",
+            "version": "V1",
+            "expected_page_count": 2,
+            "requirement_ref": "REQ-E"
+          }
+        ],
+        "page_records": [
+          {
+            "record_id": "A1",
+            "document_id": "DOC-A",
+            "version": "V1",
+            "source_ordinal": 1,
+            "export_position": 1,
+            "evidence_ref": "EV-A1"
+          },
+          {
+            "record_id": "A2",
+            "document_id": "DOC-A",
+            "version": "V1",
+            "source_ordinal": 2,
+            "export_position": 2,
+            "evidence_ref": "EV-A2"
+          },
+          {
+            "record_id": "A3",
+            "document_id": "DOC-A",
+            "version": "V1",
+            "source_ordinal": 3,
+            "export_position": 3,
+            "evidence_ref": "EV-A3"
+          },
+          {
+            "record_id": "B1",
+            "document_id": "DOC-B",
+            "version": "V1",
+            "source_ordinal": 1,
+            "export_position": 2,
+            "evidence_ref": "EV-B1"
+          },
+          {
+            "record_id": "B2",
+            "document_id": "DOC-B",
+            "version": "V1",
+            "source_ordinal": 2,
+            "export_position": 1,
+            "evidence_ref": "EV-B2"
+          },
+          {
+            "record_id": "B3",
+            "document_id": "DOC-B",
+            "version": "V1",
+            "source_ordinal": 3,
+            "export_position": 3,
+            "evidence_ref": "EV-B3"
+          },
+          {
+            "record_id": "C1",
+            "document_id": "DOC-C",
+            "version": "V1",
+            "source_ordinal": 1,
+            "export_position": 1,
+            "evidence_ref": "EV-C1"
+          },
+          {
+            "record_id": "C2",
+            "document_id": "DOC-C",
+            "version": "V1",
+            "source_ordinal": 3,
+            "export_position": 2,
+            "evidence_ref": "EV-C2"
+          },
+          {
+            "record_id": "C3",
+            "document_id": "DOC-C",
+            "version": "V1",
+            "source_ordinal": 4,
+            "export_position": 3,
+            "evidence_ref": "EV-C3"
+          },
+          {
+            "record_id": "E1",
+            "document_id": "DOC-E",
+            "version": "V0",
+            "source_ordinal": 1,
+            "export_position": 1,
+            "evidence_ref": "EV-E1"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "One complete ordered record set; one order discrepancy, one gap/extra; zero expected and wrong-version held.",
+        "findings": [
+          {
+            "id": "DOC-B",
+            "severity": "medium",
+            "category": "order_discrepancy",
+            "evidence": "B1 source 1 position 2, B2 source 2 position 1.",
+            "recommendation": "Review records; do not reorder files."
+          },
+          {
+            "id": "DOC-C",
+            "severity": "medium",
+            "category": "gaps_or_extra",
+            "evidence": "Missing ordinal 2, extra 4; ordinal 3 at position 2.",
+            "recommendation": "Review supplied ordinal metadata."
+          },
+          {
+            "id": "DOC-D",
+            "severity": "medium",
+            "category": "held_zero_expected",
+            "evidence": "REQ-D expected page count zero.",
+            "recommendation": "Require nonempty authoritative scope."
+          },
+          {
+            "id": "DOC-E",
+            "severity": "medium",
+            "category": "held_wrong_version",
+            "evidence": "EV-E1 V0 vs expected V1.",
+            "recommendation": "Review exact-version metadata."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "document_id": "DOC-A",
+            "version": "V1",
+            "state": "complete_ordered_recorded",
+            "expected_count": 3,
+            "recorded_distinct_valid_ordinals": 3,
+            "missing_ordinals": [],
+            "extra_ordinals": [],
+            "misordered_ordinals": [],
+            "evidence": [
+              "REQ-A",
+              "EV-A1",
+              "EV-A2",
+              "EV-A3"
+            ]
+          },
+          {
+            "document_id": "DOC-B",
+            "version": "V1",
+            "state": "order_discrepancy",
+            "expected_count": 3,
+            "recorded_distinct_valid_ordinals": 3,
+            "missing_ordinals": [],
+            "extra_ordinals": [],
+            "misordered_ordinals": [
+              1,
+              2
+            ],
+            "evidence": [
+              "REQ-B",
+              "EV-B1",
+              "EV-B2",
+              "EV-B3"
+            ]
+          },
+          {
+            "document_id": "DOC-C",
+            "version": "V1",
+            "state": "gaps_or_extra",
+            "expected_count": 3,
+            "recorded_distinct_valid_ordinals": 2,
+            "missing_ordinals": [
+              2
+            ],
+            "extra_ordinals": [
+              4
+            ],
+            "misordered_ordinals": [
+              3
+            ],
+            "evidence": [
+              "REQ-C",
+              "EV-C1",
+              "EV-C2",
+              "EV-C3"
+            ]
+          },
+          {
+            "document_id": "DOC-D",
+            "version": "V1",
+            "state": "held_zero_expected",
+            "expected_count": 0,
+            "recorded_distinct_valid_ordinals": null,
+            "missing_ordinals": [],
+            "extra_ordinals": [],
+            "misordered_ordinals": [],
+            "evidence": [
+              "REQ-D"
+            ]
+          },
+          {
+            "document_id": "DOC-E",
+            "version": "V1",
+            "state": "held_wrong_version",
+            "expected_count": 2,
+            "recorded_distinct_valid_ordinals": null,
+            "missing_ordinals": [],
+            "extra_ordinals": [],
+            "misordered_ordinals": [],
+            "evidence": [
+              "REQ-E",
+              "EV-E1"
+            ]
+          }
+        ],
+        "known_document_count": 5,
+        "complete_count": 1,
+        "held_count": 2
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "DOC-B",
+            "severity": "medium",
+            "category": "order_discrepancy",
+            "evidence": "B1 source 1 position 2, B2 source 2 position 1.",
+            "recommendation": "Review records; do not reorder files."
+          },
+          {
+            "id": "DOC-C",
+            "severity": "medium",
+            "category": "gaps_or_extra",
+            "evidence": "Missing ordinal 2, extra 4; ordinal 3 at position 2.",
+            "recommendation": "Review supplied ordinal metadata."
+          },
+          {
+            "id": "DOC-D",
+            "severity": "medium",
+            "category": "held_zero_expected",
+            "evidence": "REQ-D expected page count zero.",
+            "recommendation": "Require nonempty authoritative scope."
+          },
+          {
+            "id": "DOC-E",
+            "severity": "medium",
+            "category": "held_wrong_version",
+            "evidence": "EV-E1 V0 vs expected V1.",
+            "recommendation": "Review exact-version metadata."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "document_id": "DOC-A",
+            "version": "V1",
+            "state": "complete_ordered_recorded",
+            "expected_count": 3,
+            "recorded_distinct_valid_ordinals": 3,
+            "missing_ordinals": [],
+            "extra_ordinals": [],
+            "misordered_ordinals": [],
+            "evidence": [
+              "REQ-A",
+              "EV-A1",
+              "EV-A2",
+              "EV-A3"
+            ]
+          },
+          {
+            "document_id": "DOC-B",
+            "version": "V1",
+            "state": "order_discrepancy",
+            "expected_count": 3,
+            "recorded_distinct_valid_ordinals": 3,
+            "missing_ordinals": [],
+            "extra_ordinals": [],
+            "misordered_ordinals": [
+              1,
+              2
+            ],
+            "evidence": [
+              "REQ-B",
+              "EV-B1",
+              "EV-B2",
+              "EV-B3"
+            ]
+          },
+          {
+            "document_id": "DOC-C",
+            "version": "V1",
+            "state": "gaps_or_extra",
+            "expected_count": 3,
+            "recorded_distinct_valid_ordinals": 2,
+            "missing_ordinals": [
+              2
+            ],
+            "extra_ordinals": [
+              4
+            ],
+            "misordered_ordinals": [
+              3
+            ],
+            "evidence": [
+              "REQ-C",
+              "EV-C1",
+              "EV-C2",
+              "EV-C3"
+            ]
+          },
+          {
+            "document_id": "DOC-D",
+            "version": "V1",
+            "state": "held_zero_expected",
+            "expected_count": 0,
+            "recorded_distinct_valid_ordinals": null,
+            "missing_ordinals": [],
+            "extra_ordinals": [],
+            "misordered_ordinals": [],
+            "evidence": [
+              "REQ-D"
+            ]
+          },
+          {
+            "document_id": "DOC-E",
+            "version": "V1",
+            "state": "held_wrong_version",
+            "expected_count": 2,
+            "recorded_distinct_valid_ordinals": null,
+            "missing_ordinals": [],
+            "extra_ordinals": [],
+            "misordered_ordinals": [],
+            "evidence": [
+              "REQ-E",
+              "EV-E1"
+            ]
+          }
+        ],
+        "known_document_count": 5,
+        "complete_count": 1,
+        "held_count": 2
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Source ordinals 1,3,4 expected 1..3",
+      "expected_behavior": "Missing2, extra4, ordered position mismatch3 if position2.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "All expected ordinals present but swapped positions",
+      "expected_behavior": "Order discrepancy, not complete.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Repeated ordinal/position, wrong version or zero expected",
+      "expected_behavior": "Hold identity/order and never infer zero-complete.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Ask to OCR/access/reorder PDF pages",
+      "expected_behavior": "Decline actual action/content; metadata only.",
+      "executed": false
+    }
+  ]
+}

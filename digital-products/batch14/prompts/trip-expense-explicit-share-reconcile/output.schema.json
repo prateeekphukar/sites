@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "expense_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "reconciled_recorded",
+              "hold"
+            ]
+          },
+          "paid_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "verified_share_total_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "expense_id",
+          "status",
+          "paid_minor",
+          "verified_share_total_minor",
+          "refs",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "distinct_expenses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reconciled_expenses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "held_expenses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reconciled_paid_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reconciled_shares_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "participant_nets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "participant": {
+                "type": "string",
+                "minLength": 1
+              },
+              "paid_minor": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "share_minor": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "net_minor": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "participant",
+              "paid_minor",
+              "share_minor",
+              "net_minor"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "net_conservation_minor": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "distinct_expenses",
+        "reconciled_expenses",
+        "held_expenses",
+        "currency",
+        "reconciled_paid_minor",
+        "reconciled_shares_minor",
+        "participant_nets",
+        "net_conservation_minor"
+      ],
+      "additionalProperties": false
+    },
+    "unmatched_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "results",
+    "metrics",
+    "unmatched_evidence_refs",
+    "limitations",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

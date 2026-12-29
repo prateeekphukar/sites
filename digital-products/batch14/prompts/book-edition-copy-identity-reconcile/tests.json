@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "Distinct physical copies",
+    "input_change": "C1/C2 same ED1",
+    "expected": "Two recorded owned copies, not duplicates",
+    "model_executed": false
+  },
+  {
+    "scenario": "Conflicting normalized ISBN",
+    "input_change": "ED3/ED4 same normalized string different binding/lang",
+    "expected": "Hold both",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wishlist",
+    "input_change": "C3 wishlist",
+    "expected": "Assessable zero owned",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing copy ID",
+    "input_change": "Blank copy ID ED6 populated row",
+    "expected": "Hold ED6 rather than drop",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate copy state",
+    "input_change": "C6 owned and loaned",
+    "expected": "Hold ED5",
+    "model_executed": false
+  }
+]

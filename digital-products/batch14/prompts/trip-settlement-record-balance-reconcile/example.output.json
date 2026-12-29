@@ -1,0 +1,93 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "transfer_id": "T1",
+      "status": "applied_recorded",
+      "amount_minor": 300,
+      "refs": [
+        "EV-T1-0"
+      ],
+      "reason": "Exact confirmed same-currency distinct participants"
+    },
+    {
+      "transfer_id": "T2",
+      "status": "applied_recorded",
+      "amount_minor": 100,
+      "refs": [
+        "EV-T2-1"
+      ],
+      "reason": "Exact confirmed same-currency record"
+    },
+    {
+      "transfer_id": "T3",
+      "status": "hold",
+      "amount_minor": null,
+      "refs": [
+        "EV-T3-2"
+      ],
+      "reason": "Self transfer"
+    },
+    {
+      "transfer_id": "T4",
+      "status": "hold",
+      "amount_minor": null,
+      "refs": [
+        "EV-T4-3"
+      ],
+      "reason": "Foreign currency, no conversion"
+    },
+    {
+      "transfer_id": "T5",
+      "status": "future_excluded",
+      "amount_minor": null,
+      "refs": [
+        "EV-T5-4"
+      ],
+      "reason": "After cutoff"
+    },
+    {
+      "transfer_id": "T6",
+      "status": "hold",
+      "amount_minor": null,
+      "refs": [
+        "EV-T6-5"
+      ],
+      "reason": "Unknown confirmation state"
+    }
+  ],
+  "metrics": {
+    "opening_conservation_minor": 0,
+    "applied_transfers": 2,
+    "held": 3,
+    "future_excluded": 1,
+    "applied_amount_minor": 400,
+    "residuals": [
+      {
+        "participant": "P1",
+        "opening_net_minor": 500,
+        "adjustment_minor": -400,
+        "subset_residual_minor": 100
+      },
+      {
+        "participant": "P2",
+        "opening_net_minor": -400,
+        "adjustment_minor": 300,
+        "subset_residual_minor": -100
+      },
+      {
+        "participant": "P3",
+        "opening_net_minor": -100,
+        "adjustment_minor": 100,
+        "subset_residual_minor": 0
+      }
+    ],
+    "residual_conservation_minor": 0,
+    "full_residual_uncertain": true
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Residuals only confirmed supplied subset; actual account balances/settlement not verified."
+  ],
+  "external_action_taken": false
+}

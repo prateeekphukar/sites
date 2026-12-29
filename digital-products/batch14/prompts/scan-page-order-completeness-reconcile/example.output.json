@@ -1,0 +1,79 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "source_ordinal": 1,
+      "status": "matched_recorded",
+      "export_position": 1,
+      "refs": [
+        "R1",
+        "EV1"
+      ],
+      "reason": "Unique exact source and position"
+    },
+    {
+      "source_ordinal": 2,
+      "status": "out_of_order",
+      "export_position": 3,
+      "refs": [
+        "R2",
+        "EV2"
+      ],
+      "reason": "Original2 exported3"
+    },
+    {
+      "source_ordinal": 3,
+      "status": "out_of_order",
+      "export_position": 2,
+      "refs": [
+        "R3",
+        "EV3"
+      ],
+      "reason": "Original3 exported2"
+    },
+    {
+      "source_ordinal": 4,
+      "status": "hold",
+      "export_position": null,
+      "refs": [
+        "R4",
+        "R4b"
+      ],
+      "reason": "Duplicate source ordinal/position"
+    },
+    {
+      "source_ordinal": 5,
+      "status": "hold",
+      "export_position": null,
+      "refs": [
+        "EV5"
+      ],
+      "reason": "Known expected page populated but admin ID blank"
+    },
+    {
+      "source_ordinal": 6,
+      "status": "missing_record",
+      "export_position": null,
+      "refs": [],
+      "reason": "No observation for source ordinal6 in complete snapshot"
+    }
+  ],
+  "metrics": {
+    "expected_pages": 6,
+    "observed_record_rows": 7,
+    "matched": 1,
+    "out_of_order": 2,
+    "missing": 1,
+    "held": 2,
+    "extra_record_rows": 1,
+    "ordered_match_fraction": 0.16666666666666666,
+    "document_review_status": "hold"
+  },
+  "unmatched_evidence_refs": [
+    "R7"
+  ],
+  "limitations": [
+    "Supplied page ordinal mapping only; no actual scanned files or content checked."
+  ],
+  "external_action_taken": false
+}

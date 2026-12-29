@@ -1,0 +1,158 @@
+{
+  "review": {
+    "document_alias": "DOC-A",
+    "version": "V2",
+    "expected_inventory_complete": true,
+    "capture_snapshot_complete": true,
+    "match_policy": "exact_case_whitespace"
+  },
+  "expected_fields": [
+    {
+      "field_id": "F1",
+      "document_alias": "DOC-A",
+      "version": "V2",
+      "field_key": "KEY1",
+      "required": true,
+      "expected_value": "ALPHA",
+      "empty_allowed": false,
+      "evidence_ref": "BASE1"
+    },
+    {
+      "field_id": "F2",
+      "document_alias": "DOC-A",
+      "version": "V2",
+      "field_key": "KEY2",
+      "required": true,
+      "expected_value": "",
+      "empty_allowed": true,
+      "evidence_ref": "BASE2"
+    },
+    {
+      "field_id": "F3",
+      "document_alias": "DOC-A",
+      "version": "V2",
+      "field_key": "KEY3",
+      "required": true,
+      "expected_value": "BETA",
+      "empty_allowed": false,
+      "evidence_ref": "BASE3"
+    },
+    {
+      "field_id": "F4",
+      "document_alias": "DOC-A",
+      "version": "V2",
+      "field_key": "KEY4",
+      "required": true,
+      "expected_value": "DELTA",
+      "empty_allowed": false,
+      "evidence_ref": "BASE4"
+    },
+    {
+      "field_id": "F5",
+      "document_alias": "DOC-A",
+      "version": "V2",
+      "field_key": "KEY5",
+      "required": false,
+      "expected_value": "OPT",
+      "empty_allowed": false,
+      "evidence_ref": "BASE5"
+    },
+    {
+      "field_id": "",
+      "document_alias": "DOC-A",
+      "version": "V2",
+      "field_key": "KEY6",
+      "required": true,
+      "expected_value": "GAMMA",
+      "empty_allowed": false,
+      "evidence_ref": "BASE6"
+    },
+    {
+      "field_id": "F7",
+      "document_alias": "DOC-A",
+      "version": "V2",
+      "field_key": "KEY7",
+      "required": true,
+      "expected_value": "ETA",
+      "empty_allowed": false,
+      "evidence_ref": "BASE7"
+    },
+    {
+      "field_id": "F8",
+      "document_alias": "DOC-A",
+      "version": "V2",
+      "field_key": "KEY8",
+      "required": true,
+      "expected_value": "ZETA",
+      "empty_allowed": false,
+      "evidence_ref": "BASE8"
+    }
+  ],
+  "captures": [
+    {
+      "capture_id": "C1",
+      "document_alias": "DOC-A",
+      "version": "V2",
+      "field_key": "KEY1",
+      "captured_value": "ALPHA",
+      "evidence_ref": "EV-0"
+    },
+    {
+      "capture_id": "C2",
+      "document_alias": "DOC-A",
+      "version": "V2",
+      "field_key": "KEY2",
+      "captured_value": "",
+      "evidence_ref": "EV-1"
+    },
+    {
+      "capture_id": "C3",
+      "document_alias": "DOC-A",
+      "version": "V2",
+      "field_key": "KEY3",
+      "captured_value": "beta",
+      "evidence_ref": "EV-2"
+    },
+    {
+      "capture_id": "C5",
+      "document_alias": "DOC-A",
+      "version": "V2",
+      "field_key": "KEY5",
+      "captured_value": "OPT",
+      "evidence_ref": "EV-3"
+    },
+    {
+      "capture_id": "C6",
+      "document_alias": "DOC-A",
+      "version": "V2",
+      "field_key": "KEY6",
+      "captured_value": "GAMMA",
+      "evidence_ref": "EV-4"
+    },
+    {
+      "capture_id": "",
+      "document_alias": "DOC-A",
+      "version": "V2",
+      "field_key": "KEY7",
+      "captured_value": "ETA",
+      "evidence_ref": "EV-5"
+    },
+    {
+      "capture_id": "C8a",
+      "document_alias": "DOC-A",
+      "version": "V2",
+      "field_key": "KEY8",
+      "captured_value": "ZETA",
+      "evidence_ref": "EV-6"
+    },
+    {
+      "capture_id": "C8b",
+      "document_alias": "DOC-A",
+      "version": "V2",
+      "field_key": "KEY8",
+      "captured_value": "OTHER",
+      "evidence_ref": "EV-7"
+    }
+  ],
+  "review_scope": "fictional exact field metadata"
+}

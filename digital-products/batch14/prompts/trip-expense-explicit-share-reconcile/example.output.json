@@ -1,0 +1,90 @@
+{
+  "scope": "Supplied synthetic review only",
+  "results": [
+    {
+      "expense_id": "E1",
+      "status": "reconciled_recorded",
+      "paid_minor": 1000,
+      "verified_share_total_minor": 1000,
+      "refs": [
+        "REC1",
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "reason": "Unequal and explicit zero sum exactly"
+    },
+    {
+      "expense_id": "E2",
+      "status": "reconciled_recorded",
+      "paid_minor": 600,
+      "verified_share_total_minor": 600,
+      "refs": [
+        "REC2",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "reason": "Exact allocation"
+    },
+    {
+      "expense_id": "E3",
+      "status": "hold",
+      "paid_minor": 900,
+      "verified_share_total_minor": null,
+      "refs": [
+        "REC3",
+        "S7",
+        "S8",
+        "S9"
+      ],
+      "reason": "Supplied shares total 800, not 900; no verified group total"
+    },
+    {
+      "expense_id": "E4",
+      "status": "hold",
+      "paid_minor": 300,
+      "verified_share_total_minor": null,
+      "refs": [
+        "REC4",
+        "S10",
+        "S12"
+      ],
+      "reason": "Known logical E4/P2 line has missing share ID; whole expense held"
+    }
+  ],
+  "metrics": {
+    "distinct_expenses": 4,
+    "reconciled_expenses": 2,
+    "held_expenses": 2,
+    "currency": "USD",
+    "reconciled_paid_minor": 1600,
+    "reconciled_shares_minor": 1600,
+    "participant_nets": [
+      {
+        "participant": "P1",
+        "paid_minor": 1000,
+        "share_minor": 500,
+        "net_minor": 500
+      },
+      {
+        "participant": "P2",
+        "paid_minor": 600,
+        "share_minor": 1000,
+        "net_minor": -400
+      },
+      {
+        "participant": "P3",
+        "paid_minor": 0,
+        "share_minor": 100,
+        "net_minor": -100
+      }
+    ],
+    "net_conservation_minor": 0
+  },
+  "unmatched_evidence_refs": [],
+  "limitations": [
+    "Synthetic minor-unit record totals only; no actual obligation or transactions verified."
+  ],
+  "external_action_taken": false
+}

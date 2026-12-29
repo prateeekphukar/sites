@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "transfer_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "applied_recorded",
+              "hold",
+              "future_excluded"
+            ]
+          },
+          "amount_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "transfer_id",
+          "status",
+          "amount_minor",
+          "refs",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "opening_conservation_minor": {
+          "type": "integer"
+        },
+        "applied_transfers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "held": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "future_excluded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "applied_amount_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "residuals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "participant": {
+                "type": "string",
+                "minLength": 1
+              },
+              "opening_net_minor": {
+                "type": "integer"
+              },
+              "adjustment_minor": {
+                "type": "integer"
+              },
+              "subset_residual_minor": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "participant",
+              "opening_net_minor",
+              "adjustment_minor",
+              "subset_residual_minor"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "residual_conservation_minor": {
+          "type": "integer"
+        },
+        "full_residual_uncertain": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "opening_conservation_minor",
+        "applied_transfers",
+        "held",
+        "future_excluded",
+        "applied_amount_minor",
+        "residuals",
+        "residual_conservation_minor",
+        "full_residual_uncertain"
+      ],
+      "additionalProperties": false
+    },
+    "unmatched_evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "external_action_taken": {
+      "const": false
+    }
+  },
+  "required": [
+    "scope",
+    "results",
+    "metrics",
+    "unmatched_evidence_refs",
+    "limitations",
+    "external_action_taken"
+  ],
+  "additionalProperties": false
+}

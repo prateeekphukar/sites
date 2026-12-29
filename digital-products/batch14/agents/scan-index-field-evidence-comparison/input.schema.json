@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scan Index Field Evidence Comparison Input",
+  "type": "object",
+  "properties": {
+    "expected_fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "document_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "field_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "baseline_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "document_id",
+          "document_version",
+          "field_key",
+          "expected_value",
+          "required",
+          "baseline_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "captured_fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "document_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "field_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "captured_value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "record_id",
+          "document_id",
+          "document_version",
+          "field_key",
+          "captured_value",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "expected_fields",
+    "captured_fields"
+  ],
+  "additionalProperties": false
+}

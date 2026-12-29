@@ -1,0 +1,79 @@
+{
+  "category": "code",
+  "count": 6,
+  "runtime": "Node.js 18+; tested Node v24.24.0",
+  "dependencies": [],
+  "tests": {
+    "command": "node --test test.mjs",
+    "passed": 70,
+    "failed": 0
+  },
+  "kits": [
+    {
+      "id": "trip-expense-explicit-share-reconcile",
+      "workflow_family": "trip-expense-explicit-share-reconcile",
+      "entrypoint": "trip-expense-explicit-share-reconcile/index.mjs",
+      "runner": "run.mjs",
+      "sample": "trip-expense-explicit-share-reconcile/sample.json",
+      "expected": "trip-expense-explicit-share-reconcile/expected.json",
+      "guide": "trip-expense-explicit-share-reconcile/README.md",
+      "graphic": "trip-expense-explicit-share-reconcile/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "trip-settlement-record-balance-reconcile",
+      "workflow_family": "trip-settlement-record-balance-reconcile",
+      "entrypoint": "trip-settlement-record-balance-reconcile/index.mjs",
+      "runner": "run.mjs",
+      "sample": "trip-settlement-record-balance-reconcile/sample.json",
+      "expected": "trip-settlement-record-balance-reconcile/expected.json",
+      "guide": "trip-settlement-record-balance-reconcile/README.md",
+      "graphic": "trip-settlement-record-balance-reconcile/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "book-edition-copy-identity-reconcile",
+      "workflow_family": "book-edition-copy-identity-reconcile",
+      "entrypoint": "book-edition-copy-identity-reconcile/index.mjs",
+      "runner": "run.mjs",
+      "sample": "book-edition-copy-identity-reconcile/sample.json",
+      "expected": "book-edition-copy-identity-reconcile/expected.json",
+      "guide": "book-edition-copy-identity-reconcile/README.md",
+      "graphic": "book-edition-copy-identity-reconcile/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "book-series-volume-ownership-coverage",
+      "workflow_family": "book-series-volume-ownership-coverage",
+      "entrypoint": "book-series-volume-ownership-coverage/index.mjs",
+      "runner": "run.mjs",
+      "sample": "book-series-volume-ownership-coverage/sample.json",
+      "expected": "book-series-volume-ownership-coverage/expected.json",
+      "guide": "book-series-volume-ownership-coverage/README.md",
+      "graphic": "book-series-volume-ownership-coverage/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "scan-page-order-completeness-reconcile",
+      "workflow_family": "scan-page-order-completeness-reconcile",
+      "entrypoint": "scan-page-order-completeness-reconcile/index.mjs",
+      "runner": "run.mjs",
+      "sample": "scan-page-order-completeness-reconcile/sample.json",
+      "expected": "scan-page-order-completeness-reconcile/expected.json",
+      "guide": "scan-page-order-completeness-reconcile/README.md",
+      "graphic": "scan-page-order-completeness-reconcile/diagram.svg",
+      "qa": "test.mjs"
+    },
+    {
+      "id": "scan-index-field-evidence-comparison",
+      "workflow_family": "scan-index-field-evidence-comparison",
+      "entrypoint": "scan-index-field-evidence-comparison/index.mjs",
+      "runner": "run.mjs",
+      "sample": "scan-index-field-evidence-comparison/sample.json",
+      "expected": "scan-index-field-evidence-comparison/expected.json",
+      "guide": "scan-index-field-evidence-comparison/README.md",
+      "graphic": "scan-index-field-evidence-comparison/diagram.svg",
+      "qa": "test.mjs"
+    }
+  ]
+}

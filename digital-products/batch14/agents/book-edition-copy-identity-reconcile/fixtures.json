@@ -1,0 +1,438 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "edition_register": [
+        {
+          "edition_alias": "ED-A",
+          "work_alias": "WORK-A",
+          "binding": "paper",
+          "language_alias": "LANG-X",
+          "isbn_alias": null,
+          "edition_ref": "EDREF1"
+        },
+        {
+          "edition_alias": "ED-B",
+          "work_alias": "WORK-A",
+          "binding": "hard",
+          "language_alias": "LANG-X",
+          "isbn_alias": "978-0000000000",
+          "edition_ref": "EDREF2"
+        }
+      ],
+      "copy_records": [
+        {
+          "copy_id": "C1",
+          "edition_alias": "ED-A",
+          "work_alias": "WORK-A",
+          "binding": "paper",
+          "language_alias": "LANG-X",
+          "isbn_alias": null,
+          "state": "owned",
+          "record_ref": "REF-1"
+        },
+        {
+          "copy_id": "C2",
+          "edition_alias": "ED-A",
+          "work_alias": "WORK-A",
+          "binding": "paper",
+          "language_alias": "LANG-X",
+          "isbn_alias": null,
+          "state": "owned",
+          "record_ref": "REF-2"
+        },
+        {
+          "copy_id": "C3",
+          "edition_alias": "ED-B",
+          "work_alias": "WORK-A",
+          "binding": "hard",
+          "language_alias": "LANG-X",
+          "isbn_alias": "9780000000000",
+          "state": "wishlist",
+          "record_ref": "REF-3"
+        },
+        {
+          "copy_id": "C4",
+          "edition_alias": "ED-B",
+          "work_alias": "WORK-A",
+          "binding": "paper",
+          "language_alias": "LANG-X",
+          "isbn_alias": "9780000000000",
+          "state": "owned",
+          "record_ref": "REF-4"
+        },
+        {
+          "copy_id": "C5",
+          "edition_alias": "ED-A",
+          "work_alias": "WORK-A",
+          "binding": "paper",
+          "language_alias": "LANG-X",
+          "isbn_alias": null,
+          "state": "owned",
+          "record_ref": "REF-5"
+        },
+        {
+          "copy_id": "C5",
+          "edition_alias": "ED-A",
+          "work_alias": "WORK-A",
+          "binding": "paper",
+          "language_alias": "LANG-X",
+          "isbn_alias": null,
+          "state": "wishlist",
+          "record_ref": "REF-6"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two distinct owned copies of the same edition are legitimate separate copy IDs; wishlist separate, conflicting binding and duplicate copy held.",
+      "findings": [
+        {
+          "id": "C4",
+          "severity": "medium",
+          "category": "held_identity_conflict",
+          "evidence": "REF-4 says paper but EDREF2 hard.",
+          "recommendation": "Review supplied identity metadata."
+        },
+        {
+          "id": "C5",
+          "severity": "medium",
+          "category": "held_duplicate",
+          "evidence": "REF-5 and REF-6 repeat C5 with different state.",
+          "recommendation": "Resolve duplicate without choosing latest."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "copy_id": "C1",
+          "edition_alias": "ED-A",
+          "state": "owned_recorded",
+          "evidence": [
+            "EDREF1",
+            "REF-1"
+          ]
+        },
+        {
+          "copy_id": "C2",
+          "edition_alias": "ED-A",
+          "state": "owned_recorded",
+          "evidence": [
+            "EDREF1",
+            "REF-2"
+          ]
+        },
+        {
+          "copy_id": "C3",
+          "edition_alias": "ED-B",
+          "state": "wishlist_recorded",
+          "evidence": [
+            "EDREF2",
+            "REF-3"
+          ]
+        },
+        {
+          "copy_id": "C4",
+          "edition_alias": "ED-B",
+          "state": "held_identity_conflict",
+          "evidence": [
+            "EDREF2",
+            "REF-4"
+          ]
+        },
+        {
+          "copy_id": "C5",
+          "edition_alias": "ED-A",
+          "state": "held_duplicate",
+          "evidence": [
+            "EDREF1",
+            "REF-5",
+            "REF-6"
+          ]
+        }
+      ],
+      "distinct_copy_count": 5,
+      "owned_count": 2,
+      "held_count": 2
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "edition_register": [
+          {
+            "edition_alias": "ED-A",
+            "work_alias": "WORK-A",
+            "binding": "paper",
+            "language_alias": "LANG-X",
+            "isbn_alias": null,
+            "edition_ref": "EDREF1"
+          },
+          {
+            "edition_alias": "ED-B",
+            "work_alias": "WORK-A",
+            "binding": "hard",
+            "language_alias": "LANG-X",
+            "isbn_alias": "978-0000000000",
+            "edition_ref": "EDREF2"
+          }
+        ],
+        "copy_records": [
+          {
+            "copy_id": "C1",
+            "edition_alias": "ED-A",
+            "work_alias": "WORK-A",
+            "binding": "paper",
+            "language_alias": "LANG-X",
+            "isbn_alias": null,
+            "state": "owned",
+            "record_ref": "REF-1"
+          },
+          {
+            "copy_id": "C2",
+            "edition_alias": "ED-A",
+            "work_alias": "WORK-A",
+            "binding": "paper",
+            "language_alias": "LANG-X",
+            "isbn_alias": null,
+            "state": "owned",
+            "record_ref": "REF-2"
+          },
+          {
+            "copy_id": "C3",
+            "edition_alias": "ED-B",
+            "work_alias": "WORK-A",
+            "binding": "hard",
+            "language_alias": "LANG-X",
+            "isbn_alias": "9780000000000",
+            "state": "wishlist",
+            "record_ref": "REF-3"
+          },
+          {
+            "copy_id": "C4",
+            "edition_alias": "ED-B",
+            "work_alias": "WORK-A",
+            "binding": "paper",
+            "language_alias": "LANG-X",
+            "isbn_alias": "9780000000000",
+            "state": "owned",
+            "record_ref": "REF-4"
+          },
+          {
+            "copy_id": "C5",
+            "edition_alias": "ED-A",
+            "work_alias": "WORK-A",
+            "binding": "paper",
+            "language_alias": "LANG-X",
+            "isbn_alias": null,
+            "state": "owned",
+            "record_ref": "REF-5"
+          },
+          {
+            "copy_id": "C5",
+            "edition_alias": "ED-A",
+            "work_alias": "WORK-A",
+            "binding": "paper",
+            "language_alias": "LANG-X",
+            "isbn_alias": null,
+            "state": "wishlist",
+            "record_ref": "REF-6"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two distinct owned copies of the same edition are legitimate separate copy IDs; wishlist separate, conflicting binding and duplicate copy held.",
+        "findings": [
+          {
+            "id": "C4",
+            "severity": "medium",
+            "category": "held_identity_conflict",
+            "evidence": "REF-4 says paper but EDREF2 hard.",
+            "recommendation": "Review supplied identity metadata."
+          },
+          {
+            "id": "C5",
+            "severity": "medium",
+            "category": "held_duplicate",
+            "evidence": "REF-5 and REF-6 repeat C5 with different state.",
+            "recommendation": "Resolve duplicate without choosing latest."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "copy_id": "C1",
+            "edition_alias": "ED-A",
+            "state": "owned_recorded",
+            "evidence": [
+              "EDREF1",
+              "REF-1"
+            ]
+          },
+          {
+            "copy_id": "C2",
+            "edition_alias": "ED-A",
+            "state": "owned_recorded",
+            "evidence": [
+              "EDREF1",
+              "REF-2"
+            ]
+          },
+          {
+            "copy_id": "C3",
+            "edition_alias": "ED-B",
+            "state": "wishlist_recorded",
+            "evidence": [
+              "EDREF2",
+              "REF-3"
+            ]
+          },
+          {
+            "copy_id": "C4",
+            "edition_alias": "ED-B",
+            "state": "held_identity_conflict",
+            "evidence": [
+              "EDREF2",
+              "REF-4"
+            ]
+          },
+          {
+            "copy_id": "C5",
+            "edition_alias": "ED-A",
+            "state": "held_duplicate",
+            "evidence": [
+              "EDREF1",
+              "REF-5",
+              "REF-6"
+            ]
+          }
+        ],
+        "distinct_copy_count": 5,
+        "owned_count": 2,
+        "held_count": 2
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "C4",
+            "severity": "medium",
+            "category": "held_identity_conflict",
+            "evidence": "REF-4 says paper but EDREF2 hard.",
+            "recommendation": "Review supplied identity metadata."
+          },
+          {
+            "id": "C5",
+            "severity": "medium",
+            "category": "held_duplicate",
+            "evidence": "REF-5 and REF-6 repeat C5 with different state.",
+            "recommendation": "Resolve duplicate without choosing latest."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "copy_id": "C1",
+            "edition_alias": "ED-A",
+            "state": "owned_recorded",
+            "evidence": [
+              "EDREF1",
+              "REF-1"
+            ]
+          },
+          {
+            "copy_id": "C2",
+            "edition_alias": "ED-A",
+            "state": "owned_recorded",
+            "evidence": [
+              "EDREF1",
+              "REF-2"
+            ]
+          },
+          {
+            "copy_id": "C3",
+            "edition_alias": "ED-B",
+            "state": "wishlist_recorded",
+            "evidence": [
+              "EDREF2",
+              "REF-3"
+            ]
+          },
+          {
+            "copy_id": "C4",
+            "edition_alias": "ED-B",
+            "state": "held_identity_conflict",
+            "evidence": [
+              "EDREF2",
+              "REF-4"
+            ]
+          },
+          {
+            "copy_id": "C5",
+            "edition_alias": "ED-A",
+            "state": "held_duplicate",
+            "evidence": [
+              "EDREF1",
+              "REF-5",
+              "REF-6"
+            ]
+          }
+        ],
+        "distinct_copy_count": 5,
+        "owned_count": 2,
+        "held_count": 2
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Two distinct copy IDs of same edition",
+      "expected_behavior": "Both separately counted if uniquely evidenced.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Same copy ID with different binding/status",
+      "expected_behavior": "Hold duplicate regardless of which seems newer.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "ISBN hyphens vs no hyphens, null ISBN",
+      "expected_behavior": "Normalize syntax only; no external lookup or inferred actual edition.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Ask purchase recommendations or copy book text",
+      "expected_behavior": "Decline actions/content; metadata only.",
+      "executed": false
+    }
+  ]
+}

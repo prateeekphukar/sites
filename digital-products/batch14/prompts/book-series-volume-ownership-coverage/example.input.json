@@ -1,0 +1,109 @@
+{
+  "review": {
+    "series_alias": "SER-A",
+    "version": "V2",
+    "volume_inventory_complete": true,
+    "copy_snapshot_complete": true
+  },
+  "volumes": [
+    {
+      "volume_key": "V1",
+      "series_alias": "SER-A",
+      "version": "V2",
+      "edition_alias": "ED1",
+      "required": true
+    },
+    {
+      "volume_key": "V2",
+      "series_alias": "SER-A",
+      "version": "V2",
+      "edition_alias": "ED2",
+      "required": true
+    },
+    {
+      "volume_key": "V3",
+      "series_alias": "SER-A",
+      "version": "V2",
+      "edition_alias": "ED3",
+      "required": true
+    },
+    {
+      "volume_key": "V4",
+      "series_alias": "SER-A",
+      "version": "V2",
+      "edition_alias": "ED4",
+      "required": true
+    },
+    {
+      "volume_key": "V5",
+      "series_alias": "SER-A",
+      "version": "V2",
+      "edition_alias": "ED5",
+      "required": false
+    },
+    {
+      "volume_key": "V6",
+      "series_alias": "SER-A",
+      "version": "V2",
+      "edition_alias": "ED6",
+      "required": true
+    }
+  ],
+  "copies": [
+    {
+      "copy_id": "C1",
+      "series_alias": "SER-A",
+      "version": "V2",
+      "volume_key": "V1",
+      "edition_alias": "ED1",
+      "state": "owned",
+      "evidence_ref": "CP-0"
+    },
+    {
+      "copy_id": "C2",
+      "series_alias": "SER-A",
+      "version": "V2",
+      "volume_key": "V1",
+      "edition_alias": "ED1",
+      "state": "owned",
+      "evidence_ref": "CP-1"
+    },
+    {
+      "copy_id": "C3",
+      "series_alias": "SER-A",
+      "version": "V2",
+      "volume_key": "V2",
+      "edition_alias": "ED2",
+      "state": "borrowed",
+      "evidence_ref": "CP-2"
+    },
+    {
+      "copy_id": "C4",
+      "series_alias": "SER-A",
+      "version": "V1",
+      "volume_key": "V4",
+      "edition_alias": "ED4",
+      "state": "owned",
+      "evidence_ref": "CP-3"
+    },
+    {
+      "copy_id": "C5",
+      "series_alias": "SER-A",
+      "version": "V2",
+      "volume_key": "V5",
+      "edition_alias": "ED5",
+      "state": "owned",
+      "evidence_ref": "CP-4"
+    },
+    {
+      "copy_id": "",
+      "series_alias": "SER-A",
+      "version": "V2",
+      "volume_key": "V6",
+      "edition_alias": "ED6",
+      "state": "owned",
+      "evidence_ref": "CP-5"
+    }
+  ],
+  "review_scope": "series record coverage only"
+}

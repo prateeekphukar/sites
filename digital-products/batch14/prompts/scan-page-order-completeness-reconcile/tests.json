@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "Swapped pages",
+    "input_change": "R2/R3 exported3/2",
+    "expected": "Both out_of_order",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate ordinal",
+    "input_change": "R4/R4b both original4",
+    "expected": "Hold page4",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing administrative ID",
+    "input_change": "Known page5 evidence EV5 but ID blank",
+    "expected": "Hold page5, do not drop",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unexpected page",
+    "input_change": "R7 source7 >N6 and wrong version",
+    "expected": "Extra/unmatched; hold whole document",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero expected",
+    "input_change": "N=0",
+    "expected": "No complete or coverage",
+    "model_executed": false
+  }
+]

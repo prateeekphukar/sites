@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trip Settlement Record Balance Reconcile Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "info",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "category",
+          "evidence",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "opening_valid": {
+      "type": "boolean"
+    },
+    "transfer_results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "transfer_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "applied_recorded",
+              "held_duplicate",
+              "held_invalid_opening",
+              "held_unknown_participant",
+              "held_self",
+              "held_currency",
+              "held_missing_evidence",
+              "held_invalid_amount",
+              "held_chronology"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "transfer_id",
+          "state",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "balances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "participant_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "opening_net_minor": {
+            "type": "integer"
+          },
+          "applied_delta_minor": {
+            "type": "integer"
+          },
+          "resulting_recorded_net_minor": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "participant_alias",
+          "opening_net_minor",
+          "applied_delta_minor",
+          "resulting_recorded_net_minor"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "applied_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "held_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "balance_sum_minor": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "ledger_complete": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "findings",
+    "limitations",
+    "needs_user_approval",
+    "opening_valid",
+    "transfer_results",
+    "balances",
+    "applied_count",
+    "held_count",
+    "balance_sum_minor",
+    "ledger_complete"
+  ],
+  "additionalProperties": false
+}

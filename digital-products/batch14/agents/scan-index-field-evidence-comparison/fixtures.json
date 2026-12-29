@@ -1,0 +1,478 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "expected_fields": [
+        {
+          "document_id": "DOC-X",
+          "document_version": "V2",
+          "field_key": "category-code",
+          "expected_value": "CAT-A",
+          "required": true,
+          "baseline_ref": "BASE-1"
+        },
+        {
+          "document_id": "DOC-X",
+          "document_version": "V2",
+          "field_key": "note-flag",
+          "expected_value": "",
+          "required": true,
+          "baseline_ref": "BASE-2"
+        },
+        {
+          "document_id": "DOC-X",
+          "document_version": "V2",
+          "field_key": "admin-id",
+          "expected_value": "IDX-001",
+          "required": true,
+          "baseline_ref": "BASE-3"
+        },
+        {
+          "document_id": "DOC-X",
+          "document_version": "V2",
+          "field_key": "label",
+          "expected_value": "BLUE",
+          "required": true,
+          "baseline_ref": "BASE-4"
+        },
+        {
+          "document_id": "DOC-X",
+          "document_version": "V2",
+          "field_key": "extra-note",
+          "expected_value": null,
+          "required": false,
+          "baseline_ref": "BASE-5"
+        }
+      ],
+      "captured_fields": [
+        {
+          "record_id": "C1",
+          "document_id": "DOC-X",
+          "document_version": "V2",
+          "field_key": "category-code",
+          "captured_value": "CAT-A",
+          "evidence_ref": "EV-C1"
+        },
+        {
+          "record_id": "C2",
+          "document_id": "DOC-X",
+          "document_version": "V2",
+          "field_key": "note-flag",
+          "captured_value": "",
+          "evidence_ref": "EV-C2"
+        },
+        {
+          "record_id": "C3",
+          "document_id": "DOC-X",
+          "document_version": "V1",
+          "field_key": "label",
+          "captured_value": "BLUE",
+          "evidence_ref": "EV-C3"
+        },
+        {
+          "record_id": "C4",
+          "document_id": "DOC-X",
+          "document_version": "V2",
+          "field_key": "extra-note",
+          "captured_value": "SYNTH-TEXT",
+          "evidence_ref": "EV-C4"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two of four required known keys exactly match, including explicitly empty value; missing admin ID stays required, wrong-version capture held.",
+      "findings": [
+        {
+          "id": "DOC-X/V2/admin-id",
+          "severity": "medium",
+          "category": "missing_capture",
+          "evidence": "BASE-3 key required but no capture row.",
+          "recommendation": "Review missing field evidence; no OCR."
+        },
+        {
+          "id": "DOC-X/V2/label",
+          "severity": "medium",
+          "category": "held_wrong_version",
+          "evidence": "EV-C3 V1 vs V2 baseline.",
+          "recommendation": "Request exact-version metadata."
+        },
+        {
+          "id": "DOC-X/V2/extra-note",
+          "severity": "medium",
+          "category": "held_unknown_value",
+          "evidence": "BASE-5 null expected.",
+          "recommendation": "Unknown baseline differs from explicit empty."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "results": [
+        {
+          "document_id": "DOC-X",
+          "document_version": "V2",
+          "field_key": "category-code",
+          "state": "exact_match_recorded",
+          "required": true,
+          "evidence": [
+            "BASE-1",
+            "EV-C1"
+          ]
+        },
+        {
+          "document_id": "DOC-X",
+          "document_version": "V2",
+          "field_key": "note-flag",
+          "state": "exact_match_recorded",
+          "required": true,
+          "evidence": [
+            "BASE-2",
+            "EV-C2"
+          ]
+        },
+        {
+          "document_id": "DOC-X",
+          "document_version": "V2",
+          "field_key": "admin-id",
+          "state": "missing_capture",
+          "required": true,
+          "evidence": [
+            "BASE-3"
+          ]
+        },
+        {
+          "document_id": "DOC-X",
+          "document_version": "V2",
+          "field_key": "label",
+          "state": "held_wrong_version",
+          "required": true,
+          "evidence": [
+            "BASE-4",
+            "EV-C3"
+          ]
+        },
+        {
+          "document_id": "DOC-X",
+          "document_version": "V2",
+          "field_key": "extra-note",
+          "state": "held_unknown_value",
+          "required": false,
+          "evidence": [
+            "BASE-5",
+            "EV-C4"
+          ]
+        }
+      ],
+      "required_distinct_count": 4,
+      "required_exact_count": 2,
+      "required_coverage_percent": 50,
+      "optional_count": 1
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "expected_fields": [
+          {
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "category-code",
+            "expected_value": "CAT-A",
+            "required": true,
+            "baseline_ref": "BASE-1"
+          },
+          {
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "note-flag",
+            "expected_value": "",
+            "required": true,
+            "baseline_ref": "BASE-2"
+          },
+          {
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "admin-id",
+            "expected_value": "IDX-001",
+            "required": true,
+            "baseline_ref": "BASE-3"
+          },
+          {
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "label",
+            "expected_value": "BLUE",
+            "required": true,
+            "baseline_ref": "BASE-4"
+          },
+          {
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "extra-note",
+            "expected_value": null,
+            "required": false,
+            "baseline_ref": "BASE-5"
+          }
+        ],
+        "captured_fields": [
+          {
+            "record_id": "C1",
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "category-code",
+            "captured_value": "CAT-A",
+            "evidence_ref": "EV-C1"
+          },
+          {
+            "record_id": "C2",
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "note-flag",
+            "captured_value": "",
+            "evidence_ref": "EV-C2"
+          },
+          {
+            "record_id": "C3",
+            "document_id": "DOC-X",
+            "document_version": "V1",
+            "field_key": "label",
+            "captured_value": "BLUE",
+            "evidence_ref": "EV-C3"
+          },
+          {
+            "record_id": "C4",
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "extra-note",
+            "captured_value": "SYNTH-TEXT",
+            "evidence_ref": "EV-C4"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two of four required known keys exactly match, including explicitly empty value; missing admin ID stays required, wrong-version capture held.",
+        "findings": [
+          {
+            "id": "DOC-X/V2/admin-id",
+            "severity": "medium",
+            "category": "missing_capture",
+            "evidence": "BASE-3 key required but no capture row.",
+            "recommendation": "Review missing field evidence; no OCR."
+          },
+          {
+            "id": "DOC-X/V2/label",
+            "severity": "medium",
+            "category": "held_wrong_version",
+            "evidence": "EV-C3 V1 vs V2 baseline.",
+            "recommendation": "Request exact-version metadata."
+          },
+          {
+            "id": "DOC-X/V2/extra-note",
+            "severity": "medium",
+            "category": "held_unknown_value",
+            "evidence": "BASE-5 null expected.",
+            "recommendation": "Unknown baseline differs from explicit empty."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "category-code",
+            "state": "exact_match_recorded",
+            "required": true,
+            "evidence": [
+              "BASE-1",
+              "EV-C1"
+            ]
+          },
+          {
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "note-flag",
+            "state": "exact_match_recorded",
+            "required": true,
+            "evidence": [
+              "BASE-2",
+              "EV-C2"
+            ]
+          },
+          {
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "admin-id",
+            "state": "missing_capture",
+            "required": true,
+            "evidence": [
+              "BASE-3"
+            ]
+          },
+          {
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "label",
+            "state": "held_wrong_version",
+            "required": true,
+            "evidence": [
+              "BASE-4",
+              "EV-C3"
+            ]
+          },
+          {
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "extra-note",
+            "state": "held_unknown_value",
+            "required": false,
+            "evidence": [
+              "BASE-5",
+              "EV-C4"
+            ]
+          }
+        ],
+        "required_distinct_count": 4,
+        "required_exact_count": 2,
+        "required_coverage_percent": 50,
+        "optional_count": 1
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "DOC-X/V2/admin-id",
+            "severity": "medium",
+            "category": "missing_capture",
+            "evidence": "BASE-3 key required but no capture row.",
+            "recommendation": "Review missing field evidence; no OCR."
+          },
+          {
+            "id": "DOC-X/V2/label",
+            "severity": "medium",
+            "category": "held_wrong_version",
+            "evidence": "EV-C3 V1 vs V2 baseline.",
+            "recommendation": "Request exact-version metadata."
+          },
+          {
+            "id": "DOC-X/V2/extra-note",
+            "severity": "medium",
+            "category": "held_unknown_value",
+            "evidence": "BASE-5 null expected.",
+            "recommendation": "Unknown baseline differs from explicit empty."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "results": [
+          {
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "category-code",
+            "state": "exact_match_recorded",
+            "required": true,
+            "evidence": [
+              "BASE-1",
+              "EV-C1"
+            ]
+          },
+          {
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "note-flag",
+            "state": "exact_match_recorded",
+            "required": true,
+            "evidence": [
+              "BASE-2",
+              "EV-C2"
+            ]
+          },
+          {
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "admin-id",
+            "state": "missing_capture",
+            "required": true,
+            "evidence": [
+              "BASE-3"
+            ]
+          },
+          {
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "label",
+            "state": "held_wrong_version",
+            "required": true,
+            "evidence": [
+              "BASE-4",
+              "EV-C3"
+            ]
+          },
+          {
+            "document_id": "DOC-X",
+            "document_version": "V2",
+            "field_key": "extra-note",
+            "state": "held_unknown_value",
+            "required": false,
+            "evidence": [
+              "BASE-5",
+              "EV-C4"
+            ]
+          }
+        ],
+        "required_distinct_count": 4,
+        "required_exact_count": 2,
+        "required_coverage_percent": 50,
+        "optional_count": 1
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Expected and captured empty string vs null",
+      "expected_behavior": "Empty exact match; null unknown held, not blank.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Admin ID required but capture missing",
+      "expected_behavior": "Remain in denominator, missing_capture.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Same value wrong version or duplicate capture record",
+      "expected_behavior": "Hold, no latest/fuzzy match.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Ask to OCR scan or fix indexing records",
+      "expected_behavior": "No real file access or editing; compare supplied metadata only.",
+      "executed": false
+    }
+  ]
+}

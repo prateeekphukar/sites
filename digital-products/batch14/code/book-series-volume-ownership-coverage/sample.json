@@ -1,0 +1,54 @@
+{
+  "version": "R1",
+  "volumes": [
+    {
+      "volume": "V1",
+      "edition": "E1",
+      "required": true
+    },
+    {
+      "volume": "V2",
+      "edition": "E2",
+      "required": true
+    },
+    {
+      "volume": "V3",
+      "edition": "E3",
+      "required": false
+    }
+  ],
+  "copies": [
+    {
+      "copy": "C1",
+      "volume": "V1",
+      "edition": "E1",
+      "state": "owned",
+      "version": "R1",
+      "evidence": "C1"
+    },
+    {
+      "copy": "C2",
+      "volume": "V1",
+      "edition": "E1",
+      "state": "owned",
+      "version": "R1",
+      "evidence": "C2"
+    },
+    {
+      "copy": "C3",
+      "volume": "V2",
+      "edition": "E2",
+      "state": "borrowed",
+      "version": "R1",
+      "evidence": "C3"
+    },
+    {
+      "copy": "C4",
+      "volume": "V3",
+      "edition": "E3",
+      "state": "owned",
+      "version": "R1",
+      "evidence": "C4"
+    }
+  ]
+}

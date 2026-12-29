@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trip Settlement Record Balance Reconcile Input",
+  "type": "object",
+  "properties": {
+    "trip_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "declared_currency": {
+      "type": "string",
+      "minLength": 1
+    },
+    "opening_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cutoff": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "approved_opening_roster": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "participant_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "opening_net_minor": {
+            "type": "integer"
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approval_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "participant_alias",
+          "opening_net_minor",
+          "currency",
+          "approval_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "recorded_transfers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "transfer_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "payer_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "payee_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "amount_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recorded_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "transfer_id",
+          "payer_alias",
+          "payee_alias",
+          "amount_minor",
+          "currency",
+          "recorded_at",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "trip_alias",
+    "declared_currency",
+    "opening_at",
+    "cutoff",
+    "approved_opening_roster",
+    "recorded_transfers"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,168 @@
+{
+  "review": {
+    "trip_alias": "TRIP1",
+    "version": "V2",
+    "currency": "USD",
+    "minor_units_per_major": 100,
+    "expense_inventory_complete": true,
+    "share_snapshot_complete": true,
+    "participants": [
+      "P1",
+      "P2",
+      "P3"
+    ]
+  },
+  "expenses": [
+    {
+      "expense_id": "E1",
+      "version": "V2",
+      "currency": "USD",
+      "payer": "P1",
+      "paid_minor": 1000,
+      "receipt_ref": "REC1",
+      "intended_participants": [
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "expense_id": "E2",
+      "version": "V2",
+      "currency": "USD",
+      "payer": "P2",
+      "paid_minor": 600,
+      "receipt_ref": "REC2",
+      "intended_participants": [
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "expense_id": "E3",
+      "version": "V2",
+      "currency": "USD",
+      "payer": "P3",
+      "paid_minor": 900,
+      "receipt_ref": "REC3",
+      "intended_participants": [
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "expense_id": "E4",
+      "version": "V2",
+      "currency": "USD",
+      "payer": "P1",
+      "paid_minor": 300,
+      "receipt_ref": "REC4",
+      "intended_participants": [
+        "P1",
+        "P2",
+        "P3"
+      ]
+    }
+  ],
+  "shares": [
+    {
+      "share_id": "S1",
+      "expense_id": "E1",
+      "version": "V2",
+      "currency": "USD",
+      "participant": "P1",
+      "share_minor": 200
+    },
+    {
+      "share_id": "S2",
+      "expense_id": "E1",
+      "version": "V2",
+      "currency": "USD",
+      "participant": "P2",
+      "share_minor": 800
+    },
+    {
+      "share_id": "S3",
+      "expense_id": "E1",
+      "version": "V2",
+      "currency": "USD",
+      "participant": "P3",
+      "share_minor": 0
+    },
+    {
+      "share_id": "S4",
+      "expense_id": "E2",
+      "version": "V2",
+      "currency": "USD",
+      "participant": "P1",
+      "share_minor": 300
+    },
+    {
+      "share_id": "S5",
+      "expense_id": "E2",
+      "version": "V2",
+      "currency": "USD",
+      "participant": "P2",
+      "share_minor": 200
+    },
+    {
+      "share_id": "S6",
+      "expense_id": "E2",
+      "version": "V2",
+      "currency": "USD",
+      "participant": "P3",
+      "share_minor": 100
+    },
+    {
+      "share_id": "S7",
+      "expense_id": "E3",
+      "version": "V2",
+      "currency": "USD",
+      "participant": "P1",
+      "share_minor": 400
+    },
+    {
+      "share_id": "S8",
+      "expense_id": "E3",
+      "version": "V2",
+      "currency": "USD",
+      "participant": "P2",
+      "share_minor": 400
+    },
+    {
+      "share_id": "S9",
+      "expense_id": "E3",
+      "version": "V2",
+      "currency": "USD",
+      "participant": "P3",
+      "share_minor": 0
+    },
+    {
+      "share_id": "S10",
+      "expense_id": "E4",
+      "version": "V2",
+      "currency": "USD",
+      "participant": "P1",
+      "share_minor": 100
+    },
+    {
+      "share_id": "",
+      "expense_id": "E4",
+      "version": "V2",
+      "currency": "USD",
+      "participant": "P2",
+      "share_minor": 100
+    },
+    {
+      "share_id": "S12",
+      "expense_id": "E4",
+      "version": "V2",
+      "currency": "USD",
+      "participant": "P3",
+      "share_minor": 100
+    }
+  ],
+  "review_scope": "record allocation arithmetic only"
+}

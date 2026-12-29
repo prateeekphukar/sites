@@ -1,0 +1,9 @@
+Row ref,Document alias,Expected version,Expected pages,Source ordinal,Record ID,Observed version,Exported position,Evidence ref,Outcome,Review note
+ROW1,DOC-A,V2,6,1,R1,V2,1,EV1,Matched recorded,Exact
+ROW2,DOC-A,V2,6,2,R2,V2,3,EV2,Out of order,Source2→position3
+ROW3,DOC-A,V2,6,3,R3,V2,2,EV3,Out of order,Source3→position2
+ROW4,DOC-A,V2,6,4,R4,V2,4,EV4,Hold,Duplicate source and position
+ROW5,DOC-A,V2,6,4,R4b,V2,4,EV4B,Hold,Duplicate source and position
+ROW6,DOC-A,V2,6,5,,V2,5,EV5,Hold,Known ordinal missing administrative ID
+REQ6,DOC-A,V2,6,6,,,,,Missing record,Expected original6 absent
+ROW7,DOC-A,V2,6,7,R7,V1,6,EV7,Unexpected hold,"Ordinal exceeds expected, wrong version"

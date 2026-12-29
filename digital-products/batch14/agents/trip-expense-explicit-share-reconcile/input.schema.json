@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trip Expense Explicit Share Reconcile Input",
+  "type": "object",
+  "properties": {
+    "trip_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 1
+    },
+    "participant_aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "expenses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "expense_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "payer_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "paid_minor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "expense_id",
+          "version",
+          "payer_alias",
+          "paid_minor",
+          "currency",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "explicit_shares": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "share_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expense_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expense_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "participant_alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "share_minor": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "required": [
+          "share_id",
+          "expense_id",
+          "expense_version",
+          "participant_alias",
+          "share_minor",
+          "currency",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "trip_alias",
+    "currency",
+    "participant_aliases",
+    "expenses",
+    "explicit_shares"
+  ],
+  "additionalProperties": false
+}

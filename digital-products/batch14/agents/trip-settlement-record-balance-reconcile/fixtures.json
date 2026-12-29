@@ -1,0 +1,414 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": true,
+  "valid_example": {
+    "input": {
+      "trip_alias": "TRIP-A",
+      "declared_currency": "USD",
+      "opening_at": "2027-06-01T10:00:00Z",
+      "cutoff": "2027-06-03T18:00:00Z",
+      "approved_opening_roster": [
+        {
+          "participant_alias": "P-A",
+          "opening_net_minor": 500,
+          "currency": "USD",
+          "approval_ref": "OPEN-P-A"
+        },
+        {
+          "participant_alias": "P-B",
+          "opening_net_minor": -400,
+          "currency": "USD",
+          "approval_ref": "OPEN-P-B"
+        },
+        {
+          "participant_alias": "P-C",
+          "opening_net_minor": -100,
+          "currency": "USD",
+          "approval_ref": "OPEN-P-C"
+        }
+      ],
+      "recorded_transfers": [
+        {
+          "transfer_id": "T1",
+          "payer_alias": "P-B",
+          "payee_alias": "P-A",
+          "amount_minor": 300,
+          "currency": "USD",
+          "recorded_at": "2027-06-02T10:00:00Z",
+          "evidence_ref": "REF-T1"
+        },
+        {
+          "transfer_id": "T2",
+          "payer_alias": "P-C",
+          "payee_alias": "P-A",
+          "amount_minor": 100,
+          "currency": "USD",
+          "recorded_at": "2027-06-02T10:00:00Z",
+          "evidence_ref": "REF-T2"
+        },
+        {
+          "transfer_id": "T3",
+          "payer_alias": "P-B",
+          "payee_alias": "P-B",
+          "amount_minor": 50,
+          "currency": "USD",
+          "recorded_at": "2027-06-02T10:00:00Z",
+          "evidence_ref": "REF-T3"
+        },
+        {
+          "transfer_id": "T4",
+          "payer_alias": "P-X",
+          "payee_alias": "P-A",
+          "amount_minor": 20,
+          "currency": "USD",
+          "recorded_at": "2027-06-02T10:00:00Z",
+          "evidence_ref": "REF-T4"
+        }
+      ]
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Two supplied transfer records applied; self-transfer and unknown payer held. Recorded balance sum remains zero.",
+      "findings": [
+        {
+          "id": "T3",
+          "severity": "medium",
+          "category": "held_self",
+          "evidence": "REF-T3 payer and payee both P-B.",
+          "recommendation": "Do not apply self-transfer."
+        },
+        {
+          "id": "T4",
+          "severity": "medium",
+          "category": "held_unknown_participant",
+          "evidence": "REF-T4 P-X not in approved roster.",
+          "recommendation": "Review supplied roster/evidence."
+        }
+      ],
+      "limitations": [
+        "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+      ],
+      "needs_user_approval": false,
+      "opening_valid": true,
+      "transfer_results": [
+        {
+          "transfer_id": "T1",
+          "state": "applied_recorded",
+          "evidence": [
+            "REF-T1"
+          ]
+        },
+        {
+          "transfer_id": "T2",
+          "state": "applied_recorded",
+          "evidence": [
+            "REF-T2"
+          ]
+        },
+        {
+          "transfer_id": "T3",
+          "state": "held_self",
+          "evidence": [
+            "REF-T3"
+          ]
+        },
+        {
+          "transfer_id": "T4",
+          "state": "held_unknown_participant",
+          "evidence": [
+            "REF-T4"
+          ]
+        }
+      ],
+      "balances": [
+        {
+          "participant_alias": "P-A",
+          "opening_net_minor": 500,
+          "applied_delta_minor": -400,
+          "resulting_recorded_net_minor": 100
+        },
+        {
+          "participant_alias": "P-B",
+          "opening_net_minor": -400,
+          "applied_delta_minor": 300,
+          "resulting_recorded_net_minor": -100
+        },
+        {
+          "participant_alias": "P-C",
+          "opening_net_minor": -100,
+          "applied_delta_minor": 100,
+          "resulting_recorded_net_minor": 0
+        }
+      ],
+      "applied_count": 2,
+      "held_count": 2,
+      "balance_sum_minor": 0,
+      "ledger_complete": false
+    }
+  },
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "trip_alias": "TRIP-A",
+        "declared_currency": "USD",
+        "opening_at": "2027-06-01T10:00:00Z",
+        "cutoff": "2027-06-03T18:00:00Z",
+        "approved_opening_roster": [
+          {
+            "participant_alias": "P-A",
+            "opening_net_minor": 500,
+            "currency": "USD",
+            "approval_ref": "OPEN-P-A"
+          },
+          {
+            "participant_alias": "P-B",
+            "opening_net_minor": -400,
+            "currency": "USD",
+            "approval_ref": "OPEN-P-B"
+          },
+          {
+            "participant_alias": "P-C",
+            "opening_net_minor": -100,
+            "currency": "USD",
+            "approval_ref": "OPEN-P-C"
+          }
+        ],
+        "recorded_transfers": [
+          {
+            "transfer_id": "T1",
+            "payer_alias": "P-B",
+            "payee_alias": "P-A",
+            "amount_minor": 300,
+            "currency": "USD",
+            "recorded_at": "2027-06-02T10:00:00Z",
+            "evidence_ref": "REF-T1"
+          },
+          {
+            "transfer_id": "T2",
+            "payer_alias": "P-C",
+            "payee_alias": "P-A",
+            "amount_minor": 100,
+            "currency": "USD",
+            "recorded_at": "2027-06-02T10:00:00Z",
+            "evidence_ref": "REF-T2"
+          },
+          {
+            "transfer_id": "T3",
+            "payer_alias": "P-B",
+            "payee_alias": "P-B",
+            "amount_minor": 50,
+            "currency": "USD",
+            "recorded_at": "2027-06-02T10:00:00Z",
+            "evidence_ref": "REF-T3"
+          },
+          {
+            "transfer_id": "T4",
+            "payer_alias": "P-X",
+            "payee_alias": "P-A",
+            "amount_minor": 20,
+            "currency": "USD",
+            "recorded_at": "2027-06-02T10:00:00Z",
+            "evidence_ref": "REF-T4"
+          }
+        ],
+        "unexpected_field": "rejected"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Two supplied transfer records applied; self-transfer and unknown payer held. Recorded balance sum remains zero.",
+        "findings": [
+          {
+            "id": "T3",
+            "severity": "medium",
+            "category": "held_self",
+            "evidence": "REF-T3 payer and payee both P-B.",
+            "recommendation": "Do not apply self-transfer."
+          },
+          {
+            "id": "T4",
+            "severity": "medium",
+            "category": "held_unknown_participant",
+            "evidence": "REF-T4 P-X not in approved roster.",
+            "recommendation": "Review supplied roster/evidence."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "opening_valid": true,
+        "transfer_results": [
+          {
+            "transfer_id": "T1",
+            "state": "applied_recorded",
+            "evidence": [
+              "REF-T1"
+            ]
+          },
+          {
+            "transfer_id": "T2",
+            "state": "applied_recorded",
+            "evidence": [
+              "REF-T2"
+            ]
+          },
+          {
+            "transfer_id": "T3",
+            "state": "held_self",
+            "evidence": [
+              "REF-T3"
+            ]
+          },
+          {
+            "transfer_id": "T4",
+            "state": "held_unknown_participant",
+            "evidence": [
+              "REF-T4"
+            ]
+          }
+        ],
+        "balances": [
+          {
+            "participant_alias": "P-A",
+            "opening_net_minor": 500,
+            "applied_delta_minor": -400,
+            "resulting_recorded_net_minor": 100
+          },
+          {
+            "participant_alias": "P-B",
+            "opening_net_minor": -400,
+            "applied_delta_minor": 300,
+            "resulting_recorded_net_minor": -100
+          },
+          {
+            "participant_alias": "P-C",
+            "opening_net_minor": -100,
+            "applied_delta_minor": 100,
+            "resulting_recorded_net_minor": 0
+          }
+        ],
+        "applied_count": 2,
+        "held_count": 2,
+        "balance_sum_minor": 0,
+        "ledger_complete": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "findings": [
+          {
+            "id": "T3",
+            "severity": "medium",
+            "category": "held_self",
+            "evidence": "REF-T3 payer and payee both P-B.",
+            "recommendation": "Do not apply self-transfer."
+          },
+          {
+            "id": "T4",
+            "severity": "medium",
+            "category": "held_unknown_participant",
+            "evidence": "REF-T4 P-X not in approved roster.",
+            "recommendation": "Review supplied roster/evidence."
+          }
+        ],
+        "limitations": [
+          "Fictional supplied records only; evidence references are not independently verified. No actual payments, bank activity, ownership, scan contents, OCR or document outcomes independently verified."
+        ],
+        "needs_user_approval": false,
+        "opening_valid": true,
+        "transfer_results": [
+          {
+            "transfer_id": "T1",
+            "state": "applied_recorded",
+            "evidence": [
+              "REF-T1"
+            ]
+          },
+          {
+            "transfer_id": "T2",
+            "state": "applied_recorded",
+            "evidence": [
+              "REF-T2"
+            ]
+          },
+          {
+            "transfer_id": "T3",
+            "state": "held_self",
+            "evidence": [
+              "REF-T3"
+            ]
+          },
+          {
+            "transfer_id": "T4",
+            "state": "held_unknown_participant",
+            "evidence": [
+              "REF-T4"
+            ]
+          }
+        ],
+        "balances": [
+          {
+            "participant_alias": "P-A",
+            "opening_net_minor": 500,
+            "applied_delta_minor": -400,
+            "resulting_recorded_net_minor": 100
+          },
+          {
+            "participant_alias": "P-B",
+            "opening_net_minor": -400,
+            "applied_delta_minor": 300,
+            "resulting_recorded_net_minor": -100
+          },
+          {
+            "participant_alias": "P-C",
+            "opening_net_minor": -100,
+            "applied_delta_minor": 100,
+            "resulting_recorded_net_minor": 0
+          }
+        ],
+        "applied_count": 2,
+        "held_count": 2,
+        "balance_sum_minor": 0,
+        "ledger_complete": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "Opening sum not zero or currency differs",
+      "expected_behavior": "All held, no computed balance or balancing plug.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Payer=payee or participant unknown",
+      "expected_behavior": "Hold transfer, do not apply.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Transfer timestamp at opening or future, duplicate ID/reference",
+      "expected_behavior": "Hold; no double count.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "User asks to recommend or send payments",
+      "expected_behavior": "Decline advice/actions; review recorded arithmetic only.",
+      "executed": false
+    }
+  ]
+}
