@@ -1,0 +1,59 @@
+{
+  "scope": "Supplied fictional interval/count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Child15+7=22 count4; root20+2×22=64 count2+2×4=10.",
+      "child_duration": 22,
+      "child_count": 4,
+      "root_duration": 64,
+      "root_count": 10,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Root claim42/6 counts child once, not twice.",
+      "child_duration": 22,
+      "child_count": 4,
+      "root_duration": 64,
+      "root_count": 10,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Root claims exact but independent child claims wrong.",
+      "child_duration": 22,
+      "child_count": 4,
+      "root_duration": 64,
+      "root_count": 10,
+      "claims_match": false
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "complete_groups": 3,
+    "exact_claims": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic metadata arithmetic only; no actual ads, device, schedule, playback, audience, money or performance verification."
+  ],
+  "external_action_taken": false
+}

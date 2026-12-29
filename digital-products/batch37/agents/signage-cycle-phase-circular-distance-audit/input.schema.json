@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signage Cycle Phase Circular Distance Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "ms"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "period": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000000
+    },
+    "elapsed_a": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "elapsed_b": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "tolerance": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "claimed_phase_a": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "claimed_phase_b": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "claimed_circular_distance": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "claimed_within": {
+      "type": "boolean"
+    },
+    "screen_a_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "screen_b_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "screen_a_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "screen_b_evidence": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "period",
+    "elapsed_a",
+    "elapsed_b",
+    "tolerance",
+    "claimed_phase_a",
+    "claimed_phase_b",
+    "claimed_circular_distance",
+    "claimed_within",
+    "screen_a_alias",
+    "screen_b_alias",
+    "screen_a_evidence",
+    "screen_b_evidence"
+  ],
+  "additionalProperties": false
+}

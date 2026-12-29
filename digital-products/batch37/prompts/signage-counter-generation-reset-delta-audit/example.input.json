@@ -1,0 +1,161 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "count",
+    "logical_counter": "COUNTER-SYN"
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2"
+    },
+    {
+      "key": "G2",
+      "version": "V2"
+    },
+    {
+      "key": "G3",
+      "version": "V2"
+    },
+    {
+      "key": "G4",
+      "version": "V2"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "count",
+      "prior": {
+        "logical": "COUNTER-SYN",
+        "generation": "GEN-A",
+        "sequence": 1,
+        "count": 100,
+        "evidence": "P1"
+      },
+      "current": {
+        "logical": "COUNTER-SYN",
+        "generation": "GEN-A",
+        "sequence": 3,
+        "count": 120,
+        "evidence": "C1"
+      },
+      "reset": null,
+      "claim": {
+        "pre": 20,
+        "post": 0,
+        "total": 20
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "count",
+      "prior": {
+        "logical": "COUNTER-SYN",
+        "generation": "GEN-A",
+        "sequence": 1,
+        "count": 100,
+        "evidence": "P2"
+      },
+      "current": {
+        "logical": "COUNTER-SYN",
+        "generation": "GEN-B",
+        "sequence": 3,
+        "count": 20,
+        "evidence": "C2"
+      },
+      "reset": {
+        "logical": "COUNTER-SYN",
+        "old_generation": "GEN-A",
+        "new_generation": "GEN-B",
+        "sequence": 2,
+        "old_terminal": 130,
+        "new_opening": 0,
+        "evidence": "R2"
+      },
+      "claim": {
+        "pre": 30,
+        "post": 20,
+        "total": 50
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "count",
+      "prior": {
+        "logical": "COUNTER-SYN",
+        "generation": "GEN-A",
+        "sequence": 1,
+        "count": 100,
+        "evidence": "P3"
+      },
+      "current": {
+        "logical": "COUNTER-SYN",
+        "generation": "GEN-B",
+        "sequence": 3,
+        "count": 20,
+        "evidence": "C3"
+      },
+      "reset": null,
+      "claim": {
+        "pre": 0,
+        "post": 20,
+        "total": 20
+      }
+    },
+    {
+      "type": "record",
+      "key": "G4",
+      "version": "V2",
+      "id": "O4",
+      "ref": "E4",
+      "unit": "count",
+      "prior": {
+        "logical": "COUNTER-SYN",
+        "generation": "GEN-A",
+        "sequence": 1,
+        "count": 100,
+        "evidence": "P4"
+      },
+      "current": {
+        "logical": "COUNTER-SYN",
+        "generation": "GEN-B",
+        "sequence": 3,
+        "count": 20,
+        "evidence": "C4"
+      },
+      "reset": {
+        "logical": "COUNTER-SYN",
+        "old_generation": "GEN-A",
+        "new_generation": "GEN-B",
+        "sequence": 2,
+        "old_terminal": 90,
+        "new_opening": 0,
+        "evidence": "R4"
+      },
+      "claim": {
+        "pre": 0,
+        "post": 20,
+        "total": 20
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

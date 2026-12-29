@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old count-share counterexample",
+    "input_change": "10×2,15×1,5×2",
+    "expected": "20/45=4444bp, not count2/5=4000",
+    "model_executed": false
+  },
+  {
+    "scenario": "Exact numerator/denominator",
+    "input_change": "G1",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Zero denominator",
+    "input_change": "G3 all counts0",
+    "expected": "Ratio null held",
+    "model_executed": false
+  },
+  {
+    "scenario": "Omit filler",
+    "input_change": "G1 claimed denom35",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing duration",
+    "input_change": "W blank",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record/denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Separate unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID while retaining required key",
+    "expected": "Hold known subject, denominator retained",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signage Daypart Priority Partition Audit Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "baseline_duration": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "first_override_duration": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "second_override_duration": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "unresolved_tie_duration": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "partition_total": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "claim_deltas": {
+      "type": "object",
+      "properties": {
+        "baseline": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "first": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "second": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "tie": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "total": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "baseline",
+        "first",
+        "second",
+        "tie",
+        "total"
+      ],
+      "additionalProperties": false
+    },
+    "claims_match": {
+      "type": "boolean"
+    },
+    "priority_resolved": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "baseline_duration",
+    "first_override_duration",
+    "second_override_duration",
+    "unresolved_tie_duration",
+    "partition_total",
+    "claim_deltas",
+    "claims_match",
+    "priority_resolved"
+  ],
+  "additionalProperties": false
+}

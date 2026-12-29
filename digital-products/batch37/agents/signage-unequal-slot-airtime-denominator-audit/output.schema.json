@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signage Unequal Slot Airtime Denominator Audit Output",
+  "type": "object",
+  "properties": {
+    "status": {
+      "enum": [
+        "ready",
+        "needs_information",
+        "blocked"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "needs_user_approval": {
+      "const": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needed_clarification": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "category",
+          "source_key",
+          "evidence",
+          "needed_clarification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "target_duration": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "full_duration": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "target_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "full_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "airtime_share_bps": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "count_share_bps_diagnostic": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "target_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "full_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "share_delta": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "claims_match": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "status",
+    "summary",
+    "limitations",
+    "needs_user_approval",
+    "findings",
+    "target_duration",
+    "full_duration",
+    "target_count",
+    "full_count",
+    "airtime_share_bps",
+    "count_share_bps_diagnostic",
+    "target_delta",
+    "full_delta",
+    "share_delta",
+    "claims_match"
+  ],
+  "additionalProperties": false
+}

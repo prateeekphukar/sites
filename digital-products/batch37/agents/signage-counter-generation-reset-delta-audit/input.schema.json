@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signage Counter Generation Reset Delta Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "count"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "counter_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prior": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "generation",
+        "sequence",
+        "value",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "current": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000000
+        },
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "generation",
+        "sequence",
+        "value",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "reset": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "counter_alias": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prior_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "current_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "from_generation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "to_generation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sequence": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000000
+            },
+            "old_terminal": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "new_opening": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "counter_alias",
+            "prior_id",
+            "current_id",
+            "from_generation",
+            "to_generation",
+            "sequence",
+            "old_terminal",
+            "new_opening",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "claimed_pre": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "claimed_post": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+    },
+    "claimed_total": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000000000
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "counter_alias",
+    "prior",
+    "current",
+    "reset",
+    "claimed_pre",
+    "claimed_post",
+    "claimed_total"
+  ],
+  "additionalProperties": false
+}

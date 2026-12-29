@@ -1,0 +1,113 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "s",
+    "ratio_unit": "basis points"
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2"
+    },
+    {
+      "key": "G2",
+      "version": "V2"
+    },
+    {
+      "key": "G3",
+      "version": "V2"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "s",
+      "slots": [
+        {
+          "alias": "TARGET",
+          "duration": 10,
+          "count": 2
+        },
+        {
+          "alias": "HOUSE",
+          "duration": 15,
+          "count": 1
+        },
+        {
+          "alias": "FILLER",
+          "duration": 5,
+          "count": 2
+        }
+      ],
+      "claim_num": 20,
+      "claim_den": 45,
+      "claim_bps": 4444
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "s",
+      "slots": [
+        {
+          "alias": "TARGET",
+          "duration": 10,
+          "count": 2
+        },
+        {
+          "alias": "HOUSE",
+          "duration": 15,
+          "count": 1
+        },
+        {
+          "alias": "FILLER",
+          "duration": 5,
+          "count": 2
+        }
+      ],
+      "claim_num": 20,
+      "claim_den": 45,
+      "claim_bps": 4000
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "s",
+      "slots": [
+        {
+          "alias": "TARGET",
+          "duration": 10,
+          "count": 0
+        },
+        {
+          "alias": "HOUSE",
+          "duration": 15,
+          "count": 0
+        },
+        {
+          "alias": "FILLER",
+          "duration": 5,
+          "count": 0
+        }
+      ],
+      "claim_num": 0,
+      "claim_den": 0,
+      "claim_bps": null
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

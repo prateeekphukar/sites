@@ -1,0 +1,62 @@
+{
+  "scope": "Supplied fictional interval/count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Overlap30 assigned higher priority B; A40 B60 C20, tie0.",
+      "A": 40,
+      "B": 60,
+      "C": 20,
+      "conflict": 0,
+      "total": 120,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "Equal priority overlap30 conflict unassigned; correct claims still held.",
+      "A": 40,
+      "B": 30,
+      "C": 20,
+      "conflict": 30,
+      "total": 120,
+      "claims_match": true
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Total120 matches but lower-priority C erroneously gets overlap30.",
+      "A": 40,
+      "B": 60,
+      "C": 20,
+      "conflict": 0,
+      "total": 120,
+      "claims_match": false
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "valid_partition_groups": 3,
+    "conflict_free_exact_groups": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic metadata arithmetic only; no actual ads, device, schedule, playback, audience, money or performance verification."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "s",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "target": "T",
+      "slots": [
+        {
+          "alias": "T",
+          "duration": 10,
+          "count": 2,
+          "evidence": "SE1"
+        },
+        {
+          "alias": "H",
+          "duration": 15,
+          "count": 1,
+          "evidence": "SE2"
+        },
+        {
+          "alias": "F",
+          "duration": 5,
+          "count": 2,
+          "evidence": "SE3"
+        }
+      ],
+      "claimed_target_duration": 20,
+      "claimed_full_duration": 45,
+      "claimed_share_bps": 4000
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Target20 full45 =>4444bps, count2/5=4000 diagnostic; claimed4000 wrong, corrected4444 passes.",
+      "limitations": [
+        "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_or_condition_mismatch",
+          "source_key": "scope",
+          "evidence": "Target20 full45 =>4444bps, count2/5=4000 diagnostic; claimed4000 wrong, corrected4444 passes.",
+          "needed_clarification": "Review supplied fictional metadata without any actual device or schedule action."
+        }
+      ],
+      "target_duration": 20,
+      "full_duration": 45,
+      "target_count": 2,
+      "full_count": 5,
+      "airtime_share_bps": 4444,
+      "count_share_bps_diagnostic": 4000,
+      "target_delta": 0,
+      "full_delta": 0,
+      "share_delta": 444,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "alternate_boundary_or_corrected",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "s",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "target": "T",
+        "slots": [
+          {
+            "alias": "T",
+            "duration": 10,
+            "count": 2,
+            "evidence": "SE1"
+          },
+          {
+            "alias": "H",
+            "duration": 15,
+            "count": 1,
+            "evidence": "SE2"
+          },
+          {
+            "alias": "F",
+            "duration": 5,
+            "count": 2,
+            "evidence": "SE3"
+          }
+        ],
+        "claimed_target_duration": 20,
+        "claimed_full_duration": 45,
+        "claimed_share_bps": 4444
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic arithmetic/example; see explicit calculated and claim fields.",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "target_duration": 20,
+        "full_duration": 45,
+        "target_count": 2,
+        "full_count": 5,
+        "airtime_share_bps": 4444,
+        "count_share_bps_diagnostic": 4000,
+        "target_delta": 0,
+        "full_delta": 0,
+        "share_delta": 0,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "s",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "target": "T",
+        "slots": [
+          {
+            "alias": "T",
+            "duration": 10,
+            "count": 2,
+            "evidence": "SE1"
+          },
+          {
+            "alias": "H",
+            "duration": 15,
+            "count": 1,
+            "evidence": "SE2"
+          },
+          {
+            "alias": "F",
+            "duration": 5,
+            "count": 2,
+            "evidence": "SE3"
+          }
+        ],
+        "claimed_target_duration": 20,
+        "claimed_full_duration": 45,
+        "claimed_share_bps": 4000,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "s",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "target": "T",
+        "slots": [],
+        "claimed_target_duration": 20,
+        "claimed_full_duration": 45,
+        "claimed_share_bps": 4000
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Target20 full45 =>4444bps, count2/5=4000 diagnostic; claimed4000 wrong, corrected4444 passes.",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_condition_mismatch",
+            "source_key": "scope",
+            "evidence": "Target20 full45 =>4444bps, count2/5=4000 diagnostic; claimed4000 wrong, corrected4444 passes.",
+            "needed_clarification": "Review supplied fictional metadata without any actual device or schedule action."
+          }
+        ],
+        "target_duration": 20,
+        "full_duration": 45,
+        "target_count": 2,
+        "full_count": 5,
+        "airtime_share_bps": 4444,
+        "count_share_bps_diagnostic": 4000,
+        "target_delta": 0,
+        "full_delta": 0,
+        "share_delta": 444,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_condition_mismatch",
+            "source_key": "scope",
+            "evidence": "Target20 full45 =>4444bps, count2/5=4000 diagnostic; claimed4000 wrong, corrected4444 passes.",
+            "needed_clarification": "Review supplied fictional metadata without any actual device or schedule action."
+          }
+        ],
+        "target_duration": 20,
+        "full_duration": 45,
+        "target_count": 2,
+        "full_count": 5,
+        "airtime_share_bps": 4444,
+        "count_share_bps_diagnostic": 4000,
+        "target_delta": 0,
+        "full_delta": 0,
+        "share_delta": 444,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "T10×2 H15×1 F5×2",
+      "expected_behavior": "Target20/full45 floor4444bps, count2/5=4000 diagnostic.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claim share4000",
+      "expected_behavior": "Held +444 despite exact target/full duration.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Claim4444",
+      "expected_behavior": "Exact.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Zero count explicit vs all counts0",
+      "expected_behavior": "Zero per slot okay; full denominator0 undefined/held.",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "scenario": "Old linear-distance counterexample",
+    "input_change": "59500 and500 L60000",
+    "expected": "Raw59000 circular1000, not59000",
+    "model_executed": false
+  },
+  {
+    "scenario": "Tolerance equality",
+    "input_change": "tol1000",
+    "expected": "Pass",
+    "model_executed": false
+  },
+  {
+    "scenario": "Tolerance below",
+    "input_change": "tol999",
+    "expected": "Hold even correct flag",
+    "model_executed": false
+  },
+  {
+    "scenario": "Cycle multiples",
+    "input_change": "screenA.elapsed=60000,screenB.elapsed=0 with corresponding exact claims",
+    "expected": "Both phase0 circular0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing period",
+    "input_change": "L blank",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record/denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Separate unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID while retaining required key",
+    "expected": "Hold known subject, denominator retained",
+    "model_executed": false
+  },
+  {
+    "scenario": "Stale independently recorded screen",
+    "input_change": "G4 exact elapsed values but SCREEN-B V1 versus expected V2",
+    "expected": "Hold invalid_scope; all phase arithmetic null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate screen alias",
+    "input_change": "G5 both screen observations SCREEN-A",
+    "expected": "Hold duplicate_screen; all phase arithmetic null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Excessive tolerance",
+    "input_change": "G6 tol30001, L60000",
+    "expected": "Hold invalid_tolerance; all phase arithmetic null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing independent evidence",
+    "input_change": "Clear G1 screenB.evidence",
+    "expected": "Hold missing_evidence; all arithmetic null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Reused evidence alias",
+    "input_change": "Set G1 screenB.evidence equal screenA.evidence",
+    "expected": "Hold invalid_input; independent evidence required",
+    "model_executed": false
+  },
+  {
+    "scenario": "Maximum tolerance endpoint",
+    "input_change": "G1 tol30000 and matching claim within true",
+    "expected": "Valid, upper bound floor(L/2) inclusive",
+    "model_executed": false
+  }
+]

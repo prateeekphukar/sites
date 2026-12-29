@@ -1,0 +1,27 @@
+# Daypart priority partition audit
+
+**Manual only • Synthetic starter • Inactive**
+
+Partition each elementary half-open interval to default A, highest priority B/C, or conflict.
+
+![Workflow diagram](diagram.svg)
+
+## Setup
+1. Import workflow.json in a private authorized n8n test instance; keep inactive. Manual Trigger v1 → Synthetic fixture Code v2 → Review Code v2, JavaScript Run Once for All Items.
+2. Execute only the synthetic fixture and compare output below. No live inputs, services, credentials, or other nodes.
+3. If import fails, recreate the three built-in nodes and paste jsCode. Native import/runtime unverified.
+4. One JSON envelope. Scope scheduleAlias, revision, unit "s", version, scopeRef, effectiveAt; cutoff and evidence timestamps explicit ISO minutes with offset or Z; inclusive effectiveAt through cutoff. All input and separate claim rows require identical scope scheduleAlias/revision/unit/version, distinct recordId and evidenceRef, observedAt. Aliases trimmed nonblank up to 80 chars; arrays bounded 10000. Whole integers only. Blank never zero. Malformed envelope rejected; invalid record held.
+
+## Configuration
+records horizon positive≤1000000 s; intervals exactly2 aliases B,C, start/end whole0..horizon start<end, priority whole0..1000000; higher priority wins overlap; equal priority conflict separate. Claims A,B,C,conflict,total. Conflict held even exact.
+
+## Independent expected synthetic result and counterexample
+Horizon120; B20–80 p2 C50–100 p1 yields40/60/20/0. Equal priority yields40/30/20/30, held.
+
+Review metrics, claimsMatch, route, reason and reviewRequired. A match means only supplied fictional record arithmetic is consistent.
+
+## Limits
+Fictional signage metadata only. No actual advertisements, devices, scheduling, audience monitoring, financial claims, playback evidence, or external action.
+
+## Verification
+Run `node --test test-workflows.cjs` from parent directory. Tests execute actual embedded code in offline Node VM and compare independent predicted values. Native n8n import/runtime not verified. Original code and SVG. Official [workflow import/export](https://docs.n8n.io/workflows/export-import/) · [Manual Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.manualworkflowtrigger/) · [Code](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.code/).

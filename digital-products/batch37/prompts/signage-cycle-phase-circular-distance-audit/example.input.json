@@ -1,0 +1,226 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "ms"
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2",
+      "screenA_alias": "SCREEN-A",
+      "screenB_alias": "SCREEN-B"
+    },
+    {
+      "key": "G2",
+      "version": "V2",
+      "screenA_alias": "SCREEN-A",
+      "screenB_alias": "SCREEN-B"
+    },
+    {
+      "key": "G3",
+      "version": "V2",
+      "screenA_alias": "SCREEN-A",
+      "screenB_alias": "SCREEN-B"
+    },
+    {
+      "key": "G4",
+      "version": "V2",
+      "screenA_alias": "SCREEN-A",
+      "screenB_alias": "SCREEN-B"
+    },
+    {
+      "key": "G5",
+      "version": "V2",
+      "screenA_alias": "SCREEN-A",
+      "screenB_alias": "SCREEN-B"
+    },
+    {
+      "key": "G6",
+      "version": "V2",
+      "screenA_alias": "SCREEN-A",
+      "screenB_alias": "SCREEN-B"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "ms",
+      "L": 60000,
+      "tol": 1000,
+      "claim": {
+        "phaseA": 59500,
+        "phaseB": 500,
+        "raw": 59000,
+        "circular": 1000,
+        "within": true
+      },
+      "screenA": {
+        "alias": "SCREEN-A",
+        "version": "V2",
+        "evidence": "SA-G1",
+        "elapsed": 59500
+      },
+      "screenB": {
+        "alias": "SCREEN-B",
+        "version": "V2",
+        "evidence": "SB-G1",
+        "elapsed": 500
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "ms",
+      "L": 60000,
+      "tol": 999,
+      "claim": {
+        "phaseA": 59500,
+        "phaseB": 500,
+        "raw": 59000,
+        "circular": 1000,
+        "within": false
+      },
+      "screenA": {
+        "alias": "SCREEN-A",
+        "version": "V2",
+        "evidence": "SA-G2",
+        "elapsed": 59500
+      },
+      "screenB": {
+        "alias": "SCREEN-B",
+        "version": "V2",
+        "evidence": "SB-G2",
+        "elapsed": 500
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "ms",
+      "L": 60000,
+      "tol": 1000,
+      "claim": {
+        "phaseA": 59500,
+        "phaseB": 500,
+        "raw": 59000,
+        "circular": 59000,
+        "within": false
+      },
+      "screenA": {
+        "alias": "SCREEN-A",
+        "version": "V2",
+        "evidence": "SA-G3",
+        "elapsed": 59500
+      },
+      "screenB": {
+        "alias": "SCREEN-B",
+        "version": "V2",
+        "evidence": "SB-G3",
+        "elapsed": 500
+      }
+    },
+    {
+      "type": "record",
+      "key": "G4",
+      "version": "V2",
+      "id": "O4",
+      "ref": "E4",
+      "unit": "ms",
+      "L": 60000,
+      "tol": 1000,
+      "claim": {
+        "phaseA": 59500,
+        "phaseB": 500,
+        "raw": 59000,
+        "circular": 1000,
+        "within": true
+      },
+      "screenA": {
+        "alias": "SCREEN-A",
+        "version": "V2",
+        "evidence": "SA-G4",
+        "elapsed": 59500
+      },
+      "screenB": {
+        "alias": "SCREEN-B",
+        "version": "V1",
+        "evidence": "SB-G4",
+        "elapsed": 500
+      }
+    },
+    {
+      "type": "record",
+      "key": "G5",
+      "version": "V2",
+      "id": "O5",
+      "ref": "E5",
+      "unit": "ms",
+      "L": 60000,
+      "tol": 1000,
+      "claim": {
+        "phaseA": 59500,
+        "phaseB": 500,
+        "raw": 59000,
+        "circular": 1000,
+        "within": true
+      },
+      "screenA": {
+        "alias": "SCREEN-A",
+        "version": "V2",
+        "evidence": "SA-G5",
+        "elapsed": 59500
+      },
+      "screenB": {
+        "alias": "SCREEN-A",
+        "version": "V2",
+        "evidence": "SB-G5",
+        "elapsed": 500
+      }
+    },
+    {
+      "type": "record",
+      "key": "G6",
+      "version": "V2",
+      "id": "O6",
+      "ref": "E6",
+      "unit": "ms",
+      "L": 60000,
+      "tol": 30001,
+      "claim": {
+        "phaseA": 59500,
+        "phaseB": 500,
+        "raw": 59000,
+        "circular": 1000,
+        "within": true
+      },
+      "screenA": {
+        "alias": "SCREEN-A",
+        "version": "V2",
+        "evidence": "SA-G6",
+        "elapsed": 59500
+      },
+      "screenB": {
+        "alias": "SCREEN-B",
+        "version": "V2",
+        "evidence": "SB-G6",
+        "elapsed": 500
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

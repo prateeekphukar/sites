@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signage Nested Playlist Multiplicity Duration Audit Input",
+  "type": "object",
+  "properties": {
+    "scope_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "const": "s"
+    },
+    "admin_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "root_item": {
+      "type": "object",
+      "properties": {
+        "alias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "alias",
+        "duration",
+        "count",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "child_alias": {
+      "type": "string",
+      "minLength": 1
+    },
+    "child_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "alias": {
+            "type": "string",
+            "minLength": 1
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "alias",
+          "duration",
+          "count",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "child_repeat": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "child_evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claimed_child_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000000
+    },
+    "claimed_child_duration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000000000000
+    },
+    "claimed_root_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000000000000
+    },
+    "claimed_root_duration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "scope_alias",
+    "revision",
+    "unit",
+    "admin_id",
+    "evidence",
+    "root_item",
+    "child_alias",
+    "child_items",
+    "child_repeat",
+    "child_evidence",
+    "claimed_child_count",
+    "claimed_child_duration",
+    "claimed_root_count",
+    "claimed_root_duration"
+  ],
+  "additionalProperties": false
+}

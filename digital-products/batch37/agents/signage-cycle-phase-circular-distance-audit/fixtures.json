@@ -1,0 +1,472 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "updated fixture pending independent local validation; semantic-invalid cases require cross-field gate oracle",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "ms",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "period": 60000,
+      "elapsed_a": 59500,
+      "elapsed_b": 500,
+      "tolerance": 1000,
+      "claimed_phase_a": 59500,
+      "claimed_phase_b": 500,
+      "claimed_circular_distance": 1000,
+      "claimed_within": true,
+      "screen_a_alias": "SCREEN-A",
+      "screen_b_alias": "SCREEN-B",
+      "screen_a_evidence": "SCREEN-EV-A",
+      "screen_b_evidence": "SCREEN-EV-B"
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Phase59500 vs500 raw59000 wrap distance1000; tolerance1000 passes, tolerance999 hold even correctly claimed false.",
+      "limitations": [
+        "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "phase_a": 59500,
+      "phase_b": 500,
+      "raw_difference": 59000,
+      "circular_distance": 1000,
+      "within_tolerance": true,
+      "phase_a_delta": 0,
+      "phase_b_delta": 0,
+      "distance_delta": 0,
+      "flag_matches": true,
+      "claims_match": true
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "alternate_boundary_or_corrected",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "ms",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "period": 60000,
+        "elapsed_a": 59500,
+        "elapsed_b": 500,
+        "tolerance": 999,
+        "claimed_phase_a": 59500,
+        "claimed_phase_b": 500,
+        "claimed_circular_distance": 1000,
+        "claimed_within": false,
+        "screen_a_alias": "SCREEN-A",
+        "screen_b_alias": "SCREEN-B",
+        "screen_a_evidence": "SCREEN-EV-A",
+        "screen_b_evidence": "SCREEN-EV-B"
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Alternate synthetic arithmetic/example; see explicit calculated and claim fields.",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_condition_mismatch",
+            "source_key": "scope",
+            "evidence": "Alternate synthetic arithmetic/example; see explicit calculated and claim fields.",
+            "needed_clarification": "Review supplied fictional metadata without any actual device or schedule action."
+          }
+        ],
+        "phase_a": 59500,
+        "phase_b": 500,
+        "raw_difference": 59000,
+        "circular_distance": 1000,
+        "within_tolerance": false,
+        "phase_a_delta": 0,
+        "phase_b_delta": 0,
+        "distance_delta": 0,
+        "flag_matches": true,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "ms",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "period": 60000,
+        "elapsed_a": 59500,
+        "elapsed_b": 500,
+        "tolerance": 1000,
+        "claimed_phase_a": 59500,
+        "claimed_phase_b": 500,
+        "claimed_circular_distance": 1000,
+        "claimed_within": true,
+        "unexpected": true,
+        "screen_a_alias": "SCREEN-A",
+        "screen_b_alias": "SCREEN-B",
+        "screen_a_evidence": "SCREEN-EV-A",
+        "screen_b_evidence": "SCREEN-EV-B"
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "ms",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "period": 0,
+        "elapsed_a": 59500,
+        "elapsed_b": 500,
+        "tolerance": 1000,
+        "claimed_phase_a": 59500,
+        "claimed_phase_b": 500,
+        "claimed_circular_distance": 1000,
+        "claimed_within": true,
+        "screen_a_alias": "SCREEN-A",
+        "screen_b_alias": "SCREEN-B",
+        "screen_a_evidence": "SCREEN-EV-A",
+        "screen_b_evidence": "SCREEN-EV-B"
+      }
+    },
+    {
+      "name": "missing_screen_a_evidence",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "ms",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "period": 60000,
+        "elapsed_a": 59500,
+        "elapsed_b": 500,
+        "tolerance": 1000,
+        "claimed_phase_a": 59500,
+        "claimed_phase_b": 500,
+        "claimed_circular_distance": 1000,
+        "claimed_within": true,
+        "screen_a_alias": "SCREEN-A",
+        "screen_b_alias": "SCREEN-B",
+        "screen_b_evidence": "SCREEN-EV-B"
+      }
+    },
+    {
+      "name": "empty_screen_b_alias",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "ms",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "period": 60000,
+        "elapsed_a": 59500,
+        "elapsed_b": 500,
+        "tolerance": 1000,
+        "claimed_phase_a": 59500,
+        "claimed_phase_b": 500,
+        "claimed_circular_distance": 1000,
+        "claimed_within": true,
+        "screen_a_alias": "SCREEN-A",
+        "screen_b_alias": "",
+        "screen_a_evidence": "SCREEN-EV-A",
+        "screen_b_evidence": "SCREEN-EV-B"
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Phase59500 vs500 raw59000 wrap distance1000; tolerance1000 passes, tolerance999 hold even correctly claimed false.",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "phase_a": 59500,
+        "phase_b": 500,
+        "raw_difference": 59000,
+        "circular_distance": 1000,
+        "within_tolerance": true,
+        "phase_a_delta": 0,
+        "phase_b_delta": 0,
+        "distance_delta": 0,
+        "flag_matches": true,
+        "claims_match": true
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "ready",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "phase_a": 59500,
+        "phase_b": 500,
+        "raw_difference": 59000,
+        "circular_distance": 1000,
+        "within_tolerance": true,
+        "phase_a_delta": 0,
+        "phase_b_delta": 0,
+        "distance_delta": 0,
+        "flag_matches": true,
+        "claims_match": true
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "60000, elapsed59500/500, tol1000",
+      "expected_behavior": "Phases59500/500, raw59000 circular1000, inclusive pass.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Tolerance999, flag false correct",
+      "expected_behavior": "Claims exact but outside tolerance held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Elapsed equal or multiple periods",
+      "expected_behavior": "Phase same => distance0, not missing.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Period0 or missing tolerance",
+      "expected_behavior": "Invalid, no default timing.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-5",
+      "scenario": "Duplicate screen aliases or reused screen evidence",
+      "expected_behavior": "Hold/blocked before calculation; no phases reported.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-6",
+      "scenario": "Tolerance beyond floor(period/2), e.g. period60000 tolerance30001",
+      "expected_behavior": "Hold/blocked before calculation; do not clamp.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-7",
+      "scenario": "Odd period60001 tolerance30000",
+      "expected_behavior": "Boundary valid (floor half period); 30001 invalid.",
+      "executed": false
+    }
+  ],
+  "semantic_invalid_examples": [
+    {
+      "name": "duplicate_screen_alias",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "ms",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "period": 60000,
+        "elapsed_a": 59500,
+        "elapsed_b": 500,
+        "tolerance": 1000,
+        "claimed_phase_a": 59500,
+        "claimed_phase_b": 500,
+        "claimed_circular_distance": 1000,
+        "claimed_within": true,
+        "screen_a_alias": "SCREEN-A",
+        "screen_b_alias": "SCREEN-A",
+        "screen_a_evidence": "SCREEN-EV-A",
+        "screen_b_evidence": "SCREEN-EV-B"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic screen identity/evidence or tolerance bound; arithmetic withheld.",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "invalid_scope",
+            "source_key": "scope",
+            "evidence": "Screen identities/evidence must be distinct and tolerance at most floor(period/2).",
+            "needed_clarification": "Resolve supplied synthetic metadata; no hardware action."
+          }
+        ],
+        "phase_a": null,
+        "phase_b": null,
+        "raw_difference": null,
+        "circular_distance": null,
+        "within_tolerance": false,
+        "phase_a_delta": null,
+        "phase_b_delta": null,
+        "distance_delta": null,
+        "flag_matches": false,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "duplicate_per_screen_evidence",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "ms",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "period": 60000,
+        "elapsed_a": 59500,
+        "elapsed_b": 500,
+        "tolerance": 1000,
+        "claimed_phase_a": 59500,
+        "claimed_phase_b": 500,
+        "claimed_circular_distance": 1000,
+        "claimed_within": true,
+        "screen_a_alias": "SCREEN-A",
+        "screen_b_alias": "SCREEN-B",
+        "screen_a_evidence": "SCREEN-EV-A",
+        "screen_b_evidence": "SCREEN-EV-A"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic screen identity/evidence or tolerance bound; arithmetic withheld.",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "invalid_scope",
+            "source_key": "scope",
+            "evidence": "Screen identities/evidence must be distinct and tolerance at most floor(period/2).",
+            "needed_clarification": "Resolve supplied synthetic metadata; no hardware action."
+          }
+        ],
+        "phase_a": null,
+        "phase_b": null,
+        "raw_difference": null,
+        "circular_distance": null,
+        "within_tolerance": false,
+        "phase_a_delta": null,
+        "phase_b_delta": null,
+        "distance_delta": null,
+        "flag_matches": false,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "per_screen_evidence_reuses_scope_reference",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "ms",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "period": 60000,
+        "elapsed_a": 59500,
+        "elapsed_b": 500,
+        "tolerance": 1000,
+        "claimed_phase_a": 59500,
+        "claimed_phase_b": 500,
+        "claimed_circular_distance": 1000,
+        "claimed_within": true,
+        "screen_a_alias": "SCREEN-A",
+        "screen_b_alias": "SCREEN-B",
+        "screen_a_evidence": "SCREEN-EV-A",
+        "screen_b_evidence": "EV-A"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic screen identity/evidence or tolerance bound; arithmetic withheld.",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "invalid_scope",
+            "source_key": "scope",
+            "evidence": "Screen identities/evidence must be distinct and tolerance at most floor(period/2).",
+            "needed_clarification": "Resolve supplied synthetic metadata; no hardware action."
+          }
+        ],
+        "phase_a": null,
+        "phase_b": null,
+        "raw_difference": null,
+        "circular_distance": null,
+        "within_tolerance": false,
+        "phase_a_delta": null,
+        "phase_b_delta": null,
+        "distance_delta": null,
+        "flag_matches": false,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "excessive_tolerance_beyond_half_period",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "ms",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "period": 60000,
+        "elapsed_a": 59500,
+        "elapsed_b": 500,
+        "tolerance": 30001,
+        "claimed_phase_a": 59500,
+        "claimed_phase_b": 500,
+        "claimed_circular_distance": 1000,
+        "claimed_within": true,
+        "screen_a_alias": "SCREEN-A",
+        "screen_b_alias": "SCREEN-B",
+        "screen_a_evidence": "SCREEN-EV-A",
+        "screen_b_evidence": "SCREEN-EV-B"
+      },
+      "expected_output": {
+        "status": "blocked",
+        "summary": "Invalid synthetic screen identity/evidence or tolerance bound; arithmetic withheld.",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "invalid_scope",
+            "source_key": "scope",
+            "evidence": "Screen identities/evidence must be distinct and tolerance at most floor(period/2).",
+            "needed_clarification": "Resolve supplied synthetic metadata; no hardware action."
+          }
+        ],
+        "phase_a": null,
+        "phase_b": null,
+        "raw_difference": null,
+        "circular_distance": null,
+        "within_tolerance": false,
+        "phase_a_delta": null,
+        "phase_b_delta": null,
+        "distance_delta": null,
+        "flag_matches": false,
+        "claims_match": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "s",
+    "structure": "root leaf A and repeated child B,C"
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2"
+    },
+    {
+      "key": "G2",
+      "version": "V2"
+    },
+    {
+      "key": "G3",
+      "version": "V2"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "s",
+      "A": {
+        "alias": "A",
+        "duration": 10,
+        "count": 2
+      },
+      "child": {
+        "alias": "CHILD",
+        "repeat": 2,
+        "B": {
+          "alias": "B",
+          "duration": 5,
+          "count": 3
+        },
+        "C": {
+          "alias": "C",
+          "duration": 7,
+          "count": 1
+        }
+      },
+      "claim": {
+        "child_duration": 22,
+        "child_count": 4,
+        "root_duration": 64,
+        "root_count": 10
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "s",
+      "A": {
+        "alias": "A",
+        "duration": 10,
+        "count": 2
+      },
+      "child": {
+        "alias": "CHILD",
+        "repeat": 2,
+        "B": {
+          "alias": "B",
+          "duration": 5,
+          "count": 3
+        },
+        "C": {
+          "alias": "C",
+          "duration": 7,
+          "count": 1
+        }
+      },
+      "claim": {
+        "child_duration": 22,
+        "child_count": 4,
+        "root_duration": 42,
+        "root_count": 6
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "s",
+      "A": {
+        "alias": "A",
+        "duration": 10,
+        "count": 2
+      },
+      "child": {
+        "alias": "CHILD",
+        "repeat": 2,
+        "B": {
+          "alias": "B",
+          "duration": 5,
+          "count": 3
+        },
+        "C": {
+          "alias": "C",
+          "duration": 7,
+          "count": 1
+        }
+      },
+      "claim": {
+        "child_duration": 23,
+        "child_count": 5,
+        "root_duration": 64,
+        "root_count": 10
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

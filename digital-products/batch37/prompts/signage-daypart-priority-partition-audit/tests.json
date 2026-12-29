@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old sum-only counterexample",
+    "input_change": "B20..80 p2 C50..100 p1, G3 claim B30 C50",
+    "expected": "Expected A40 B60 C20 total120, hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Equal priority",
+    "input_change": "G2",
+    "expected": "A40 B30 C20 conflict30, held despite exact",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unequal priority",
+    "input_change": "G1",
+    "expected": "Verified",
+    "model_executed": false
+  },
+  {
+    "scenario": "Touching windows",
+    "input_change": "B end50 C start50",
+    "expected": "Overlap0",
+    "model_executed": false
+  },
+  {
+    "scenario": "Outside horizon",
+    "input_change": "C end121",
+    "expected": "Hold invalid",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record/denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Separate unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID while retaining required key",
+    "expected": "Hold known subject, denominator retained",
+    "model_executed": false
+  }
+]

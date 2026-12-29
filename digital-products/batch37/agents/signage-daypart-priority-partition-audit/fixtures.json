@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "s",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "length": 120,
+      "baseline_alias": "A",
+      "overrides": [
+        {
+          "alias": "B",
+          "start": 20,
+          "end": 80,
+          "priority": 2,
+          "evidence": "OE1"
+        },
+        {
+          "alias": "C",
+          "start": 50,
+          "end": 100,
+          "priority": 1,
+          "evidence": "OE2"
+        }
+      ],
+      "claimed_baseline": 40,
+      "claimed_b": 60,
+      "claimed_c": 20,
+      "claimed_tie": 0,
+      "claimed_total": 120
+    },
+    "expected_output": {
+      "status": "ready",
+      "summary": "Higher B priority yields40/60/20/0 and total120. Equal priorities exact40/30/20/30 claims still held due tie.",
+      "limitations": [
+        "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [],
+      "baseline_duration": 40,
+      "first_override_duration": 60,
+      "second_override_duration": 20,
+      "unresolved_tie_duration": 0,
+      "partition_total": 120,
+      "claim_deltas": {
+        "baseline": 0,
+        "first": 0,
+        "second": 0,
+        "tie": 0,
+        "total": 0
+      },
+      "claims_match": true,
+      "priority_resolved": true
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "alternate_boundary_or_corrected",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "s",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "length": 120,
+        "baseline_alias": "A",
+        "overrides": [
+          {
+            "alias": "B",
+            "start": 20,
+            "end": 80,
+            "priority": 1,
+            "evidence": "OE1"
+          },
+          {
+            "alias": "C",
+            "start": 50,
+            "end": 100,
+            "priority": 1,
+            "evidence": "OE2"
+          }
+        ],
+        "claimed_baseline": 40,
+        "claimed_b": 30,
+        "claimed_c": 20,
+        "claimed_tie": 30,
+        "claimed_total": 120
+      },
+      "expected_output": {
+        "status": "needs_information",
+        "summary": "Alternate synthetic arithmetic/example; see explicit calculated and claim fields.",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_condition_mismatch",
+            "source_key": "scope",
+            "evidence": "Alternate synthetic arithmetic/example; see explicit calculated and claim fields.",
+            "needed_clarification": "Review supplied fictional metadata without any actual device or schedule action."
+          }
+        ],
+        "baseline_duration": 40,
+        "first_override_duration": 30,
+        "second_override_duration": 20,
+        "unresolved_tie_duration": 30,
+        "partition_total": 120,
+        "claim_deltas": {
+          "baseline": 0,
+          "first": 0,
+          "second": 0,
+          "tie": 0,
+          "total": 0
+        },
+        "claims_match": true,
+        "priority_resolved": false
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "s",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "length": 120,
+        "baseline_alias": "A",
+        "overrides": [
+          {
+            "alias": "B",
+            "start": 20,
+            "end": 80,
+            "priority": 2,
+            "evidence": "OE1"
+          },
+          {
+            "alias": "C",
+            "start": 50,
+            "end": 100,
+            "priority": 1,
+            "evidence": "OE2"
+          }
+        ],
+        "claimed_baseline": 40,
+        "claimed_b": 60,
+        "claimed_c": 20,
+        "claimed_tie": 0,
+        "claimed_total": 120,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "s",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "length": 120,
+        "baseline_alias": "A",
+        "overrides": [],
+        "claimed_baseline": 40,
+        "claimed_b": 60,
+        "claimed_c": 20,
+        "claimed_tie": 0,
+        "claimed_total": 120
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Higher B priority yields40/60/20/0 and total120. Equal priorities exact40/30/20/30 claims still held due tie.",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "baseline_duration": 40,
+        "first_override_duration": 60,
+        "second_override_duration": 20,
+        "unresolved_tie_duration": 0,
+        "partition_total": 120,
+        "claim_deltas": {
+          "baseline": 0,
+          "first": 0,
+          "second": 0,
+          "tie": 0,
+          "total": 0
+        },
+        "claims_match": true,
+        "priority_resolved": true
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "ready",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "baseline_duration": 40,
+        "first_override_duration": 60,
+        "second_override_duration": 20,
+        "unresolved_tie_duration": 0,
+        "partition_total": 120,
+        "claim_deltas": {
+          "baseline": 0,
+          "first": 0,
+          "second": 0,
+          "tie": 0,
+          "total": 0
+        },
+        "claims_match": true,
+        "priority_resolved": true
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "L120 B20..80 p2 C50..100 p1",
+      "expected_behavior": "A40 B60 C20 tie0.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Equal p1/p1 with exact claims40/30/20/30",
+      "expected_behavior": "Claims match but tie30 unresolved, held.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Touching overrides",
+      "expected_behavior": "No simultaneous segment, tie0.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Outside or reversed interval/duplicate alias",
+      "expected_behavior": "Held, no clipping or implicit priority.",
+      "executed": false
+    }
+  ]
+}

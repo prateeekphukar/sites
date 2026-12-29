@@ -1,0 +1,124 @@
+{
+  "scope": "Supplied fictional interval/count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "SA-G1",
+        "SB-G1"
+      ],
+      "reason": "Raw59000, wrap distance min(59000,1000)=1000, exactly tolerance.",
+      "phaseA": 59500,
+      "phaseB": 500,
+      "raw": 59000,
+      "circular": 1000,
+      "within": true,
+      "claims_match": true,
+      "evidence_gate": "valid"
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2",
+        "SA-G2",
+        "SB-G2"
+      ],
+      "reason": "Correct distance/flag, circular1000 exceeds tolerance999.",
+      "phaseA": 59500,
+      "phaseB": 500,
+      "raw": 59000,
+      "circular": 1000,
+      "within": false,
+      "claims_match": true,
+      "evidence_gate": "valid"
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "SA-G3",
+        "SB-G3"
+      ],
+      "reason": "Raw distance used instead of circular distance/flag.",
+      "phaseA": 59500,
+      "phaseB": 500,
+      "raw": 59000,
+      "circular": 1000,
+      "within": true,
+      "claims_match": false,
+      "evidence_gate": "valid"
+    },
+    {
+      "key": "G4",
+      "status": "hold",
+      "refs": [
+        "E4",
+        "SA-G4",
+        "SB-G4"
+      ],
+      "reason": "Screen B observation V1 is stale against declared V2.",
+      "phaseA": null,
+      "phaseB": null,
+      "raw": null,
+      "circular": null,
+      "within": null,
+      "claims_match": null,
+      "evidence_gate": "invalid_scope"
+    },
+    {
+      "key": "G5",
+      "status": "hold",
+      "refs": [
+        "E5",
+        "SA-G5",
+        "SB-G5"
+      ],
+      "reason": "Both observations claim SCREEN-A; required distinct SCREEN-A/SCREEN-B pair not evidenced.",
+      "phaseA": null,
+      "phaseB": null,
+      "raw": null,
+      "circular": null,
+      "within": null,
+      "claims_match": null,
+      "evidence_gate": "duplicate_screen"
+    },
+    {
+      "key": "G6",
+      "status": "hold",
+      "refs": [
+        "E6",
+        "SA-G6",
+        "SB-G6"
+      ],
+      "reason": "Supplied tolerance30001 exceeds floor(60000/2)=30000.",
+      "phaseA": null,
+      "phaseB": null,
+      "raw": null,
+      "circular": null,
+      "within": null,
+      "claims_match": null,
+      "evidence_gate": "invalid_tolerance"
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 6,
+    "verified": 1,
+    "held": 5,
+    "unclassified": 1,
+    "valid_phase_groups": 3,
+    "within_tolerance_groups": 2,
+    "exact_verified_groups": 1,
+    "invalid_phase_groups": 3
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic metadata arithmetic only; no actual ads, device, schedule, playback, audience, money or performance verification."
+  ],
+  "external_action_taken": false
+}

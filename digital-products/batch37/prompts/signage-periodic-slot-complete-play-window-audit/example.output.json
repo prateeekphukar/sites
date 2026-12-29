@@ -1,0 +1,68 @@
+{
+  "scope": "Supplied fictional interval/count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "First eligible k1 start70; k2 ends138 beyond b137, count1.",
+      "count": 1,
+      "first": 70,
+      "last": 70,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E2"
+      ],
+      "reason": "k2 ends exactly138, eligible; starts70,130.",
+      "count": 2,
+      "first": 70,
+      "last": 130,
+      "claims_match": true
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Start130 within window but incomplete ending138 >137, claimed count2 wrong.",
+      "count": 1,
+      "first": 70,
+      "last": 70,
+      "claims_match": false
+    },
+    {
+      "key": "G4",
+      "status": "verified",
+      "refs": [
+        "E4"
+      ],
+      "reason": "No complete slot, count0 first/last null.",
+      "count": 0,
+      "first": null,
+      "last": null,
+      "claims_match": true
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 3,
+    "held": 1,
+    "unclassified": 1,
+    "valid_windows": 4,
+    "exact_claims": 3
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic metadata arithmetic only; no actual ads, device, schedule, playback, audience, money or performance verification."
+  ],
+  "external_action_taken": false
+}

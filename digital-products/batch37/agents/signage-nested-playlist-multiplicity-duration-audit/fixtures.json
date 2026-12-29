@@ -1,0 +1,290 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "s",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "root_item": {
+        "alias": "A",
+        "duration": 10,
+        "count": 2,
+        "evidence": "RE1"
+      },
+      "child_alias": "CHILD-X",
+      "child_items": [
+        {
+          "alias": "B",
+          "duration": 5,
+          "count": 3,
+          "evidence": "CE1"
+        },
+        {
+          "alias": "C",
+          "duration": 7,
+          "count": 1,
+          "evidence": "CE2"
+        }
+      ],
+      "child_repeat": 2,
+      "child_evidence": "CE3",
+      "claimed_child_count": 4,
+      "claimed_child_duration": 22,
+      "claimed_root_count": 6,
+      "claimed_root_duration": 42
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "Child4 occurrences/22s, repeat2=>8/44, root10/64. Claimed child-once root6/42 wrong despite correct child.",
+      "limitations": [
+        "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_or_condition_mismatch",
+          "source_key": "scope",
+          "evidence": "Child4 occurrences/22s, repeat2=>8/44, root10/64. Claimed child-once root6/42 wrong despite correct child.",
+          "needed_clarification": "Review supplied fictional metadata without any actual device or schedule action."
+        }
+      ],
+      "child_count": 4,
+      "child_duration": 22,
+      "expanded_child_count": 8,
+      "expanded_child_duration": 44,
+      "root_count": 10,
+      "root_duration": 64,
+      "claim_deltas": {
+        "child_count": 0,
+        "child_duration": 0,
+        "root_count": 4,
+        "root_duration": 22
+      },
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "alternate_boundary_or_corrected",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "s",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "root_item": {
+          "alias": "A",
+          "duration": 10,
+          "count": 2,
+          "evidence": "RE1"
+        },
+        "child_alias": "CHILD-X",
+        "child_items": [
+          {
+            "alias": "B",
+            "duration": 5,
+            "count": 3,
+            "evidence": "CE1"
+          },
+          {
+            "alias": "C",
+            "duration": 7,
+            "count": 1,
+            "evidence": "CE2"
+          }
+        ],
+        "child_repeat": 2,
+        "child_evidence": "CE3",
+        "claimed_child_count": 4,
+        "claimed_child_duration": 22,
+        "claimed_root_count": 10,
+        "claimed_root_duration": 64
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic arithmetic/example; see explicit calculated and claim fields.",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "child_count": 4,
+        "child_duration": 22,
+        "expanded_child_count": 8,
+        "expanded_child_duration": 44,
+        "root_count": 10,
+        "root_duration": 64,
+        "claim_deltas": {
+          "child_count": 0,
+          "child_duration": 0,
+          "root_count": 0,
+          "root_duration": 0
+        },
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "s",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "root_item": {
+          "alias": "A",
+          "duration": 10,
+          "count": 2,
+          "evidence": "RE1"
+        },
+        "child_alias": "CHILD-X",
+        "child_items": [
+          {
+            "alias": "B",
+            "duration": 5,
+            "count": 3,
+            "evidence": "CE1"
+          },
+          {
+            "alias": "C",
+            "duration": 7,
+            "count": 1,
+            "evidence": "CE2"
+          }
+        ],
+        "child_repeat": 2,
+        "child_evidence": "CE3",
+        "claimed_child_count": 4,
+        "claimed_child_duration": 22,
+        "claimed_root_count": 6,
+        "claimed_root_duration": 42,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "s",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "root_item": {
+          "alias": "A",
+          "duration": 10,
+          "count": 2,
+          "evidence": "RE1"
+        },
+        "child_alias": "CHILD-X",
+        "child_items": [],
+        "child_repeat": 2,
+        "child_evidence": "CE3",
+        "claimed_child_count": 4,
+        "claimed_child_duration": 22,
+        "claimed_root_count": 6,
+        "claimed_root_duration": 42
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "Child4 occurrences/22s, repeat2=>8/44, root10/64. Claimed child-once root6/42 wrong despite correct child.",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_condition_mismatch",
+            "source_key": "scope",
+            "evidence": "Child4 occurrences/22s, repeat2=>8/44, root10/64. Claimed child-once root6/42 wrong despite correct child.",
+            "needed_clarification": "Review supplied fictional metadata without any actual device or schedule action."
+          }
+        ],
+        "child_count": 4,
+        "child_duration": 22,
+        "expanded_child_count": 8,
+        "expanded_child_duration": 44,
+        "root_count": 10,
+        "root_duration": 64,
+        "claim_deltas": {
+          "child_count": 0,
+          "child_duration": 0,
+          "root_count": 4,
+          "root_duration": 22
+        },
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_condition_mismatch",
+            "source_key": "scope",
+            "evidence": "Child4 occurrences/22s, repeat2=>8/44, root10/64. Claimed child-once root6/42 wrong despite correct child.",
+            "needed_clarification": "Review supplied fictional metadata without any actual device or schedule action."
+          }
+        ],
+        "child_count": 4,
+        "child_duration": 22,
+        "expanded_child_count": 8,
+        "expanded_child_duration": 44,
+        "root_count": 10,
+        "root_duration": 64,
+        "claim_deltas": {
+          "child_count": 0,
+          "child_duration": 0,
+          "root_count": 4,
+          "root_duration": 22
+        },
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "A10×2, child B5×3 C7×1, repeat2",
+      "expected_behavior": "Child22s/4, expanded44/8, root64/10.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "Claim root42s/6 (child once)",
+      "expected_behavior": "Hold deltas22/4.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Correct root64/10",
+      "expected_behavior": "All exact.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "Repeat0 explicit vs missing; overflow or duplicate aliases",
+      "expected_behavior": "Zero valid, blank/overflow/duplicates held.",
+      "executed": false
+    }
+  ]
+}

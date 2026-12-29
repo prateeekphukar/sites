@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0",
+  "tested_structurally_only": false,
+  "validation_status": "pending independent local validation",
+  "valid_example": {
+    "input": {
+      "scope_alias": "DEMO-A",
+      "revision": "V1",
+      "unit": "s",
+      "admin_id": "ADMIN-A",
+      "evidence": "EV-A",
+      "epoch": 0,
+      "period": 60,
+      "offset": 10,
+      "duration": 8,
+      "window_start": 17,
+      "window_end": 137,
+      "claimed_count": 2,
+      "claimed_first": 70,
+      "claimed_last": 130
+    },
+    "expected_output": {
+      "status": "needs_information",
+      "summary": "e0 o10 L60 d8 window[17,137) contains one complete start70, not130. End138 contains2, last130.",
+      "limitations": [
+        "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+      ],
+      "needs_user_approval": false,
+      "findings": [
+        {
+          "category": "arithmetic_or_condition_mismatch",
+          "source_key": "scope",
+          "evidence": "e0 o10 L60 d8 window[17,137) contains one complete start70, not130. End138 contains2, last130.",
+          "needed_clarification": "Review supplied fictional metadata without any actual device or schedule action."
+        }
+      ],
+      "complete_count": 1,
+      "first_start": 70,
+      "last_start": 70,
+      "count_delta": -1,
+      "first_matches": true,
+      "last_matches": false,
+      "claims_match": false
+    }
+  },
+  "additional_valid_examples": [
+    {
+      "name": "alternate_boundary_or_corrected",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "s",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "epoch": 0,
+        "period": 60,
+        "offset": 10,
+        "duration": 8,
+        "window_start": 17,
+        "window_end": 138,
+        "claimed_count": 2,
+        "claimed_first": 70,
+        "claimed_last": 130
+      },
+      "expected_output": {
+        "status": "ready",
+        "summary": "Alternate synthetic arithmetic/example; see explicit calculated and claim fields.",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [],
+        "complete_count": 2,
+        "first_start": 70,
+        "last_start": 130,
+        "count_delta": 0,
+        "first_matches": true,
+        "last_matches": true,
+        "claims_match": true
+      }
+    }
+  ],
+  "invalid_input_examples": [
+    {
+      "name": "empty",
+      "input": {}
+    },
+    {
+      "name": "extra_field",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "s",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "epoch": 0,
+        "period": 60,
+        "offset": 10,
+        "duration": 8,
+        "window_start": 17,
+        "window_end": 137,
+        "claimed_count": 2,
+        "claimed_first": 70,
+        "claimed_last": 130,
+        "unexpected": true
+      }
+    },
+    {
+      "name": "invalid_bounded_input",
+      "input": {
+        "scope_alias": "DEMO-A",
+        "revision": "V1",
+        "unit": "s",
+        "admin_id": "ADMIN-A",
+        "evidence": "EV-A",
+        "epoch": 0,
+        "period": 0,
+        "offset": 10,
+        "duration": 8,
+        "window_start": 17,
+        "window_end": 137,
+        "claimed_count": 2,
+        "claimed_first": 70,
+        "claimed_last": 130
+      }
+    }
+  ],
+  "invalid_output_examples": [
+    {
+      "name": "invalid_status",
+      "output": {
+        "status": "deployed",
+        "summary": "e0 o10 L60 d8 window[17,137) contains one complete start70, not130. End138 contains2, last130.",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_condition_mismatch",
+            "source_key": "scope",
+            "evidence": "e0 o10 L60 d8 window[17,137) contains one complete start70, not130. End138 contains2, last130.",
+            "needed_clarification": "Review supplied fictional metadata without any actual device or schedule action."
+          }
+        ],
+        "complete_count": 1,
+        "first_start": 70,
+        "last_start": 70,
+        "count_delta": -1,
+        "first_matches": true,
+        "last_matches": false,
+        "claims_match": false
+      }
+    },
+    {
+      "name": "missing_summary",
+      "output": {
+        "status": "needs_information",
+        "limitations": [
+          "Synthetic signage arithmetic only. No actual hardware access, live schedule, audience monitoring, advertisements, billing, media or playback actions."
+        ],
+        "needs_user_approval": false,
+        "findings": [
+          {
+            "category": "arithmetic_or_condition_mismatch",
+            "source_key": "scope",
+            "evidence": "e0 o10 L60 d8 window[17,137) contains one complete start70, not130. End138 contains2, last130.",
+            "needed_clarification": "Review supplied fictional metadata without any actual device or schedule action."
+          }
+        ],
+        "complete_count": 1,
+        "first_start": 70,
+        "last_start": 70,
+        "count_delta": -1,
+        "first_matches": true,
+        "last_matches": false,
+        "claims_match": false
+      }
+    }
+  ],
+  "behavioral_test_cases": [
+    {
+      "id": "EDGE-1",
+      "scenario": "e0 L60 o10 d8 [17,137)",
+      "expected_behavior": "Only70 complete; 130 ends138 outside.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-2",
+      "scenario": "End138",
+      "expected_behavior": "Starts70,130 complete; end equality qualifies.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-3",
+      "scenario": "Window with no complete play",
+      "expected_behavior": "Count0, endpoints null; claimed zero timestamp not null.",
+      "executed": false
+    },
+    {
+      "id": "EDGE-4",
+      "scenario": "o+d>L, reversed window, missing/invalid evidence",
+      "expected_behavior": "Hold, no clipping or actual schedule.",
+      "executed": false
+    }
+  ]
+}

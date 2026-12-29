@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old flat count counterexample",
+    "input_change": "A10×2 child B5×3 C7×1 repeated2",
+    "expected": "Root64/10 not42/6",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong child but terminal exact",
+    "input_change": "G3 child23/5 vs22/4",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Explicit zero repeat",
+    "input_change": "child repeat0",
+    "expected": "Root20/2 valid if claims exact",
+    "model_executed": false
+  },
+  {
+    "scenario": "Duplicate leaf alias",
+    "input_change": "B and C same",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing repeat",
+    "input_change": "repeat blank",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record/denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Separate unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID while retaining required key",
+    "expected": "Hold known subject, denominator retained",
+    "model_executed": false
+  }
+]

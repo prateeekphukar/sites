@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old simple subtraction counterexample",
+    "input_change": "Different gen prior100 current20 bridge130/0",
+    "expected": "30+20=50, not −80 or20",
+    "model_executed": false
+  },
+  {
+    "scenario": "Same gen",
+    "input_change": "100→120 reset null",
+    "expected": "20/0/20",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing reset",
+    "input_change": "G3",
+    "expected": "Hold no delta",
+    "model_executed": false
+  },
+  {
+    "scenario": "Negative pre",
+    "input_change": "G4 old terminal90 <100",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong split same total",
+    "input_change": "G2 claim20/30/50",
+    "expected": "Hold despite total",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record/denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Separate unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID while retaining required key",
+    "expected": "Hold known subject, denominator retained",
+    "model_executed": false
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "scope": "Supplied fictional interval/count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1",
+        "P1",
+        "C1"
+      ],
+      "reason": "Same generation, current120−prior100=20 pre, post0 total20.",
+      "pre": 20,
+      "post": 0,
+      "total": 20,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "verified",
+      "refs": [
+        "E2",
+        "P2",
+        "R2",
+        "C2"
+      ],
+      "reason": "Reset bridge terminal130−prior100=30, current20−opening0=20,total50.",
+      "pre": 30,
+      "post": 20,
+      "total": 50,
+      "claims_match": true
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3",
+        "P3",
+        "C3"
+      ],
+      "reason": "Different generations without separately evidenced linked reset; no delta.",
+      "pre": null,
+      "post": null,
+      "total": null,
+      "claims_match": null
+    },
+    {
+      "key": "G4",
+      "status": "hold",
+      "refs": [
+        "E4",
+        "P4",
+        "R4",
+        "C4"
+      ],
+      "reason": "Old terminal90 below prior100; negative pre invalid.",
+      "pre": null,
+      "post": null,
+      "total": null,
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 4,
+    "verified": 2,
+    "held": 2,
+    "unclassified": 1,
+    "valid_counter_pairs": 2,
+    "exact_claims": 2
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic metadata arithmetic only; no actual ads, device, schedule, playback, audience, money or performance verification."
+  ],
+  "external_action_taken": false
+}

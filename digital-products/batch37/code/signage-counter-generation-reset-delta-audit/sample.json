@@ -1,0 +1,54 @@
+{
+  "id": "ROOT",
+  "scope": "PRACTICE",
+  "version": "V1",
+  "evidence": "GENERAL",
+  "completeInventory": true,
+  "unit": "count",
+  "counter": "COUNTER",
+  "observations": [
+    {
+      "observation": "O1",
+      "counter": "COUNTER",
+      "generation": "G1",
+      "sequence": 1,
+      "value": 100,
+      "id": "R1",
+      "scope": "PRACTICE",
+      "version": "V1",
+      "unit": "count",
+      "evidence": "E1"
+    },
+    {
+      "observation": "O2",
+      "counter": "COUNTER",
+      "generation": "G2",
+      "sequence": 3,
+      "value": 20,
+      "id": "R2",
+      "scope": "PRACTICE",
+      "version": "V1",
+      "unit": "count",
+      "evidence": "E2"
+    }
+  ],
+  "reset": {
+    "reset": "R-EVENT",
+    "counter": "COUNTER",
+    "fromObservation": "O1",
+    "toObservation": "O2",
+    "fromGeneration": "G1",
+    "toGeneration": "G2",
+    "sequence": 2,
+    "oldTerminal": 130,
+    "newOpening": 0,
+    "id": "R3",
+    "scope": "PRACTICE",
+    "version": "V1",
+    "unit": "count",
+    "evidence": "E3"
+  },
+  "claimedPre": 0,
+  "claimedPost": 20,
+  "claimedTotal": 20
+}

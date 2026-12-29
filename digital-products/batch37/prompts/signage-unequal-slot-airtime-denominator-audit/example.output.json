@@ -1,0 +1,65 @@
+{
+  "scope": "Supplied fictional interval/count arithmetic only",
+  "results": [
+    {
+      "key": "G1",
+      "status": "verified",
+      "refs": [
+        "E1"
+      ],
+      "reason": "Target20; total45; floor200000/45=4444bp.",
+      "target_duration": 20,
+      "total_duration": 45,
+      "airtime_bps": 4444,
+      "target_count": 2,
+      "total_count": 5,
+      "count_share_bps": 4000,
+      "claims_match": true
+    },
+    {
+      "key": "G2",
+      "status": "hold",
+      "refs": [
+        "E2"
+      ],
+      "reason": "4000bp is count share2/5, not actual specified duration share20/45.",
+      "target_duration": 20,
+      "total_duration": 45,
+      "airtime_bps": 4444,
+      "target_count": 2,
+      "total_count": 5,
+      "count_share_bps": 4000,
+      "claims_match": false
+    },
+    {
+      "key": "G3",
+      "status": "hold",
+      "refs": [
+        "E3"
+      ],
+      "reason": "Explicit zero counts give denominator0, share undefined.",
+      "target_duration": 0,
+      "total_duration": 0,
+      "airtime_bps": null,
+      "target_count": 0,
+      "total_count": 0,
+      "count_share_bps": null,
+      "claims_match": null
+    }
+  ],
+  "metrics": {
+    "logical_required_keys": 3,
+    "verified": 1,
+    "held": 2,
+    "unclassified": 1,
+    "positive_denominator_groups": 2,
+    "exact_claims": 1
+  },
+  "unmatched_evidence_refs": [
+    "UNCLASSIFIED"
+  ],
+  "limitations": [
+    "Synthetic metadata arithmetic only; no actual ads, device, schedule, playback, audience, money or performance verification."
+  ],
+  "external_action_taken": false
+}

@@ -1,0 +1,108 @@
+{
+  "scope": {
+    "inventory_complete": true,
+    "unit": "s",
+    "default_alias": "A",
+    "priority_rule": "higher numeric wins"
+  },
+  "expected": [
+    {
+      "key": "G1",
+      "version": "V2"
+    },
+    {
+      "key": "G2",
+      "version": "V2"
+    },
+    {
+      "key": "G3",
+      "version": "V2"
+    }
+  ],
+  "observations": [
+    {
+      "type": "record",
+      "key": "G1",
+      "version": "V2",
+      "id": "O1",
+      "ref": "E1",
+      "unit": "s",
+      "horizon": 120,
+      "B": {
+        "start": 20,
+        "end": 80,
+        "priority": 2
+      },
+      "C": {
+        "start": 50,
+        "end": 100,
+        "priority": 1
+      },
+      "claim": {
+        "A": 40,
+        "B": 60,
+        "C": 20,
+        "conflict": 0,
+        "total": 120
+      }
+    },
+    {
+      "type": "record",
+      "key": "G2",
+      "version": "V2",
+      "id": "O2",
+      "ref": "E2",
+      "unit": "s",
+      "horizon": 120,
+      "B": {
+        "start": 20,
+        "end": 80,
+        "priority": 2
+      },
+      "C": {
+        "start": 50,
+        "end": 100,
+        "priority": 2
+      },
+      "claim": {
+        "A": 40,
+        "B": 30,
+        "C": 20,
+        "conflict": 30,
+        "total": 120
+      }
+    },
+    {
+      "type": "record",
+      "key": "G3",
+      "version": "V2",
+      "id": "O3",
+      "ref": "E3",
+      "unit": "s",
+      "horizon": 120,
+      "B": {
+        "start": 20,
+        "end": 80,
+        "priority": 2
+      },
+      "C": {
+        "start": 50,
+        "end": 100,
+        "priority": 1
+      },
+      "claim": {
+        "A": 40,
+        "B": 30,
+        "C": 50,
+        "conflict": 0,
+        "total": 120
+      }
+    },
+    {
+      "type": "unknown",
+      "id": "U1",
+      "ref": "UNCLASSIFIED"
+    },
+    {}
+  ]
+}

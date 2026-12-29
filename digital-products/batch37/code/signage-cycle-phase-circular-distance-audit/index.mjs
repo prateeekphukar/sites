@@ -1,0 +1,6 @@
+import {hold,expectUnit,nonneg,positive,int,bool,receipt,matchUnit,alias} from '../common.mjs';
+export function run(x){return hold(x,()=>{
+ expectUnit(x,'ms');const cycle=positive(x.cycle,'cycle'),ids=new Set,ev=new Set,screen=r=>{receipt(r,x,ids,ev);matchUnit(r,x);return {alias:alias(r.screen,'screen alias'),elapsed:nonneg(r.elapsed,'elapsed')}},a=screen(x.screenA),b=screen(x.screenB);if(a.alias===b.alias)throw Error('duplicate screen alias');const elapsedA=a.elapsed,elapsedB=b.elapsed,tolerance=int(x.tolerance,0,Math.floor(cycle/2),'tolerance'),phaseA=elapsedA%cycle,phaseB=elapsedB%cycle,linear=Math.abs(phaseA-phaseB),circular=Math.min(linear,cycle-linear),within=circular<=tolerance;
+ const claimedA=int(x.claimedA,0,cycle-1,'claimed phase A'),claimedB=int(x.claimedB,0,cycle-1,'claimed phase B'),claimedDistance=int(x.claimedDistance,0,cycle,'claimed distance'),claimedWithin=bool(x.claimedWithin,'claimed within'),matches=phaseA===claimedA&&phaseB===claimedB&&circular===claimedDistance&&within===claimedWithin;
+ return {status:matches&&within?'complete':'held',cycle,screenA:a.alias,screenB:b.alias,phaseA,phaseB,linear,circular,tolerance,within,claimedA,claimedB,claimedDistance,claimedWithin,matches}
+})}

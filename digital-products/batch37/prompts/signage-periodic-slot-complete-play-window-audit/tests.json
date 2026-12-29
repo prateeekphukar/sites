@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "Old starts-only counterexample",
+    "input_change": "[17,137) start130 present but end138",
+    "expected": "Only 70, count1",
+    "model_executed": false
+  },
+  {
+    "scenario": "Complete endpoint",
+    "input_change": "b138",
+    "expected": "70 and130 count2",
+    "model_executed": false
+  },
+  {
+    "scenario": "No complete slot",
+    "input_change": "[18,69)",
+    "expected": "0, first/last null",
+    "model_executed": false
+  },
+  {
+    "scenario": "Offset overflow",
+    "input_change": "o+d>L",
+    "expected": "Hold invalid",
+    "model_executed": false
+  },
+  {
+    "scenario": "Wrong first/last",
+    "input_change": "Correct count but first wrong",
+    "expected": "Hold",
+    "model_executed": false
+  },
+  {
+    "scenario": "True blank",
+    "input_change": "Append {}",
+    "expected": "No record/denominator change",
+    "model_executed": false
+  },
+  {
+    "scenario": "Unknown populated type",
+    "input_change": "Append unsupported populated record",
+    "expected": "Separate unclassified held; linked known group blocked",
+    "model_executed": false
+  },
+  {
+    "scenario": "Missing admin",
+    "input_change": "Clear ID while retaining required key",
+    "expected": "Hold known subject, denominator retained",
+    "model_executed": false
+  }
+]
