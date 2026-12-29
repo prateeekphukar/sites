@@ -68,7 +68,7 @@ def render(row, config=None):
     size = 'compact' if length > 34 else 'medium' if length > 19 else 'large'
     book = t('Request appointment','Solicitar cita','Demander un rendez-vous')
     variant = int(row['slug'].split('-')[-1]) % 3
-    return f"""<!doctype html>
+    page=f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -114,3 +114,10 @@ def render(row, config=None):
 </main>
 <footer class="wrap"><span>{name}</span><span>{notice} · Peedeefff</span></footer>
 </body></html>"""
+
+
+    from editions import ED, arrange
+    if int(row['slug'].split('-')[-1]) not in ED:
+        return page
+    intro=page[page.index('<div class="intro">'):page.index('<div id="model"')]
+    return arrange(row,t,page,intro,story(row,t,external),showroom(row,t))

@@ -48,6 +48,8 @@ def main():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT/'assets', OUT/'assets')
     install(OUT/'assets')
+    from portfolio_films import films
+    films(OUT/"assets",rows)
     favicons(OUT)
     for row in rows:
         slug = row['slug']
@@ -70,3 +72,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

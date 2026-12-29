@@ -34,7 +34,7 @@ async function mount(){
   const black=finish(0x171621,.46,.22),ivory=finish(0xffedca,.28,.23);
   const trim=seed%2?gold:chrome;
   const jewel=[0x961436,0x164754,0xab335e,0x52245e,0xb12821,0x154339,0x373481][seed%7];
-  const enamel=new T.MeshPhysicalMaterial({color:jewel,roughness:.23,clearcoat:1,clearcoatRoughness:.1});
+  const enamel=new T.MeshPhysicalMaterial({color:target.style.getPropertyValue("--shade")||jewel,roughness:.23,clearcoat:1,clearcoatRoughness:.1});
   function mesh(g,m,x=0,y=0,z=0,parent=body){
     const obj=new T.Mesh(g,m);obj.position.set(x,y,z);parent.add(obj);return obj;
   }
@@ -136,6 +136,13 @@ async function mount(){
   }
   const observer=new ResizeObserver(resize);
   const signal=aborter.signal;
+  target.addEventListener('shade',event=>{
+    enamel.color.set(event.detail);
+    enamel.metalness=event.detail==='#ACB3C4' ? .81 : .1;
+    desired=2*Math.PI*Math.round(desired/(2*Math.PI));
+    if(!motion.matches)angle=desired-.82;
+    if(!frame)paint();
+  },{signal});
   teardown=()=>{
     if(disposed)return;
     disposed=true;aborter.abort();cancelAnimationFrame(frame);observer.disconnect();

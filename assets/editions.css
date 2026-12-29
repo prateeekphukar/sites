@@ -1,0 +1,209 @@
+@font-face{font-family:'Cormorant Garamond';src:url(cormorant-garamond.woff2);font-weight:300 700;font-display:swap}
+@font-face{font-family:Poppins;src:url(poppins-400.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(poppins-600.woff2);font-weight:600 900;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url(space-grotesk.woff2);font-weight:300 700;font-display:swap}
+@font-face{font-family:Manrope;src:url(manrope.woff2);font-weight:200 800;font-display:swap}
+html{scroll-behavior:smooth}
+body.edition{--serif:'Cormorant Garamond',Georgia,serif;--grotesk:'Space Grotesk',DM,sans-serif;--line:color-mix(in srgb,var(--dark) 22%,transparent)}
+.edition .top{position:relative;z-index:2}
+.edition .hero{position:relative;gap:clamp(22px,4vw,70px);padding:clamp(42px,5vw,82px) 0;grid-template-columns:1.12fr 1fr}
+.hero-shell{position:relative;overflow:clip}
+.hero>*{min-width:0}
+.edition .signature{font:italic 500 clamp(24px,2.4vw,38px)/1.13 var(--serif);margin-top:24px;letter-spacing:-.02em}
+.edition h1{font-weight:600}
+.edition .eyebrow{font-weight:600}
+.screening{display:inline-flex;align-items:center;gap:9px;margin-top:18px;font-size:15px;text-decoration:none;min-height:44px;font-weight:600}
+.screening:hover{text-decoration:underline}
+.screening span:last-child{font:500 12px var(--grotesk);opacity:.8}
+.portrait{display:block;position:relative;overflow:hidden;width:100%;height:clamp(410px,40vw,555px);background:var(--wash);isolation:isolate}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-credit{position:absolute;z-index:1;bottom:0;left:0;right:0;padding:36px 16px 15px;text-align:center;background:linear-gradient(transparent,#160910af);color:#fff;font:500 13px DM}
+.stamp{position:absolute;z-index:2;display:grid;place-items:center;aspect-ratio:1;width:clamp(74px,8vw,114px);border-radius:50%;background:var(--paper);color:var(--dark);font:600 34px var(--display);outline:1px solid var(--gold);outline-offset:-8px;box-shadow:0 10px 36px #27110218;pointer-events:none}
+.edition .story.feature{grid-template-columns:1.1fr 1fr;gap:26px 6%}
+#film{width:100%;max-width:none;scroll-margin:30px}
+#film video{width:100%;display:block;aspect-ratio:1.4;object-fit:cover;background:#191313;border-radius:min(var(--curve),20px)}
+#film figcaption{font-size:13px;margin-top:10px;letter-spacing:.04em}
+.edition .details{border-top:1px solid var(--line)}
+.edition .story{border:0}
+.edition #visit .showroom{width:225px;max-width:100%;margin-bottom:32px;--bg:var(--paper);--accent:var(--dark);--ink:var(--dark)}
+.edition .story blockquote{font-family:var(--display);font-weight:600}
+.edition.polish{--gold:#B88B72;--bg:#F8E8E8;--paper:#FFF9F5;--ink:#491C2B;--accent:#752E49;--dark:#492335;--wash:#FBCFE8;--display:var(--serif);--curve:40px;font-family:Poppins,DM,sans-serif}
+.polish .hero-shell{background:radial-gradient(ellipse at 83% 60%,#FBCFE8,transparent 42%),linear-gradient(130deg,var(--bg) 36%,#E9D5FF)}
+.polish .brand b{border-color:var(--gold)}
+.polish .hero h1{font-size:clamp(68px,8vw,128px);line-height:.9}
+.polish .story h2,.polish .story blockquote{font-weight:600}
+.polish .story blockquote{font-size:clamp(24px,2.1vw,32px)}
+.polish .btn{font-size:15px;padding:14px 20px}
+.lab{background:linear-gradient(110deg,#E9D5FF,#fff 48%,#FBCFE8);color:#3d2044;--ink:#3d2044;--bg:#fff;--accent:#4e235f;--wash:#fff4;font-family:Manrope,DM,sans-serif}
+.lab .wrap{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:6%;padding:46px 0}
+.lab .mixer h2{font:600 clamp(38px,4.3vw,68px)/1 var(--grotesk);letter-spacing:-.06em;margin:14px 0 24px}
+.lab p{max-width:40ch;font-size:15px;font-weight:500}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatches button{display:grid;gap:7px;justify-items:center;align-content:start;font-weight:700;font-size:13px;min-width:60px;padding:8px 3px}
+.swatches i{display:block;border-radius:50%;width:44px;height:44px;background:radial-gradient(circle at 27% 20%,#fffb,transparent 22%),linear-gradient(135deg,#fff3,transparent 52%,#16012140),var(--tint);box-shadow:inset 0 0 0 1px #260d2c16,0 4px 8px #54024012}
+.swatches button[aria-pressed=true] i{outline:2px solid;outline-offset:4px}
+.swatches button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+.polish .showroom{max-width:410px}
+.polish .stage>.glyph{color:var(--shade);background:white;border-radius:30%;padding:8%}
+.liquid{position:absolute;inset:17% 0 0;width:100%;height:68%;color:var(--shade);transition:color .4s;fill:currentColor;opacity:.33;filter:drop-shadow(0 16px 22px #99248222)}
+.polish .dial{opacity:.28}
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.petals i{position:absolute;width:24px;height:34px;left:calc(4% + var(--i)*13%);top:calc(10% + mod(var(--i)*37,78)*1%);border-radius:100% 0 100% 15%;background:linear-gradient(60deg,#b88b726b,#fff9f5ca);transform:rotate(calc(var(--i)*39deg));opacity:.73}
+@media(prefers-reduced-motion:no-preference){
+ .petals i{animation:drift 7s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.8s)}
+ .polish .stage canvas{animation:bob 5s ease-in-out infinite}
+ .headline,.portrait,.signature{animation:rise .65s ease-out both}
+}
+@keyframes drift{to{translate:15px 54px;rotate:85deg}}
+@keyframes bob{50%{translate:0 -8px;rotate:3deg}}
+@keyframes rise{from{opacity:0;translate:0 9px}}
+/* RGV: a gilded arch and wax seal */
+.arch{position:relative;margin:12px 16px}
+.arch .portrait,.arch:before{border-radius:50% 50% 9px 9px/43% 43% 9px 9px}
+.arch:before{position:absolute;content:"";inset:-12px;border:1px solid var(--gold)}
+.arch .stamp{left:-8%;bottom:8%}
+.rose .signature{color:#76384a}
+.rose .hero h1{max-width:8.5ch}
+/* Natural Nails: a rounded window and botanical print */
+body.edition.garden{--ink:#333526;--dark:#303722;--accent:#465537;--bg:#fff9f5}
+.garden .hero-shell{background:linear-gradient(115deg,#F8E8E8,#fff9f5 57%,#f5eafa)}
+.garden .hero{grid-template-columns:.92fr 1.08fr;text-align:center}
+.garden .hero :is(.actions,.eyebrow){justify-content:center}
+.garden .rating,.garden h1{margin-inline:auto}
+.garden .eyebrow:before{display:none}
+.garden .garden-window{position:relative;padding:20px}
+.garden-window:before{content:'';position:absolute;inset:0;border:1px solid #b88b72;border-radius:50%;transform:rotate(-10deg)}
+.garden-window .portrait{border-radius:50%;height:clamp(410px,39vw,555px)}
+.garden .hero h1{max-width:7ch;font-style:italic}
+.garden .signature:before,.garden .signature:after{content:' ✳ ';font:18px DM;color:#93654b}
+/* NV: shade chooser and interactive bottle share the opening view */
+body.edition.prism{--bg:#E9D5FF;--ink:#32154B;--dark:#32154B;--accent:#562170;--curve:16px}
+.prism .hero h1,.prism .brand b{font-family:var(--grotesk);letter-spacing:-.07em}
+.prism .hero h1{font-size:clamp(54px,6.5vw,106px)}
+.prism .hero{padding-bottom:32px}
+.prism .lab .portrait{height:310px;border-radius:32px}
+.prism .lab{background:#fff9f5}
+.prism .lab .wrap{grid-template-columns:1.2fr 1fr}
+.prism .lab .mixer{order:-1}
+/* Lush: twilight disc */
+body.edition.dusk{--bg:#321431;--ink:#fff9f5;--dark:#471b40;--accent:#FBCFE8}
+.dusk .hero-shell{background:radial-gradient(ellipse at 50% 45%,#904f74,transparent 56%),#321431}
+.dusk .hero{grid-template-columns:1fr 1.25fr .85fr;gap:3%}
+.dusk .hero h1{font-size:clamp(58px,6.4vw,110px);font-style:italic}
+.dusk .portrait{height:auto;aspect-ratio:1;border-radius:50%;outline:1px solid var(--gold);outline-offset:10px}
+.dusk .moon .signature{text-align:center;color:#f8e8e8;margin-top:32px}
+.dusk .late{justify-self:center}
+.dusk .late .btn{width:100%}
+.dusk .lab{background:linear-gradient(130deg,#FBCFE8,#E9D5FF)}
+/* Kim K: silver contact sheet */
+body.edition.chrome{--bg:#fff;--dark:#282031;--ink:#251c33;--accent:#39294e;--curve:2px}
+.chrome .hero-shell{background:linear-gradient(115deg,#fff,#e9d5ff 27%,#f8e8e8 61%,#fff)}
+.chrome .hero{grid-template-columns:1fr 1.18fr}
+.chrome .catalog{display:flex;align-items:stretch}
+.chrome .signature{writing-mode:vertical-rl;margin:0 16px 0 0;font:600 16px var(--grotesk);text-transform:uppercase;letter-spacing:.26em;transform:rotate(180deg)}
+.chrome .portrait{border:10px solid white;box-shadow:0 10px 24px #43225917;transform:rotate(-3deg)}
+.chrome .hero h1{font:500 clamp(65px,7vw,112px)/.9 var(--grotesk);text-transform:uppercase;letter-spacing:-.09em}
+.chrome .lab .mixer,.dusk .lab .mixer{order:-1}
+/* HH9: industrial sports poster */
+body.edition.yard{--bg:#111514;--ink:#f4f4e9;--accent:#dbff57;--dark:#141816;--paper:#f1f3e9;--curve:0px}
+.yard .brand b{border-radius:0;transform:skew(-10deg);background:var(--accent);color:#111}
+.yard .hero{grid-template-columns:1.3fr 1fr;gap:0;padding-bottom:0}
+.yard .portrait{clip-path:polygon(16% 0,100% 0,100% 100%,0 100%);height:clamp(395px,37vw,540px)}
+.yard .hero h1{font-size:clamp(62px,8.1vw,133px);font-weight:700;line-height:.97;transform:skew(-6deg)}
+.band{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:12px 4%;background:var(--accent);color:#111}
+.band .signature,.band .screening{margin:0}
+.band .signature{font:600 clamp(23px,3vw,42px) Oswald;text-transform:uppercase}
+/* Elite: traditional shopfront */
+body.edition.club{--bg:#142840;--ink:#fff5dc;--accent:#eed297;--paper:#f7f1e4;--dark:#142840;--curve:4px}
+.club .hero{display:flex;flex-direction:column;text-align:center;gap:18px;padding-block:32px}
+.club .headline{display:contents}
+.club .eyebrow{display:none}
+.club .hero h1{font:600 clamp(54px,7.8vw,120px)/1 var(--serif);margin:0}
+.club .signature{margin:0;color:#eed297}
+.club .rating,.club .actions{margin:0 auto;justify-content:center}
+.shopfront{position:relative;width:min(880px,95%);border:4px double #eed297;padding:7px}
+.shopfront .portrait{height:clamp(180px,22vw,330px)}
+.shopfront img{object-position:50% 35%}
+.shopfront .stamp{right:-4%;bottom:-10%;--gold:#ab8953}
+.club-actions{display:flex;gap:22px;align-items:center}
+.club .screening{margin:0}
+/* New Image: a story spread */
+body.edition.linen{--bg:#F4E7D8;--ink:#432621;--accent:#753D29;--dark:#422017;--curve:0px;--display:var(--serif)}
+.linen .hero{grid-template-columns:1.1fr 1fr;gap:18px 7%}
+.linen .portrait{grid-column:2;grid-row:1/3;border-radius:49% 4px 49% 4px}
+.linen .salon-name{align-self:end}
+.linen .linen-notes{align-self:start;border-top:1px solid #b88b72}
+.linen .hero h1{font-size:clamp(60px,6.4vw,105px);line-height:.89}
+.linen .signature{font:600 14px DM;letter-spacing:.18em;text-transform:uppercase}
+/* Luxx: a dark reception room */
+body.edition.velvet{--bg:#062f32;--ink:#fffcf2;--accent:#f6d896;--dark:#123c35;--paper:#fcf6e9;--curve:10px}
+.velvet .hero{display:block;padding:0;width:100%;max-width:1550px;min-height:540px}
+.velvet .portrait{position:absolute;inset:0 0 0 auto;width:64%;height:100%}
+.velvet .portrait:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#062f32 1%,#062f3266 39%,transparent 80%)}
+.velvet-copy{position:relative;width:55%;padding:72px 0 78px 6%;pointer-events:none}
+.velvet-copy a{pointer-events:auto}
+.velvet .hero h1{font-size:clamp(65px,7.8vw,125px);line-height:.94}
+/* Pro Beauty: salon journal */
+body.edition.blonde{--bg:#fffdf6;--ink:#272b27;--dark:#30322e;--accent:#485434;--curve:2px;--paper:#f6f5ed;--display:var(--serif)}
+.blonde .hero{display:block;padding-top:35px}
+.blonde .hero h1{font-size:clamp(62px,8.7vw,145px);font-weight:500}
+.blonde .headline{display:flex;flex-direction:column;align-items:center;text-align:center}
+.journal{display:grid;grid-template-columns:1.35fr 1fr;gap:6%;align-items:center;margin-top:30px}
+.journal .portrait{height:360px}
+.journal .signature{font-size:clamp(34px,4vw,64px);margin:0}
+@media(min-width:741px){
+ .garden #film,.blonde #film,.yard #film,.chrome #film{grid-column:2}
+ .garden .story.feature,.blonde .story.feature,.yard .story.feature,.chrome .story.feature{grid-template-columns:1fr 1.1fr}
+ .garden .story .copy-area,.blonde .story .copy-area,.yard .story .copy-area,.chrome .story .copy-area{grid-column:1;grid-row:1}
+}
+@media(max-width:950px){
+ .dusk .hero{grid-template-columns:1fr 1fr;gap:28px}
+ .dusk .late{grid-column:1/-1;justify-self:stretch;text-align:center}
+ .dusk .actions{justify-content:center;margin-top:0}
+ .dusk .late .btn{width:auto}
+ .club-actions{flex-direction:column;gap:8px}
+}
+@media(max-width:740px){
+ .edition .hero,.lab .wrap,.prism .lab .wrap,.journal{grid-template-columns:minmax(0,1fr);gap:26px}
+ .edition .hero{padding:32px 0 40px}
+ .edition .top nav{gap:12px}
+ .edition .hero h1{font-size:clamp(46px,13.8vw,82px);margin:16px 0}
+ .edition .portrait{height:clamp(270px,90vw,440px)}
+ .rose .arch{margin-inline:10px}
+ .rose .arch .stamp{left:-3%}
+ .garden .garden-window{order:2;margin:auto;width:min(100%,405px)}
+ .garden .garden-window .portrait,.dusk .moon .portrait{height:auto;aspect-ratio:1}
+ .garden .hero h1{max-width:none}
+ .prism .hero{gap:0}
+ .lab .wrap{padding-block:32px;gap:14px}
+ .lab .mixer{order:-1;text-align:center}
+ .mixer .eyebrow,.swatches{justify-content:center}
+ .mixer p{margin-inline:auto}
+ .polish .showroom{width:min(76vw,340px)}
+ .swatches{gap:4px}
+ .swatches button{font-size:12px;min-width:66px}
+ .dusk .moon{width:88%;margin:auto;grid-row:2}
+ .chrome .catalog{order:2}
+ .yard .band{gap:8px;flex-wrap:wrap}
+ .yard .portrait{height:310px}
+ .club .shopfront .portrait{height:180px}
+ .club .hero{gap:12px}
+ .linen .portrait{grid-column:auto;grid-row:auto}
+ .velvet .hero{min-height:0;padding:0}
+ .velvet .portrait{position:relative;width:100%;height:300px}
+ .velvet .portrait:before{background:linear-gradient(0deg,#062f32,transparent 55%)}
+ .velvet-copy{width:auto;margin:-65px 6% 0;padding:0 0 32px}
+ .velvet .photo-credit{text-align:right;padding-bottom:58px}
+ .edition .signature{margin-top:12px}
+ .edition .screening{margin-top:10px}
+ .edition #visit .showroom{width:185px}
+ .edition .story.feature{gap:24px}
+ .story .copy-area{align-self:stretch}
+}
+@media(max-width:410px){
+ .edition .top{flex-wrap:wrap}
+ .edition .top nav{gap:10px;flex-wrap:wrap;font-size:13px}
+ .polish .brand{display:none}
+ .polish .top nav{width:100%;justify-content:space-between}
+ .edition .btn{font-size:14px}
+}

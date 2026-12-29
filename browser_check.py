@@ -16,18 +16,19 @@ def check(root):
         return
     data = Path(__file__).parent/'data'
     rows = [r for f in sorted(data.glob('salons-*.json')) for r in json.loads(f.read_text())]
-    samples = [rows[i-1] for i in (1, 6, 8, 19, 30, 143, 172)]
+    samples = [rows[i-1] for i in (1, 2, 6, 8, 14, 19, 28, 30, 31, 34, 41, 47, 143, 172)]
     frames = []
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         shutil.copytree(root/'assets/work', folder/'work')
-        for pattern in ('*.woff2','style.css','request.js','*.svg'):
+        for pattern in ('*.woff2','*.css','request.js','editions.js','*.svg'):
             for path in (root/'assets').glob(pattern):
                 shutil.copy(path, folder/path.name)
 
         def frame(page, name, width):
             page = page.replace('../assets/', './').replace(
                 '<script type="module" src="./objects.js?v=2"></script>', '')
+            page=page.replace('<script type="module" src="./objects.js?v=3"></script>', '')
             # All endpoints here are synthetic. Prevent any network use even on regressions.
             page = page.replace('<head>', """<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">""")
             frames.append(f'<iframe title="{name}" width="{width}" height="960" srcdoc="{escape(page)}"></iframe>')
@@ -49,8 +50,17 @@ def check(root):
                 if (!value) throw Error(iframe.title+' '+reason);
               }
               expect(doc.querySelectorAll('#story').length===1,'single story');
-              for(const image of doc.querySelectorAll('#story img')){
+              for(const image of doc.querySelectorAll('a.portrait img')){
                 expect(image.alt && image.closest('a').href.includes('facebook.com/photo'),'photo attribution');
+              }
+              if(doc.body.classList.contains('edition')){
+                expect(doc.querySelector('#film video[controls]') && doc.querySelector('.portrait img'),'work film');
+                if(doc.body.classList.contains('polish')){
+                  const sw=doc.querySelectorAll('[data-tint]');
+                  expect(sw.length===6,'six shades');
+                  sw[2].click();
+                  expect(doc.querySelector('.stage').style.getPropertyValue('--shade')===sw[2].dataset.tint,'polish selection');
+                }
               }
               function fits(){
                 expect(doc.documentElement.scrollWidth<=doc.documentElement.clientWidth+1,'overflow '+lang.value);
@@ -132,5 +142,6 @@ def check(root):
         result=subprocess.run([chrome,'--headless','--disable-gpu','--disable-background-networking',
             '--allow-file-access-from-files','--user-data-dir='+tmp+'/profile','--virtual-time-budget=8000',
             '--dump-dom',test.as_uri()],capture_output=True,text=True,timeout=90)
-        assert '<body>PASS 75</body>' in result.stdout,(result.stdout[-450:],result.stderr[-400:])
-        print('Passed 75 layout/language checks and simulated submission tests.')
+        assert '<body>PASS 145</body>' in result.stdout,(result.stdout[-450:],result.stderr[-400:])
+        print('Passed 145 layout/language checks and simulated submission tests.')
+

@@ -5,12 +5,17 @@ def install(out):
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(['npm','install','--prefix',tmp,'--ignore-scripts','--no-audit','--no-fund','--no-save','three@0.188.0',
                         '@fontsource-variable/dm-sans@6.0.1', '@fontsource-variable/oswald@6.0.1',
-                        '@fontsource-variable/fraunces@6.0.2'],check=True)
+                        '@fontsource-variable/fraunces@6.0.2','@fontsource-variable/cormorant-garamond@6.0.1',
+                        '@fontsource-variable/space-grotesk@6.0.1','@fontsource-variable/manrope@6.0.0','@fontsource/poppins@6.0.0'],check=True)
         source=Path(tmp)/'node_modules'/'three'
-        for family in ('dm-sans','oswald','fraunces'):
+        for family in ('dm-sans','oswald','fraunces','cormorant-garamond','space-grotesk','manrope'):
             package=source.parent/'@fontsource-variable'/family
             shutil.copyfile(package/'files'/f'{family}-latin-wght-normal.woff2', out/f'{family}.woff2')
             shutil.copyfile(package/'LICENSE', out/f'{family}-LICENSE.txt')
+        pop=source.parent/'@fontsource'/'poppins'
+        for weight in [400,600]:
+            shutil.copyfile(pop/'files'/f'poppins-latin-{weight}-normal.woff2',out/f'poppins-{weight}.woff2')
+        shutil.copyfile(pop/'LICENSE',out/'poppins-LICENSE.txt')
         for name in ['three.module.js','three.core.js']:
             shutil.copyfile(source/'build'/name,out/name)
         shutil.copyfile(source/'LICENSE',out/'THREE-LICENSE.txt')
@@ -62,3 +67,4 @@ document.body.textContent='MODEL_OK';
             result=subprocess.run([chrome,'--headless','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--disable-background-networking','--enable-logging=stderr','--user-data-dir='+tmp+'/profile','--virtual-time-budget=8000','--dump-dom',fixture.as_uri()],capture_output=True,text=True,timeout=80)
             assert 'MODEL_OK' in result.stdout,(kind,result.stdout[-500:],[line for line in result.stderr.splitlines() if 'CONSOLE' in line][-8:])
             print('Rendered and rotated',kind)
+
