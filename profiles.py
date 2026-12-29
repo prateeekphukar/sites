@@ -12,6 +12,12 @@ FEATURES = {key:record for path in sorted((ROOT/'profiles').glob('features-*.jso
 
 # First-hand visual descriptions and sourced editorial notes, separate from visitor quotes.
 SPECIAL = {
+    14: ('A fine line of gold', 'Una línea de oro', 'At NV Nails in Edinburg, each fingertip gets its own pastel shade. A fine gold curve follows the edge of each tip, tying the blue, lilac, pink and yellow together.', 'En NV Nails de Edinburg, cada punta lleva un tono pastel distinto. Una curva dorada bordea cada punta y une el azul, el lila, el rosa y el amarillo.'),
+    28: ('A skyline after dark', 'Siluetas al anochecer', 'The sky changes from red to violet across this set from Lush Nails & Bar in Odessa. Look closely for a bare tree on one nail and a little ghost with two white eyes on the next.', 'En este diseño de Lush Nails & Bar en Odessa, el cielo pasa del rojo al violeta. Entre las siluetas se distinguen un árbol sin hojas y un fantasma con dos ojos blancos.'),
+    31: ('Silver from every angle', 'Plata desde cada ángulo', 'A slim streak of light runs down each pointed nail in this set from Kim K Nails in Mission. The mirrored finish picks up the silver of the rings, right down to the tiny reflections.', 'Una línea de luz recorre cada uña en punta en este diseño de Kim K Nails en Mission. El acabado de espejo recoge el brillo plateado de los anillos.'),
+    34: ('Under the red tiles', 'Bajo las tejas rojas', 'On Central Boulevard in Brownsville, look for the red tile awning and the Elite crest above the doors. The lettering on the front windows gives a hint of what happens inside, from fades to beard trims.', 'En Central Boulevard, en Brownsville, busca las tejas rojas y el emblema de Elite sobre la entrada. Las letras de los ventanales anuncian degradados y arreglos de barba.'),
+    41: ('A welcome on Walden Road', 'Una bienvenida en Walden Road', 'At Luxx Hair Studio in Beaumont, a leafy plant spills over the dark reception counter. Two arched shelves frame a splash of color on the teal wall, a fitting welcome for a studio that specializes in custom color and balayage.', 'En Luxx Hair Studio de Beaumont, una planta cae sobre el mostrador oscuro. Dos estantes arqueados enmarcan un cuadro sobre la pared verde azulada, un guiño al trabajo de color y balayage del salón.'),
+
     1: ('A winter set in Edinburg', 'Un diseño de invierno en Edinburg',
         'RGV Nails & Spa tells a holiday story in a single manicure. Candy stripes run across one nail, a red bow wraps another and a tiny reindeer peeks out beside a painted tree.',
         'En RGV Nails & Spa, una manicura cuenta toda una historia navideña. Las rayas de caramelo, un lazo rojo y un pequeño reno junto a un árbol pintado se reparten entre las uñas.'),
@@ -36,9 +42,6 @@ SPECIAL = {
     30: ('A family tradition in Laredo', 'Una tradición familiar en Laredo',
          'One family’s connection to Nydia’s goes back a generation. A reviewer writes that her husband came here for haircuts as a boy. Now their children come to the same salon on Santa Maria Avenue.',
          'La historia de una familia con Nydia’s abarca dos generaciones. Una clienta cuenta que su esposo venía de niño a cortarse el pelo. Ahora sus hijos visitan el mismo salón de Santa Maria Avenue.'),
-    41: ('Choosing a blonde in Beaumont', 'Elegir un rubio en Beaumont',
-         'On its Facebook page, Luxx Hair Studio on Walden Road highlights balayage, custom color and extensions. A useful starting point for a color appointment is how much of your natural shade you want to keep.',
-         'En Facebook, Luxx Hair Studio en Walden Road destaca el balayage, el color personalizado y las extensiones. Para empezar, piensa en cuánto de tu tono natural quieres conservar.'),
     47: ('A soft blonde in Brownsville', 'Un rubio suave en Brownsville',
          'Pro Beauty Studio describes its East Price Road shop as a hair and nail salon. In this example, pale blonde waves start below the crown and fall into soft, loose ends.',
          'Pro Beauty Studio presenta su local de East Price Road como un salón de cabello y uñas. En esta muestra, las ondas rubias comienzan debajo de la coronilla y terminan en puntas suaves.'),
@@ -66,6 +69,12 @@ TOPIC = {
 }
 
 PHOTO_ALT = {
+    14: 'Pastel French tips outlined in gold',
+    28: 'Red and purple nails with tiny ghosts and bare trees',
+    31: 'Pointed nails with a mirror silver finish',
+    34: 'Elite Barbershop entrance under a red tile awning',
+    41: 'Luxx reception area with arched shelves and a teal wall',
+
     1:'Red stripes, tiny trees and reindeer on almond-shaped nails',
     2:'Red ribbon stripes and snowflakes on pink French tips',
     6:'Rear view of dark curls with a curved line above the fade',
