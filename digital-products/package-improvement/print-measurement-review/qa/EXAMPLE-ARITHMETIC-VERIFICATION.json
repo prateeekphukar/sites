@@ -1,0 +1,290 @@
+{
+  "reports": [
+    {
+      "file": "print-page-trim-bleed-margin-reconcile.xlsx",
+      "rows": 11,
+      "comparisons": 134,
+      "kpi": [
+        11,
+        4,
+        2,
+        2,
+        7
+      ],
+      "chart": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "independent_values": [
+        [
+          "100.000000",
+          "200.000000",
+          "3.000000",
+          "3.000000",
+          "3.000000",
+          "3.000000",
+          "0.000000",
+          "0.000000",
+          "0.000000",
+          "0.000000",
+          "Trim and bleed matched"
+        ],
+        [
+          "100.000000",
+          "200.000000",
+          "2.000000",
+          "3.000000",
+          "3.000000",
+          "4.000000",
+          "1.000000",
+          "1.000000",
+          "0.000000",
+          "1.000000",
+          "Bleed deficit"
+        ],
+        [
+          "4.005000",
+          "6.000000",
+          "0.125000",
+          "0.125000",
+          "0.125000",
+          "0.125000",
+          "0.000000",
+          "0.000000",
+          "0.000000",
+          "0.000000",
+          "Trim and bleed matched"
+        ],
+        [
+          "99.000000",
+          "200.000000",
+          "3.000000",
+          "3.000000",
+          "3.000000",
+          "3.000000",
+          "0.000000",
+          "0.000000",
+          "0.000000",
+          "0.000000",
+          "Trim mismatch"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Held bleed containment"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Held reversed bounds"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Held version mismatch"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Held unit mismatch"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Held duplicate page"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Held duplicate page"
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Held missing/invalid bounds"
+        ]
+      ],
+      "statuses": {
+        "Trim and bleed matched": 2,
+        "Bleed deficit": 1,
+        "Trim mismatch": 1,
+        "Held bleed containment": 1,
+        "Held reversed bounds": 1,
+        "Held version mismatch": 1,
+        "Held unit mismatch": 1,
+        "Held duplicate page": 2,
+        "Held missing/invalid bounds": 1
+      }
+    },
+    {
+      "file": "print-raster-effective-density-check.xlsx",
+      "rows": 11,
+      "comparisons": 57,
+      "kpi": [
+        11,
+        4,
+        2,
+        2,
+        7
+      ],
+      "chart": [
+        [
+          "283.3333333333333333333333333",
+          "233.3333333333333333333333333"
+        ],
+        [
+          "300.000000",
+          "300.000000"
+        ]
+      ],
+      "independent_values": [
+        [
+          "300.000000",
+          "300.000000",
+          "300.000000",
+          "Density threshold met"
+        ],
+        [
+          "250.000000",
+          "250.000000",
+          "250.000000",
+          "Below threshold"
+        ],
+        [
+          "300.000000",
+          "300.000000",
+          "300.000000",
+          "Density threshold met"
+        ],
+        [
+          "300.000000",
+          "150.000000",
+          "150.000000",
+          "Below threshold"
+        ],
+        [
+          null,
+          null,
+          null,
+          "Held invalid placed size"
+        ],
+        [
+          null,
+          null,
+          null,
+          "Held version mismatch"
+        ],
+        [
+          null,
+          null,
+          null,
+          "Held invalid pixel size"
+        ],
+        [
+          null,
+          null,
+          null,
+          "Held unsupported placed unit"
+        ],
+        [
+          null,
+          null,
+          null,
+          "Held invalid threshold"
+        ],
+        [
+          null,
+          null,
+          null,
+          "Held duplicate placement ID"
+        ],
+        [
+          null,
+          null,
+          null,
+          "Held duplicate placement ID"
+        ]
+      ],
+      "statuses": {
+        "Density threshold met": 2,
+        "Below threshold": 2,
+        "Held invalid placed size": 1,
+        "Held version mismatch": 1,
+        "Held invalid pixel size": 1,
+        "Held unsupported placed unit": 1,
+        "Held invalid threshold": 1,
+        "Held duplicate placement ID": 2
+      }
+    }
+  ],
+  "total_demo_rows": 22,
+  "total_comparisons": 191,
+  "additional_analytical_boundary_checks": 3,
+  "method": "Decimal independent arithmetic; status gate precedence, cache, KPI and chart comparisons; not new native tests"
+}
