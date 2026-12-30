@@ -1,0 +1,180 @@
+{
+  "reports": [
+    {
+      "file": "trip-expense-explicit-share-reconcile.xlsx",
+      "rows": 11,
+      "comparisons": 59,
+      "kpi": [
+        11,
+        2,
+        9
+      ],
+      "chart": [
+        [
+          1,
+          5
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "independent_values": [
+        [
+          "Shares matched",
+          600,
+          -600,
+          0
+        ],
+        [
+          "Shares matched",
+          -200,
+          200,
+          null
+        ],
+        [
+          "Held share total mismatch",
+          null,
+          null,
+          null
+        ],
+        [
+          "Held duplicate participant",
+          null,
+          null,
+          null
+        ],
+        [
+          "Held duplicate expense",
+          null,
+          null,
+          null
+        ],
+        [
+          "Held duplicate expense",
+          null,
+          null,
+          null
+        ],
+        [
+          "Held payer not in shares",
+          null,
+          null,
+          null
+        ],
+        [
+          "Held invalid share",
+          null,
+          null,
+          null
+        ],
+        [
+          "Held invalid paid amount",
+          null,
+          null,
+          null
+        ],
+        [
+          "Held missing record ID",
+          null,
+          null,
+          null
+        ],
+        [
+          "Held incomplete expense",
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "file": "trip-settlement-record-balance-reconcile.xlsx",
+      "rows": 12,
+      "comparisons": 45,
+      "kpi": [
+        12,
+        3,
+        2,
+        7,
+        0
+      ],
+      "chart": [
+        [
+          -600,
+          -300
+        ],
+        [
+          400,
+          200
+        ],
+        [
+          200,
+          100
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "independent_values": [
+        [
+          "Opening valid",
+          "Opening accepted"
+        ],
+        [
+          "Opening valid",
+          "Opening accepted"
+        ],
+        [
+          "Opening valid",
+          "Opening accepted"
+        ],
+        [
+          "Transfer valid",
+          "Transfer recorded"
+        ],
+        [
+          "Transfer valid",
+          "Transfer recorded"
+        ],
+        [
+          "Held self transfer",
+          "Held transfer or roster"
+        ],
+        [
+          "Held currency mismatch",
+          "Held transfer or roster"
+        ],
+        [
+          "Transfer valid",
+          "Held transfer or roster"
+        ],
+        [
+          "Held timestamp",
+          "Held transfer or roster"
+        ],
+        [
+          "Held repeated evidence",
+          "Held transfer or roster"
+        ],
+        [
+          "Held repeated evidence",
+          "Held transfer or roster"
+        ],
+        [
+          "Held missing record ID",
+          "Held transfer or roster"
+        ]
+      ]
+    }
+  ],
+  "total_demo_rows": 23,
+  "total_comparisons": 104,
+  "additional_analytical_boundary_checks": 8,
+  "method": "Independent integer minor-unit arithmetic, status gate precedence, KPI and chart cache, including 4 case normalization predictions, not engine tests"
+}
