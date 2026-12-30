@@ -2,7 +2,7 @@
   "catalog_baseline_batch": 45,
   "catalog_product_types": 1870,
   "source_catalog_files": 10284,
-  "upgrade_files": 178,
+  "upgrade_files": 181,
   "additional_unique_product_types": 0,
   "upgraded_bundles": [
     {
@@ -76,7 +76,7 @@
       "human_time_savings_measured": false
     },
     {
-      "name": "2027 Reset Starter \u2014 First-Week Edition",
+      "name": "2027 Reset Starter — First-Week Edition",
       "source_packaging_batch": 3,
       "source_template_batch": 1,
       "price_usd_proposed": 1.49,
@@ -268,9 +268,9 @@
     },
     {
       "path": "package-improvement/audit/PACKAGE-AUDIT.md",
-      "bytes": 128393,
-      "sha256": "9f880a675226e233688a06f3ca56e4b67a75594d1a8d909501a0a0c648b8016b",
-      "git_blob": "5392408822dff41b36d3a5c8ecc67cfe79cd6a73"
+      "bytes": 129487,
+      "sha256": "d13b8062032a15835018119ac0293b8dfe9f0ab77f1ecbab7608e02ff53fb153",
+      "git_blob": "e21856656c5742f667b9c52402660b9bc7c07e64"
     },
     {
       "path": "package-improvement/audit/PARCEL-MEASUREMENT-MARKET-REVIEW-2026-12-30.md",
@@ -322,15 +322,15 @@
     },
     {
       "path": "package-improvement/audit/build_report.py",
-      "bytes": 13203,
-      "sha256": "01ed6b90b5b5767e365dccd489b2654d714e1ad7e3474dfa8838c052b4a26ab8",
-      "git_blob": "7e9479f3a796e37d22b62e4b875dd382353144dd"
+      "bytes": 13186,
+      "sha256": "5b009c23699d236b92a51f84a12403bce4d02f80a6893f0dbf1c2b520dce3cc1",
+      "git_blob": "76ce09a633616818b142f48689171a0f2d132a3e"
     },
     {
       "path": "package-improvement/audit/bundle-report.xlsx",
-      "bytes": 79204,
-      "sha256": "0869c5038ebff3fb0953c8f8b68673b2e4fa5277926b5be98ed3ef5737d2a974",
-      "git_blob": "500333631e961559e03fc3afa72063eb919845e2"
+      "bytes": 80077,
+      "sha256": "0029e1f2d3bc050600b9f2dc75cd8495256cb9bbc29cfd79d01b5be493227e50",
+      "git_blob": "097e4ed9e2773205ff209f1e73f733744f229362"
     },
     {
       "path": "package-improvement/audit/historical-source-audit.json",
@@ -340,9 +340,9 @@
     },
     {
       "path": "package-improvement/audit/historical-upgrades.csv",
-      "bytes": 7628,
-      "sha256": "5816ac0707f831732f6d430e2eb577da6ccf1087ac99585e8fc19731750a2264",
-      "git_blob": "b1d53b0476b152daa228a43911cee6da2c2b6af2"
+      "bytes": 10095,
+      "sha256": "86921124927eb61f6ff7337ea34c78b9cc381c8be061fb40f15f0324a94e46e8",
+      "git_blob": "4272e8cf0b2aec117a09ec597e27e570e2c6432a"
     },
     {
       "path": "package-improvement/audit/market-research.csv",
@@ -609,10 +609,28 @@
       "git_blob": "c29a029a6b1b35192a277ba34ba78059db8a4ff7"
     },
     {
+      "path": "package-improvement/historical-habitpulse/Cover.png",
+      "bytes": 84591,
+      "sha256": "b46a9c4e05e5af7e7873e05b207791f37ac0ebb1b993d85fb297631fe41d88f1",
+      "git_blob": "493ae62c3e39a4abf79379567aa6de71213e0c3e"
+    },
+    {
+      "path": "package-improvement/historical-habitpulse/LISTING-DRAFT.md",
+      "bytes": 1686,
+      "sha256": "df52204933131d7932576e0ff4b31d9b05fbed4d06c6d1c91354a4e07f290f89",
+      "git_blob": "8cf13dec0b87c78fa993844201f40c212ee66601"
+    },
+    {
       "path": "package-improvement/historical-habitpulse/ORIGINAL-SOURCE-REVIEW.md",
       "bytes": 1527,
       "sha256": "6edc2c6e37c0158bbcce5f2024f0d2e2b66f867a7aef382f65ef56de5c297d40",
       "git_blob": "d054b6023b8d174b6b630db2cee6c50b6e81b205"
+    },
+    {
+      "path": "package-improvement/historical-habitpulse/QA-REPORT.md",
+      "bytes": 3937,
+      "sha256": "9ef3bd317f7ae3a97492333d57aa04b2492ed6325a4b7536a3ed46928d7e5829",
+      "git_blob": "e866efa25f23b0d15be2852857a75eefd4081d99"
     },
     {
       "path": "package-improvement/historical-quotedesk/Cover.png",
@@ -1235,6 +1253,23 @@
       "node_tests_passed": 54,
       "root_independent_core_assertions_passed": 24,
       "mocked_dom_assertions_passed": 51,
+      "tutorial_duration_s": 60,
+      "tutorial_type": "schematic actual test output, not browser capture",
+      "native_browser_tested": false,
+      "human_time_savings_measured": false
+    },
+    {
+      "name": "HabitPulse v1.1",
+      "price_usd_proposed": 1.49,
+      "existing_live_usd_unchanged": 3,
+      "status": "private functional draft, browser QA pending, not published",
+      "zip_sha256": "230c3948b46a4699c9da8b9c7f17d2dc9a7fff6e9332d807074aab49338d5d24",
+      "zip_bytes": 375079,
+      "zip_entries": 20,
+      "node_tests_passed": 54,
+      "root_independent_core_assertions_passed": 4600,
+      "root_independent_seeded_cycles": 100,
+      "mocked_dom_assertions_passed": 68,
       "tutorial_duration_s": 60,
       "tutorial_type": "schematic actual test output, not browser capture",
       "native_browser_tested": false,
