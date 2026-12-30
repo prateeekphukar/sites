@@ -637,3 +637,6 @@ Eighth historical draft: 54 whole embedded Node tests, 82 full-script mock UI/cl
 
 ### 30 Dec 2026 — CampaignLink market and source preflight
 14 distinct new sources, 205 cumulative; strong free alternatives, $0.99 direct comparable, $5 inconsistent Etsy price, $5.99 adjacent broader bundle. Proposed $0.99 vs $3 old unchanged; no sales inferred. [Market review](CAMPAIGNLINK-MARKET-REVIEW-2026-12-30.md); [source preflight](../historical-campaignlink/ORIGINAL-SOURCE-REVIEW.md). Eight source assertions, next private upgrade, not yet built. Eight prior drafts awaiting actual browser QA. No new types.
+
+### 30 Dec 2026 — CampaignLink private functional upgrade
+Ninth historical draft: 67 whole embedded tests, 84 root mock UI, 1,642 independent comparisons including 100 seeded URL cases; five owned canonical keys, query/fragment semantic preservation, strict CSV/backup/storage. Fictional 6 rows: 3 valid/3 invalid, 1 added, 2 duplicate history skips. 18-member private ZIP CRC/bytes, 8pp guide, 12 actual checks pending, 60s silent schematic. [Public proof](../historical-campaignlink/QA-REPORT.md). $0.99 proposed vs $3 unchanged; 205 market observations, eight factory bundles and nine historical drafts browser pending. Next ApplyBoard. No new types, actual traffic/publishing, spend or sales.
