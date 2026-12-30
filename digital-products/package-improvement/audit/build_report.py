@@ -76,5 +76,34 @@ table('Historical Upgrades',historical_upgrades[0],historical_upgrades[1:],[30,1
 chart=w.add_chart({'type':'column'})
 chart.add_series({'name':'Existing ZIP assets','categories':"=Overview!$A$9:$A$11",'values':"=Overview!$B$9:$B$11",'fill':{'color':'#007C83'},'border':{'none':True},'data_labels':{'value':True}})
 chart.set_title({'name':'Delivery asset coverage'});chart.set_legend({'none':True});chart.set_y_axis({'min':0,'major_unit':10});chart.set_size({'width':600,'height':300});s.insert_chart('A26',chart)
+# Original repo-inspired release dashboard; formulas retain canonical source tabs.
+ds=w.add_worksheet('Release Dashboard')
+ds.hide_gridlines(2);ds.freeze_panes(3,0);ds.set_tab_color('#006B66');ds.set_column('A:H',17);ds.set_row(2,36);ds.set_row(4,34)
+ink='#163447';teal='#006B66';paper='#E8F4F1';white='#FFFFFF'
+dt=w.add_format({'bold':True,'font_size':22,'bg_color':ink,'font_color':white,'valign':'vcenter','text_wrap':True})
+db=w.add_format({'bg_color':paper,'font_color':'#4D636B','text_wrap':True,'valign':'vcenter'})
+dl=w.add_format({'bold':True,'bg_color':paper,'font_color':ink,'align':'center','valign':'vcenter','text_wrap':True})
+dv=w.add_format({'bold':True,'font_size':23,'bg_color':paper,'font_color':teal,'align':'center','valign':'vcenter','num_format':'#,##0'})
+dh=w.add_format({'bold':True,'font_size':13,'bg_color':ink,'font_color':white,'valign':'vcenter'})
+nfmt=w.add_format({'bold':True,'num_format':'0','bg_color':paper,'font_color':teal,'align':'center'})
+holdfmt=w.add_format({'bold':True,'num_format':'0','bg_color':'#FFeed2','font_color':ink,'align':'center'})
+ds.merge_range('A1:H2','PEEDEEFF  |  Release readiness',dt)
+ds.merge_range('A3:H3','Live view of canonical report • QA-ready drafts are not listings, sales or release approval',db)
+covered=sum(x['Enhanced coverage state'].startswith('ENHANCED COVERAGE') for x in coverage.values())
+pending=sum('browser qa pending' in str(x[13]).lower() for x in historical_upgrades[1:])
+cleared=sum('browser qa complete' in str(x[13]).lower() for x in historical_upgrades[1:])
+cards=[('VERIFIED PRODUCT TYPES',"='Overview'!B5",1870),('MARKET OBSERVATIONS',"='Overview'!B12",len(market)-1),('FACTORY QA-READY BUNDLES',"='Overview'!B13",len(upgraded)-1),('HISTORICAL PRIVATE DRAFTS',"=COUNTA('Historical Upgrades'!A2:A11)",len(historical_upgrades)-1)]
+for j,(name,f,v) in enumerate(cards):
+ c=j*2;ds.merge_range(4,c,4,c+1,name,dl);ds.merge_range(5,c,6,c+1,'',dv);ds.write_formula(5,c,f,dv,v)
+ds.merge_range('A9:D9','01  Factory source areas',dh);ds.merge_range('E9:H9','02  Historical release gate',dh)
+for c,h in [(0,'Coverage'),(1,'Areas'),(4,'Browser QA status'),(5,'Drafts')]:ds.write(9,c,h,head)
+for r,l,f,v,fr in [(10,'Enhanced',"=COUNTIF('Bundle Plan'!O2:O38,\"ENHANCED COVERAGE*\")",covered,nfmt),(11,'Remaining',"='Overview'!B6-B11",len(drafts)-covered,nfmt),(12,'Original areas',"='Overview'!B6",len(drafts),nfmt)]:
+ ds.write(r,0,l,txt);ds.write_formula(r,1,f,fr,v)
+for r,l,f,v in [(10,'Pending',"=COUNTIF('Historical Upgrades'!N2:N11,\"*browser QA pending*\")",pending),(11,'Cleared (explicit status)',"=COUNTIF('Historical Upgrades'!N2:N11,\"*browser QA complete*\")",cleared),(12,'Original products',"='Overview'!B7",len(live))]:
+ ds.write(r,4,l,txt);ds.write_formula(r,5,f,holdfmt,v)
+ds.merge_range('A14:H14','Coverage tracks original source areas; one bundle may cover two. Browser gate is explicit completion only. Pending is not sale-ready.',db);ds.set_row(13,36)
+for label,domain,values,anchor in [('Factory source-area coverage',"'Release Dashboard'!$A$11:$A$12","'Release Dashboard'!$B$11:$B$12",'A15'),('Historical real-browser release gate',"'Release Dashboard'!$E$11:$E$12","'Release Dashboard'!$F$11:$F$12",'E15')]:
+ c=w.add_chart({'type':'column'});c.add_series({'categories':'='+domain,'values':'='+values,'fill':{'color':teal},'data_labels':{'value':True}});c.set_title({'name':label});c.set_legend({'none':True});c.set_y_axis({'name':'Count','min':0});c.set_size({'width':445,'height':280});ds.insert_chart(anchor,c)
+ds.merge_range('A32:H33','Review canonical source records and QA evidence. No confirmed sales are inferred from product types, competitor asking prices or checks.',db)
 w.close()
 print(p/'bundle-report.xlsx')

@@ -1,0 +1,21 @@
+/* Peedeefff review style: original opt-in note snippet, no external assets.
+   Only notes declaring cssclasses: [peedeefff-review] are affected. */
+.peedeefff-review {
+  --pf-ink:#163447; --pf-muted:#4d636b; --pf-line:#cbd9d9;
+  --pf-paper:#f6fbfa; --pf-accent:#006b66; --pf-hold:#7c4d00;
+}
+.theme-dark .peedeefff-review {
+  --pf-ink:#e4f4f0; --pf-muted:#b3cbc8; --pf-line:#49635f;
+  --pf-paper:#1d3538; --pf-accent:#88ddd1; --pf-hold:#ffca87;
+}
+.peedeefff-review h1,.peedeefff-review h2 { color:var(--pf-ink); letter-spacing:-.015em; }
+.peedeefff-review h2 { border-bottom:2px solid var(--pf-line); padding-bottom:.35rem; }
+.peedeefff-review .callout { border:1px solid var(--pf-line); border-left:4px solid var(--pf-accent); border-radius:12px; background:var(--pf-paper); }
+.peedeefff-review .callout-title { color:var(--pf-ink); }
+.peedeefff-review .callout[data-callout="warning"] { border-left-color:var(--pf-hold); }
+.peedeefff-review table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.peedeefff-review th { background:var(--pf-paper); color:var(--pf-ink); }
+.peedeefff-review td,.peedeefff-review th { border-bottom:1px solid var(--pf-line); padding:.55rem; overflow-wrap:anywhere; }
+.peedeefff-review a:focus-visible { outline:2px solid var(--pf-accent); outline-offset:3px; }
+@media(max-width:550px){ .peedeefff-review td,.peedeefff-review th { padding:.3rem; } }
+@media print { .peedeefff-review .callout { break-inside:avoid; } }
