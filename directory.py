@@ -40,6 +40,7 @@ i{font:24px Georgia}
 </style></head>
 <body><header class="wrap"><div class="brand">Peedeefff · Portfolio</div>
 <h1>Salon previews</h1><p>Explore independent designs for salons and barbershops. These previews do not confirm appointments or take payments.</p>
+<p><a href="./claim/" style="color:var(--accent);font-weight:700">Own one of these shops? Claim your website →</a></p>
 <div id="tools" hidden>
 <label for="query">Find a preview</label><input type="search" id="query" placeholder="Name, city, state or category">
 <div class="filters" role="group" aria-label="Business type">

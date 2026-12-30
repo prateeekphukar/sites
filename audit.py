@@ -23,9 +23,10 @@ def audit(root):
         p=Audit()
         p.feed(file.read_text())
         pages[file]=p
-    assert len(pages)==916 and all(file.name=='index.html' for file in pages)
+    assert len(pages)==917 and all(file.name=='index.html' for file in pages)
     directory=pages[root/'index.html']
-    assert len({u.path for u in directory.links if u.path.endswith('/')}) == 915
+    paths={u.path for u in directory.links if u.path.endswith('/')}
+    assert len(paths) == 916 and './claim/' in paths
     for file,p in pages.items():
         for url in p.links:
             dest=file.parent/url.path if url.path else file

@@ -1,6 +1,6 @@
 """Business landing page. Listing facts are drawn from the supplied snapshot."""
 from html import escape as e
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 
 from engagement import PHONES
 from profiles import story, FEATURES
@@ -115,7 +115,7 @@ def render(row, config=None):
     </div>
   </div>
 </main>
-<footer class="wrap"><span>{name}</span><span>{notice} · Peedeefff</span></footer>
+<footer class="wrap"><span>{name}</span><span>{notice} · Peedeefff</span><a href="../claim/?shop={quote(row['name'])}&amp;preview={quote('https://prateeekphukar.github.io/sites/'+row['slug']+'/')}">{t('Own this shop? Claim this website','¿Es tu negocio? Reclama este sitio web','C’est votre salon ? Réclamez ce site')} →</a></footer>
 </body></html>"""
 
 

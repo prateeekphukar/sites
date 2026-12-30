@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 
 from audit import audit
 from browser_check import check
+from claim import PAGE as CLAIM_PAGE
 from directory import directory
 from engagement import PHONES, REELS, COMMENTS
 from graphics import favicons
@@ -63,6 +64,8 @@ def main():
         assert 'noindex' in page and 'booking.html' not in page
         (folder/'index.html').write_text(page, encoding='utf-8')
     (OUT/'index.html').write_text(directory(rows), encoding='utf-8')
+    (OUT/'claim').mkdir()
+    (OUT/'claim'/'index.html').write_text(CLAIM_PAGE, encoding='utf-8')
     (OUT/'.nojekyll').touch()
     audit(OUT)
     check(OUT)

@@ -4,11 +4,13 @@ The root directory searches 915 independent business previews. Each existing bus
 
 These previews are independent of the listed businesses. Keep noindex and the disclosure until an owner has approved the site and verified the listing, phone, service information, rights to content, and booking links. Data comes from a dated public listing snapshot. A listed phone does not establish that WhatsApp is available. No appointments or payments are processed here.
 
+Owners can claim a preview at `claim/` (source: `claim.py`), linked from the directory and every preview footer with the shop name and preview URL prefilled. Approved pricing (2026-12-31): Pilot Launch $149 setup + $29/month for the first 10 shops, Launch $249 + $29/month, Booking $399 + $49/month. The claim form only prepares a copyable message; it sends nothing and takes no payment until an agency inbox and payment link are configured.
+
 ## Build and test
 
 Use Python 3.12 and npm. Run `python build.py`, then `python -m http.server 8000 -d _site`. The build stages pinned Three.js and Fontsource packages with lifecycle scripts disabled. Fonts, WebGL modules and licenses are hosted locally. The illustration remains when WebGL is unavailable or data saving is enabled. JavaScript enables language selection, form interaction and model rotation. Direct links work without scripts.
 
-The build audits 916 documents and their local links. With Chrome installed it exercises 75 viewport and language combinations, simulates form responses offline and tests all four models. A push to main triggers the Pages workflow. The directory is the only page in addition to the 915 listings.
+The build audits 917 documents and their local links. With Chrome installed it exercises 75 viewport and language combinations, simulates form responses offline and tests all four models. A push to main triggers the Pages workflow. The directory and the owner claim page are the only pages in addition to the 915 listings.
 
 ## Enable delivery for an approved business
 
