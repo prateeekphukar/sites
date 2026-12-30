@@ -1,0 +1,6 @@
+# ContentSprint exact recovered original source review
+30 Dec 2026 IST • Maintained by Shantaram • Source preflight only.
+
+Saved original ZIP 8,493 bytes SHA256 `dbef54b0ac31fb6852e3f11d4583155565745bdae6ddfda8bf33ce84e2355ad7`; original HTML SHA256 `65df17d0574da9025e04fd34d46d6138d39ac325b0f42d0d1dcf678461e10eb6`. Original unchanged; actual live attachment bytes not compared.
+
+Eleven independent original core VM assertions: blank post ID silently fabricated, unsupported priority silently Normal, nonstring hook converted to string, overlong title truncated. Scheduled and Published accept missing date, Published future date accepted; sprint percentage counts status without evidence or timing guard. Corrupt local stored JSON fallback and next persist overwrites original. Original edit/date handling also automatically moves sprint when post date outside current range (observable source flow). Improve strict all-field backup/ mutation checking, date gate for Scheduled/Published and future Published hold/reject, explicit manual status (not publishing proof), backlog/past-due and empty percent, keep sprint view unless explicit navigation, date-only range/cutoff including month/year/leap/DST, legacy raw recovery and known external/quotas, current HTML manual/CSV/JSON, quality proof separately. No actual social posting or browser qualification.
