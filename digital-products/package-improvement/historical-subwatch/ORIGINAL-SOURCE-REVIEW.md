@@ -1,0 +1,6 @@
+# SubWatch exact recovered source preflight
+30 Dec 2026 IST • Maintained by Shantaram • source review only.
+
+Saved owner ZIP 8,487 bytes SHA256 `880a5fc9199987cf0ebba153b7a994f55c0fe91ac26ab967e982d9c7c5603594`, original HTML `5269f70193d90381af5c16b04bec7e5c9f8e5f8a25a565b4972790122105a520`; original unchanged, actual live attachment bytes not compared.
+
+Ten independent original VM assertions. Backup validation accepts empty ID, fractional-cent cost 1.005 and anchor day 31 inconsistent with date Dec15 (advances to Jan31). Original form rounding 1.005 → 1.00, 1.015 → 1.01. Corrupt local JSON defaults to blank and a subsequent save overwrites original. Original annualized active overdue count remains included in annual estimate while next30 intentionally excludes stale due; preserve and label clearly (fictional weekly $2 ×5=10 for 30 days and stale monthly 10 annualized, combined annual 224). Currency relabel after confirmation changes display denomination without converting stored amounts. Proposed strict integer cents/whole date and anchor schema, no silent rounding or relabel, stale due separate, legacy/raw recovery and true browser check. No financial advice, provider actions or sales.
