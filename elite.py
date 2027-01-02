@@ -9,7 +9,17 @@ from requests_page import inquiry
 from profiles import FEATURES
 
 
+# Keep the staging demonstration separate from appointment and contact requests.
+DESK_PREVIEW = (
+    'https://booking-desk-public.pdfulkar.workers.dev/book/elite-barbershop-demo'
+    '?location=b1450ec1-5b4a-4111-9f26-c92ae8977498'
+    '&service=2b72c242-8930-46b4-8a17-c6513d085db5&language=en'
+)
+
+
 def render_elite(row, config):
+    if row['slug'] != 'elite-barbershop-brownsville-tx-34':
+        raise ValueError('Incorrect business for the Elite preview')
     tr = translator(row)
     def t(en, es):
         return tr(en, es, '')
@@ -67,9 +77,9 @@ def render_elite(row, config):
 <meta name="theme-color" content="#100e0c">
 <link rel="icon" href="../assets/pole.svg">
 <link rel="preload" href="../assets/cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/elite.css?v=2">
+<link rel="stylesheet" href="../assets/elite.css?v=3">
 <script type="application/ld+json">{json.dumps(schema)}</script>
-<script defer src="../assets/request.js?v=3"></script><script defer src="../assets/elite.js?v=2"></script>
+<script defer src="../assets/request.js?v=3"></script><script defer src="../assets/elite.js?v=3"></script>
 </head><body id="top">
 <a class="skip" href="#main">{t('Skip to content','Saltar al contenido')}</a>
 <header><div class="wrap bar"><a class="brand" href="#top">{crest}</a>
@@ -121,6 +131,11 @@ def render_elite(row, config):
 <h2>{t('Find Elite','Encuentra Elite')}</h2><p>{address}</p>
 <div class="tools"><a href="{tel}">{icon('phone')}{pretty}</a><a href="{directions}">{route} ↗︎</a></div>
 <div id="map"><button id="loadmap">{icon('pin')}{t('Load Google Maps','Cargar Google Maps')}</button></div>
+<aside class="desk-trial">
+<div class="label">{icon('calendar')} {t('Booking demo','Demostración de reservas')}</div>
+<p>{t('Explore sample times with test details only. This demo cannot reserve a chair at Elite.','Explora horarios de ejemplo con datos ficticios. Esta demostración no reserva una cita en Elite.')}</p>
+<a id="desk-preview" class="line" href="{escape(DESK_PREVIEW)}" target="_blank" rel="noopener noreferrer">{t('Try the calendar','Probar el calendario')} ↗</a>
+</aside>
 <details><summary>{t('When is the shop open?','¿Cuándo abren?')}</summary><p>{t('Call before visiting to confirm today’s hours and walk-in availability.','Llama antes de ir para confirmar el horario de hoy y la disponibilidad sin cita.')}</p></details>
 <details><summary>{t('Is my time reserved?','¿Mi hora está reservada?')}</summary><p>{t('Send your request and wait for a reply from Elite before you go.','Envía tu solicitud y espera la respuesta de Elite antes de ir.')}</p></details></section>
 {form}</div></main>

@@ -34,6 +34,12 @@
     for(const p of picks){p.setAttribute('aria-pressed','false');p.querySelector('b').textContent='+'}
   });
   lang.addEventListener('change',()=>{
+    const preview=$('#desk-preview');
+    if(preview){
+      const link=new URL(preview.href);
+      link.searchParams.set('language',lang.value==='es'?'es':'en');
+      preview.href=link.href;
+    }
     if(automatic && service.value===automatic)update();
     $('#saved').textContent='';
   });

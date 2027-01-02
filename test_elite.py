@@ -17,9 +17,20 @@ with sync_playwright() as p:
     for w in [320,375,390,430,768,1024,1440,1920]:
         pg.set_viewport_size({'width':w,'height':844})
         pg.goto(url)
+        assert (Path('_site')/'claim'/'index.html').is_file()
+        assert q('a[href^="../claim/?shop="]').count()==1
         pg.evaluate('document.fonts.ready')
         for lang in ['es','en']:
             pg.select_option('#language',lang)
+            trial=urlsplit(q('#desk-preview').get_attribute('href'))
+            assert trial.scheme=='https' and trial.netloc=='booking-desk-public.pdfulkar.workers.dev'
+            assert trial.path=='/book/elite-barbershop-demo'
+            assert parse_qs(trial.query)=={
+                'location':['b1450ec1-5b4a-4111-9f26-c92ae8977498'],
+                'service':['2b72c242-8930-46b4-8a17-c6513d085db5'],
+                'language':[lang],
+            }
+            assert q('#desk-preview').text_content().strip().startswith('Probar' if lang=='es' else 'Try')
             if w<761:
                 pg.click('#menu')
                 assert q('nav').is_visible()
@@ -30,7 +41,7 @@ with sync_playwright() as p:
             assert pg.url.endswith('#services')
             assert pg.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),(w,lang,'overflow')
             assert pg.evaluate('Array.from(document.images).every(i=>i.naturalWidth>0)')
-            assert pg.evaluate('Array.from(document.links).every(a=>a.hash&&!a.host ? !!document.getElementById(a.hash.slice(1)) : /^(https:|tel:)/.test(a.protocol))')
+            assert pg.evaluate('Array.from(document.links).every(a=>a.getAttribute("href").startsWith("../claim/?shop=") || (a.hash&&!a.host ? !!document.getElementById(a.hash.slice(1)) : /^(https:|tel:)/.test(a.protocol)))')
             assert q('a[href="tel:+19565513826"]').count()>=3
             assert q('a[href*="facebook.com/reel/2227081677882323"]').count()==1
             assert q('a[href*="google.com/maps/dir/"]').count()>=2

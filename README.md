@@ -39,3 +39,9 @@ The client waits for a successful HTTP response with JSON `ok: true`. A green ch
 Each listing keeps one document. Use #story to link to its feature, review or first-visit introduction. The JSON records in profiles/ are keyed by the existing business slug. Keep source links attached to individual reviews, gallery pages and media. The display uses short positive selections rather than a complete review history. Review wording stays in the source language, including spelling and punctuation. General introductions describe a visit without claiming a founder, years in operation or specific staff credentials.
 
 A gallery field opens the matching third-party profile with photos. A photo field refers to the public Facebook source, with a local preview in assets/work/ named for the listing number. Each preview shows the work and links to the original post. These photographs belong to their respective creators. Check reuse rights and customer consent before any commercial launch. Remove the local preview and its source field together if permission changes. Reels link out to Facebook. Availability of third-party content can change. No Facebook SDK or tracking pixel runs on these pages.
+
+## Booking Desk test integration
+
+Only the Elite Barbershop concept includes the **Try the calendar** link under Visit. It opens an isolated staging calendar in English or Spanish, with one sample service and email disabled. No contact form fields or selected cuts are forwarded. The original request, call, map and messaging options stay separate.
+
+Use fictional details. The test tenant does not represent real hours, prices, staff or appointments. Do not reuse its URL for another shop. For an approved business, use its own published address and the HTML button from Booking Desk settings. Verify the business and location before distributing the page.
